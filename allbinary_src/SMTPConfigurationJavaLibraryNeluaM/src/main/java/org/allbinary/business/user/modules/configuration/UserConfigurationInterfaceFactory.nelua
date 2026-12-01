@@ -1,0 +1,73 @@
+-- jpackage org.allbinary.business.user.modules.configuration
+-- jclass UserConfigurationInterfaceFactory extends Object
+global UserConfigurationInterfaceFactory__sinit: int64 = 0
+global UserConfigurationInterfaceFactory__sv_configurationName: int64 = 0
+function UserConfigurationInterfaceFactory__sget_configurationName(): int64
+	UserConfigurationInterfaceFactory__clinit()
+	return UserConfigurationInterfaceFactory__sv_configurationName
+end
+function UserConfigurationInterfaceFactory__sset_configurationName(v: int64): int64
+	UserConfigurationInterfaceFactory__clinit()
+	UserConfigurationInterfaceFactory__sv_configurationName = v
+	return v
+end
+function UserConfigurationInterfaceFactory__clinit(): int64
+	if (UserConfigurationInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	UserConfigurationInterfaceFactory__sinit = 1
+	Object__clinit()
+	UserConfigurationInterfaceFactory__sv_configurationName = jr_str("DefaultUserConfiguration")
+	return 0
+end
+function UserConfigurationInterfaceFactory__initFields(this: int64): int64
+	return 0
+end
+function UserConfigurationInterfaceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserConfigurationInterfaceFactory__initFields(this)
+	return 0
+end
+function UserConfigurationInterfaceFactory__new_0(): int64
+	UserConfigurationInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserConfigurationInterfaceFactory local jv_t1: int64 = jsize_UserConfigurationInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	UserConfigurationInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserConfigurationInterfaceFactory__s_getInstance_1__pO(p_document: int64): int64
+	UserConfigurationInterfaceFactory__clinit()
+	local l_document: int64 = p_document
+	local l_configurationNode: int64 = (do local jv_t0: int64 = UserConfigurationData__sget_NAME() local jv_t1: int64 = jm_getChildNodes_0(l_document) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getUserConfigurationInterface_0(UserConfigurationView__new_1(l_configurationNode))
+end
+function UserConfigurationInterfaceFactory__s_getInstance_1__pO(p_userRole: int64): int64
+	UserConfigurationInterfaceFactory__clinit()
+	local l_userRole: int64 = p_userRole
+	local l_abPath: int64 = (do local jv_t8: int64 = (do local jv_t0: int64 = URLGLOBALS__s_getMainPath_0() local jv_t1: int64 = jgetf_USERCONFIGURATIONPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end) local jv_t9: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = UserConfigurationInterfaceFactory__sget_configurationName() local jv_t3: int64 = jm_toString_0(l_userRole) in jr_concat(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()) in jr_concat(jv_t4, jv_t5) end) local jv_t7: int64 = UserConfigurationData__sget_UNCRYPTED_EXTENSION() in jr_concat(jv_t6, jv_t7) end) in AbPath__new_2(jv_t8, jv_t9) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_documentString: int64 = jm_get_1__hO((do local jv_t10: int64 = UserConfigurationData__sget_UNCRYPTED_EXTENSION() local jv_t11: int64 = UserConfigurationData__sget_ENCRYPTED_EXTENSION() in CryptFileReader__new_2(jv_t10, jv_t11) end), l_abPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_document: int64 = DomDocumentHelper__s_create_1__hS(l_documentString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return UserConfigurationInterfaceFactory__s_getInstance_1__hO(l_document)
+end
+function UserConfigurationInterfaceFactory__s_getInstance_0(): int64
+	UserConfigurationInterfaceFactory__clinit()
+	return UserConfiguration__new_0()
+end
+

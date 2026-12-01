@@ -1,0 +1,56 @@
+-- jpackage org.allbinary
+-- jclass DisposalUtil extends Object
+global DisposalUtil__sinit: int64 = 0
+global DisposalUtil__sv_instance: int64 = 0
+function DisposalUtil__sget_instance(): int64
+	DisposalUtil__clinit()
+	return DisposalUtil__sv_instance
+end
+function DisposalUtil__sset_instance(v: int64): int64
+	DisposalUtil__clinit()
+	DisposalUtil__sv_instance = v
+	return v
+end
+function DisposalUtil__clinit(): int64
+	if (DisposalUtil__sinit ~= 0) then
+		return 0
+	end
+	DisposalUtil__sinit = 1
+	Object__clinit()
+	DisposalUtil__sv_instance = DisposalUtil__new_0()
+	return 0
+end
+function DisposalUtil__initFields(this: int64): int64
+	return 0
+end
+function DisposalUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DisposalUtil__initFields(this)
+end
+function DisposalUtil__new_0(): int64
+	DisposalUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DisposalUtil local jv_t1: int64 = jsize_DisposalUtil in jnew(jv_t0, jv_t1) end)
+	DisposalUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DisposalUtil__s_getInstance_0(): int64
+	DisposalUtil__clinit()
+	return DisposalUtil__sget_instance()
+end
+function DisposalUtil__m_dispose_1__pO(this: int64, p_resource: int64): int64
+	local l_resource: int64 = p_resource
+	if jt(jnot(jm_isDisposed_0(l_resource))) then
+		jm_dispose_0(l_resource)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

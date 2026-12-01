@@ -1,0 +1,57 @@
+-- jpackage org.apache.xmlrpc
+-- jclass XmlRpcClient extends Object implements XmlRpcHandler
+-- jfield XmlRpcClient url
+global XmlRpcClient__sinit: int64 = 0
+function XmlRpcClient__clinit(): int64
+	if (XmlRpcClient__sinit ~= 0) then
+		return 0
+	end
+	XmlRpcClient__sinit = 1
+	Object__clinit()
+	return 0
+end
+function XmlRpcClient__initFields(this: int64): int64
+	return 0
+end
+function XmlRpcClient__init_1(this: int64, p_url: int64): int64
+	local l_url: int64 = p_url
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	XmlRpcClient__initFields(this)
+	XmlRpcClient__uset_url(this, URL__new_1(l_url))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function XmlRpcClient__new_1(p_url: int64): int64
+	XmlRpcClient__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_XmlRpcClient local jv_t1: int64 = jsize_XmlRpcClient in jnew(jv_t0, jv_t1) end)
+	XmlRpcClient__init_1(this, p_url)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function XmlRpcClient__m_getURL_0(this: int64): int64
+	return XmlRpcClient__uget_url(this)
+end
+function XmlRpcClient__m_setBasicAuthentication_2__pSS(this: int64, p_user: int64, p_password: int64): int64
+	local l_user: int64 = p_user
+	local l_password: int64 = p_password
+	return 0
+end
+function XmlRpcClient__m_execute_2__pSO(this: int64, p_method: int64, p_params: int64): int64
+	local l_method: int64 = p_method
+	local l_params: int64 = p_params
+	return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+end
+function XmlRpcClient__m_executeWithCrypt_3__pSOO(this: int64, p_method: int64, p_params: int64, p_cryptInterface: int64): int64
+	local l_method: int64 = p_method
+	local l_params: int64 = p_params
+	local l_cryptInterface: int64 = p_cryptInterface
+	return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+end
+

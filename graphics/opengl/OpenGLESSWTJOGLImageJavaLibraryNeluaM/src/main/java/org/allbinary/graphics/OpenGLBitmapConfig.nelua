@@ -1,0 +1,35 @@
+-- jpackage org.allbinary.graphics
+-- jclass OpenGLBitmapConfig extends Object
+-- jfield OpenGLBitmapConfig bitmapConfig
+global OpenGLBitmapConfig__sinit: int64 = 0
+function OpenGLBitmapConfig__clinit(): int64
+	if (OpenGLBitmapConfig__sinit ~= 0) then
+		return 0
+	end
+	OpenGLBitmapConfig__sinit = 1
+	Object__clinit()
+	return 0
+end
+function OpenGLBitmapConfig__initFields(this: int64): int64
+	return 0
+end
+function OpenGLBitmapConfig__init_1(this: int64, p_bitmapConfig: int64): int64
+	local l_bitmapConfig: int64 = p_bitmapConfig
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLBitmapConfig__initFields(this)
+	OpenGLBitmapConfig__uset_bitmapConfig(this, l_bitmapConfig)
+	return 0
+end
+function OpenGLBitmapConfig__new_1(p_bitmapConfig: int64): int64
+	OpenGLBitmapConfig__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLBitmapConfig local jv_t1: int64 = jsize_OpenGLBitmapConfig in jnew(jv_t0, jv_t1) end)
+	OpenGLBitmapConfig__init_1(this, p_bitmapConfig)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,45 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonsBuilderFactory extends Object
+global TouchButtonsBuilderFactory__sinit: int64 = 0
+global TouchButtonsBuilderFactory__sv_NO_TOUCH_BUTTON_BUILDER_FACTORY: int64 = 0
+function TouchButtonsBuilderFactory__sget_NO_TOUCH_BUTTON_BUILDER_FACTORY(): int64
+	TouchButtonsBuilderFactory__clinit()
+	return TouchButtonsBuilderFactory__sv_NO_TOUCH_BUTTON_BUILDER_FACTORY
+end
+function TouchButtonsBuilderFactory__sset_NO_TOUCH_BUTTON_BUILDER_FACTORY(v: int64): int64
+	TouchButtonsBuilderFactory__clinit()
+	TouchButtonsBuilderFactory__sv_NO_TOUCH_BUTTON_BUILDER_FACTORY = v
+	return v
+end
+function TouchButtonsBuilderFactory__clinit(): int64
+	if (TouchButtonsBuilderFactory__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonsBuilderFactory__sinit = 1
+	Object__clinit()
+	TouchButtonsBuilderFactory__sv_NO_TOUCH_BUTTON_BUILDER_FACTORY = TouchButtonsBuilderFactory__new_0()
+	return 0
+end
+function TouchButtonsBuilderFactory__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonsBuilderFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TouchButtonsBuilderFactory__initFields(this)
+end
+function TouchButtonsBuilderFactory__new_0(): int64
+	TouchButtonsBuilderFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonsBuilderFactory local jv_t1: int64 = jsize_TouchButtonsBuilderFactory in jnew(jv_t0, jv_t1) end)
+	TouchButtonsBuilderFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchButtonsBuilderFactory__m_getInstance_0(this: int64): int64
+	return NoButtonsTouchInputFactory__s_getInstance_0()
+end
+

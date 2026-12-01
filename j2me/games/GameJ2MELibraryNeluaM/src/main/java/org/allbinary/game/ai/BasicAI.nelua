@@ -1,0 +1,136 @@
+-- jpackage org.allbinary.game.ai
+-- jclass BasicAI extends ArtificialIntelligence implements GameKeyEventSourceInterface
+-- jfield BasicAI logUtil commonStrings gameKeyEventFactory ownerLayerInterface gameInput lastKey
+global BasicAI__sinit: int64 = 0
+global BasicAI__sv_AI_VISITOR: int64 = 0
+function BasicAI__sget_AI_VISITOR(): int64
+	BasicAI__clinit()
+	return BasicAI__sv_AI_VISITOR
+end
+function BasicAI__sset_AI_VISITOR(v: int64): int64
+	BasicAI__clinit()
+	BasicAI__sv_AI_VISITOR = v
+	return v
+end
+global BasicAI__sv_ID: int64 = 0
+function BasicAI__sget_ID(): int64
+	BasicAI__clinit()
+	return BasicAI__sv_ID
+end
+function BasicAI__sset_ID(v: int64): int64
+	BasicAI__clinit()
+	BasicAI__sv_ID = v
+	return v
+end
+function BasicAI__clinit(): int64
+	if (BasicAI__sinit ~= 0) then
+		return 0
+	end
+	BasicAI__sinit = 1
+	ArtificialIntelligence__clinit()
+	BasicAI__sv_AI_VISITOR = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2)
+	BasicAI__sv_ID = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 1)
+	return 0
+end
+function BasicAI__initFields(this: int64): int64
+	BasicAI__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAI__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAI__uset_gameKeyEventFactory(this, GameKeyEventFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAI__uset_lastKey(this, (-1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAI__init_2(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	ArtificialIntelligence__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAI__initFields(this)
+	BasicAI__uset_ownerLayerInterface(this, l_ownerLayerInterface)
+	BasicAI__uset_gameInput(this, l_gameInput)
+	return 0
+end
+function BasicAI__new_2(p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	BasicAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicAI local jv_t1: int64 = jsize_BasicAI in jnew(jv_t0, jv_t1) end)
+	BasicAI__init_2(this, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(BasicAI__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAI__m_processKeyAI_1__pI(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	if (l_key ~= (-1)) then
+		do local jv_t0: int64 = BasicAI__uget_gameInput(this) local jv_t1: int64 = jm_getInstanceForKey_2__hOI(BasicAI__uget_gameKeyEventFactory(this), this, l_key) jm_add_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BasicAI__m_setLastKey_1__pI(this: int64, p_lastKey: int64): int64
+	local l_lastKey: int64 = p_lastKey
+	BasicAI__uset_lastKey(this, l_lastKey)
+	return 0
+end
+function BasicAI__m_getLastKey_0(this: int64): int64
+	return BasicAI__uget_lastKey(this)
+end
+function BasicAI__m_getOwnerLayerInterface_0(this: int64): int64
+	return BasicAI__uget_ownerLayerInterface(this)
+end
+function BasicAI__m_getGameInput_0(this: int64): int64
+	return BasicAI__uget_gameInput(this)
+end
+function BasicAI__m_getName_0(this: int64): int64
+	return jr_classNameOf(this)
+end
+function BasicAI__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" LastKey: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, CanvasUtil__s_getKeyName_1__hI(jm_getLastKey_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function BasicAI__m_getSourceId_0(this: int64): int64
+	return 1
+end
+

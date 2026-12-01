@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.android.input.motion.api1
+-- jclass GameInputMotionInfoAPI1 extends GameInputMotionInfo
+global GameInputMotionInfoAPI1__sinit: int64 = 0
+global GameInputMotionInfoAPI1__sv_instance: int64 = 0
+function GameInputMotionInfoAPI1__sget_instance(): int64
+	GameInputMotionInfoAPI1__clinit()
+	return GameInputMotionInfoAPI1__sv_instance
+end
+function GameInputMotionInfoAPI1__sset_instance(v: int64): int64
+	GameInputMotionInfoAPI1__clinit()
+	GameInputMotionInfoAPI1__sv_instance = v
+	return v
+end
+function GameInputMotionInfoAPI1__clinit(): int64
+	if (GameInputMotionInfoAPI1__sinit ~= 0) then
+		return 0
+	end
+	GameInputMotionInfoAPI1__sinit = 1
+	GameInputMotionInfo__clinit()
+	GameInputMotionInfoAPI1__sv_instance = GameInputMotionInfoAPI1__new_0()
+	return 0
+end
+function GameInputMotionInfoAPI1__initFields(this: int64): int64
+	return 0
+end
+function GameInputMotionInfoAPI1__s_getInstance_0(): int64
+	GameInputMotionInfoAPI1__clinit()
+	return GameInputMotionInfoAPI1__sget_instance()
+end
+function GameInputMotionInfoAPI1__init_0(this: int64): int64
+	GameInputMotionInfo__init_2(this, 4, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMotionInfoAPI1__initFields(this)
+	return 0
+end
+function GameInputMotionInfoAPI1__new_0(): int64
+	GameInputMotionInfoAPI1__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputMotionInfoAPI1 local jv_t1: int64 = jsize_GameInputMotionInfoAPI1 in jnew(jv_t0, jv_t1) end)
+	GameInputMotionInfoAPI1__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.score
+-- jclass LastFetchHighScoresFactory extends Object
+-- jfield LastFetchHighScoresFactory highScoresArray
+global LastFetchHighScoresFactory__sinit: int64 = 0
+global LastFetchHighScoresFactory__sv_instance: int64 = 0
+function LastFetchHighScoresFactory__sget_instance(): int64
+	LastFetchHighScoresFactory__clinit()
+	return LastFetchHighScoresFactory__sv_instance
+end
+function LastFetchHighScoresFactory__sset_instance(v: int64): int64
+	LastFetchHighScoresFactory__clinit()
+	LastFetchHighScoresFactory__sv_instance = v
+	return v
+end
+function LastFetchHighScoresFactory__clinit(): int64
+	if (LastFetchHighScoresFactory__sinit ~= 0) then
+		return 0
+	end
+	LastFetchHighScoresFactory__sinit = 1
+	Object__clinit()
+	LastFetchHighScoresFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function LastFetchHighScoresFactory__initFields(this: int64): int64
+	LastFetchHighScoresFactory__uset_highScoresArray(this, jgetf_NO_HIGH_SCORES(NoHighScoresFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LastFetchHighScoresFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LastFetchHighScoresFactory__initFields(this)
+end
+function LastFetchHighScoresFactory__new_0(): int64
+	LastFetchHighScoresFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LastFetchHighScoresFactory local jv_t1: int64 = jsize_LastFetchHighScoresFactory in jnew(jv_t0, jv_t1) end)
+	LastFetchHighScoresFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LastFetchHighScoresFactory__s_getInstance_0(): int64
+	LastFetchHighScoresFactory__clinit()
+	if (do local jl_t0: int64 = LastFetchHighScoresFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		LastFetchHighScoresFactory__sset_instance(LastFetchHighScoresFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return LastFetchHighScoresFactory__sget_instance()
+end
+

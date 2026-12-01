@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.graphics
+-- jclass Anchor extends Object
+global Anchor__sinit: int64 = 0
+global Anchor__sv_TOP_LEFT: int64 = 0
+function Anchor__sget_TOP_LEFT(): int64
+	Anchor__clinit()
+	return Anchor__sv_TOP_LEFT
+end
+function Anchor__sset_TOP_LEFT(v: int64): int64
+	Anchor__clinit()
+	Anchor__sv_TOP_LEFT = v
+	return v
+end
+function Anchor__clinit(): int64
+	if (Anchor__sinit ~= 0) then
+		return 0
+	end
+	Anchor__sinit = 1
+	Object__clinit()
+	Anchor__sv_TOP_LEFT = (do local jl_t0: int64 = Graphics__sget_TOP() in (jl_t0 & Graphics__sget_LEFT()) end)
+	return 0
+end
+function Anchor__initFields(this: int64): int64
+	return 0
+end
+function Anchor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Anchor__initFields(this)
+end
+function Anchor__new_0(): int64
+	Anchor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Anchor local jv_t1: int64 = jsize_Anchor in jnew(jv_t0, jv_t1) end)
+	Anchor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

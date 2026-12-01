@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.business.quoterequest
+-- jclass QuoteRequestData extends Object
+-- jfield QuoteRequestData ID PROJECT_INFO CUSTOMER_COMMENTS BUDGET TIMEFRAME COMMENTS
+global QuoteRequestData__sinit: int64 = 0
+global QuoteRequestData__sv_instance: int64 = 0
+function QuoteRequestData__sget_instance(): int64
+	QuoteRequestData__clinit()
+	return QuoteRequestData__sv_instance
+end
+function QuoteRequestData__sset_instance(v: int64): int64
+	QuoteRequestData__clinit()
+	QuoteRequestData__sv_instance = v
+	return v
+end
+function QuoteRequestData__clinit(): int64
+	if (QuoteRequestData__sinit ~= 0) then
+		return 0
+	end
+	QuoteRequestData__sinit = 1
+	Object__clinit()
+	QuoteRequestData__sv_instance = QuoteRequestData__new_0()
+	return 0
+end
+function QuoteRequestData__initFields(this: int64): int64
+	QuoteRequestData__uset_ID(this, jr_str("QUOTEREQUEST_ID"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequestData__uset_PROJECT_INFO(this, jr_str("QUOTEREQUEST_PROJECT_INFO"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequestData__uset_CUSTOMER_COMMENTS(this, jr_str("QUOTEREQUEST_CUSTOMER_COMMENTS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequestData__uset_BUDGET(this, jr_str("QUOTEREQUEST_BUDGET"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequestData__uset_TIMEFRAME(this, jr_str("QUOTEREQUEST_TIMEFRAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequestData__uset_COMMENTS(this, jr_str("QUOTEREQUEST_COMMENTS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteRequestData__s_getInstance_0(): int64
+	QuoteRequestData__clinit()
+	return QuoteRequestData__sget_instance()
+end
+function QuoteRequestData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequestData__initFields(this)
+	return 0
+end
+function QuoteRequestData__new_0(): int64
+	QuoteRequestData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_QuoteRequestData local jv_t1: int64 = jsize_QuoteRequestData in jnew(jv_t0, jv_t1) end)
+	QuoteRequestData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

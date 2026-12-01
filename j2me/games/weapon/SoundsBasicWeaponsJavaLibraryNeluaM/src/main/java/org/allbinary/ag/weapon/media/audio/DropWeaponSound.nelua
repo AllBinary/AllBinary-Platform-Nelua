@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.ag.weapon.media.audio
+-- jclass DropWeaponSound extends CompositeSound
+global DropWeaponSound__sinit: int64 = 0
+global DropWeaponSound__sv_soundInterface: int64 = 0
+function DropWeaponSound__sget_soundInterface(): int64
+	DropWeaponSound__clinit()
+	return DropWeaponSound__sv_soundInterface
+end
+function DropWeaponSound__sset_soundInterface(v: int64): int64
+	DropWeaponSound__clinit()
+	DropWeaponSound__sv_soundInterface = v
+	return v
+end
+function DropWeaponSound__clinit(): int64
+	if (DropWeaponSound__sinit ~= 0) then
+		return 0
+	end
+	DropWeaponSound__sinit = 1
+	CompositeSound__clinit()
+	DropWeaponSound__sv_soundInterface = DropWeaponSound__new_0()
+	return 0
+end
+function DropWeaponSound__initFields(this: int64): int64
+	return 0
+end
+function DropWeaponSound__init_0(this: int64): int64
+	CompositeSound__init_1(this, jr_str("resource:/wav/mine.wav"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DropWeaponSound__initFields(this)
+	return 0
+end
+function DropWeaponSound__new_0(): int64
+	DropWeaponSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DropWeaponSound local jv_t1: int64 = jsize_DropWeaponSound in jnew(jv_t0, jv_t1) end)
+	DropWeaponSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DropWeaponSound__s_getInstance_0(): int64
+	DropWeaponSound__clinit()
+	return DropWeaponSound__sget_soundInterface()
+end
+

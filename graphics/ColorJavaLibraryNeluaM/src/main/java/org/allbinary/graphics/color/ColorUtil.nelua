@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.graphics.color
+-- jclass ColorUtil extends Object
+global ColorUtil__sinit: int64 = 0
+global ColorUtil__sv_instance: int64 = 0
+function ColorUtil__sget_instance(): int64
+	ColorUtil__clinit()
+	return ColorUtil__sv_instance
+end
+function ColorUtil__sset_instance(v: int64): int64
+	ColorUtil__clinit()
+	ColorUtil__sv_instance = v
+	return v
+end
+function ColorUtil__clinit(): int64
+	if (ColorUtil__sinit ~= 0) then
+		return 0
+	end
+	ColorUtil__sinit = 1
+	Object__clinit()
+	ColorUtil__sv_instance = ColorUtil__new_0()
+	return 0
+end
+function ColorUtil__initFields(this: int64): int64
+	return 0
+end
+function ColorUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ColorUtil__initFields(this)
+end
+function ColorUtil__new_0(): int64
+	ColorUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorUtil local jv_t1: int64 = jsize_ColorUtil in jnew(jv_t0, jv_t1) end)
+	ColorUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorUtil__s_getInstance_0(): int64
+	ColorUtil__clinit()
+	return ColorUtil__sget_instance()
+end
+function ColorUtil__m_isGreyishOrWhiteLike_1__pO(this: int64, p_color: int64): int64
+	local l_color: int64 = p_color
+	if (((jr_iabs(ji((do local jl_t0: int64 = jm_getRed_0(l_color) in (jl_t0 - jm_getGreen_0(l_color)) end))) > 20) or (jr_iabs(ji((do local jl_t1: int64 = jm_getRed_0(l_color) in (jl_t1 - jm_getBlue_0(l_color)) end))) > 20)) or (jr_iabs(ji((do local jl_t2: int64 = jm_getGreen_0(l_color) in (jl_t2 - jm_getBlue_0(l_color)) end))) > 20)) then
+		return 0
+	end
+	return 1
+end
+function ColorUtil__m_isDark_1__pO(this: int64, p_color: int64): int64
+	local l_color: int64 = p_color
+	if (((jm_getRed_0(l_color) < 119) and (jm_getRed_0(l_color) < 119)) and (jm_getRed_0(l_color) < 119)) then
+		return 1
+	end
+	return 0
+end
+

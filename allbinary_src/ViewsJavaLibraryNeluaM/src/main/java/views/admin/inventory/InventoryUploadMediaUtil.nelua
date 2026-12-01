@@ -1,0 +1,475 @@
+-- jpackage views.admin.inventory
+-- jclass InventoryUploadMediaUtil extends Object
+-- jfield InventoryUploadMediaUtil logUtil mediaUtil LARGEWIDTH LARGEHEIGHT MEDIUMWIDTH MEDIUMHEIGHT SMALLWIDTH SMALLHEIGHT SMALL MEDIUM LARGE storeFrontInterface itemInterface
+global InventoryUploadMediaUtil__sinit: int64 = 0
+function InventoryUploadMediaUtil__clinit(): int64
+	if (InventoryUploadMediaUtil__sinit ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InventoryUploadMediaUtil__initFields(this: int64): int64
+	InventoryUploadMediaUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_mediaUtil(this, MediaUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_LARGEWIDTH(this, 1024)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_LARGEHEIGHT(this, 1024)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_MEDIUMWIDTH(this, 256)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_MEDIUMHEIGHT(this, 256)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_SMALLWIDTH(this, 128)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_SMALLHEIGHT(this, 128)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_SMALL(this, jr_str("Small"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_MEDIUM(this, jr_str("Medium"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__uset_LARGE(this, jr_str("Large"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryUploadMediaUtil__init_2(this: int64, p_storeFrontInterface: int64, p_itemInterface: int64): int64
+	local l_storeFrontInterface: int64 = p_storeFrontInterface
+	local l_itemInterface: int64 = p_itemInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryUploadMediaUtil__initFields(this)
+	InventoryUploadMediaUtil__uset_storeFrontInterface(this, l_storeFrontInterface)
+	InventoryUploadMediaUtil__uset_itemInterface(this, l_itemInterface)
+	return 0
+end
+function InventoryUploadMediaUtil__new_2(p_storeFrontInterface: int64, p_itemInterface: int64): int64
+	InventoryUploadMediaUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryUploadMediaUtil local jv_t1: int64 = jsize_InventoryUploadMediaUtil in jnew(jv_t0, jv_t1) end)
+	InventoryUploadMediaUtil__init_2(this, p_storeFrontInterface, p_itemInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryUploadMediaUtil__m_saveFiles_3__pASO(this: int64, p_byteArray: int64, p_fileName: int64, p_mediaData: int64): int64
+	local l_byteArray: int64 = p_byteArray
+	local l_fileName: int64 = p_fileName
+	local l_mediaData: int64 = p_mediaData
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Start FileName: "), l_fileName) local jv_t4: int64 = this local jv_t5: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_fileName)) then
+		jthrow(Exception__new_1(jr_str("Image File Name Was Null")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_fileUtil: int64 = FileUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getCurrentHostNamePath_0(InventoryUploadMediaUtil__uget_storeFrontInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getCategory_0(InventoryUploadMediaUtil__uget_itemInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fullPath: int64 = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageDirectoryFile: int64 = AbFile__s_createAbFile_1__hS(l_fullPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isDirectory_0(l_imageDirectoryFile))) then
+		jthrow(Exception__new_1(jr_str("Unable to save file to non existant directory")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_fullPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_mediaData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_originalImageFile: int64 = AbFile__s_createAbFile_1__hS(jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+		do local jv_t8: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("Saving Original Image: "), jr_strOf(l_originalImageFile)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_createNewFile_0(l_originalImageFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_2__hOO(l_fileUtil, ByteArrayInputStream__new_1(l_byteArray), l_originalImageFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_uploadMedia: int64 = UploadMediaSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_isMediaSupported: int64 = jb((jt(jm_isWriterSupported_1__hS(l_uploadMedia, jm_getName_0(l_mediaData))) or jt(jm_isReaderSupported_1__hS(l_uploadMedia, jm_getName_0(l_mediaData)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Is Image Type: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_getName_0(l_mediaData))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" supported: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendboolean_1__hZ(l_stringBuffer, l_isMediaSupported)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t14: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t15: int64 = jm_toString_0(l_stringBuffer) local jv_t16: int64 = this local jv_t17: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_defaultMediaData: int64 = MediaData__s_getDefault_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setFileNames_1__hS(this, l_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isMediaSupported) then
+		local l_isMediaResizable: int64 = (do local jv_t18: int64 = l_uploadMedia local jv_t19: int64 = jm_getName_0(l_mediaData) local jv_t20: int64 = jgetf_RESIZABLE_MEDIA(MediaTypeData__s_getInstance_0()) in jm_isWriterMedia_2__hSS(jv_t18, jv_t19, jv_t20) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t21: int64 = LogConfigTypes__sget_LOGGING() local jv_t22: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t21, jv_t22) end)) then
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Is "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(l_mediaData))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" Image Resize Supported:"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendboolean_1__hZ(l_stringBuffer, jm_isSupported_1__hS(l_uploadMedia, jm_getName_0(l_mediaData)))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" WriterMedia: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendboolean_1__hZ(l_stringBuffer, l_isMediaResizable)
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t23: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t24: int64 = jm_toString_0(l_stringBuffer) local jv_t25: int64 = this local jv_t26: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t23, jv_t24, jv_t25, jv_t26) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if jt(l_isMediaResizable) then
+			if jt((do local jv_t27: int64 = LogConfigTypes__sget_LOGGING() local jv_t28: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t27, jv_t28) end)) then
+				do local jv_t29: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t30: int64 = jr_concat(jr_str("Saving Small Image: "), jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface(this))) local jv_t31: int64 = this local jv_t32: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t29, jv_t30, jv_t31, jv_t32) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			do local jv_t33: int64 = InventoryUploadMediaUtil__uget_mediaUtil(this) local jv_t34: int64 = l_originalImageFile local jv_t35: int64 = jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)) local jv_t36: int64 = l_fullPath local jv_t37: int64 = l_mediaData local jv_t38: int64 = InventoryUploadMediaUtil__uget_SMALLWIDTH(this) local jv_t39: int64 = InventoryUploadMediaUtil__uget_SMALLHEIGHT(this) jm_saveImageFile_6__hOSSOII(jv_t33, jv_t34, jv_t35, jv_t36, jv_t37, jv_t38, jv_t39) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t40: int64 = InventoryUploadMediaUtil__uget_mediaUtil(this) local jv_t41: int64 = l_originalImageFile local jv_t42: int64 = jm_getMediumImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)) local jv_t43: int64 = l_fullPath local jv_t44: int64 = l_mediaData local jv_t45: int64 = InventoryUploadMediaUtil__uget_MEDIUMWIDTH(this) local jv_t46: int64 = InventoryUploadMediaUtil__uget_MEDIUMHEIGHT(this) jm_saveImageFile_6__hOSSOII(jv_t40, jv_t41, jv_t42, jv_t43, jv_t44, jv_t45, jv_t46) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t47: int64 = InventoryUploadMediaUtil__uget_mediaUtil(this) local jv_t48: int64 = l_originalImageFile local jv_t49: int64 = jm_getLargeImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)) local jv_t50: int64 = l_fullPath local jv_t51: int64 = l_mediaData local jv_t52: int64 = InventoryUploadMediaUtil__uget_LARGEWIDTH(this) local jv_t53: int64 = InventoryUploadMediaUtil__uget_LARGEHEIGHT(this) jm_saveImageFile_6__hOSSOII(jv_t47, jv_t48, jv_t49, jv_t50, jv_t51, jv_t52, jv_t53) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			local l_isConvertable: int64 = jm_isConvertableTo_1__hO(l_mediaData, l_defaultMediaData)
+			if (jexc ~= 0) then
+				return 0
+			end
+			if jt((do local jv_t54: int64 = LogConfigTypes__sget_LOGGING() local jv_t55: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t54, jv_t55) end)) then
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Converting: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getName_0(l_defaultMediaData))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" into "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getName_0(l_mediaData))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" if Convertable is it: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_appendboolean_1__hZ(l_stringBuffer, l_isConvertable)
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t56: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t57: int64 = jm_toString_0(l_stringBuffer) local jv_t58: int64 = this local jv_t59: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t56, jv_t57, jv_t58, jv_t59) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			if jt(l_isConvertable) then
+				if jt((do local jv_t60: int64 = LogConfigTypes__sget_LOGGING() local jv_t61: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t60, jv_t61) end)) then
+					do local jv_t62: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t63: int64 = jr_concat(jr_str("Saving Small Image: "), jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface(this))) local jv_t64: int64 = this local jv_t65: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t62, jv_t63, jv_t64, jv_t65) end
+					if (jexc ~= 0) then
+						return 0
+					end
+				end
+				do local jv_t66: int64 = InventoryUploadMediaUtil__uget_mediaUtil(this) local jv_t67: int64 = l_originalImageFile local jv_t68: int64 = jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)) local jv_t69: int64 = l_fullPath local jv_t70: int64 = l_defaultMediaData local jv_t71: int64 = InventoryUploadMediaUtil__uget_SMALLWIDTH(this) local jv_t72: int64 = InventoryUploadMediaUtil__uget_SMALLHEIGHT(this) jm_saveImageFile_6__hOSSOII(jv_t66, jv_t67, jv_t68, jv_t69, jv_t70, jv_t71, jv_t72) end
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t73: int64 = InventoryUploadMediaUtil__uget_mediaUtil(this) local jv_t74: int64 = l_originalImageFile local jv_t75: int64 = jm_getMediumImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)) local jv_t76: int64 = l_fullPath local jv_t77: int64 = l_defaultMediaData local jv_t78: int64 = InventoryUploadMediaUtil__uget_MEDIUMWIDTH(this) local jv_t79: int64 = InventoryUploadMediaUtil__uget_MEDIUMHEIGHT(this) jm_saveImageFile_6__hOSSOII(jv_t73, jv_t74, jv_t75, jv_t76, jv_t77, jv_t78, jv_t79) end
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t80: int64 = InventoryUploadMediaUtil__uget_mediaUtil(this) local jv_t81: int64 = l_originalImageFile local jv_t82: int64 = jm_getLargeImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)) local jv_t83: int64 = l_fullPath local jv_t84: int64 = l_defaultMediaData local jv_t85: int64 = InventoryUploadMediaUtil__uget_LARGEWIDTH(this) local jv_t86: int64 = InventoryUploadMediaUtil__uget_LARGEHEIGHT(this) jm_saveImageFile_6__hOSSOII(jv_t80, jv_t81, jv_t82, jv_t83, jv_t84, jv_t85, jv_t86) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			else
+				local l_smallImageFile: int64 = AbFile__s_createAbFile_1__hS(jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_createNewFile_0(l_smallImageFile)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_write_2__hOO(l_fileUtil, ByteArrayInputStream__new_1(l_byteArray), l_smallImageFile)
+				if (jexc ~= 0) then
+					return 0
+				end
+				local l_mediumImageFile: int64 = AbFile__s_createAbFile_1__hS(jm_getMediumImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_createNewFile_0(l_smallImageFile)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_write_2__hOO(l_fileUtil, ByteArrayInputStream__new_1(l_byteArray), l_mediumImageFile)
+				if (jexc ~= 0) then
+					return 0
+				end
+				local l_largeImageFile: int64 = AbFile__s_createAbFile_1__hS(jm_getSmallImage_0(InventoryUploadMediaUtil__uget_itemInterface(this)))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_createNewFile_0(l_largeImageFile)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_write_2__hOO(l_fileUtil, ByteArrayInputStream__new_1(l_byteArray), l_largeImageFile)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	if jt((do local jv_t87: int64 = LogConfigTypes__sget_LOGGING() local jv_t88: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t87, jv_t88) end)) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t89: int64 = InventoryUploadMediaUtil__uget_logUtil(this) local jv_t90: int64 = jgetf_END(l_commonStrings) local jv_t91: int64 = this local jv_t92: int64 = jr_str("saveFiles()") jm_putF_3__hSOS(jv_t89, jv_t90, jv_t91, jv_t92) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return InventoryUploadMediaUtil__uget_itemInterface(this)
+end
+function InventoryUploadMediaUtil__m_setFileNames_1__pS(this: int64, p_fileName: int64): int64
+	local l_fileName: int64 = p_fileName
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getId_0(InventoryUploadMediaUtil__uget_itemInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(MediaData__s_getDefault_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_END: int64 = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, InventoryUploadMediaUtil__uget_SMALL(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_END)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newImageFileName: int64 = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSmallImage_1__hS(InventoryUploadMediaUtil__uget_itemInterface(this), l_newImageFileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, InventoryUploadMediaUtil__uget_MEDIUM(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_END)
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_newImageFileName = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMediumImage_1__hS(InventoryUploadMediaUtil__uget_itemInterface(this), l_newImageFileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, InventoryUploadMediaUtil__uget_LARGE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_END)
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_newImageFileName = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLargeImage_1__hS(InventoryUploadMediaUtil__uget_itemInterface(this), l_newImageFileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

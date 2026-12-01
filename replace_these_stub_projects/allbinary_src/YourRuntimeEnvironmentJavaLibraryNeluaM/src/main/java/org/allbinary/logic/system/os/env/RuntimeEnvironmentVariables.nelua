@@ -1,0 +1,346 @@
+-- jpackage org.allbinary.logic.system.os.env
+-- jclass RuntimeEnvironmentVariables extends Object
+-- jfield RuntimeEnvironmentVariables logUtil commonStrings
+global RuntimeEnvironmentVariables__sinit: int64 = 0
+function RuntimeEnvironmentVariables__clinit(): int64
+	if (RuntimeEnvironmentVariables__sinit ~= 0) then
+		return 0
+	end
+	RuntimeEnvironmentVariables__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RuntimeEnvironmentVariables__initFields(this: int64): int64
+	RuntimeEnvironmentVariables__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RuntimeEnvironmentVariables__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RuntimeEnvironmentVariables__initFields(this)
+	return 0
+end
+function RuntimeEnvironmentVariables__new_0(): int64
+	RuntimeEnvironmentVariables__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RuntimeEnvironmentVariables local jv_t1: int64 = jsize_RuntimeEnvironmentVariables in jnew(jv_t0, jv_t1) end)
+	RuntimeEnvironmentVariables__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RuntimeEnvironmentVariables__m_getTest1_0(this: int64): int64
+	return System__s_getProperty_1__hS(jr_str("java.java.home"))
+end
+function RuntimeEnvironmentVariables__m_getVariable_1__pS(this: int64, p_var: int64): int64
+	local l_var: int64 = p_var
+	local l_environmentVariables: int64 = jm_get_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getProperty_1__hS(l_environmentVariables, l_var)
+end
+function RuntimeEnvironmentVariables__m_get_0(this: int64): int64
+	while true do
+		local l_process: int64 = 0
+		local l_environmentVariables: int64 = Properties__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osName: int64 = jm_getName_0(l_operatingSystemInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_linuxCommand: int64 = jr_str("env")
+		local l_windowsCommand: int64 = jr_str("cmd.exe /c set")
+		local l_solarisCommand: int64 = l_linuxCommand
+		local l_operatingSystems: int64 = OperatingSystems__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0) then
+			l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_linuxCommand)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0) then
+			l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0) then
+			l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_solarisCommand)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jthrow(Exception__new_0())
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_processInputStreamReader: int64 = InputStreamReader__new_1(jm_getInputStream_0(l_process))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedReader: int64 = BufferedReader__new_1(l_processInputStreamReader)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_keyValuePair: int64 = 0
+		while ((jasg(&l_keyValuePair, jm_readLine_0(l_bufferedReader))) ~= 0) do
+			local l_index: int64 = String__m_indexOfChar_1(l_keyValuePair, 61)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_key: int64 = jm_substring_2__hII(l_keyValuePair, 0, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_value: int64 = jm_substring_1__hI(l_keyValuePair, ji((l_index + 1)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_put_2__hSS(l_environmentVariables, l_key, l_value)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_environmentVariables
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("get()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_getTempDir_0(this: int64): int64
+	while true do
+		return System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getTempDir()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_getLibraryPath_0(this: int64): int64
+	while true do
+		return System__s_getProperty_1__hS(jr_str("java.library.path"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getLibraryPath()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_getClassPath_0(this: int64): int64
+	while true do
+		return System__s_getProperty_1__hS(jr_str("java.class.path"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getClassPath()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS(this: int64, p_libPath: int64): int64
+	local l_libPath: int64 = p_libPath
+	while true do
+		local l_existingPath: int64 = jm_getLibraryPath_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		System__s_setProperty_2__hSS(jr_str("java.library.path"), jr_concat(jr_concat(l_libPath, jr_str(":")), l_existingPath))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("updateLibraryPath()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_getUserHome_0(this: int64): int64
+	while true do
+		return System__s_getProperty_1__hS(jr_str("user.home"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getUserHome()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_getUserDir_0(this: int64): int64
+	while true do
+		return System__s_getProperty_1__hS(jr_str("user.dir"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getUserDir()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_set_0(this: int64): int64
+	while true do
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("get()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RuntimeEnvironmentVariables__m_setVariable_2__pSS(this: int64, p_var: int64, p_val: int64): int64
+	local l_var: int64 = p_var
+	local l_val: int64 = p_val
+	while true do
+		local l_process: int64 = 0
+		local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_operatingSystems: int64 = OperatingSystems__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osName: int64 = jm_getName_0(l_operatingSystemInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_windowsCommand: int64 = jr_concat(jr_concat(jr_concat(jr_str("cmd.exe /c set"), l_var), jr_str("=")), l_val)
+		if (jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0) then
+			jthrow(Exception__new_0())
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0) then
+			l_process = jm_exec_1__hS(Runtime__s_getRuntime_0(), l_windowsCommand)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jm_compareTo_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) == 0) then
+			jthrow(Exception__new_0())
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jthrow(Exception__new_0())
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = RuntimeEnvironmentVariables__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(RuntimeEnvironmentVariables__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setVariable()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

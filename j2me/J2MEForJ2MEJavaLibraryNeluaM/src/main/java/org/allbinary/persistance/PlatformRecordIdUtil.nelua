@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.persistance
+-- jclass PlatformRecordIdUtil extends Object
+-- jfield PlatformRecordIdUtil PLATFORM_SHORT_NAME
+global PlatformRecordIdUtil__sinit: int64 = 0
+global PlatformRecordIdUtil__sv_instance: int64 = 0
+function PlatformRecordIdUtil__sget_instance(): int64
+	PlatformRecordIdUtil__clinit()
+	return PlatformRecordIdUtil__sv_instance
+end
+function PlatformRecordIdUtil__sset_instance(v: int64): int64
+	PlatformRecordIdUtil__clinit()
+	PlatformRecordIdUtil__sv_instance = v
+	return v
+end
+function PlatformRecordIdUtil__clinit(): int64
+	if (PlatformRecordIdUtil__sinit ~= 0) then
+		return 0
+	end
+	PlatformRecordIdUtil__sinit = 1
+	Object__clinit()
+	PlatformRecordIdUtil__sv_instance = PlatformRecordIdUtil__new_0()
+	return 0
+end
+function PlatformRecordIdUtil__initFields(this: int64): int64
+	PlatformRecordIdUtil__uset_PLATFORM_SHORT_NAME(this, jr_str("JME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlatformRecordIdUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlatformRecordIdUtil__initFields(this)
+end
+function PlatformRecordIdUtil__new_0(): int64
+	PlatformRecordIdUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlatformRecordIdUtil local jv_t1: int64 = jsize_PlatformRecordIdUtil in jnew(jv_t0, jv_t1) end)
+	PlatformRecordIdUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlatformRecordIdUtil__s_getInstance_0(): int64
+	PlatformRecordIdUtil__clinit()
+	return PlatformRecordIdUtil__sget_instance()
+end
+function PlatformRecordIdUtil__m_getRecordId_2__pOS(this: int64, p_abeClientInformation: int64, p_baseRecordId: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_baseRecordId: int64 = p_baseRecordId
+	return jm_toString_0(jm_append_1__hS((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_toShortString_0(l_abeClientInformation) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = PlatformRecordIdUtil__uget_PLATFORM_SHORT_NAME(this) in jm_append_1__hS(jv_t4, jv_t5) end), l_baseRecordId))
+end
+

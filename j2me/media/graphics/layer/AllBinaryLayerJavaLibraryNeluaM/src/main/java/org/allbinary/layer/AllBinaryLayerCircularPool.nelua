@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.layer
+-- jclass AllBinaryLayerCircularPool extends BaseCircularPool
+global AllBinaryLayerCircularPool__sinit: int64 = 0
+function AllBinaryLayerCircularPool__clinit(): int64
+	if (AllBinaryLayerCircularPool__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryLayerCircularPool__sinit = 1
+	BaseCircularPool__clinit()
+	return 0
+end
+function AllBinaryLayerCircularPool__initFields(this: int64): int64
+	return 0
+end
+function AllBinaryLayerCircularPool__init_0(this: int64): int64
+	BaseCircularPool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerCircularPool__initFields(this)
+	return 0
+end
+function AllBinaryLayerCircularPool__new_0(): int64
+	AllBinaryLayerCircularPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryLayerCircularPool local jv_t1: int64 = jsize_AllBinaryLayerCircularPool in jnew(jv_t0, jv_t1) end)
+	AllBinaryLayerCircularPool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryLayerCircularPool__m_initAllBinaryLayerCircularPool_2__pOI(this: int64, p_allbinaryLayerFactoryInterface: int64, p_total: int64): int64
+	local l_allbinaryLayerFactoryInterface: int64 = p_allbinaryLayerFactoryInterface
+	local l_total: int64 = p_total
+	AllBinaryLayerCircularPool__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(l_total))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerCircularPool__uset_OBJECT_ARRAY(this, jr_newArray(l_total))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_localIndex: int64 = 0
+		local jfirst_N66933: boolean = true
+		while true do
+			if (not jfirst_N66933) then
+				l_localIndex = ji((l_localIndex + 1))
+			end
+			jfirst_N66933 = false
+			if (not (l_localIndex < l_total)) then
+				break
+			end
+			do local jv_t0: int64 = AllBinaryLayerCircularPool__uget_OBJECT_ARRAY(this) local jv_t1: int64 = l_localIndex local jv_t2: int64 = jm_getInstance_0(l_allbinaryLayerFactoryInterface) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

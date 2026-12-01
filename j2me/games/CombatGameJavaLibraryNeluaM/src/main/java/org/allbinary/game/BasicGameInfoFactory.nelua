@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.game
+-- jclass BasicGameInfoFactory extends Object
+-- jfield BasicGameInfoFactory currentReleaseIndex currentDestroyIndex total
+global BasicGameInfoFactory__sinit: int64 = 0
+global BasicGameInfoFactory__sv_SINGLETON: int64 = 0
+function BasicGameInfoFactory__sget_SINGLETON(): int64
+	BasicGameInfoFactory__clinit()
+	return BasicGameInfoFactory__sv_SINGLETON
+end
+function BasicGameInfoFactory__sset_SINGLETON(v: int64): int64
+	BasicGameInfoFactory__clinit()
+	BasicGameInfoFactory__sv_SINGLETON = v
+	return v
+end
+function BasicGameInfoFactory__clinit(): int64
+	if (BasicGameInfoFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicGameInfoFactory__sinit = 1
+	Object__clinit()
+	BasicGameInfoFactory__sv_SINGLETON = BasicGameInfoFactory__new_0()
+	return 0
+end
+function BasicGameInfoFactory__initFields(this: int64): int64
+	return 0
+end
+function BasicGameInfoFactory__s_getInstance_0(): int64
+	BasicGameInfoFactory__clinit()
+	return BasicGameInfoFactory__sget_SINGLETON()
+end
+function BasicGameInfoFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGameInfoFactory__initFields(this)
+	return 0
+end
+function BasicGameInfoFactory__new_0(): int64
+	BasicGameInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGameInfoFactory local jv_t1: int64 = jsize_BasicGameInfoFactory in jnew(jv_t0, jv_t1) end)
+	BasicGameInfoFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGameInfoFactory__m_init_1__pI(this: int64, p_total: int64): int64
+	local l_total: int64 = p_total
+	BasicGameInfoFactory__uset_currentReleaseIndex(this, 0)
+	BasicGameInfoFactory__uset_currentDestroyIndex(this, 0)
+	BasicGameInfoFactory__uset_total(this, l_total)
+	return 0
+end
+function BasicGameInfoFactory__m_isPeaked_0(this: int64): int64
+	if (do local jl_t0: int64 = BasicGameInfoFactory__uget_currentDestroyIndex(this) in (jl_t0 >= BasicGameInfoFactory__uget_total(this)) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function BasicGameInfoFactory__m_howManyLeft_0(this: int64): int64
+	return ji((do local jl_t0: int64 = BasicGameInfoFactory__uget_total(this) in (jl_t0 - BasicGameInfoFactory__uget_currentDestroyIndex(this)) end))
+end
+

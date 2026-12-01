@@ -1,0 +1,83 @@
+-- jpackage org.allbinary.game.layer.item
+-- jclass RTSLayerTextAnimation extends Animation implements UpdateMyFontInterface
+-- jfield RTSLayerTextAnimation image text myFontProcessor fontHeight
+global RTSLayerTextAnimation__sinit: int64 = 0
+function RTSLayerTextAnimation__clinit(): int64
+	if (RTSLayerTextAnimation__sinit ~= 0) then
+		return 0
+	end
+	RTSLayerTextAnimation__sinit = 1
+	Animation__clinit()
+	return 0
+end
+function RTSLayerTextAnimation__initFields(this: int64): int64
+	RTSLayerTextAnimation__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerTextAnimation__uset_fontHeight(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerTextAnimation__init_2(this: int64, p_text: int64, p_image: int64): int64
+	local l_text: int64 = p_text
+	local l_image: int64 = p_image
+	Animation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerTextAnimation__initFields(this)
+	RTSLayerTextAnimation__uset_text(this, l_text)
+	RTSLayerTextAnimation__uset_image(this, l_image)
+	return 0
+end
+function RTSLayerTextAnimation__new_2(p_text: int64, p_image: int64): int64
+	RTSLayerTextAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSLayerTextAnimation local jv_t1: int64 = jsize_RTSLayerTextAnimation in jnew(jv_t0, jv_t1) end)
+	RTSLayerTextAnimation__init_2(this, p_text, p_image)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSLayerTextAnimation__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerTextAnimation__uset_fontHeight(this, jm_getHeight_0(l_font))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerTextAnimation__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerTextAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_process_1__hO(RTSLayerTextAnimation__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Animation__m_paintXY_3__hOII(this, l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adjustedCostY: int64 = ji((do local jl_t0: int64 = jm_getHeight_0(RTSLayerTextAnimation__uget_image(this)) in (jl_t0 - RTSLayerTextAnimation__uget_fontHeight(this)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_drawString_4__hSIII(l_graphics, RTSLayerTextAnimation__uget_text(this), l_x, ji((l_y + l_adjustedCostY)), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,116 @@
+-- jpackage org.allbinary.logic.visual.transform.data
+-- jclass TransformDocument extends Object implements TransformDocumentInterface
+-- jfield TransformDocument logUtil commonStrings baseNode document
+global TransformDocument__sinit: int64 = 0
+function TransformDocument__clinit(): int64
+	if (TransformDocument__sinit ~= 0) then
+		return 0
+	end
+	TransformDocument__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TransformDocument__initFields(this: int64): int64
+	TransformDocument__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformDocument__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformDocument__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformDocument__initFields(this)
+	while true do
+		TransformDocument__uset_document(this, DomDocumentHelper__s_create_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_allbinaryNode: int64 = jm_createElement_1__hS(TransformDocument__uget_document(this), jr_str("allbinary"))
+		if (jexc ~= 0) then
+			break
+		end
+		TransformDocument__uset_baseNode(this, l_allbinaryNode)
+		do local jv_t0: int64 = TransformDocument__uget_document(this) local jv_t1: int64 = TransformDocument__uget_baseNode(this) jm_appendChild_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = TransformDocument__uget_logUtil(this) local jv_t5: int64 = jm_log_0(this) local jv_t6: int64 = this local jv_t7: int64 = jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)) jm_putF_3__hOOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = TransformDocument__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(TransformDocument__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_CONSTRUCTOR(TransformDocument__uget_commonStrings(this)) local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformDocument__new_0(): int64
+	TransformDocument__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformDocument local jv_t1: int64 = jsize_TransformDocument in jnew(jv_t0, jv_t1) end)
+	TransformDocument__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformDocument__m_getBaseNode_0(this: int64): int64
+	return TransformDocument__uget_baseNode(this)
+end
+function TransformDocument__m_getDoc_0(this: int64): int64
+	return TransformDocument__uget_document(this)
+end
+function TransformDocument__m_log_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (TransformDocument__uget_baseNode(this) ~= 0) then
+		jm_append_1__hS(l_stringBuffer, jr_str("BaseNode: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hU(l_stringBuffer, jm_getNodeName_0(TransformDocument__uget_baseNode(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_append_1__hS(l_stringBuffer, jr_str("Log-Error: BaseNode is Null"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aDocument: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, XmlDocumentHelper__s_toString_1__hO(TransformDocument__uget_document(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

@@ -1,0 +1,259 @@
+-- jpackage org.allbinary.android.input.motion.api5
+-- jclass GameInputMotionEventProcessorAPI5 extends BaseGameInputMotionEventProcessor
+-- jfield GameInputMotionEventProcessorAPI5 logUtil displayInfo motionRecognizerArray TOTAL_MINUS_ONE
+global GameInputMotionEventProcessorAPI5__sinit: int64 = 0
+global GameInputMotionEventProcessorAPI5__sv_instance: int64 = 0
+function GameInputMotionEventProcessorAPI5__sget_instance(): int64
+	GameInputMotionEventProcessorAPI5__clinit()
+	return GameInputMotionEventProcessorAPI5__sv_instance
+end
+function GameInputMotionEventProcessorAPI5__sset_instance(v: int64): int64
+	GameInputMotionEventProcessorAPI5__clinit()
+	GameInputMotionEventProcessorAPI5__sv_instance = v
+	return v
+end
+function GameInputMotionEventProcessorAPI5__clinit(): int64
+	if (GameInputMotionEventProcessorAPI5__sinit ~= 0) then
+		return 0
+	end
+	GameInputMotionEventProcessorAPI5__sinit = 1
+	BaseGameInputMotionEventProcessor__clinit()
+	GameInputMotionEventProcessorAPI5__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function GameInputMotionEventProcessorAPI5__initFields(this: int64): int64
+	GameInputMotionEventProcessorAPI5__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMotionEventProcessorAPI5__uset_displayInfo(this, DisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMotionEventProcessorAPI5__s_getInstance_0(): int64
+	GameInputMotionEventProcessorAPI5__clinit()
+	if (do local jl_t0: int64 = GameInputMotionEventProcessorAPI5__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		GameInputMotionEventProcessorAPI5__sset_instance(GameInputMotionEventProcessorAPI5__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GameInputMotionEventProcessorAPI5__sget_instance()
+end
+function GameInputMotionEventProcessorAPI5__init_0(this: int64): int64
+	BaseGameInputMotionEventProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMotionEventProcessorAPI5__initFields(this)
+	local l_size: int64 = jgetf_MAX_POINTERS(GameInputMotionInfoAPI5__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMotionEventProcessorAPI5__uset_motionRecognizerArray(this, jr_newArray(l_size))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMotionEventProcessorAPI5__uset_TOTAL_MINUS_ONE(this, l_size)
+	do
+		local l_index: int64 = 0
+		local jfirst_N69629: boolean = true
+		while true do
+			if (not jfirst_N69629) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69629 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do local jv_t0: int64 = GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = AllMotionRecognizer__new_0() jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMotionEventProcessorAPI5__new_0(): int64
+	GameInputMotionEventProcessorAPI5__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputMotionEventProcessorAPI5 local jv_t1: int64 = jsize_GameInputMotionEventProcessorAPI5 in jnew(jv_t0, jv_t1) end)
+	GameInputMotionEventProcessorAPI5__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameInputMotionEventProcessorAPI5__m_isValid_1__pI(this: int64, p_pointerId: int64): int64
+	local l_pointerId: int64 = p_pointerId
+	if (l_pointerId > GameInputMotionEventProcessorAPI5__uget_TOTAL_MINUS_ONE(this)) then
+		local l_message: int64 = jr_str("Log that the pointer Ids are not what would be expected or Android has more than what I set my stuff to support pointerId: ")
+		ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOfLong(l_pointerId)), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function GameInputMotionEventProcessorAPI5__m_process_1__pO(this: int64, p_motionEvent: int64): int64
+	local l_motionEvent: int64 = p_motionEvent
+	while true do
+		local l_action: int64 = jm_getAction_0(l_motionEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_total: int64 = jr_alen(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this))
+		if (l_total > jm_getPointerCount_0(l_motionEvent)) then
+			l_total = jm_getPointerCount_0(l_motionEvent)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			local l_message: int64 = jr_str("Log that Android has more pointers than I have expected so increase it motionEvent.getPointerCount(): ")
+			ForcedLogUtil__s_log_2__hSO(jr_concat(l_message, jr_strOf(jm_getPointerCount_0(l_motionEvent))), this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_totalMinusOne: int64 = ji((l_total - 1))
+		if (l_action == MotionEvent__sget_ACTION_DOWN()) then
+			do
+				local l_pointerIndex: int64 = l_totalMinusOne
+				local jfirst_N71572: boolean = true
+				while true do
+					if (not jfirst_N71572) then
+						l_pointerIndex = ji((l_pointerIndex - 1))
+					end
+					jfirst_N71572 = false
+					if (not (l_pointerIndex >= 0)) then
+						break
+					end
+					local l_pointerId: int64 = jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt(jm_isValid_1__hI(this, l_pointerId)) then
+						local l_scalableListener: int64 = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))
+						if (jexc ~= 0) then
+							break
+						end
+						local l_x: int64 = ji((jd2f(jd((do local jl_t1: float64 = jf((ji((do local jl_t0: int64 = jm_getX_1__hI(l_motionEvent, l_pointerIndex) in (jl_t0 - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))) end)))) in (jl_t1 / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) end)))))
+						if (jexc ~= 0) then
+							break
+						end
+						local l_y: int64 = ji((jd2f(jd((do local jl_t3: float64 = jf((ji((do local jl_t2: int64 = jm_getY_1__hI(l_motionEvent, l_pointerIndex) in (jl_t2 - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))) end)))) in (jl_t3 / jf(jm_getRatio_1__hD(l_scalableListener, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) end)))))
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t4: int64 = jr_aget(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this), l_pointerId) local jv_t5: int64 = l_x local jv_t6: int64 = l_y local jv_t7: int64 = jm_getDeviceId_0(l_motionEvent) jm_processStartMotionEvent_4__hIIUI(jv_t4, jv_t5, jv_t6, jv_t7, 0) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif ((l_action == MotionEvent__sget_ACTION_UP()) or (l_action == MotionEvent__sget_ACTION_CANCEL())) then
+			do
+				local l_pointerIndex_d1: int64 = l_totalMinusOne
+				local jfirst_N70985: boolean = true
+				while true do
+					if (not jfirst_N70985) then
+						l_pointerIndex_d1 = ji((l_pointerIndex_d1 - 1))
+					end
+					jfirst_N70985 = false
+					if (not (l_pointerIndex_d1 >= 0)) then
+						break
+					end
+					local l_pointerId_d1: int64 = jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex_d1)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt(jm_isValid_1__hI(this, l_pointerId_d1)) then
+						local l_scalableListener_d1: int64 = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))
+						if (jexc ~= 0) then
+							break
+						end
+						local l_x_d1: int64 = ji((jd2f(jd((do local jl_t9: float64 = jf((ji((do local jl_t8: int64 = jm_getX_1__hI(l_motionEvent, l_pointerIndex_d1) in (jl_t8 - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))) end)))) in (jl_t9 / jf(jm_getRatio_1__hD(l_scalableListener_d1, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) end)))))
+						if (jexc ~= 0) then
+							break
+						end
+						local l_y_d1: int64 = ji((jd2f(jd((do local jl_t11: float64 = jf((ji((do local jl_t10: int64 = jm_getY_1__hI(l_motionEvent, l_pointerIndex_d1) in (jl_t10 - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))) end)))) in (jl_t11 / jf(jm_getRatio_1__hD(l_scalableListener_d1, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) end)))))
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t12: int64 = jr_aget(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this), l_pointerId_d1) local jv_t13: int64 = l_x_d1 local jv_t14: int64 = l_y_d1 local jv_t15: int64 = jm_getDeviceId_0(l_motionEvent) jm_processEndMotionEvent_4__hIIUI(jv_t12, jv_t13, jv_t14, jv_t15, 0) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_action == MotionEvent__sget_ACTION_MOVE()) then
+			do
+				local l_pointerIndex_d2: int64 = l_totalMinusOne
+				local jfirst_N70406: boolean = true
+				while true do
+					if (not jfirst_N70406) then
+						l_pointerIndex_d2 = ji((l_pointerIndex_d2 - 1))
+					end
+					jfirst_N70406 = false
+					if (not (l_pointerIndex_d2 >= 0)) then
+						break
+					end
+					local l_pointerId_d2: int64 = jm_getPointerId_1__hI(l_motionEvent, l_pointerIndex_d2)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt(jm_isValid_1__hI(this, l_pointerId_d2)) then
+						local l_scalableListener_d2: int64 = jm_getScalableListener_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))
+						if (jexc ~= 0) then
+							break
+						end
+						local l_x_d2: int64 = ji((jd2f(jd((do local jl_t17: float64 = jf((ji((do local jl_t16: int64 = jm_getX_1__hI(l_motionEvent, l_pointerIndex_d2) in (jl_t16 - jm_getLeft_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))) end)))) in (jl_t17 / jf(jm_getRatio_1__hD(l_scalableListener_d2, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) end)))))
+						if (jexc ~= 0) then
+							break
+						end
+						local l_y_d2: int64 = ji((jd2f(jd((do local jl_t19: float64 = jf((ji((do local jl_t18: int64 = jm_getY_1__hI(l_motionEvent, l_pointerIndex_d2) in (jl_t18 - jm_getTop_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))) end)))) in (jl_t19 / jf(jm_getRatio_1__hD(l_scalableListener_d2, jm_getRatio_0(GameInputMotionEventProcessorAPI5__uget_displayInfo(this))))) end)))))
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t20: int64 = jr_aget(GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray(this), l_pointerId_d2) local jv_t21: int64 = l_x_d2 local jv_t22: int64 = l_y_d2 local jv_t23: int64 = jm_getDeviceId_0(l_motionEvent) jm_processDraggedMotionEvent_4__hIIUI(jv_t20, jv_t21, jv_t22, jv_t23, 0) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t24: int64 = GameInputMotionEventProcessorAPI5__uget_logUtil(this) local jv_t25: int64 = jgetf_EXCEPTION(GameInputMotionEventProcessorAPI5__uget_commonStrings(this)) local jv_t26: int64 = this local jv_t27: int64 = jgetf_PROCESS(GameInputMotionEventProcessorAPI5__uget_commonStrings(this)) local jv_t28: int64 = l_e jm_put_4__hSOSU(jv_t24, jv_t25, jv_t26, jv_t27, jv_t28) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

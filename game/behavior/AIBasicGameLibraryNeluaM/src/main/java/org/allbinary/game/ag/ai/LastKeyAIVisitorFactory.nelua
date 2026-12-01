@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass LastKeyAIVisitorFactory extends Object
+global LastKeyAIVisitorFactory__sinit: int64 = 0
+global LastKeyAIVisitorFactory__sv_instance: int64 = 0
+function LastKeyAIVisitorFactory__sget_instance(): int64
+	LastKeyAIVisitorFactory__clinit()
+	return LastKeyAIVisitorFactory__sv_instance
+end
+function LastKeyAIVisitorFactory__sset_instance(v: int64): int64
+	LastKeyAIVisitorFactory__clinit()
+	LastKeyAIVisitorFactory__sv_instance = v
+	return v
+end
+function LastKeyAIVisitorFactory__clinit(): int64
+	if (LastKeyAIVisitorFactory__sinit ~= 0) then
+		return 0
+	end
+	LastKeyAIVisitorFactory__sinit = 1
+	Object__clinit()
+	LastKeyAIVisitorFactory__sv_instance = LastKeyAIVisitor__new_0()
+	return 0
+end
+function LastKeyAIVisitorFactory__initFields(this: int64): int64
+	return 0
+end
+function LastKeyAIVisitorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LastKeyAIVisitorFactory__initFields(this)
+end
+function LastKeyAIVisitorFactory__new_0(): int64
+	LastKeyAIVisitorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LastKeyAIVisitorFactory local jv_t1: int64 = jsize_LastKeyAIVisitorFactory in jnew(jv_t0, jv_t1) end)
+	LastKeyAIVisitorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LastKeyAIVisitorFactory__s_getInstance_0(): int64
+	LastKeyAIVisitorFactory__clinit()
+	return LastKeyAIVisitorFactory__sget_instance()
+end
+

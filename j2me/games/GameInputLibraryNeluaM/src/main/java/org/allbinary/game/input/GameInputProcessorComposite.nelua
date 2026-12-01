@@ -1,0 +1,69 @@
+-- jpackage org.allbinary.game.input
+-- jclass GameInputProcessorComposite extends PlayerGameInput
+-- jfield GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
+global GameInputProcessorComposite__sinit: int64 = 0
+function GameInputProcessorComposite__clinit(): int64
+	if (GameInputProcessorComposite__sinit ~= 0) then
+		return 0
+	end
+	GameInputProcessorComposite__sinit = 1
+	PlayerGameInput__clinit()
+	return 0
+end
+function GameInputProcessorComposite__initFields(this: int64): int64
+	GameInputProcessorComposite__uset_NAME_LABEL(this, jr_str(" GameInputProcessorInterface: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputProcessorComposite__init_2(this: int64, p_name: int64, p_gameInputProcessorInterface: int64): int64
+	local l_name: int64 = p_name
+	local l_gameInputProcessorInterface: int64 = p_gameInputProcessorInterface
+	do local jv_t0: int64 = this local jv_t1: int64 = BasicArrayListD__new_0() local jv_t2: int64 = BasicArrayListD__new_0() PlayerGameInput__init_3(jv_t0, jv_t1, jv_t2, (-1)) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputProcessorComposite__initFields(this)
+	GameInputProcessorComposite__uset_name(this, l_name)
+	GameInputProcessorComposite__uset_gameInputProcessorInterface(this, l_gameInputProcessorInterface)
+	return 0
+end
+function GameInputProcessorComposite__new_2(p_name: int64, p_gameInputProcessorInterface: int64): int64
+	GameInputProcessorComposite__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputProcessorComposite local jv_t1: int64 = jsize_GameInputProcessorComposite in jnew(jv_t0, jv_t1) end)
+	GameInputProcessorComposite__init_2(this, p_name, p_gameInputProcessorInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameInputProcessorComposite__m_update_0(this: int64): int64
+	while true do
+		local l_list: int64 = jm_getGameKeyEventList_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_onInput_1__hO(GameInputProcessorComposite__uget_gameInputProcessorInterface(this), l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = GameInputProcessorComposite__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(GameInputProcessorComposite__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_UPDATE(GameInputProcessorComposite__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputProcessorComposite__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = PlayerGameInput__m_toString_0(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = GameInputProcessorComposite__uget_NAME_LABEL(this) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = GameInputProcessorComposite__uget_name(this) in jm_append_1__hS(jv_t4, jv_t5) end))
+end
+

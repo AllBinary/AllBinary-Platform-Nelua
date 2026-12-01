@@ -1,0 +1,44 @@
+-- jpackage org.allbinary.animation
+-- jclass ColorLessVectorAnimation extends VectorAnimation
+global ColorLessVectorAnimation__sinit: int64 = 0
+function ColorLessVectorAnimation__clinit(): int64
+	if (ColorLessVectorAnimation__sinit ~= 0) then
+		return 0
+	end
+	ColorLessVectorAnimation__sinit = 1
+	VectorAnimation__clinit()
+	return 0
+end
+function ColorLessVectorAnimation__initFields(this: int64): int64
+	return 0
+end
+function ColorLessVectorAnimation__init_2(this: int64, p_currentPoints: int64, p_animationBehavior: int64): int64
+	local l_currentPoints: int64 = p_currentPoints
+	local l_animationBehavior: int64 = p_animationBehavior
+	VectorAnimation__init_3(this, l_currentPoints, jgetf_WHITE(BasicColorFactory__s_getInstance_0()), l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorLessVectorAnimation__initFields(this)
+	return 0
+end
+function ColorLessVectorAnimation__new_2(p_currentPoints: int64, p_animationBehavior: int64): int64
+	ColorLessVectorAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorLessVectorAnimation local jv_t1: int64 = jsize_ColorLessVectorAnimation in jnew(jv_t0, jv_t1) end)
+	ColorLessVectorAnimation__init_2(this, p_currentPoints, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorLessVectorAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_paintVectors_3__hOII(this, l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

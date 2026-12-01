@@ -1,0 +1,132 @@
+-- jpackage org.allbinary.servlet
+-- jclass ImageServlet extends HttpServlet
+-- jfield ImageServlet logUtil commonStrings
+global ImageServlet__sinit: int64 = 0
+function ImageServlet__clinit(): int64
+	if (ImageServlet__sinit ~= 0) then
+		return 0
+	end
+	ImageServlet__sinit = 1
+	HttpServlet__clinit()
+	return 0
+end
+function ImageServlet__initFields(this: int64): int64
+	ImageServlet__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageServlet__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageServlet__init_0(this: int64): int64
+	HttpServlet__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ImageServlet__initFields(this)
+end
+function ImageServlet__new_0(): int64
+	ImageServlet__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageServlet local jv_t1: int64 = jsize_ImageServlet in jnew(jv_t0, jv_t1) end)
+	ImageServlet__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageServlet__m_processRequest_2__pOO(this: int64, p_request: int64, p_response: int64): int64
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	local l_inputStream: int64 = 0
+	while true do
+		jm_init_1__hO(BlisketServletUtil__s_getInstance_0(), l_request)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_requestURI: int64 = jm_getRequestURI_0(l_request)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_file: int64 = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_requestURI))
+		if (jexc ~= 0) then
+			break
+		end
+		l_inputStream = jm_getFileLocal_1__hO(CloudStreamUtil__s_getInstance_0(), l_file)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_outputStream: int64 = ByteArrayOutputStream__new_1(8000)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_byteArray: int64 = (do local jv_t0: int64 = StreamUtil__s_getInstance_0() local jv_t1: int64 = l_inputStream local jv_t2: int64 = l_outputStream local jv_t3: int64 = jr_newArray(16384) in jm_getByteArray_3__hOOA(jv_t0, jv_t1, jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setContentType_1__hS(l_response, jr_str("image/jpeg;charset=utf-8"))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_write_1__hA(jm_getOutputStream_0(l_response), l_byteArray)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = ImageServlet__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(ImageServlet__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("processRequest()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	do
+		local jsave_N71279: int64 = jexc
+		jexc = 0
+		do local jv_t11: int64 = StreamUtil__s_getInstance_0() local jv_t12: int64 = jm_getOutputStream_0(l_response) jm_close_1__hU(jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream))) then
+			jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N71279
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageServlet__m_doGet_2__pOO(this: int64, p_request: int64, p_response: int64): int64
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	jm_processRequest_2__hOO(this, l_request, l_response)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageServlet__m_doPost_2__pOO(this: int64, p_request: int64, p_response: int64): int64
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	jm_processRequest_2__hOO(this, l_request, l_response)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageServlet__m_getServletInfo_0(this: int64): int64
+	return jr_str("Serves Up Image")
+end
+

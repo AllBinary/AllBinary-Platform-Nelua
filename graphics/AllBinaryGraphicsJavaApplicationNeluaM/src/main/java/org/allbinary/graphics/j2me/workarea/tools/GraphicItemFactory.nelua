@@ -1,0 +1,109 @@
+-- jpackage org.allbinary.graphics.j2me.workarea.tools
+-- jclass GraphicItemFactory extends Object
+-- jfield GraphicItemFactory graphicItems DEFAULT
+global GraphicItemFactory__sinit: int64 = 0
+global GraphicItemFactory__sv_instance: int64 = 0
+function GraphicItemFactory__sget_instance(): int64
+	GraphicItemFactory__clinit()
+	return GraphicItemFactory__sv_instance
+end
+function GraphicItemFactory__sset_instance(v: int64): int64
+	GraphicItemFactory__clinit()
+	GraphicItemFactory__sv_instance = v
+	return v
+end
+function GraphicItemFactory__clinit(): int64
+	if (GraphicItemFactory__sinit ~= 0) then
+		return 0
+	end
+	GraphicItemFactory__sinit = 1
+	Object__clinit()
+	GraphicItemFactory__sv_instance = GraphicItemFactory__new_0()
+	return 0
+end
+function GraphicItemFactory__initFields(this: int64): int64
+	GraphicItemFactory__uset_DEFAULT(this, SelectionToolFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GraphicItemFactory__s_getInstance_0(): int64
+	GraphicItemFactory__clinit()
+	return GraphicItemFactory__sget_instance()
+end
+function GraphicItemFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicItemFactory__initFields(this)
+	GraphicItemFactory__uset_graphicItems(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GraphicItemFactory__uget_graphicItems(this) local jv_t1: int64 = LinesGraphicItem__s_getStaticName_0() local jv_t2: int64 = LinesGraphicItemFactory__new_0() jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GraphicItemFactory__new_0(): int64
+	GraphicItemFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GraphicItemFactory local jv_t1: int64 = jsize_GraphicItemFactory in jnew(jv_t0, jv_t1) end)
+	GraphicItemFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GraphicItemFactory__m_getInstance_1__pS(this: int64, p_itemName: int64): int64
+	local l_itemName: int64 = p_itemName
+	local l_graphicsItemInterfaceFactoryInterface: int64 = jm_get_1__hS(GraphicItemFactory__uget_graphicItems(this), l_itemName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_graphicsItemInterfaceFactoryInterface == 0) then
+		l_graphicsItemInterfaceFactoryInterface = GraphicItemFactory__uget_DEFAULT(this)
+	end
+	return l_graphicsItemInterfaceFactoryInterface
+end
+function GraphicItemFactory__m_getInstance_1__pO(this: int64, p_graphicItemNodeList: int64): int64
+	local l_graphicItemNodeList: int64 = p_graphicItemNodeList
+	local l_numberOfItems: int64 = jm_size_0(l_graphicItemNodeList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphicItemHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(LOGGING__s_contains_1__hU(LOGGING__sget_MENUEVENT())) then
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69971: boolean = true
+		while true do
+			if (not jfirst_N69971) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69971 = false
+			if (not (l_index < l_numberOfItems)) then
+				break
+			end
+			local l_graphicItem: int64 = GraphicItemBuilder__s_getInstance_1__hO(jm_get_1__hI(l_graphicItemNodeList, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_put_2__hUO(l_graphicItemHashMap, jm_getTreeNode_0(l_graphicItem), l_graphicItem)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_graphicItemHashMap
+end
+

@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.graphics.canvas.transition.progress
+-- jclass TitleProgressBarSetProgressRunnable extends ProgressRunnable
+-- jfield TitleProgressBarSetProgressRunnable logUtil
+global TitleProgressBarSetProgressRunnable__sinit: int64 = 0
+function TitleProgressBarSetProgressRunnable__clinit(): int64
+	if (TitleProgressBarSetProgressRunnable__sinit ~= 0) then
+		return 0
+	end
+	TitleProgressBarSetProgressRunnable__sinit = 1
+	ProgressRunnable__clinit()
+	return 0
+end
+function TitleProgressBarSetProgressRunnable__initFields(this: int64): int64
+	TitleProgressBarSetProgressRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleProgressBarSetProgressRunnable__init_2(this: int64, p_midletActivity: int64, p_progressCanvas: int64): int64
+	local l_midletActivity: int64 = p_midletActivity
+	local l_progressCanvas: int64 = p_progressCanvas
+	ProgressRunnable__init_2(this, l_midletActivity, l_progressCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleProgressBarSetProgressRunnable__initFields(this)
+	return 0
+end
+function TitleProgressBarSetProgressRunnable__new_2(p_midletActivity: int64, p_progressCanvas: int64): int64
+	TitleProgressBarSetProgressRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TitleProgressBarSetProgressRunnable local jv_t1: int64 = jsize_TitleProgressBarSetProgressRunnable in jnew(jv_t0, jv_t1) end)
+	TitleProgressBarSetProgressRunnable__init_2(this, p_midletActivity, p_progressCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TitleProgressBarSetProgressRunnable__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = TitleProgressBarSetProgressRunnable__uget_midletActivity(this) local jv_t1: int64 = jr_d2i(jm_getValue_0(TitleProgressBarSetProgressRunnable__uget_progressCanvas(this))) local jv_t2: int64 = jm_getText_0(TitleProgressBarSetProgressRunnable__uget_progressCanvas(this)) jm_onSetProgress_2__hIS(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = TitleProgressBarSetProgressRunnable__uget_logUtil(this) local jv_t4: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t5: int64 = this local jv_t6: int64 = jgetf_RUN(l_commonStrings) local jv_t7: int64 = l_e jm_put_4__hSOSU(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

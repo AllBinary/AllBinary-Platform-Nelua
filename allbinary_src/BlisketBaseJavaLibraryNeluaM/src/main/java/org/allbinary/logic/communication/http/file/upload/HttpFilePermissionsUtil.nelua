@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.logic.communication.http.file.upload
+-- jclass HttpFilePermissionsUtil extends Object
+global HttpFilePermissionsUtil__sinit: int64 = 0
+global HttpFilePermissionsUtil__sv_instance: int64 = 0
+function HttpFilePermissionsUtil__sget_instance(): int64
+	HttpFilePermissionsUtil__clinit()
+	return HttpFilePermissionsUtil__sv_instance
+end
+function HttpFilePermissionsUtil__sset_instance(v: int64): int64
+	HttpFilePermissionsUtil__clinit()
+	HttpFilePermissionsUtil__sv_instance = v
+	return v
+end
+function HttpFilePermissionsUtil__clinit(): int64
+	if (HttpFilePermissionsUtil__sinit ~= 0) then
+		return 0
+	end
+	HttpFilePermissionsUtil__sinit = 1
+	Object__clinit()
+	HttpFilePermissionsUtil__sv_instance = HttpFilePermissionsUtil__new_0()
+	return 0
+end
+function HttpFilePermissionsUtil__initFields(this: int64): int64
+	return 0
+end
+function HttpFilePermissionsUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HttpFilePermissionsUtil__initFields(this)
+end
+function HttpFilePermissionsUtil__new_0(): int64
+	HttpFilePermissionsUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HttpFilePermissionsUtil local jv_t1: int64 = jsize_HttpFilePermissionsUtil in jnew(jv_t0, jv_t1) end)
+	HttpFilePermissionsUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HttpFilePermissionsUtil__s_getInstance_0(): int64
+	HttpFilePermissionsUtil__clinit()
+	return HttpFilePermissionsUtil__sget_instance()
+end
+function HttpFilePermissionsUtil__m_create_1__pO(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	local l_file: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isFile_0(l_file))) then
+		jm_createNewFile_0(l_file)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

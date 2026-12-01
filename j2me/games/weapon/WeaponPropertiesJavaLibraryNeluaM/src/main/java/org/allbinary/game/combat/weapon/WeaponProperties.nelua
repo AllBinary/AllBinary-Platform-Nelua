@@ -1,0 +1,239 @@
+-- jpackage org.allbinary.game.combat.weapon
+-- jclass WeaponProperties extends SimpleWeaponProperties
+-- jfield WeaponProperties reloadTime targetingTime speed MAX ZERO
+global WeaponProperties__sinit: int64 = 0
+global WeaponProperties__sv_NULL_WEAPON_PROPERTIES: int64 = 0
+function WeaponProperties__sget_NULL_WEAPON_PROPERTIES(): int64
+	WeaponProperties__clinit()
+	return WeaponProperties__sv_NULL_WEAPON_PROPERTIES
+end
+function WeaponProperties__sset_NULL_WEAPON_PROPERTIES(v: int64): int64
+	WeaponProperties__clinit()
+	WeaponProperties__sv_NULL_WEAPON_PROPERTIES = v
+	return v
+end
+global WeaponProperties__sv_messageSent: int64 = 0
+function WeaponProperties__sget_messageSent(): int64
+	WeaponProperties__clinit()
+	return WeaponProperties__sv_messageSent
+end
+function WeaponProperties__sset_messageSent(v: int64): int64
+	WeaponProperties__clinit()
+	WeaponProperties__sv_messageSent = v
+	return v
+end
+global WeaponProperties__sv_DAMAGE: int64 = 0
+function WeaponProperties__sget_DAMAGE(): int64
+	WeaponProperties__clinit()
+	return WeaponProperties__sv_DAMAGE
+end
+function WeaponProperties__sset_DAMAGE(v: int64): int64
+	WeaponProperties__clinit()
+	WeaponProperties__sv_DAMAGE = v
+	return v
+end
+global WeaponProperties__sv_RANGE: int64 = 0
+function WeaponProperties__sget_RANGE(): int64
+	WeaponProperties__clinit()
+	return WeaponProperties__sv_RANGE
+end
+function WeaponProperties__sset_RANGE(v: int64): int64
+	WeaponProperties__clinit()
+	WeaponProperties__sv_RANGE = v
+	return v
+end
+global WeaponProperties__sv_RELOAD: int64 = 0
+function WeaponProperties__sget_RELOAD(): int64
+	WeaponProperties__clinit()
+	return WeaponProperties__sv_RELOAD
+end
+function WeaponProperties__sset_RELOAD(v: int64): int64
+	WeaponProperties__clinit()
+	WeaponProperties__sv_RELOAD = v
+	return v
+end
+function WeaponProperties__clinit(): int64
+	if (WeaponProperties__sinit ~= 0) then
+		return 0
+	end
+	WeaponProperties__sinit = 1
+	SimpleWeaponProperties__clinit()
+	WeaponProperties__sv_NULL_WEAPON_PROPERTIES = WeaponProperties__new_5(0, 0, 0, 0, jr_i16(0))
+	WeaponProperties__sv_messageSent = 0
+	WeaponProperties__sv_DAMAGE = jr_str("Damage: ")
+	WeaponProperties__sv_RANGE = jr_str("Range: ")
+	WeaponProperties__sv_RELOAD = jr_str("Reload: ")
+	return 0
+end
+function WeaponProperties__initFields(this: int64): int64
+	WeaponProperties__uset_speed(this, BasicDecimal__sget_ZERO_BIGDECIMAL())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WeaponProperties__uset_MAX(this, 10240)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WeaponProperties__uset_ZERO(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WeaponProperties__init_5(this: int64, p_reloadTime: int64, p_targetingTime: int64, p_speed: int64, p_damage: int64, p_dissipation: int64): int64
+	local l_reloadTime: int64 = p_reloadTime
+	local l_targetingTime: int64 = p_targetingTime
+	local l_speed: int64 = p_speed
+	local l_damage: int64 = p_damage
+	local l_dissipation: int64 = p_dissipation
+	SimpleWeaponProperties__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WeaponProperties__initFields(this)
+	if (((l_speed < WeaponProperties__uget_MAX(this)) and (l_speed ~= 0)) and jt(jnot(WeaponProperties__sget_messageSent()))) then
+		local l_MESSAGE: int64 = jr_str("Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: ")
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(StringMaker__new_0(), l_MESSAGE), l_speed)) local jv_t1: int64 = this local jv_t2: int64 = jgetf_CONSTRUCTOR(l_commonStrings) PreLogUtil__s_put_3__hSOS(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		WeaponProperties__sset_messageSent(1)
+	end
+	jm_setReloadTime_1__hL(this, l_reloadTime)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTargetingTime_1__hL(this, l_targetingTime)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setDamage_1__hI(this, l_damage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setDissipation_1__hI(this, l_dissipation)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSpeed_1__hO(this, BasicDecimal__new_1(l_speed))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_dissipation ~= WeaponProperties__uget_ZERO(this)) then
+		local l_unscaledDamage: int64 = jlmul(jm_getUnscaled_0(WeaponProperties__uget_speed(this)), l_damage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_scaledDissipation: int64 = ji((l_dissipation * jm_getScaledFactorValue_0(WeaponProperties__uget_speed(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_value: int64 = (jldiv(l_unscaledDamage, l_scaledDissipation))
+		jm_setRange_1__hI(this, jidiv(ji((jlmul(l_value, 9))), 10))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function WeaponProperties__new_5(p_reloadTime: int64, p_targetingTime: int64, p_speed: int64, p_damage: int64, p_dissipation: int64): int64
+	WeaponProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WeaponProperties local jv_t1: int64 = jsize_WeaponProperties in jnew(jv_t0, jv_t1) end)
+	WeaponProperties__init_5(this, p_reloadTime, p_targetingTime, p_speed, p_damage, p_dissipation)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WeaponProperties__m_setReloadTime_1__pL(this: int64, p_reloadTime: int64): int64
+	local l_reloadTime: int64 = p_reloadTime
+	WeaponProperties__uset_reloadTime(this, l_reloadTime)
+	return 0
+end
+function WeaponProperties__m_getReloadTime_0(this: int64): int64
+	return WeaponProperties__uget_reloadTime(this)
+end
+function WeaponProperties__m_setTargetingTime_1__pL(this: int64, p_targetingTime: int64): int64
+	local l_targetingTime: int64 = p_targetingTime
+	WeaponProperties__uset_targetingTime(this, l_targetingTime)
+	return 0
+end
+function WeaponProperties__m_getTargetingTime_0(this: int64): int64
+	return WeaponProperties__uget_targetingTime(this)
+end
+function WeaponProperties__m_getSpeed_0(this: int64): int64
+	return WeaponProperties__uget_speed(this)
+end
+function WeaponProperties__m_setSpeed_1__pO(this: int64, p_speed: int64): int64
+	local l_speed: int64 = p_speed
+	WeaponProperties__uset_speed(this, l_speed)
+	return 0
+end
+function WeaponProperties__m_getDamageI_1__pI(this: int64, p_range: int64): int64
+	local l_range: int64 = p_range
+	return ji((do local jl_t2: int64 = jm_getDamage_0(this) in (jl_t2 - (do local jv_t0: int64 = (ji((jm_getDissipation_0(this) * l_range))) local jv_t1: int64 = jm_getScaled_0(WeaponProperties__uget_speed(this)) in jidiv(jv_t0, jv_t1) end)) end))
+end
+function WeaponProperties__m_toStringArray_0(this: int64): int64
+	local l_index: int64 = 0
+	local l_stringArray: int64 = jr_newArray(3)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = l_stringArray local jv_t3: int64 = jr_postinc(&l_index) local jv_t4: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_DAMAGE()) local jv_t1: int64 = jm_getDamage_0(this) in jm_appendint_1__hI(jv_t0, jv_t1) end)) jr_aset(jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = l_stringArray local jv_t8: int64 = jr_postinc(&l_index) local jv_t9: int64 = jm_toString_0((do local jv_t5: int64 = jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RANGE()) local jv_t6: int64 = jm_getRange_0(this) in jm_appendint_1__hI(jv_t5, jv_t6) end)) jr_aset(jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_stringArray local jv_t13: int64 = jr_postinc(&l_index) local jv_t14: int64 = jm_toString_0((do local jv_t10: int64 = jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RELOAD()) local jv_t11: int64 = jm_getReloadTime_0(this) in jm_appendlong_1__hL(jv_t10, jv_t11) end)) jr_aset(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_stringArray
+end
+function WeaponProperties__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_DAMAGE()) local jv_t1: int64 = jm_getDamage_0(this) jm_appendint_1__hI(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RANGE()) local jv_t3: int64 = jm_getRange_0(this) jm_appendint_1__hI(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = jm_append_1__hS(l_stringBuffer, WeaponProperties__sget_RELOAD()) local jv_t5: int64 = jm_getReloadTime_0(this) jm_appendlong_1__hL(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

@@ -1,0 +1,67 @@
+-- jpackage org.allbinary.media.image.comparison.motion
+-- jclass MotionRectangles extends Object
+-- jfield MotionRectangles name rectangleVector imageComparisonResult MAX_PIXEL_DISTANCE_THRESHOLD
+global MotionRectangles__sinit: int64 = 0
+function MotionRectangles__clinit(): int64
+	if (MotionRectangles__sinit ~= 0) then
+		return 0
+	end
+	MotionRectangles__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MotionRectangles__initFields(this: int64): int64
+	MotionRectangles__uset_MAX_PIXEL_DISTANCE_THRESHOLD(this, 2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionRectangles__init_2(this: int64, p_name: int64, p_imageComparisonResult: int64): int64
+	local l_name: int64 = p_name
+	local l_imageComparisonResult: int64 = p_imageComparisonResult
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionRectangles__initFields(this)
+	MotionRectangles__uset_name(this, l_name)
+	jm_setImageComparisonResult_1__hO(this, l_imageComparisonResult)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVector_1__hO(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionRectangles__new_2(p_name: int64, p_imageComparisonResult: int64): int64
+	MotionRectangles__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionRectangles local jv_t1: int64 = jsize_MotionRectangles in jnew(jv_t0, jv_t1) end)
+	MotionRectangles__init_2(this, p_name, p_imageComparisonResult)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MotionRectangles__m_getVector_0(this: int64): int64
+	return MotionRectangles__uget_rectangleVector(this)
+end
+function MotionRectangles__m_setVector_1__pO(this: int64, p_rectangleVector: int64): int64
+	local l_rectangleVector: int64 = p_rectangleVector
+	MotionRectangles__uset_rectangleVector(this, l_rectangleVector)
+	return 0
+end
+function MotionRectangles__m_getName_0(this: int64): int64
+	return MotionRectangles__uget_name(this)
+end
+function MotionRectangles__m_getImageComparisonResult_0(this: int64): int64
+	return MotionRectangles__uget_imageComparisonResult(this)
+end
+function MotionRectangles__m_setImageComparisonResult_1__pO(this: int64, p_imageComparisonResult: int64): int64
+	local l_imageComparisonResult: int64 = p_imageComparisonResult
+	MotionRectangles__uset_imageComparisonResult(this, l_imageComparisonResult)
+	return 0
+end
+

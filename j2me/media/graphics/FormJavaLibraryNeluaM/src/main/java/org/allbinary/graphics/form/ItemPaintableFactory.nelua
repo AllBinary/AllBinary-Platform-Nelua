@@ -1,0 +1,50 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass ItemPaintableFactory extends ItemPaintable
+global ItemPaintableFactory__sinit: int64 = 0
+global ItemPaintableFactory__sv_instance: int64 = 0
+function ItemPaintableFactory__sget_instance(): int64
+	ItemPaintableFactory__clinit()
+	return ItemPaintableFactory__sv_instance
+end
+function ItemPaintableFactory__sset_instance(v: int64): int64
+	ItemPaintableFactory__clinit()
+	ItemPaintableFactory__sv_instance = v
+	return v
+end
+function ItemPaintableFactory__clinit(): int64
+	if (ItemPaintableFactory__sinit ~= 0) then
+		return 0
+	end
+	ItemPaintableFactory__sinit = 1
+	ItemPaintable__clinit()
+	ItemPaintableFactory__sv_instance = ItemPaintableFactory__new_0()
+	return 0
+end
+function ItemPaintableFactory__initFields(this: int64): int64
+	return 0
+end
+function ItemPaintableFactory__init_0(this: int64): int64
+	ItemPaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ItemPaintableFactory__initFields(this)
+end
+function ItemPaintableFactory__new_0(): int64
+	ItemPaintableFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ItemPaintableFactory local jv_t1: int64 = jsize_ItemPaintableFactory in jnew(jv_t0, jv_t1) end)
+	ItemPaintableFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ItemPaintableFactory__s_getInstance_0(): int64
+	ItemPaintableFactory__clinit()
+	return ItemPaintableFactory__sget_instance()
+end
+function ItemPaintableFactory__m_getInstanceItemPaintable_1__pO(this: int64, p_paintableForm: int64): int64
+	local l_paintableForm: int64 = p_paintableForm
+	return ItemPaintableFactory__sget_instance()
+end
+

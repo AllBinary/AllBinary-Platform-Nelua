@@ -1,0 +1,90 @@
+-- jpackage org.allbinary.graphics.draw
+-- jclass CanvasDrawLineString extends Object implements UpdateMyFontInterface
+-- jfield CanvasDrawLineString drawStringUtil myFontProcessor x y fontHeight
+global CanvasDrawLineString__sinit: int64 = 0
+global CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING: int64 = 0
+function CanvasDrawLineString__sget_NULL_CANVAS_DRAW_LINE_STRING(): int64
+	CanvasDrawLineString__clinit()
+	return CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING
+end
+function CanvasDrawLineString__sset_NULL_CANVAS_DRAW_LINE_STRING(v: int64): int64
+	CanvasDrawLineString__clinit()
+	CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = v
+	return v
+end
+function CanvasDrawLineString__clinit(): int64
+	if (CanvasDrawLineString__sinit ~= 0) then
+		return 0
+	end
+	CanvasDrawLineString__sinit = 1
+	Object__clinit()
+	CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING = CanvasDrawLineString__new_2(0, 0)
+	return 0
+end
+function CanvasDrawLineString__initFields(this: int64): int64
+	CanvasDrawLineString__uset_drawStringUtil(this, DrawStringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDrawLineString__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDrawLineString__uset_fontHeight(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasDrawLineString__init_2(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDrawLineString__initFields(this)
+	CanvasDrawLineString__uset_x(this, l_x)
+	CanvasDrawLineString__uset_y(this, l_y)
+	return 0
+end
+function CanvasDrawLineString__new_2(p_x: int64, p_y: int64): int64
+	CanvasDrawLineString__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CanvasDrawLineString local jv_t1: int64 = jsize_CanvasDrawLineString in jnew(jv_t0, jv_t1) end)
+	CanvasDrawLineString__init_2(this, p_x, p_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CanvasDrawLineString__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDrawLineString__uset_fontHeight(this, jm_getHeight_0(l_font))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDrawLineString__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasDrawLineString__m_paint_3__pOSI(this: int64, p_graphics: int64, p_string: int64, p_line: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_string: int64 = p_string
+	local l_line: int64 = p_line
+	jm_process_1__hO(CanvasDrawLineString__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = CanvasDrawLineString__uget_drawStringUtil(this) local jv_t2: int64 = l_graphics local jv_t3: int64 = l_string local jv_t4: int64 = jm_length_0(l_string) local jv_t5: int64 = CanvasDrawLineString__uget_x(this) local jv_t6: int64 = ji((do local jl_t0: int64 = CanvasDrawLineString__uget_y(this) in (jl_t0 + (ji((l_line * CanvasDrawLineString__uget_fontHeight(this))))) end)) jm_drawCenterString_6__hOSIIII(jv_t1, jv_t2, jv_t3, 0, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

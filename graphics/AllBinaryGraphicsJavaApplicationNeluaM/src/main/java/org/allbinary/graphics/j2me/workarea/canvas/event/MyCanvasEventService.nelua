@@ -1,0 +1,201 @@
+-- jpackage org.allbinary.graphics.j2me.workarea.canvas.event
+-- jclass MyCanvasEventService extends Object
+global MyCanvasEventService__sinit: int64 = 0
+global MyCanvasEventService__sv_listenerList: int64 = 0
+function MyCanvasEventService__sget_listenerList(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_listenerList
+end
+function MyCanvasEventService__sset_listenerList(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_listenerList = v
+	return v
+end
+global MyCanvasEventService__sv_DELETE: int64 = 0
+function MyCanvasEventService__sget_DELETE(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_DELETE
+end
+function MyCanvasEventService__sset_DELETE(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_DELETE = v
+	return v
+end
+global MyCanvasEventService__sv_DUPLICATE: int64 = 0
+function MyCanvasEventService__sget_DUPLICATE(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_DUPLICATE
+end
+function MyCanvasEventService__sset_DUPLICATE(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_DUPLICATE = v
+	return v
+end
+global MyCanvasEventService__sv_SELECT: int64 = 0
+function MyCanvasEventService__sget_SELECT(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_SELECT
+end
+function MyCanvasEventService__sset_SELECT(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_SELECT = v
+	return v
+end
+global MyCanvasEventService__sv_ROTATE: int64 = 0
+function MyCanvasEventService__sget_ROTATE(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_ROTATE
+end
+function MyCanvasEventService__sset_ROTATE(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_ROTATE = v
+	return v
+end
+global MyCanvasEventService__sv_EXPLODE: int64 = 0
+function MyCanvasEventService__sget_EXPLODE(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_EXPLODE
+end
+function MyCanvasEventService__sset_EXPLODE(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_EXPLODE = v
+	return v
+end
+global MyCanvasEventService__sv_AUTOEXPLODE: int64 = 0
+function MyCanvasEventService__sget_AUTOEXPLODE(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_AUTOEXPLODE
+end
+function MyCanvasEventService__sset_AUTOEXPLODE(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_AUTOEXPLODE = v
+	return v
+end
+global MyCanvasEventService__sv_CENTER: int64 = 0
+function MyCanvasEventService__sget_CENTER(): int64
+	MyCanvasEventService__clinit()
+	return MyCanvasEventService__sv_CENTER
+end
+function MyCanvasEventService__sset_CENTER(v: int64): int64
+	MyCanvasEventService__clinit()
+	MyCanvasEventService__sv_CENTER = v
+	return v
+end
+function MyCanvasEventService__clinit(): int64
+	if (MyCanvasEventService__sinit ~= 0) then
+		return 0
+	end
+	MyCanvasEventService__sinit = 1
+	Object__clinit()
+	MyCanvasEventService__sv_listenerList = EventListenerList__new_0()
+	MyCanvasEventService__sv_DELETE = jr_str("delete")
+	MyCanvasEventService__sv_DUPLICATE = jr_str("duplicate")
+	MyCanvasEventService__sv_SELECT = jr_str("select")
+	MyCanvasEventService__sv_ROTATE = jr_str("rotate")
+	MyCanvasEventService__sv_EXPLODE = jr_str("explode")
+	MyCanvasEventService__sv_AUTOEXPLODE = jr_str("autoExplode")
+	MyCanvasEventService__sv_CENTER = jr_str("center")
+	return 0
+end
+function MyCanvasEventService__initFields(this: int64): int64
+	return 0
+end
+function MyCanvasEventService__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MyCanvasEventService__initFields(this)
+	return 0
+end
+function MyCanvasEventService__new_0(): int64
+	MyCanvasEventService__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MyCanvasEventService local jv_t1: int64 = jsize_MyCanvasEventService in jnew(jv_t0, jv_t1) end)
+	MyCanvasEventService__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MyCanvasEventService__s_addListener_1__pO(p_listener: int64): int64
+	MyCanvasEventService__clinit()
+	local l_listener: int64 = p_listener
+	do local jv_t0: int64 = MyCanvasEventService__sget_listenerList() local jv_t1: int64 = jr_classNameOf(l_listener) local jv_t2: int64 = l_listener jm_add_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyCanvasEventService__s_removeListener_1__pO(p_listener: int64): int64
+	MyCanvasEventService__clinit()
+	local l_listener: int64 = p_listener
+	do local jv_t0: int64 = MyCanvasEventService__sget_listenerList() local jv_t1: int64 = jr_classNameOf(l_listener) local jv_t2: int64 = l_listener jm_remove_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyCanvasEventService__s_fire_1__pO(p_evt: int64): int64
+	MyCanvasEventService__clinit()
+	local l_evt: int64 = p_evt
+	local l_listeners: int64 = jm_getListenerList_0(MyCanvasEventService__uget_listenerList(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_i: int64 = 0
+		local jfirst_N67262: boolean = true
+		while true do
+			if (not jfirst_N67262) then
+				l_i = ji((l_i + 2))
+			end
+			jfirst_N67262 = false
+			if (not (l_i < jr_alen(l_listeners))) then
+				break
+			end
+			if (do local jl_t0: int64 = jr_aget(l_listeners, l_i) in (jl_t0 == jr_classNameOf(jr_aget(l_listeners, ji((l_i + 1))))) end) then
+				if ((do local jv_t1: int64 = jm_getCommand_0(l_evt) local jv_t2: int64 = MyCanvasEventService__sget_DELETE() in jm_compareTo_1__hS(jv_t1, jv_t2) end) == 0) then
+					jm_delete_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t3: int64 = jm_getCommand_0(l_evt) local jv_t4: int64 = MyCanvasEventService__sget_DUPLICATE() in jm_compareTo_1__hS(jv_t3, jv_t4) end) == 0) then
+					jm_duplicate_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t5: int64 = jm_getCommand_0(l_evt) local jv_t6: int64 = MyCanvasEventService__sget_SELECT() in jm_compareTo_1__hS(jv_t5, jv_t6) end) == 0) then
+					jm_select_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t7: int64 = jm_getCommand_0(l_evt) local jv_t8: int64 = MyCanvasEventService__sget_ROTATE() in jm_compareTo_1__hS(jv_t7, jv_t8) end) == 0) then
+					jm_rotate_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t9: int64 = jm_getCommand_0(l_evt) local jv_t10: int64 = MyCanvasEventService__sget_EXPLODE() in jm_compareTo_1__hS(jv_t9, jv_t10) end) == 0) then
+					jm_explode_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t11: int64 = jm_getCommand_0(l_evt) local jv_t12: int64 = MyCanvasEventService__sget_AUTOEXPLODE() in jm_compareTo_1__hS(jv_t11, jv_t12) end) == 0) then
+					jm_autoExplode_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t13: int64 = jm_getCommand_0(l_evt) local jv_t14: int64 = MyCanvasEventService__sget_CENTER() in jm_compareTo_1__hS(jv_t13, jv_t14) end) == 0) then
+					jm_center_1__hO((jr_aget(l_listeners, ji((l_i + 1)))), l_evt)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

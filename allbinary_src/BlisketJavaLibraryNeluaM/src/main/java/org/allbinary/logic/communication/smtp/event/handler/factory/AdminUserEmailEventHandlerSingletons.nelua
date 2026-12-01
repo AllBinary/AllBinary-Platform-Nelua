@@ -1,0 +1,110 @@
+-- jpackage org.allbinary.logic.communication.smtp.event.handler.factory
+-- jclass AdminUserEmailEventHandlerSingletons extends Object
+-- jfield AdminUserEmailEventHandlerSingletons logUtil commonStrings userEmailEventHandlerHashMap
+global AdminUserEmailEventHandlerSingletons__sinit: int64 = 0
+global AdminUserEmailEventHandlerSingletons__sv_instance: int64 = 0
+function AdminUserEmailEventHandlerSingletons__sget_instance(): int64
+	AdminUserEmailEventHandlerSingletons__clinit()
+	return AdminUserEmailEventHandlerSingletons__sv_instance
+end
+function AdminUserEmailEventHandlerSingletons__sset_instance(v: int64): int64
+	AdminUserEmailEventHandlerSingletons__clinit()
+	AdminUserEmailEventHandlerSingletons__sv_instance = v
+	return v
+end
+function AdminUserEmailEventHandlerSingletons__clinit(): int64
+	if (AdminUserEmailEventHandlerSingletons__sinit ~= 0) then
+		return 0
+	end
+	AdminUserEmailEventHandlerSingletons__sinit = 1
+	Object__clinit()
+	AdminUserEmailEventHandlerSingletons__sv_instance = AdminUserEmailEventHandlerSingletons__new_0()
+	return 0
+end
+function AdminUserEmailEventHandlerSingletons__initFields(this: int64): int64
+	AdminUserEmailEventHandlerSingletons__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminUserEmailEventHandlerSingletons__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminUserEmailEventHandlerSingletons__uset_userEmailEventHandlerHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminUserEmailEventHandlerSingletons__s_getInstance_0(): int64
+	AdminUserEmailEventHandlerSingletons__clinit()
+	return AdminUserEmailEventHandlerSingletons__sget_instance()
+end
+function AdminUserEmailEventHandlerSingletons__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminUserEmailEventHandlerSingletons__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = AdminUserEmailEventHandlerSingletons__uget_logUtil(this) local jv_t3: int64 = jgetf_START(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AdminUserEmailEventHandlerSingletons__new_0(): int64
+	AdminUserEmailEventHandlerSingletons__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdminUserEmailEventHandlerSingletons local jv_t1: int64 = jsize_AdminUserEmailEventHandlerSingletons in jnew(jv_t0, jv_t1) end)
+	AdminUserEmailEventHandlerSingletons__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdminUserEmailEventHandlerSingletons__m_getInstance_2__pOO(this: int64, p_abeClientInformation: int64, p_userEmailEventNameData: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_userEmailEventNameData: int64 = p_userEmailEventNameData
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = AdminUserEmailEventHandlerSingletons__uget_logUtil(this) local jv_t3: int64 = jgetf_START(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_userEmailEventHandler: int64 = jm_get_1__hO(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this), l_userEmailEventNameData)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_userEmailEventHandler == 0) then
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = AdminUserEmailEventHandlerSingletons__uget_logUtil(this) local jv_t9: int64 = jr_str("Creating New Named UserEmailEventHandler") local jv_t10: int64 = this local jv_t11: int64 = jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		local l_userVector: int64 = jm_getAdministrators_0(UserEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_newUserEmailEventHandler: int64 = jm_getEventHandler_3__hOOO(EmailEventHandlerUtil__s_getInstance_0(), l_abeClientInformation, l_userEmailEventNameData, l_userVector)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_put_2__hOO(AdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap(this), l_userEmailEventNameData, l_newUserEmailEventHandler)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_newUserEmailEventHandler
+	else
+		if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+			do local jv_t14: int64 = AdminUserEmailEventHandlerSingletons__uget_logUtil(this) local jv_t15: int64 = jr_str("Returning existing UserEmailEventHandler") local jv_t16: int64 = this local jv_t17: int64 = jgetf_GET_INSTANCE(AdminUserEmailEventHandlerSingletons__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_userEmailEventHandler
+	end
+	return 0
+end
+

@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory extends TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory
+global TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit: int64 = 0
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__clinit(): int64
+	if (TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__sinit = 1
+	TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__clinit()
+	return 0
+end
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0(this: int64): int64
+	TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__init_1(this, jr_str("OpenGL TouchButton Animations"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__initFields(this)
+	return 0
+end
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__new_0(): int64
+	TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory local jv_t1: int64 = jsize_TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_init_1__pI(this: int64, p_level: int64): int64
+	local l_level: int64 = p_level
+	TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory__m_initImageCache_2__hUI(this, OpenGLImageCacheFactory__s_getInstance_0(), l_level)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonResourceOpenGLESAnimationInterfaceFactoryInterfaceFactory__m_isFeature_0(this: int64): int64
+	if jt((do local jv_t0: int64 = Features__s_getInstance_0() local jv_t1: int64 = jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()) in jm_isDefault_1__hU(jv_t0, jv_t1) end)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+

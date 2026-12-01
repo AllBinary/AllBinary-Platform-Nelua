@@ -1,0 +1,31 @@
+-- jpackage org.allbinary.util
+-- jclass ABPriorityQueue extends PriorityQueue
+global ABPriorityQueue__sinit: int64 = 0
+function ABPriorityQueue__clinit(): int64
+	if (ABPriorityQueue__sinit ~= 0) then
+		return 0
+	end
+	ABPriorityQueue__sinit = 1
+	PriorityQueue__clinit()
+	return 0
+end
+function ABPriorityQueue__initFields(this: int64): int64
+	return 0
+end
+function ABPriorityQueue__init_0(this: int64): int64
+	PriorityQueue__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ABPriorityQueue__initFields(this)
+end
+function ABPriorityQueue__new_0(): int64
+	ABPriorityQueue__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ABPriorityQueue local jv_t1: int64 = jsize_ABPriorityQueue in jnew(jv_t0, jv_t1) end)
+	ABPriorityQueue__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

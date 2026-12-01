@@ -1,0 +1,89 @@
+-- jpackage org.allbinary.game.combat.destroy.event
+-- jclass DestroyedEvent extends AllBinaryEventObject
+-- jfield DestroyedEvent allBinaryGameCanvas allBinaryLayerInterface
+global DestroyedEvent__sinit: int64 = 0
+function DestroyedEvent__clinit(): int64
+	if (DestroyedEvent__sinit ~= 0) then
+		return 0
+	end
+	DestroyedEvent__sinit = 1
+	AllBinaryEventObject__clinit()
+	return 0
+end
+function DestroyedEvent__initFields(this: int64): int64
+	DestroyedEvent__uset_allBinaryGameCanvas(this, NullGameCanvas__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DestroyedEvent__uset_allBinaryLayerInterface(this, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DestroyedEvent__init_1(this: int64, p_combatGameCanvas: int64): int64
+	local l_combatGameCanvas: int64 = p_combatGameCanvas
+	AllBinaryEventObject__init_1(this, DestroyedEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DestroyedEvent__initFields(this)
+	jm_setAllBinaryGameCanvas_1__hO(this, l_combatGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DestroyedEvent__new_1(p_combatGameCanvas: int64): int64
+	DestroyedEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DestroyedEvent local jv_t1: int64 = jsize_DestroyedEvent in jnew(jv_t0, jv_t1) end)
+	DestroyedEvent__init_1(this, p_combatGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DestroyedEvent__m_getAllBinaryGameCanvas_0(this: int64): int64
+	return DestroyedEvent__uget_allBinaryGameCanvas(this)
+end
+function DestroyedEvent__m_getLayerInterface_0(this: int64): int64
+	return DestroyedEvent__uget_allBinaryLayerInterface(this)
+end
+function DestroyedEvent__m_setAllBinaryGameCanvas_1__pO(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	DestroyedEvent__uset_allBinaryGameCanvas(this, l_allBinaryGameCanvas)
+	return 0
+end
+function DestroyedEvent__m_setLayerInterfaceForCircularStaticPool_1__pO(this: int64, p_allBinaryLayerInterface: int64): int64
+	local l_allBinaryLayerInterface: int64 = p_allBinaryLayerInterface
+	DestroyedEvent__uset_allBinaryLayerInterface(this, l_allBinaryLayerInterface)
+	return 0
+end
+function DestroyedEvent__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("DestroyedEvent: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("AllBinaryLayerInterface: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(DestroyedEvent__uget_allBinaryLayerInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aAllBinaryGameCanvas: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, (do local jv_t0: int64 = StringUtil__s_getInstance_0() local jv_t1: int64 = jm_getAllBinaryGameCanvas_0(this) in jm_toString_1__hO(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

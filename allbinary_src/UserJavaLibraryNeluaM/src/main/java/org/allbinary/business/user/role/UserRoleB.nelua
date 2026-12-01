@@ -1,0 +1,103 @@
+-- jpackage org.allbinary.business.user.role
+-- jclass UserRoleB extends UserRole
+global UserRoleB__sinit: int64 = 0
+global UserRoleB__sv_roleVector: int64 = 0
+function UserRoleB__sget_roleVector(): int64
+	UserRoleB__clinit()
+	return UserRoleB__sv_roleVector
+end
+function UserRoleB__sset_roleVector(v: int64): int64
+	UserRoleB__clinit()
+	UserRoleB__sv_roleVector = v
+	return v
+end
+function UserRoleB__clinit(): int64
+	if (UserRoleB__sinit ~= 0) then
+		return 0
+	end
+	UserRoleB__sinit = 1
+	UserRole__clinit()
+	UserRoleB__sv_roleVector = BasicArrayListD__new_0()
+	return 0
+end
+function UserRoleB__initFields(this: int64): int64
+	return 0
+end
+function UserRoleB__init_2(this: int64, p_aBasicUserRole: int64, p_aUserFactoryInterface: int64): int64
+	local l_aBasicUserRole: int64 = p_aBasicUserRole
+	local l_aUserFactoryInterface: int64 = p_aUserFactoryInterface
+	UserRole__init_2(this, l_aBasicUserRole, l_aUserFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleB__initFields(this)
+	jm_add_1__hO(UserRoleB__sget_roleVector(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserRoleB__new_2(p_aBasicUserRole: int64, p_aUserFactoryInterface: int64): int64
+	UserRoleB__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserRoleB local jv_t1: int64 = jsize_UserRoleB in jnew(jv_t0, jv_t1) end)
+	UserRoleB__init_2(this, p_aBasicUserRole, p_aUserFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserRoleB__s_getRole_1__pS(p_role: int64): int64
+	UserRoleB__clinit()
+	local l_role: int64 = p_role
+	UserRoleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_role))) then
+		local l_roleVector: int64 = UserRoleB__s_getAll_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_size: int64 = jm_size_0(l_roleVector)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N68735: boolean = true
+			while true do
+				if (not jfirst_N68735) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N68735 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_userRole: int64 = jm_get_1__hI(l_roleVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (jm_compareTo_1__hS(l_role, jm_toString_0(l_userRole)) == 0) then
+					return l_userRole
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jthrow(Exception__new_1(jr_concat(jr_str("Unable to get role - Unknown Role = "), l_role)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserRoleB__s_getAll_0(): int64
+	UserRoleB__clinit()
+	UserRoleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return UserRoleB__sget_roleVector()
+end
+

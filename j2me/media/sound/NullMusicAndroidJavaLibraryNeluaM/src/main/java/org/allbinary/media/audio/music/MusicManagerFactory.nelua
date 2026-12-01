@@ -1,0 +1,36 @@
+-- jpackage org.allbinary.media.audio.music
+-- jclass MusicManagerFactory extends Object
+global MusicManagerFactory__sinit: int64 = 0
+function MusicManagerFactory__clinit(): int64
+	if (MusicManagerFactory__sinit ~= 0) then
+		return 0
+	end
+	MusicManagerFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MusicManagerFactory__initFields(this: int64): int64
+	return 0
+end
+function MusicManagerFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MusicManagerFactory__initFields(this)
+end
+function MusicManagerFactory__new_0(): int64
+	MusicManagerFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MusicManagerFactory local jv_t1: int64 = jsize_MusicManagerFactory in jnew(jv_t0, jv_t1) end)
+	MusicManagerFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MusicManagerFactory__s_createMusicManager_1__pO(p_soundList: int64): int64
+	MusicManagerFactory__clinit()
+	local l_soundList: int64 = p_soundList
+	return MusicManager__new_2(jr_str("MusicService"), l_soundList)
+end
+

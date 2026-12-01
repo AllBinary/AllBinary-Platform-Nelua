@@ -1,0 +1,86 @@
+-- jpackage org.allbinary.game.displayable
+-- jclass RepaintBehavior extends Object
+-- jfield RepaintBehavior logUtil NAME
+global RepaintBehavior__sinit: int64 = 0
+global RepaintBehavior__sv_instance: int64 = 0
+function RepaintBehavior__sget_instance(): int64
+	RepaintBehavior__clinit()
+	return RepaintBehavior__sv_instance
+end
+function RepaintBehavior__sset_instance(v: int64): int64
+	RepaintBehavior__clinit()
+	RepaintBehavior__sv_instance = v
+	return v
+end
+function RepaintBehavior__clinit(): int64
+	if (RepaintBehavior__sinit ~= 0) then
+		return 0
+	end
+	RepaintBehavior__sinit = 1
+	Object__clinit()
+	RepaintBehavior__sv_instance = RepaintBehavior__new_0()
+	return 0
+end
+function RepaintBehavior__initFields(this: int64): int64
+	RepaintBehavior__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RepaintBehavior__uset_NAME(this, jr_str("RepaintBehavior"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RepaintBehavior__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RepaintBehavior__initFields(this)
+end
+function RepaintBehavior__new_0(): int64
+	RepaintBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RepaintBehavior local jv_t1: int64 = jsize_RepaintBehavior in jnew(jv_t0, jv_t1) end)
+	RepaintBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RepaintBehavior__s_getInstance_0(): int64
+	RepaintBehavior__clinit()
+	return RepaintBehavior__sget_instance()
+end
+function RepaintBehavior__m_repaint_1__pO(this: int64, p_canvas: int64): int64
+	local l_canvas: int64 = p_canvas
+	return 0
+end
+function RepaintBehavior__m_onChangeRepaint_1__pO(this: int64, p_canvas: int64): int64
+	local l_canvas: int64 = p_canvas
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_openGLFeatureFactory: int64 = OpenGLFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory))) then
+		jm_process_0(DisplayInfoSingleton__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_thread: int64 = (do local jv_t0: int64 = RepaintRunnable__new_1(l_canvas) local jv_t1: int64 = RepaintBehavior__uget_NAME(this) in Thread__new_2(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_start_0(l_thread)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

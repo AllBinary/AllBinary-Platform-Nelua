@@ -1,0 +1,946 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass KeyboardActionScriptInputJPanel extends JPanel
+-- jfield KeyboardActionScriptInputJPanel logUtil commonStrings keyActionScriptInputInterface addKeyJLabel delayBetweenJLabel delayJTextField holdTimeJLabel inputAutomationTypeJComboBox inputTypeJLabel jLabel1 jPanel1 keyActionJButton keyActionJDialog keyIntegerJComboBox keyNameJComboBox normalJRadioButton okJButton pressJRadioButton releaseJRadioButton sequenceJRadioButton simultaneousJRadioButton testJLabel textJTextField timeJTextField titleJLabel
+global KeyboardActionScriptInputJPanel__sinit: int64 = 0
+function KeyboardActionScriptInputJPanel__clinit(): int64
+	if (KeyboardActionScriptInputJPanel__sinit ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function KeyboardActionScriptInputJPanel__initFields(this: int64): int64
+	KeyboardActionScriptInputJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__init_1(this: int64, p_keyActionScriptInputInterface: int64): int64
+	local l_keyActionScriptInputInterface: int64 = p_keyActionScriptInputInterface
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__initFields(this)
+	do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_START(KeyboardActionScriptInputJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(KeyboardActionScriptInputJPanel__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_keyActionScriptInputInterface(this, l_keyActionScriptInputInterface)
+	local l_defaultComboBoxModel: int64 = DefaultComboBoxModel__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addElement_1__hS(l_defaultComboBoxModel, TempInputRobotNames__sget_DX_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addElement_1__hS(l_defaultComboBoxModel, InputRobot__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setModel_1__hO(KeyboardActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this), l_defaultComboBoxModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this) local jv_t5: int64 = KeyNameDefaultComboBoxModelFactory__s_getInstance_0() jm_setModel_1__hU(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this) local jv_t7: int64 = KeyCharDefaultComboBoxModelFactory__s_getInstance_0() jm_setModel_1__hU(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) then
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt(jm_isPress_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) then
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt(jm_isRelease_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) then
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_set_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__new_1(p_keyActionScriptInputInterface: int64): int64
+	KeyboardActionScriptInputJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel__init_1(this, p_keyActionScriptInputInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel__m_set_0(this: int64): int64
+	local l_inputTypeComboBoxModel: int64 = jm_getModel_0(KeyboardActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelectedItem_1__hS(l_inputTypeComboBoxModel, jm_getName_0(jm_getInputRobotInterface_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_textJTextField(this) local jv_t1: int64 = jm_getText_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this)) jm_setText_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = KeyboardActionScriptInputJPanel__uget_delayJTextField(this) local jv_t3: int64 = jr_strOfLong(jm_getDelayBetweenKeys_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) jm_setText_1__hS(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = KeyboardActionScriptInputJPanel__uget_timeJTextField(this) local jv_t5: int64 = jr_strOfLong(jm_getTime_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))) jm_setText_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_log_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_updateInputType_0(this: int64): int64
+	local l_comboBoxModel: int64 = jm_getModel_0(KeyboardActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_selectedItem: int64 = jm_getSelectedItem_0(l_comboBoxModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) then
+		do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this) local jv_t1: int64 = jm_get_1__hS(InputRobotFactory__s_getInstance_0(), l_selectedItem) jm_setInputRobotInterface_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_getSelectedKey_0(this: int64): int64
+	local l_comboBoxModel: int64 = jm_getModel_0(KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_selectedItem: int64 = jm_getSelectedItem_0(l_comboBoxModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) then
+		return jm_get_1__hS(KeySingletonFactory__s_getHashtable_0(), l_selectedItem)
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_updateKeys_0(this: int64): int64
+	local l_text: int64 = jm_getText_0(KeyboardActionScriptInputJPanel__uget_textJTextField(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), l_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_update_0(this: int64): int64
+	jm_updateInputType_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateKeys_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this) local jv_t1: int64 = jm_intValue_0(Integer__s_valueOfString_1(jm_getText_0(KeyboardActionScriptInputJPanel__uget_timeJTextField(this)))) jm_setTime_1__hI(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_log_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_getKeyActionJDialog_0(this: int64): int64
+	return KeyboardActionScriptInputJPanel__uget_keyActionJDialog(this)
+end
+function KeyboardActionScriptInputJPanel__m_setKeyActionJDialog_1__pO(this: int64, p_keyActionJDialog: int64): int64
+	local l_keyActionJDialog: int64 = p_keyActionJDialog
+	KeyboardActionScriptInputJPanel__uset_keyActionJDialog(this, l_keyActionJDialog)
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_initComponents_0(this: int64): int64
+	KeyboardActionScriptInputJPanel__uset_keyActionJDialog(this, JDialog__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_titleJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_addKeyJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_keyNameJComboBox(this, JComboBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_timeJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_holdTimeJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_inputAutomationTypeJComboBox(this, JComboBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_inputTypeJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_delayJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_delayBetweenJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_testJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_textJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_pressJRadioButton(this, JRadioButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_releaseJRadioButton(this, JRadioButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_normalJRadioButton(this, JRadioButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_simultaneousJRadioButton(this, JRadioButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_sequenceJRadioButton(this, JRadioButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_jPanel1(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_okJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_keyIntegerJComboBox(this, JComboBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_keyActionJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__uset_jLabel1(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_keyActionJDialog(this) local jv_t1: int64 = Dimension__new_2(255, 280) jm_setMinimumSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = KeyboardActionScriptInputJPanel__uget_titleJLabel(this) local jv_t3: int64 = SwingConstants__sget_CENTER() jm_setHorizontalAlignment_1__hU(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_titleJLabel(this), jr_str("Keyboard Input Options"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_addKeyJLabel(this), jr_str("Add Key:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this) local jv_t5: int64 = KeyboardActionScriptInputJPanel_1__new_1(this) jm_addActionListener_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = KeyboardActionScriptInputJPanel__uget_timeJTextField(this) local jv_t7: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_holdTimeJLabel(this), jr_str("Hold Time (ms):"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_inputTypeJLabel(this), jr_str("Input Type:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = KeyboardActionScriptInputJPanel__uget_delayJTextField(this) local jv_t9: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_delayBetweenJLabel(this), jr_str("Delay Between Keys (ms):"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_testJLabel(this), jr_str("Text:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = KeyboardActionScriptInputJPanel__uget_textJTextField(this) local jv_t11: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this), jr_str("Press"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this) local jv_t13: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this) local jv_t15: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this) local jv_t17: int64 = KeyboardActionScriptInputJPanel_2__new_1(this) jm_addActionListener_1__hO(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this), jr_str("Release"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this) local jv_t19: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t20: int64 = KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this) local jv_t21: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t20, jv_t21) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t22: int64 = KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this) local jv_t23: int64 = KeyboardActionScriptInputJPanel_3__new_1(this) jm_addActionListener_1__hO(jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), jr_str("Normal"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this) local jv_t25: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t24, jv_t25) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this) local jv_t27: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t28: int64 = KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this) local jv_t29: int64 = KeyboardActionScriptInputJPanel_4__new_1(this) jm_addActionListener_1__hO(jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this), jr_str("Simultaneous"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this) local jv_t31: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t32: int64 = KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this) local jv_t33: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t32, jv_t33) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t34: int64 = KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this) local jv_t35: int64 = KeyboardActionScriptInputJPanel_5__new_1(this) jm_addActionListener_1__hO(jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this), jr_str("Sequence"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this) local jv_t37: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t36, jv_t37) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t38: int64 = KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this) local jv_t39: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t38, jv_t39) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t40: int64 = KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this) local jv_t41: int64 = KeyboardActionScriptInputJPanel_6__new_1(this) jm_addActionListener_1__hO(jv_t40, jv_t41) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_okJButton(this), jr_str("OK"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t42: int64 = KeyboardActionScriptInputJPanel__uget_okJButton(this) local jv_t43: int64 = SwingConstants__sget_CENTER() jm_setHorizontalTextPosition_1__hU(jv_t42, jv_t43) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t44: int64 = KeyboardActionScriptInputJPanel__uget_okJButton(this) local jv_t45: int64 = KeyboardActionScriptInputJPanel_7__new_1(this) jm_addActionListener_1__hO(jv_t44, jv_t45) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t46: int64 = KeyboardActionScriptInputJPanel__uget_jPanel1(this) local jv_t47: int64 = KeyboardActionScriptInputJPanel__uget_okJButton(this) jm_add_1__hO(jv_t46, jv_t47) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t48: int64 = KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this) local jv_t49: int64 = KeyboardActionScriptInputJPanel_8__new_1(this) jm_addActionListener_1__hO(jv_t48, jv_t49) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keyActionJDialogLayout: int64 = GroupLayout__new_1(jm_getContentPane_0(KeyboardActionScriptInputJPanel__uget_keyActionJDialog(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(jm_getContentPane_0(KeyboardActionScriptInputJPanel__uget_keyActionJDialog(this)), l_keyActionJDialogLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_keyActionJDialogLayout, (do local jv_t143: int64 = (do local jv_t138: int64 = (do local jv_t136: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t137: int64 = jm_addContainerGap_0((do local jv_t134: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_keyActionJDialogLayout)) local jv_t135: int64 = (do local jv_t132: int64 = (do local jv_t124: int64 = (do local jv_t112: int64 = (do local jv_t104: int64 = (do local jv_t87: int64 = (do local jv_t85: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t86: int64 = (do local jv_t83: int64 = (do local jv_t62: int64 = (do local jv_t60: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t61: int64 = (do local jv_t55: int64 = (do local jv_t50: int64 = jm_createParallelGroup_2__hUZ(l_keyActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0) local jv_t51: int64 = KeyboardActionScriptInputJPanel__uget_addKeyJLabel(this) local jv_t52: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t53: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t54: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUUI(jv_t50, jv_t51, jv_t52, jv_t53, jv_t54) end) local jv_t56: int64 = KeyboardActionScriptInputJPanel__uget_inputTypeJLabel(this) local jv_t57: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t58: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t59: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUUI(jv_t55, jv_t56, jv_t57, jv_t58, jv_t59) end) in jm_addGroup_1__hU(jv_t60, jv_t61) end) local jv_t63: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t62, jv_t63) end) local jv_t84: int64 = (do local jv_t81: int64 = (do local jv_t67: int64 = (do local jv_t64: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_TRAILING(GroupLayout__sget_Alignment())) local jv_t65: int64 = KeyboardActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this) local jv_t66: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOIII(jv_t64, jv_t65, 0, 148, jv_t66) end) local jv_t68: int64 = KeyboardActionScriptInputJPanel__uget_textJTextField(this) local jv_t69: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t70: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t71: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t67, jv_t68, jv_t69, jv_t70, 148, jv_t71) end) local jv_t82: int64 = (do local jv_t77: int64 = (do local jv_t75: int64 = (do local jv_t72: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t73: int64 = KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this) local jv_t74: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOIII(jv_t72, jv_t73, 0, 101, jv_t74) end) local jv_t76: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t75, jv_t76) end) local jv_t78: int64 = KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this) local jv_t79: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t80: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t77, jv_t78, jv_t79, 41, jv_t80) end) in jm_addGroup_1__hU(jv_t81, jv_t82) end) in jm_addGroup_1__hU(jv_t83, jv_t84) end) in jm_addGroup_1__hU(jv_t85, jv_t86) end) local jv_t88: int64 = KeyboardActionScriptInputJPanel__uget_testJLabel(this) local jv_t89: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t90: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t87, jv_t88, jv_t89, 60, jv_t90) end) local jv_t105: int64 = (do local jv_t101: int64 = (do local jv_t99: int64 = (do local jv_t97: int64 = (do local jv_t95: int64 = (do local jv_t93: int64 = (do local jv_t91: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t92: int64 = KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this) in jm_addComponent_1__hO(jv_t91, jv_t92) end) local jv_t94: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t93, jv_t94) end) local jv_t96: int64 = KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this) in jm_addComponent_1__hO(jv_t95, jv_t96) end) local jv_t98: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t97, jv_t98) end) local jv_t100: int64 = KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this) in jm_addComponent_1__hO(jv_t99, jv_t100) end) local jv_t102: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t103: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addPreferredGap_3__hUIU(jv_t101, jv_t102, 48, jv_t103) end) in jm_addGroup_1__hU(jv_t104, jv_t105) end) local jv_t113: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t114: int64 = (do local jv_t108: int64 = jm_addGap_3__hIII((do local jv_t106: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t107: int64 = KeyboardActionScriptInputJPanel__uget_holdTimeJLabel(this) in jm_addComponent_1__hO(jv_t106, jv_t107) end), 22, 22, 22) local jv_t109: int64 = KeyboardActionScriptInputJPanel__uget_timeJTextField(this) local jv_t110: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t111: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t108, jv_t109, jv_t110, 113, jv_t111) end) in jm_addGroup_2__hUU(jv_t112, jv_t113, jv_t114) end) local jv_t125: int64 = (do local jv_t120: int64 = (do local jv_t117: int64 = (do local jv_t115: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t116: int64 = KeyboardActionScriptInputJPanel__uget_delayBetweenJLabel(this) in jm_addComponent_1__hO(jv_t115, jv_t116) end) local jv_t118: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t119: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUII(jv_t117, jv_t118, 15, jv_t119) end) local jv_t121: int64 = KeyboardActionScriptInputJPanel__uget_delayJTextField(this) local jv_t122: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t123: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t120, jv_t121, jv_t122, 68, jv_t123) end) in jm_addGroup_1__hU(jv_t124, jv_t125) end) local jv_t133: int64 = (do local jv_t130: int64 = (do local jv_t128: int64 = (do local jv_t126: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t127: int64 = KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this) in jm_addComponent_1__hO(jv_t126, jv_t127) end) local jv_t129: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t128, jv_t129) end) local jv_t131: int64 = KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this) in jm_addComponent_1__hO(jv_t130, jv_t131) end) in jm_addGroup_1__hU(jv_t132, jv_t133) end) in jm_addGroup_1__hU(jv_t134, jv_t135) end)) in jm_addGroup_1__hU(jv_t136, jv_t137) end) local jv_t139: int64 = KeyboardActionScriptInputJPanel__uget_titleJLabel(this) local jv_t140: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t141: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t142: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t138, jv_t139, jv_t140, jv_t141, 229, jv_t142) end) local jv_t144: int64 = KeyboardActionScriptInputJPanel__uget_jPanel1(this) local jv_t145: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t146: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t143, jv_t144, jv_t145, 229, jv_t146) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_keyActionJDialogLayout, (do local jv_t234: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t235: int64 = jm_addContainerGap_0((do local jv_t229: int64 = (do local jv_t227: int64 = (do local jv_t225: int64 = (do local jv_t219: int64 = (do local jv_t217: int64 = (do local jv_t208: int64 = (do local jv_t206: int64 = (do local jv_t197: int64 = (do local jv_t195: int64 = (do local jv_t187: int64 = (do local jv_t185: int64 = (do local jv_t176: int64 = (do local jv_t174: int64 = (do local jv_t160: int64 = (do local jv_t158: int64 = (do local jv_t149: int64 = (do local jv_t147: int64 = jm_createSequentialGroup_0(l_keyActionJDialogLayout) local jv_t148: int64 = KeyboardActionScriptInputJPanel__uget_titleJLabel(this) in jm_addComponent_1__hO(jv_t147, jv_t148) end) local jv_t150: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t149, jv_t150) end) local jv_t159: int64 = (do local jv_t153: int64 = (do local jv_t151: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t152: int64 = KeyboardActionScriptInputJPanel__uget_inputTypeJLabel(this) in jm_addComponent_1__hO(jv_t151, jv_t152) end) local jv_t154: int64 = KeyboardActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this) local jv_t155: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t156: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t157: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t153, jv_t154, jv_t155, jv_t156, jv_t157) end) in jm_addGroup_1__hU(jv_t158, jv_t159) end) local jv_t161: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t160, jv_t161) end) local jv_t175: int64 = (do local jv_t169: int64 = (do local jv_t164: int64 = (do local jv_t162: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t163: int64 = KeyboardActionScriptInputJPanel__uget_addKeyJLabel(this) in jm_addComponent_1__hO(jv_t162, jv_t163) end) local jv_t165: int64 = KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this) local jv_t166: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t167: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t168: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t164, jv_t165, jv_t166, jv_t167, jv_t168) end) local jv_t170: int64 = KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this) local jv_t171: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t172: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t173: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t169, jv_t170, jv_t171, jv_t172, jv_t173) end) in jm_addGroup_1__hU(jv_t174, jv_t175) end) local jv_t177: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t176, jv_t177) end) local jv_t186: int64 = (do local jv_t180: int64 = (do local jv_t178: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t179: int64 = KeyboardActionScriptInputJPanel__uget_testJLabel(this) in jm_addComponent_1__hO(jv_t178, jv_t179) end) local jv_t181: int64 = KeyboardActionScriptInputJPanel__uget_textJTextField(this) local jv_t182: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t183: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t184: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t180, jv_t181, jv_t182, jv_t183, jv_t184) end) in jm_addGroup_1__hU(jv_t185, jv_t186) end) local jv_t188: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t187, jv_t188) end) local jv_t196: int64 = (do local jv_t193: int64 = (do local jv_t191: int64 = (do local jv_t189: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t190: int64 = KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this) in jm_addComponent_1__hO(jv_t189, jv_t190) end) local jv_t192: int64 = KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this) in jm_addComponent_1__hO(jv_t191, jv_t192) end) local jv_t194: int64 = KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this) in jm_addComponent_1__hO(jv_t193, jv_t194) end) in jm_addGroup_1__hU(jv_t195, jv_t196) end) local jv_t198: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t197, jv_t198) end) local jv_t207: int64 = (do local jv_t201: int64 = (do local jv_t199: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t200: int64 = KeyboardActionScriptInputJPanel__uget_holdTimeJLabel(this) in jm_addComponent_1__hO(jv_t199, jv_t200) end) local jv_t202: int64 = KeyboardActionScriptInputJPanel__uget_timeJTextField(this) local jv_t203: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t204: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t205: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t201, jv_t202, jv_t203, jv_t204, jv_t205) end) in jm_addGroup_1__hU(jv_t206, jv_t207) end) local jv_t209: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t208, jv_t209) end) local jv_t218: int64 = (do local jv_t212: int64 = (do local jv_t210: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t211: int64 = KeyboardActionScriptInputJPanel__uget_delayBetweenJLabel(this) in jm_addComponent_1__hO(jv_t210, jv_t211) end) local jv_t213: int64 = KeyboardActionScriptInputJPanel__uget_delayJTextField(this) local jv_t214: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t215: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t216: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t212, jv_t213, jv_t214, jv_t215, jv_t216) end) in jm_addGroup_1__hU(jv_t217, jv_t218) end) local jv_t220: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t219, jv_t220) end) local jv_t226: int64 = (do local jv_t223: int64 = (do local jv_t221: int64 = jm_createParallelGroup_1__hU(l_keyActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t222: int64 = KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this) in jm_addComponent_1__hO(jv_t221, jv_t222) end) local jv_t224: int64 = KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this) in jm_addComponent_1__hO(jv_t223, jv_t224) end) in jm_addGroup_1__hU(jv_t225, jv_t226) end) local jv_t228: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t227, jv_t228) end) local jv_t230: int64 = KeyboardActionScriptInputJPanel__uget_jPanel1(this) local jv_t231: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t232: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t233: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t229, jv_t230, jv_t231, jv_t232, jv_t233) end)) in jm_addGroup_1__hU(jv_t234, jv_t235) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel__u_setMinimumSize_1__hO(this, Dimension__new_2(100, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_keyActionJButton(this), jr_str("Edit"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t236: int64 = KeyboardActionScriptInputJPanel__uget_keyActionJButton(this) local jv_t237: int64 = KeyboardActionScriptInputJPanel_9__new_1(this) jm_addActionListener_1__hO(jv_t236, jv_t237) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(KeyboardActionScriptInputJPanel__uget_jLabel1(this), jr_str("Key:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t245: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t246: int64 = (do local jv_t243: int64 = (do local jv_t240: int64 = (do local jv_t238: int64 = jm_createSequentialGroup_0(l_layout) local jv_t239: int64 = KeyboardActionScriptInputJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t238, jv_t239) end) local jv_t241: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t242: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUII(jv_t240, jv_t241, 49, jv_t242) end) local jv_t244: int64 = KeyboardActionScriptInputJPanel__uget_keyActionJButton(this) in jm_addComponent_1__hO(jv_t243, jv_t244) end) in jm_addGroup_1__hU(jv_t245, jv_t246) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t251: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t252: int64 = (do local jv_t249: int64 = (do local jv_t247: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t248: int64 = KeyboardActionScriptInputJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t247, jv_t248) end) local jv_t250: int64 = KeyboardActionScriptInputJPanel__uget_keyActionJButton(this) in jm_addComponent_1__hO(jv_t249, jv_t250) end) in jm_addGroup_1__hU(jv_t251, jv_t252) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_prependText_1__pO(this: int64, p_integer: int64): int64
+	local l_integer: int64 = p_integer
+	if (l_integer ~= 0) then
+		local l_newKey: int64 = (do local jv_t0: int64 = jr_concat(jr_str("&#"), jm_toString_0(l_integer)) local jv_t1: int64 = jr_str(";") in jr_concat(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = KeyboardActionScriptInputJPanel__uget_textJTextField(this) local jv_t3: int64 = jr_concat(l_newKey, jm_getText_0(KeyboardActionScriptInputJPanel__uget_textJTextField(this))) jm_setText_1__hS(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_keyIntegerJComboBoxActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_getSelectedIndex_0(KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this) local jv_t1: int64 = jm_getSelectedIndex_0(KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this)) jm_setSelectedIndex_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_sequenceJRadioButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this))) then
+		do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_delayJTextField(this) local jv_t1: int64 = jgetf_ONE(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_simultaneousJRadioButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_simultaneousJRadioButton(this))) then
+		do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_delayJTextField(this) local jv_t1: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_sequenceJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_keyNameJComboBoxActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	local l_integer: int64 = jm_getSelectedKey_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_prependText_1__hO(this, l_integer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_keyIntegerJComboBox(this) local jv_t1: int64 = jm_getSelectedIndex_0(KeyboardActionScriptInputJPanel__uget_keyNameJComboBox(this)) jm_setSelectedIndex_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_okJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		jm_update_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setVisible_1__hZ(jm_getKeyActionJDialog_0(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = KeyboardActionScriptInputJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(KeyboardActionScriptInputJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("okButtonActionPerformed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_keyActionJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_setVisible_1__hZ(jm_getKeyActionJDialog_0(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_normalJRadioButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this))) then
+		jm_setNormal_0(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_releaseJRadioButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this))) then
+		jm_setRelease_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setPress_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function KeyboardActionScriptInputJPanel__m_pressJRadioButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	if jt(jm_isSelected_0(KeyboardActionScriptInputJPanel__uget_pressJRadioButton(this))) then
+		jm_setPress_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setRelease_1__hZ(KeyboardActionScriptInputJPanel__uget_keyActionScriptInputInterface(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_releaseJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelected_1__hZ(KeyboardActionScriptInputJPanel__uget_normalJRadioButton(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_1 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_1 jouter
+-- jouter KeyboardActionScriptInputJPanel_1 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_1__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_1 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_1 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_1__u_keyNameJComboBoxActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_2 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_2 jouter
+-- jouter KeyboardActionScriptInputJPanel_2 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_2__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_2 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_2 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_2__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_2__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_2__u_pressJRadioButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_3 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_3 jouter
+-- jouter KeyboardActionScriptInputJPanel_3 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_3__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_3 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_3 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_3__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_3__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_3__u_releaseJRadioButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_4 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_4 jouter
+-- jouter KeyboardActionScriptInputJPanel_4 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_4__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_4 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_4 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_4__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_4__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_4__u_normalJRadioButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_5 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_5 jouter
+-- jouter KeyboardActionScriptInputJPanel_5 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_5__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_5__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_5__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_5 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_5 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_5__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_5__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_5__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_5__u_simultaneousJRadioButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_6 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_6 jouter
+-- jouter KeyboardActionScriptInputJPanel_6 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_6__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_6__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_6__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_6 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_6 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_6__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_6__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_6__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_6__u_sequenceJRadioButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_7 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_7 jouter
+-- jouter KeyboardActionScriptInputJPanel_7 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_7__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_7__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_7__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_7 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_7 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_7__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_7__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_7__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_7__u_okJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_8 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_8 jouter
+-- jouter KeyboardActionScriptInputJPanel_8 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_8__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_8__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_8__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_8 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_8 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_8__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_8__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_8__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_8__u_keyIntegerJComboBoxActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass KeyboardActionScriptInputJPanel_9 extends ActionListener
+-- jfield KeyboardActionScriptInputJPanel_9 jouter
+-- jouter KeyboardActionScriptInputJPanel_9 KeyboardActionScriptInputJPanel
+function KeyboardActionScriptInputJPanel_9__clinit(): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_9__initFields(this: int64): int64
+	return 0
+end
+function KeyboardActionScriptInputJPanel_9__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInputJPanel_9 local jv_t1: int64 = jsize_KeyboardActionScriptInputJPanel_9 in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInputJPanel_9__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInputJPanel_9__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInputJPanel_9__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	KeyboardActionScriptInputJPanel_9__u_keyActionJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

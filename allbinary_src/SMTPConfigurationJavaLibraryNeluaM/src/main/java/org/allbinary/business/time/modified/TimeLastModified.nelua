@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.business.time.modified
+-- jclass TimeLastModified extends Time
+global TimeLastModified__sinit: int64 = 0
+function TimeLastModified__clinit(): int64
+	if (TimeLastModified__sinit ~= 0) then
+		return 0
+	end
+	TimeLastModified__sinit = 1
+	Time__clinit()
+	return 0
+end
+function TimeLastModified__initFields(this: int64): int64
+	return 0
+end
+function TimeLastModified__init_1(this: int64, p_time: int64): int64
+	local l_time: int64 = p_time
+	Time__init_1(this, Long__s_parseLong_1__hS(l_time))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TimeLastModified__initFields(this)
+	return 0
+end
+function TimeLastModified__new_1(p_time: int64): int64
+	TimeLastModified__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TimeLastModified local jv_t1: int64 = jsize_TimeLastModified in jnew(jv_t0, jv_t1) end)
+	TimeLastModified__init_1(this, p_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TimeLastModified__init_b_1(this: int64, p_time: int64): int64
+	local l_time: int64 = p_time
+	Time__init_1(this, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TimeLastModified__initFields(this)
+	return 0
+end
+function TimeLastModified__new_b_1(p_time: int64): int64
+	TimeLastModified__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TimeLastModified local jv_t1: int64 = jsize_TimeLastModified in jnew(jv_t0, jv_t1) end)
+	TimeLastModified__init_b_1(this, p_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

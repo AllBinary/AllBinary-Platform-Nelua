@@ -1,0 +1,113 @@
+-- jpackage org.allbinary.media.image
+-- jclass AndroidImageUtil extends Object
+global AndroidImageUtil__sinit: int64 = 0
+global AndroidImageUtil__sv_instance: int64 = 0
+function AndroidImageUtil__sget_instance(): int64
+	AndroidImageUtil__clinit()
+	return AndroidImageUtil__sv_instance
+end
+function AndroidImageUtil__sset_instance(v: int64): int64
+	AndroidImageUtil__clinit()
+	AndroidImageUtil__sv_instance = v
+	return v
+end
+function AndroidImageUtil__clinit(): int64
+	if (AndroidImageUtil__sinit ~= 0) then
+		return 0
+	end
+	AndroidImageUtil__sinit = 1
+	Object__clinit()
+	AndroidImageUtil__sv_instance = AndroidImageUtil__new_0()
+	return 0
+end
+function AndroidImageUtil__initFields(this: int64): int64
+	return 0
+end
+function AndroidImageUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AndroidImageUtil__initFields(this)
+end
+function AndroidImageUtil__new_0(): int64
+	AndroidImageUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidImageUtil local jv_t1: int64 = jsize_AndroidImageUtil in jnew(jv_t0, jv_t1) end)
+	AndroidImageUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidImageUtil__s_getInstance_0(): int64
+	AndroidImageUtil__clinit()
+	return AndroidImageUtil__sget_instance()
+end
+function AndroidImageUtil__m_paintBitmap_3__pOOO(this: int64, p_bitmap: int64, p_originalBitmap: int64, p_paint: int64): int64
+	local l_bitmap: int64 = p_bitmap
+	local l_originalBitmap: int64 = p_originalBitmap
+	local l_paint: int64 = p_paint
+	jm_eraseColor_1__hU(l_bitmap, Color__sget_TRANSPARENT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_canvas: int64 = Canvas__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setBitmap_1__hO(l_canvas, l_bitmap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_drawBitmap_4__hODDO(l_canvas, l_originalBitmap, jd(0.0), jd(0.0), l_paint)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidImageUtil__m_paint_3__pOOO(this: int64, p_image: int64, p_originalImage: int64, p_paint: int64): int64
+	local l_image: int64 = p_image
+	local l_originalImage: int64 = p_originalImage
+	local l_paint: int64 = p_paint
+	local l_androidImage: int64 = l_image
+	do local jv_t0: int64 = jm_getBitmap_0(l_androidImage) local jv_t1: int64 = Color__sget_TRANSPARENT() jm_eraseColor_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_canvas: int64 = jm_getCanvas_0(l_androidImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_originalAndroidImage: int64 = l_originalImage
+	jm_drawBitmap_4__hUDDO(l_canvas, jm_getBitmap_0(l_originalAndroidImage), jd(0.0), jd(0.0), l_paint)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidImageUtil__m_rotate_4__pOOOO(this: int64, p_image: int64, p_originalImage: int64, p_matrix: int64, p_paint: int64): int64
+	local l_image: int64 = p_image
+	local l_originalImage: int64 = p_originalImage
+	local l_matrix: int64 = p_matrix
+	local l_paint: int64 = p_paint
+	local l_androidImage: int64 = l_image
+	do local jv_t0: int64 = jm_getBitmap_0(l_androidImage) local jv_t1: int64 = Color__sget_TRANSPARENT() jm_eraseColor_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_canvas: int64 = jm_getCanvas_0(l_androidImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_concat_1__hO(l_canvas, l_matrix)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_originalAndroidImage: int64 = l_originalImage
+	jm_drawBitmap_4__hUDDO(l_canvas, jm_getBitmap_0(l_originalAndroidImage), jd(0.0), jd(0.0), l_paint)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

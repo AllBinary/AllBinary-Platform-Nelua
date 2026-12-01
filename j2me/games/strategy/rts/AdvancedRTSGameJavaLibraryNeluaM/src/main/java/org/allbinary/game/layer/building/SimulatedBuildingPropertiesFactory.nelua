@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.game.layer.building
+-- jclass SimulatedBuildingPropertiesFactory extends BuildingPropertiesFactory
+global SimulatedBuildingPropertiesFactory__sinit: int64 = 0
+global SimulatedBuildingPropertiesFactory__sv_instanceC: int64 = 0
+function SimulatedBuildingPropertiesFactory__sget_instanceC(): int64
+	SimulatedBuildingPropertiesFactory__clinit()
+	return SimulatedBuildingPropertiesFactory__sv_instanceC
+end
+function SimulatedBuildingPropertiesFactory__sset_instanceC(v: int64): int64
+	SimulatedBuildingPropertiesFactory__clinit()
+	SimulatedBuildingPropertiesFactory__sv_instanceC = v
+	return v
+end
+function SimulatedBuildingPropertiesFactory__clinit(): int64
+	if (SimulatedBuildingPropertiesFactory__sinit ~= 0) then
+		return 0
+	end
+	SimulatedBuildingPropertiesFactory__sinit = 1
+	BuildingPropertiesFactory__clinit()
+	SimulatedBuildingPropertiesFactory__sv_instanceC = SimulatedBuildingPropertiesFactory__new_0()
+	return 0
+end
+function SimulatedBuildingPropertiesFactory__initFields(this: int64): int64
+	return 0
+end
+function SimulatedBuildingPropertiesFactory__init_0(this: int64): int64
+	BuildingPropertiesFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SimulatedBuildingPropertiesFactory__initFields(this)
+end
+function SimulatedBuildingPropertiesFactory__new_0(): int64
+	SimulatedBuildingPropertiesFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SimulatedBuildingPropertiesFactory local jv_t1: int64 = jsize_SimulatedBuildingPropertiesFactory in jnew(jv_t0, jv_t1) end)
+	SimulatedBuildingPropertiesFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SimulatedBuildingPropertiesFactory__s_getInstance_0(): int64
+	SimulatedBuildingPropertiesFactory__clinit()
+	return SimulatedBuildingPropertiesFactory__sget_instanceC()
+end
+function SimulatedBuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO(this: int64, p_buildingLayer: int64): int64
+	local l_buildingLayer: int64 = p_buildingLayer
+	return 0
+end
+function SimulatedBuildingPropertiesFactory__m_getDamageFloaters_1__pO(this: int64, p_buildingLayer: int64): int64
+	local l_buildingLayer: int64 = p_buildingLayer
+	local l_damageFloaters: int64 = DamageFloaters__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	SimulatedBuildingPropertiesFactory__uset_damageFloatersPaintableInterface(this, l_damageFloaters)
+	return l_damageFloaters
+end
+function SimulatedBuildingPropertiesFactory__m_getHealthBar_1__pO(this: int64, p_buildingLayer: int64): int64
+	local l_buildingLayer: int64 = p_buildingLayer
+	return NullPaintable__s_getInstance_0()
+end
+function SimulatedBuildingPropertiesFactory__m_getHashtable_0(this: int64): int64
+	return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+end
+function SimulatedBuildingPropertiesFactory__m_getTrackingEvent_1__pO(this: int64, p_buildingLayer: int64): int64
+	local l_buildingLayer: int64 = p_buildingLayer
+	return TrackingEvent__new_1(TrackingEventHandler__s_getInstance_0())
+end
+

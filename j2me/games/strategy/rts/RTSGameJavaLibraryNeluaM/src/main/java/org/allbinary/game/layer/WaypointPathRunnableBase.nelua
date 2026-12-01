@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.game.layer
+-- jclass WaypointPathRunnableBase extends Object implements RunnableInterface PriorityRunnable
+-- jfield WaypointPathRunnableBase layerDistanceUtil pathFindingLayer targetPathFindingLayer priorityP runningP
+global WaypointPathRunnableBase__sinit: int64 = 0
+function WaypointPathRunnableBase__clinit(): int64
+	if (WaypointPathRunnableBase__sinit ~= 0) then
+		return 0
+	end
+	WaypointPathRunnableBase__sinit = 1
+	Object__clinit()
+	return 0
+end
+function WaypointPathRunnableBase__initFields(this: int64): int64
+	WaypointPathRunnableBase__uset_layerDistanceUtil(this, LayerDistanceUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointPathRunnableBase__uset_pathFindingLayer(this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointPathRunnableBase__uset_targetPathFindingLayer(this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointPathRunnableBase__uset_priorityP(this, Integer__sget_MAX_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointPathRunnableBase__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return WaypointPathRunnableBase__initFields(this)
+end
+function WaypointPathRunnableBase__new_0(): int64
+	WaypointPathRunnableBase__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WaypointPathRunnableBase local jv_t1: int64 = jsize_WaypointPathRunnableBase in jnew(jv_t0, jv_t1) end)
+	WaypointPathRunnableBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WaypointPathRunnableBase__m_isRunning_0(this: int64): int64
+	return WaypointPathRunnableBase__uget_runningP(this)
+end
+function WaypointPathRunnableBase__m_setRunning_1__pZ(this: int64, p_isRunning: int64): int64
+	local l_isRunning: int64 = p_isRunning
+	WaypointPathRunnableBase__uset_runningP(this, l_isRunning)
+	return 0
+end
+function WaypointPathRunnableBase__m_setThread_1__pO(this: int64, p_thread: int64): int64
+	local l_thread: int64 = p_thread
+	return 0
+end
+function WaypointPathRunnableBase__m_setTargetLayer_1__pO(this: int64, p_waypointLayer: int64): int64
+	local l_waypointLayer: int64 = p_waypointLayer
+	WaypointPathRunnableBase__uset_targetPathFindingLayer(this, l_waypointLayer)
+	jm_setPriority_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointPathRunnableBase__m_setPriority_0(this: int64): int64
+	local l_pathFindingLayer: int64 = WaypointPathRunnableBase__uget_pathFindingLayer(this)
+	local l_targetLayer: int64 = WaypointPathRunnableBase__uget_targetPathFindingLayer(this)
+	if (l_targetLayer ~= 0) then
+		local l_distance: int64 = jm_getDistance_2__hOO(WaypointPathRunnableBase__uget_layerDistanceUtil(this), l_targetLayer, l_pathFindingLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_distanceCategory: int64 = jidiv(l_distance, 70)
+		WaypointPathRunnableBase__uset_priorityP(this, l_distanceCategory)
+	end
+	return 0
+end
+function WaypointPathRunnableBase__m_getTargetLayer_0(this: int64): int64
+	return WaypointPathRunnableBase__uget_targetPathFindingLayer(this)
+end
+function WaypointPathRunnableBase__m_setUnitLayer_1__pO(this: int64, p_unitLayer: int64): int64
+	local l_unitLayer: int64 = p_unitLayer
+	WaypointPathRunnableBase__uset_pathFindingLayer(this, l_unitLayer)
+	return 0
+end
+function WaypointPathRunnableBase__m_getPriority_0(this: int64): int64
+	return WaypointPathRunnableBase__uget_priorityP(this)
+end
+function WaypointPathRunnableBase__m_isDone_0(this: int64): int64
+	return 1
+end
+function WaypointPathRunnableBase__m_run_0(this: int64): int64
+	return 0
+end
+function WaypointPathRunnableBase__m_reset_0(this: int64): int64
+	return 0
+end
+

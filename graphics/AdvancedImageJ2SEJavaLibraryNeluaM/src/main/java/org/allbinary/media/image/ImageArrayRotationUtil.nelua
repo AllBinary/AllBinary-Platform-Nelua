@@ -1,0 +1,115 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageArrayRotationUtil extends Object
+-- jfield ImageArrayRotationUtil logUtil commonStrings TOTAL_ANGLE
+global ImageArrayRotationUtil__sinit: int64 = 0
+global ImageArrayRotationUtil__sv_instance: int64 = 0
+function ImageArrayRotationUtil__sget_instance(): int64
+	ImageArrayRotationUtil__clinit()
+	return ImageArrayRotationUtil__sv_instance
+end
+function ImageArrayRotationUtil__sset_instance(v: int64): int64
+	ImageArrayRotationUtil__clinit()
+	ImageArrayRotationUtil__sv_instance = v
+	return v
+end
+function ImageArrayRotationUtil__clinit(): int64
+	if (ImageArrayRotationUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageArrayRotationUtil__sinit = 1
+	Object__clinit()
+	ImageArrayRotationUtil__sv_instance = ImageArrayRotationUtil__new_0()
+	return 0
+end
+function ImageArrayRotationUtil__initFields(this: int64): int64
+	ImageArrayRotationUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArrayRotationUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArrayRotationUtil__uset_TOTAL_ANGLE(this, jr_str("totalAngle: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageArrayRotationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ImageArrayRotationUtil__initFields(this)
+end
+function ImageArrayRotationUtil__new_0(): int64
+	ImageArrayRotationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageArrayRotationUtil local jv_t1: int64 = jsize_ImageArrayRotationUtil in jnew(jv_t0, jv_t1) end)
+	ImageArrayRotationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageArrayRotationUtil__s_getInstance_0(): int64
+	ImageArrayRotationUtil__clinit()
+	return ImageArrayRotationUtil__sget_instance()
+end
+function ImageArrayRotationUtil__m_process_3__pOSO(this: int64, p_imageProcessorInput: int64, p_input: int64, p_visitor: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	local l_input: int64 = p_input
+	local l_visitor: int64 = p_visitor
+	local l_totalAngle: int64 = 0
+	if (l_input == jgetf_UP(ImageArrayRotationUtil__uget_commonStrings(this))) then
+		l_totalAngle = Integer__s_valueOf_1__hI((-90))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_input == jgetf_DOWN(ImageArrayRotationUtil__uget_commonStrings(this))) then
+		l_totalAngle = Integer__s_valueOf_1__hI(90)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_totalAngle = Integer__s_valueOfString_1(l_input)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_generatedBufferedImage: int64 = 0
+	local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(l_imageProcessorInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N68476: boolean = true
+		while true do
+			if (not jfirst_N68476) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68476 = false
+			if (not (l_index < jr_alen(l_bufferedImageArray))) then
+				break
+			end
+			do local jv_t2: int64 = ImageArrayRotationUtil__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = ImageArrayRotationUtil__uget_TOTAL_ANGLE(this) local jv_t1: int64 = jr_strOf(l_totalAngle) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jgetf_RUN(ImageArrayRotationUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+			l_generatedBufferedImage = (do local jv_t6: int64 = ImageJ2SERotationUtil__s_getInstance_0() local jv_t7: int64 = jr_aget(l_bufferedImageArray, l_index) local jv_t8: int64 = jm_intValue_0(l_totalAngle) in jm_getRotatedImage_2__hOI(jv_t6, jv_t7, jv_t8) end)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_visit_3__hOSI(l_visitor, l_generatedBufferedImage, l_input, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

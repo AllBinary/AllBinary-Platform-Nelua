@@ -1,0 +1,122 @@
+-- jpackage org.allbinary.logic.system.hardware.linux
+-- jclass PCComponentFactory extends Object
+-- jfield PCComponentFactory logUtil componentFactory
+global PCComponentFactory__sinit: int64 = 0
+global PCComponentFactory__sv_instance: int64 = 0
+function PCComponentFactory__sget_instance(): int64
+	PCComponentFactory__clinit()
+	return PCComponentFactory__sv_instance
+end
+function PCComponentFactory__sset_instance(v: int64): int64
+	PCComponentFactory__clinit()
+	PCComponentFactory__sv_instance = v
+	return v
+end
+function PCComponentFactory__clinit(): int64
+	if (PCComponentFactory__sinit ~= 0) then
+		return 0
+	end
+	PCComponentFactory__sinit = 1
+	Object__clinit()
+	PCComponentFactory__sv_instance = PCComponentFactory__new_0()
+	return 0
+end
+function PCComponentFactory__initFields(this: int64): int64
+	PCComponentFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PCComponentFactory__uset_componentFactory(this, ComponentFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PCComponentFactory__s_getInstance_0(): int64
+	PCComponentFactory__clinit()
+	return PCComponentFactory__sget_instance()
+end
+function PCComponentFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PCComponentFactory__initFields(this)
+	return 0
+end
+function PCComponentFactory__new_0(): int64
+	PCComponentFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PCComponentFactory local jv_t1: int64 = jsize_PCComponentFactory in jnew(jv_t0, jv_t1) end)
+	PCComponentFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PCComponentFactory__m_getInstance_2__pSS(this: int64, p_component: int64, p_componentData: int64): int64
+	local l_component: int64 = p_component
+	local l_componentData: int64 = p_componentData
+	while true do
+		if (l_component ~= 0) then
+			if (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return Ethernet__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return Bridge__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return HardDriveController__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return Media__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return HardDriveController__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return Usb__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return Video__new_1(l_componentData)
+			elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+				return PCI__new_1(l_componentData)
+			end
+		end
+		return Unknown__new_1(l_componentData)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PCComponentFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return Unknown__new_1(jgetf_EXCEPTION(l_commonStrings))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PCComponentFactory__m_getComponentType_1__pS(this: int64, p_component: int64): int64
+	local l_component: int64 = p_component
+	if (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_ETHERNET(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_BRIDGE(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_IDE(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_MULTIMEDIA(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_SCSI(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_USB(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_indexOf_1__hS(l_component, jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory(this)))) >= 0) then
+		return jm_toString_0(jgetf_VGA(PCComponentFactory__uget_componentFactory(this)))
+	elseif (jm_compareTo_1__hS(l_component, jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory(this)))) == 0) then
+		return jm_toString_0(jgetf_PCI(PCComponentFactory__uget_componentFactory(this)))
+	end
+	return jm_toString_0(jgetf_UNKNOWN(PCComponentFactory__uget_componentFactory(this)))
+end
+

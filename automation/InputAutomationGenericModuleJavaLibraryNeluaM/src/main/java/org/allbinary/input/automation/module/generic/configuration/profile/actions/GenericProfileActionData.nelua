@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions
+-- jclass GenericProfileActionData extends Object
+global GenericProfileActionData__sinit: int64 = 0
+global GenericProfileActionData__sv_NAME: int64 = 0
+function GenericProfileActionData__sget_NAME(): int64
+	GenericProfileActionData__clinit()
+	return GenericProfileActionData__sv_NAME
+end
+function GenericProfileActionData__sset_NAME(v: int64): int64
+	GenericProfileActionData__clinit()
+	GenericProfileActionData__sv_NAME = v
+	return v
+end
+global GenericProfileActionData__sv_SCRIPT: int64 = 0
+function GenericProfileActionData__sget_SCRIPT(): int64
+	GenericProfileActionData__clinit()
+	return GenericProfileActionData__sv_SCRIPT
+end
+function GenericProfileActionData__sset_SCRIPT(v: int64): int64
+	GenericProfileActionData__clinit()
+	GenericProfileActionData__sv_SCRIPT = v
+	return v
+end
+function GenericProfileActionData__clinit(): int64
+	if (GenericProfileActionData__sinit ~= 0) then
+		return 0
+	end
+	GenericProfileActionData__sinit = 1
+	Object__clinit()
+	GenericProfileActionData__sv_NAME = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_NAME")
+	GenericProfileActionData__sv_SCRIPT = jr_str("GENERIC_CONFIGURATION_PROFILE_ACTION_SCRIPT")
+	return 0
+end
+function GenericProfileActionData__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionData__initFields(this)
+	return 0
+end
+function GenericProfileActionData__new_0(): int64
+	GenericProfileActionData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionData local jv_t1: int64 = jsize_GenericProfileActionData in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

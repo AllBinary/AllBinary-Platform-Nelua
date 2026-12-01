@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.logic.math
+-- jclass J2SEMath extends Object
+global J2SEMath__sinit: int64 = 0
+global J2SEMath__sv_instance: int64 = 0
+function J2SEMath__sget_instance(): int64
+	J2SEMath__clinit()
+	return J2SEMath__sv_instance
+end
+function J2SEMath__sset_instance(v: int64): int64
+	J2SEMath__clinit()
+	J2SEMath__sv_instance = v
+	return v
+end
+function J2SEMath__clinit(): int64
+	if (J2SEMath__sinit ~= 0) then
+		return 0
+	end
+	J2SEMath__sinit = 1
+	Object__clinit()
+	J2SEMath__sv_instance = J2SEMath__new_0()
+	return 0
+end
+function J2SEMath__initFields(this: int64): int64
+	return 0
+end
+function J2SEMath__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return J2SEMath__initFields(this)
+end
+function J2SEMath__new_0(): int64
+	J2SEMath__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_J2SEMath local jv_t1: int64 = jsize_J2SEMath in jnew(jv_t0, jv_t1) end)
+	J2SEMath__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function J2SEMath__s_getInstance_0(): int64
+	J2SEMath__clinit()
+	return J2SEMath__sget_instance()
+end
+function J2SEMath__m_round_1__pD(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return Math__s_roundFloat_1(l_value)
+end
+function J2SEMath__m_abs_1__pD(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return (do if (jf(l_value) < jf(jd(0.0))) then in jd((0.0 - jf(l_value))) else in l_value end end)
+end
+function J2SEMath__m_absdouble_1__pD(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return (do if (jf(l_value) < jf(jd(0.0))) then in jd((0.0 - jf(l_value))) else in l_value end end)
+end
+

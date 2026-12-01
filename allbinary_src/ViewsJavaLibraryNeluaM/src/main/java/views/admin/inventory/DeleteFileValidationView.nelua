@@ -1,0 +1,119 @@
+-- jpackage views.admin.inventory
+-- jclass DeleteFileValidationView extends InventoryItemView implements ValidationComponentInterface
+-- jfield DeleteFileValidationView id
+global DeleteFileValidationView__sinit: int64 = 0
+function DeleteFileValidationView__clinit(): int64
+	if (DeleteFileValidationView__sinit ~= 0) then
+		return 0
+	end
+	DeleteFileValidationView__sinit = 1
+	InventoryItemView__clinit()
+	return 0
+end
+function DeleteFileValidationView__initFields(this: int64): int64
+	return 0
+end
+function DeleteFileValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	InventoryItemView__init_2(this, l_transformInfoInterface, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DeleteFileValidationView__initFields(this)
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DeleteFileValidationView__new_1(p_transformInfoInterface: int64): int64
+	DeleteFileValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DeleteFileValidationView local jv_t1: int64 = jsize_DeleteFileValidationView in jnew(jv_t0, jv_t1) end)
+	DeleteFileValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DeleteFileValidationView__m_getFormData_0(this: int64): int64
+	local l_hashMap: int64 = jm_toHashMap_0(RequestParams__new_1(DeleteFileValidationView__uget_request(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_hashMap == 0) then
+		jthrow(Exception__new_1(jr_str("No Request Params Found")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	DeleteFileValidationView__uset_id(this, jm_get_1__hS(l_hashMap, jgetf_ID(DeleteFileValidationView__uget_basicItemData(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DeleteFileValidationView__m_isValid_0(this: int64): int64
+	while true do
+		if ((DeleteFileValidationView__uget_id(this) == 0) or jt(jnot((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = DeleteFileValidationView__uget_id(this) in jm_isNumber_1__hS(jv_t0, jv_t1) end)))) then
+			return 0
+		end
+		DeleteFileValidationView__uset_itemInterface(this, (do local jv_t2: int64 = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()) local jv_t3: int64 = DeleteFileValidationView__uget_id(this) in jm_getItem_1__hS(jv_t2, jv_t3) end))
+		if (jexc ~= 0) then
+			break
+		end
+		if (DeleteFileValidationView__uget_itemInterface(this) == 0) then
+			return 0
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DeleteFileValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function DeleteFileValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function DeleteFileValidationView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if ((DeleteFileValidationView__uget_id(this) == 0) or jt(jnot((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = DeleteFileValidationView__uget_id(this) in jm_isNumber_1__hS(jv_t0, jv_t1) end)))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Id is not valid.<br />"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((do local jv_t2: int64 = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0()) local jv_t3: int64 = DeleteFileValidationView__uget_id(this) in jm_getItem_1__hS(jv_t2, jv_t3) end) == 0) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Item does not exist.<br />"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		return jr_str("Unkown Validation Error.<br />")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DeleteFileValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return InventoryItemView__m_getTransformInfoInterface_0(this)
+end
+

@@ -1,0 +1,275 @@
+-- jpackage org.allbinary.logic.math
+-- jclass SmallIntegerSingletonFactory extends Object
+-- jfield SmallIntegerSingletonFactory NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY STRING_ARRAY MIN lastMin lastNegativeMin
+global SmallIntegerSingletonFactory__sinit: int64 = 0
+global SmallIntegerSingletonFactory__sv_instance: int64 = 0
+function SmallIntegerSingletonFactory__sget_instance(): int64
+	SmallIntegerSingletonFactory__clinit()
+	return SmallIntegerSingletonFactory__sv_instance
+end
+function SmallIntegerSingletonFactory__sset_instance(v: int64): int64
+	SmallIntegerSingletonFactory__clinit()
+	SmallIntegerSingletonFactory__sv_instance = v
+	return v
+end
+function SmallIntegerSingletonFactory__clinit(): int64
+	if (SmallIntegerSingletonFactory__sinit ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__sinit = 1
+	Object__clinit()
+	SmallIntegerSingletonFactory__sv_instance = SmallIntegerSingletonFactory__new_0()
+	return 0
+end
+function SmallIntegerSingletonFactory__initFields(this: int64): int64
+	SmallIntegerSingletonFactory__uset_NEGATIVE_MAX(this, 500)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__uset_POSITIVE_MAX(this, 721)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__uset_INTEGER_ARRAY(this, jr_newArray(ji((do local jl_t0: int64 = SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this) in (jl_t0 + SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this)) end))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__uset_STRING_ARRAY(this, jr_newArray(ji((do local jl_t1: int64 = SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this) in (jl_t1 + SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this)) end))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__uset_MIN(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__uset_lastMin(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__uset_lastNegativeMin(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallIntegerSingletonFactory__s_getInstance_0(): int64
+	SmallIntegerSingletonFactory__clinit()
+	return SmallIntegerSingletonFactory__sget_instance()
+end
+function SmallIntegerSingletonFactory__m_getMin_0(this: int64): int64
+	local l_minAllowed: int64 = jm_getMinAllowed_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (SmallIntegerSingletonFactory__uget_MIN(this) <= l_minAllowed) then
+		if jt(J2MEUtil__s_isJ2ME_0()) then
+		elseif jt(AndroidUtil__s_isAndroid_0()) then
+			local l_logUtil: int64 = LogUtil__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_putF_3__hSOS(l_logUtil, jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Android InputFactory was initialized before GameMidlet: ")) local jv_t1: int64 = SmallIntegerSingletonFactory__uget_MIN(this) in jm_appendint_1__hI(jv_t0, jv_t1) end)), this, jr_str("getMin"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_initWithRange_2__hII(this, 657, 6)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			local l_logUtil_d1: int64 = LogUtil__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_putF_3__hSOS(l_logUtil_d1, jm_toString_0((do local jv_t2: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ")) local jv_t3: int64 = SmallIntegerSingletonFactory__uget_MIN(this) in jm_appendint_1__hI(jv_t2, jv_t3) end)), this, jr_str("getMin"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_initWithRange_2__hII(this, 720, 6)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (SmallIntegerSingletonFactory__uget_MIN(this) <= l_minAllowed) then
+		local l_logUtil_d2: int64 = LogUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_put_4__hSOSO(l_logUtil_d2, jr_str("This means you loaded the InputFactory before determining the platform input size requirements."), this, jr_str("getMin"), Exception__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return SmallIntegerSingletonFactory__uget_MIN(this)
+end
+function SmallIntegerSingletonFactory__m_getMinAllowed_0(this: int64): int64
+	if jt(J2MEUtil__s_isJ2ME_0()) then
+		return 0
+	else
+		if jt(AndroidUtil__s_isAndroid_0()) then
+			return 257
+		else
+			return 23
+		end
+	end
+	return 0
+end
+function SmallIntegerSingletonFactory__m_initWithRange_2__pII(this: int64, p_value: int64, p_negativeValue: int64): int64
+	local l_value: int64 = p_value
+	local l_negativeValue: int64 = p_negativeValue
+	do
+		local l_index: int64 = ji((l_value - 1))
+		local jfirst_N68466: boolean = true
+		while true do
+			if (not jfirst_N68466) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N68466 = false
+			if (not (l_index >= SmallIntegerSingletonFactory__uget_lastMin(this))) then
+				break
+			end
+			do local jv_t0: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t1: int64 = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))) local jv_t2: int64 = Integer__new_1(l_index) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = ji((l_negativeValue - 1))
+		local jfirst_N68627: boolean = true
+		while true do
+			if (not jfirst_N68627) then
+				l_index_d1 = ji((l_index_d1 - 1))
+			end
+			jfirst_N68627 = false
+			if (not (l_index_d1 >= SmallIntegerSingletonFactory__uget_lastNegativeMin(this))) then
+				break
+			end
+			do local jv_t3: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t4: int64 = l_index_d1 local jv_t5: int64 = Integer__new_1(ji((0 - l_index_d1))) jr_aset(jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (SmallIntegerSingletonFactory__uget_lastMin(this) < l_value) then
+		SmallIntegerSingletonFactory__uset_lastMin(this, l_value)
+		SmallIntegerSingletonFactory__uset_MIN(this, l_value)
+	end
+	if (SmallIntegerSingletonFactory__uget_lastNegativeMin(this) < l_negativeValue) then
+		SmallIntegerSingletonFactory__uset_lastNegativeMin(this, l_negativeValue)
+	end
+	return 0
+end
+function SmallIntegerSingletonFactory__m_init_0(this: int64): int64
+	if ((do local jl_t0: int64 = SmallIntegerSingletonFactory__uget_lastMin(this) in (jl_t0 < SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this)) end) or (do local jl_t1: int64 = SmallIntegerSingletonFactory__uget_lastNegativeMin(this) in (jl_t1 < SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this)) end)) then
+		do
+			local l_index: int64 = ji((SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this) - 1))
+			local jfirst_N69052: boolean = true
+			while true do
+				if (not jfirst_N69052) then
+					l_index = ji((l_index - 1))
+				end
+				jfirst_N69052 = false
+				if (not (l_index >= SmallIntegerSingletonFactory__uget_lastMin(this))) then
+					break
+				end
+				do local jv_t2: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t3: int64 = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))) local jv_t4: int64 = Integer__new_1(l_index) jr_aset(jv_t2, jv_t3, jv_t4) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index_d1: int64 = ji((SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this) - 1))
+			local jfirst_N69216: boolean = true
+			while true do
+				if (not jfirst_N69216) then
+					l_index_d1 = ji((l_index_d1 - 1))
+				end
+				jfirst_N69216 = false
+				if (not (l_index_d1 >= SmallIntegerSingletonFactory__uget_lastNegativeMin(this))) then
+					break
+				end
+				do local jv_t5: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t6: int64 = l_index_d1 local jv_t7: int64 = Integer__new_1(ji((0 - l_index_d1))) jr_aset(jv_t5, jv_t6, jv_t7) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		SmallIntegerSingletonFactory__uset_lastMin(this, SmallIntegerSingletonFactory__uget_POSITIVE_MAX(this))
+		SmallIntegerSingletonFactory__uset_MIN(this, SmallIntegerSingletonFactory__uget_lastMin(this))
+		SmallIntegerSingletonFactory__uset_lastNegativeMin(this, SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))
+	end
+	return 0
+end
+function SmallIntegerSingletonFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallIntegerSingletonFactory__initFields(this)
+	jm_initWithRange_2__hII(this, 23, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallIntegerSingletonFactory__new_0(): int64
+	SmallIntegerSingletonFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SmallIntegerSingletonFactory local jv_t1: int64 = jsize_SmallIntegerSingletonFactory in jnew(jv_t0, jv_t1) end)
+	SmallIntegerSingletonFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SmallIntegerSingletonFactory__m_getAt_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return (do local jv_t0: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t1: int64 = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))) in jr_aget(jv_t0, jv_t1) end)
+end
+function SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	if (do local jl_t0: int64 = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))) in (jl_t0 > ji((jr_alen(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this)) - 1))) end) then
+		return (do local jv_t1: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t2: int64 = ji(((-1) + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))) in jr_aget(jv_t1, jv_t2) end)
+	end
+	return (do local jv_t3: int64 = SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this) local jv_t4: int64 = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this))) in jr_aget(jv_t3, jv_t4) end)
+end
+function SmallIntegerSingletonFactory__m_createInstance_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	local l_integer: int64 = jm_getAt_1__hI(this, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_integer == 0) then
+		l_integer = Integer__new_1(l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_integer
+end
+function SmallIntegerSingletonFactory__m_getString_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	local l_i: int64 = ji((l_index + SmallIntegerSingletonFactory__uget_NEGATIVE_MAX(this)))
+	if (jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this), l_i) == 0) then
+		do local jv_t0: int64 = SmallIntegerSingletonFactory__uget_STRING_ARRAY(this) local jv_t1: int64 = l_i local jv_t2: int64 = jm_toString_0(jr_aget(SmallIntegerSingletonFactory__uget_INTEGER_ARRAY(this), l_i)) jr_aset(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jr_aget(SmallIntegerSingletonFactory__uget_STRING_ARRAY(this), l_i)
+end
+

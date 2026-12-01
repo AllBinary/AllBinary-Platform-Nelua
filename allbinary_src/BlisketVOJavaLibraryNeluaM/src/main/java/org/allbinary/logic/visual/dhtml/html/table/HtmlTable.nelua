@@ -1,0 +1,220 @@
+-- jpackage org.allbinary.logic.visual.dhtml.html.table
+-- jclass HtmlTable extends HtmlTag
+-- jfield HtmlTable END START ENDTAG CLASS DIRECTION ID LANG UNITS BORDER CELLPADDING CELLSPACING COLS FLOAT FRAME RULES STYLE BORDERCOLLAPSE numberOfColumns before border cellpadding cellspacing style name after htmlRowsVector
+global HtmlTable__sinit: int64 = 0
+function HtmlTable__clinit(): int64
+	if (HtmlTable__sinit ~= 0) then
+		return 0
+	end
+	HtmlTable__sinit = 1
+	HtmlTag__clinit()
+	return 0
+end
+function HtmlTable__initFields(this: int64): int64
+	HtmlTable__uset_END(this, jr_str(">"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_START(this, jr_str("<table "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_ENDTAG(this, jr_str("</table>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_CLASS(this, jr_str("class"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_DIRECTION(this, jr_str("dir"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_ID(this, jr_str("id"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_LANG(this, jr_str("lang"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_UNITS(this, jr_str("units"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_BORDER(this, jr_str("border"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_CELLPADDING(this, jr_str("cellpadding"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_CELLSPACING(this, jr_str("cellspacing"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_COLS(this, jr_str("cols"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_FLOAT(this, jr_str("float"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_FRAME(this, jr_str("frame"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_RULES(this, jr_str("rules"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_STYLE(this, jr_str("style"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_BORDERCOLLAPSE(this, jr_str("border-collapse: collapse"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__uset_numberOfColumns(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlTable__init_4(this: int64, p_before: int64, p_cellpadding: int64, p_cellspacing: int64, p_after: int64): int64
+	local l_before: int64 = p_before
+	local l_cellpadding: int64 = p_cellpadding
+	local l_cellspacing: int64 = p_cellspacing
+	local l_after: int64 = p_after
+	HtmlTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlTable__initFields(this)
+	HtmlTable__uset_before(this, l_before)
+	HtmlTable__uset_cellpadding(this, l_cellpadding)
+	HtmlTable__uset_cellspacing(this, l_cellspacing)
+	HtmlTable__uset_after(this, l_after)
+	HtmlTable__uset_htmlRowsVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = this local jv_t1: int64 = HtmlTable__uget_BORDER(this) local jv_t2: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) HtmlTable__u_addAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = this local jv_t4: int64 = HtmlTable__uget_CELLPADDING(this) local jv_t5: int64 = HtmlTable__uget_cellpadding(this) HtmlTable__u_addAttribute_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = this local jv_t7: int64 = HtmlTable__uget_CELLSPACING(this) local jv_t8: int64 = HtmlTable__uget_cellspacing(this) HtmlTable__u_addAttribute_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = this local jv_t10: int64 = HtmlTable__uget_STYLE(this) local jv_t11: int64 = HtmlTable__uget_BORDERCOLLAPSE(this) HtmlTable__u_addAttribute_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlTable__new_4(p_before: int64, p_cellpadding: int64, p_cellspacing: int64, p_after: int64): int64
+	HtmlTable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HtmlTable local jv_t1: int64 = jsize_HtmlTable in jnew(jv_t0, jv_t1) end)
+	HtmlTable__init_4(this, p_before, p_cellpadding, p_cellspacing, p_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HtmlTable__m_addRow_1__pO(this: int64, p_htmlRow: int64): int64
+	local l_htmlRow: int64 = p_htmlRow
+	if (do local jl_t0: int64 = HtmlTable__uget_numberOfColumns(this) in (jl_t0 < jm_getNumberOfColumns_0(l_htmlRow)) end) then
+		HtmlTable__uset_numberOfColumns(this, jm_getNumberOfColumns_0(l_htmlRow))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_add_1__hO(HtmlTable__uget_htmlRowsVector(this), l_htmlRow)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlTable__m_toString_0(this: int64): int64
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_result: int64 = jgetf_EMPTY_STRING(l_stringUtil)
+	local l_attributeKeys: int64 = jm_toArray_0(jm_keySet_0(HtmlTable__uget_otherAttributes(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_result = HtmlTable__uget_before(this)
+	l_result = jr_concat(l_result, HtmlTable__uget_START(this))
+	l_result = jr_concat(l_result, jr_str(" "))
+	do
+		local l_i: int64 = 0
+		local jfirst_N69551: boolean = true
+		while true do
+			if (not jfirst_N69551) then
+				l_i = ji((l_i + 1))
+			end
+			jfirst_N69551 = false
+			if (not (l_i < jr_alen(l_attributeKeys))) then
+				break
+			end
+			local l_key: int64 = jr_aget(l_attributeKeys, l_i)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_value: int64 = jm_get_1__hS(HtmlTable__uget_otherAttributes(this), l_key)
+			if (jexc ~= 0) then
+				break
+			end
+			if ((l_value ~= 0) and (jm_compareTo_1__hS(l_value, jgetf_EMPTY_STRING(l_stringUtil)) ~= 0)) then
+				l_result = jr_concat(l_result, l_key)
+				l_result = jr_concat(l_result, jr_str("=\""))
+				l_result = jr_concat(l_result, l_value)
+				l_result = jr_concat(l_result, jr_str("\" "))
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_result = jr_concat(l_result, HtmlTable__uget_END(this))
+	local l_size: int64 = jm_size_0(HtmlTable__uget_htmlRowsVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_i_d1: int64 = 0
+		local jfirst_N70003: boolean = true
+		while true do
+			if (not jfirst_N70003) then
+				l_i_d1 = ji((l_i_d1 + 1))
+			end
+			jfirst_N70003 = false
+			if (not (l_i_d1 < l_size)) then
+				break
+			end
+			l_result = jr_concat(l_result, jm_toString_0(jm_get_1__hI(HtmlTable__uget_htmlRowsVector(this), l_i_d1)))
+			if (jexc ~= 0) then
+				break
+			end
+			l_result = jr_concat(l_result, jr_str(" "))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_result = jr_concat(l_result, HtmlTable__uget_ENDTAG(this))
+	l_result = jr_concat(l_result, HtmlTable__uget_after(this))
+	return l_result
+end
+

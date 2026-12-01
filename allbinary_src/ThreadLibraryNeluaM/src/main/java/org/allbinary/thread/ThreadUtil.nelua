@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.thread
+-- jclass ThreadUtil extends Object
+-- jfield ThreadUtil logUtil JOIN
+global ThreadUtil__sinit: int64 = 0
+global ThreadUtil__sv_instance: int64 = 0
+function ThreadUtil__sget_instance(): int64
+	ThreadUtil__clinit()
+	return ThreadUtil__sv_instance
+end
+function ThreadUtil__sset_instance(v: int64): int64
+	ThreadUtil__clinit()
+	ThreadUtil__sv_instance = v
+	return v
+end
+function ThreadUtil__clinit(): int64
+	if (ThreadUtil__sinit ~= 0) then
+		return 0
+	end
+	ThreadUtil__sinit = 1
+	Object__clinit()
+	ThreadUtil__sv_instance = ThreadUtil__new_0()
+	return 0
+end
+function ThreadUtil__initFields(this: int64): int64
+	ThreadUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThreadUtil__uset_JOIN(this, jr_str("join"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ThreadUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ThreadUtil__initFields(this)
+end
+function ThreadUtil__new_0(): int64
+	ThreadUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ThreadUtil local jv_t1: int64 = jsize_ThreadUtil in jnew(jv_t0, jv_t1) end)
+	ThreadUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ThreadUtil__s_getInstance_0(): int64
+	ThreadUtil__clinit()
+	return ThreadUtil__sget_instance()
+end
+function ThreadUtil__m_isRunning_1__pO(this: int64, p_thread: int64): int64
+	local l_thread: int64 = p_thread
+	if ((l_thread ~= 0) and jt(jm_isAlive_0(l_thread))) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function ThreadUtil__m_join_1__pO(this: int64, p_thread: int64): int64
+	local l_thread: int64 = p_thread
+	if jt(jm_isRunning_1__hO(ThreadUtil__s_getInstance_0(), l_thread)) then
+		do local jv_t0: int64 = ThreadUtil__uget_logUtil(this) local jv_t1: int64 = jr_str("Waiting for Thread To Join/End") local jv_t2: int64 = this local jv_t3: int64 = ThreadUtil__uget_JOIN(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_join_0(l_thread)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

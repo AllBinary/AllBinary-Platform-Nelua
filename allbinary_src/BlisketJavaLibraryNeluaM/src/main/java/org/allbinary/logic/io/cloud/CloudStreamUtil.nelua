@@ -1,0 +1,128 @@
+-- jpackage org.allbinary.logic.io
+-- jclass CloudStreamUtil extends Object
+-- jfield CloudStreamUtil logUtil
+global CloudStreamUtil__sinit: int64 = 0
+global CloudStreamUtil__sv_instance: int64 = 0
+function CloudStreamUtil__sget_instance(): int64
+	CloudStreamUtil__clinit()
+	return CloudStreamUtil__sv_instance
+end
+function CloudStreamUtil__sset_instance(v: int64): int64
+	CloudStreamUtil__clinit()
+	CloudStreamUtil__sv_instance = v
+	return v
+end
+function CloudStreamUtil__clinit(): int64
+	if (CloudStreamUtil__sinit ~= 0) then
+		return 0
+	end
+	CloudStreamUtil__sinit = 1
+	Object__clinit()
+	CloudStreamUtil__sv_instance = CloudStreamUtil__new_0()
+	return 0
+end
+function CloudStreamUtil__initFields(this: int64): int64
+	CloudStreamUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CloudStreamUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CloudStreamUtil__initFields(this)
+end
+function CloudStreamUtil__new_0(): int64
+	CloudStreamUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CloudStreamUtil local jv_t1: int64 = jsize_CloudStreamUtil in jnew(jv_t0, jv_t1) end)
+	CloudStreamUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CloudStreamUtil__s_getInstance_0(): int64
+	CloudStreamUtil__clinit()
+	return CloudStreamUtil__sget_instance()
+end
+function CloudStreamUtil__m_getFile_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	local l_inputStream: int64 = AbFileInputStream__s_createFromAbFile_1__hO(l_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_available: int64 = jm_available_0(l_inputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_available > 0) then
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = CloudStreamUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Cloud File Bytes: "), jr_strOfLong(l_available)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("processRequest()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return l_inputStream
+end
+function CloudStreamUtil__m_getFileAnyWhere_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	local l_inputStream: int64 = AbFileLocalInputStream__new_1(l_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_available: int64 = jm_available_0(l_inputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_available > 0) then
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = CloudStreamUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Local File Bytes: "), jr_strOfLong(l_available)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("processRequest()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_available = jm_available_0(l_inputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_available > 0) then
+			if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+				do local jv_t8: int64 = CloudStreamUtil__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("Cloud File Bytes: "), jr_strOfLong(l_available)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("processRequest()") jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return l_inputStream
+end
+function CloudStreamUtil__m_getFileLocal_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	local l_inputStream: int64 = AbFileLocalInputStream__new_1(l_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_available: int64 = jm_available_0(l_inputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_available > 0) then
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = CloudStreamUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Local File Bytes: "), jr_strOfLong(l_available)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("processRequest()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return l_inputStream
+end
+

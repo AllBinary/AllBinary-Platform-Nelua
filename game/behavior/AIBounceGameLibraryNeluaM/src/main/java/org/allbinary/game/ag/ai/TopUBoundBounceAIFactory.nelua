@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass TopUBoundBounceAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+global TopUBoundBounceAIFactory__sinit: int64 = 0
+function TopUBoundBounceAIFactory__clinit(): int64
+	if (TopUBoundBounceAIFactory__sinit ~= 0) then
+		return 0
+	end
+	TopUBoundBounceAIFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TopUBoundBounceAIFactory__initFields(this: int64): int64
+	return 0
+end
+function TopUBoundBounceAIFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TopUBoundBounceAIFactory__initFields(this)
+end
+function TopUBoundBounceAIFactory__new_0(): int64
+	TopUBoundBounceAIFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TopUBoundBounceAIFactory local jv_t1: int64 = jsize_TopUBoundBounceAIFactory in jnew(jv_t0, jv_t1) end)
+	TopUBoundBounceAIFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TopUBoundBounceAIFactory__m_getInstance_3__pOOO(this: int64, p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	local l_velocityInterfaceCompositeInterface: int64 = l_ownerLayerInterface
+	local l_velocityInterface: int64 = jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_maxDistancePerTick: int64 = (do local jv_t0: int64 = jm_getMaxForwardVelocity_0(l_velocityInterface) local jv_t1: int64 = jm_getScaledFactor_0(jm_getVelocityXBasicDecimalP_0(l_velocityInterface)) in jishr(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_halfWidth: int64 = ji((ji((ji((jm_getWidth_0(l_ownerLayerInterface) * 2)) + l_maxDistancePerTick)) + 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_halfHeight: int64 = ji((ji((ji((jm_getHeight_0(l_ownerLayerInterface) * 2)) + l_maxDistancePerTick)) + 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_point: int64 = jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_halfWidth, ji((l_halfHeight + 60)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = (do local jv_t4: int64 = l_point local jv_t5: int64 = (ji((do local jl_t2: int64 = ji((jm_getLastWidth_0(l_displayInfo) - l_halfWidth)) in (jl_t2 - jm_getX_0(l_point)) end))) local jv_t6: int64 = (ji((do local jl_t3: int64 = ji((jm_getLastHeight_0(l_displayInfo) - l_halfHeight)) in (jl_t3 - jm_getY_0(l_point)) end))) in Rectangle__new_3(jv_t4, jv_t5, jv_t6) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t7: int64 = l_ownerLayerInterface local jv_t8: int64 = l_gameInput local jv_t9: int64 = TopULayerBounds__new_1(l_rectangle) local jv_t10: int64 = ReverseVelocityBoundsVisitor__new_1(l_ownerLayerInterface) in BoundBounceAI__new_4(jv_t7, jv_t8, jv_t9, jv_t10) end)
+end
+

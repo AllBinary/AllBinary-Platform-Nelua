@@ -1,0 +1,252 @@
+-- jpackage org.allbinary.game.behavior.topview.placement
+-- jclass PropsTileMapPlacementVisitor extends TileMapPlacementVisitor
+-- jfield PropsTileMapPlacementVisitor logUtil randomFactory
+global PropsTileMapPlacementVisitor__sinit: int64 = 0
+function PropsTileMapPlacementVisitor__clinit(): int64
+	if (PropsTileMapPlacementVisitor__sinit ~= 0) then
+		return 0
+	end
+	PropsTileMapPlacementVisitor__sinit = 1
+	TileMapPlacementVisitor__clinit()
+	return 0
+end
+function PropsTileMapPlacementVisitor__initFields(this: int64): int64
+	PropsTileMapPlacementVisitor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PropsTileMapPlacementVisitor__uset_randomFactory(this, MyRandomFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PropsTileMapPlacementVisitor__init_0(this: int64): int64
+	TileMapPlacementVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PropsTileMapPlacementVisitor__initFields(this)
+end
+function PropsTileMapPlacementVisitor__new_0(): int64
+	PropsTileMapPlacementVisitor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PropsTileMapPlacementVisitor local jv_t1: int64 = jsize_PropsTileMapPlacementVisitor in jnew(jv_t0, jv_t1) end)
+	PropsTileMapPlacementVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PropsTileMapPlacementVisitor__m_visit_2__pOA(this: int64, p_lastMap: int64, p_mapData: int64): int64
+	local l_lastMap: int64 = p_lastMap
+	local l_mapData: int64 = p_mapData
+	local l_layerIndex: int64 = 0
+	local l_tileLayer: int64 = (jm_getLayer_1__hI(l_lastMap, l_layerIndex))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_mapArray: int64 = jm_getMapArray_0(l_tileLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_mapData)
+	local l_size2: int64 = jr_alen(jr_aget(l_mapData, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70340: boolean = true
+		while true do
+			if (not jfirst_N70340) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70340 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do
+				local l_index2: int64 = 0
+				local jfirst_N70348: boolean = true
+				while true do
+					if (not jfirst_N70348) then
+						l_index2 = ji((l_index2 + 1))
+					end
+					jfirst_N70348 = false
+					if (not (l_index2 < l_size2)) then
+						break
+					end
+					if (jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 14) then
+					else
+						jm_visit2_4__hAAII(this, l_mapArray, l_mapData, l_index, l_index2)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jirem(l_index, 7) == 0) then
+						if (jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 19) then
+							local l_randomInt: int64 = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this), 3)
+							if (jexc ~= 0) then
+								break
+							end
+							if (l_randomInt == 0) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 1)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt == 1) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 81)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt == 2) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 97)
+								if (jexc ~= 0) then
+									break
+								end
+							end
+						elseif (jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 17) then
+							local l_randomInt_d1: int64 = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this), 3)
+							if (jexc ~= 0) then
+								break
+							end
+							if (l_randomInt_d1 == 0) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 17)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt_d1 == 1) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 81)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt_d1 == 2) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 97)
+								if (jexc ~= 0) then
+									break
+								end
+							end
+						end
+					end
+					if (jirem(l_index2, 7) == 0) then
+						if (jr_aget(jr_aget(l_mapArray, l_index), l_index2) == 34) then
+							local l_randomInt_d2: int64 = jm_getAbsoluteNextIntAllowZero_1__hI(PropsTileMapPlacementVisitor__uget_randomFactory(this), 4)
+							if (jexc ~= 0) then
+								break
+							end
+							if (l_randomInt_d2 == 0) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 33)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt_d2 == 1) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 65)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt_d2 == 2) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 81)
+								if (jexc ~= 0) then
+									break
+								end
+							elseif (l_randomInt_d2 == 3) then
+								jr_aset(jr_aget(l_mapData, l_index), l_index2, 97)
+								if (jexc ~= 0) then
+									break
+								end
+							end
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PropsTileMapPlacementVisitor__m_visit2_4__pAAII(this: int64, p_mapArray: int64, p_mapData: int64, p_index: int64, p_index2: int64): int64
+	local l_mapArray: int64 = p_mapArray
+	local l_mapData: int64 = p_mapData
+	local l_index: int64 = p_index
+	local l_index2: int64 = p_index2
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_countX: int64 = 0
+	local l_countY: int64 = 0
+	local l_index3: int64 = ji((l_index - 1))
+	do
+		local l_index4: int64 = ji((l_index2 - 1))
+		local jfirst_N71962: boolean = true
+		while true do
+			if (not jfirst_N71962) then
+				l_index4 = ji((l_index4 - 1))
+			end
+			jfirst_N71962 = false
+			if (not (l_index4 > 0)) then
+				break
+			end
+			l_index3 = ji((l_index3 - 1))
+			if ((l_index3 < 0) or (l_index4 < 0)) then
+				return 0
+			end
+			if ((jr_aget(jr_aget(l_mapArray, l_index3), l_index4) ~= 14) or (jr_aget(jr_aget(l_mapData, l_index3), l_index4) ~= 0)) then
+				if ((l_countX > 10) and (l_countY > 10)) then
+					do
+						local l_index5: int64 = ji((l_index3 + 1))
+						local jfirst_N72182: boolean = true
+						while true do
+							if (not jfirst_N72182) then
+								l_index5 = ji((l_index5 + 1))
+							end
+							jfirst_N72182 = false
+							if (not (l_index5 < ji((l_index - 1)))) then
+								break
+							end
+							do
+								local l_index6: int64 = ji((l_index4 + 1))
+								local jfirst_N72190: boolean = true
+								while true do
+									if (not jfirst_N72190) then
+										l_index6 = ji((l_index6 + 1))
+									end
+									jfirst_N72190 = false
+									if (not (l_index6 < ji((l_index2 - 1)))) then
+										break
+									end
+									if ((jr_aget(jr_aget(l_mapArray, l_index5), l_index6) ~= 14) or (jr_aget(jr_aget(l_mapData, l_index5), l_index6) ~= 0)) then
+										return 0
+									end
+								end
+							end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+					end
+					if (jexc ~= 0) then
+						break
+					end
+					local l_x: int64 = ji((l_index - (jidiv(l_countX, 2))))
+					local l_y: int64 = ji((l_index2 - (jidiv(l_countY, 2))))
+					if ((((l_x >= 0) and (l_y >= 0)) and (l_x < jr_alen(l_mapData))) and (l_y < jr_alen(jr_aget(l_mapData, 0)))) then
+					end
+				end
+				return 0
+			end
+			l_countY = ji((l_countY + 1))
+			l_countX = ji((l_countX + 1))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,41 @@
+-- jpackage org.allbinary.game.collision
+-- jclass Collision2DProcessor extends CollisionProcessor
+global Collision2DProcessor__sinit: int64 = 0
+function Collision2DProcessor__clinit(): int64
+	if (Collision2DProcessor__sinit ~= 0) then
+		return 0
+	end
+	Collision2DProcessor__sinit = 1
+	CollisionProcessor__clinit()
+	return 0
+end
+function Collision2DProcessor__initFields(this: int64): int64
+	return 0
+end
+function Collision2DProcessor__init_0(this: int64): int64
+	CollisionProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Collision2DProcessor__initFields(this)
+end
+function Collision2DProcessor__new_0(): int64
+	Collision2DProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Collision2DProcessor local jv_t1: int64 = jsize_Collision2DProcessor in jnew(jv_t0, jv_t1) end)
+	Collision2DProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Collision2DProcessor__m_isCollision_2__pOO(this: int64, p_myLayer: int64, p_myLayer2: int64): int64
+	local l_myLayer: int64 = p_myLayer
+	local l_myLayer2: int64 = p_myLayer2
+	if ((((do local jl_t0: int64 = jm_getXP_0(l_myLayer2) in (jl_t0 >= jm_getX2_0(l_myLayer)) end) or (do local jl_t1: int64 = jm_getYP_0(l_myLayer2) in (jl_t1 >= jm_getY2_0(l_myLayer)) end)) or (do local jl_t2: int64 = jm_getX2_0(l_myLayer2) in (jl_t2 <= jm_getXP_0(l_myLayer)) end)) or (do local jl_t3: int64 = jm_getY2_0(l_myLayer2) in (jl_t3 <= jm_getYP_0(l_myLayer)) end)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+

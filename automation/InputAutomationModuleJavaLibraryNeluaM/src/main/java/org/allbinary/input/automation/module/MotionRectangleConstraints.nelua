@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.input.automation.module
+-- jclass MotionRectangleConstraints extends Object implements MotionRectangleConstraintsInterface
+-- jfield MotionRectangleConstraints minDimension maxDimension maxMotionRectangles minArea
+global MotionRectangleConstraints__sinit: int64 = 0
+function MotionRectangleConstraints__clinit(): int64
+	if (MotionRectangleConstraints__sinit ~= 0) then
+		return 0
+	end
+	MotionRectangleConstraints__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MotionRectangleConstraints__initFields(this: int64): int64
+	return 0
+end
+function MotionRectangleConstraints__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionRectangleConstraints__initFields(this)
+	return 0
+end
+function MotionRectangleConstraints__new_0(): int64
+	MotionRectangleConstraints__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionRectangleConstraints local jv_t1: int64 = jsize_MotionRectangleConstraints in jnew(jv_t0, jv_t1) end)
+	MotionRectangleConstraints__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MotionRectangleConstraints__m_getMinDimension_0(this: int64): int64
+	return MotionRectangleConstraints__uget_minDimension(this)
+end
+function MotionRectangleConstraints__m_getMaxDimension_0(this: int64): int64
+	return MotionRectangleConstraints__uget_maxDimension(this)
+end
+function MotionRectangleConstraints__m_isTooSmall_1__pO(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	if ((do local jl_t0: int64 = jgetf_width(l_rectangle) in (jl_t0 < jgetf_width(jm_getMinDimension_0(this))) end) or (do local jl_t1: int64 = jgetf_height(l_rectangle) in (jl_t1 < jgetf_height(jm_getMinDimension_0(this))) end)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function MotionRectangleConstraints__m_isAreaTooSmall_1__pO(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	if (do local jl_t1: int64 = ji((do local jl_t0: int64 = jgetf_width(l_rectangle) in (jl_t0 * jgetf_height(l_rectangle)) end)) in (jl_t1 < jm_getMinArea_0(this)) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function MotionRectangleConstraints__m_isTooBig_1__pO(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	if ((do local jl_t0: int64 = jgetf_width(l_rectangle) in (jl_t0 > jgetf_width(jm_getMaxDimension_0(this))) end) or (do local jl_t1: int64 = jgetf_height(l_rectangle) in (jl_t1 > jgetf_height(jm_getMaxDimension_0(this))) end)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function MotionRectangleConstraints__m_isValid_3__pOOO(this: int64, p_frame: int64, p_bufferedImage: int64, p_rectangle: int64): int64
+	local l_frame: int64 = p_frame
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_rectangle: int64 = p_rectangle
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionRectangleConstraints__m_setMinDimension_1__pO(this: int64, p_minDimension: int64): int64
+	local l_minDimension: int64 = p_minDimension
+	MotionRectangleConstraints__uset_minDimension(this, l_minDimension)
+	return 0
+end
+function MotionRectangleConstraints__m_setMaxDimension_1__pO(this: int64, p_maxDimension: int64): int64
+	local l_maxDimension: int64 = p_maxDimension
+	MotionRectangleConstraints__uset_maxDimension(this, l_maxDimension)
+	return 0
+end
+function MotionRectangleConstraints__m_getMaxMotionRectangles_0(this: int64): int64
+	return MotionRectangleConstraints__uget_maxMotionRectangles(this)
+end
+function MotionRectangleConstraints__m_setMaxMotionRectangles_1__pI(this: int64, p_maxMotionRectangles: int64): int64
+	local l_maxMotionRectangles: int64 = p_maxMotionRectangles
+	MotionRectangleConstraints__uset_maxMotionRectangles(this, l_maxMotionRectangles)
+	return 0
+end
+function MotionRectangleConstraints__m_getMinArea_0(this: int64): int64
+	return MotionRectangleConstraints__uget_minArea(this)
+end
+function MotionRectangleConstraints__m_setMinArea_1__pI(this: int64, p_minArea: int64): int64
+	local l_minArea: int64 = p_minArea
+	MotionRectangleConstraints__uset_minArea(this, l_minArea)
+	return 0
+end
+

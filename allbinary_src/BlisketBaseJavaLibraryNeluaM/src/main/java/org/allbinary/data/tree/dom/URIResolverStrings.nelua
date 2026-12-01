@@ -1,0 +1,79 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass URIResolverStrings extends Object
+-- jfield URIResolverStrings IMPORT_URL ATTEMPT BASE NEW_PATH NOTE URL_GLOBAL REQUIRED_EXTENSION RESOLVE
+global URIResolverStrings__sinit: int64 = 0
+global URIResolverStrings__sv_instance: int64 = 0
+function URIResolverStrings__sget_instance(): int64
+	URIResolverStrings__clinit()
+	return URIResolverStrings__sv_instance
+end
+function URIResolverStrings__sset_instance(v: int64): int64
+	URIResolverStrings__clinit()
+	URIResolverStrings__sv_instance = v
+	return v
+end
+function URIResolverStrings__clinit(): int64
+	if (URIResolverStrings__sinit ~= 0) then
+		return 0
+	end
+	URIResolverStrings__sinit = 1
+	Object__clinit()
+	URIResolverStrings__sv_instance = URIResolverStrings__new_0()
+	return 0
+end
+function URIResolverStrings__initFields(this: int64): int64
+	URIResolverStrings__uset_IMPORT_URL(this, jr_str("/{import url}"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_ATTEMPT(this, jr_str("attempt to use xsl:import: href="))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_BASE(this, jr_str("\x0aBase= "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_NEW_PATH(this, jr_str("\x0aNew path= "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_NOTE(this, jr_str("\x0aNote: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_URL_GLOBAL(this, jr_str(" is a urlglobal"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_REQUIRED_EXTENSION(this, jr_str("\x0aRequired Extension: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URIResolverStrings__uset_RESOLVE(this, jr_str("resolve"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function URIResolverStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return URIResolverStrings__initFields(this)
+end
+function URIResolverStrings__new_0(): int64
+	URIResolverStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_URIResolverStrings local jv_t1: int64 = jsize_URIResolverStrings in jnew(jv_t0, jv_t1) end)
+	URIResolverStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function URIResolverStrings__s_getInstance_0(): int64
+	URIResolverStrings__clinit()
+	return URIResolverStrings__sget_instance()
+end
+

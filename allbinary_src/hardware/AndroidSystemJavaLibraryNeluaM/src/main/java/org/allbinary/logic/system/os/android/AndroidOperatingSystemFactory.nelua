@@ -1,0 +1,105 @@
+-- jpackage org.allbinary.logic.system.os.android
+-- jclass AndroidOperatingSystemFactory extends Object
+-- jfield AndroidOperatingSystemFactory logUtil tsUtil
+global AndroidOperatingSystemFactory__sinit: int64 = 0
+global AndroidOperatingSystemFactory__sv_instance: int64 = 0
+function AndroidOperatingSystemFactory__sget_instance(): int64
+	AndroidOperatingSystemFactory__clinit()
+	return AndroidOperatingSystemFactory__sv_instance
+end
+function AndroidOperatingSystemFactory__sset_instance(v: int64): int64
+	AndroidOperatingSystemFactory__clinit()
+	AndroidOperatingSystemFactory__sv_instance = v
+	return v
+end
+function AndroidOperatingSystemFactory__clinit(): int64
+	if (AndroidOperatingSystemFactory__sinit ~= 0) then
+		return 0
+	end
+	AndroidOperatingSystemFactory__sinit = 1
+	Object__clinit()
+	AndroidOperatingSystemFactory__sv_instance = AndroidOperatingSystemFactory__new_0()
+	return 0
+end
+function AndroidOperatingSystemFactory__initFields(this: int64): int64
+	AndroidOperatingSystemFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidOperatingSystemFactory__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidOperatingSystemFactory__s_getInstance_0(): int64
+	AndroidOperatingSystemFactory__clinit()
+	return AndroidOperatingSystemFactory__sget_instance()
+end
+function AndroidOperatingSystemFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidOperatingSystemFactory__initFields(this)
+	return 0
+end
+function AndroidOperatingSystemFactory__new_0(): int64
+	AndroidOperatingSystemFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidOperatingSystemFactory local jv_t1: int64 = jsize_AndroidOperatingSystemFactory in jnew(jv_t0, jv_t1) end)
+	AndroidOperatingSystemFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int64): int64
+	while true do
+		local l_GenericOperatingSystem: int64 = 0
+		local l_systemProperties: int64 = SystemProperties__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osName: int64 = jm_getName_0(l_systemProperties)
+		if (jexc ~= 0) then
+			break
+		end
+		if ((do local jv_t0: int64 = AndroidOperatingSystemFactory__uget_tsUtil(this) local jv_t1: int64 = l_osName local jv_t2: int64 = jgetf_ANDROID(OperatingSystems__s_getInstance_0()) in jm_compareTo_2__hSS(jv_t0, jv_t1, jv_t2) end) == 0) then
+			l_GenericOperatingSystem = AndroidOS__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			if jt(jm_isUnknownSpecificOSAllowed_0(OperatingSystems__s_getInstance_0())) then
+				l_GenericOperatingSystem = AndroidOS__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_concat(jr_str("Specific Android OS Not Supported: "), l_osName)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return l_GenericOperatingSystem
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = AndroidOperatingSystemFactory__uget_logUtil(this) local jv_t4: int64 = jr_str("Failed to get OperatingSystem returning NoOperatingSystem") local jv_t5: int64 = this local jv_t6: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t7: int64 = l_e jm_put_4__hSOSU(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

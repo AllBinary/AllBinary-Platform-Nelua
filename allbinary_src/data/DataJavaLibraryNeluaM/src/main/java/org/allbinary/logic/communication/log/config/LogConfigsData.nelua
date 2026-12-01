@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.logic.communication.log.config
+-- jclass LogConfigsData extends Object
+-- jfield LogConfigsData NAME
+global LogConfigsData__sinit: int64 = 0
+global LogConfigsData__sv_instance: int64 = 0
+function LogConfigsData__sget_instance(): int64
+	LogConfigsData__clinit()
+	return LogConfigsData__sv_instance
+end
+function LogConfigsData__sset_instance(v: int64): int64
+	LogConfigsData__clinit()
+	LogConfigsData__sv_instance = v
+	return v
+end
+function LogConfigsData__clinit(): int64
+	if (LogConfigsData__sinit ~= 0) then
+		return 0
+	end
+	LogConfigsData__sinit = 1
+	Object__clinit()
+	LogConfigsData__sv_instance = LogConfigsData__new_0()
+	return 0
+end
+function LogConfigsData__initFields(this: int64): int64
+	LogConfigsData__uset_NAME(this, jr_str("LOG_CONFIGS_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogConfigsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LogConfigsData__initFields(this)
+end
+function LogConfigsData__new_0(): int64
+	LogConfigsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogConfigsData local jv_t1: int64 = jsize_LogConfigsData in jnew(jv_t0, jv_t1) end)
+	LogConfigsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogConfigsData__s_getInstance_0(): int64
+	LogConfigsData__clinit()
+	return LogConfigsData__sget_instance()
+end
+

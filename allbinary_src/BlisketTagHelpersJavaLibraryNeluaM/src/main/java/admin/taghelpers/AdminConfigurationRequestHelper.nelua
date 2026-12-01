@@ -1,0 +1,151 @@
+-- jpackage admin.taghelpers
+-- jclass AdminConfigurationRequestHelper extends ModifyTable
+-- jfield AdminConfigurationRequestHelper logUtil request
+global AdminConfigurationRequestHelper__sinit: int64 = 0
+function AdminConfigurationRequestHelper__clinit(): int64
+	if (AdminConfigurationRequestHelper__sinit ~= 0) then
+		return 0
+	end
+	AdminConfigurationRequestHelper__sinit = 1
+	ModifyTable__clinit()
+	return 0
+end
+function AdminConfigurationRequestHelper__initFields(this: int64): int64
+	AdminConfigurationRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfigurationRequestHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	ModifyTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminConfigurationRequestHelper__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = AdminConfigurationRequestHelper__uget_logUtil(this) local jv_t3: int64 = jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(AdminConfigurationRequestHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	AdminConfigurationRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfigurationRequestHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	AdminConfigurationRequestHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdminConfigurationRequestHelper local jv_t1: int64 = jsize_AdminConfigurationRequestHelper in jnew(jv_t0, jv_t1) end)
+	AdminConfigurationRequestHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdminConfigurationRequestHelper__m_insert_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = AdminConfigurationRequestHelper__uget_logUtil(this) local jv_t3: int64 = jgetf_START(AdminConfigurationRequestHelper__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("insert()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_success: int64 = jr_str("Successfully inserted AdminConfiguration")
+		local l_adminConfigurationInterface: int64 = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_write_0(l_adminConfigurationInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to created AdminConfiguration")
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = AdminConfigurationRequestHelper__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("insert()") local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfigurationRequestHelper__m_delete_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Successfully deleted AdminConfiguration")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to delete")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = AdminConfigurationRequestHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("delete()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfigurationRequestHelper__m_update_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Updated AdminConfiguration Successful")
+		local l_adminConfigurationInterface: int64 = AdminConfiguration__new_1(AdminConfigurationRequestHelper__uget_request(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(AdminConfigurationRequestHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to update")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = AdminConfigurationRequestHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(AdminConfigurationRequestHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("update()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

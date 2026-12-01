@@ -1,0 +1,71 @@
+-- jpackage org.allbinary
+-- jclass MIDPUtil extends Object
+global MIDPUtil__sinit: int64 = 0
+global MIDPUtil__sv_instance: int64 = 0
+function MIDPUtil__sget_instance(): int64
+	MIDPUtil__clinit()
+	return MIDPUtil__sv_instance
+end
+function MIDPUtil__sset_instance(v: int64): int64
+	MIDPUtil__clinit()
+	MIDPUtil__sv_instance = v
+	return v
+end
+function MIDPUtil__clinit(): int64
+	if (MIDPUtil__sinit ~= 0) then
+		return 0
+	end
+	MIDPUtil__sinit = 1
+	Object__clinit()
+	MIDPUtil__sv_instance = MIDPUtil__new_0()
+	return 0
+end
+function MIDPUtil__initFields(this: int64): int64
+	return 0
+end
+function MIDPUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MIDPUtil__initFields(this)
+end
+function MIDPUtil__new_0(): int64
+	MIDPUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MIDPUtil local jv_t1: int64 = jsize_MIDPUtil in jnew(jv_t0, jv_t1) end)
+	MIDPUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MIDPUtil__s_getInstance_0(): int64
+	MIDPUtil__clinit()
+	return MIDPUtil__sget_instance()
+end
+function MIDPUtil__m_createImageWH_2__pII(this: int64, p_width: int64, p_height: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	return Image__s_createImageWH_2(l_width, l_height)
+end
+function MIDPUtil__m_createImageFromByteArray_3__pAII(this: int64, p_imageData: int64, p_imageOffset: int64, p_imageLength: int64): int64
+	local l_imageData: int64 = p_imageData
+	local l_imageOffset: int64 = p_imageOffset
+	local l_imageLength: int64 = p_imageLength
+	return Image__s_createImageFromByteArray_3(l_imageData, l_imageOffset, l_imageLength)
+end
+function MIDPUtil__m_createImageFromInputStream_1__pO(this: int64, p_inputStream: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	return Image__s_createImageFromInputStream_1(l_inputStream)
+end
+function MIDPUtil__m_createPlayerFromInputStream_2__pOS(this: int64, p_inputStream: int64, p_type: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_type: int64 = p_type
+	return Manager__s_createPlayerFromInputStream_2(l_inputStream, l_type)
+end
+function MIDPUtil__m_appendItem_2__pOO(this: int64, p_form: int64, p_item: int64): int64
+	local l_form: int64 = p_form
+	local l_item: int64 = p_item
+	return jm_appendItem_1(l_form, l_item)
+end
+

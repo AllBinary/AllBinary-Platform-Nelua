@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.platform.graphics
+-- jclass PlatformBitmapBase extends Object
+-- jfield PlatformBitmapBase alpha basicColor
+global PlatformBitmapBase__sinit: int64 = 0
+global PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE: int64 = 0
+function PlatformBitmapBase__sget_NULL_PLATFORM_BITMAP_BASE(): int64
+	PlatformBitmapBase__clinit()
+	return PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE
+end
+function PlatformBitmapBase__sset_NULL_PLATFORM_BITMAP_BASE(v: int64): int64
+	PlatformBitmapBase__clinit()
+	PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = v
+	return v
+end
+function PlatformBitmapBase__clinit(): int64
+	if (PlatformBitmapBase__sinit ~= 0) then
+		return 0
+	end
+	PlatformBitmapBase__sinit = 1
+	Object__clinit()
+	PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE = PlatformBitmapBase__new_0()
+	return 0
+end
+function PlatformBitmapBase__initFields(this: int64): int64
+	PlatformBitmapBase__uset_alpha(this, 255)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlatformBitmapBase__uset_basicColor(this, jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlatformBitmapBase__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlatformBitmapBase__initFields(this)
+end
+function PlatformBitmapBase__new_0(): int64
+	PlatformBitmapBase__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlatformBitmapBase local jv_t1: int64 = jsize_PlatformBitmapBase in jnew(jv_t0, jv_t1) end)
+	PlatformBitmapBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlatformBitmapBase__m_getWidth_0(this: int64): int64
+	return 0
+end
+function PlatformBitmapBase__m_getHeight_0(this: int64): int64
+	return 0
+end
+function PlatformBitmapBase__m_getImage_0(this: int64): int64
+	return NullImage__sget_NULL_IMAGE()
+end
+

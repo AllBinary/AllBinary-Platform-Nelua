@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.animation.caption
+-- jclass CaptionResources extends Object
+global CaptionResources__sinit: int64 = 0
+global CaptionResources__sv_RESOURCE: int64 = 0
+function CaptionResources__sget_RESOURCE(): int64
+	CaptionResources__clinit()
+	return CaptionResources__sv_RESOURCE
+end
+function CaptionResources__sset_RESOURCE(v: int64): int64
+	CaptionResources__clinit()
+	CaptionResources__sv_RESOURCE = v
+	return v
+end
+function CaptionResources__clinit(): int64
+	if (CaptionResources__sinit ~= 0) then
+		return 0
+	end
+	CaptionResources__sinit = 1
+	Object__clinit()
+	CaptionResources__sv_RESOURCE = jr_str("/character_message_bubbled_box.png")
+	return 0
+end
+function CaptionResources__initFields(this: int64): int64
+	return 0
+end
+function CaptionResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CaptionResources__initFields(this)
+end
+function CaptionResources__new_0(): int64
+	CaptionResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CaptionResources local jv_t1: int64 = jsize_CaptionResources in jnew(jv_t0, jv_t1) end)
+	CaptionResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

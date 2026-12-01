@@ -1,0 +1,87 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GameFrameRunnable extends GameRunnable
+-- jfield GameFrameRunnable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
+global GameFrameRunnable__sinit: int64 = 0
+function GameFrameRunnable__clinit(): int64
+	if (GameFrameRunnable__sinit ~= 0) then
+		return 0
+	end
+	GameFrameRunnable__sinit = 1
+	GameRunnable__clinit()
+	return 0
+end
+function GameFrameRunnable__initFields(this: int64): int64
+	GameFrameRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameFrameRunnable__uset_gameTickDisplayInfoSingleton(this, GameTickDisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameFrameRunnable__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameFrameRunnable__init_1(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	GameRunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameFrameRunnable__initFields(this)
+	GameFrameRunnable__uset_allBinaryGameCanvas(this, l_allBinaryGameCanvas)
+	return 0
+end
+function GameFrameRunnable__new_1(p_allBinaryGameCanvas: int64): int64
+	GameFrameRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameFrameRunnable local jv_t1: int64 = jsize_GameFrameRunnable in jnew(jv_t0, jv_t1) end)
+	GameFrameRunnable__init_1(this, p_allBinaryGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameFrameRunnable__m_run_0(this: int64): int64
+	while true do
+		local l_allBinaryGameCanvas: int64 = GameFrameRunnable__uget_allBinaryGameCanvas(this)
+		do local jv_t0: int64 = jm_getLoopTimeHelperP_0(l_allBinaryGameCanvas) local jv_t1: int64 = jm_setStartTime_0(GameFrameRunnable__uget_gameTickTimeDelayHelper(this)) jm_setStartTime_1__hL(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_update_0(GameFrameRunnable__uget_gameTickDisplayInfoSingleton(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_processGame_0(l_allBinaryGameCanvas)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jt(jnot(jm_isRunning_0(l_allBinaryGameCanvas))) or jt(jm_isPaused_0(l_allBinaryGameCanvas))) then
+			jm_notifyDonePainting_0(l_allBinaryGameCanvas)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = GameFrameRunnable__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_RUN(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

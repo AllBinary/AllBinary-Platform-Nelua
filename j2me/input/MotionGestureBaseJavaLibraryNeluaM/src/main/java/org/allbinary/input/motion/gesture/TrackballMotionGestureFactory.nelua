@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.input.motion.gesture
+-- jclass TrackballMotionGestureFactory extends Object
+-- jfield TrackballMotionGestureFactory LEFT RIGHT UP DOWN
+global TrackballMotionGestureFactory__sinit: int64 = 0
+global TrackballMotionGestureFactory__sv_instance: int64 = 0
+function TrackballMotionGestureFactory__sget_instance(): int64
+	TrackballMotionGestureFactory__clinit()
+	return TrackballMotionGestureFactory__sv_instance
+end
+function TrackballMotionGestureFactory__sset_instance(v: int64): int64
+	TrackballMotionGestureFactory__clinit()
+	TrackballMotionGestureFactory__sv_instance = v
+	return v
+end
+function TrackballMotionGestureFactory__clinit(): int64
+	if (TrackballMotionGestureFactory__sinit ~= 0) then
+		return 0
+	end
+	TrackballMotionGestureFactory__sinit = 1
+	Object__clinit()
+	TrackballMotionGestureFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function TrackballMotionGestureFactory__initFields(this: int64): int64
+	return 0
+end
+function TrackballMotionGestureFactory__s_getInstance_0(): int64
+	TrackballMotionGestureFactory__clinit()
+	if (do local jl_t0: int64 = TrackballMotionGestureFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		TrackballMotionGestureFactory__sset_instance(TrackballMotionGestureFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return TrackballMotionGestureFactory__sget_instance()
+end
+function TrackballMotionGestureFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballMotionGestureFactory__initFields(this)
+	local l_MAX: int64 = jgetf_MAX(InputFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballMotionGestureFactory__uset_LEFT(this, MotionGestureInput__new_2(ji((l_MAX - 26)), jr_str("L Trackball")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballMotionGestureFactory__uset_RIGHT(this, MotionGestureInput__new_2(ji((l_MAX - 27)), jr_str("R Trackball")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballMotionGestureFactory__uset_UP(this, MotionGestureInput__new_2(ji((l_MAX - 28)), jr_str("Up Trackball")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballMotionGestureFactory__uset_DOWN(this, MotionGestureInput__new_2(ji((l_MAX - 29)), jr_str("D Trackball")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrackballMotionGestureFactory__new_0(): int64
+	TrackballMotionGestureFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TrackballMotionGestureFactory local jv_t1: int64 = jsize_TrackballMotionGestureFactory in jnew(jv_t0, jv_t1) end)
+	TrackballMotionGestureFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

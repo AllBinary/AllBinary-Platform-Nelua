@@ -1,0 +1,142 @@
+-- jpackage org.allbinary.logic.visual.transform.template.util
+-- jclass TransformTemplateCustomizerUtil extends Object
+-- jfield TransformTemplateCustomizerUtil logUtil CUSTOMIZER_NAME BODY_VIEWNAMEKEY TITLE_VIEWNAMEKEY GLOBALS_NEW GLOBALS_INSERT GLOBALS_DELETE GLOBALS_EDIT GLOBALS_UPDATE
+global TransformTemplateCustomizerUtil__sinit: int64 = 0
+global TransformTemplateCustomizerUtil__sv_instance: int64 = 0
+function TransformTemplateCustomizerUtil__sget_instance(): int64
+	TransformTemplateCustomizerUtil__clinit()
+	return TransformTemplateCustomizerUtil__sv_instance
+end
+function TransformTemplateCustomizerUtil__sset_instance(v: int64): int64
+	TransformTemplateCustomizerUtil__clinit()
+	TransformTemplateCustomizerUtil__sv_instance = v
+	return v
+end
+function TransformTemplateCustomizerUtil__clinit(): int64
+	if (TransformTemplateCustomizerUtil__sinit ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerUtil__sinit = 1
+	Object__clinit()
+	TransformTemplateCustomizerUtil__sv_instance = TransformTemplateCustomizerUtil__new_0()
+	return 0
+end
+function TransformTemplateCustomizerUtil__initFields(this: int64): int64
+	TransformTemplateCustomizerUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformTemplateCustomizerUtil__s_getInstance_0(): int64
+	TransformTemplateCustomizerUtil__clinit()
+	return TransformTemplateCustomizerUtil__sget_instance()
+end
+function TransformTemplateCustomizerUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerUtil__initFields(this)
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_SPACE: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerUtil__uset_CUSTOMIZER_NAME(this, jr_concat(l_SPACE, CustomizerTransformInfoData__sget_NAME()))
+	TransformTemplateCustomizerUtil__uset_BODY_VIEWNAMEKEY(this, jr_concat(l_SPACE, jgetf_VIEWNAMEKEY(BodyData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerUtil__uset_TITLE_VIEWNAMEKEY(this, jr_concat(l_SPACE, jgetf_VIEWNAMEKEY(TitleData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerUtil__uset_GLOBALS_NEW(this, jr_concat(GLOBALS2__sget_NEW(), l_SPACE))
+	TransformTemplateCustomizerUtil__uset_GLOBALS_INSERT(this, jr_concat(jgetf_INSERT(l_commonStrings), l_SPACE))
+	TransformTemplateCustomizerUtil__uset_GLOBALS_DELETE(this, jr_concat(jgetf_DELETE(l_commonStrings), l_SPACE))
+	TransformTemplateCustomizerUtil__uset_GLOBALS_EDIT(this, jr_concat(GLOBALS2__sget_EDIT(), l_SPACE))
+	TransformTemplateCustomizerUtil__uset_GLOBALS_UPDATE(this, jr_concat(jgetf_UPDATE(l_commonStrings), l_SPACE))
+	return 0
+end
+function TransformTemplateCustomizerUtil__new_0(): int64
+	TransformTemplateCustomizerUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformTemplateCustomizerUtil local jv_t1: int64 = jsize_TransformTemplateCustomizerUtil in jnew(jv_t0, jv_t1) end)
+	TransformTemplateCustomizerUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformTemplateCustomizerUtil__m_getPageNameHack_2__pSS(this: int64, p_viewName: int64, p_storeName: int64): int64
+	local l_viewName: int64 = p_viewName
+	local l_storeName: int64 = p_storeName
+	local l_SPACE: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_ONE_EMPTY_STRING_ARRAY: int64 = jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = l_hashMap local jv_t2: int64 = (do local ja_t0: [1]int64 = {jr_concat(l_viewName, l_SPACE)} in jr_arrayOfN((@*[0]int64)(&ja_t0), 1) end) local jv_t3: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = l_hashMap local jv_t6: int64 = (do local ja_t4: [1]int64 = {jr_concat(l_storeName, l_SPACE)} in jr_arrayOfN((@*[0]int64)(&ja_t4), 1) end) local jv_t7: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = (do local ja_t8: [1]int64 = {TransformTemplateCustomizerUtil__uget_CUSTOMIZER_NAME(this)} in jr_arrayOfN((@*[0]int64)(&ja_t8), 1) end) local jv_t11: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t13: int64 = l_hashMap local jv_t14: int64 = (do local ja_t12: [1]int64 = {TransformTemplateCustomizerUtil__uget_BODY_VIEWNAMEKEY(this)} in jr_arrayOfN((@*[0]int64)(&ja_t12), 1) end) local jv_t15: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t13, jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t17: int64 = l_hashMap local jv_t18: int64 = (do local ja_t16: [1]int64 = {TransformTemplateCustomizerUtil__uget_TITLE_VIEWNAMEKEY(this)} in jr_arrayOfN((@*[0]int64)(&ja_t16), 1) end) local jv_t19: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t17, jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_hashMap local jv_t22: int64 = (do local ja_t20: [1]int64 = {TransformTemplateCustomizerUtil__uget_GLOBALS_NEW(this)} in jr_arrayOfN((@*[0]int64)(&ja_t20), 1) end) local jv_t23: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t25: int64 = l_hashMap local jv_t26: int64 = (do local ja_t24: [1]int64 = {TransformTemplateCustomizerUtil__uget_GLOBALS_INSERT(this)} in jr_arrayOfN((@*[0]int64)(&ja_t24), 1) end) local jv_t27: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t25, jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t29: int64 = l_hashMap local jv_t30: int64 = (do local ja_t28: [1]int64 = {TransformTemplateCustomizerUtil__uget_GLOBALS_DELETE(this)} in jr_arrayOfN((@*[0]int64)(&ja_t28), 1) end) local jv_t31: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t29, jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t33: int64 = l_hashMap local jv_t34: int64 = (do local ja_t32: [1]int64 = {TransformTemplateCustomizerUtil__uget_GLOBALS_EDIT(this)} in jr_arrayOfN((@*[0]int64)(&ja_t32), 1) end) local jv_t35: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t33, jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t37: int64 = l_hashMap local jv_t38: int64 = (do local ja_t36: [1]int64 = {TransformTemplateCustomizerUtil__uget_GLOBALS_UPDATE(this)} in jr_arrayOfN((@*[0]int64)(&ja_t36), 1) end) local jv_t39: int64 = l_ONE_EMPTY_STRING_ARRAY jm_put_2__hAA(jv_t37, jv_t38, jv_t39) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_replace: int64 = 0
+	local l_rootViewName: int64 = jm_all_1__hS(l_replace, l_viewName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t40: int64 = LogConfigTypes__sget_LOGGING() local jv_t41: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t40, jv_t41) end)) then
+		do local jv_t42: int64 = TransformTemplateCustomizerUtil__uget_logUtil(this) local jv_t43: int64 = jr_concat(jr_str("RootViewName for ObjectConfig: "), l_rootViewName) local jv_t44: int64 = this local jv_t45: int64 = jr_str("getPageNameHack") jm_putF_3__hSOS(jv_t42, jv_t43, jv_t44, jv_t45) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_rootViewName
+end
+

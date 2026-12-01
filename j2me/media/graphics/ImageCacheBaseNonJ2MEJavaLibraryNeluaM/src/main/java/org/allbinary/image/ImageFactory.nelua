@@ -1,0 +1,69 @@
+-- jpackage org.allbinary.image
+-- jclass ImageFactory extends Object
+global ImageFactory__sinit: int64 = 0
+global ImageFactory__sv_instance: int64 = 0
+function ImageFactory__sget_instance(): int64
+	ImageFactory__clinit()
+	return ImageFactory__sv_instance
+end
+function ImageFactory__sset_instance(v: int64): int64
+	ImageFactory__clinit()
+	ImageFactory__sv_instance = v
+	return v
+end
+function ImageFactory__clinit(): int64
+	if (ImageFactory__sinit ~= 0) then
+		return 0
+	end
+	ImageFactory__sinit = 1
+	Object__clinit()
+	ImageFactory__sv_instance = ImageFactory__new_0()
+	return 0
+end
+function ImageFactory__initFields(this: int64): int64
+	return 0
+end
+function ImageFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ImageFactory__initFields(this)
+end
+function ImageFactory__new_0(): int64
+	ImageFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageFactory local jv_t1: int64 = jsize_ImageFactory in jnew(jv_t0, jv_t1) end)
+	ImageFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageFactory__s_getInstance_0(): int64
+	ImageFactory__clinit()
+	return ImageFactory__sget_instance()
+end
+function ImageFactory__m_createImageUrl_1__pS(this: int64, p_url: int64): int64
+	local l_url: int64 = p_url
+	return Image__s_createImage_1(l_url)
+end
+function ImageFactory__m_createImage_3__pSII(this: int64, p_caller: int64, p_width: int64, p_height: int64): int64
+	local l_caller: int64 = p_caller
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	return Image__s_createImageWH_2__hII(l_width, l_height)
+end
+function ImageFactory__m_createImageFromInputStream_2__pOO(this: int64, p_key: int64, p_inputStream: int64): int64
+	local l_key: int64 = p_key
+	local l_inputStream: int64 = p_inputStream
+	local l_image: int64 = Image__s_createImageFromInputStream_1__hO(l_inputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_image
+end
+function ImageFactory__m_createImageFromInputStream_1__pO(this: int64, p_inputStream: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	return Image__s_createImageFromInputStream_1__hO(l_inputStream)
+end
+

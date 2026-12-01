@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass NoMenuInputProcessor extends BasicMenuInputProcessor
+global NoMenuInputProcessor__sinit: int64 = 0
+global NoMenuInputProcessor__sv_SINGLETON: int64 = 0
+function NoMenuInputProcessor__sget_SINGLETON(): int64
+	NoMenuInputProcessor__clinit()
+	return NoMenuInputProcessor__sv_SINGLETON
+end
+function NoMenuInputProcessor__sset_SINGLETON(v: int64): int64
+	NoMenuInputProcessor__clinit()
+	NoMenuInputProcessor__sv_SINGLETON = v
+	return v
+end
+function NoMenuInputProcessor__clinit(): int64
+	if (NoMenuInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	NoMenuInputProcessor__sinit = 1
+	BasicMenuInputProcessor__clinit()
+	NoMenuInputProcessor__sv_SINGLETON = NoMenuInputProcessor__new_0()
+	return 0
+end
+function NoMenuInputProcessor__initFields(this: int64): int64
+	return 0
+end
+function NoMenuInputProcessor__s_getInstance_0(): int64
+	NoMenuInputProcessor__clinit()
+	return NoMenuInputProcessor__sget_SINGLETON()
+end
+function NoMenuInputProcessor__init_0(this: int64): int64
+	do local jv_t0: int64 = this local jv_t1: int64 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()) local jv_t2: int64 = NullCanvas__sget_NULL_CANVAS() BasicMenuInputProcessor__init_3(jv_t0, jv_t1, (-1), jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoMenuInputProcessor__initFields(this)
+	return 0
+end
+function NoMenuInputProcessor__new_0(): int64
+	NoMenuInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoMenuInputProcessor local jv_t1: int64 = jsize_NoMenuInputProcessor in jnew(jv_t0, jv_t1) end)
+	NoMenuInputProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoMenuInputProcessor__m_onDownGameKeyEvent_1__pO(this: int64, p_gameKeyEvent: int64): int64
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	return 0
+end
+function NoMenuInputProcessor__m_onUpGameKeyEvent_1__pO(this: int64, p_gameKeyEvent: int64): int64
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	return 0
+end
+function NoMenuInputProcessor__m_onMotionGestureEvent_1__pO(this: int64, p_motionGestureEvent: int64): int64
+	local l_motionGestureEvent: int64 = p_motionGestureEvent
+	return 0
+end
+

@@ -1,0 +1,97 @@
+-- jpackage org.allbinary.game.layer.hud.basic
+-- jclass PositionWidget extends BasicHud
+-- jfield PositionWidget position positionString
+global PositionWidget__sinit: int64 = 0
+function PositionWidget__clinit(): int64
+	if (PositionWidget__sinit ~= 0) then
+		return 0
+	end
+	PositionWidget__sinit = 1
+	BasicHud__clinit()
+	return 0
+end
+function PositionWidget__initFields(this: int64): int64
+	PositionWidget__uset_positionString(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PositionWidget__init_4(this: int64, p_position: int64, p_location: int64, p_direction: int64, p_basicColor: int64): int64
+	local l_position: int64 = p_position
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	local l_basicColor: int64 = p_basicColor
+	BasicHud__init_4(this, l_location, l_direction, 2, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PositionWidget__initFields(this)
+	PositionWidget__uset_updateMaxHeight(this, 10)
+	PositionWidget__uset_updateMaxWidth(this, 40)
+	return 0
+end
+function PositionWidget__new_4(p_position: int64, p_location: int64, p_direction: int64, p_basicColor: int64): int64
+	PositionWidget__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PositionWidget local jv_t1: int64 = jsize_PositionWidget in jnew(jv_t0, jv_t1) end)
+	PositionWidget__init_4(this, p_position, p_location, p_direction, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PositionWidget__m_get_0(this: int64): int64
+	return PositionWidget__uget_position(this)
+end
+function PositionWidget__m_set_1__pI(this: int64, p_position: int64): int64
+	local l_position: int64 = p_position
+	PositionWidget__uset_position(this, l_position)
+	PositionWidget__uset_positionString(this, PositionWidget__s_toString_1__hI(jm_get_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PositionWidget__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	BasicHud__m_paintString_2__hOS(this, l_graphics, PositionWidget__uget_positionString(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PositionWidget__s_toString_1__pI(p_position: int64): int64
+	PositionWidget__clinit()
+	local l_position: int64 = p_position
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_strOfLong(l_position))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_position == 1) then
+		jm_append_1__hS(l_stringBuffer, jr_str("st"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_position == 2) then
+		jm_append_1__hS(l_stringBuffer, jr_str("nd"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_position == 3) then
+		jm_append_1__hS(l_stringBuffer, jr_str("rd"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_append_1__hS(l_stringBuffer, jr_str("th"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

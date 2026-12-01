@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.image.opengles
+-- jclass OpenGLImageSpecificFactory extends Object
+-- jfield OpenGLImageSpecificFactory updating
+global OpenGLImageSpecificFactory__sinit: int64 = 0
+global OpenGLImageSpecificFactory__sv_instance: int64 = 0
+function OpenGLImageSpecificFactory__sget_instance(): int64
+	OpenGLImageSpecificFactory__clinit()
+	return OpenGLImageSpecificFactory__sv_instance
+end
+function OpenGLImageSpecificFactory__sset_instance(v: int64): int64
+	OpenGLImageSpecificFactory__clinit()
+	OpenGLImageSpecificFactory__sv_instance = v
+	return v
+end
+function OpenGLImageSpecificFactory__clinit(): int64
+	if (OpenGLImageSpecificFactory__sinit ~= 0) then
+		return 0
+	end
+	OpenGLImageSpecificFactory__sinit = 1
+	Object__clinit()
+	OpenGLImageSpecificFactory__sv_instance = OpenGLImageSpecificFactory__new_0()
+	return 0
+end
+function OpenGLImageSpecificFactory__initFields(this: int64): int64
+	OpenGLImageSpecificFactory__uset_updating(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLImageSpecificFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return OpenGLImageSpecificFactory__initFields(this)
+end
+function OpenGLImageSpecificFactory__new_0(): int64
+	OpenGLImageSpecificFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLImageSpecificFactory local jv_t1: int64 = jsize_OpenGLImageSpecificFactory in jnew(jv_t0, jv_t1) end)
+	OpenGLImageSpecificFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OpenGLImageSpecificFactory__s_getInstance_0(): int64
+	OpenGLImageSpecificFactory__clinit()
+	return OpenGLImageSpecificFactory__sget_instance()
+end
+

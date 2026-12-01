@@ -1,0 +1,50 @@
+-- jpackage org.allbinary.game.configuration.event
+-- jclass ChangedGameFeatureListener extends BaseChangedGameFeatureListener
+global ChangedGameFeatureListener__sinit: int64 = 0
+global ChangedGameFeatureListener__sv_gameFeatureListener: int64 = 0
+function ChangedGameFeatureListener__sget_gameFeatureListener(): int64
+	ChangedGameFeatureListener__clinit()
+	return ChangedGameFeatureListener__sv_gameFeatureListener
+end
+function ChangedGameFeatureListener__sset_gameFeatureListener(v: int64): int64
+	ChangedGameFeatureListener__clinit()
+	ChangedGameFeatureListener__sv_gameFeatureListener = v
+	return v
+end
+function ChangedGameFeatureListener__clinit(): int64
+	if (ChangedGameFeatureListener__sinit ~= 0) then
+		return 0
+	end
+	ChangedGameFeatureListener__sinit = 1
+	BaseChangedGameFeatureListener__clinit()
+	ChangedGameFeatureListener__sv_gameFeatureListener = ChangedGameFeatureListener__new_0()
+	return 0
+end
+function ChangedGameFeatureListener__initFields(this: int64): int64
+	return 0
+end
+function ChangedGameFeatureListener__init_0(this: int64): int64
+	BaseChangedGameFeatureListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ChangedGameFeatureListener__initFields(this)
+end
+function ChangedGameFeatureListener__new_0(): int64
+	ChangedGameFeatureListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ChangedGameFeatureListener local jv_t1: int64 = jsize_ChangedGameFeatureListener in jnew(jv_t0, jv_t1) end)
+	ChangedGameFeatureListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ChangedGameFeatureListener__s_getInstance_0(): int64
+	ChangedGameFeatureListener__clinit()
+	return ChangedGameFeatureListener__sget_gameFeatureListener()
+end
+function ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO(this: int64, p_gameConfiguration: int64): int64
+	local l_gameConfiguration: int64 = p_gameConfiguration
+	return jm_contains_1__hO(ChangedGameFeatureListener__uget_list(this), l_gameConfiguration)
+end
+

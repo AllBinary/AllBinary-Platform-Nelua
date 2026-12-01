@@ -1,0 +1,83 @@
+-- jpackage taghelpers
+-- jclass StoreTagWorkFlowHelper extends TagHelper
+-- jfield StoreTagWorkFlowHelper logUtil abeClientInformation storeWorkFlowInterface
+global StoreTagWorkFlowHelper__sinit: int64 = 0
+function StoreTagWorkFlowHelper__clinit(): int64
+	if (StoreTagWorkFlowHelper__sinit ~= 0) then
+		return 0
+	end
+	StoreTagWorkFlowHelper__sinit = 1
+	TagHelper__clinit()
+	return 0
+end
+function StoreTagWorkFlowHelper__initFields(this: int64): int64
+	StoreTagWorkFlowHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreTagWorkFlowHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreTagWorkFlowHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	TagHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreTagWorkFlowHelper__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = StoreTagWorkFlowHelper__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Properties: "), jm_toString_0(l_hashMap)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("StoreTagWorkFlowHelper()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	StoreTagWorkFlowHelper__uset_storeWorkFlowInterface(this, (do local jv_t6: int64 = StoreTagWorkFlowFactory__s_getInstance_0() local jv_t7: int64 = StoreTagWorkFlowHelper__uget_abeClientInformation(this) local jv_t8: int64 = l_hashMap local jv_t9: int64 = l_pageContext in jm_getInstance_3__hOOO(jv_t6, jv_t7, jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreTagWorkFlowHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	StoreTagWorkFlowHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreTagWorkFlowHelper local jv_t1: int64 = jsize_StoreTagWorkFlowHelper in jnew(jv_t0, jv_t1) end)
+	StoreTagWorkFlowHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreTagWorkFlowHelper__m_process_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = StoreTagWorkFlowHelper__uget_logUtil(this) local jv_t3: int64 = jr_str("Process") local jv_t4: int64 = this local jv_t5: int64 = jgetf_PROCESS(StoreTagWorkFlowHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_process_0(StoreTagWorkFlowHelper__uget_storeWorkFlowInterface(this))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to process workflow: ")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = StoreTagWorkFlowHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(StoreTagWorkFlowHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("view()") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

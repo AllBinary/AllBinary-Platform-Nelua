@@ -1,0 +1,302 @@
+-- jpackage org.allbinary.game.configuration
+-- jclass GameConfigurationUtil extends Object
+-- jfield GameConfigurationUtil logUtil commonStrings GAUGE_UPDATE FROM TO COMPETITION_VALUE
+global GameConfigurationUtil__sinit: int64 = 0
+global GameConfigurationUtil__sv_instance: int64 = 0
+function GameConfigurationUtil__sget_instance(): int64
+	GameConfigurationUtil__clinit()
+	return GameConfigurationUtil__sv_instance
+end
+function GameConfigurationUtil__sset_instance(v: int64): int64
+	GameConfigurationUtil__clinit()
+	GameConfigurationUtil__sv_instance = v
+	return v
+end
+function GameConfigurationUtil__clinit(): int64
+	if (GameConfigurationUtil__sinit ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__sinit = 1
+	Object__clinit()
+	GameConfigurationUtil__sv_instance = GameConfigurationUtil__new_0()
+	return 0
+end
+function GameConfigurationUtil__initFields(this: int64): int64
+	GameConfigurationUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_GAUGE_UPDATE(this, jr_str("Gauge Update: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_FROM(this, jr_str(" from: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_TO(this, jr_str(" to: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_COMPETITION_VALUE(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameConfigurationUtil__initFields(this)
+end
+function GameConfigurationUtil__new_0(): int64
+	GameConfigurationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameConfigurationUtil local jv_t1: int64 = jsize_GameConfigurationUtil in jnew(jv_t0, jv_t1) end)
+	GameConfigurationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameConfigurationUtil__s_getInstance_0(): int64
+	GameConfigurationUtil__clinit()
+	return GameConfigurationUtil__sget_instance()
+end
+function GameConfigurationUtil__m_change_2__pOO(this: int64, p_gameOptionsForm: int64, p_gauge: int64): int64
+	local l_gameOptionsForm: int64 = p_gameOptionsForm
+	local l_gauge: int64 = p_gauge
+	jm_update_1__hO(this, l_gauge)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameConfigurationSingleton: int64 = GameConfigurationSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameConfiguration: int64 = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateChallange_2__hOO(this, l_gameOptionsForm, l_gameConfiguration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationUtil__m_update_1__pO(this: int64, p_gauge: int64): int64
+	local l_gauge: int64 = p_gauge
+	local l_gameConfigurationSingleton: int64 = GameConfigurationSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameConfiguration: int64 = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_smallIntegerSingletonFactory: int64 = SmallIntegerSingletonFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_value: int64 = jm_getAt_1__hU(l_smallIntegerSingletonFactory, ji((do local jl_t0: int64 = jm_getValue_0(l_gauge) in (jl_t0 + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_GAUGE_UPDATE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_gameConfiguration))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_FROM(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(l_gameConfiguration)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_TO(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(l_value))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_t2: int64 = jm_toString_0(l_stringBuffer) local jv_t3: int64 = this local jv_t4: int64 = jgetf_UPDATE(GameConfigurationUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setValue_1__hO(l_gameConfiguration, l_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationUtil__m_setDefault_1__pO(this: int64, p_gauge: int64): int64
+	local l_gauge: int64 = p_gauge
+	local l_gameConfigurationSingleton: int64 = GameConfigurationSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameConfiguration: int64 = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, jm_getLabel_0(l_gauge))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Gauge Default: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_gameConfiguration))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameConfigurationUtil__uget_TO(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setDefault") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setValue_1__hI(l_gauge, ji((do local jl_t4: int64 = jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)) in (jl_t4 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setValue_1__hU(l_gameConfiguration, jm_getDefaultValue_0(l_gameConfiguration))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationUtil__m_updateChallange_2__pOO(this: int64, p_gameOptionsForm: int64, p_gameConfiguration: int64): int64
+	local l_gameOptionsForm: int64 = p_gameOptionsForm
+	local l_gameConfiguration: int64 = p_gameConfiguration
+	local l_gameConfigurationSingleton: int64 = GameConfigurationSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameConfigurationCentral: int64 = GameConfigurationCentral__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
+		do local jv_t0: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameConfigurationUtil__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("updateChallange") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral) local jv_t5: int64 = jm_getValue_0(l_gameConfiguration) jm_setValue_1__hU(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_t7: int64 = jm_getValue_0(l_gameConfiguration) jm_setValue_1__hU(jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t8: int64 = jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_t9: int64 = jm_getValue_0(l_gameConfiguration) jm_setValue_1__hU(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t10: int64 = jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_t11: int64 = jm_getValue_0(l_gameConfiguration) jm_setValue_1__hU(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_size: int64 = jm_size_0(l_gameOptionsForm)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N79827: boolean = true
+			while true do
+				if (not jfirst_N79827) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N79827 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_item: int64 = jm_get_1__hI(l_gameOptionsForm, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (do local jv_t12: int64 = jclass(l_item) local jv_t13: int64 = jcid_GameConfigurationGauge in jisa(jv_t12, jv_t13) end) then
+					local l_gauge: int64 = l_item
+					local l_name: int64 = jm_getLabel_0(l_item)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_nextGameConfiguration: int64 = jm_getInstanceByName_1__hS(l_gameConfigurationSingleton, l_name)
+					if (jexc ~= 0) then
+						break
+					end
+					if (l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral)) then
+						jm_setValue_1__hI(l_gauge, ji((do local jl_t14: int64 = jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) in (jl_t14 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end)))
+						if (jexc ~= 0) then
+							break
+						end
+					elseif (l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
+						jm_setValue_1__hI(l_gauge, ji((do local jl_t15: int64 = jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in (jl_t15 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end)))
+						if (jexc ~= 0) then
+							break
+						end
+					elseif (l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
+						jm_setValue_1__hI(l_gauge, ji((do local jl_t16: int64 = jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in (jl_t16 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end)))
+						if (jexc ~= 0) then
+							break
+						end
+					elseif (l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
+						jm_setValue_1__hI(l_gauge, ji((do local jl_t17: int64 = jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in (jl_t17 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end)))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameConfigurationUtil__m_updateCompetitionValue_0(this: int64): int64
+	do local jv_t0: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameConfigurationUtil__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("updateCompetitionValue") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameConfigurationCentral: int64 = GameConfigurationCentral__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_COMPETITION_VALUE(this, ji((do local jl_t6: int64 = ji((do local jl_t5: int64 = ji((do local jl_t4: int64 = jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) in (jl_t4 + jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) end)) in (jl_t5 + jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) end)) in (jl_t6 + jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationUtil__uset_COMPETITION_VALUE(this, (jishr(GameConfigurationUtil__uget_COMPETITION_VALUE(this), 2)))
+	return 0
+end
+function GameConfigurationUtil__m_getCompetitionValue_0(this: int64): int64
+	return GameConfigurationUtil__uget_COMPETITION_VALUE(this)
+end
+

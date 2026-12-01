@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.logic.io
+-- jclass InputTypeData extends Object
+-- jfield InputTypeData NAME
+global InputTypeData__sinit: int64 = 0
+global InputTypeData__sv_instance: int64 = 0
+function InputTypeData__sget_instance(): int64
+	InputTypeData__clinit()
+	return InputTypeData__sv_instance
+end
+function InputTypeData__sset_instance(v: int64): int64
+	InputTypeData__clinit()
+	InputTypeData__sv_instance = v
+	return v
+end
+function InputTypeData__clinit(): int64
+	if (InputTypeData__sinit ~= 0) then
+		return 0
+	end
+	InputTypeData__sinit = 1
+	Object__clinit()
+	InputTypeData__sv_instance = InputTypeData__new_0()
+	return 0
+end
+function InputTypeData__initFields(this: int64): int64
+	InputTypeData__uset_NAME(this, jr_str("INPUT_TYPE_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputTypeData__s_getInstance_0(): int64
+	InputTypeData__clinit()
+	return InputTypeData__sget_instance()
+end
+function InputTypeData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputTypeData__initFields(this)
+	return 0
+end
+function InputTypeData__new_0(): int64
+	InputTypeData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputTypeData local jv_t1: int64 = jsize_InputTypeData in jnew(jv_t0, jv_t1) end)
+	InputTypeData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

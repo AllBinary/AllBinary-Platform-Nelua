@@ -1,0 +1,106 @@
+-- jpackage views.business.context.modules.storefront.customizer.bodies.generic
+-- jclass GenericBodyCustomizerView extends HttpStoreComponentView implements DomNodeInterface
+-- jfield GenericBodyCustomizerView logUtil body
+global GenericBodyCustomizerView__sinit: int64 = 0
+global GenericBodyCustomizerView__sv_NAME: int64 = 0
+function GenericBodyCustomizerView__sget_NAME(): int64
+	GenericBodyCustomizerView__clinit()
+	return GenericBodyCustomizerView__sv_NAME
+end
+function GenericBodyCustomizerView__sset_NAME(v: int64): int64
+	GenericBodyCustomizerView__clinit()
+	GenericBodyCustomizerView__sv_NAME = v
+	return v
+end
+function GenericBodyCustomizerView__clinit(): int64
+	if (GenericBodyCustomizerView__sinit ~= 0) then
+		return 0
+	end
+	GenericBodyCustomizerView__sinit = 1
+	HttpStoreComponentView__clinit()
+	GenericBodyCustomizerView__sv_NAME = jr_str("None")
+	return 0
+end
+function GenericBodyCustomizerView__initFields(this: int64): int64
+	GenericBodyCustomizerView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericBodyCustomizerView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericBodyCustomizerView__initFields(this)
+	return 0
+end
+function GenericBodyCustomizerView__new_1(p_transformInfoInterface: int64): int64
+	GenericBodyCustomizerView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericBodyCustomizerView local jv_t1: int64 = jsize_GenericBodyCustomizerView in jnew(jv_t0, jv_t1) end)
+	GenericBodyCustomizerView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericBodyCustomizerView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, GenericBodyCustomizerView__uget_body(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericBodyCustomizerView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_pageName: int64 = (do local jv_t0: int64 = TransformTemplateCustomizerUtil__s_getInstance_0() local jv_t1: int64 = jm_getName_0(jm_getTransformInfoInterface_0(this)) local jv_t2: int64 = jm_getStoreName_0(jm_getWeblisketSession_0(this)) in jm_getPageNameHack_2__hSS(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_pageName)) then
+		l_pageName = GenericBodyCustomizerView__sget_NAME()
+	end
+	return ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, jgetf_NAME(PageData__s_getInstance_0()), l_pageName)
+end
+function GenericBodyCustomizerView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = XmlDocumentHelper__s_toString_1__hU(jm_getDoc_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_translate_1__hS((do local jv_t0: int64 = GenericBodyCustomizerView__uget_abeClientInformation(this) local jv_t1: int64 = jm_getTransformInfoInterface_0(this) in StoreTransformer__new_2(jv_t0, jv_t1) end), l_success)
+		if (jexc ~= 0) then
+			break
+		end
+		return StringEscapeUtils__s_unescapeHtml3_1__hS(l_result)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = GenericBodyCustomizerView__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(GenericBodyCustomizerView__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("view()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

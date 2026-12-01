@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.business.user.commerce.money.tax.components
+-- jclass TaxData extends Object
+global TaxData__sinit: int64 = 0
+global TaxData__sv_NAME: int64 = 0
+function TaxData__sget_NAME(): int64
+	TaxData__clinit()
+	return TaxData__sv_NAME
+end
+function TaxData__sset_NAME(v: int64): int64
+	TaxData__clinit()
+	TaxData__sv_NAME = v
+	return v
+end
+global TaxData__sv_RATE: int64 = 0
+function TaxData__sget_RATE(): int64
+	TaxData__clinit()
+	return TaxData__sv_RATE
+end
+function TaxData__sset_RATE(v: int64): int64
+	TaxData__clinit()
+	TaxData__sv_RATE = v
+	return v
+end
+function TaxData__clinit(): int64
+	if (TaxData__sinit ~= 0) then
+		return 0
+	end
+	TaxData__sinit = 1
+	Object__clinit()
+	TaxData__sv_NAME = jr_str("TAX_NAME")
+	TaxData__sv_RATE = jr_str("TAX_RATE")
+	return 0
+end
+function TaxData__initFields(this: int64): int64
+	return 0
+end
+function TaxData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TaxData__initFields(this)
+	return 0
+end
+function TaxData__new_0(): int64
+	TaxData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TaxData local jv_t1: int64 = jsize_TaxData in jnew(jv_t0, jv_t1) end)
+	TaxData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

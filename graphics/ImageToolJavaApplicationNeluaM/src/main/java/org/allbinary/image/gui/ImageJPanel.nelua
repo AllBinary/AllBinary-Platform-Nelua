@@ -1,0 +1,93 @@
+-- jpackage org.allbinary.image.gui
+-- jclass ImageJPanel extends JPanel
+-- jfield ImageJPanel logUtil commonStrings canvasStrings isDrawn bufferedImage
+global ImageJPanel__sinit: int64 = 0
+function ImageJPanel__clinit(): int64
+	if (ImageJPanel__sinit ~= 0) then
+		return 0
+	end
+	ImageJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function ImageJPanel__initFields(this: int64): int64
+	ImageJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJPanel__uset_canvasStrings(this, CanvasStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJPanel__uset_isDrawn(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageJPanel__init_1(this: int64, p_bufferedImage: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJPanel__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJPanel__uset_bufferedImage(this, l_bufferedImage)
+	do local jv_t0: int64 = this local jv_t1: int64 = jm_getWidth_1__hN(ImageJPanel__uget_bufferedImage(this), 0) local jv_t2: int64 = jm_getHeight_1__hN(ImageJPanel__uget_bufferedImage(this), 0) jm_setSize_2__hUU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageJPanel__new_1(p_bufferedImage: int64): int64
+	ImageJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageJPanel local jv_t1: int64 = jsize_ImageJPanel in jnew(jv_t0, jv_t1) end)
+	ImageJPanel__init_1(this, p_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageJPanel__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	if jt(jnot(ImageJPanel__uget_isDrawn(this))) then
+		do local jv_t0: int64 = ImageJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_START(ImageJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_PAINT(ImageJPanel__uget_canvasStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = l_graphics local jv_t5: int64 = ImageJPanel__uget_bufferedImage(this) local jv_t6: int64 = jm_getWidth_1__hN(ImageJPanel__uget_bufferedImage(this), 0) local jv_t7: int64 = jm_getHeight_1__hN(ImageJPanel__uget_bufferedImage(this), 0) jm_drawImage_6__hOIIUUN(jv_t4, jv_t5, 0, 0, jv_t6, jv_t7, 0) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		ImageJPanel__uset_isDrawn(this, 1)
+	end
+	return 0
+end
+function ImageJPanel__m_initComponents_0(this: int64): int64
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t0: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t1: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t0, 0, 400, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t2: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t3: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t2, 0, 300, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

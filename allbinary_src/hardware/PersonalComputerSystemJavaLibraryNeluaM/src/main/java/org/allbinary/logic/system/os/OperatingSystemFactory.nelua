@@ -1,0 +1,162 @@
+-- jpackage org.allbinary.logic.system.os
+-- jclass OperatingSystemFactory extends Object
+-- jfield OperatingSystemFactory logUtil commonStrings genericOperatingSystem hasDetected
+global OperatingSystemFactory__sinit: int64 = 0
+global OperatingSystemFactory__sv_instance: int64 = 0
+function OperatingSystemFactory__sget_instance(): int64
+	OperatingSystemFactory__clinit()
+	return OperatingSystemFactory__sv_instance
+end
+function OperatingSystemFactory__sset_instance(v: int64): int64
+	OperatingSystemFactory__clinit()
+	OperatingSystemFactory__sv_instance = v
+	return v
+end
+function OperatingSystemFactory__clinit(): int64
+	if (OperatingSystemFactory__sinit ~= 0) then
+		return 0
+	end
+	OperatingSystemFactory__sinit = 1
+	Object__clinit()
+	OperatingSystemFactory__sv_instance = OperatingSystemFactory__new_0()
+	return 0
+end
+function OperatingSystemFactory__initFields(this: int64): int64
+	OperatingSystemFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OperatingSystemFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OperatingSystemFactory__uset_genericOperatingSystem(this, NoOperatingSystem__sget_NO_OPERATING_SYSTEM())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OperatingSystemFactory__uset_hasDetected(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OperatingSystemFactory__s_getInstance_0(): int64
+	OperatingSystemFactory__clinit()
+	return OperatingSystemFactory__sget_instance()
+end
+function OperatingSystemFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OperatingSystemFactory__initFields(this)
+	return 0
+end
+function OperatingSystemFactory__new_0(): int64
+	OperatingSystemFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OperatingSystemFactory local jv_t1: int64 = jsize_OperatingSystemFactory in jnew(jv_t0, jv_t1) end)
+	OperatingSystemFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OperatingSystemFactory__m_getOperatingSystemInstance_0(this: int64): int64
+	while true do
+		local l_operatingSystems: int64 = OperatingSystems__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_systemProperties: int64 = SystemProperties__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osName: int64 = jm_getName_0(l_systemProperties)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osArch: int64 = jm_getArch_0(l_systemProperties)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osVersion: int64 = jm_getVersion_0(l_systemProperties)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(OperatingSystemFactory__uget_hasDetected(this))) then
+			do local jv_t0: int64 = OperatingSystemFactory__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("osName: "), l_osName) local jv_t2: int64 = this local jv_t3: int64 = jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+			OperatingSystemFactory__uset_hasDetected(this, 1)
+			if (jm_indexOf_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) >= 0) then
+				if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+					do local jv_t6: int64 = OperatingSystemFactory__uget_logUtil(this) local jv_t7: int64 = jr_str("Found a Linux OS") local jv_t8: int64 = this local jv_t9: int64 = jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				OperatingSystemFactory__uset_genericOperatingSystem(this, jm_getOperatingSystemInstance_0(LinuxOperatingSystemFactory__s_getInstance_0()))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif (jm_indexOf_1__hS(l_osName, jgetf_WINDOWS(l_operatingSystems)) >= 0) then
+				if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+					do local jv_t12: int64 = OperatingSystemFactory__uget_logUtil(this) local jv_t13: int64 = jr_str("Found a Windows OS") local jv_t14: int64 = this local jv_t15: int64 = jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				OperatingSystemFactory__uset_genericOperatingSystem(this, jm_getOperatingSystemInstance_0(WindowsOperatingSystemFactory__s_getInstance_0()))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif (jm_indexOf_1__hS(l_osName, jgetf_SOLARIS(l_operatingSystems)) >= 0) then
+				if jt((do local jv_t16: int64 = LogConfigTypes__sget_LOGGING() local jv_t17: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t16, jv_t17) end)) then
+					do local jv_t18: int64 = OperatingSystemFactory__uget_logUtil(this) local jv_t19: int64 = jr_str("Found a Solaris OS") local jv_t20: int64 = this local jv_t21: int64 = jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				OperatingSystemFactory__uset_genericOperatingSystem(this, jm_getOperatingSystemInstance_0(SolarisOperatingSystemFactory__s_getInstance_0()))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("OS Not Supported: ")), l_osName))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_log: int64 = (do local jv_t26: int64 = jm_toString_0((do local jv_t24: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("OperatingSystem Info: ")) local jv_t25: int64 = (do local jv_t22: int64 = StringUtil__s_getInstance_0() local jv_t23: int64 = OperatingSystemFactory__uget_genericOperatingSystem(this) in jm_toString_1__hO(jv_t22, jv_t23) end) in jm_append_1__hS(jv_t24, jv_t25) end)) local jv_t27: int64 = this local jv_t28: int64 = jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this)) in LogFactory__s_getInstanceF_3__hSOS(jv_t26, jv_t27, jv_t28) end)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_println(jm_toString_0(l_log))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_putL_1__hO(OperatingSystemFactory__uget_logUtil(this), l_log)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return OperatingSystemFactory__uget_genericOperatingSystem(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t29: int64 = LogConfigTypes__sget_LOGGING() local jv_t30: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t29, jv_t30) end)) then
+			do local jv_t31: int64 = OperatingSystemFactory__uget_logUtil(this) local jv_t32: int64 = jgetf_EXCEPTION(OperatingSystemFactory__uget_commonStrings(this)) local jv_t33: int64 = this local jv_t34: int64 = jgetf_GET_INSTANCE(OperatingSystemFactory__uget_commonStrings(this)) local jv_t35: int64 = l_e jm_put_4__hSOSU(jv_t31, jv_t32, jv_t33, jv_t34, jv_t35) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

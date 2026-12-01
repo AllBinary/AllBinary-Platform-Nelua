@@ -1,0 +1,77 @@
+-- jpackage org.allbinary.util
+-- jclass ABHashtable extends Hashtable
+global ABHashtable__sinit: int64 = 0
+function ABHashtable__clinit(): int64
+	if (ABHashtable__sinit ~= 0) then
+		return 0
+	end
+	ABHashtable__sinit = 1
+	Hashtable__clinit()
+	return 0
+end
+function ABHashtable__initFields(this: int64): int64
+	return 0
+end
+function ABHashtable__init_0(this: int64): int64
+	Hashtable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ABHashtable__initFields(this)
+	return 0
+end
+function ABHashtable__new_0(): int64
+	ABHashtable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ABHashtable local jv_t1: int64 = jsize_ABHashtable in jnew(jv_t0, jv_t1) end)
+	ABHashtable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ABHashtable__m_size_0(this: int64): int64
+	return Hashtable__m_size_0(this)
+end
+function ABHashtable__m_isEmpty_0(this: int64): int64
+	return Hashtable__m_isEmpty_0(this)
+end
+function ABHashtable__m_elements_0(this: int64): int64
+	return Hashtable__m_elements_0(this)
+end
+function ABHashtable__m_contains_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return Hashtable__m_contains_1__hO(this, l_value)
+end
+function ABHashtable__m_containsValue_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return Hashtable__m_containsValue_1__hO(this, l_value)
+end
+function ABHashtable__m_containsKey_1__pO(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	return Hashtable__m_containsKey_1__hO(this, l_key)
+end
+function ABHashtable__m_get_1__pO(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	return Hashtable__m_get_1__hO(this, l_key)
+end
+function ABHashtable__m_clear_0(this: int64): int64
+	Hashtable__m_clear_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ABHashtable__m_clone_0(this: int64): int64
+	return Hashtable__m_clone_0(this)
+end
+function ABHashtable__m_toString_0(this: int64): int64
+	return Hashtable__m_toString_0(this)
+end
+function ABHashtable__m_equals_1__pO(this: int64, p_obj: int64): int64
+	local l_obj: int64 = p_obj
+	return Hashtable__m_equals_1__hO(this, l_obj)
+end
+function ABHashtable__m_hashCode_0(this: int64): int64
+	return Hashtable__m_hashCode_0(this)
+end
+

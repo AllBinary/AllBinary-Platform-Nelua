@@ -1,0 +1,73 @@
+-- jpackage org.allbinary.game.identification
+-- jclass GroupCommonFactory extends Object
+-- jfield GroupCommonFactory ID GROUP_NAME_LABEL ID_LABEL ADDING_LABEL TO_LABEL
+global GroupCommonFactory__sinit: int64 = 0
+global GroupCommonFactory__sv_instance: int64 = 0
+function GroupCommonFactory__sget_instance(): int64
+	GroupCommonFactory__clinit()
+	return GroupCommonFactory__sv_instance
+end
+function GroupCommonFactory__sset_instance(v: int64): int64
+	GroupCommonFactory__clinit()
+	GroupCommonFactory__sv_instance = v
+	return v
+end
+function GroupCommonFactory__clinit(): int64
+	if (GroupCommonFactory__sinit ~= 0) then
+		return 0
+	end
+	GroupCommonFactory__sinit = 1
+	Object__clinit()
+	GroupCommonFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function GroupCommonFactory__initFields(this: int64): int64
+	GroupCommonFactory__uset_ID(this, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GroupCommonFactory__uset_GROUP_NAME_LABEL(this, jr_str("Group Name: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GroupCommonFactory__uset_ID_LABEL(this, jr_str(" Id: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GroupCommonFactory__uset_ADDING_LABEL(this, jr_str("Adding: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GroupCommonFactory__uset_TO_LABEL(this, jr_str(" to: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GroupCommonFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GroupCommonFactory__initFields(this)
+end
+function GroupCommonFactory__new_0(): int64
+	GroupCommonFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GroupCommonFactory local jv_t1: int64 = jsize_GroupCommonFactory in jnew(jv_t0, jv_t1) end)
+	GroupCommonFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GroupCommonFactory__s_getInstance_0(): int64
+	GroupCommonFactory__clinit()
+	if (do local jl_t0: int64 = GroupCommonFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		GroupCommonFactory__sset_instance(GroupCommonFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GroupCommonFactory__sget_instance()
+end
+

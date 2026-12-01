@@ -1,0 +1,158 @@
+-- jpackage org.allbinary.logic.communication.http.file.upload
+-- jclass AbFileItem extends Object implements FileItem
+-- jfield AbFileItem logUtil commonStrings name fieldName byteArray
+global AbFileItem__sinit: int64 = 0
+function AbFileItem__clinit(): int64
+	if (AbFileItem__sinit ~= 0) then
+		return 0
+	end
+	AbFileItem__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AbFileItem__initFields(this: int64): int64
+	AbFileItem__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbFileItem__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__init_3(this: int64, p_name: int64, p_fieldName: int64, p_byteArray: int64): int64
+	local l_name: int64 = p_name
+	local l_fieldName: int64 = p_fieldName
+	local l_byteArray: int64 = p_byteArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbFileItem__initFields(this)
+	AbFileItem__uset_name(this, l_name)
+	AbFileItem__uset_fieldName(this, l_fieldName)
+	AbFileItem__uset_byteArray(this, l_byteArray)
+	return 0
+end
+function AbFileItem__new_3(p_name: int64, p_fieldName: int64, p_byteArray: int64): int64
+	AbFileItem__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbFileItem local jv_t1: int64 = jsize_AbFileItem in jnew(jv_t0, jv_t1) end)
+	AbFileItem__init_3(this, p_name, p_fieldName, p_byteArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbFileItem__m_getInputStream_0(this: int64): int64
+	jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_getContentType_0(this: int64): int64
+	return 0
+end
+function AbFileItem__m_getName_0(this: int64): int64
+	return AbFileItem__uget_name(this)
+end
+function AbFileItem__m_isInMemory_0(this: int64): int64
+	return 1
+end
+function AbFileItem__m_getSize_0(this: int64): int64
+	return jr_alen(AbFileItem__uget_byteArray(this))
+end
+function AbFileItem__m_get_0(this: int64): int64
+	return AbFileItem__uget_byteArray(this)
+end
+function AbFileItem__m_getString_1__pS(this: int64, p_encoding: int64): int64
+	local l_encoding: int64 = p_encoding
+	return jr_newString1(AbFileItem__uget_byteArray(this))
+end
+function AbFileItem__m_getString_0(this: int64): int64
+	while true do
+		return (do local jv_t0: int64 = FileItemUtil__s_getInstance_0() local jv_t1: int64 = AbFileItem__uget_byteArray(this) in jm_getString_1__hA(jv_t0, jv_t1) end)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = AbFileItem__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(AbFileItem__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getString") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_write_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_write_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_delete_0(this: int64): int64
+	ForcedLogUtil__s_log_2__hSS(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this)), jr_str("delete()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_getFieldName_0(this: int64): int64
+	return AbFileItem__uget_fieldName(this)
+end
+function AbFileItem__m_setFieldName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	AbFileItem__uset_fieldName(this, l_name)
+	return 0
+end
+function AbFileItem__m_isFormField_0(this: int64): int64
+	if jt((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = AbFileItem__uget_fieldName(this) in jm_isEmpty_1__hS(jv_t0, jv_t1) end)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function AbFileItem__m_setFormField_1__pZ(this: int64, p_state: int64): int64
+	local l_state: int64 = p_state
+	return 0
+end
+function AbFileItem__m_getOutputStream_0(this: int64): int64
+	jthrow(IOException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_getHeaders_0(this: int64): int64
+	jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileItem__m_setHeaders_1__pO(this: int64, p_fih: int64): int64
+	local l_fih: int64 = p_fih
+	jthrow(RuntimeException__new_1(jgetf_NOT_IMPLEMENTED(AbFileItem__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

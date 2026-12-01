@@ -1,0 +1,403 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass BasicGeographicMap extends SimpleGeographicMap implements GeographicMapInterface
+-- jfield BasicGeographicMap mathUtil geographicMapCellPositionFactory geographicMapCellPositionFactoryInterface geographicMapCellTypeFactory
+global BasicGeographicMap__sinit: int64 = 0
+global BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY: int64 = 0
+function BasicGeographicMap__sget_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(): int64
+	BasicGeographicMap__clinit()
+	return BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY
+end
+function BasicGeographicMap__sset_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY(v: int64): int64
+	BasicGeographicMap__clinit()
+	BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = v
+	return v
+end
+function BasicGeographicMap__clinit(): int64
+	if (BasicGeographicMap__sinit ~= 0) then
+		return 0
+	end
+	BasicGeographicMap__sinit = 1
+	SimpleGeographicMap__clinit()
+	BasicGeographicMap__sv_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY = jr_newArray(0)
+	return 0
+end
+function BasicGeographicMap__initFields(this: int64): int64
+	BasicGeographicMap__uset_mathUtil(this, MathUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGeographicMap__init_9(this: int64, p_id: int64, p_name: int64, p_cellTypeIdToGeographicMapCellType: int64, p_tiledLayer: int64, p_foregroundBasicColor: int64, p_backgroundBasicColor: int64, p_geographicMapCellPositionFactoryInterface: int64, p_geographicMapCellPositionBaseFactory: int64, p_geographicMapCellTypeFactory: int64): int64
+	local l_id: int64 = p_id
+	local l_name: int64 = p_name
+	local l_cellTypeIdToGeographicMapCellType: int64 = p_cellTypeIdToGeographicMapCellType
+	local l_tiledLayer: int64 = p_tiledLayer
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_geographicMapCellPositionFactoryInterface: int64 = p_geographicMapCellPositionFactoryInterface
+	local l_geographicMapCellPositionBaseFactory: int64 = p_geographicMapCellPositionBaseFactory
+	local l_geographicMapCellTypeFactory: int64 = p_geographicMapCellTypeFactory
+	SimpleGeographicMap__init_6(this, l_id, l_name, l_cellTypeIdToGeographicMapCellType, l_tiledLayer, l_foregroundBasicColor, l_backgroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGeographicMap__initFields(this)
+	BasicGeographicMap__uset_geographicMapCellPositionFactoryInterface(this, l_geographicMapCellPositionFactoryInterface)
+	BasicGeographicMap__uset_geographicMapCellPositionFactory(this, jm_getInstance_1__hO(l_geographicMapCellPositionBaseFactory, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGeographicMap__uset_geographicMapCellTypeFactory(this, l_geographicMapCellTypeFactory)
+	return 0
+end
+function BasicGeographicMap__new_9(p_id: int64, p_name: int64, p_cellTypeIdToGeographicMapCellType: int64, p_tiledLayer: int64, p_foregroundBasicColor: int64, p_backgroundBasicColor: int64, p_geographicMapCellPositionFactoryInterface: int64, p_geographicMapCellPositionBaseFactory: int64, p_geographicMapCellTypeFactory: int64): int64
+	BasicGeographicMap__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGeographicMap local jv_t1: int64 = jsize_BasicGeographicMap in jnew(jv_t0, jv_t1) end)
+	BasicGeographicMap__init_9(this, p_id, p_name, p_cellTypeIdToGeographicMapCellType, p_tiledLayer, p_foregroundBasicColor, p_backgroundBasicColor, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGeographicMap__m_getCellPosition_2__pIO(this: int64, p_direction: int64, p_oldGeographicMapCellPosition: int64): int64
+	local l_direction: int64 = p_direction
+	local l_oldGeographicMapCellPosition: int64 = p_oldGeographicMapCellPosition
+	local jcont_N69613: boolean = false
+	while true do
+		local jswitch_N69613: int64 = l_direction
+		if (jswitch_N69613 == 0) then
+			return (do local jv_t0: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t1: int64 = ji((jm_getColumn_0(l_oldGeographicMapCellPosition) - 1)) local jv_t2: int64 = jm_getRow_0(l_oldGeographicMapCellPosition) in jm_getAt_2__hII(jv_t0, jv_t1, jv_t2) end)
+		elseif (jswitch_N69613 == 1) then
+			return (do local jv_t3: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t4: int64 = ji((jm_getColumn_0(l_oldGeographicMapCellPosition) + 1)) local jv_t5: int64 = jm_getRow_0(l_oldGeographicMapCellPosition) in jm_getAt_2__hII(jv_t3, jv_t4, jv_t5) end)
+		elseif (jswitch_N69613 == 2) then
+			return (do local jv_t6: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t7: int64 = jm_getColumn_0(l_oldGeographicMapCellPosition) local jv_t8: int64 = ji((jm_getRow_0(l_oldGeographicMapCellPosition) - 1)) in jm_getAt_2__hII(jv_t6, jv_t7, jv_t8) end)
+		elseif (jswitch_N69613 == 3) then
+			return (do local jv_t9: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t10: int64 = jm_getColumn_0(l_oldGeographicMapCellPosition) local jv_t11: int64 = ji((jm_getRow_0(l_oldGeographicMapCellPosition) + 1)) in jm_getAt_2__hII(jv_t9, jv_t10, jv_t11) end)
+		else
+			jthrow(Exception__new_1(jr_str("Only Four Directions")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGeographicMap__m_getCellPositionNoThrow_2__pIO(this: int64, p_direction: int64, p_oldGeographicMapCellPosition: int64): int64
+	local l_direction: int64 = p_direction
+	local l_oldGeographicMapCellPosition: int64 = p_oldGeographicMapCellPosition
+	local jcont_N70084: boolean = false
+	while true do
+		local jswitch_N70084: int64 = l_direction
+		if (jswitch_N70084 == 0) then
+			if (ji((jm_getColumn_0(l_oldGeographicMapCellPosition) - 1)) >= 0) then
+				return (do local jv_t0: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t1: int64 = ji((jm_getColumn_0(l_oldGeographicMapCellPosition) - 1)) local jv_t2: int64 = jm_getRow_0(l_oldGeographicMapCellPosition) in jm_getAt_2__hII(jv_t0, jv_t1, jv_t2) end)
+			else
+				return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+			end
+		elseif (jswitch_N70084 == 1) then
+			if (do local jl_t3: int64 = ji((jm_getColumn_0(l_oldGeographicMapCellPosition) + 1)) in (jl_t3 < jm_getColumns_0(jm_getAllBinaryTiledLayer_0(this))) end) then
+				return (do local jv_t4: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t5: int64 = ji((jm_getColumn_0(l_oldGeographicMapCellPosition) + 1)) local jv_t6: int64 = jm_getRow_0(l_oldGeographicMapCellPosition) in jm_getAt_2__hII(jv_t4, jv_t5, jv_t6) end)
+			else
+				return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+			end
+		elseif (jswitch_N70084 == 2) then
+			if (ji((jm_getRow_0(l_oldGeographicMapCellPosition) - 1)) >= 0) then
+				return (do local jv_t7: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t8: int64 = jm_getColumn_0(l_oldGeographicMapCellPosition) local jv_t9: int64 = ji((jm_getRow_0(l_oldGeographicMapCellPosition) - 1)) in jm_getAt_2__hII(jv_t7, jv_t8, jv_t9) end)
+			else
+				return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+			end
+		elseif (jswitch_N70084 == 3) then
+			if (do local jl_t10: int64 = ji((jm_getRow_0(l_oldGeographicMapCellPosition) + 1)) in (jl_t10 < jm_getRows_0(jm_getAllBinaryTiledLayer_0(this))) end) then
+				return (do local jv_t11: int64 = BasicGeographicMap__uget_geographicMapCellPositionFactory(this) local jv_t12: int64 = jm_getColumn_0(l_oldGeographicMapCellPosition) local jv_t13: int64 = ji((jm_getRow_0(l_oldGeographicMapCellPosition) + 1)) in jm_getAt_2__hII(jv_t11, jv_t12, jv_t13) end)
+			else
+				return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+			end
+		else
+			return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+		end
+		break
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGeographicMap__m_isOfFourDirections_2__pOO(this: int64, p_oldGeographicMapCellPosition: int64, p_newGeographicMapCellPosition: int64): int64
+	local l_oldGeographicMapCellPosition: int64 = p_oldGeographicMapCellPosition
+	local l_newGeographicMapCellPosition: int64 = p_newGeographicMapCellPosition
+	do
+		local l_index: int64 = 0
+		local jfirst_N70866: boolean = true
+		while true do
+			if (not jfirst_N70866) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70866 = false
+			if (not (l_index < 4)) then
+				break
+			end
+			if (l_newGeographicMapCellPosition == jm_getCellPositionNoThrow_2__hIO(this, l_index, l_oldGeographicMapCellPosition)) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGeographicMap__m_getCellPositionAtXY_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_allBinaryTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_column: int64 = (do local jv_t0: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t1: int64 = jidiv(l_x, jm_getCellHeight_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_row: int64 = (do local jv_t2: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t3: int64 = jidiv(l_y, jm_getCellWidth_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), l_i_column, l_i_row)
+end
+function BasicGeographicMap__m_getCellPositionAtXYNoThrow_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_allBinaryTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_column: int64 = (do local jv_t0: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t1: int64 = jidiv(l_x, jm_getCellHeight_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_row: int64 = (do local jv_t2: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t3: int64 = jidiv(l_y, jm_getCellWidth_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jm_getColumns_0(l_allBinaryTiledLayer) > l_i_column) and (jm_getRows_0(l_allBinaryTiledLayer) > l_i_row)) then
+		while true do
+			return jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), l_i_column, l_i_row)
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+			local l_e: int64 = jexc
+			jexc = 0
+			return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		return SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+	end
+	return 0
+end
+function BasicGeographicMap__m_isOnMap_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_allBinaryTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_column: int64 = jm_getColumn_0(l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_row: int64 = jm_getRow_0(l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jm_getColumns_0(l_allBinaryTiledLayer) > l_i_column) and (jm_getRows_0(l_allBinaryTiledLayer) > l_i_row)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function BasicGeographicMap__m_getCellPositionAtNoThrow_5__pIIIIO(this: int64, p_x: int64, p_y: int64, p_x2: int64, p_y2: int64, p_geographicMapCellPositionList: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_x2: int64 = p_x2
+	local l_y2: int64 = p_y2
+	local l_geographicMapCellPositionList: int64 = p_geographicMapCellPositionList
+	jm_clear_0(l_geographicMapCellPositionList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_allBinaryTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_columnMin: int64 = (do local jv_t0: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t1: int64 = jidiv(l_x, jm_getCellHeight_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_rowMin: int64 = (do local jv_t2: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t3: int64 = jidiv(l_y, jm_getCellWidth_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_columnMax: int64 = ji(((do local jv_t4: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t5: int64 = jidiv(l_x2, jm_getCellHeight_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t4, jv_t5) end) + 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_i_rowMax: int64 = ji(((do local jv_t6: int64 = BasicGeographicMap__uget_mathUtil(this) local jv_t7: int64 = jidiv(l_y2, jm_getCellWidth_0(l_allBinaryTiledLayer)) in jm_abs_1__hI(jv_t6, jv_t7) end) + 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_columnIndex: int64 = l_i_columnMin
+		local jfirst_N72639: boolean = true
+		while true do
+			if (not jfirst_N72639) then
+				l_columnIndex = ji((l_columnIndex + 1))
+			end
+			jfirst_N72639 = false
+			if (not (l_columnIndex < l_i_columnMax)) then
+				break
+			end
+			do
+				local l_rowIndex: int64 = l_i_rowMin
+				local jfirst_N72647: boolean = true
+				while true do
+					if (not jfirst_N72647) then
+						l_rowIndex = ji((l_rowIndex + 1))
+					end
+					jfirst_N72647 = false
+					if (not (l_rowIndex < l_i_rowMax)) then
+						break
+					end
+					if ((jm_getColumns_0(l_allBinaryTiledLayer) > l_columnIndex) and (jm_getRows_0(l_allBinaryTiledLayer) > l_rowIndex)) then
+						jm_add_1__hU(l_geographicMapCellPositionList, jm_getAt_2__hII(BasicGeographicMap__uget_geographicMapCellPositionFactory(this), l_columnIndex, l_rowIndex))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_geographicMapCellPositionList
+end
+function BasicGeographicMap__m_getCellPositionsAt_3__pOAA(this: int64, p_layer: int64, p_currentCellPositionArray: int64, p_cellPositionArray: int64): int64
+	local l_layer: int64 = p_layer
+	local l_currentCellPositionArray: int64 = p_currentCellPositionArray
+	local l_cellPositionArray: int64 = p_cellPositionArray
+	local l_hasChanged: int64 = 0
+	local l_size: int64 = jr_alen(l_cellPositionArray)
+	local l_size2: int64 = jr_alen(jr_aget(l_cellPositionArray, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_xPortion: int64 = jidiv(jm_getXP_0(l_layer), (ji((l_size - 1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_yPortion: int64 = jidiv(jm_getYP_0(l_layer), (ji((l_size - 1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N73361: boolean = true
+		while true do
+			if (not jfirst_N73361) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73361 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do
+				local l_index2: int64 = 0
+				local jfirst_N73369: boolean = true
+				while true do
+					if (not jfirst_N73369) then
+						l_index2 = ji((l_index2 + 1))
+					end
+					jfirst_N73369 = false
+					if (not (l_index2 < l_size2)) then
+						break
+					end
+					local l_x: int64 = ji((l_xPortion * l_index))
+					local l_y: int64 = ji((l_yPortion * l_index))
+					do local jv_t0: int64 = jr_aget(l_cellPositionArray, l_index) local jv_t1: int64 = l_index2 local jv_t2: int64 = jm_getCellPositionAtXY_2__hII(this, l_x, l_y) jr_aset(jv_t0, jv_t1, jv_t2) end
+					if (jexc ~= 0) then
+						break
+					end
+					if (do local jl_t3: int64 = jr_aget(jr_aget(l_currentCellPositionArray, l_index), l_index2) in (jl_t3 ~= jr_aget(jr_aget(l_cellPositionArray, l_index), l_index2)) end) then
+						l_hasChanged = 1
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hasChanged
+end
+function BasicGeographicMap__m_getCellTypeAtXY_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_cellPosition: int64 = jm_getCellPositionAtXY_2__hII(this, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getCellTypeAt_1__hO(this, l_cellPosition)
+end
+function BasicGeographicMap__m_getGeographicMapCellPositionFactory_0(this: int64): int64
+	return BasicGeographicMap__uget_geographicMapCellPositionFactory(this)
+end
+function BasicGeographicMap__m_getGeographicMapCellPositionFactoryInterface_0(this: int64): int64
+	return BasicGeographicMap__uget_geographicMapCellPositionFactoryInterface(this)
+end
+function BasicGeographicMap__m_getGeographicMapCellTypeFactory_0(this: int64): int64
+	return BasicGeographicMap__uget_geographicMapCellTypeFactory(this)
+end
+function BasicGeographicMap__m_getId_0(this: int64): int64
+	return SimpleGeographicMap__m_getId_0(this)
+end
+function BasicGeographicMap__m_getName_0(this: int64): int64
+	return SimpleGeographicMap__m_getName_0(this)
+end
+function BasicGeographicMap__m_reset_0(this: int64): int64
+	SimpleGeographicMap__m_reset_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGeographicMap__m_getAllBinaryTiledLayer_0(this: int64): int64
+	return SimpleGeographicMap__m_getAllBinaryTiledLayer_0(this)
+end
+function BasicGeographicMap__m_getCellTypeFromMapCellTypeInt_1__pI(this: int64, p_cellTypeId: int64): int64
+	local l_cellTypeId: int64 = p_cellTypeId
+	return SimpleGeographicMap__m_getCellTypeFromMapCellTypeInt_1__hI(this, l_cellTypeId)
+end
+function BasicGeographicMap__m_getCellTypeAt_1__pO(this: int64, p_cellPosition: int64): int64
+	local l_cellPosition: int64 = p_cellPosition
+	return SimpleGeographicMap__m_getCellTypeAt_1__hO(this, l_cellPosition)
+end
+function BasicGeographicMap__m_getForegroundBasicColor_0(this: int64): int64
+	return SimpleGeographicMap__m_getForegroundBasicColor_0(this)
+end
+function BasicGeographicMap__m_getBackgroundBasicColor_0(this: int64): int64
+	return SimpleGeographicMap__m_getBackgroundBasicColor_0(this)
+end
+

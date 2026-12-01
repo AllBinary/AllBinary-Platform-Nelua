@@ -1,0 +1,528 @@
+-- jpackage admin.tags
+-- jclass TableTag extends PropertiesTag
+-- jfield TableTag logUtil enabled tagHelperFactoryInterface tagRequestHelperFactoryInterface requestObject current total
+global TableTag__sinit: int64 = 0
+function TableTag__clinit(): int64
+	if (TableTag__sinit ~= 0) then
+		return 0
+	end
+	TableTag__sinit = 1
+	PropertiesTag__clinit()
+	return 0
+end
+function TableTag__initFields(this: int64): int64
+	TableTag__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__init_0(this: int64): int64
+	PropertiesTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TableTag__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = TableTag__uget_logUtil(this) local jv_t3: int64 = jgetf_START(TableTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(TableTag__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function TableTag__new_0(): int64
+	TableTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TableTag local jv_t1: int64 = jsize_TableTag in jnew(jv_t0, jv_t1) end)
+	TableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TableTag__m_setIsSelected_1__pS(this: int64, p_enabled: int64): int64
+	local l_enabled: int64 = p_enabled
+	TableTag__uset_enabled(this, l_enabled)
+	return 0
+end
+function TableTag__m_isEnabled_0(this: int64): int64
+	if jt(jnot((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = TableTag__uget_enabled(this) in jm_isEmpty_1__hS(jv_t0, jv_t1) end))) then
+		if (jt((do local jv_t2: int64 = BooleanUtil__s_getInstance_0() local jv_t3: int64 = TableTag__uget_enabled(this) in jm_getFromString_1__hS(jv_t2, jv_t3) end)) or (jm_compareTo_1__hS(TableTag__uget_enabled(this), jr_str("on")) == 0)) then
+			return 1
+		end
+	end
+	return 0
+end
+function TableTag__m_setTagHelperFactory_1__pO(this: int64, p_tagHelperFactoryInterface: int64): int64
+	local l_tagHelperFactoryInterface: int64 = p_tagHelperFactoryInterface
+	TableTag__uset_tagHelperFactoryInterface(this, l_tagHelperFactoryInterface)
+	return 0
+end
+function TableTag__m_getTagHelperFactoryInterface_0(this: int64): int64
+	return TableTag__uget_tagHelperFactoryInterface(this)
+end
+function TableTag__m_setTagRequestHelperFactory_1__pO(this: int64, p_tagHelperFactoryInterface: int64): int64
+	local l_tagHelperFactoryInterface: int64 = p_tagHelperFactoryInterface
+	TableTag__uset_tagRequestHelperFactoryInterface(this, l_tagHelperFactoryInterface)
+	return 0
+end
+function TableTag__m_getTagRequestHelperFactoryInterface_0(this: int64): int64
+	return TableTag__uget_tagRequestHelperFactoryInterface(this)
+end
+function TableTag__m_setCurrent_1__pO(this: int64, p_current: int64): int64
+	local l_current: int64 = p_current
+	TableTag__uset_current(this, l_current)
+	return 0
+end
+function TableTag__m_getCurrent_0(this: int64): int64
+	return TableTag__uget_current(this)
+end
+function TableTag__m_setTotal_1__pO(this: int64, p_total: int64): int64
+	local l_total: int64 = p_total
+	TableTag__uset_total(this, l_total)
+	return 0
+end
+function TableTag__m_getTotal_0(this: int64): int64
+	return TableTag__uget_total(this)
+end
+function TableTag__m_drop_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = jm_getTagHelperFactoryInterface_0(this) local jv_t1: int64 = jm_getPropertiesHashMap_0(this) local jv_t2: int64 = TableTag__uget_pageContext(this) in jm_getInstance_2__hUU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_addressHelperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_addressHelperClass, jr_str("drop"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, l_anyType, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop table")
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = TableTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_DROP(TableTag__uget_commonStrings(this)) local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_create_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = jm_getTagHelperFactoryInterface_0(this) local jv_t1: int64 = jm_getPropertiesHashMap_0(this) local jv_t2: int64 = TableTag__uget_pageContext(this) in jm_getInstance_2__hUU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_addressHelperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_addressHelperClass, jr_str("create"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, l_anyType, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create table")
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = TableTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("create()") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_restore_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = jm_getTagHelperFactoryInterface_0(this) local jv_t1: int64 = jm_getPropertiesHashMap_0(this) local jv_t2: int64 = TableTag__uget_pageContext(this) in jm_getInstance_2__hUU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_addressHelperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_addressHelperClass, jr_str("restore"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, l_anyType, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = TableTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("restore()") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_backup_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = jm_getTagHelperFactoryInterface_0(this) local jv_t1: int64 = jm_getPropertiesHashMap_0(this) local jv_t2: int64 = TableTag__uget_pageContext(this) in jm_getInstance_2__hUU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_addressHelperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_addressHelperClass, jr_str("backup"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, l_anyType, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = TableTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("backup()") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_insert_0(this: int64): int64
+	while true do
+		local l_helperClass: int64 = jr_classNameOf(TableTag__uget_requestObject(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_helperClass, jr_str("insert"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, TableTag__uget_requestObject(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to insert")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TableTag__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("insert()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_delete_0(this: int64): int64
+	while true do
+		local l_helperClass: int64 = jr_classNameOf(TableTag__uget_requestObject(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_helperClass, jgetf_delete(TableTag__uget_commonStrings(this)), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, TableTag__uget_requestObject(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to delete")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TableTag__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("delete()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_update_0(this: int64): int64
+	while true do
+		local l_helperClass: int64 = jr_classNameOf(TableTag__uget_requestObject(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_helperClass, jr_str("update"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, TableTag__uget_requestObject(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to update")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TableTag__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(TableTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("update()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableTag__m_doStartTag_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_request: int64 = jm_getRequest_0(TableTag__uget_pageContext(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("TableTag Helper: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_classNameOf(jm_getTagHelperFactoryInterface_0(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" Request URI: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hU(l_stringBuffer, jm_getRequestURI_0(l_request))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = TableTag__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jgetf_DO_START_TAG(TableTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jm_getTagRequestHelperFactoryInterface_0(this) ~= 0) then
+			if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+				do local jv_t8: int64 = TableTag__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("TableTag RequestHelper: "), jr_classNameOf(jm_getTagRequestHelperFactoryInterface_0(this))) local jv_t10: int64 = this local jv_t11: int64 = jgetf_DO_START_TAG(TableTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		else
+			if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+				do local jv_t14: int64 = TableTag__uget_logUtil(this) local jv_t15: int64 = jr_str("TableTag RequestHelper: null") local jv_t16: int64 = this local jv_t17: int64 = jgetf_DO_START_TAG(TableTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+			do local jv_t20: int64 = TableTag__uget_logUtil(this) local jv_t21: int64 = jr_concat(jr_str("TableTag this.getCommand(): "), jr_strOf(jm_getCommand_0(this))) local jv_t22: int64 = this local jv_t23: int64 = jgetf_DO_START_TAG(TableTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jm_isEnabled_0(this)) then
+			if (jm_getCommand_0(this) ~= 0) then
+				if ((((((do local jv_t24: int64 = jm_getCommand_0(this) local jv_t25: int64 = jgetf_INSERT(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t24, jv_t25) end) == 0) or ((do local jv_t26: int64 = jm_getCommand_0(this) local jv_t27: int64 = jgetf_INSERT_INTO(SqlStrings__s_getInstance_0()) in jm_compareTo_1__hS(jv_t26, jv_t27) end) == 0)) or ((do local jv_t28: int64 = jm_getCommand_0(this) local jv_t29: int64 = jgetf_DELETE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t28, jv_t29) end) == 0)) or ((do local jv_t30: int64 = jm_getCommand_0(this) local jv_t31: int64 = jgetf_UPDATE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t30, jv_t31) end) == 0)) or ((do local jv_t32: int64 = jm_getCommand_0(this) local jv_t33: int64 = jgetf_UPDATE(SqlStrings__s_getInstance_0()) in jm_compareTo_1__hS(jv_t32, jv_t33) end) == 0)) then
+					TableTag__uset_requestObject(this, (do local jv_t34: int64 = jm_getTagRequestHelperFactoryInterface_0(this) local jv_t35: int64 = jm_getPropertiesHashMap_0(this) local jv_t36: int64 = TableTag__uget_pageContext(this) in jm_getInstance_2__hUU(jv_t34, jv_t35, jv_t36) end))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (((do local jv_t37: int64 = jm_getCommand_0(this) local jv_t38: int64 = jgetf_INSERT(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t37, jv_t38) end) == 0) or ((do local jv_t39: int64 = jm_getCommand_0(this) local jv_t40: int64 = jgetf_INSERT_INTO(SqlStrings__s_getInstance_0()) in jm_compareTo_1__hS(jv_t39, jv_t40) end) == 0)) then
+					jm_insert_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t41: int64 = jm_getCommand_0(this) local jv_t42: int64 = jgetf_DELETE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t41, jv_t42) end) == 0) then
+					jm_delete_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (((do local jv_t43: int64 = jm_getCommand_0(this) local jv_t44: int64 = jgetf_UPDATE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t43, jv_t44) end) == 0) or ((do local jv_t45: int64 = jm_getCommand_0(this) local jv_t46: int64 = jgetf_UPDATE(SqlStrings__s_getInstance_0()) in jm_compareTo_1__hS(jv_t45, jv_t46) end) == 0)) then
+					jm_update_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if ((do local jv_t47: int64 = jm_getCommand_0(this) local jv_t48: int64 = GLOBALS2__sget_BACKUP() in jm_compareTo_1__hS(jv_t47, jv_t48) end) == 0) then
+					local l_output: int64 = jm_backup_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t49: int64 = LogConfigTypes__sget_LOGGING() local jv_t50: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t49, jv_t50) end)) then
+						do local jv_t51: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t52: int64 = jr_concat(l_output, jr_str("<br />")) jm_print_1__hS(jv_t51, jv_t52) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					return TableTag__uget_SKIP_BODY(this)
+				elseif ((do local jv_t53: int64 = jm_getCommand_0(this) local jv_t54: int64 = GLOBALS2__sget_RESTORE() in jm_compareTo_1__hS(jv_t53, jv_t54) end) == 0) then
+					do local jv_t55: int64 = jm_getPropertiesHashMap_0(this) local jv_t56: int64 = jr_str("current") local jv_t57: int64 = jm_getCurrent_0(this) jm_put_2__hSO(jv_t55, jv_t56, jv_t57) end
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t58: int64 = jm_getPropertiesHashMap_0(this) local jv_t59: int64 = jr_str("total") local jv_t60: int64 = jm_getTotal_0(this) jm_put_2__hSO(jv_t58, jv_t59, jv_t60) end
+					if (jexc ~= 0) then
+						break
+					end
+					local l_output_d1: int64 = jm_restore_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t61: int64 = LogConfigTypes__sget_LOGGING() local jv_t62: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t61, jv_t62) end)) then
+						do local jv_t63: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t64: int64 = jr_concat(l_output_d1, jr_str("<br />")) jm_print_1__hS(jv_t63, jv_t64) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					return TableTag__uget_SKIP_BODY(this)
+				elseif ((do local jv_t65: int64 = jm_getCommand_0(this) local jv_t66: int64 = jgetf_DROP(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t65, jv_t66) end) == 0) then
+					local l_output_d2: int64 = jm_drop_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t67: int64 = LogConfigTypes__sget_LOGGING() local jv_t68: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t67, jv_t68) end)) then
+						do local jv_t69: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t70: int64 = jr_concat(l_output_d2, jr_str("<br />")) jm_print_1__hS(jv_t69, jv_t70) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					return TableTag__uget_SKIP_BODY(this)
+				elseif ((do local jv_t71: int64 = jm_getCommand_0(this) local jv_t72: int64 = jgetf_CREATE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t71, jv_t72) end) == 0) then
+					local l_output_d3: int64 = jm_create_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t73: int64 = LogConfigTypes__sget_LOGGING() local jv_t74: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t73, jv_t74) end)) then
+						do local jv_t75: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t76: int64 = jr_concat(l_output_d3, jr_str("<br />")) jm_print_1__hS(jv_t75, jv_t76) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					return TableTag__uget_SKIP_BODY(this)
+				elseif ((do local jv_t77: int64 = jm_getCommand_0(this) local jv_t78: int64 = jgetf_INSERT(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t77, jv_t78) end) == 0) then
+					local l_output_d4: int64 = jm_insert_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t79: int64 = LogConfigTypes__sget_LOGGING() local jv_t80: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t79, jv_t80) end)) then
+						do local jv_t81: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t82: int64 = jr_concat(l_output_d4, jr_str("<br />")) jm_print_1__hS(jv_t81, jv_t82) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				elseif ((do local jv_t83: int64 = jm_getCommand_0(this) local jv_t84: int64 = jgetf_DELETE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t83, jv_t84) end) == 0) then
+					local l_output_d5: int64 = jm_delete_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t85: int64 = LogConfigTypes__sget_LOGGING() local jv_t86: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t85, jv_t86) end)) then
+						do local jv_t87: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t88: int64 = jr_concat(l_output_d5, jr_str("<br />")) jm_print_1__hS(jv_t87, jv_t88) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				elseif ((do local jv_t89: int64 = jm_getCommand_0(this) local jv_t90: int64 = jgetf_UPDATE(TableTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t89, jv_t90) end) == 0) then
+					local l_output_d6: int64 = jm_update_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t91: int64 = LogConfigTypes__sget_LOGGING() local jv_t92: int64 = jgetf_JSPTAGEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t91, jv_t92) end)) then
+						do local jv_t93: int64 = jm_getOut_0(TableTag__uget_pageContext(this)) local jv_t94: int64 = jr_concat(l_output_d6, jr_str("<br />")) jm_print_1__hS(jv_t93, jv_t94) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+		end
+		return TableTag__uget_EVAL_BODY_INCLUDE(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(TableTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return TableTag__uget_SKIP_BODY(this)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(TableTag__uget_pageContext(this), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return TableTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

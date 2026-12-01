@@ -1,0 +1,76 @@
+-- jpackage org.allbinary.data.tables.user.commerce.money.payment
+-- jclass PaymentEntityFactory extends Object
+-- jfield PaymentEntityFactory logUtil
+global PaymentEntityFactory__sinit: int64 = 0
+global PaymentEntityFactory__sv_instance: int64 = 0
+function PaymentEntityFactory__sget_instance(): int64
+	PaymentEntityFactory__clinit()
+	return PaymentEntityFactory__sv_instance
+end
+function PaymentEntityFactory__sset_instance(v: int64): int64
+	PaymentEntityFactory__clinit()
+	PaymentEntityFactory__sv_instance = v
+	return v
+end
+function PaymentEntityFactory__clinit(): int64
+	if (PaymentEntityFactory__sinit ~= 0) then
+		return 0
+	end
+	PaymentEntityFactory__sinit = 1
+	Object__clinit()
+	PaymentEntityFactory__sv_instance = PaymentEntityFactory__new_0()
+	return 0
+end
+function PaymentEntityFactory__initFields(this: int64): int64
+	PaymentEntityFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentEntityFactory__s_getInstance_0(): int64
+	PaymentEntityFactory__clinit()
+	return PaymentEntityFactory__sget_instance()
+end
+function PaymentEntityFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentEntityFactory__initFields(this)
+	return 0
+end
+function PaymentEntityFactory__new_0(): int64
+	PaymentEntityFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentEntityFactory local jv_t1: int64 = jsize_PaymentEntityFactory in jnew(jv_t0, jv_t1) end)
+	PaymentEntityFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentEntityFactory__m_getPaymentEntityInstance_0(this: int64): int64
+	while true do
+		return PaymentEntity__new_0()
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PaymentEntityFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

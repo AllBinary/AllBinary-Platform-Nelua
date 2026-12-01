@@ -1,0 +1,93 @@
+-- jpackage org.allbinary.game.identification
+-- jclass BasicGroupFactory extends Object
+-- jfield BasicGroupFactory NAME NO_SUCH_GROUP GOOD ENEMY ENEMY_ON_LEVEL NONE GOOD_ARRAY ENEMY_ARRAY ENEMY_ON_LEVEL_ARRAY NONE_ARRAY
+global BasicGroupFactory__sinit: int64 = 0
+global BasicGroupFactory__sv_instance: int64 = 0
+function BasicGroupFactory__sget_instance(): int64
+	BasicGroupFactory__clinit()
+	return BasicGroupFactory__sv_instance
+end
+function BasicGroupFactory__sset_instance(v: int64): int64
+	BasicGroupFactory__clinit()
+	BasicGroupFactory__sv_instance = v
+	return v
+end
+function BasicGroupFactory__clinit(): int64
+	if (BasicGroupFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicGroupFactory__sinit = 1
+	Object__clinit()
+	BasicGroupFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function BasicGroupFactory__initFields(this: int64): int64
+	BasicGroupFactory__uset_NAME(this, jr_str("GROUP_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupFactory__uset_NO_SUCH_GROUP(this, jr_str("No Such Group: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupFactory__uset_GOOD(this, Group__new_2(jr_str("Good Guys"), jr_i16(0)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupFactory__uset_ENEMY(this, Group__new_2(jr_str("Bad Guys"), jr_i16(1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupFactory__uset_ENEMY_ON_LEVEL(this, Group__new_2(jr_str("Bad Guys on Level"), jr_i16(2)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupFactory__uset_NONE(this, Group__new_2(jr_str("Not On A Team"), jr_i16(3)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [1]int64 = {BasicGroupFactory__uget_GOOD(this)} in jr_arrayOfN((@*[0]int64)(&ja_t0), 1) end) BasicGroupFactory__uset_GOOD_ARRAY(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = this local jv_t5: int64 = (do local ja_t3: [1]int64 = {BasicGroupFactory__uget_ENEMY(this)} in jr_arrayOfN((@*[0]int64)(&ja_t3), 1) end) BasicGroupFactory__uset_ENEMY_ARRAY(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = this local jv_t10: int64 = (do local jv_t6: int64 = BasicGroupFactory__uget_ENEMY(this) local jv_t7: int64 = BasicGroupFactory__uget_ENEMY_ON_LEVEL(this) local ja_t8: [2]int64 = {jv_t6, jv_t7} in jr_arrayOfN((@*[0]int64)(&ja_t8), 2) end) BasicGroupFactory__uset_ENEMY_ON_LEVEL_ARRAY(jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = this local jv_t13: int64 = (do local ja_t11: [1]int64 = {BasicGroupFactory__uget_NONE(this)} in jr_arrayOfN((@*[0]int64)(&ja_t11), 1) end) BasicGroupFactory__uset_NONE_ARRAY(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGroupFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicGroupFactory__initFields(this)
+end
+function BasicGroupFactory__new_0(): int64
+	BasicGroupFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGroupFactory local jv_t1: int64 = jsize_BasicGroupFactory in jnew(jv_t0, jv_t1) end)
+	BasicGroupFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGroupFactory__s_getInstance_0(): int64
+	BasicGroupFactory__clinit()
+	if (do local jl_t0: int64 = BasicGroupFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		BasicGroupFactory__sset_instance(BasicGroupFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return BasicGroupFactory__sget_instance()
+end
+

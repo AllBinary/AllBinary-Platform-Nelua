@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.graphics.form.item
+-- jclass CustomItemUtil extends Object
+-- jfield CustomItemUtil CUSTOM_ITEM_ARRAY
+global CustomItemUtil__sinit: int64 = 0
+global CustomItemUtil__sv_instance: int64 = 0
+function CustomItemUtil__sget_instance(): int64
+	CustomItemUtil__clinit()
+	return CustomItemUtil__sv_instance
+end
+function CustomItemUtil__sset_instance(v: int64): int64
+	CustomItemUtil__clinit()
+	CustomItemUtil__sv_instance = v
+	return v
+end
+function CustomItemUtil__clinit(): int64
+	if (CustomItemUtil__sinit ~= 0) then
+		return 0
+	end
+	CustomItemUtil__sinit = 1
+	Object__clinit()
+	CustomItemUtil__sv_instance = CustomItemUtil__new_0()
+	return 0
+end
+function CustomItemUtil__initFields(this: int64): int64
+	CustomItemUtil__uset_CUSTOM_ITEM_ARRAY(this, jr_newArray(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CustomItemUtil__initFields(this)
+end
+function CustomItemUtil__new_0(): int64
+	CustomItemUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomItemUtil local jv_t1: int64 = jsize_CustomItemUtil in jnew(jv_t0, jv_t1) end)
+	CustomItemUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomItemUtil__s_getInstance_0(): int64
+	CustomItemUtil__clinit()
+	return CustomItemUtil__sget_instance()
+end
+

@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.physics.movement
+-- jclass OscillateVelocityMovement extends BasicConstantVelocityMovement
+-- jfield OscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+global OscillateVelocityMovement__sinit: int64 = 0
+function OscillateVelocityMovement__clinit(): int64
+	if (OscillateVelocityMovement__sinit ~= 0) then
+		return 0
+	end
+	OscillateVelocityMovement__sinit = 1
+	BasicConstantVelocityMovement__clinit()
+	return 0
+end
+function OscillateVelocityMovement__initFields(this: int64): int64
+	return 0
+end
+function OscillateVelocityMovement__init_3(this: int64, p_speedBasicDecimal: int64, p_oscillateMin: int64, p_oscillateMax: int64): int64
+	local l_speedBasicDecimal: int64 = p_speedBasicDecimal
+	local l_oscillateMin: int64 = p_oscillateMin
+	local l_oscillateMax: int64 = p_oscillateMax
+	BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, (do local jv_t0: int64 = ji(jm_getUnscaled_0(l_speedBasicDecimal)) local jv_t1: int64 = ji(jm_getUnscaled_0(l_speedBasicDecimal)) in VelocityProperties__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OscillateVelocityMovement__initFields(this)
+	OscillateVelocityMovement__uset_oscillateMin(this, l_oscillateMin)
+	OscillateVelocityMovement__uset_oscillateMax(this, l_oscillateMax)
+	return 0
+end
+function OscillateVelocityMovement__new_3(p_speedBasicDecimal: int64, p_oscillateMin: int64, p_oscillateMax: int64): int64
+	OscillateVelocityMovement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OscillateVelocityMovement local jv_t1: int64 = jsize_OscillateVelocityMovement in jnew(jv_t0, jv_t1) end)
+	OscillateVelocityMovement__init_3(this, p_speedBasicDecimal, p_oscillateMin, p_oscillateMax)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OscillateVelocityMovement__m_process_1__pO(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	BasicConstantVelocityMovement__m_process_1__hO(this, l_layer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = OscillateVelocityMovement__uget_oscillate(this) in (jl_t0 < OscillateVelocityMovement__uget_oscillateMin(this)) end) then
+		OscillateVelocityMovement__uset_oscillatePositive(this, 1)
+	elseif (do local jl_t1: int64 = OscillateVelocityMovement__uget_oscillate(this) in (jl_t1 > OscillateVelocityMovement__uget_oscillateMax(this)) end) then
+		OscillateVelocityMovement__uset_oscillatePositive(this, 0)
+	end
+	if jt(OscillateVelocityMovement__uget_oscillatePositive(this)) then
+		OscillateVelocityMovement__uset_oscillate(this, ji((OscillateVelocityMovement__uget_oscillate(this) + 1)))
+		jm_addint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		OscillateVelocityMovement__uset_oscillate(this, ji((OscillateVelocityMovement__uget_oscillate(this) - 1)))
+		jm_subtractint_1__hI(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(this)), 2000)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

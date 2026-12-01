@@ -1,0 +1,33 @@
+-- jpackage org.allbinary.layer.relationship
+-- jclass MiddleRelativeLayerRelationship extends RelativeLayerRelationship
+global MiddleRelativeLayerRelationship__sinit: int64 = 0
+function MiddleRelativeLayerRelationship__clinit(): int64
+	if (MiddleRelativeLayerRelationship__sinit ~= 0) then
+		return 0
+	end
+	MiddleRelativeLayerRelationship__sinit = 1
+	RelativeLayerRelationship__clinit()
+	return 0
+end
+function MiddleRelativeLayerRelationship__initFields(this: int64): int64
+	return 0
+end
+function MiddleRelativeLayerRelationship__init_1(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	do local jv_t3: int64 = this local jv_t4: int64 = l_layer local jv_t5: int64 = (do local jv_t0: int64 = PointFactory__s_getInstance_0() local jv_t1: int64 = jm_getHalfWidth_0(l_layer) local jv_t2: int64 = jm_getHalfHeight_0(l_layer) in jm_createXY_2__hII(jv_t0, jv_t1, jv_t2) end) local jv_t6: int64 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()) RelativeLayerRelationship__init_3(jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	MiddleRelativeLayerRelationship__initFields(this)
+	return 0
+end
+function MiddleRelativeLayerRelationship__new_1(p_layer: int64): int64
+	MiddleRelativeLayerRelationship__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MiddleRelativeLayerRelationship local jv_t1: int64 = jsize_MiddleRelativeLayerRelationship in jnew(jv_t0, jv_t1) end)
+	MiddleRelativeLayerRelationship__init_1(this, p_layer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

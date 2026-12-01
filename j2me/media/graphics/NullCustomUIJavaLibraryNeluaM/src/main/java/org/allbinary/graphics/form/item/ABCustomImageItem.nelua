@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.graphics.form.item
+-- jclass ABCustomImageItem extends ABCustomItem
+-- jfield ABCustomImageItem yOffset
+global ABCustomImageItem__sinit: int64 = 0
+function ABCustomImageItem__clinit(): int64
+	if (ABCustomImageItem__sinit ~= 0) then
+		return 0
+	end
+	ABCustomImageItem__sinit = 1
+	ABCustomItem__clinit()
+	return 0
+end
+function ABCustomImageItem__initFields(this: int64): int64
+	ABCustomImageItem__uset_yOffset(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ABCustomImageItem__init_6(this: int64, p_label: int64, p_image: int64, p_layout: int64, p_altText: int64, p_basicColor: int64, p_yOffset: int64): int64
+	local l_label: int64 = p_label
+	local l_image: int64 = p_image
+	local l_layout: int64 = p_layout
+	local l_altText: int64 = p_altText
+	local l_basicColor: int64 = p_basicColor
+	local l_yOffset: int64 = p_yOffset
+	ABCustomItem__init_3(this, l_label, l_basicColor, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ABCustomImageItem__initFields(this)
+	return 0
+end
+function ABCustomImageItem__new_6(p_label: int64, p_image: int64, p_layout: int64, p_altText: int64, p_basicColor: int64, p_yOffset: int64): int64
+	ABCustomImageItem__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ABCustomImageItem local jv_t1: int64 = jsize_ABCustomImageItem in jnew(jv_t0, jv_t1) end)
+	ABCustomImageItem__init_6(this, p_label, p_image, p_layout, p_altText, p_basicColor, p_yOffset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ABCustomImageItem__m_getImage_0(this: int64): int64
+	return NullImage__sget_NULL_IMAGE()
+end
+

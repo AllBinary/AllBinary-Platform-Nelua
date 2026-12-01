@@ -1,0 +1,68 @@
+-- jpackage org.allbinary.logic.io
+-- jclass NullWriter extends Writer
+global NullWriter__sinit: int64 = 0
+global NullWriter__sv_NULL_WRITER: int64 = 0
+function NullWriter__sget_NULL_WRITER(): int64
+	NullWriter__clinit()
+	return NullWriter__sv_NULL_WRITER
+end
+function NullWriter__sset_NULL_WRITER(v: int64): int64
+	NullWriter__clinit()
+	NullWriter__sv_NULL_WRITER = v
+	return v
+end
+function NullWriter__clinit(): int64
+	if (NullWriter__sinit ~= 0) then
+		return 0
+	end
+	NullWriter__sinit = 1
+	Writer__clinit()
+	NullWriter__sv_NULL_WRITER = NullWriter__new_0()
+	return 0
+end
+function NullWriter__initFields(this: int64): int64
+	return 0
+end
+function NullWriter__init_0(this: int64): int64
+	Writer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullWriter__initFields(this)
+end
+function NullWriter__new_0(): int64
+	NullWriter__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullWriter local jv_t1: int64 = jsize_NullWriter in jnew(jv_t0, jv_t1) end)
+	NullWriter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullWriter__m_write_1__pI(this: int64, p_c: int64): int64
+	local l_c: int64 = p_c
+	return 0
+end
+function NullWriter__m_write_3__pAII(this: int64, p_cbuf: int64, p_off: int64, p_len: int64): int64
+	local l_cbuf: int64 = p_cbuf
+	local l_off: int64 = p_off
+	local l_len: int64 = p_len
+	return 0
+end
+function NullWriter__m_write_1__pS(this: int64, p_str: int64): int64
+	local l_str: int64 = p_str
+	return 0
+end
+function NullWriter__m_write_3__pSII(this: int64, p_str: int64, p_off: int64, p_len: int64): int64
+	local l_str: int64 = p_str
+	local l_off: int64 = p_off
+	local l_len: int64 = p_len
+	return 0
+end
+function NullWriter__m_flush_0(this: int64): int64
+	return 0
+end
+function NullWriter__m_close_0(this: int64): int64
+	return 0
+end
+

@@ -1,0 +1,33 @@
+-- jpackage org.allbinary.input.event
+-- jclass VirtualKeyboardEvent extends AllBinaryEventObject
+global VirtualKeyboardEvent__sinit: int64 = 0
+function VirtualKeyboardEvent__clinit(): int64
+	if (VirtualKeyboardEvent__sinit ~= 0) then
+		return 0
+	end
+	VirtualKeyboardEvent__sinit = 1
+	AllBinaryEventObject__clinit()
+	return 0
+end
+function VirtualKeyboardEvent__initFields(this: int64): int64
+	return 0
+end
+function VirtualKeyboardEvent__init_1(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	AllBinaryEventObject__init_1(this, l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VirtualKeyboardEvent__initFields(this)
+	return 0
+end
+function VirtualKeyboardEvent__new_1(p_anyType: int64): int64
+	VirtualKeyboardEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VirtualKeyboardEvent local jv_t1: int64 = jsize_VirtualKeyboardEvent in jnew(jv_t0, jv_t1) end)
+	VirtualKeyboardEvent__init_1(this, p_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

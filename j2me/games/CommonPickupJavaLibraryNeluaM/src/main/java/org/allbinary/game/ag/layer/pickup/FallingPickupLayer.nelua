@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.game.ag.layer.pickup
+-- jclass FallingPickupLayer extends PickupLayer implements TickableInterface
+global FallingPickupLayer__sinit: int64 = 0
+global FallingPickupLayer__sv_NAME: int64 = 0
+function FallingPickupLayer__sget_NAME(): int64
+	FallingPickupLayer__clinit()
+	return FallingPickupLayer__sv_NAME
+end
+function FallingPickupLayer__sset_NAME(v: int64): int64
+	FallingPickupLayer__clinit()
+	FallingPickupLayer__sv_NAME = v
+	return v
+end
+function FallingPickupLayer__clinit(): int64
+	if (FallingPickupLayer__sinit ~= 0) then
+		return 0
+	end
+	FallingPickupLayer__sinit = 1
+	PickupLayer__clinit()
+	FallingPickupLayer__sv_NAME = jr_str("FallingPickupLayer")
+	return 0
+end
+function FallingPickupLayer__initFields(this: int64): int64
+	return 0
+end
+function FallingPickupLayer__init_1(this: int64, p_remoteInfo: int64): int64
+	local l_remoteInfo: int64 = p_remoteInfo
+	do local jv_t0: int64 = this local jv_t1: int64 = FallingPickupLayer__sget_NAME() local jv_t2: int64 = l_remoteInfo local jv_t3: int64 = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY() local jv_t4: int64 = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0) local jv_t5: int64 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0) local jv_t6: int64 = ViewPosition__s_getInstanceD_0() PickupLayer__init_7(jv_t0, jv_t1, jv_t2, 0, jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	FallingPickupLayer__initFields(this)
+	return 0
+end
+function FallingPickupLayer__new_1(p_remoteInfo: int64): int64
+	FallingPickupLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FallingPickupLayer local jv_t1: int64 = jsize_FallingPickupLayer in jnew(jv_t0, jv_t1) end)
+	FallingPickupLayer__init_1(this, p_remoteInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FallingPickupLayer__m_processTick_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	do local jv_t0: int64 = this local jv_t1: int64 = FallingPickupLayer__uget_x(this) local jv_t2: int64 = ji((FallingPickupLayer__uget_y(this) + 1)) local jv_t3: int64 = FallingPickupLayer__uget_z(this) jm_setPosition_3__hUUU(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FallingPickupLayer__m_implmentsTickableInterface_0(this: int64): int64
+	return 1
+end
+

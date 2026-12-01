@@ -1,0 +1,995 @@
+-- jpackage org.allbinary.opengles
+-- jclass JOGL10 extends Object implements GL10
+-- jfield JOGL10 RED GREEN BLUE ALPHA PNAME _PNAME PARAM PARAMS LIGHT FACE TARGET gl10 glu GL_LINE GL_QUAD_STRIP
+global JOGL10__sinit: int64 = 0
+function JOGL10__clinit(): int64
+	if (JOGL10__sinit ~= 0) then
+		return 0
+	end
+	JOGL10__sinit = 1
+	Object__clinit()
+	return 0
+end
+function JOGL10__initFields(this: int64): int64
+	JOGL10__uset_RED(this, jr_str("red: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_GREEN(this, jr_str(" green: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_BLUE(this, jr_str(" blue: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_ALPHA(this, jr_str(" alpha: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_PNAME(this, jr_str("pname: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset__PNAME(this, jr_str(" pname: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_PARAM(this, jr_str(" param: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_PARAMS(this, jr_str(" params: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_LIGHT(this, jr_str("light: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_FACE(this, jr_str("face: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_TARGET(this, jr_str("target: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__init_2(this: int64, p_gl: int64, p_gl2: int64): int64
+	local l_gl: int64 = p_gl
+	local l_gl2: int64 = p_gl2
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__initFields(this)
+	JOGL10__uset_gl10(this, l_gl2)
+	JOGL10__uset_glu(this, GLU__s_createGLU_1__hO(JOGL10__uget_gl10(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JOGL10__uset_GL_LINE(this, GL2__sget_GL_LINE())
+	JOGL10__uset_GL_QUAD_STRIP(this, GL2__sget_GL_QUAD_STRIP())
+	return 0
+end
+function JOGL10__new_2(p_gl: int64, p_gl2: int64): int64
+	JOGL10__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_JOGL10 local jv_t1: int64 = jsize_JOGL10 in jnew(jv_t0, jv_t1) end)
+	JOGL10__init_2(this, p_gl, p_gl2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function JOGL10__m_getJOGLGL_0(this: int64): int64
+	return JOGL10__uget_gl10(this)
+end
+function JOGL10__m_glActiveTexture_1__pI(this: int64, p_texture: int64): int64
+	local l_texture: int64 = p_texture
+	jm_glActiveTexture_1__hI(JOGL10__uget_gl10(this), l_texture)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glAlphaFunc_2__pID(this: int64, p_func: int64, p_ref: int64): int64
+	local l_func: int64 = p_func
+	local l_ref: int64 = p_ref
+	jm_glAlphaFunc_2__hID(JOGL10__uget_gl10(this), l_func, l_ref)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glBindTexture_2__pII(this: int64, p_target: int64, p_texture: int64): int64
+	local l_target: int64 = p_target
+	local l_texture: int64 = p_texture
+	jm_glBindTexture_2__hII(JOGL10__uget_gl10(this), l_target, l_texture)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glBlendFunc_2__pII(this: int64, p_sfactor: int64, p_dfactor: int64): int64
+	local l_sfactor: int64 = p_sfactor
+	local l_dfactor: int64 = p_dfactor
+	jm_glBlendFunc_2__hII(JOGL10__uget_gl10(this), l_sfactor, l_dfactor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glClear_1__pI(this: int64, p_mask: int64): int64
+	local l_mask: int64 = p_mask
+	jm_glClear_1__hI(JOGL10__uget_gl10(this), l_mask)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glClearColor_4__pDDDD(this: int64, p_red: int64, p_green: int64, p_blue: int64, p_alpha: int64): int64
+	local l_red: int64 = p_red
+	local l_green: int64 = p_green
+	local l_blue: int64 = p_blue
+	local l_alpha: int64 = p_alpha
+	jm_glClearColor_4__hDDDD(JOGL10__uget_gl10(this), l_red, l_green, l_blue, l_alpha)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glClearDepthf_1__pD(this: int64, p_depth: int64): int64
+	local l_depth: int64 = p_depth
+	jm_glClearDepthf_1__hD(JOGL10__uget_gl10(this), l_depth)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glClearStencil_1__pI(this: int64, p_s: int64): int64
+	local l_s: int64 = p_s
+	jm_glClearStencil_1__hI(JOGL10__uget_gl10(this), l_s)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glClientActiveTexture_1__pI(this: int64, p_texture: int64): int64
+	local l_texture: int64 = p_texture
+	jm_glClientActiveTexture_1__hI(JOGL10__uget_gl10(this), l_texture)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glColor4f_4__pDDDD(this: int64, p_red: int64, p_green: int64, p_blue: int64, p_alpha: int64): int64
+	local l_red: int64 = p_red
+	local l_green: int64 = p_green
+	local l_blue: int64 = p_blue
+	local l_alpha: int64 = p_alpha
+	jm_glColor4f_4__hDDDD(JOGL10__uget_gl10(this), l_red, l_green, l_blue, l_alpha)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glColorMask_4__pZZZZ(this: int64, p_red: int64, p_green: int64, p_blue: int64, p_alpha: int64): int64
+	local l_red: int64 = p_red
+	local l_green: int64 = p_green
+	local l_blue: int64 = p_blue
+	local l_alpha: int64 = p_alpha
+	jm_glColorMask_4__hZZZZ(JOGL10__uget_gl10(this), l_red, l_green, l_blue, l_alpha)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glColorPointer_4__pIIIO(this: int64, p_size: int64, p_type: int64, p_stride: int64, p_pointer: int64): int64
+	local l_size: int64 = p_size
+	local l_type: int64 = p_type
+	local l_stride: int64 = p_stride
+	local l_pointer: int64 = p_pointer
+	jm_glColorPointer_4__hIIIO(JOGL10__uget_gl10(this), l_size, l_type, l_stride, l_pointer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glCompressedTexImage2D_8__pIIIIIIIO(this: int64, p_target: int64, p_level: int64, p_internalformat: int64, p_width: int64, p_height: int64, p_border: int64, p_imageSize: int64, p_data: int64): int64
+	local l_target: int64 = p_target
+	local l_level: int64 = p_level
+	local l_internalformat: int64 = p_internalformat
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_border: int64 = p_border
+	local l_imageSize: int64 = p_imageSize
+	local l_data: int64 = p_data
+	jm_glCompressedTexImage2D_8__hIIIIIIIO(JOGL10__uget_gl10(this), l_target, l_level, l_internalformat, l_width, l_height, l_border, l_imageSize, l_data)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glCompressedTexSubImage2D_9__pIIIIIIIIO(this: int64, p_target: int64, p_level: int64, p_xoffset: int64, p_yoffset: int64, p_width: int64, p_height: int64, p_format: int64, p_imageSize: int64, p_data: int64): int64
+	local l_target: int64 = p_target
+	local l_level: int64 = p_level
+	local l_xoffset: int64 = p_xoffset
+	local l_yoffset: int64 = p_yoffset
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_format: int64 = p_format
+	local l_imageSize: int64 = p_imageSize
+	local l_data: int64 = p_data
+	jm_glCompressedTexSubImage2D_9__hIIIIIIIIO(JOGL10__uget_gl10(this), l_target, l_level, l_xoffset, l_yoffset, l_width, l_height, l_format, l_imageSize, l_data)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glCopyTexImage2D_8__pIIIIIIII(this: int64, p_target: int64, p_level: int64, p_internalformat: int64, p_x: int64, p_y: int64, p_width: int64, p_height: int64, p_border: int64): int64
+	local l_target: int64 = p_target
+	local l_level: int64 = p_level
+	local l_internalformat: int64 = p_internalformat
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_border: int64 = p_border
+	jm_glCopyTexImage2D_8__hIIIIIIII(JOGL10__uget_gl10(this), l_target, l_level, l_internalformat, l_x, l_y, l_width, l_height, l_border)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glCopyTexSubImage2D_8__pIIIIIIII(this: int64, p_target: int64, p_level: int64, p_xoffset: int64, p_yoffset: int64, p_x: int64, p_y: int64, p_width: int64, p_height: int64): int64
+	local l_target: int64 = p_target
+	local l_level: int64 = p_level
+	local l_xoffset: int64 = p_xoffset
+	local l_yoffset: int64 = p_yoffset
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	jm_glCopyTexSubImage2D_8__hIIIIIIII(JOGL10__uget_gl10(this), l_target, l_level, l_xoffset, l_yoffset, l_x, l_y, l_width, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glCullFace_1__pI(this: int64, p_mode: int64): int64
+	local l_mode: int64 = p_mode
+	jm_glCullFace_1__hI(JOGL10__uget_gl10(this), l_mode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDeleteTextures_3__pIAI(this: int64, p_n: int64, p_textures: int64, p_offset: int64): int64
+	local l_n: int64 = p_n
+	local l_textures: int64 = p_textures
+	local l_offset: int64 = p_offset
+	jm_glDeleteTextures_3__hIAI(JOGL10__uget_gl10(this), l_n, l_textures, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDeleteTextures_2__pIO(this: int64, p_n: int64, p_textures: int64): int64
+	local l_n: int64 = p_n
+	local l_textures: int64 = p_textures
+	jm_glDeleteTextures_2__hIO(JOGL10__uget_gl10(this), l_n, l_textures)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDepthFunc_1__pI(this: int64, p_func: int64): int64
+	local l_func: int64 = p_func
+	jm_glDepthFunc_1__hI(JOGL10__uget_gl10(this), l_func)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDepthMask_1__pZ(this: int64, p_flag: int64): int64
+	local l_flag: int64 = p_flag
+	jm_glDepthMask_1__hZ(JOGL10__uget_gl10(this), l_flag)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDepthRangef_2__pDD(this: int64, p_zNear: int64, p_zFar: int64): int64
+	local l_zNear: int64 = p_zNear
+	local l_zFar: int64 = p_zFar
+	jm_glDepthRangef_2__hDD(JOGL10__uget_gl10(this), l_zNear, l_zFar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDisable_1__pI(this: int64, p_cap: int64): int64
+	local l_cap: int64 = p_cap
+	jm_glDisable_1__hI(JOGL10__uget_gl10(this), l_cap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDisableClientState_1__pI(this: int64, p_array: int64): int64
+	local l_array: int64 = p_array
+	jm_glDisableClientState_1__hI(JOGL10__uget_gl10(this), l_array)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDrawArrays_3__pIII(this: int64, p_mode: int64, p_first: int64, p_count: int64): int64
+	local l_mode: int64 = p_mode
+	local l_first: int64 = p_first
+	local l_count: int64 = p_count
+	jm_glDrawArrays_3__hIII(JOGL10__uget_gl10(this), l_mode, l_first, l_count)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glDrawElements_4__pIIIO(this: int64, p_mode: int64, p_count: int64, p_type: int64, p_indices: int64): int64
+	local l_mode: int64 = p_mode
+	local l_count: int64 = p_count
+	local l_type: int64 = p_type
+	local l_indices: int64 = p_indices
+	jm_glDrawElements_4__hIIIO(JOGL10__uget_gl10(this), l_mode, l_count, l_type, l_indices)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glEnable_1__pI(this: int64, p_cap: int64): int64
+	local l_cap: int64 = p_cap
+	jm_glEnable_1__hI(JOGL10__uget_gl10(this), l_cap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glEnableClientState_1__pI(this: int64, p_array: int64): int64
+	local l_array: int64 = p_array
+	jm_glEnableClientState_1__hI(JOGL10__uget_gl10(this), l_array)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFinish_0(this: int64): int64
+	jm_glFinish_0(JOGL10__uget_gl10(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFlush_0(this: int64): int64
+	jm_glFlush_0(JOGL10__uget_gl10(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFogf_2__pID(this: int64, p_pname: int64, p_param: int64): int64
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glFogf_2__hID(JOGL10__uget_gl10(this), l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFogfv_3__pIAI(this: int64, p_pname: int64, p_params: int64, p_offset: int64): int64
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	local l_offset: int64 = p_offset
+	jm_glFogfv_3__hIAI(JOGL10__uget_gl10(this), l_pname, l_params, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFogfv_2__pIO(this: int64, p_pname: int64, p_params: int64): int64
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	jm_glFogfv_2__hIO(JOGL10__uget_gl10(this), l_pname, l_params)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFrontFace_1__pI(this: int64, p_mode: int64): int64
+	local l_mode: int64 = p_mode
+	jm_glFrontFace_1__hI(JOGL10__uget_gl10(this), l_mode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glFrustumf_6__pDDDDDD(this: int64, p_left: int64, p_right: int64, p_bottom: int64, p_top: int64, p_zNear: int64, p_zFar: int64): int64
+	local l_left: int64 = p_left
+	local l_right: int64 = p_right
+	local l_bottom: int64 = p_bottom
+	local l_top: int64 = p_top
+	local l_zNear: int64 = p_zNear
+	local l_zFar: int64 = p_zFar
+	jm_glFrustumf_6__hDDDDDD(JOGL10__uget_gl10(this), l_left, l_right, l_bottom, l_top, l_zNear, l_zFar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glGenTextures_3__pIAI(this: int64, p_n: int64, p_textures: int64, p_offset: int64): int64
+	local l_n: int64 = p_n
+	local l_textures: int64 = p_textures
+	local l_offset: int64 = p_offset
+	jm_glGenTextures_3__hIAI(JOGL10__uget_gl10(this), l_n, l_textures, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glGenTextures_2__pIO(this: int64, p_n: int64, p_textures: int64): int64
+	local l_n: int64 = p_n
+	local l_textures: int64 = p_textures
+	jm_glGenTextures_2__hIO(JOGL10__uget_gl10(this), l_n, l_textures)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glGetError_0(this: int64): int64
+	return jm_glGetError_0(JOGL10__uget_gl10(this))
+end
+function JOGL10__m_glGetIntegerv_3__pIAI(this: int64, p_pname: int64, p_params: int64, p_offset: int64): int64
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	local l_offset: int64 = p_offset
+	jm_glGetIntegerv_3__hIAI(JOGL10__uget_gl10(this), l_pname, l_params, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glGetIntegerv_2__pIO(this: int64, p_pname: int64, p_params: int64): int64
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	jm_glGetIntegerv_2__hIO(JOGL10__uget_gl10(this), l_pname, l_params)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glGetString_1__pI(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	return jm_glGetString_1__hI(JOGL10__uget_gl10(this), l_name)
+end
+function JOGL10__m_glHint_2__pII(this: int64, p_target: int64, p_mode: int64): int64
+	local l_target: int64 = p_target
+	local l_mode: int64 = p_mode
+	jm_glHint_2__hII(JOGL10__uget_gl10(this), l_target, l_mode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLightModelf_2__pID(this: int64, p_pname: int64, p_param: int64): int64
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glLightModelf_2__hID(JOGL10__uget_gl10(this), l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLightModelfv_3__pIAI(this: int64, p_pname: int64, p_params: int64, p_offset: int64): int64
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	local l_offset: int64 = p_offset
+	jm_glLightModelfv_3__hIAI(JOGL10__uget_gl10(this), l_pname, l_params, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLightModelfv_2__pIO(this: int64, p_pname: int64, p_params: int64): int64
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	jm_glLightModelfv_2__hIO(JOGL10__uget_gl10(this), l_pname, l_params)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLightf_3__pIID(this: int64, p_light: int64, p_pname: int64, p_param: int64): int64
+	local l_light: int64 = p_light
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glLightf_3__hIID(JOGL10__uget_gl10(this), l_light, l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLightfv_4__pIIAI(this: int64, p_light: int64, p_pname: int64, p_params: int64, p_offset: int64): int64
+	local l_light: int64 = p_light
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	local l_offset: int64 = p_offset
+	jm_glLightfv_4__hIIAI(JOGL10__uget_gl10(this), l_light, l_pname, l_params, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLightfv_3__pIIO(this: int64, p_light: int64, p_pname: int64, p_params: int64): int64
+	local l_light: int64 = p_light
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	jm_glLightfv_3__hIIO(JOGL10__uget_gl10(this), l_light, l_pname, l_params)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLineWidth_1__pD(this: int64, p_width: int64): int64
+	local l_width: int64 = p_width
+	jm_glLineWidth_1__hD(JOGL10__uget_gl10(this), l_width)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLoadIdentity_0(this: int64): int64
+	jm_glLoadIdentity_0(JOGL10__uget_gl10(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLoadMatrixf_2__pAI(this: int64, p_m: int64, p_offset: int64): int64
+	local l_m: int64 = p_m
+	local l_offset: int64 = p_offset
+	jm_glLoadMatrixf_2__hAI(JOGL10__uget_gl10(this), l_m, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLoadMatrixf_1__pO(this: int64, p_m: int64): int64
+	local l_m: int64 = p_m
+	jm_glLoadMatrixf_1__hO(JOGL10__uget_gl10(this), l_m)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glLogicOp_1__pI(this: int64, p_opcode: int64): int64
+	local l_opcode: int64 = p_opcode
+	jm_glLogicOp_1__hI(JOGL10__uget_gl10(this), l_opcode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMaterialf_3__pIID(this: int64, p_face: int64, p_pname: int64, p_param: int64): int64
+	local l_face: int64 = p_face
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glMaterialf_3__hIID(JOGL10__uget_gl10(this), l_face, l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMaterialfv_4__pIIAI(this: int64, p_face: int64, p_pname: int64, p_params: int64, p_offset: int64): int64
+	local l_face: int64 = p_face
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	local l_offset: int64 = p_offset
+	jm_glMaterialfv_4__hIIAI(JOGL10__uget_gl10(this), l_face, l_pname, l_params, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMaterialfv_3__pIIO(this: int64, p_face: int64, p_pname: int64, p_params: int64): int64
+	local l_face: int64 = p_face
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	jm_glMaterialfv_3__hIIO(JOGL10__uget_gl10(this), l_face, l_pname, l_params)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMatrixMode_1__pI(this: int64, p_mode: int64): int64
+	local l_mode: int64 = p_mode
+	jm_glMatrixMode_1__hI(JOGL10__uget_gl10(this), l_mode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMultMatrixf_2__pAI(this: int64, p_m: int64, p_offset: int64): int64
+	local l_m: int64 = p_m
+	local l_offset: int64 = p_offset
+	jm_glMultMatrixf_2__hAI(JOGL10__uget_gl10(this), l_m, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMultMatrixf_1__pO(this: int64, p_m: int64): int64
+	local l_m: int64 = p_m
+	jm_glMultMatrixf_1__hO(JOGL10__uget_gl10(this), l_m)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glMultiTexCoord4f_5__pIDDDD(this: int64, p_target: int64, p_s: int64, p_t: int64, p_r: int64, p_q: int64): int64
+	local l_target: int64 = p_target
+	local l_s: int64 = p_s
+	local l_t: int64 = p_t
+	local l_r: int64 = p_r
+	local l_q: int64 = p_q
+	jm_glMultiTexCoord4f_5__hIDDDD(JOGL10__uget_gl10(this), l_target, l_s, l_t, l_r, l_q)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glNormal3f_3__pDDD(this: int64, p_nx: int64, p_ny: int64, p_nz: int64): int64
+	local l_nx: int64 = p_nx
+	local l_ny: int64 = p_ny
+	local l_nz: int64 = p_nz
+	jm_glNormal3f_3__hDDD(JOGL10__uget_gl10(this), l_nx, l_ny, l_nz)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glNormalPointer_3__pIIO(this: int64, p_type: int64, p_stride: int64, p_pointer: int64): int64
+	local l_type: int64 = p_type
+	local l_stride: int64 = p_stride
+	local l_pointer: int64 = p_pointer
+	jm_glNormalPointer_3__hIIO(JOGL10__uget_gl10(this), l_type, l_stride, l_pointer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glOrthof_6__pDDDDDD(this: int64, p_left: int64, p_right: int64, p_bottom: int64, p_top: int64, p_zNear: int64, p_zFar: int64): int64
+	local l_left: int64 = p_left
+	local l_right: int64 = p_right
+	local l_bottom: int64 = p_bottom
+	local l_top: int64 = p_top
+	local l_zNear: int64 = p_zNear
+	local l_zFar: int64 = p_zFar
+	jm_glOrthof_6__hDDDDDD(JOGL10__uget_gl10(this), l_left, l_right, l_bottom, l_top, l_zNear, l_zFar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glPixelStorei_2__pII(this: int64, p_pname: int64, p_param: int64): int64
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glPixelStorei_2__hII(JOGL10__uget_gl10(this), l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glPointSize_1__pD(this: int64, p_size: int64): int64
+	local l_size: int64 = p_size
+	jm_glPointSize_1__hD(JOGL10__uget_gl10(this), l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glPolygonOffset_2__pDD(this: int64, p_factor: int64, p_units: int64): int64
+	local l_factor: int64 = p_factor
+	local l_units: int64 = p_units
+	jm_glPolygonOffset_2__hDD(JOGL10__uget_gl10(this), l_factor, l_units)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glPopMatrix_0(this: int64): int64
+	jm_glPopMatrix_0(JOGL10__uget_gl10(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glPushMatrix_0(this: int64): int64
+	jm_glPushMatrix_0(JOGL10__uget_gl10(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glReadPixels_7__pIIIIIIO(this: int64, p_x: int64, p_y: int64, p_width: int64, p_height: int64, p_format: int64, p_type: int64, p_pixels: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_format: int64 = p_format
+	local l_type: int64 = p_type
+	local l_pixels: int64 = p_pixels
+	jm_glReadPixels_7__hIIIIIIO(JOGL10__uget_gl10(this), l_x, l_y, l_width, l_height, l_format, l_type, l_pixels)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glRotatef_4__pDDDD(this: int64, p_angle: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_angle: int64 = p_angle
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jm_glRotatef_4__hDDDD(JOGL10__uget_gl10(this), l_angle, l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glRotatex_4__pIIII(this: int64, p_angle: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_angle: int64 = p_angle
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jm_glRotatef_4__hIIII(JOGL10__uget_gl10(this), l_angle, l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glSampleCoverage_2__pDZ(this: int64, p_value: int64, p_invert: int64): int64
+	local l_value: int64 = p_value
+	local l_invert: int64 = p_invert
+	jm_glSampleCoverage_2__hDZ(JOGL10__uget_gl10(this), l_value, l_invert)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glScalef_3__pDDD(this: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jm_glScalef_3__hDDD(JOGL10__uget_gl10(this), l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glScalex_3__pIII(this: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jm_glScalef_3__hIII(JOGL10__uget_gl10(this), l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glScissor_4__pIIII(this: int64, p_x: int64, p_y: int64, p_width: int64, p_height: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	jm_glScissor_4__hIIII(JOGL10__uget_gl10(this), l_x, l_y, l_width, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glShadeModel_1__pI(this: int64, p_mode: int64): int64
+	local l_mode: int64 = p_mode
+	jm_glShadeModel_1__hI(JOGL10__uget_gl10(this), l_mode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glStencilFunc_3__pIII(this: int64, p_func: int64, p_ref: int64, p_mask: int64): int64
+	local l_func: int64 = p_func
+	local l_ref: int64 = p_ref
+	local l_mask: int64 = p_mask
+	jm_glStencilFunc_3__hIII(JOGL10__uget_gl10(this), l_func, l_ref, l_mask)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glStencilMask_1__pI(this: int64, p_mask: int64): int64
+	local l_mask: int64 = p_mask
+	jm_glStencilMask_1__hI(JOGL10__uget_gl10(this), l_mask)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glStencilOp_3__pIII(this: int64, p_fail: int64, p_zfail: int64, p_zpass: int64): int64
+	local l_fail: int64 = p_fail
+	local l_zfail: int64 = p_zfail
+	local l_zpass: int64 = p_zpass
+	jm_glStencilOp_3__hIII(JOGL10__uget_gl10(this), l_fail, l_zfail, l_zpass)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexCoordPointer_4__pIIIO(this: int64, p_size: int64, p_type: int64, p_stride: int64, p_pointer: int64): int64
+	local l_size: int64 = p_size
+	local l_type: int64 = p_type
+	local l_stride: int64 = p_stride
+	local l_pointer: int64 = p_pointer
+	jm_glTexCoordPointer_4__hIIIO(JOGL10__uget_gl10(this), l_size, l_type, l_stride, l_pointer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexEnvf_3__pIID(this: int64, p_target: int64, p_pname: int64, p_param: int64): int64
+	local l_target: int64 = p_target
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glTexEnvf_3__hIID(JOGL10__uget_gl10(this), l_target, l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexEnvfv_4__pIIAI(this: int64, p_target: int64, p_pname: int64, p_params: int64, p_offset: int64): int64
+	local l_target: int64 = p_target
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	local l_offset: int64 = p_offset
+	jm_glTexEnvfv_4__hIIAI(JOGL10__uget_gl10(this), l_target, l_pname, l_params, l_offset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexEnvfv_3__pIIO(this: int64, p_target: int64, p_pname: int64, p_params: int64): int64
+	local l_target: int64 = p_target
+	local l_pname: int64 = p_pname
+	local l_params: int64 = p_params
+	jm_glTexEnvfv_3__hIIO(JOGL10__uget_gl10(this), l_target, l_pname, l_params)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexImage2D_9__pIIIIIIIIO(this: int64, p_target: int64, p_level: int64, p_internalformat: int64, p_width: int64, p_height: int64, p_border: int64, p_format: int64, p_type: int64, p_pixels: int64): int64
+	local l_target: int64 = p_target
+	local l_level: int64 = p_level
+	local l_internalformat: int64 = p_internalformat
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_border: int64 = p_border
+	local l_format: int64 = p_format
+	local l_type: int64 = p_type
+	local l_pixels: int64 = p_pixels
+	jm_glTexImage2D_9__hIIIIIIIIO(JOGL10__uget_gl10(this), l_target, l_level, l_internalformat, l_width, l_height, l_border, l_format, l_type, l_pixels)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexParameterf_3__pIID(this: int64, p_target: int64, p_pname: int64, p_param: int64): int64
+	local l_target: int64 = p_target
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glTexParameterf_3__hIID(JOGL10__uget_gl10(this), l_target, l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexParameteri_3__pIII(this: int64, p_target: int64, p_pname: int64, p_param: int64): int64
+	local l_target: int64 = p_target
+	local l_pname: int64 = p_pname
+	local l_param: int64 = p_param
+	jm_glTexParameteri_3__hIII(JOGL10__uget_gl10(this), l_target, l_pname, l_param)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTexSubImage2D_9__pIIIIIIIIO(this: int64, p_target: int64, p_level: int64, p_xoffset: int64, p_yoffset: int64, p_width: int64, p_height: int64, p_format: int64, p_type: int64, p_pixels: int64): int64
+	local l_target: int64 = p_target
+	local l_level: int64 = p_level
+	local l_xoffset: int64 = p_xoffset
+	local l_yoffset: int64 = p_yoffset
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_format: int64 = p_format
+	local l_type: int64 = p_type
+	local l_pixels: int64 = p_pixels
+	jm_glTexSubImage2D_9__hIIIIIIIIO(JOGL10__uget_gl10(this), l_target, l_level, l_xoffset, l_yoffset, l_width, l_height, l_format, l_type, l_pixels)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glTranslatef_3__pDDD(this: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jm_glTranslatef_3__hDDD(JOGL10__uget_gl10(this), l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glVertexPointer_4__pIIIO(this: int64, p_size: int64, p_type: int64, p_stride: int64, p_pointer: int64): int64
+	local l_size: int64 = p_size
+	local l_type: int64 = p_type
+	local l_stride: int64 = p_stride
+	local l_pointer: int64 = p_pointer
+	jm_glVertexPointer_4__hIIIO(JOGL10__uget_gl10(this), l_size, l_type, l_stride, l_pointer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glViewport_4__pIIII(this: int64, p_x: int64, p_y: int64, p_width: int64, p_height: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	jm_glViewport_4__hIIII(JOGL10__uget_gl10(this), l_x, l_y, l_width, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glBegin_1__pI(this: int64, p_i: int64): int64
+	local l_i: int64 = p_i
+	jm_glBegin_1__hI(JOGL10__uget_gl10(this), l_i)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glEnd_0(this: int64): int64
+	jm_glEnd_0(JOGL10__uget_gl10(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glVertex3f_3__pDDD(this: int64, p_f: int64, p_f2: int64, p_f3: int64): int64
+	local l_f: int64 = p_f
+	local l_f2: int64 = p_f2
+	local l_f3: int64 = p_f3
+	jm_glVertex3f_3__hDDD(JOGL10__uget_gl10(this), l_f, l_f2, l_f3)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JOGL10__m_glPolygonMode_2__pII(this: int64, p_i: int64, p_i1: int64): int64
+	local l_i: int64 = p_i
+	local l_i1: int64 = p_i1
+	jm_glPolygonMode_2__hII(JOGL10__uget_gl10(this), l_i, l_i1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

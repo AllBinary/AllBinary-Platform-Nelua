@@ -1,0 +1,104 @@
+-- jpackage org.allbinary.direction
+-- jclass DirectionUtil extends Object
+-- jfield DirectionUtil directionArray directionArray2
+global DirectionUtil__sinit: int64 = 0
+global DirectionUtil__sv_instance: int64 = 0
+function DirectionUtil__sget_instance(): int64
+	DirectionUtil__clinit()
+	return DirectionUtil__sv_instance
+end
+function DirectionUtil__sset_instance(v: int64): int64
+	DirectionUtil__clinit()
+	DirectionUtil__sv_instance = v
+	return v
+end
+function DirectionUtil__clinit(): int64
+	if (DirectionUtil__sinit ~= 0) then
+		return 0
+	end
+	DirectionUtil__sinit = 1
+	Object__clinit()
+	DirectionUtil__sv_instance = DirectionUtil__new_0()
+	return 0
+end
+function DirectionUtil__initFields(this: int64): int64
+	DirectionUtil__uset_directionArray(this, jr_newArray(10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionUtil__uset_directionArray2(this, jr_newArray(10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DirectionUtil__s_getInstance_0(): int64
+	DirectionUtil__clinit()
+	return DirectionUtil__sget_instance()
+end
+function DirectionUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionUtil__initFields(this)
+	local l_angleFactory: int64 = AngleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_directionFactory: int64 = DirectionFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = DirectionUtil__uget_directionArray(this) local jv_t1: int64 = jm_getValue_0(jgetf_LEFT(l_directionFactory)) local jv_t2: int64 = jgetf_LEFT(l_angleFactory) jr_aset(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = DirectionUtil__uget_directionArray(this) local jv_t4: int64 = jm_getValue_0(jgetf_RIGHT(l_directionFactory)) local jv_t5: int64 = jgetf_RIGHT(l_angleFactory) jr_aset(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = DirectionUtil__uget_directionArray(this) local jv_t7: int64 = jm_getValue_0(jgetf_UP(l_directionFactory)) local jv_t8: int64 = jgetf_UP(l_angleFactory) jr_aset(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = DirectionUtil__uget_directionArray(this) local jv_t10: int64 = jm_getValue_0(jgetf_DOWN(l_directionFactory)) local jv_t11: int64 = jgetf_DOWN(l_angleFactory) jr_aset(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = DirectionUtil__uget_directionArray2(this) local jv_t13: int64 = jm_getValue_0(jgetf_LEFT(l_directionFactory)) local jv_t14: int64 = jgetf_LEFT(l_angleFactory) jr_aset(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = DirectionUtil__uget_directionArray2(this) local jv_t16: int64 = jm_getValue_0(jgetf_RIGHT(l_directionFactory)) local jv_t17: int64 = jgetf_RIGHT(l_angleFactory) jr_aset(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = DirectionUtil__uget_directionArray2(this) local jv_t19: int64 = jm_getValue_0(jgetf_UP(l_directionFactory)) local jv_t20: int64 = jgetf_UP(l_angleFactory) jr_aset(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = DirectionUtil__uget_directionArray2(this) local jv_t22: int64 = jm_getValue_0(jgetf_DOWN(l_directionFactory)) local jv_t23: int64 = jgetf_DOWN(l_angleFactory) jr_aset(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DirectionUtil__new_0(): int64
+	DirectionUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DirectionUtil local jv_t1: int64 = jsize_DirectionUtil in jnew(jv_t0, jv_t1) end)
+	DirectionUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DirectionUtil__m_getAngle_1__pO(this: int64, p_direction: int64): int64
+	local l_direction: int64 = p_direction
+	return (do local jv_t0: int64 = DirectionUtil__uget_directionArray2(this) local jv_t1: int64 = jm_getValue_0(l_direction) in jr_aget(jv_t0, jv_t1) end)
+end
+function DirectionUtil__m_getFrameAngle_1__pO(this: int64, p_direction: int64): int64
+	local l_direction: int64 = p_direction
+	return (do local jv_t0: int64 = DirectionUtil__uget_directionArray(this) local jv_t1: int64 = jm_getValue_0(l_direction) in jr_aget(jv_t0, jv_t1) end)
+end
+

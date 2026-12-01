@@ -1,0 +1,155 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass KeyboardInputAutomationProcessor extends Object
+global KeyboardInputAutomationProcessor__sinit: int64 = 0
+function KeyboardInputAutomationProcessor__clinit(): int64
+	if (KeyboardInputAutomationProcessor__sinit ~= 0) then
+		return 0
+	end
+	KeyboardInputAutomationProcessor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function KeyboardInputAutomationProcessor__initFields(this: int64): int64
+	return 0
+end
+function KeyboardInputAutomationProcessor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardInputAutomationProcessor__initFields(this)
+	return 0
+end
+function KeyboardInputAutomationProcessor__new_0(): int64
+	KeyboardInputAutomationProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardInputAutomationProcessor local jv_t1: int64 = jsize_KeyboardInputAutomationProcessor in jnew(jv_t0, jv_t1) end)
+	KeyboardInputAutomationProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardInputAutomationProcessor__s_process_1__pO(p_keyActionScriptInputInterface: int64): int64
+	KeyboardInputAutomationProcessor__clinit()
+	local l_keyActionScriptInputInterface: int64 = p_keyActionScriptInputInterface
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = l_logUtil local jv_t3: int64 = (do local jv_t0: int64 = jgetf_START(CommonLabels__s_getInstance_0()) local jv_t1: int64 = jm_toString_0(l_keyActionScriptInputInterface) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = jr_str("KeyInputAutomationProcessor") local jv_t5: int64 = jgetf_PROCESS(l_commonStrings) jm_putF_3__hSSS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputRobotInterface: int64 = jm_getInputRobotInterface_0(l_keyActionScriptInputInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_integer: int64 = jm_getKeyArray_0(l_keyActionScriptInputInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface) == 0) then
+		do
+			local l_index: int64 = 0
+			local jfirst_N70549: boolean = true
+			while true do
+				if (not jfirst_N70549) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N70549 = false
+				if (not (l_index < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)))) then
+					break
+				end
+				if jt(jm_isPress_0(l_keyActionScriptInputInterface)) then
+					jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		Thread__s_sleep_1__hU(jm_getTime_0(l_keyActionScriptInputInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index_d1: int64 = ji((jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)) - 1))
+			local jfirst_N70748: boolean = true
+			while true do
+				if (not jfirst_N70748) then
+					l_index_d1 = ji((l_index_d1 - 1))
+				end
+				jfirst_N70748 = false
+				if (not (l_index_d1 >= 0)) then
+					break
+				end
+				if jt(jm_isRelease_0(l_keyActionScriptInputInterface)) then
+					jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index_d1))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do
+			local l_index_d2: int64 = 0
+			local jfirst_N70090: boolean = true
+			while true do
+				if (not jfirst_N70090) then
+					l_index_d2 = ji((l_index_d2 + 1))
+				end
+				jfirst_N70090 = false
+				if (not (l_index_d2 < jr_alen(jm_getKeyArray_0(l_keyActionScriptInputInterface)))) then
+					break
+				end
+				if jt(jm_isPress_0(l_keyActionScriptInputInterface)) then
+					jm_keyPress_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index_d2))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				Thread__s_sleep_1__hU(jm_getTime_0(l_keyActionScriptInputInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jm_isRelease_0(l_keyActionScriptInputInterface)) then
+					jm_keyRelease_1__hO(l_inputRobotInterface, jr_aget(l_integer, l_index_d2))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				local l_timeHelper: int64 = TimeDelayHelper__new_1(jm_getDelayBetweenKeys_0(l_keyActionScriptInputInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_toLong: int64 = 0
+				while (jt(jnot(jm_isTimeTNT_0(l_timeHelper))) or (l_toLong > 6000)) do
+					l_toLong = ji((l_toLong + 1))
+					Thread__s_sleep_1__hI(50)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

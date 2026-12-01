@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.graphics.j2me.workarea.tools
+-- jclass Points extends Object implements PointsInterface
+-- jfield Points pointVector
+global Points__sinit: int64 = 0
+function Points__clinit(): int64
+	if (Points__sinit ~= 0) then
+		return 0
+	end
+	Points__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Points__initFields(this: int64): int64
+	return 0
+end
+function Points__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Points__initFields(this)
+	Points__uset_pointVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Points__new_0(): int64
+	Points__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Points local jv_t1: int64 = jsize_Points in jnew(jv_t0, jv_t1) end)
+	Points__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Points__m_init_0(this: int64): int64
+	jm_clear_0(Points__uget_pointVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Points__m_getPoints_0(this: int64): int64
+	return Points__uget_pointVector(this)
+end
+function Points__m_addPoints_1__pO(this: int64, p_vector: int64): int64
+	local l_vector: int64 = p_vector
+	jm_addAll2_1__hO(Points__uget_pointVector(this), l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Points__m_isValid_0(this: int64): int64
+	if (jm_size_0(Points__uget_pointVector(this)) > 1) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function Points__m_getSize_0(this: int64): int64
+	return jm_size_0(Points__uget_pointVector(this))
+end
+

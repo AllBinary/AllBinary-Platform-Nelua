@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.business.page
+-- jclass PageData extends Object
+-- jfield PageData NAME
+global PageData__sinit: int64 = 0
+global PageData__sv_instance: int64 = 0
+function PageData__sget_instance(): int64
+	PageData__clinit()
+	return PageData__sv_instance
+end
+function PageData__sset_instance(v: int64): int64
+	PageData__clinit()
+	PageData__sv_instance = v
+	return v
+end
+function PageData__clinit(): int64
+	if (PageData__sinit ~= 0) then
+		return 0
+	end
+	PageData__sinit = 1
+	Object__clinit()
+	PageData__sv_instance = PageData__new_0()
+	return 0
+end
+function PageData__initFields(this: int64): int64
+	PageData__uset_NAME(this, jr_str("PAGE_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageData__s_getInstance_0(): int64
+	PageData__clinit()
+	return PageData__sget_instance()
+end
+function PageData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PageData__initFields(this)
+	return 0
+end
+function PageData__new_0(): int64
+	PageData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PageData local jv_t1: int64 = jsize_PageData in jnew(jv_t0, jv_t1) end)
+	PageData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

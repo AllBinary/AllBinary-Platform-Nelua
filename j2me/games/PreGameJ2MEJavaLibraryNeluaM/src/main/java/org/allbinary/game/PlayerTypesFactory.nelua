@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.game
+-- jclass PlayerTypesFactory extends Object
+-- jfield PlayerTypesFactory PLAYER_TYPE_ONE PLAYER_TYPE_TWO PLAYER_TYPE_THREE
+global PlayerTypesFactory__sinit: int64 = 0
+global PlayerTypesFactory__sv_SINGLETON: int64 = 0
+function PlayerTypesFactory__sget_SINGLETON(): int64
+	PlayerTypesFactory__clinit()
+	return PlayerTypesFactory__sv_SINGLETON
+end
+function PlayerTypesFactory__sset_SINGLETON(v: int64): int64
+	PlayerTypesFactory__clinit()
+	PlayerTypesFactory__sv_SINGLETON = v
+	return v
+end
+function PlayerTypesFactory__clinit(): int64
+	if (PlayerTypesFactory__sinit ~= 0) then
+		return 0
+	end
+	PlayerTypesFactory__sinit = 1
+	Object__clinit()
+	PlayerTypesFactory__sv_SINGLETON = PlayerTypesFactory__new_0()
+	return 0
+end
+function PlayerTypesFactory__initFields(this: int64): int64
+	PlayerTypesFactory__uset_PLAYER_TYPE_ONE(this, PlayerType__new_2(jr_str("Player Type One"), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlayerTypesFactory__uset_PLAYER_TYPE_TWO(this, PlayerType__new_2(jr_str("Player Type Two"), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlayerTypesFactory__uset_PLAYER_TYPE_THREE(this, PlayerType__new_2(jr_str("Player Type Three"), 2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerTypesFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlayerTypesFactory__initFields(this)
+end
+function PlayerTypesFactory__new_0(): int64
+	PlayerTypesFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlayerTypesFactory local jv_t1: int64 = jsize_PlayerTypesFactory in jnew(jv_t0, jv_t1) end)
+	PlayerTypesFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlayerTypesFactory__s_getInstance_0(): int64
+	PlayerTypesFactory__clinit()
+	return PlayerTypesFactory__sget_SINGLETON()
+end
+

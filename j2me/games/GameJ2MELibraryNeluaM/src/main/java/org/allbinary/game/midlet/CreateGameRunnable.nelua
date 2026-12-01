@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.game.midlet
+-- jclass CreateGameRunnable extends Object implements Runnable
+-- jfield CreateGameRunnable logUtil commonStrings demoGameMidlet hashtable startGameMidletEvent
+global CreateGameRunnable__sinit: int64 = 0
+function CreateGameRunnable__clinit(): int64
+	if (CreateGameRunnable__sinit ~= 0) then
+		return 0
+	end
+	CreateGameRunnable__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CreateGameRunnable__initFields(this: int64): int64
+	CreateGameRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CreateGameRunnable__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CreateGameRunnable__init_2(this: int64, p_demoGameMidlet: int64, p_hashtable: int64): int64
+	local l_demoGameMidlet: int64 = p_demoGameMidlet
+	local l_hashtable: int64 = p_hashtable
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CreateGameRunnable__initFields(this)
+	CreateGameRunnable__uset_demoGameMidlet(this, l_demoGameMidlet)
+	CreateGameRunnable__uset_hashtable(this, l_hashtable)
+	CreateGameRunnable__uset_startGameMidletEvent(this, DemoGameMidletEvent__new_2(this, jgetf_START_GAME(DemoGameMidletStateFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CreateGameRunnable__new_2(p_demoGameMidlet: int64, p_hashtable: int64): int64
+	CreateGameRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CreateGameRunnable local jv_t1: int64 = jsize_CreateGameRunnable in jnew(jv_t0, jv_t1) end)
+	CreateGameRunnable__init_2(this, p_demoGameMidlet, p_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CreateGameRunnable__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = CreateGameRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START_RUNNABLE(CreateGameRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(CreateGameRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = CreateGameRunnable__uget_demoGameMidlet(this) local jv_t5: int64 = jgetf_SET_DISPLAYABLE(MyCommandsFactory__s_getInstance_0()) local jv_t6: int64 = l_progressCanvas jm_commandAction_2__hUO(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_stopGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t7: int64 = CreateGameRunnable__uget_demoGameMidlet(this) local jv_t8: int64 = jm_createGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this)) jm_setGameCanvasRunnableInterface_1__hU(jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t9: int64 = jm_getGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this)) local jv_t10: int64 = CreateGameRunnable__uget_hashtable(this) jm_setLoadStateHashtable_1__hO(jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_startGameCanvasRunnableInterface_0(CreateGameRunnable__uget_demoGameMidlet(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t11: int64 = DemoGameMidletEventHandler__s_getInstance_0() local jv_t12: int64 = CreateGameRunnable__uget_startGameMidletEvent(this) jm_fireEvent_1__hO(jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t13: int64 = CreateGameRunnable__uget_logUtil(this) local jv_t14: int64 = jgetf_END_RUNNABLE(CreateGameRunnable__uget_commonStrings(this)) local jv_t15: int64 = this local jv_t16: int64 = jgetf_RUN(CreateGameRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t17: int64 = CreateGameRunnable__uget_logUtil(this) local jv_t18: int64 = jgetf_EXCEPTION(CreateGameRunnable__uget_commonStrings(this)) local jv_t19: int64 = this local jv_t20: int64 = jgetf_RUN(CreateGameRunnable__uget_commonStrings(this)) local jv_t21: int64 = l_e jm_put_4__hSOSU(jv_t17, jv_t18, jv_t19, jv_t20, jv_t21) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

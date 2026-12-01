@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.graphics.draw
+-- jclass KeyValueDrawString extends Object implements UpdateMyFontInterface
+-- jfield KeyValueDrawString myFontProcessor LABEL labelX valueX value
+global KeyValueDrawString__sinit: int64 = 0
+function KeyValueDrawString__clinit(): int64
+	if (KeyValueDrawString__sinit ~= 0) then
+		return 0
+	end
+	KeyValueDrawString__sinit = 1
+	Object__clinit()
+	return 0
+end
+function KeyValueDrawString__initFields(this: int64): int64
+	KeyValueDrawString__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValueDrawString__uset_value(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueDrawString__init_2(this: int64, p_label: int64, p_x: int64): int64
+	local l_label: int64 = p_label
+	local l_x: int64 = p_x
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValueDrawString__initFields(this)
+	KeyValueDrawString__uset_LABEL(this, l_label)
+	KeyValueDrawString__uset_labelX(this, l_x)
+	return 0
+end
+function KeyValueDrawString__new_2(p_label: int64, p_x: int64): int64
+	KeyValueDrawString__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyValueDrawString local jv_t1: int64 = jsize_KeyValueDrawString in jnew(jv_t0, jv_t1) end)
+	KeyValueDrawString__init_2(this, p_label, p_x)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyValueDrawString__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_labelWidth: int64 = ji((do local jl_t2: int64 = (do local jv_t0: int64 = jm_getFont_0(l_graphics) local jv_t1: int64 = KeyValueDrawString__uget_LABEL(this) in jm_stringWidth_1__hS(jv_t0, jv_t1) end) in (jl_t2 - jm_length_0(KeyValueDrawString__uget_LABEL(this))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValueDrawString__uset_valueX(this, ji((l_labelWidth + KeyValueDrawString__uget_labelX(this))))
+	KeyValueDrawString__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueDrawString__m_paint_2__pOI(this: int64, p_graphics: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_y: int64 = p_y
+	jm_process_1__hO(KeyValueDrawString__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = KeyValueDrawString__uget_LABEL(this) local jv_t2: int64 = KeyValueDrawString__uget_labelX(this) local jv_t3: int64 = l_y jm_drawString_4__hSIII(jv_t0, jv_t1, jv_t2, jv_t3, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_graphics local jv_t5: int64 = KeyValueDrawString__uget_value(this) local jv_t6: int64 = KeyValueDrawString__uget_valueX(this) local jv_t7: int64 = l_y jm_drawString_4__hSIII(jv_t4, jv_t5, jv_t6, jv_t7, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueDrawString__m_update_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	KeyValueDrawString__uset_value(this, l_value)
+	return 0
+end
+

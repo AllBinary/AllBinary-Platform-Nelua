@@ -1,0 +1,50 @@
+-- jpackage org.allbinary.layer.relationship
+-- jclass RelativeLayerRelationship extends RelativeRelationship
+-- jfield RelativeLayerRelationship layer
+global RelativeLayerRelationship__sinit: int64 = 0
+function RelativeLayerRelationship__clinit(): int64
+	if (RelativeLayerRelationship__sinit ~= 0) then
+		return 0
+	end
+	RelativeLayerRelationship__sinit = 1
+	RelativeRelationship__clinit()
+	return 0
+end
+function RelativeLayerRelationship__initFields(this: int64): int64
+	RelativeLayerRelationship__uset_layer(this, AllBinaryLayer__sget_NULL_ALLBINARY_LAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RelativeLayerRelationship__init_3(this: int64, p_layer: int64, p_point: int64, p_typesAllowedList: int64): int64
+	local l_layer: int64 = p_layer
+	local l_point: int64 = p_point
+	local l_typesAllowedList: int64 = p_typesAllowedList
+	RelativeRelationship__init_2(this, l_point, l_typesAllowedList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RelativeLayerRelationship__initFields(this)
+	RelativeLayerRelationship__uset_layer(this, l_layer)
+	return 0
+end
+function RelativeLayerRelationship__new_3(p_layer: int64, p_point: int64, p_typesAllowedList: int64): int64
+	RelativeLayerRelationship__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RelativeLayerRelationship local jv_t1: int64 = jsize_RelativeLayerRelationship in jnew(jv_t0, jv_t1) end)
+	RelativeLayerRelationship__init_3(this, p_layer, p_point, p_typesAllowedList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RelativeLayerRelationship__m_getX_0(this: int64): int64
+	return ji((do local jl_t0: int64 = jm_getXP_0(RelativeLayerRelationship__uget_layer(this)) in (jl_t0 + RelativeRelationship__m_getX_0(this)) end))
+end
+function RelativeLayerRelationship__m_getY_0(this: int64): int64
+	return ji((do local jl_t0: int64 = jm_getYP_0(RelativeLayerRelationship__uget_layer(this)) in (jl_t0 + RelativeRelationship__m_getY_0(this)) end))
+end
+function RelativeLayerRelationship__m_getZ_0(this: int64): int64
+	return ji((do local jl_t0: int64 = jm_getZP_0(RelativeLayerRelationship__uget_layer(this)) in (jl_t0 + RelativeRelationship__m_getZ_0(this)) end))
+end
+

@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.game.layer
+-- jclass RTSScrollSelectionFormFactory extends Object
+global RTSScrollSelectionFormFactory__sinit: int64 = 0
+function RTSScrollSelectionFormFactory__clinit(): int64
+	if (RTSScrollSelectionFormFactory__sinit ~= 0) then
+		return 0
+	end
+	RTSScrollSelectionFormFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RTSScrollSelectionFormFactory__initFields(this: int64): int64
+	return 0
+end
+function RTSScrollSelectionFormFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RTSScrollSelectionFormFactory__initFields(this)
+end
+function RTSScrollSelectionFormFactory__new_0(): int64
+	RTSScrollSelectionFormFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSScrollSelectionFormFactory local jv_t1: int64 = jsize_RTSScrollSelectionFormFactory in jnew(jv_t0, jv_t1) end)
+	RTSScrollSelectionFormFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSScrollSelectionFormFactory__s_getInstance_2__pSA(p_formLabel: int64, p_items: int64): int64
+	RTSScrollSelectionFormFactory__clinit()
+	local l_formLabel: int64 = p_formLabel
+	local l_items: int64 = p_items
+	local l_basicColorFactory: int64 = BasicColorFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchButtonLocationHelper: int64 = TouchButtonLocationHelper__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_menuX: int64 = ji((do local jl_t0: int64 = jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) in (jl_t0 + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_width: int64 = ji((jm_getLastWidth_0(l_displayInfo) - (ji((l_menuX * 2)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_menuRectangle: int64 = (do local jv_t1: int64 = jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_menuX, 16) local jv_t2: int64 = l_width local jv_t3: int64 = jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) in Rectangle__new_3(jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t4: int64 = l_formLabel local jv_t5: int64 = l_items local jv_t6: int64 = l_menuRectangle local jv_t7: int64 = jgetf_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()) local jv_t8: int64 = jgetf_BLACK(l_basicColorFactory) local jv_t9: int64 = jgetf_WHITE(l_basicColorFactory) in MultipleScrollSelectionHorizontalForm__s_createForm_7__hSAOUIUU(jv_t4, jv_t5, jv_t6, jv_t7, 0, jv_t8, jv_t9) end)
+end
+

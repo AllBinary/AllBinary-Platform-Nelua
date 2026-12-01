@@ -1,0 +1,300 @@
+-- jpackage org.allbinary.game.configuration.persistance
+-- jclass KeyValuePersistance extends BasicPersitance
+-- jfield KeyValuePersistance tsUtil
+global KeyValuePersistance__sinit: int64 = 0
+function KeyValuePersistance__clinit(): int64
+	if (KeyValuePersistance__sinit ~= 0) then
+		return 0
+	end
+	KeyValuePersistance__sinit = 1
+	BasicPersitance__clinit()
+	return 0
+end
+function KeyValuePersistance__initFields(this: int64): int64
+	KeyValuePersistance__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValuePersistance__init_1(this: int64, p_recordId: int64): int64
+	local l_recordId: int64 = p_recordId
+	BasicPersitance__init_1(this, l_recordId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValuePersistance__initFields(this)
+	return 0
+end
+function KeyValuePersistance__new_1(p_recordId: int64): int64
+	KeyValuePersistance__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyValuePersistance local jv_t1: int64 = jsize_KeyValuePersistance in jnew(jv_t0, jv_t1) end)
+	KeyValuePersistance__init_1(this, p_recordId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyValuePersistance__m_loadAll_1__pO(this: int64, p_abeClientInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	jm_loadAllSize_2__hOI(this, l_abeClientInformation, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValuePersistance__m_loadAllSize_2__pOI(this: int64, p_abeClientInformation: int64, p_size: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_size: int64 = p_size
+	local l_recordStore: int64 = NullRecordStore__sget_NULL_RECORD_STORE()
+	while true do
+		l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_recordEnum: int64 = (do local jv_t0: int64 = l_recordStore local jv_t1: int64 = NullRecordFilter__sget_NULL_RECORD_FILTER() local jv_t2: int64 = NullRecordComparator__sget_NULL_RECORD_COMPARATOR() in jm_enumerateRecords_3__hUUZ(jv_t0, jv_t1, jv_t2, 1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_hashtable: int64 = 0
+		local l_name: int64 = 0
+		local l_value: int64 = 0
+		local l_smallIntegerSingletonFactory: int64 = SmallIntegerSingletonFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_recordAsBytes: int64 = 0
+		local l_byteArrayInputStream: int64 = 0
+		local l_inputStream: int64 = 0
+		while jt(jm_hasNextElement_0(l_recordEnum)) do
+			local l_id: int64 = jm_nextRecordId_0(l_recordEnum)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t3: int64 = KeyValuePersistance__uget_logUtil(this) local jv_t4: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(l_stringBuffer, jgetf_LOADING_ID(KeyValuePersistance__uget_persistanceStrings(this))), l_id)) local jv_t5: int64 = this local jv_t6: int64 = jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings(this)) jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				break
+			end
+			l_recordAsBytes = jm_getRecord_2__hOI(KeyValuePersistance__uget_tsUtil(this), l_recordStore, l_id)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_recordAsBytes ~= 0) then
+				l_byteArrayInputStream = ByteArrayInputStream__new_1(l_recordAsBytes)
+				if (jexc ~= 0) then
+					break
+				end
+				l_inputStream = DataInputStream__new_1(l_byteArrayInputStream)
+				if (jexc ~= 0) then
+					break
+				end
+				l_hashtable = ABHashtable__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				do
+					local l_index: int64 = 0
+					local jfirst_N72829: boolean = true
+					while true do
+						if (not jfirst_N72829) then
+							l_index = ji((l_index + 1))
+						end
+						jfirst_N72829 = false
+						if (not (l_index < l_size)) then
+							break
+						end
+						l_name = jm_readUTF_0(l_inputStream)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_readUTF_0(l_inputStream)
+						if (jexc ~= 0) then
+							break
+						end
+						l_value = jm_readUTF_0(l_inputStream)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_put_2__hSS(l_hashtable, l_name, l_value)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hO(KeyValuePersistance__uget_valueList(this), l_hashtable)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t7: int64 = KeyValuePersistance__uget_idList(this) local jv_t8: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id) jm_add_1__hU(jv_t7, jv_t8) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N71857: int64 = jexc
+		jexc = 0
+		if (l_recordStore ~= 0) then
+			do local jv_t9: int64 = jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_LOAD_ALL(KeyValuePersistance__uget_persistanceStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_closeRecordStore_0(l_recordStore)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N71857
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValuePersistance__m_save_2__pOO(this: int64, p_abeClientInformation: int64, p_hashtable: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_hashtable: int64 = p_hashtable
+	local l_recordStore: int64 = NullRecordStore__sget_NULL_RECORD_STORE()
+	while true do
+		do local jv_t4: int64 = KeyValuePersistance__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_SAVING(KeyValuePersistance__uget_persistanceStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_hashtable) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		l_recordStore = RecordStore__s_openRecordStore_2__hUZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_byteArrayOutputStream: int64 = ByteArrayOutputStream__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_outputStream: int64 = DataOutputStream__new_1(l_byteArrayOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_value: int64 = 0
+		local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_objectArray: int64 = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_anyType: int64 = 0
+		local l_size: int64 = jr_alen(l_objectArray)
+		do
+			local l_index: int64 = 0
+			local jfirst_N73961: boolean = true
+			while true do
+				if (not jfirst_N73961) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73961 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				jm_writeUTF_1__hO(l_outputStream, jr_aget(l_objectArray, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_writeUTF_1__hS(l_outputStream, jgetf_EQUALS(l_commonSeps))
+				if (jexc ~= 0) then
+					break
+				end
+				l_anyType = jr_aget(l_objectArray, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				l_value = jm_get_1__hO(l_hashtable, l_anyType)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_writeUTF_1__hS(l_outputStream, l_value)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_tsUtil: int64 = TsUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_savedGameBytes: int64 = jm_getByteArray_1__hS(l_tsUtil, jm_toString_0(l_byteArrayOutputStream))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_addRecord_3__hAII(l_recordStore, l_savedGameBytes, 0, jr_alen(l_savedGameBytes))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N73302: int64 = jexc
+		jexc = 0
+		if (l_recordStore ~= 0) then
+			do local jv_t8: int64 = jgetf_CLOSING_RECORDSTORE(KeyValuePersistance__uget_persistanceStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jgetf_SAVE(KeyValuePersistance__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_closeRecordStore_0(l_recordStore)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73302
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValuePersistance__m_get_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	local l_hashtable: int64 = jr_aget(jgetf_objectArray(KeyValuePersistance__uget_valueList(this)), l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashtable
+end
+

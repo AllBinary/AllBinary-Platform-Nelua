@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.logic.control.workflow
+-- jclass StoreWorkFlowWrapper extends WorkFlowWrapper
+-- jfield StoreWorkFlowWrapper logUtil
+global StoreWorkFlowWrapper__sinit: int64 = 0
+function StoreWorkFlowWrapper__clinit(): int64
+	if (StoreWorkFlowWrapper__sinit ~= 0) then
+		return 0
+	end
+	StoreWorkFlowWrapper__sinit = 1
+	WorkFlowWrapper__clinit()
+	return 0
+end
+function StoreWorkFlowWrapper__initFields(this: int64): int64
+	StoreWorkFlowWrapper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreWorkFlowWrapper__init_1(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	WorkFlowWrapper__init_1(this, l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreWorkFlowWrapper__initFields(this)
+	return 0
+end
+function StoreWorkFlowWrapper__new_1(p_anyType: int64): int64
+	StoreWorkFlowWrapper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreWorkFlowWrapper local jv_t1: int64 = jsize_StoreWorkFlowWrapper in jnew(jv_t0, jv_t1) end)
+	StoreWorkFlowWrapper__init_1(this, p_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreWorkFlowWrapper__m_getStoreName_0(this: int64): int64
+	while true do
+		local l_helperClass: int64 = jr_classNameOf(jm_getWorkFlowObject_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_helperClass, jr_str("getStoreName"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hUN(l_method, jm_getWorkFlowObject_0(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Reflection Exception")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = StoreWorkFlowWrapper__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getStoreName()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(Exception__new_1(l_error))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

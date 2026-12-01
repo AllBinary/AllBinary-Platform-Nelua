@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.android.input.motion
+-- jclass SingleAnalogControllerVisitor extends AnalogControllerVisitor
+-- jfield SingleAnalogControllerVisitor playerInputId
+global SingleAnalogControllerVisitor__sinit: int64 = 0
+function SingleAnalogControllerVisitor__clinit(): int64
+	if (SingleAnalogControllerVisitor__sinit ~= 0) then
+		return 0
+	end
+	SingleAnalogControllerVisitor__sinit = 1
+	AnalogControllerVisitor__clinit()
+	return 0
+end
+function SingleAnalogControllerVisitor__initFields(this: int64): int64
+	return 0
+end
+function SingleAnalogControllerVisitor__init_1(this: int64, p_playerInputId: int64): int64
+	local l_playerInputId: int64 = p_playerInputId
+	AnalogControllerVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SingleAnalogControllerVisitor__initFields(this)
+	SingleAnalogControllerVisitor__uset_playerInputId(this, l_playerInputId)
+	return 0
+end
+function SingleAnalogControllerVisitor__new_1(p_playerInputId: int64): int64
+	SingleAnalogControllerVisitor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SingleAnalogControllerVisitor local jv_t1: int64 = jsize_SingleAnalogControllerVisitor in jnew(jv_t0, jv_t1) end)
+	SingleAnalogControllerVisitor__init_1(this, p_playerInputId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SingleAnalogControllerVisitor__m_process_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_analogLocationInputProcessor: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_analogLocationInputProcessor: int64 = p_analogLocationInputProcessor
+	local l_analogLocationInput: int64 = (do local jv_t0: int64 = AnalogLocationInputFactory__s_getInstance_0() local jv_t1: int64 = SingleAnalogControllerVisitor__uget_playerInputId(this) in jm_getInstanceForPlayer_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

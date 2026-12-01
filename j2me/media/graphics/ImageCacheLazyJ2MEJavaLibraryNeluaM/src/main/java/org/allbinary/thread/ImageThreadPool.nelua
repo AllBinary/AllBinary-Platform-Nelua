@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.thread
+-- jclass ImageThreadPool extends ThreadPool
+-- jfield ImageThreadPool logUtil
+global ImageThreadPool__sinit: int64 = 0
+global ImageThreadPool__sv_instance: int64 = 0
+function ImageThreadPool__sget_instance(): int64
+	ImageThreadPool__clinit()
+	return ImageThreadPool__sv_instance
+end
+function ImageThreadPool__sset_instance(v: int64): int64
+	ImageThreadPool__clinit()
+	ImageThreadPool__sv_instance = v
+	return v
+end
+function ImageThreadPool__clinit(): int64
+	if (ImageThreadPool__sinit ~= 0) then
+		return 0
+	end
+	ImageThreadPool__sinit = 1
+	ThreadPool__clinit()
+	ImageThreadPool__sv_instance = ImageThreadPool__new_3(jr_str("ImageLoader"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+	return 0
+end
+function ImageThreadPool__initFields(this: int64): int64
+	ImageThreadPool__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageThreadPool__s_getInstance_0(): int64
+	ImageThreadPool__clinit()
+	return ImageThreadPool__sget_instance()
+end
+function ImageThreadPool__init_3(this: int64, p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
+	local l_poolName: int64 = p_poolName
+	local l_numThreads: int64 = p_numThreads
+	local l_priority: int64 = p_priority
+	ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageThreadPool__initFields(this)
+	return 0
+end
+function ImageThreadPool__new_3(p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
+	ImageThreadPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageThreadPool local jv_t1: int64 = jsize_ImageThreadPool in jnew(jv_t0, jv_t1) end)
+	ImageThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageThreadPool__m_runTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	ThreadPool__m_runTask_1__hO(this, l_task)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageThreadPool__m_startTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	return 0
+end
+function ImageThreadPool__m_completedTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	return 0
+end
+

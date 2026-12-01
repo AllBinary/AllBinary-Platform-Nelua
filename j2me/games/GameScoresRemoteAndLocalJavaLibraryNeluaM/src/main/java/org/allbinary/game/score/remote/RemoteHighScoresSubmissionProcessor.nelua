@@ -1,0 +1,123 @@
+-- jpackage org.allbinary.game.score.remote
+-- jclass RemoteHighScoresSubmissionProcessor extends Object implements RemoteHighScoresSubmissionProcessorInterface
+-- jfield RemoteHighScoresSubmissionProcessor logUtil commonStrings noCrypt
+global RemoteHighScoresSubmissionProcessor__sinit: int64 = 0
+function RemoteHighScoresSubmissionProcessor__clinit(): int64
+	if (RemoteHighScoresSubmissionProcessor__sinit ~= 0) then
+		return 0
+	end
+	RemoteHighScoresSubmissionProcessor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RemoteHighScoresSubmissionProcessor__initFields(this: int64): int64
+	RemoteHighScoresSubmissionProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RemoteHighScoresSubmissionProcessor__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RemoteHighScoresSubmissionProcessor__uset_noCrypt(this, NoCrypt__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RemoteHighScoresSubmissionProcessor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RemoteHighScoresSubmissionProcessor__initFields(this)
+	return 0
+end
+function RemoteHighScoresSubmissionProcessor__new_0(): int64
+	RemoteHighScoresSubmissionProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RemoteHighScoresSubmissionProcessor local jv_t1: int64 = jsize_RemoteHighScoresSubmissionProcessor in jnew(jv_t0, jv_t1) end)
+	RemoteHighScoresSubmissionProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RemoteHighScoresSubmissionProcessor__m_process_3__pOOO(this: int64, p_remoteHighScores: int64, p_abeClientInformation: int64, p_highScore: int64): int64
+	local l_remoteHighScores: int64 = p_remoteHighScores
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_highScore: int64 = p_highScore
+	while true do
+		do local jv_t0: int64 = RemoteHighScoresSubmissionProcessor__uget_logUtil(this) local jv_t1: int64 = jr_str("Begin Remote HighScores Submission") local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_gameInfoData: int64 = GameInfoData__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_hashtable: int64 = jm_toHashtable_0(l_abeClientInformation)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = HashtableUtil__s_getInstance_0() local jv_t5: int64 = jm_toHashtable_0(jm_getGameInfo_0(l_highScore)) local jv_t6: int64 = l_hashtable jm_putAll_2__hUO(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_put_2__hSS(l_hashtable, jgetf_CUSTOMER_USER_NAME(RemoteHighScoresData__s_getInstance_0()), jr_str("None"))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t7: int64 = l_hashtable local jv_t8: int64 = jgetf_DISPLAY_NAME(RemoteHighScoresData__s_getInstance_0()) local jv_t9: int64 = jm_getName_0(l_highScore) jm_put_2__hSS(jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = l_hashtable local jv_t11: int64 = jgetf_SOFTWARE_INFORMATION(l_gameInfoData) local jv_t12: int64 = jm_toString_0(jm_getSoftwareInformation_0(l_remoteHighScores)) jm_put_2__hSS(jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t13: int64 = l_hashtable local jv_t14: int64 = jgetf_ASCENDING(l_remoteHighScores) local jv_t15: int64 = jm_toString_0(jm_getAscending_0(l_remoteHighScores)) jm_put_2__hSS(jv_t13, jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_displayInfoSingleton: int64 = DisplayInfoSingleton__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t18: int64 = l_hashtable local jv_t19: int64 = jgetf_ORIENTATION(l_displayInfoSingleton) local jv_t20: int64 = (do local jv_t16: int64 = BooleanFactory__s_getInstance_0() local jv_t17: int64 = jm_isPortrait_0(l_displayInfoSingleton) in jm_toStringb_1__hZ(jv_t16, jv_t17) end) jm_put_2__hUS(jv_t18, jv_t19, jv_t20) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t21: int64 = l_hashtable local jv_t22: int64 = jgetf_GAME_CONFIGURATION(RemoteHighScoresData__s_getInstance_0()) local jv_t23: int64 = jm_toString_0(GameConfigurationCentral__s_getInstance_0()) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t24: int64 = l_hashtable local jv_t25: int64 = jgetf_SCORE(RemoteHighScoresData__s_getInstance_0()) local jv_t26: int64 = jr_strOfLong(jm_getScore_0(l_highScore)) jm_put_2__hSS(jv_t24, jv_t25, jv_t26) end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(XmlRpcAbeClient__sget_isOnline()) then
+			local l_resultHashtable: int64 = (do local jv_t27: int64 = XmlRpcRemoteHighScoresClient__new_3(l_abeClientInformation, jr_str("highscoresubmissionservicessl.php"), jr_str("HighScoreSubmissionService.process")) local jv_t28: int64 = l_hashtable local jv_t29: int64 = RemoteHighScoresSubmissionProcessor__uget_noCrypt(this) in jm_get_2__hOO(jv_t27, jv_t28, jv_t29) end)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_update_1__hO(l_remoteHighScores, l_resultHashtable)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t30: int64 = RemoteHighScoresSubmissionProcessor__uget_logUtil(this) local jv_t31: int64 = jgetf_EXCEPTION(RemoteHighScoresSubmissionProcessor__uget_commonStrings(this)) local jv_t32: int64 = this local jv_t33: int64 = jgetf_PROCESS(RemoteHighScoresSubmissionProcessor__uget_commonStrings(this)) local jv_t34: int64 = l_e jm_put_4__hSOSU(jv_t30, jv_t31, jv_t32, jv_t33, jv_t34) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

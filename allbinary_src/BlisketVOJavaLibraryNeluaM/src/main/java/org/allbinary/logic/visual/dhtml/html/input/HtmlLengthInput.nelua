@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.logic.visual.dhtml.html.input
+-- jclass HtmlLengthInput extends HtmlValueInput
+-- jfield HtmlLengthInput MAXLENGTH SIZE length size
+global HtmlLengthInput__sinit: int64 = 0
+function HtmlLengthInput__clinit(): int64
+	if (HtmlLengthInput__sinit ~= 0) then
+		return 0
+	end
+	HtmlLengthInput__sinit = 1
+	HtmlValueInput__clinit()
+	return 0
+end
+function HtmlLengthInput__initFields(this: int64): int64
+	HtmlLengthInput__uset_MAXLENGTH(this, jr_str("MAXLENGTH"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlLengthInput__uset_SIZE(this, jr_str("SIZE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlLengthInput__init_5(this: int64, p_before: int64, p_type: int64, p_name: int64, p_value: int64, p_after: int64): int64
+	local l_before: int64 = p_before
+	local l_type: int64 = p_type
+	local l_name: int64 = p_name
+	local l_value: int64 = p_value
+	local l_after: int64 = p_after
+	HtmlValueInput__init_5(this, l_before, l_type, l_name, l_value, l_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlLengthInput__initFields(this)
+	return 0
+end
+function HtmlLengthInput__new_5(p_before: int64, p_type: int64, p_name: int64, p_value: int64, p_after: int64): int64
+	HtmlLengthInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HtmlLengthInput local jv_t1: int64 = jsize_HtmlLengthInput in jnew(jv_t0, jv_t1) end)
+	HtmlLengthInput__init_5(this, p_before, p_type, p_name, p_value, p_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HtmlLengthInput__m_setMaxLength_1__pO(this: int64, p_length: int64): int64
+	local l_length: int64 = p_length
+	HtmlLengthInput__uset_length(this, jr_newString1(jm_toString_0(l_length)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = this local jv_t1: int64 = HtmlLengthInput__uget_MAXLENGTH(this) local jv_t2: int64 = jr_alen(this) HtmlLengthInput__u_addAttribute_2__hSI(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlLengthInput__m_setSize_1__pO(this: int64, p_size: int64): int64
+	local l_size: int64 = p_size
+	HtmlLengthInput__uset_size(this, jr_newString1(jm_toString_0(l_size)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = this local jv_t1: int64 = HtmlLengthInput__uget_MAXLENGTH(this) local jv_t2: int64 = HtmlLengthInput__uget_size(this) HtmlLengthInput__u_addAttribute_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

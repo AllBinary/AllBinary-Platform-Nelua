@@ -1,0 +1,40 @@
+-- jpackage org.allbinary.game.collision
+-- jclass SourceCollisionHelper extends CollisionHelper
+global SourceCollisionHelper__sinit: int64 = 0
+function SourceCollisionHelper__clinit(): int64
+	if (SourceCollisionHelper__sinit ~= 0) then
+		return 0
+	end
+	SourceCollisionHelper__sinit = 1
+	CollisionHelper__clinit()
+	return 0
+end
+function SourceCollisionHelper__initFields(this: int64): int64
+	return 0
+end
+function SourceCollisionHelper__init_1(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	CollisionHelper__init_1(this, l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SourceCollisionHelper__initFields(this)
+	return 0
+end
+function SourceCollisionHelper__new_1(p_layerInterface: int64): int64
+	SourceCollisionHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SourceCollisionHelper local jv_t1: int64 = jsize_SourceCollisionHelper in jnew(jv_t0, jv_t1) end)
+	SourceCollisionHelper__init_1(this, p_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SourceCollisionHelper__m_isCollidable_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	if (SourceCollisionHelper__uget_sourceLayerInterface(this) ~= l_layerInterface) then
+		return 1
+	end
+	return 0
+end
+

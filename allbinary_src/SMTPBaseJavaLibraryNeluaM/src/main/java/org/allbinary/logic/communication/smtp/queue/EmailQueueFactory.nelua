@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.logic.communication.smtp.queue
+-- jclass EmailQueueFactory extends Object
+global EmailQueueFactory__sinit: int64 = 0
+global EmailQueueFactory__sv_emailQueueInterface: int64 = 0
+function EmailQueueFactory__sget_emailQueueInterface(): int64
+	EmailQueueFactory__clinit()
+	return EmailQueueFactory__sv_emailQueueInterface
+end
+function EmailQueueFactory__sset_emailQueueInterface(v: int64): int64
+	EmailQueueFactory__clinit()
+	EmailQueueFactory__sv_emailQueueInterface = v
+	return v
+end
+function EmailQueueFactory__clinit(): int64
+	if (EmailQueueFactory__sinit ~= 0) then
+		return 0
+	end
+	EmailQueueFactory__sinit = 1
+	Object__clinit()
+	EmailQueueFactory__sv_emailQueueInterface = BasicEmailQueue__s_getInstance_0()
+	return 0
+end
+function EmailQueueFactory__initFields(this: int64): int64
+	return 0
+end
+function EmailQueueFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	EmailQueueFactory__initFields(this)
+	return 0
+end
+function EmailQueueFactory__new_0(): int64
+	EmailQueueFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_EmailQueueFactory local jv_t1: int64 = jsize_EmailQueueFactory in jnew(jv_t0, jv_t1) end)
+	EmailQueueFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function EmailQueueFactory__s_getInstance_0(): int64
+	EmailQueueFactory__clinit()
+	return EmailQueueFactory__sget_emailQueueInterface()
+end
+

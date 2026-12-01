@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.logic.system
+-- jclass PlatformAssetManager extends Object
+global PlatformAssetManager__sinit: int64 = 0
+global PlatformAssetManager__sv_instance: int64 = 0
+function PlatformAssetManager__sget_instance(): int64
+	PlatformAssetManager__clinit()
+	return PlatformAssetManager__sv_instance
+end
+function PlatformAssetManager__sset_instance(v: int64): int64
+	PlatformAssetManager__clinit()
+	PlatformAssetManager__sv_instance = v
+	return v
+end
+function PlatformAssetManager__clinit(): int64
+	if (PlatformAssetManager__sinit ~= 0) then
+		return 0
+	end
+	PlatformAssetManager__sinit = 1
+	Object__clinit()
+	PlatformAssetManager__sv_instance = PlatformAssetManager__new_0()
+	return 0
+end
+function PlatformAssetManager__initFields(this: int64): int64
+	return 0
+end
+function PlatformAssetManager__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlatformAssetManager__initFields(this)
+end
+function PlatformAssetManager__new_0(): int64
+	PlatformAssetManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlatformAssetManager local jv_t1: int64 = jsize_PlatformAssetManager in jnew(jv_t0, jv_t1) end)
+	PlatformAssetManager__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlatformAssetManager__s_getInstance_0(): int64
+	PlatformAssetManager__clinit()
+	return PlatformAssetManager__sget_instance()
+end
+function PlatformAssetManager__m_getResourceAsStream_1__pS(this: int64, p_resource: int64): int64
+	local l_resource: int64 = p_resource
+	local l_resourceUtil: int64 = ResourceUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputStream: int64 = jm_getResourceAsStream_1__hS(l_resourceUtil, l_resource)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_inputStream
+end
+

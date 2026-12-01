@@ -1,0 +1,389 @@
+-- jpackage org.allbinary.data.tables.transform.info
+-- jclass TransformInfoEntity extends AbSqlBean implements TransformInfoEntityInterface
+-- jfield TransformInfoEntity logUtil tableName abeClientInformation transformInfoFactoryInterface transformInfoObjectConfigAndManipulatorFactoryInterface transformInfoObjectConfigGeneratorFactoryInterface
+global TransformInfoEntity__sinit: int64 = 0
+function TransformInfoEntity__clinit(): int64
+	if (TransformInfoEntity__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoEntity__sinit = 1
+	AbSqlBean__clinit()
+	return 0
+end
+function TransformInfoEntity__initFields(this: int64): int64
+	TransformInfoEntity__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoEntity__uset_tableName(this, jr_str("transforminfo"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoEntity__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoEntity__init_3(this: int64, p_transformInfoObjectConfigGeneratorFactoryInterface: int64, p_transformInfoObjectConfigAndManipulatorFactoryInterface: int64, p_transformInfoFactoryInterface: int64): int64
+	local l_transformInfoObjectConfigGeneratorFactoryInterface: int64 = p_transformInfoObjectConfigGeneratorFactoryInterface
+	local l_transformInfoObjectConfigAndManipulatorFactoryInterface: int64 = p_transformInfoObjectConfigAndManipulatorFactoryInterface
+	local l_transformInfoFactoryInterface: int64 = p_transformInfoFactoryInterface
+	AbSqlBean__init_1(this, UserDbInitInfo__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoEntity__initFields(this)
+	jm_setTableName_1__hS(this, TransformInfoEntity__uget_tableName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoEntity__uset_transformInfoObjectConfigGeneratorFactoryInterface(this, l_transformInfoObjectConfigGeneratorFactoryInterface)
+	TransformInfoEntity__uset_transformInfoObjectConfigAndManipulatorFactoryInterface(this, l_transformInfoObjectConfigAndManipulatorFactoryInterface)
+	TransformInfoEntity__uset_transformInfoFactoryInterface(this, l_transformInfoFactoryInterface)
+	return 0
+end
+function TransformInfoEntity__new_3(p_transformInfoObjectConfigGeneratorFactoryInterface: int64, p_transformInfoObjectConfigAndManipulatorFactoryInterface: int64, p_transformInfoFactoryInterface: int64): int64
+	TransformInfoEntity__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoEntity local jv_t1: int64 = jsize_TransformInfoEntity in jnew(jv_t0, jv_t1) end)
+	TransformInfoEntity__init_3(this, p_transformInfoObjectConfigGeneratorFactoryInterface, p_transformInfoObjectConfigAndManipulatorFactoryInterface, p_transformInfoFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformInfoEntity__m_insert_1__pO(this: int64, p_values: int64): int64
+	local l_values: int64 = p_values
+	while true do
+		AbSqlBean__m_insert_1__hO(this, l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TransformInfoEntity__uget_logUtil(this) local jv_t3: int64 = jgetf_SUCCESS(TransformInfoEntity__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = TransformInfoEntity__uget_INSERT(this) jm_putF_3__hSOU(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = TransformInfoEntity__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(TransformInfoEntity__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = TransformInfoEntity__uget_INSERT(this) local jv_t12: int64 = l_e jm_put_4__hSOUU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoEntity__m_delete_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	while true do
+		AbSqlBean__m_deleteWhere_2__hSS(this, jgetf_NAME(TransformInfoData__s_getInstance_0()), l_value)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TransformInfoEntity__uget_logUtil(this) local jv_t3: int64 = jgetf_SUCCESS(TransformInfoEntity__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_delete(TransformInfoEntity__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = TransformInfoEntity__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(TransformInfoEntity__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_delete(TransformInfoEntity__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoEntity__m_get_3__pSOO(this: int64, p_name: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_name: int64 = p_name
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	local l_transformInfoData: int64 = TransformInfoData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keysAndValues: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_keysAndValues, jgetf_NAME(l_transformInfoData), l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = AbSqlBean__m_getRow_1__hO(this, l_keysAndValues)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_hashMap ~= 0) then
+		local l_anyType: int64 = jm_get_1__hS(l_hashMap, jgetf_OBJECTCONFIG(l_transformInfoData))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_anyType ~= 0) then
+			local l_string: int64 = l_anyType
+			do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jgetf_OBJECTCONFIG(l_transformInfoData) local jv_t2: int64 = jr_newString1(Encoder__s_decode_1__hS(l_string)) jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		local l_objectData: int64 = jm_get_1__hS(l_hashMap, jgetf_DATA(l_transformInfoData))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_objectData ~= 0) then
+			local l_string_d1: int64 = l_objectData
+			do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jgetf_DATA(l_transformInfoData) local jv_t5: int64 = jr_newString1(Encoder__s_decode_1__hS(l_string_d1)) jm_put_2__hSO(jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jm_getInstance_3__hOOO(TransformInfoEntity__uget_transformInfoFactoryInterface(this), l_hashMap, l_propertiesHashMap, l_pageContext)
+	else
+		return 0
+	end
+	return 0
+end
+function TransformInfoEntity__m_getObjectConfigs_1__pS(this: int64, p_storeName: int64): int64
+	local l_storeName: int64 = p_storeName
+	local l_objectConfigVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_objectConfigColumnVector: int64 = (do local jv_t0: int64 = this local jv_t1: int64 = jgetf_OBJECTCONFIG(TransformInfoData__s_getInstance_0()) local jv_t2: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) local jv_t3: int64 = l_storeName in jm_getColumnWhere_3__hSSS(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_objectConfigColumnVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_i: int64 = 0
+		local jfirst_N76768: boolean = true
+		while true do
+			if (not jfirst_N76768) then
+				l_i = ji((l_i + 1))
+			end
+			jfirst_N76768 = false
+			if (not (l_i < l_size)) then
+				break
+			end
+			local l_objectConfigString: int64 = jm_get_1__hI(l_objectConfigColumnVector, l_i)
+			if (jexc ~= 0) then
+				break
+			end
+			l_objectConfigString = jr_newString1(Encoder__s_decode_1__hS(l_objectConfigString))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hU(l_objectConfigVector, (do local jv_t4: int64 = TransformInfoEntity__uget_transformInfoObjectConfigAndManipulatorFactoryInterface(this) local jv_t5: int64 = TransformInfoEntity__uget_abeClientInformation(this) local jv_t6: int64 = this local jv_t7: int64 = DomDocumentHelper__s_create_1__hS(l_objectConfigString) in jm_getInstance_3__hOOU(jv_t4, jv_t5, jv_t6, jv_t7) end))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_objectConfigVector
+end
+function TransformInfoEntity__m_getNames_1__pS(this: int64, p_storeName: int64): int64
+	local l_storeName: int64 = p_storeName
+	local l_viewNameVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_columnVector: int64 = (do local jv_t0: int64 = this local jv_t1: int64 = jgetf_NAME(TransformInfoData__s_getInstance_0()) local jv_t2: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) local jv_t3: int64 = l_storeName in jm_getColumnWhere_3__hSSS(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_columnVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_i: int64 = 0
+		local jfirst_N77317: boolean = true
+		while true do
+			if (not jfirst_N77317) then
+				l_i = ji((l_i + 1))
+			end
+			jfirst_N77317 = false
+			if (not (l_i < l_size)) then
+				break
+			end
+			local l_viewNameString: int64 = jm_get_1__hI(l_columnVector, l_i)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hS(l_viewNameVector, l_viewNameString)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_viewNameVector
+end
+function TransformInfoEntity__m_createTableStatement_0(this: int64): int64
+	local l_transformInfoData: int64 = TransformInfoData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(TransformInfoEntity__uget_sqlStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, TransformInfoEntity__uget_tableName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_START(TransformInfoEntity__uget_sqlStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_NAME(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_NAME(StoreFrontData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_OBJECTFILENAME(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_OBJECT(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_OBJECTCONFIGFILENAME(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_OBJECTCONFIG(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_TEMPLATEFILENAME(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_TEMPLATE(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_DATAFILENAME(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_DATA(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_BLOB_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_TIMECREATED(EntryData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(TransformInfoEntity__uget_sqlTypeStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_PRIMARY_KEY(TransformInfoEntity__uget_sqlStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_NAME(l_transformInfoData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_END(TransformInfoEntity__uget_sqlStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function TransformInfoEntity__m_createTable_0(this: int64): int64
+	return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+end
+function TransformInfoEntity__m_update_1__pO(this: int64, p_updatedValues: int64): int64
+	local l_updatedValues: int64 = p_updatedValues
+	do local jv_t0: int64 = this local jv_t1: int64 = jgetf_NAME(TransformInfoData__s_getInstance_0()) local jv_t2: int64 = jm_get_1__hS(l_updatedValues, jgetf_NAME(TransformInfoData__s_getInstance_0())) local jv_t3: int64 = l_updatedValues AbSqlBean__m_updateWhere_3__hSOO(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoEntity__m_dropTable_0(this: int64): int64
+	return AbSqlBean__m_dropTable_0(this)
+end
+

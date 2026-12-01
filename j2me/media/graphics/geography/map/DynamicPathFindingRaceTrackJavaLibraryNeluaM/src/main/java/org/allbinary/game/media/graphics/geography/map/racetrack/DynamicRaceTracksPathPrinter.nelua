@@ -1,0 +1,92 @@
+-- jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+-- jclass DynamicRaceTracksPathPrinter extends RaceTracksPathPrinter
+-- jfield DynamicRaceTracksPathPrinter logUtil
+global DynamicRaceTracksPathPrinter__sinit: int64 = 0
+function DynamicRaceTracksPathPrinter__clinit(): int64
+	if (DynamicRaceTracksPathPrinter__sinit ~= 0) then
+		return 0
+	end
+	DynamicRaceTracksPathPrinter__sinit = 1
+	RaceTracksPathPrinter__clinit()
+	return 0
+end
+function DynamicRaceTracksPathPrinter__initFields(this: int64): int64
+	DynamicRaceTracksPathPrinter__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DynamicRaceTracksPathPrinter__init_0(this: int64): int64
+	RaceTracksPathPrinter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DynamicRaceTracksPathPrinter__initFields(this)
+end
+function DynamicRaceTracksPathPrinter__new_0(): int64
+	DynamicRaceTracksPathPrinter__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DynamicRaceTracksPathPrinter local jv_t1: int64 = jsize_DynamicRaceTracksPathPrinter in jnew(jv_t0, jv_t1) end)
+	DynamicRaceTracksPathPrinter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DynamicRaceTracksPathPrinter__m_printAllPaths_3__pOOI(this: int64, p_raceTrackGeographicMapInterfaceFactoryInterface: int64, p_pathFindingInfo: int64, p_size: int64): int64
+	local l_raceTrackGeographicMapInterfaceFactoryInterface: int64 = p_raceTrackGeographicMapInterfaceFactoryInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_size: int64 = p_size
+	while true do
+		do
+			local l_index: int64 = 0
+			local jfirst_N70585: boolean = true
+			while true do
+				if (not jfirst_N70585) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N70585 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_geographicMapInterface: int64 = jm_getTrackInstance_1__hU(l_raceTrackGeographicMapInterfaceFactoryInterface, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_list: int64 = (do local jv_t0: int64 = PathGenerator__s_getInstance_0() local jv_t1: int64 = l_geographicMapInterface local jv_t2: int64 = RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0() local jv_t3: int64 = l_pathFindingInfo in jm_createList_4__hOUOI(jv_t0, jv_t1, jv_t2, jv_t3, 10) end)
+				if (jexc ~= 0) then
+					break
+				end
+				jr_println(jr_concat(jr_str("Track "), jr_strOfLong(l_index)))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_printPaths_1__hO(this, l_list)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = DynamicRaceTracksPathPrinter__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jgetf_PROCESS(l_commonStrings) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,117 @@
+-- jpackage org.allbinary.game.layer
+-- jclass CollidableCompositeLayer extends AllBinaryGameLayer implements CollidableInterfaceCompositeInterface
+-- jfield CollidableCompositeLayer collidableInferface
+global CollidableCompositeLayer__sinit: int64 = 0
+global CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER: int64 = 0
+function CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER(): int64
+	CollidableCompositeLayer__clinit()
+	return CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER
+end
+function CollidableCompositeLayer__sset_NULL_COLLIDABLE_COMPOSITE_LAYER(v: int64): int64
+	CollidableCompositeLayer__clinit()
+	CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER = v
+	return v
+end
+function CollidableCompositeLayer__clinit(): int64
+	if (CollidableCompositeLayer__sinit ~= 0) then
+		return 0
+	end
+	CollidableCompositeLayer__sinit = 1
+	AllBinaryGameLayer__clinit()
+	CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function CollidableCompositeLayer__initFields(this: int64): int64
+	CollidableCompositeLayer__uset_collidableInferface(this, jm_createBehavior_0(CollidableNeverCollideBehaviorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CollidableCompositeLayer__s_getNullInstance_0(): int64
+	CollidableCompositeLayer__clinit()
+	if (do local jl_t0: int64 = CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		CollidableCompositeLayer__sset_NULL_COLLIDABLE_COMPOSITE_LAYER((do local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = RectangleFactory__sget_SINGLETON() local jv_t3: int64 = ViewPositionBase__sget_NULL_VIEW_POSITION() local jv_t4: int64 = CollidableNeverCollideBehaviorFactory__s_getInstance_0() in CollidableCompositeLayer__new_4(jv_t1, jv_t2, jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return CollidableCompositeLayer__sget_NULL_COLLIDABLE_COMPOSITE_LAYER()
+end
+function CollidableCompositeLayer__init_4(this: int64, p_name: int64, p_layerInfo: int64, p_viewPosition: int64, p_collidableBaseBehaviorFactory: int64): int64
+	local l_name: int64 = p_name
+	local l_layerInfo: int64 = p_layerInfo
+	local l_viewPosition: int64 = p_viewPosition
+	local l_collidableBaseBehaviorFactory: int64 = p_collidableBaseBehaviorFactory
+	AllBinaryGameLayer__init_3(this, l_name, l_layerInfo, l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollidableCompositeLayer__initFields(this)
+	if (l_collidableBaseBehaviorFactory ~= CollidableNeverCollideBehaviorFactory__s_getInstance_0()) then
+		jm_setCollidableInferface_1__hU(this, jm_createBehavior_0(l_collidableBaseBehaviorFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CollidableCompositeLayer__new_4(p_name: int64, p_layerInfo: int64, p_viewPosition: int64, p_collidableBaseBehaviorFactory: int64): int64
+	CollidableCompositeLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollidableCompositeLayer local jv_t1: int64 = jsize_CollidableCompositeLayer in jnew(jv_t0, jv_t1) end)
+	CollidableCompositeLayer__init_4(this, p_name, p_layerInfo, p_viewPosition, p_collidableBaseBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollidableCompositeLayer__m_getArtificialIntelligenceInterface_0(this: int64): int64
+	ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCompositeLayer__uget_commonStrings(this)), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ArtificialIntelligence__s_getInstance_0()
+end
+function CollidableCompositeLayer__m_getCollidableInferface_0(this: int64): int64
+	return CollidableCompositeLayer__uget_collidableInferface(this)
+end
+function CollidableCompositeLayer__m_setCollidableInferface_1__pO(this: int64, p_collidableInferface: int64): int64
+	local l_collidableInferface: int64 = p_collidableInferface
+	CollidableCompositeLayer__uset_collidableInferface(this, l_collidableInferface)
+	return 0
+end
+function CollidableCompositeLayer__m_implmentsCollidableInterface_0(this: int64): int64
+	return 1
+end
+function CollidableCompositeLayer__m_toStringAppend_1__pO(this: int64, p_stringBuffer: int64): int64
+	local l_stringBuffer: int64 = p_stringBuffer
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__m_toStringAppend_1__hO(this, l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getCollidableInferface_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CollidableCompositeLayer__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_toStringAppend_1__hO(this, l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

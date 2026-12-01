@@ -1,0 +1,127 @@
+-- jpackage org.allbinary.graphics
+-- jclass GPoint extends Object
+-- jfield GPoint x y z
+global GPoint__sinit: int64 = 0
+global GPoint__sv_POINT_LABEL: int64 = 0
+function GPoint__sget_POINT_LABEL(): int64
+	GPoint__clinit()
+	return GPoint__sv_POINT_LABEL
+end
+function GPoint__sset_POINT_LABEL(v: int64): int64
+	GPoint__clinit()
+	GPoint__sv_POINT_LABEL = v
+	return v
+end
+function GPoint__clinit(): int64
+	if (GPoint__sinit ~= 0) then
+		return 0
+	end
+	GPoint__sinit = 1
+	Object__clinit()
+	GPoint__sv_POINT_LABEL = jr_str("Point: ")
+	return 0
+end
+function GPoint__initFields(this: int64): int64
+	return 0
+end
+function GPoint__s_getInstance_1__pO(p_point: int64): int64
+	GPoint__clinit()
+	local l_point: int64 = p_point
+	return (do local jv_t0: int64 = jm_getX_0(l_point) local jv_t1: int64 = jm_getY_0(l_point) local jv_t2: int64 = jm_getZ_0(l_point) in GPoint__new_3(jv_t0, jv_t1, jv_t2) end)
+end
+function GPoint__init_3(this: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GPoint__initFields(this)
+	GPoint__uset_x(this, l_x)
+	GPoint__uset_y(this, l_y)
+	GPoint__uset_z(this, l_z)
+	return 0
+end
+function GPoint__new_3(p_x: int64, p_y: int64, p_z: int64): int64
+	GPoint__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GPoint local jv_t1: int64 = jsize_GPoint in jnew(jv_t0, jv_t1) end)
+	GPoint__init_3(this, p_x, p_y, p_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GPoint__m_getX_0(this: int64): int64
+	return GPoint__uget_x(this)
+end
+function GPoint__m_getY_0(this: int64): int64
+	return GPoint__uget_y(this)
+end
+function GPoint__m_getZ_0(this: int64): int64
+	return GPoint__uget_z(this)
+end
+function GPoint__m_getRawX_0(this: int64): int64
+	return GPoint__uget_x(this)
+end
+function GPoint__m_getRawY_0(this: int64): int64
+	return GPoint__uget_y(this)
+end
+function GPoint__m_getRawZ_0(this: int64): int64
+	return GPoint__uget_z(this)
+end
+function GPoint__m_toString_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getX_0(this) local jv_t1: int64 = jm_getY_0(this) local jv_t2: int64 = jm_getZ_0(this) in GPoint__s_toStringStatic_3__hIII(jv_t0, jv_t1, jv_t2) end)
+end
+function GPoint__s_toStringStatic_3__pIII(p_x: int64, p_y: int64, p_z: int64): int64
+	GPoint__clinit()
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_positionStrings: int64 = PositionStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GPoint__sget_POINT_LABEL())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_x)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

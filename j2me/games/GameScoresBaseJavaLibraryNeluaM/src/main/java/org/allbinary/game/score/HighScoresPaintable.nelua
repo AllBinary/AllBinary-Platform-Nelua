@@ -1,0 +1,189 @@
+-- jpackage org.allbinary.game.score
+-- jclass HighScoresPaintable extends Paintable implements ColorChangeListener UpdateMyFontInterface
+-- jfield HighScoresPaintable displayInfoSingleton myFontProcessor basicColor highScores anchor charHeight
+global HighScoresPaintable__sinit: int64 = 0
+function HighScoresPaintable__clinit(): int64
+	if (HighScoresPaintable__sinit ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function HighScoresPaintable__initFields(this: int64): int64
+	HighScoresPaintable__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__uset_basicColor(this, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__uset_highScores(this, NullHighScoresSingletonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresPaintable__init_0(this: int64): int64
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__initFields(this)
+	return 0
+end
+function HighScoresPaintable__new_0(): int64
+	HighScoresPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoresPaintable local jv_t1: int64 = jsize_HighScoresPaintable in jnew(jv_t0, jv_t1) end)
+	HighScoresPaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoresPaintable__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__uset_charHeight(this, jm_getHeight_0(l_font))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresPaintable__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_colorChangeEvent: int64 = l_eventObject
+	HighScoresPaintable__uset_basicColor(this, jm_getBasicColorP_0(l_colorChangeEvent))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(HighScoresPaintable__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_width: int64 = jm_getLastWidth_0(HighScoresPaintable__uget_displayInfoSingleton(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_height: int64 = jm_getLastHeight_0(HighScoresPaintable__uget_displayInfoSingleton(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setColor_1__hI(l_graphics, jm_intValue_0(jm_getBasicColorP_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_heading: int64 = jm_getHeading_0(HighScoresPaintable__uget_highScores(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_topScoresWidth: int64 = (jishr(jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_heading), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_charHeight: int64 = HighScoresPaintable__uget_charHeight(this)
+	jm_drawString_4__hSIII(l_graphics, l_heading, ji(((jishr(l_width, 1)) - l_topScoresWidth)), l_charHeight, HighScoresPaintable__uget_anchor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = jm_getColumnOneHeading_0(HighScoresPaintable__uget_highScores(this)) local jv_t2: int64 = ji((l_charHeight * 3)) local jv_t3: int64 = HighScoresPaintable__uget_anchor(this) jm_drawString_4__hSIII(jv_t0, jv_t1, 10, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_columnTwoHeading: int64 = jm_getColumnTwoHeading_0(HighScoresPaintable__uget_highScores(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_columnTwoHeadingWidth: int64 = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_columnTwoHeading)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_drawString_4__hSIII(l_graphics, l_columnTwoHeading, ji((ji((l_width - 10)) - l_columnTwoHeadingWidth)), ji((l_charHeight * 3)), HighScoresPaintable__uget_anchor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 4
+	local l_largestSecondColumnWidth: int64 = l_columnTwoHeadingWidth
+	local l_list: int64 = jm_getList_0(HighScoresPaintable__uget_highScores(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vectorIndex: int64 = 0
+	local l_highScore: int64 = 0
+	while ((l_vectorIndex < l_size) and (ji((l_charHeight * l_index)) < ji((l_height - (ji((l_charHeight * 2))))))) do
+		l_highScore = jr_aget(jgetf_objectArray(l_list), l_vectorIndex)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nextScoreWidth: int64 = (do local jv_t4: int64 = jm_getFont_0(l_graphics) local jv_t5: int64 = jm_getScoreString_0(l_highScore) in jm_stringWidth_1__hS(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_nextScoreWidth > l_largestSecondColumnWidth) then
+			l_largestSecondColumnWidth = l_nextScoreWidth
+		end
+		l_vectorIndex = ji((l_vectorIndex + 1))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_vectorIndex = 0
+	while ((l_vectorIndex < l_size) and (ji((l_charHeight * l_index)) < ji((l_height - (ji((l_charHeight * 2))))))) do
+		l_highScore = jr_aget(jgetf_objectArray(l_list), l_vectorIndex)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t6: int64 = l_graphics local jv_t7: int64 = jm_getName_0(l_highScore) local jv_t8: int64 = ji((l_charHeight * l_index)) local jv_t9: int64 = HighScoresPaintable__uget_anchor(this) jm_drawString_4__hSIII(jv_t6, jv_t7, 10, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = l_graphics local jv_t11: int64 = jm_getScoreString_0(l_highScore) local jv_t12: int64 = ji((ji((l_width - 10)) - l_largestSecondColumnWidth)) local jv_t13: int64 = ji((l_charHeight * l_index)) local jv_t14: int64 = HighScoresPaintable__uget_anchor(this) jm_drawString_4__hSIII(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			break
+		end
+		l_index = ji((l_index + 1))
+		l_vectorIndex = ji((l_vectorIndex + 1))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresPaintable__m_setBasicColorP_1__pO(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	HighScoresPaintable__uset_basicColor(this, l_basicColor)
+	return 0
+end
+function HighScoresPaintable__m_getBasicColorP_0(this: int64): int64
+	return HighScoresPaintable__uget_basicColor(this)
+end
+function HighScoresPaintable__m_setHighScores_1__pO(this: int64, p_highScores: int64): int64
+	local l_highScores: int64 = p_highScores
+	HighScoresPaintable__uset_highScores(this, l_highScores)
+	return 0
+end
+

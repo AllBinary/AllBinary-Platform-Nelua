@@ -1,0 +1,95 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FileWrapperUtil extends Object
+global FileWrapperUtil__sinit: int64 = 0
+function FileWrapperUtil__clinit(): int64
+	if (FileWrapperUtil__sinit ~= 0) then
+		return 0
+	end
+	FileWrapperUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function FileWrapperUtil__initFields(this: int64): int64
+	return 0
+end
+function FileWrapperUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FileWrapperUtil__initFields(this)
+end
+function FileWrapperUtil__new_0(): int64
+	FileWrapperUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileWrapperUtil local jv_t1: int64 = jsize_FileWrapperUtil in jnew(jv_t0, jv_t1) end)
+	FileWrapperUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileWrapperUtil__s_wrapFiles_1__pA(p_files: int64): int64
+	FileWrapperUtil__clinit()
+	local l_files: int64 = p_files
+	while true do
+		local l_abFileArray: int64 = jr_newArray(jr_alen(l_files))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = ji((jr_alen(l_files) - 1))
+			local jfirst_N67319: boolean = true
+			while true do
+				if (not jfirst_N67319) then
+					l_index = ji((l_index - 1))
+				end
+				jfirst_N67319 = false
+				if (not (l_index >= 0)) then
+					break
+				end
+				jr_aset(l_abFileArray, l_index, AbFile__new_1(jr_aget(l_files, l_index)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_abFileArray
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping Files"), jr_str("FileWrapperUtil"), jr_str("wrapFiles"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jr_newArray(0)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileWrapperUtil__s_wrapFile_1__pO(p_file: int64): int64
+	FileWrapperUtil__clinit()
+	local l_file: int64 = p_file
+	while true do
+		return AbFile__new_1(l_file)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		PreLogUtil__s_putSE_4__hSSSU(jr_str("Exception Wrapping File"), jr_str("FileWrapperUtil"), jr_str("wrapFile"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return AbFile__sget_NULL_FILE()
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

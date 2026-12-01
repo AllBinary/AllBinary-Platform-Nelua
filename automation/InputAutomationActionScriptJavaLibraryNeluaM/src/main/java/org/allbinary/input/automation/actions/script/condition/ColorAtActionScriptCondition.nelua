@@ -1,0 +1,321 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition
+-- jclass ColorAtActionScriptCondition extends BasicProfileActionScriptCondition implements ColorAtActionScriptConditionInterface
+-- jfield ColorAtActionScriptCondition logUtil colorAtActionScriptConditionJPanel point colorRangeInterface
+global ColorAtActionScriptCondition__sinit: int64 = 0
+global ColorAtActionScriptCondition__sv_NAME: int64 = 0
+function ColorAtActionScriptCondition__sget_NAME(): int64
+	ColorAtActionScriptCondition__clinit()
+	return ColorAtActionScriptCondition__sv_NAME
+end
+function ColorAtActionScriptCondition__sset_NAME(v: int64): int64
+	ColorAtActionScriptCondition__clinit()
+	ColorAtActionScriptCondition__sv_NAME = v
+	return v
+end
+function ColorAtActionScriptCondition__clinit(): int64
+	if (ColorAtActionScriptCondition__sinit ~= 0) then
+		return 0
+	end
+	ColorAtActionScriptCondition__sinit = 1
+	BasicProfileActionScriptCondition__clinit()
+	ColorAtActionScriptCondition__sv_NAME = jr_str("If Color At")
+	return 0
+end
+function ColorAtActionScriptCondition__initFields(this: int64): int64
+	ColorAtActionScriptCondition__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorAtActionScriptCondition__uset_colorRangeInterface(this, ColorRange__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	BasicProfileActionScriptCondition__init_2(this, ColorAtActionScriptCondition__sget_NAME(), l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorAtActionScriptCondition__initFields(this)
+	ColorAtActionScriptCondition__uset_point(this, Point__new_2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_actionNode: int64 = (do local jv_t0: int64 = ColorAtActionScriptConditionData__sget_NAME() local jv_t1: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_actionNode ~= 0) then
+		local l_nodeList: int64 = jm_getChildNodes_0(l_actionNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N72220: boolean = true
+			while true do
+				if (not jfirst_N72220) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N72220 = false
+				if (not (l_index < jm_getLength_0(l_nodeList))) then
+					break
+				end
+				local l_childNode: int64 = jm_item_1__hI(l_nodeList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if ((do local jv_t2: int64 = jm_getNodeName_0(l_childNode) local jv_t3: int64 = ColorAtActionScriptConditionData__sget_LOCATION_X() in jm_compareTo_1__hS(jv_t2, jv_t3) end) == 0) then
+					local l_locationX: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t4: int64 = ColorAtActionScriptCondition__uget_point(this) local jv_t5: int64 = Integer__s_valueOfString_1(l_locationX) jsetf_x(jv_t4, jv_t5) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t6: int64 = jm_getNodeName_0(l_childNode) local jv_t7: int64 = ColorAtActionScriptConditionData__sget_LOCATION_Y() in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+					local l_locationY: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t8: int64 = ColorAtActionScriptCondition__uget_point(this) local jv_t9: int64 = Integer__s_valueOfString_1(l_locationY) jsetf_y(jv_t8, jv_t9) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t10: int64 = jm_getNodeName_0(l_childNode) local jv_t11: int64 = ColorAtActionScriptConditionData__sget_MIN_RED() in jm_compareTo_1__hS(jv_t10, jv_t11) end) == 0) then
+					local l_string: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t12: int64 = jm_getColorRangeInterface_0(this) local jv_t13: int64 = Integer__s_valueOfString_1(l_string) jm_setMinRed_1__hU(jv_t12, jv_t13) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t14: int64 = jm_getNodeName_0(l_childNode) local jv_t15: int64 = ColorAtActionScriptConditionData__sget_MAX_RED() in jm_compareTo_1__hS(jv_t14, jv_t15) end) == 0) then
+					local l_string_d1: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t16: int64 = jm_getColorRangeInterface_0(this) local jv_t17: int64 = Integer__s_valueOfString_1(l_string_d1) jm_setMaxRed_1__hU(jv_t16, jv_t17) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t18: int64 = jm_getNodeName_0(l_childNode) local jv_t19: int64 = ColorAtActionScriptConditionData__sget_MIN_GREEN() in jm_compareTo_1__hS(jv_t18, jv_t19) end) == 0) then
+					local l_string_d2: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t20: int64 = jm_getColorRangeInterface_0(this) local jv_t21: int64 = Integer__s_valueOfString_1(l_string_d2) jm_setMinGreen_1__hU(jv_t20, jv_t21) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t22: int64 = jm_getNodeName_0(l_childNode) local jv_t23: int64 = ColorAtActionScriptConditionData__sget_MAX_GREEN() in jm_compareTo_1__hS(jv_t22, jv_t23) end) == 0) then
+					local l_string_d3: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t24: int64 = jm_getColorRangeInterface_0(this) local jv_t25: int64 = Integer__s_valueOfString_1(l_string_d3) jm_setMaxGreen_1__hU(jv_t24, jv_t25) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t26: int64 = jm_getNodeName_0(l_childNode) local jv_t27: int64 = ColorAtActionScriptConditionData__sget_MIN_BLUE() in jm_compareTo_1__hS(jv_t26, jv_t27) end) == 0) then
+					local l_string_d4: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t28: int64 = jm_getColorRangeInterface_0(this) local jv_t29: int64 = Integer__s_valueOfString_1(l_string_d4) jm_setMinBlue_1__hU(jv_t28, jv_t29) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t30: int64 = jm_getNodeName_0(l_childNode) local jv_t31: int64 = ColorAtActionScriptConditionData__sget_MAX_BLUE() in jm_compareTo_1__hS(jv_t30, jv_t31) end) == 0) then
+					local l_string_d5: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t32: int64 = jm_getColorRangeInterface_0(this) local jv_t33: int64 = Integer__s_valueOfString_1(l_string_d5) jm_setMaxBlue_1__hU(jv_t32, jv_t33) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("Color At Action Script Condition Node Null")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__new_1(p_node: int64): int64
+	ColorAtActionScriptCondition__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorAtActionScriptCondition local jv_t1: int64 = jsize_ColorAtActionScriptCondition in jnew(jv_t0, jv_t1) end)
+	ColorAtActionScriptCondition__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorAtActionScriptCondition__init_0(this: int64): int64
+	BasicProfileActionScriptCondition__init_1(this, ColorAtActionScriptCondition__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorAtActionScriptCondition__initFields(this)
+	ColorAtActionScriptCondition__uset_point(this, Point__new_2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__new_0(): int64
+	ColorAtActionScriptCondition__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorAtActionScriptCondition local jv_t1: int64 = jsize_ColorAtActionScriptCondition in jnew(jv_t0, jv_t1) end)
+	ColorAtActionScriptCondition__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorAtActionScriptCondition__m_init_0(this: int64): int64
+	ColorAtActionScriptCondition__uset_colorAtActionScriptConditionJPanel(this, ColorAtActionScriptConditionJPanel__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__m_getPoint_0(this: int64): int64
+	return ColorAtActionScriptCondition__uget_point(this)
+end
+function ColorAtActionScriptCondition__m_setPoint_1__pO(this: int64, p_point: int64): int64
+	local l_point: int64 = p_point
+	ColorAtActionScriptCondition__uset_point(this, l_point)
+	return 0
+end
+function ColorAtActionScriptCondition__m_showDialog_0(this: int64): int64
+	jm_setVisible_1__hZ(jm_getColorAtActionJDialog_0(ColorAtActionScriptCondition__uget_colorAtActionScriptConditionJPanel(this)), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = ColorAtActionScriptConditionData__sget_LOCATION_X() local jv_t2: int64 = jr_strOfLong(jgetf_x(jm_getPoint_0(this))) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = ColorAtActionScriptConditionData__sget_LOCATION_Y() local jv_t5: int64 = jr_strOfLong(jgetf_y(jm_getPoint_0(this))) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = ColorAtActionScriptConditionData__sget_MIN_RED() local jv_t8: int64 = jr_strOfLong(jm_getMinRed_0(jm_getColorRangeInterface_0(this))) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = ColorAtActionScriptConditionData__sget_MAX_RED() local jv_t11: int64 = jr_strOfLong(jm_getMaxRed_0(jm_getColorRangeInterface_0(this))) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_hashMap local jv_t13: int64 = ColorAtActionScriptConditionData__sget_MIN_GREEN() local jv_t14: int64 = jr_strOfLong(jm_getMinGreen_0(jm_getColorRangeInterface_0(this))) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_hashMap local jv_t16: int64 = ColorAtActionScriptConditionData__sget_MAX_GREEN() local jv_t17: int64 = jr_strOfLong(jm_getMaxGreen_0(jm_getColorRangeInterface_0(this))) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_hashMap local jv_t19: int64 = ColorAtActionScriptConditionData__sget_MIN_BLUE() local jv_t20: int64 = jr_strOfLong(jm_getMinBlue_0(jm_getColorRangeInterface_0(this))) jm_put_2__hSS(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_hashMap local jv_t22: int64 = ColorAtActionScriptConditionData__sget_MAX_BLUE() local jv_t23: int64 = jr_strOfLong(jm_getMaxBlue_0(jm_getColorRangeInterface_0(this))) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = ColorAtActionScriptCondition__uget_logUtil(this) local jv_t25: int64 = jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)) local jv_t26: int64 = this local jv_t27: int64 = jr_str("toHashMap()") jm_putF_3__hSOS(jv_t24, jv_t25, jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function ColorAtActionScriptCondition__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = BasicProfileActionScriptCondition__m_toXmlNode_1__hO(this, l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hU(l_node, (do local jv_t0: int64 = l_document local jv_t1: int64 = ColorAtActionScriptConditionData__sget_NAME() local jv_t2: int64 = jm_toHashMap_0(this) in ModDomHelper__s_createNodeWithValueNodes_3__hOSO(jv_t0, jv_t1, jv_t2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+function ColorAtActionScriptCondition__m_shouldProcess_1__pL(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	local l_capturedBufferedImageCacheable: int64 = (do local jv_t0: int64 = (CapturedBufferedImagesCacheSingleton__s_getInstance_0()) local jv_t1: int64 = Long__s_valueOf_1__hL(l_frame) in jm_get_1__hU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImage: int64 = jm_getBufferedImage_0(l_capturedBufferedImageCacheable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_automaticCacheInterface: int64 = ColorCacheFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_colorInteger: int64 = Integer__s_valueOf_1__hU((do local jv_t2: int64 = l_bufferedImage local jv_t3: int64 = jgetf_x(jm_getPoint_0(this)) local jv_t4: int64 = jgetf_y(jm_getPoint_0(this)) in jm_getRGB_2__hII(jv_t2, jv_t3, jv_t4) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_colorCacheable: int64 = jm_get_1__hO(l_automaticCacheInterface, l_colorInteger)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_color: int64 = jm_getColor_0(l_colorCacheable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isInRange_1__hO(ColorAtActionScriptCondition__uget_colorRangeInterface(this), l_color)) then
+		return BasicProfileActionScriptCondition__m_shouldProcess_1__hL(this, l_frame)
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__m_log_0(this: int64): int64
+	local l_message: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("getPoint(): ")) local jv_t1: int64 = jm_toString_0(jm_getPoint_0(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jm_toString_0(jm_getColorRangeInterface_0(this)) in jm_append_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(ColorAtActionScriptCondition__uget_logUtil(this), l_message, this, jr_str("log"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorAtActionScriptCondition__m_getColorRangeInterface_0(this: int64): int64
+	return ColorAtActionScriptCondition__uget_colorRangeInterface(this)
+end
+function ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO(this: int64, p_colorRangeInterface: int64): int64
+	local l_colorRangeInterface: int64 = p_colorRangeInterface
+	ColorAtActionScriptCondition__uset_colorRangeInterface(this, l_colorRangeInterface)
+	return 0
+end
+

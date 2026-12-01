@@ -1,0 +1,145 @@
+-- jpackage org.allbinary.logic.communication.http.file.upload
+-- jclass AbFileUploadFactory extends Object
+-- jfield AbFileUploadFactory logUtil
+global AbFileUploadFactory__sinit: int64 = 0
+global AbFileUploadFactory__sv_instance: int64 = 0
+function AbFileUploadFactory__sget_instance(): int64
+	AbFileUploadFactory__clinit()
+	return AbFileUploadFactory__sv_instance
+end
+function AbFileUploadFactory__sset_instance(v: int64): int64
+	AbFileUploadFactory__clinit()
+	AbFileUploadFactory__sv_instance = v
+	return v
+end
+function AbFileUploadFactory__clinit(): int64
+	if (AbFileUploadFactory__sinit ~= 0) then
+		return 0
+	end
+	AbFileUploadFactory__sinit = 1
+	Object__clinit()
+	AbFileUploadFactory__sv_instance = AbFileUploadFactory__new_0()
+	return 0
+end
+function AbFileUploadFactory__initFields(this: int64): int64
+	AbFileUploadFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileUploadFactory__s_getInstance_0(): int64
+	AbFileUploadFactory__clinit()
+	return AbFileUploadFactory__sget_instance()
+end
+function AbFileUploadFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbFileUploadFactory__initFields(this)
+	return 0
+end
+function AbFileUploadFactory__new_0(): int64
+	AbFileUploadFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbFileUploadFactory local jv_t1: int64 = jsize_AbFileUploadFactory in jnew(jv_t0, jv_t1) end)
+	AbFileUploadFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbFileUploadFactory__m_getFileItemStreamList_1__pO(this: int64, p_httpServletRequest: int64): int64
+	local l_httpServletRequest: int64 = p_httpServletRequest
+	while true do
+		local l_fileUpload: int64 = AbFileUpload__new_1(AbFileItemFactory__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_iterator: int64 = jm_getItemIterator_1__hO(l_fileUpload, l_httpServletRequest)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_items: int64 = ArrayList__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		while jt(jm_hasNext_0(l_iterator)) do
+			local l_fileItemStream: int64 = jm_next_0(l_iterator)
+			if (jexc ~= 0) then
+				break
+			end
+			HttpFileUploadUtil__s_log_1__hO(l_fileItemStream)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_fileItem: int64 = (do local jv_t0: int64 = jm_getName_0(l_fileItemStream) local jv_t1: int64 = jm_getFieldName_0(l_fileItemStream) local jv_t2: int64 = jm_getBytes_1__hO(FileItemUtil__s_getInstance_0(), l_fileItemStream) in AbFileItem__new_3(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(l_items, l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_items
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t5: int64 = AbFileUploadFactory__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t7: int64 = this local jv_t8: int64 = jr_str("get()") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileUploadFactory__m_getFileItemList_1__pO(this: int64, p_httpServletRequest: int64): int64
+	local l_httpServletRequest: int64 = p_httpServletRequest
+	while true do
+		local l_abFileUpload: int64 = AbFileUpload__new_1(AbFileItemFactory__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_parseRequest_1__hO(l_abFileUpload, l_httpServletRequest)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_HTTPERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = AbFileUploadFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jr_str("get()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

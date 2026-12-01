@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.game.layer.unit
+-- jclass DecalAnimationInterfaceFactory extends Object
+global DecalAnimationInterfaceFactory__sinit: int64 = 0
+global DecalAnimationInterfaceFactory__sv_instance: int64 = 0
+function DecalAnimationInterfaceFactory__sget_instance(): int64
+	DecalAnimationInterfaceFactory__clinit()
+	return DecalAnimationInterfaceFactory__sv_instance
+end
+function DecalAnimationInterfaceFactory__sset_instance(v: int64): int64
+	DecalAnimationInterfaceFactory__clinit()
+	DecalAnimationInterfaceFactory__sv_instance = v
+	return v
+end
+function DecalAnimationInterfaceFactory__clinit(): int64
+	if (DecalAnimationInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	DecalAnimationInterfaceFactory__sinit = 1
+	Object__clinit()
+	DecalAnimationInterfaceFactory__sv_instance = DecalAnimationInterfaceFactory__new_0()
+	return 0
+end
+function DecalAnimationInterfaceFactory__initFields(this: int64): int64
+	return 0
+end
+function DecalAnimationInterfaceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DecalAnimationInterfaceFactory__initFields(this)
+end
+function DecalAnimationInterfaceFactory__new_0(): int64
+	DecalAnimationInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DecalAnimationInterfaceFactory local jv_t1: int64 = jsize_DecalAnimationInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	DecalAnimationInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DecalAnimationInterfaceFactory__s_getInstance_0(): int64
+	DecalAnimationInterfaceFactory__clinit()
+	return DecalAnimationInterfaceFactory__sget_instance()
+end
+function DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO(this: int64, p_basicGameResources: int64, p_basicColor: int64): int64
+	local l_basicGameResources: int64 = p_basicGameResources
+	local l_basicColor: int64 = p_basicColor
+	local l_animationInterfaceFactoryInterface: int64 = 0
+	if (l_basicColor == jgetf_RED(BasicColorFactory__s_getInstance_0())) then
+		l_animationInterfaceFactoryInterface = (do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_RESOURCE(l_basicGameResources) in jm_get_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_animationInterfaceFactoryInterface = NullRotationAnimationFactory__s_getFactoryInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_animationInterfaceFactoryInterface
+end
+

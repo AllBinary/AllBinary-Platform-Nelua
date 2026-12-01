@@ -1,0 +1,39 @@
+-- jpackage org.allbinary.business.user.modules.admin.store
+-- jclass StoreAdminUserFactory extends Object implements UserFactoryInterface
+global StoreAdminUserFactory__sinit: int64 = 0
+function StoreAdminUserFactory__clinit(): int64
+	if (StoreAdminUserFactory__sinit ~= 0) then
+		return 0
+	end
+	StoreAdminUserFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StoreAdminUserFactory__initFields(this: int64): int64
+	return 0
+end
+function StoreAdminUserFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreAdminUserFactory__initFields(this)
+	return 0
+end
+function StoreAdminUserFactory__new_0(): int64
+	StoreAdminUserFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreAdminUserFactory local jv_t1: int64 = jsize_StoreAdminUserFactory in jnew(jv_t0, jv_t1) end)
+	StoreAdminUserFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreAdminUserFactory__m_getInstance_0(this: int64): int64
+	return StoreAdminUser__new_0()
+end
+function StoreAdminUserFactory__m_getInstance_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	return StoreAdminUser__new_1(l_hashMap)
+end
+

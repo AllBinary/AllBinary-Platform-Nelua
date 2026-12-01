@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.behavior.topview
+-- jclass CharacterFrictionProperties extends FrictionProperties
+-- jfield CharacterFrictionProperties WATER_FRICTION_NOMINATOR AIR_FRICTION_NOMINATOR COLLISION_FRICTION_NOMINATOR
+global CharacterFrictionProperties__sinit: int64 = 0
+function CharacterFrictionProperties__clinit(): int64
+	if (CharacterFrictionProperties__sinit ~= 0) then
+		return 0
+	end
+	CharacterFrictionProperties__sinit = 1
+	FrictionProperties__clinit()
+	return 0
+end
+function CharacterFrictionProperties__initFields(this: int64): int64
+	return 0
+end
+function CharacterFrictionProperties__init_3(this: int64, p_airFriction: int64, p_waterFriction: int64, p_collisionFriction: int64): int64
+	local l_airFriction: int64 = p_airFriction
+	local l_waterFriction: int64 = p_waterFriction
+	local l_collisionFriction: int64 = p_collisionFriction
+	FrictionProperties__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterFrictionProperties__initFields(this)
+	CharacterFrictionProperties__uset_AIR_FRICTION_NOMINATOR(this, ji((FrictionData__s_getFrictionDenominator_0() - l_airFriction)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterFrictionProperties__uset_COLLISION_FRICTION_NOMINATOR(this, ji((FrictionData__s_getFrictionDenominator_0() - l_collisionFriction)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterFrictionProperties__uset_WATER_FRICTION_NOMINATOR(this, ji((FrictionData__s_getFrictionDenominator_0() - l_waterFriction)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CharacterFrictionProperties__new_3(p_airFriction: int64, p_waterFriction: int64, p_collisionFriction: int64): int64
+	CharacterFrictionProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CharacterFrictionProperties local jv_t1: int64 = jsize_CharacterFrictionProperties in jnew(jv_t0, jv_t1) end)
+	CharacterFrictionProperties__init_3(this, p_airFriction, p_waterFriction, p_collisionFriction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CharacterFrictionProperties__m_getWATER_FRICTION_NOMINATOR_0(this: int64): int64
+	return CharacterFrictionProperties__uget_WATER_FRICTION_NOMINATOR(this)
+end
+function CharacterFrictionProperties__m_getAIR_FRICTION_NOMINATOR_0(this: int64): int64
+	return CharacterFrictionProperties__uget_AIR_FRICTION_NOMINATOR(this)
+end
+function CharacterFrictionProperties__m_getCOLLISION_FRICTION_NOMINATOR_0(this: int64): int64
+	return CharacterFrictionProperties__uget_COLLISION_FRICTION_NOMINATOR(this)
+end
+

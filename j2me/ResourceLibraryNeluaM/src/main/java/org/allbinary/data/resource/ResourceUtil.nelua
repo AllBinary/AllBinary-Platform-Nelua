@@ -1,0 +1,145 @@
+-- jpackage org.allbinary.data.resource
+-- jclass ResourceUtil extends Object
+-- jfield ResourceUtil logUtil
+global ResourceUtil__sinit: int64 = 0
+global ResourceUtil__sv_classLoader: int64 = 0
+function ResourceUtil__sget_classLoader(): int64
+	ResourceUtil__clinit()
+	return ResourceUtil__sv_classLoader
+end
+function ResourceUtil__sset_classLoader(v: int64): int64
+	ResourceUtil__clinit()
+	ResourceUtil__sv_classLoader = v
+	return v
+end
+global ResourceUtil__sv_instance: int64 = 0
+function ResourceUtil__sget_instance(): int64
+	ResourceUtil__clinit()
+	return ResourceUtil__sv_instance
+end
+function ResourceUtil__sset_instance(v: int64): int64
+	ResourceUtil__clinit()
+	ResourceUtil__sv_instance = v
+	return v
+end
+function ResourceUtil__clinit(): int64
+	if (ResourceUtil__sinit ~= 0) then
+		return 0
+	end
+	ResourceUtil__sinit = 1
+	Object__clinit()
+	ResourceUtil__sv_classLoader = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	ResourceUtil__sv_instance = ResourceUtil__new_0()
+	return 0
+end
+function ResourceUtil__initFields(this: int64): int64
+	ResourceUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResourceUtil__s_getInstance_0(): int64
+	ResourceUtil__clinit()
+	return ResourceUtil__sget_instance()
+end
+function ResourceUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResourceUtil__initFields(this)
+	return 0
+end
+function ResourceUtil__new_0(): int64
+	ResourceUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ResourceUtil local jv_t1: int64 = jsize_ResourceUtil in jnew(jv_t0, jv_t1) end)
+	ResourceUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResourceUtil__m_setLoadingPaths_2__pSS(this: int64, p_path: int64, p_ext: int64): int64
+	local l_path: int64 = p_path
+	local l_ext: int64 = p_ext
+	do local jv_t0: int64 = ResourceUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0()) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setLoadingPaths") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResourceUtil__m_setClassLoader_1__pO(this: int64, p_classLoader: int64): int64
+	local l_classLoader: int64 = p_classLoader
+	do local jv_t2: int64 = ResourceUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Resource Loader: ")) local jv_t1: int64 = jr_classNameOf(l_classLoader) in jm_append_1__hS(jv_t0, jv_t1) end)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setClassLoader") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResourceUtil__sset_classLoader(l_classLoader)
+	return 0
+end
+function ResourceUtil__m_getResourceAsStream_1__pS(this: int64, p_resource: int64): int64
+	local l_resource: int64 = p_resource
+	local l_inputStream: int64 = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputStream == 0) then
+		l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_inputStream == 0) then
+			jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Unable to obtain: ")), l_resource))))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return l_inputStream
+end
+function ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: int64, p_resource: int64, p_startIndex: int64): int64
+	local l_resource: int64 = p_resource
+	local l_startIndex: int64 = p_startIndex
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = jm_indexOf_1__hS(l_resource, jgetf_COLON(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_resourcePath: int64 = jm_substring_1__hI(l_resource, ji((l_index + l_startIndex)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputStream: int64 = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputStream ~= 0) then
+		return l_inputStream
+	end
+	local l_classLoader: int64 = ResourceUtil__sget_classLoader()
+	l_inputStream = jm_getResourceAsStream_1__hS(l_classLoader, l_resourcePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputStream ~= 0) then
+		return l_inputStream
+	end
+	l_inputStream = jm_getResourceAsStream_1__hS(jm_getContextClassLoader_0(Thread__s_currentThread_0()), l_resourcePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputStream ~= 0) then
+		return l_inputStream
+	end
+	return l_inputStream
+end
+function ResourceUtil__m_addResource_2__pSO(this: int64, p_resource: int64, p_value: int64): int64
+	local l_resource: int64 = p_resource
+	local l_value: int64 = p_value
+	return 0
+end
+

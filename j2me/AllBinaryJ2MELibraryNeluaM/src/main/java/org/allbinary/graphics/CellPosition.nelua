@@ -1,0 +1,91 @@
+-- jpackage org.allbinary.graphics
+-- jclass CellPosition extends V
+-- jfield CellPosition id column row
+global CellPosition__sinit: int64 = 0
+function CellPosition__clinit(): int64
+	if (CellPosition__sinit ~= 0) then
+		return 0
+	end
+	CellPosition__sinit = 1
+	V__clinit()
+	return 0
+end
+function CellPosition__initFields(this: int64): int64
+	return 0
+end
+function CellPosition__init_4(this: int64, p_column: int64, p_row: int64, p_columns: int64, p_rows: int64): int64
+	local l_column: int64 = p_column
+	local l_row: int64 = p_row
+	local l_columns: int64 = p_columns
+	local l_rows: int64 = p_rows
+	V__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CellPosition__initFields(this)
+	CellPosition__uset_column(this, l_column)
+	CellPosition__uset_row(this, l_row)
+	CellPosition__uset_id(this, ji(((ji((l_row * l_columns))) + l_column)))
+	return 0
+end
+function CellPosition__new_4(p_column: int64, p_row: int64, p_columns: int64, p_rows: int64): int64
+	CellPosition__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CellPosition local jv_t1: int64 = jsize_CellPosition in jnew(jv_t0, jv_t1) end)
+	CellPosition__init_4(this, p_column, p_row, p_columns, p_rows)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CellPosition__m_getColumn_0(this: int64): int64
+	return CellPosition__uget_column(this)
+end
+function CellPosition__m_getRow_0(this: int64): int64
+	return CellPosition__uget_row(this)
+end
+function CellPosition__m_toString_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getColumn_0(this) local jv_t1: int64 = jm_getRow_0(this) in CellPosition__s_toStringColRow_2__hII(jv_t0, jv_t1) end)
+end
+function CellPosition__s_toStringCellPosition_1__pO(p_basicGeographicMapCellPosition: int64): int64
+	CellPosition__clinit()
+	local l_basicGeographicMapCellPosition: int64 = p_basicGeographicMapCellPosition
+	return (do local jv_t0: int64 = jm_getColumn_0(l_basicGeographicMapCellPosition) local jv_t1: int64 = jm_getRow_0(l_basicGeographicMapCellPosition) in CellPosition__s_toStringColRow_2__hII(jv_t0, jv_t1) end)
+end
+function CellPosition__s_toStringColRow_2__pII(p_i_column: int64, p_i_row: int64): int64
+	CellPosition__clinit()
+	local l_i_column: int64 = p_i_column
+	local l_i_row: int64 = p_i_row
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_PARENTHESIS_OPEN(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_i_column)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_i_row)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_PARENTHESIS_CLOSE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function CellPosition__m_getId_0(this: int64): int64
+	return CellPosition__uget_id(this)
+end
+

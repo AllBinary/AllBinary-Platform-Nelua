@@ -1,0 +1,79 @@
+-- jpackage org.allbinary.graphics
+-- jclass GraphicsStrings extends Object
+-- jfield GraphicsStrings ANIMATION ANGLE MOVEMENT_ANGLE ROTATION OPACITY HTML WIDTH HEIGHT
+global GraphicsStrings__sinit: int64 = 0
+global GraphicsStrings__sv_instance: int64 = 0
+function GraphicsStrings__sget_instance(): int64
+	GraphicsStrings__clinit()
+	return GraphicsStrings__sv_instance
+end
+function GraphicsStrings__sset_instance(v: int64): int64
+	GraphicsStrings__clinit()
+	GraphicsStrings__sv_instance = v
+	return v
+end
+function GraphicsStrings__clinit(): int64
+	if (GraphicsStrings__sinit ~= 0) then
+		return 0
+	end
+	GraphicsStrings__sinit = 1
+	Object__clinit()
+	GraphicsStrings__sv_instance = GraphicsStrings__new_0()
+	return 0
+end
+function GraphicsStrings__initFields(this: int64): int64
+	GraphicsStrings__uset_ANIMATION(this, jr_str("animation"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_ANGLE(this, jr_str("angle"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_MOVEMENT_ANGLE(this, jr_str("movement_angle"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_ROTATION(this, jr_str("rotation"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_OPACITY(this, jr_str("opacity"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_HTML(this, jr_str("HTML"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_WIDTH(this, jr_str("width"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsStrings__uset_HEIGHT(this, jr_str("height"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GraphicsStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GraphicsStrings__initFields(this)
+end
+function GraphicsStrings__new_0(): int64
+	GraphicsStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GraphicsStrings local jv_t1: int64 = jsize_GraphicsStrings in jnew(jv_t0, jv_t1) end)
+	GraphicsStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GraphicsStrings__s_getInstance_0(): int64
+	GraphicsStrings__clinit()
+	return GraphicsStrings__sget_instance()
+end
+

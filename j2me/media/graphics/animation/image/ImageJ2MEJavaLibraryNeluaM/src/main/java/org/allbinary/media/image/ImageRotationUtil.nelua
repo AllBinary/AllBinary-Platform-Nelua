@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageRotationUtil extends Object
+-- jfield ImageRotationUtil anchor
+global ImageRotationUtil__sinit: int64 = 0
+global ImageRotationUtil__sv_instance: int64 = 0
+function ImageRotationUtil__sget_instance(): int64
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sv_instance
+end
+function ImageRotationUtil__sset_instance(v: int64): int64
+	ImageRotationUtil__clinit()
+	ImageRotationUtil__sv_instance = v
+	return v
+end
+function ImageRotationUtil__clinit(): int64
+	if (ImageRotationUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageRotationUtil__sinit = 1
+	Object__clinit()
+	ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+	return 0
+end
+function ImageRotationUtil__initFields(this: int64): int64
+	ImageRotationUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__s_getInstance_0(): int64
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sget_instance()
+end
+function ImageRotationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageRotationUtil__initFields(this)
+	return 0
+end
+function ImageRotationUtil__new_0(): int64
+	ImageRotationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageRotationUtil local jv_t1: int64 = jsize_ImageRotationUtil in jnew(jv_t0, jv_t1) end)
+	ImageRotationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageRotationUtil__m_createRotatedImage_2__pOI(this: int64, p_originalImage: int64, p_rotationInDegrees: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_rotationInDegrees: int64 = p_rotationInDegrees
+	return l_originalImage
+end
+

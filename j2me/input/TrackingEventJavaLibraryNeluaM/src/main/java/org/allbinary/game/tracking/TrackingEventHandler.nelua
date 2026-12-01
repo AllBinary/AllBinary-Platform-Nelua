@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.tracking
+-- jclass TrackingEventHandler extends BasicEventHandler
+global TrackingEventHandler__sinit: int64 = 0
+global TrackingEventHandler__sv_instance: int64 = 0
+function TrackingEventHandler__sget_instance(): int64
+	TrackingEventHandler__clinit()
+	return TrackingEventHandler__sv_instance
+end
+function TrackingEventHandler__sset_instance(v: int64): int64
+	TrackingEventHandler__clinit()
+	TrackingEventHandler__sv_instance = v
+	return v
+end
+function TrackingEventHandler__clinit(): int64
+	if (TrackingEventHandler__sinit ~= 0) then
+		return 0
+	end
+	TrackingEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	TrackingEventHandler__sv_instance = TrackingEventHandler__new_0()
+	return 0
+end
+function TrackingEventHandler__initFields(this: int64): int64
+	return 0
+end
+function TrackingEventHandler__s_getInstance_0(): int64
+	TrackingEventHandler__clinit()
+	return TrackingEventHandler__sget_instance()
+end
+function TrackingEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackingEventHandler__initFields(this)
+	return 0
+end
+function TrackingEventHandler__new_0(): int64
+	TrackingEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TrackingEventHandler local jv_t1: int64 = jsize_TrackingEventHandler in jnew(jv_t0, jv_t1) end)
+	TrackingEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TrackingEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_trackingEventListenerInterface: int64 = l_eventListenerInterface
+	jm_onMovement_1__hO(l_trackingEventListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

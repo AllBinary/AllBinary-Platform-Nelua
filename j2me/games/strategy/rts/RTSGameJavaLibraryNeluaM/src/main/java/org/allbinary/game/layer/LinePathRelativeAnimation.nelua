@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.layer
+-- jclass LinePathRelativeAnimation extends LinePathAnimation
+global LinePathRelativeAnimation__sinit: int64 = 0
+global LinePathRelativeAnimation__sv_instanceC: int64 = 0
+function LinePathRelativeAnimation__sget_instanceC(): int64
+	LinePathRelativeAnimation__clinit()
+	return LinePathRelativeAnimation__sv_instanceC
+end
+function LinePathRelativeAnimation__sset_instanceC(v: int64): int64
+	LinePathRelativeAnimation__clinit()
+	LinePathRelativeAnimation__sv_instanceC = v
+	return v
+end
+function LinePathRelativeAnimation__clinit(): int64
+	if (LinePathRelativeAnimation__sinit ~= 0) then
+		return 0
+	end
+	LinePathRelativeAnimation__sinit = 1
+	LinePathAnimation__clinit()
+	LinePathRelativeAnimation__sv_instanceC = LinePathRelativeAnimation__new_0()
+	return 0
+end
+function LinePathRelativeAnimation__initFields(this: int64): int64
+	return 0
+end
+function LinePathRelativeAnimation__init_0(this: int64): int64
+	LinePathAnimation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LinePathRelativeAnimation__initFields(this)
+end
+function LinePathRelativeAnimation__new_0(): int64
+	LinePathRelativeAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LinePathRelativeAnimation local jv_t1: int64 = jsize_LinePathRelativeAnimation in jnew(jv_t0, jv_t1) end)
+	LinePathRelativeAnimation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LinePathRelativeAnimation__s_getInstance_0(): int64
+	LinePathRelativeAnimation__clinit()
+	return LinePathRelativeAnimation__sget_instanceC()
+end
+function LinePathRelativeAnimation__m_paint_4__pOOOO(this: int64, p_graphics: int64, p_point: int64, p_nextPoint: int64, p_tiledLayer: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_point: int64 = p_point
+	local l_nextPoint: int64 = p_nextPoint
+	local l_tiledLayer: int64 = p_tiledLayer
+	do local jv_t4: int64 = l_graphics local jv_t5: int64 = ji((do local jl_t0: int64 = jm_getX_0(l_nextPoint) in (jl_t0 - jm_getXP_0(l_tiledLayer)) end)) local jv_t6: int64 = ji((do local jl_t1: int64 = jm_getY_0(l_nextPoint) in (jl_t1 - jm_getYP_0(l_tiledLayer)) end)) local jv_t7: int64 = ji((do local jl_t2: int64 = jm_getX_0(l_point) in (jl_t2 - jm_getXP_0(l_tiledLayer)) end)) local jv_t8: int64 = ji((do local jl_t3: int64 = jm_getY_0(l_point) in (jl_t3 - jm_getYP_0(l_tiledLayer)) end)) jm_drawLine_4__hIIII(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

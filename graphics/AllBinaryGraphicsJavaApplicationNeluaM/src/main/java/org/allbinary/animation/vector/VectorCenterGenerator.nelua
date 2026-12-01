@@ -1,0 +1,303 @@
+-- jpackage org.allbinary.animation.vector
+-- jclass VectorCenterGenerator extends Object
+-- jfield VectorCenterGenerator logUtil commonStrings minX minY maxX maxY dx dy width height
+global VectorCenterGenerator__sinit: int64 = 0
+function VectorCenterGenerator__clinit(): int64
+	if (VectorCenterGenerator__sinit ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__sinit = 1
+	Object__clinit()
+	return 0
+end
+function VectorCenterGenerator__initFields(this: int64): int64
+	VectorCenterGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_minX(this, Integer__sget_MAX_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_minY(this, Integer__sget_MAX_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_maxX(this, Integer__sget_MIN_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_maxY(this, Integer__sget_MIN_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_dx(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_dy(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorCenterGenerator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__initFields(this)
+	return 0
+end
+function VectorCenterGenerator__new_0(): int64
+	VectorCenterGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VectorCenterGenerator local jv_t1: int64 = jsize_VectorCenterGenerator in jnew(jv_t0, jv_t1) end)
+	VectorCenterGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VectorCenterGenerator__m_calculate_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_graphicItemArray: int64 = jm_toArray_0(jm_keySet_0(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_graphicItemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N69946: boolean = true
+		while true do
+			if (not jfirst_N69946) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69946 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t0: int64 = jm_getName_0(l_item) in (jl_t0 == LinesGraphicItem__s_getStaticName_0()) end) then
+				jm_getInstance_1__hU(this, jm_getPoints_0(jm_getPointsInterface_0(l_item)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = VectorCenterGenerator__uget_logUtil(this) local jv_t8: int64 = (do local jv_t5: int64 = jr_concat((do local jv_t3: int64 = jr_concat((do local jv_t1: int64 = jr_concat(jr_concat(jr_str("minX: "), jr_strOfLong(VectorCenterGenerator__uget_minX(this))), jr_str(" minY: ")) local jv_t2: int64 = jr_strOfLong(VectorCenterGenerator__uget_minY(this)) in jr_concat(jv_t1, jv_t2) end), jr_str(" maxX: ")) local jv_t4: int64 = jr_strOfLong(VectorCenterGenerator__uget_maxX(this)) in jr_concat(jv_t3, jv_t4) end), jr_str(" maxY: ")) local jv_t6: int64 = jr_strOfLong(VectorCenterGenerator__uget_maxY(this)) in jr_concat(jv_t5, jv_t6) end) local jv_t9: int64 = this local jv_t10: int64 = jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t7, jv_t8, jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setWidth_1__hI(this, ji((do local jl_t11: int64 = VectorCenterGenerator__uget_maxX(this) in (jl_t11 - VectorCenterGenerator__uget_minX(this)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHeight_1__hI(this, ji((do local jl_t12: int64 = VectorCenterGenerator__uget_maxY(this) in (jl_t12 - VectorCenterGenerator__uget_minY(this)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_max: int64 = jm_getWidth_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (VectorCenterGenerator__u_getHeight_0(this) > l_max) then
+		l_max = jm_getHeight_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_middle: int64 = jidiv(l_max, 2)
+	local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_s: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS((do local jv_t19: int64 = (do local jv_t17: int64 = (do local jv_t15: int64 = (do local jv_t13: int64 = StringMaker__new_0() local jv_t14: int64 = jgetf_WIDTH_LABEL(l_commonLabels) in jm_append_1__hS(jv_t13, jv_t14) end) local jv_t16: int64 = VectorCenterGenerator__u_getWidth_0(this) in jm_appendint_1__hI(jv_t15, jv_t16) end) local jv_t18: int64 = jgetf_HEIGHT_LABEL(l_commonLabels) in jm_append_1__hS(jv_t17, jv_t18) end) local jv_t20: int64 = VectorCenterGenerator__u_getHeight_0(this) in jm_appendint_1__hI(jv_t19, jv_t20) end), jr_str(" max: ")), l_max), jr_str(" middle: ")), l_middle))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = VectorCenterGenerator__uget_logUtil(this) local jv_t22: int64 = l_s local jv_t23: int64 = this local jv_t24: int64 = jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t21, jv_t22, jv_t23, jv_t24) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_currentMiddleX: int64 = ji((do local jl_t25: int64 = VectorCenterGenerator__uget_minX(this) in (jl_t25 + jidiv(jm_getWidth_0(this), 2)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_currentMiddleY: int64 = ji((do local jl_t26: int64 = VectorCenterGenerator__uget_minY(this) in (jl_t26 + jidiv(jm_getHeight_0(this), 2)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorCenterGenerator__uset_dx(this, ji((l_middle - l_currentMiddleX)))
+	VectorCenterGenerator__uset_dy(this, ji((l_middle - l_currentMiddleY)))
+	return 0
+end
+function VectorCenterGenerator__m_transform_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	jm_calculate_1__hO(this, l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = VectorCenterGenerator__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str(" dx: ")) local jv_t1: int64 = VectorCenterGenerator__uget_dx(this) in jm_appendint_1__hI(jv_t0, jv_t1) end), jr_str(" dy: ")) local jv_t3: int64 = VectorCenterGenerator__uget_dy(this) in jm_appendint_1__hI(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphicItemArray: int64 = jm_toArray_0(jm_keySet_0(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_graphicItemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N71412: boolean = true
+		while true do
+			if (not jfirst_N71412) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71412 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jm_get_1__hO(l_hashMap, jr_aget(l_graphicItemArray, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_list: int64 = (do local jv_t8: int64 = jm_getPoints_0(jm_getPointsInterface_0(l_item)) local jv_t9: int64 = VectorCenterGenerator__uget_dx(this) local jv_t10: int64 = VectorCenterGenerator__uget_dy(this) in VectorCenterGenerator__s_translate_3__hUII(jv_t8, jv_t9, jv_t10) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_newPoints: int64 = Points__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addPoints_1__hO(l_newPoints, l_list)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setPointsInterface_1__hO(l_item, l_newPoints)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorCenterGenerator__m_getInstance_1__pO(this: int64, p_pointVector: int64): int64
+	local l_pointVector: int64 = p_pointVector
+	while true do
+		local l_size: int64 = jm_size_0(l_pointVector)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N71861: boolean = true
+			while true do
+				if (not jfirst_N71861) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71861 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_point: int64 = jm_get_1__hI(l_pointVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (do local jl_t0: int64 = jm_getX_0(l_point) in (jl_t0 < VectorCenterGenerator__uget_minX(this)) end) then
+					VectorCenterGenerator__uset_minX(this, jm_getX_0(l_point))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (do local jl_t1: int64 = jm_getX_0(l_point) in (jl_t1 > VectorCenterGenerator__uget_maxX(this)) end) then
+					VectorCenterGenerator__uset_maxX(this, jm_getX_0(l_point))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (do local jl_t2: int64 = jm_getY_0(l_point) in (jl_t2 < VectorCenterGenerator__uget_minY(this)) end) then
+					VectorCenterGenerator__uset_minY(this, jm_getY_0(l_point))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (do local jl_t3: int64 = jm_getY_0(l_point) in (jl_t3 > VectorCenterGenerator__uget_maxY(this)) end) then
+					VectorCenterGenerator__uset_maxY(this, jm_getY_0(l_point))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = VectorCenterGenerator__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(VectorCenterGenerator__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_INSTANCE(VectorCenterGenerator__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorCenterGenerator__s_translate_3__pOII(p_list: int64, p_x: int64, p_y: int64): int64
+	VectorCenterGenerator__clinit()
+	local l_list: int64 = p_list
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_graphicsPipe: int64 = BasicGraphicsPipeline__new_1(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_createMatrix_0(l_graphicsPipe)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_translate_2__hII(l_graphicsPipe, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getMatrix_0(l_graphicsPipe)
+end
+function VectorCenterGenerator__m_getWidth_0(this: int64): int64
+	return VectorCenterGenerator__uget_width(this)
+end
+function VectorCenterGenerator__m_setWidth_1__pI(this: int64, p_width: int64): int64
+	local l_width: int64 = p_width
+	VectorCenterGenerator__uset_width(this, l_width)
+	return 0
+end
+function VectorCenterGenerator__m_getHeight_0(this: int64): int64
+	return VectorCenterGenerator__uget_height(this)
+end
+function VectorCenterGenerator__m_setHeight_1__pI(this: int64, p_height: int64): int64
+	local l_height: int64 = p_height
+	VectorCenterGenerator__uset_height(this, l_height)
+	return 0
+end
+

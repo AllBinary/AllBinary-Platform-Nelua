@@ -1,0 +1,138 @@
+-- jpackage org.allbinary.view.event
+-- jclass ViewPositionEventHandler extends BasicEventHandler
+-- jfield ViewPositionEventHandler list
+global ViewPositionEventHandler__sinit: int64 = 0
+global ViewPositionEventHandler__sv_SINGLETON: int64 = 0
+function ViewPositionEventHandler__sget_SINGLETON(): int64
+	ViewPositionEventHandler__clinit()
+	return ViewPositionEventHandler__sv_SINGLETON
+end
+function ViewPositionEventHandler__sset_SINGLETON(v: int64): int64
+	ViewPositionEventHandler__clinit()
+	ViewPositionEventHandler__sv_SINGLETON = v
+	return v
+end
+function ViewPositionEventHandler__clinit(): int64
+	if (ViewPositionEventHandler__sinit ~= 0) then
+		return 0
+	end
+	ViewPositionEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	ViewPositionEventHandler__sv_SINGLETON = ViewPositionEventHandler__new_0()
+	return 0
+end
+function ViewPositionEventHandler__initFields(this: int64): int64
+	ViewPositionEventHandler__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ViewPositionEventHandler__s_getInstance_0(): int64
+	ViewPositionEventHandler__clinit()
+	return ViewPositionEventHandler__sget_SINGLETON()
+end
+function ViewPositionEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ViewPositionEventHandler__initFields(this)
+	return 0
+end
+function ViewPositionEventHandler__new_0(): int64
+	ViewPositionEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ViewPositionEventHandler local jv_t1: int64 = jsize_ViewPositionEventHandler in jnew(jv_t0, jv_t1) end)
+	ViewPositionEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ViewPositionEventHandler__m_addListener_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	if jt(jnot(jm_contains_1__hO(ViewPositionEventHandler__uget_list(this), l_layerInterface))) then
+		jm_add_1__hO(ViewPositionEventHandler__uget_list(this), l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ViewPositionEventHandler__m_removeAllListeners_0(this: int64): int64
+	jm_clear_0(ViewPositionEventHandler__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicEventHandler__m_removeAllListeners_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ViewPositionEventHandler__m_removeListener_1__pO(this: int64, p_eventListenerInterface: int64): int64
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	jm_remove_1__hO(ViewPositionEventHandler__uget_list(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicEventHandler__m_removeListener_1__hO(this, l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ViewPositionEventHandler__m_fireEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	do
+		local l_index: int64 = jm_size_0(ViewPositionEventHandler__uget_list(this))
+		local jfirst_N69686: boolean = true
+		while true do
+			jfirst_N69686 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			while true do
+				local l_layerInterface: int64 = jr_aget(jgetf_objectArray(ViewPositionEventHandler__uget_list(this)), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_onChangeEvent_1__hO(l_layerInterface, l_eventObject)
+				if (jexc ~= 0) then
+					break
+				end
+				break
+			end
+			if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+				local l_e: int64 = jexc
+				jexc = 0
+				do local jv_t0: int64 = ViewPositionEventHandler__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(ViewPositionEventHandler__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicEventHandler__m_fireEvent_1__hO(this, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ViewPositionEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_viewPositionEventListenerInterface: int64 = (l_eventListenerInterface)
+	jm_onChangeEvent_1__hO(l_viewPositionEventListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

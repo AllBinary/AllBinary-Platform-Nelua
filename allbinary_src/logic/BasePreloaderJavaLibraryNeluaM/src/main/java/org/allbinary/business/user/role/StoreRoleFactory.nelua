@@ -1,0 +1,93 @@
+-- jpackage org.allbinary.business.user.role
+-- jclass StoreRoleFactory extends Object
+-- jfield StoreRoleFactory roles subscriberRoles wholesaleRoles
+global StoreRoleFactory__sinit: int64 = 0
+global StoreRoleFactory__sv_instance: int64 = 0
+function StoreRoleFactory__sget_instance(): int64
+	StoreRoleFactory__clinit()
+	return StoreRoleFactory__sv_instance
+end
+function StoreRoleFactory__sset_instance(v: int64): int64
+	StoreRoleFactory__clinit()
+	StoreRoleFactory__sv_instance = v
+	return v
+end
+function StoreRoleFactory__clinit(): int64
+	if (StoreRoleFactory__sinit ~= 0) then
+		return 0
+	end
+	StoreRoleFactory__sinit = 1
+	Object__clinit()
+	StoreRoleFactory__sv_instance = StoreRoleFactory__new_0()
+	return 0
+end
+function StoreRoleFactory__initFields(this: int64): int64
+	StoreRoleFactory__uset_roles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreRoleFactory__uset_subscriberRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreRoleFactory__uset_wholesaleRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreRoleFactory__s_getInstance_0(): int64
+	StoreRoleFactory__clinit()
+	return StoreRoleFactory__sget_instance()
+end
+function StoreRoleFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreRoleFactory__initFields(this)
+	local l_basicUserRoleFactory: int64 = BasicUserRoleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = StoreRoleFactory__uget_roles(this) local jv_t1: int64 = jgetf_CUSTOMER(l_basicUserRoleFactory) jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = StoreRoleFactory__uget_roles(this) local jv_t3: int64 = jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory) jm_add_1__hU(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = StoreRoleFactory__uget_roles(this) local jv_t5: int64 = jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory) jm_add_1__hU(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = StoreRoleFactory__uget_subscriberRoles(this) local jv_t7: int64 = jgetf_SUBSCRIBERCUSTOMER(l_basicUserRoleFactory) jm_add_1__hU(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = StoreRoleFactory__uget_wholesaleRoles(this) local jv_t9: int64 = jgetf_WHOLESALECUSTOMER(l_basicUserRoleFactory) jm_add_1__hU(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreRoleFactory__new_0(): int64
+	StoreRoleFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreRoleFactory local jv_t1: int64 = jsize_StoreRoleFactory in jnew(jv_t0, jv_t1) end)
+	StoreRoleFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreRoleFactory__m_getRoles_0(this: int64): int64
+	return StoreRoleFactory__uget_roles(this)
+end
+function StoreRoleFactory__m_getSubscriberRoles_0(this: int64): int64
+	return StoreRoleFactory__uget_subscriberRoles(this)
+end
+function StoreRoleFactory__m_getWholesaleRoles_0(this: int64): int64
+	return StoreRoleFactory__uget_wholesaleRoles(this)
+end
+

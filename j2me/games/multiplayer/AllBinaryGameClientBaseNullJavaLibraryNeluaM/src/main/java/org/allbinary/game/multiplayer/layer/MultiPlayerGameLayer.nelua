@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.game.multiplayer.layer
+-- jclass MultiPlayerGameLayer extends CollidableDestroyableDamageableLayer implements MultiPlayerGameLayerInterface
+global MultiPlayerGameLayer__sinit: int64 = 0
+function MultiPlayerGameLayer__clinit(): int64
+	if (MultiPlayerGameLayer__sinit ~= 0) then
+		return 0
+	end
+	MultiPlayerGameLayer__sinit = 1
+	CollidableDestroyableDamageableLayer__clinit()
+	return 0
+end
+function MultiPlayerGameLayer__initFields(this: int64): int64
+	return 0
+end
+function MultiPlayerGameLayer__init_5(this: int64, p_remoteInfo: int64, p_groupInterface: int64, p_name: int64, p_layerInfo: int64, p_viewPosition: int64): int64
+	local l_remoteInfo: int64 = p_remoteInfo
+	local l_groupInterface: int64 = p_groupInterface
+	local l_name: int64 = p_name
+	local l_layerInfo: int64 = p_layerInfo
+	local l_viewPosition: int64 = p_viewPosition
+	CollidableDestroyableDamageableLayer__init_4(this, l_groupInterface, l_name, l_layerInfo, l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MultiPlayerGameLayer__initFields(this)
+	return 0
+end
+function MultiPlayerGameLayer__new_5(p_remoteInfo: int64, p_groupInterface: int64, p_name: int64, p_layerInfo: int64, p_viewPosition: int64): int64
+	MultiPlayerGameLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MultiPlayerGameLayer local jv_t1: int64 = jsize_MultiPlayerGameLayer in jnew(jv_t0, jv_t1) end)
+	MultiPlayerGameLayer__init_5(this, p_remoteInfo, p_groupInterface, p_name, p_layerInfo, p_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MultiPlayerGameLayer__m_getMultiplayerBehavior_0(this: int64): int64
+	return MultiplayerBehavior__sget_NULL_MULTIPLAYER_BEHAVIOR()
+end
+function MultiPlayerGameLayer__m_setPingInfo_1__pZ(this: int64, p_show: int64): int64
+	local l_show: int64 = p_show
+	return 0
+end
+function MultiPlayerGameLayer__m_setFiring_1__pI(this: int64, p_firing: int64): int64
+	local l_firing: int64 = p_firing
+	return 0
+end
+function MultiPlayerGameLayer__m_getFiring_0(this: int64): int64
+	return 0
+end
+

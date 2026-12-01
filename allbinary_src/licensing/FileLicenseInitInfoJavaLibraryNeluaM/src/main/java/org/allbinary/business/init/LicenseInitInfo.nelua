@@ -1,0 +1,90 @@
+-- jpackage org.allbinary.business.init
+-- jclass LicenseInitInfo extends Object
+-- jfield LicenseInitInfo id serverVector
+global LicenseInitInfo__sinit: int64 = 0
+function LicenseInitInfo__clinit(): int64
+	if (LicenseInitInfo__sinit ~= 0) then
+		return 0
+	end
+	LicenseInitInfo__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LicenseInitInfo__initFields(this: int64): int64
+	LicenseInitInfo__uset_id(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfo__uset_serverVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfo__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfo__initFields(this)
+	return 0
+end
+function LicenseInitInfo__new_0(): int64
+	LicenseInitInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LicenseInitInfo local jv_t1: int64 = jsize_LicenseInitInfo in jnew(jv_t0, jv_t1) end)
+	LicenseInitInfo__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LicenseInitInfo__m_getLicenseId_0(this: int64): int64
+	return LicenseInitInfo__uget_id(this)
+end
+function LicenseInitInfo__m_getServer_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jr_aget(jgetf_objectArray(LicenseInitInfo__uget_serverVector(this)), l_index)
+end
+function LicenseInitInfo__m_getNumberOfServers_0(this: int64): int64
+	return jm_size_0(LicenseInitInfo__uget_serverVector(this))
+end
+function LicenseInitInfo__m_setLicenseId_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	LicenseInitInfo__uset_id(this, l_value)
+	return 0
+end
+function LicenseInitInfo__m_clearServers_0(this: int64): int64
+	LicenseInitInfo__uset_serverVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfo__m_setServer_2__pSI(this: int64, p_value: int64, p_index: int64): int64
+	local l_value: int64 = p_value
+	local l_index: int64 = p_index
+	jm_addAt_2__hIS(LicenseInitInfo__uget_serverVector(this), l_index, l_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfo__m_addServer_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	jm_add_1__hS(LicenseInitInfo__uget_serverVector(this), l_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfo__m_getServerList_0(this: int64): int64
+	return LicenseInitInfo__uget_serverVector(this)
+end
+function LicenseInitInfo__m_setServerList_1__pO(this: int64, p_servers: int64): int64
+	local l_servers: int64 = p_servers
+	if (do local jl_t0: int64 = DebugFactory__s_getInstance_0() in (jl_t0 == NoDebug__s_getInstance_0()) end) then
+		LicenseInitInfo__uset_serverVector(this, l_servers)
+	end
+	return 0
+end
+

@@ -1,0 +1,111 @@
+-- jpackage org.allbinary.game.rts.technology
+-- jclass UnitTechnologySingletonFactory extends Object
+-- jfield UnitTechnologySingletonFactory damage health reload repair speed
+global UnitTechnologySingletonFactory__sinit: int64 = 0
+global UnitTechnologySingletonFactory__sv_instance: int64 = 0
+function UnitTechnologySingletonFactory__sget_instance(): int64
+	UnitTechnologySingletonFactory__clinit()
+	return UnitTechnologySingletonFactory__sv_instance
+end
+function UnitTechnologySingletonFactory__sset_instance(v: int64): int64
+	UnitTechnologySingletonFactory__clinit()
+	UnitTechnologySingletonFactory__sv_instance = v
+	return v
+end
+function UnitTechnologySingletonFactory__clinit(): int64
+	if (UnitTechnologySingletonFactory__sinit ~= 0) then
+		return 0
+	end
+	UnitTechnologySingletonFactory__sinit = 1
+	Object__clinit()
+	UnitTechnologySingletonFactory__sv_instance = UnitTechnologySingletonFactory__new_0()
+	return 0
+end
+function UnitTechnologySingletonFactory__initFields(this: int64): int64
+	return 0
+end
+function UnitTechnologySingletonFactory__s_getInstance_0(): int64
+	UnitTechnologySingletonFactory__clinit()
+	return UnitTechnologySingletonFactory__sget_instance()
+end
+function UnitTechnologySingletonFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitTechnologySingletonFactory__initFields(this)
+	return 0
+end
+function UnitTechnologySingletonFactory__new_0(): int64
+	UnitTechnologySingletonFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UnitTechnologySingletonFactory local jv_t1: int64 = jsize_UnitTechnologySingletonFactory in jnew(jv_t0, jv_t1) end)
+	UnitTechnologySingletonFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UnitTechnologySingletonFactory__m_init_0(this: int64): int64
+	jm_setDamage_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHealth_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setReload_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRepair_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSpeed_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitTechnologySingletonFactory__m_getDamage_0(this: int64): int64
+	return UnitTechnologySingletonFactory__uget_damage(this)
+end
+function UnitTechnologySingletonFactory__m_setDamage_1__pI(this: int64, p_damage: int64): int64
+	local l_damage: int64 = p_damage
+	UnitTechnologySingletonFactory__uset_damage(this, l_damage)
+	return 0
+end
+function UnitTechnologySingletonFactory__m_getHealth_0(this: int64): int64
+	return UnitTechnologySingletonFactory__uget_health(this)
+end
+function UnitTechnologySingletonFactory__m_setHealth_1__pI(this: int64, p_health: int64): int64
+	local l_health: int64 = p_health
+	UnitTechnologySingletonFactory__uset_health(this, l_health)
+	return 0
+end
+function UnitTechnologySingletonFactory__m_getReload_0(this: int64): int64
+	return UnitTechnologySingletonFactory__uget_reload(this)
+end
+function UnitTechnologySingletonFactory__m_setReload_1__pI(this: int64, p_reload: int64): int64
+	local l_reload: int64 = p_reload
+	UnitTechnologySingletonFactory__uset_reload(this, l_reload)
+	return 0
+end
+function UnitTechnologySingletonFactory__m_getRepair_0(this: int64): int64
+	return UnitTechnologySingletonFactory__uget_repair(this)
+end
+function UnitTechnologySingletonFactory__m_setRepair_1__pI(this: int64, p_repair: int64): int64
+	local l_repair: int64 = p_repair
+	UnitTechnologySingletonFactory__uset_repair(this, l_repair)
+	return 0
+end
+function UnitTechnologySingletonFactory__m_getSpeed_0(this: int64): int64
+	return UnitTechnologySingletonFactory__uget_speed(this)
+end
+function UnitTechnologySingletonFactory__m_setSpeed_1__pI(this: int64, p_speed: int64): int64
+	local l_speed: int64 = p_speed
+	UnitTechnologySingletonFactory__uset_speed(this, l_speed)
+	return 0
+end
+

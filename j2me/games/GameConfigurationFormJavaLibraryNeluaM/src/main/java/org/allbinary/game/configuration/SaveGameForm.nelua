@@ -1,0 +1,108 @@
+-- jpackage org.allbinary.game.configuration
+-- jclass SaveGameForm extends CommandForm
+-- jfield SaveGameForm meUtil
+global SaveGameForm__sinit: int64 = 0
+global SaveGameForm__sv_FORM: int64 = 0
+function SaveGameForm__sget_FORM(): int64
+	SaveGameForm__clinit()
+	return SaveGameForm__sv_FORM
+end
+function SaveGameForm__sset_FORM(v: int64): int64
+	SaveGameForm__clinit()
+	SaveGameForm__sv_FORM = v
+	return v
+end
+function SaveGameForm__clinit(): int64
+	if (SaveGameForm__sinit ~= 0) then
+		return 0
+	end
+	SaveGameForm__sinit = 1
+	CommandForm__clinit()
+	SaveGameForm__sv_FORM = CommandForm__s_getNullCommandForm_0()
+	return 0
+end
+function SaveGameForm__initFields(this: int64): int64
+	SaveGameForm__uset_meUtil(this, MIDPUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SaveGameForm__s_createForm_4__pOSOO(p_commandListener: int64, p_title: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	SaveGameForm__clinit()
+	local l_commandListener: int64 = p_commandListener
+	local l_title: int64 = p_title
+	local l_backgrounBasicColor: int64 = p_backgrounBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	SaveGameForm__sset_FORM(SaveGameForm__new_4(l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SaveGameForm__sget_FORM()
+end
+function SaveGameForm__s_getInstance_0(): int64
+	SaveGameForm__clinit()
+	return SaveGameForm__sget_FORM()
+end
+function SaveGameForm__init_4(this: int64, p_commandListener: int64, p_title: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_commandListener: int64 = p_commandListener
+	local l_title: int64 = p_title
+	local l_backgrounBasicColor: int64 = p_backgrounBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	CommandForm__init_4(this, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SaveGameForm__initFields(this)
+	do local jv_t0: int64 = SaveGameForm__uget_logUtil(this) local jv_t1: int64 = jgetf_START(SaveGameForm__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(SaveGameForm__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_timeString: int64 = jr_strOfLong(jm_currentTimeMillis_0(ABSystemWrapper__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = SaveGameForm__uget_meUtil(this) local jv_t5: int64 = this local jv_t6: int64 = TextField__new_4(jr_str("Name: "), l_timeString, 30, TextField__sget_ANY()) jm_appendItem_2__hOO(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initCommands_1__hO(this, l_commandListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SaveGameForm__new_4(p_commandListener: int64, p_title: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	SaveGameForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SaveGameForm local jv_t1: int64 = jsize_SaveGameForm in jnew(jv_t0, jv_t1) end)
+	SaveGameForm__init_4(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SaveGameForm__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	local l_gameCommandsFactory: int64 = GameCommandsFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_SAVE(l_gameCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

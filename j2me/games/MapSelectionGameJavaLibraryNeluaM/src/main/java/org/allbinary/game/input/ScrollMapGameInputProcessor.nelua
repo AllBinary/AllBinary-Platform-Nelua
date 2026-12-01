@@ -1,0 +1,35 @@
+-- jpackage org.allbinary.game.input
+-- jclass ScrollMapGameInputProcessor extends GameInputProcessor
+-- jfield ScrollMapGameInputProcessor scrollMapPlayerGameInput
+global ScrollMapGameInputProcessor__sinit: int64 = 0
+function ScrollMapGameInputProcessor__clinit(): int64
+	if (ScrollMapGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	ScrollMapGameInputProcessor__sinit = 1
+	GameInputProcessor__clinit()
+	return 0
+end
+function ScrollMapGameInputProcessor__initFields(this: int64): int64
+	return 0
+end
+function ScrollMapGameInputProcessor__init_1(this: int64, p_scrollMapPlayerGameInput: int64): int64
+	local l_scrollMapPlayerGameInput: int64 = p_scrollMapPlayerGameInput
+	GameInputProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapGameInputProcessor__initFields(this)
+	ScrollMapGameInputProcessor__uset_scrollMapPlayerGameInput(this, l_scrollMapPlayerGameInput)
+	return 0
+end
+function ScrollMapGameInputProcessor__new_1(p_scrollMapPlayerGameInput: int64): int64
+	ScrollMapGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScrollMapGameInputProcessor local jv_t1: int64 = jsize_ScrollMapGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	ScrollMapGameInputProcessor__init_1(this, p_scrollMapPlayerGameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

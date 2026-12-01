@@ -1,0 +1,67 @@
+-- jpackage org.allbinary.graphics.opengles.renderer
+-- jclass RendererStrings extends Object
+-- jfield RendererStrings ON_SURFACE_CREATED ON_SURFACE_CHANGED ON_DRAW_FRAME ON_DRAW_FRAME_THREED ON_DRAW_FRAME_2D
+global RendererStrings__sinit: int64 = 0
+global RendererStrings__sv_instance: int64 = 0
+function RendererStrings__sget_instance(): int64
+	RendererStrings__clinit()
+	return RendererStrings__sv_instance
+end
+function RendererStrings__sset_instance(v: int64): int64
+	RendererStrings__clinit()
+	RendererStrings__sv_instance = v
+	return v
+end
+function RendererStrings__clinit(): int64
+	if (RendererStrings__sinit ~= 0) then
+		return 0
+	end
+	RendererStrings__sinit = 1
+	Object__clinit()
+	RendererStrings__sv_instance = RendererStrings__new_0()
+	return 0
+end
+function RendererStrings__initFields(this: int64): int64
+	RendererStrings__uset_ON_SURFACE_CREATED(this, jr_str("onSurfaceCreated"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RendererStrings__uset_ON_SURFACE_CHANGED(this, jr_str("onSurfaceChanged"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RendererStrings__uset_ON_DRAW_FRAME(this, jr_str("onDrawFrame"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RendererStrings__uset_ON_DRAW_FRAME_THREED(this, jr_str("onDrawFrameThreed"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RendererStrings__uset_ON_DRAW_FRAME_2D(this, jr_str("onDrawFrame2d"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RendererStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RendererStrings__initFields(this)
+end
+function RendererStrings__new_0(): int64
+	RendererStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RendererStrings local jv_t1: int64 = jsize_RendererStrings in jnew(jv_t0, jv_t1) end)
+	RendererStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RendererStrings__s_getInstance_0(): int64
+	RendererStrings__clinit()
+	return RendererStrings__sget_instance()
+end
+

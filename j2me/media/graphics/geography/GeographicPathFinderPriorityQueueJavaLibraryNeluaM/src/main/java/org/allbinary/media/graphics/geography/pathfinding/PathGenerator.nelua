@@ -1,0 +1,127 @@
+-- jpackage org.allbinary.media.graphics.geography.pathfinding
+-- jclass PathGenerator extends Object implements PathGeneratorInterface
+global PathGenerator__sinit: int64 = 0
+global PathGenerator__sv_SINGLETON: int64 = 0
+function PathGenerator__sget_SINGLETON(): int64
+	PathGenerator__clinit()
+	return PathGenerator__sv_SINGLETON
+end
+function PathGenerator__sset_SINGLETON(v: int64): int64
+	PathGenerator__clinit()
+	PathGenerator__sv_SINGLETON = v
+	return v
+end
+function PathGenerator__clinit(): int64
+	if (PathGenerator__sinit ~= 0) then
+		return 0
+	end
+	PathGenerator__sinit = 1
+	Object__clinit()
+	PathGenerator__sv_SINGLETON = PathGenerator__new_0()
+	return 0
+end
+function PathGenerator__initFields(this: int64): int64
+	return 0
+end
+function PathGenerator__s_getInstance_0(): int64
+	PathGenerator__clinit()
+	return PathGenerator__sget_SINGLETON()
+end
+function PathGenerator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathGenerator__initFields(this)
+	return 0
+end
+function PathGenerator__new_0(): int64
+	PathGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathGenerator local jv_t1: int64 = jsize_PathGenerator in jnew(jv_t0, jv_t1) end)
+	PathGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PathGenerator__m_init_2__pOI(this: int64, p_geographicMapInterface: int64, p_totalPaths: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_totalPaths: int64 = p_totalPaths
+	return 0
+end
+function PathGenerator__m_getInstanceNoCache_3__pOOI(this: int64, p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_totalPaths: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_totalPaths: int64 = p_totalPaths
+	local l_geographicMapCellPositionBasicArrayList: int64 = jm_create_3__hOOI(this, l_geographicMapInterface, l_pathFindingInfo, l_totalPaths)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_geographicMapCellPositionBasicArrayList
+end
+function PathGenerator__m_createList_4__pOOOI(this: int64, p_geographicMapInterface: int64, p_geographicMapCellHistory: int64, p_pathFindingInfo: int64, p_totalPaths: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_geographicMapCellHistory: int64 = p_geographicMapCellHistory
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_totalPaths: int64 = p_totalPaths
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PathGenerator__m_create_3__pOOI(this: int64, p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_totalPaths: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_totalPaths: int64 = p_totalPaths
+	local l_startPathFindingNodeList: int64 = jm_getStartPathFindingNodeList_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_endPathFindingNodeList: int64 = jm_getEndPathFindingNodeList_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicPathFinderInterface: int64 = jm_getPathFinder_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPositionBasicArrayList: int64 = jm_searchTotalPath_3__hOOI(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_geographicMapCellPositionBasicArrayList
+end
+function PathGenerator__m_createN_4__pOOIO(this: int64, p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_totalPaths: int64, p_multipassState: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_totalPaths: int64 = p_totalPaths
+	local l_multipassState: int64 = p_multipassState
+	local l_startPathFindingNodeList: int64 = jm_getStartPathFindingNodeList_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_endPathFindingNodeList: int64 = jm_getEndPathFindingNodeList_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicPathFinderInterface: int64 = jm_getPathFinder_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPositionBasicArrayList: int64 = jm_searchTotalPathN_4__hOOIO(l_geographicPathFinderInterface, l_startPathFindingNodeList, l_endPathFindingNodeList, l_totalPaths, l_multipassState)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_geographicMapCellPositionBasicArrayList
+end
+function PathGenerator__m_isValid_2__pOO(this: int64, p_pathList: int64, p_geographicMapCellHistory: int64): int64
+	local l_pathList: int64 = p_pathList
+	local l_geographicMapCellHistory: int64 = p_geographicMapCellHistory
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

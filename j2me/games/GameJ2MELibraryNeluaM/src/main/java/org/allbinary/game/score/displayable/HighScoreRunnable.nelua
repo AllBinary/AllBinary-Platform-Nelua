@@ -1,0 +1,106 @@
+-- jpackage org.allbinary.game.score.displayable
+-- jclass HighScoreRunnable extends ARunnable
+-- jfield HighScoreRunnable highScoresCanvas
+global HighScoreRunnable__sinit: int64 = 0
+function HighScoreRunnable__clinit(): int64
+	if (HighScoreRunnable__sinit ~= 0) then
+		return 0
+	end
+	HighScoreRunnable__sinit = 1
+	ARunnable__clinit()
+	return 0
+end
+function HighScoreRunnable__initFields(this: int64): int64
+	return 0
+end
+function HighScoreRunnable__init_1(this: int64, p_highScoresCanvas: int64): int64
+	local l_highScoresCanvas: int64 = p_highScoresCanvas
+	ARunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreRunnable__initFields(this)
+	HighScoreRunnable__uset_highScoresCanvas(this, l_highScoresCanvas)
+	return 0
+end
+function HighScoreRunnable__new_1(p_highScoresCanvas: int64): int64
+	HighScoreRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoreRunnable local jv_t1: int64 = jsize_HighScoreRunnable in jnew(jv_t0, jv_t1) end)
+	HighScoreRunnable__init_1(this, p_highScoresCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoreRunnable__m_run_0(this: int64): int64
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_highScoresCanvas: int64 = HighScoreRunnable__uget_highScoresCanvas(this)
+	while true do
+		local l_isHTML: int64 = J2MEUtil__s_isHTML_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(l_isHTML)) then
+			while jt(jnot(jgetf_hasPainted(l_highScoresCanvas))) do
+			end
+			jsetf_hasPainted(l_highScoresCanvas, 0)
+		end
+		local l_stringMaker: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_systemWrapper: int64 = ABSystemWrapper__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_currentTimeMillis: int64 = jm_currentTimeMillis_0(l_systemWrapper)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, jr_str("HighScoresCanvas - Request repaint to be sure: ")), l_currentTimeMillis)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_onChangeRepaint_1__hO(jgetf_repaintBehavior(l_highScoresCanvas), l_highScoresCanvas)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(l_isHTML)) then
+			while jt(jnot(jgetf_hasPainted(l_highScoresCanvas))) do
+			end
+		end
+		jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jm_toString_0(jm_appendlong_1__hL(jm_append_1__hS(l_stringMaker, jr_str("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")), l_currentTimeMillis)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_executeUpdate_0(l_highScoresCanvas)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = l_logUtil local jv_t9: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t10: int64 = this local jv_t11: int64 = jgetf_RUN(l_commonStrings) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

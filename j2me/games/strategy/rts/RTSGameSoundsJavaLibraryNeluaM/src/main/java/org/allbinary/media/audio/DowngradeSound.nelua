@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.media.audio
+-- jclass DowngradeSound extends CompositeSound
+global DowngradeSound__sinit: int64 = 0
+global DowngradeSound__sv_soundInterface: int64 = 0
+function DowngradeSound__sget_soundInterface(): int64
+	DowngradeSound__clinit()
+	return DowngradeSound__sv_soundInterface
+end
+function DowngradeSound__sset_soundInterface(v: int64): int64
+	DowngradeSound__clinit()
+	DowngradeSound__sv_soundInterface = v
+	return v
+end
+function DowngradeSound__clinit(): int64
+	if (DowngradeSound__sinit ~= 0) then
+		return 0
+	end
+	DowngradeSound__sinit = 1
+	CompositeSound__clinit()
+	DowngradeSound__sv_soundInterface = DowngradeSound__new_0()
+	return 0
+end
+function DowngradeSound__initFields(this: int64): int64
+	return 0
+end
+function DowngradeSound__init_0(this: int64): int64
+	CompositeSound__init_1(this, jr_str("resource:/wav/downgrade.wav"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DowngradeSound__initFields(this)
+	return 0
+end
+function DowngradeSound__new_0(): int64
+	DowngradeSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DowngradeSound local jv_t1: int64 = jsize_DowngradeSound in jnew(jv_t0, jv_t1) end)
+	DowngradeSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DowngradeSound__s_getInstance_0(): int64
+	DowngradeSound__clinit()
+	return DowngradeSound__sget_soundInterface()
+end
+

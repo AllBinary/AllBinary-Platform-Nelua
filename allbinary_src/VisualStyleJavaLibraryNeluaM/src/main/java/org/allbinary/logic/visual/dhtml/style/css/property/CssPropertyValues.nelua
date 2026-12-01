@@ -1,0 +1,241 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.css.property
+-- jclass CssPropertyValues extends Object implements DomNodeInterface
+-- jfield CssPropertyValues logUtil propertyValueVector
+global CssPropertyValues__sinit: int64 = 0
+function CssPropertyValues__clinit(): int64
+	if (CssPropertyValues__sinit ~= 0) then
+		return 0
+	end
+	CssPropertyValues__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CssPropertyValues__initFields(this: int64): int64
+	CssPropertyValues__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssPropertyValues__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssPropertyValues__initFields(this)
+	CssPropertyValues__uset_propertyValueVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssPropertyValues__new_0(): int64
+	CssPropertyValues__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssPropertyValues local jv_t1: int64 = jsize_CssPropertyValues in jnew(jv_t0, jv_t1) end)
+	CssPropertyValues__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CssPropertyValues__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssPropertyValues__initFields(this)
+	local l_indexPropertyValueHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssPropertyValues__uset_propertyValueVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cssPropertyNodeVector: int64 = (do local jv_t0: int64 = jgetf_NAME(CssPropertyValueData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getAllNodes_2__hSU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+		do local jv_t4: int64 = CssPropertyValues__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Number Of Properties: "), jr_strOfLong(jm_size_0(l_cssPropertyNodeVector))) local jv_t6: int64 = this local jv_t7: int64 = jr_str("CssProperties()") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_size: int64 = jm_size_0(l_cssPropertyNodeVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70629: boolean = true
+		while true do
+			if (not jfirst_N70629) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70629 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_cssPropertyValueNode: int64 = jm_get_1__hI(l_cssPropertyNodeVector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_valueNode: int64 = (do local jv_t8: int64 = DomData__sget_VALUE() local jv_t9: int64 = jm_getChildNodes_0(l_cssPropertyValueNode) in DomSearchHelper__s_getNode_2__hSU(jv_t8, jv_t9) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_propertyValue: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_valueNode)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_STYLE(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+				do local jv_t12: int64 = CssPropertyValues__uget_logUtil(this) local jv_t13: int64 = jr_concat(jr_str("Property Value: "), l_propertyValue) local jv_t14: int64 = this local jv_t15: int64 = jr_str("CssProperties()") jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_indexNode: int64 = (do local jv_t16: int64 = DomData__sget_INDEX() local jv_t17: int64 = jm_getChildNodes_0(l_cssPropertyValueNode) in DomSearchHelper__s_getNode_2__hSU(jv_t16, jv_t17) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_indexValue: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_indexNode)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_put_2__hSS(l_indexPropertyValueHashMap, l_indexValue, l_propertyValue)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size2: int64 = jm_size_0(jm_keySet_0(l_indexPropertyValueHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N71238: boolean = true
+		while true do
+			if (not jfirst_N71238) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N71238 = false
+			if (not (l_index_d1 < l_size2)) then
+				break
+			end
+			local l_indexInt: int64 = Integer__new_1(l_index_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_propertyValue_d1: int64 = jm_get_1__hS(l_indexPropertyValueHashMap, jm_toString_0(l_indexInt))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hS(CssPropertyValues__uget_propertyValueVector(this), l_propertyValue_d1)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssPropertyValues__new_1(p_node: int64): int64
+	CssPropertyValues__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssPropertyValues local jv_t1: int64 = jsize_CssPropertyValues in jnew(jv_t0, jv_t1) end)
+	CssPropertyValues__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CssPropertyValues__m_toHashMap_0(this: int64): int64
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cssPropertyValueData: int64 = CssPropertyValueData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(CssPropertyValues__uget_propertyValueVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N71776: boolean = true
+		while true do
+			if (not jfirst_N71776) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71776 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_value: int64 = jm_get_1__hI(CssPropertyValues__uget_propertyValueVector(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_NAME(l_cssPropertyValueData))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_BRACKET_OPEN(l_commonSeps))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_BRACKET_CLOSE(l_commonSeps))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_put_2__hSS(l_hashMap, jm_toString_0(l_stringBuffer), l_value)
+			if (jexc ~= 0) then
+				break
+			end
+			l_index = ji((l_index + 1))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function CssPropertyValues__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_hashMap: int64 = jm_toHashMap_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = CssPropertyValues__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("CssPropertyValues HashMap: "), jm_toString_0(l_hashMap)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("toXmlNode()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return (do local jv_t6: int64 = l_document local jv_t7: int64 = jgetf_VALUES(CssPropertyData__s_getInstance_0()) local jv_t8: int64 = jgetf_NAME(CssPropertyValueData__s_getInstance_0()) local jv_t9: int64 = CssPropertyValues__uget_propertyValueVector(this) in ModDomHelper__s_createNameValueIndexNodes_4__hOUSO(jv_t6, jv_t7, jv_t8, jv_t9) end)
+end
+

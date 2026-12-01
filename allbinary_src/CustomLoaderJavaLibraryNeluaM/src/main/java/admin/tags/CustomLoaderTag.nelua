@@ -1,0 +1,138 @@
+-- jpackage admin.tags
+-- jclass CustomLoaderTag extends CustomTagSupport
+-- jfield CustomLoaderTag logUtil command webappPath propertiesHashMap
+global CustomLoaderTag__sinit: int64 = 0
+function CustomLoaderTag__clinit(): int64
+	if (CustomLoaderTag__sinit ~= 0) then
+		return 0
+	end
+	CustomLoaderTag__sinit = 1
+	CustomTagSupport__clinit()
+	return 0
+end
+function CustomLoaderTag__initFields(this: int64): int64
+	CustomLoaderTag__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomLoaderTag__init_0(this: int64): int64
+	CustomTagSupport__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomLoaderTag__initFields(this)
+	return 0
+end
+function CustomLoaderTag__new_0(): int64
+	CustomLoaderTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomLoaderTag local jv_t1: int64 = jsize_CustomLoaderTag in jnew(jv_t0, jv_t1) end)
+	CustomLoaderTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomLoaderTag__m_setCommand_1__pS(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	CustomLoaderTag__uset_command(this, l_command)
+	return 0
+end
+function CustomLoaderTag__m_setWebappPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	CustomLoaderTag__uset_webappPath(this, l_value)
+	return 0
+end
+function CustomLoaderTag__m_setCustomLoaderWebappPath_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = CustomLoaderHelperFactory__new_0() local jv_t1: int64 = CustomLoaderTag__uget_propertiesHashMap(this) local jv_t2: int64 = CustomLoaderTag__uget_pageContext(this) in jm_getInstance_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_helperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_methodParams: int64 = (do local ja_t3: [1]int64 = {jr_classNameOf(CustomLoaderTag__uget_webappPath(this))} in jr_arrayOfN((@*[0]int64)(&ja_t3), 1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_methodArgs: int64 = (do local ja_t4: [1]int64 = {CustomLoaderTag__uget_webappPath(this)} in jr_arrayOfN((@*[0]int64)(&ja_t4), 1) end)
+		local l_setMethod: int64 = jm_getMethod_2__hSA(l_helperClass, jr_str("setWebappPath"), l_methodParams)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_invoke_2__hOA(l_setMethod, l_anyType, l_methodArgs)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = CustomLoaderTag__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(CustomLoaderTag__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("setCustomLoaderWebappPath()") local jv_t11: int64 = l_e_d1 jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomLoaderTag__m_doStartTag_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = CustomLoaderTag__uget_logUtil(this) local jv_t3: int64 = jgetf_START(CustomLoaderTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_DO_START_TAG(CustomLoaderTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (CustomLoaderTag__uget_command(this) ~= 0) then
+			CustomLoaderTag__uset_propertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((do local jv_t6: int64 = CustomLoaderTag__uget_command(this) local jv_t7: int64 = GLOBALS2__sget_SET() in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+				jm_setCustomLoaderWebappPath_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return CustomLoaderTag__uget_SKIP_BODY(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(CustomLoaderTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return CustomLoaderTag__uget_SKIP_BODY(this)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(CustomLoaderTag__uget_pageContext(this), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return CustomLoaderTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

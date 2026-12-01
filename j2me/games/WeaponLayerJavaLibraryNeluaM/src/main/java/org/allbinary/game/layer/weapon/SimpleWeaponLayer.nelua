@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.game.layer.weapon
+-- jclass SimpleWeaponLayer extends WeaponLayer
+global SimpleWeaponLayer__sinit: int64 = 0
+function SimpleWeaponLayer__clinit(): int64
+	if (SimpleWeaponLayer__sinit ~= 0) then
+		return 0
+	end
+	SimpleWeaponLayer__sinit = 1
+	WeaponLayer__clinit()
+	return 0
+end
+function SimpleWeaponLayer__initFields(this: int64): int64
+	return 0
+end
+function SimpleWeaponLayer__s_createDestroyed_0(): int64
+	SimpleWeaponLayer__clinit()
+	return (do local jv_t2: int64 = (do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_THIRD_EXPLOSION_RESOURCE(ExplosionResources__s_getInstance_0()) in jm_getProcedural_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getInstance_1__hI(NullIndexedAnimationFactory__s_getFactoryInstance_0(), 0) in jm_getInstanceAnimation_1__hU(jv_t2, jv_t3) end)
+end
+function SimpleWeaponLayer__init_8(this: int64, p_name: int64, p_remoteInfo: int64, p_multiPlayerType: int64, p_movement: int64, p_animationInterface: int64, p_destroyedAnimationInterface: int64, p_rectangle: int64, p_viewPosition: int64): int64
+	local l_name: int64 = p_name
+	local l_remoteInfo: int64 = p_remoteInfo
+	local l_multiPlayerType: int64 = p_multiPlayerType
+	local l_movement: int64 = p_movement
+	local l_animationInterface: int64 = p_animationInterface
+	local l_destroyedAnimationInterface: int64 = p_destroyedAnimationInterface
+	local l_rectangle: int64 = p_rectangle
+	local l_viewPosition: int64 = p_viewPosition
+	WeaponLayer__init_8(this, l_name, l_remoteInfo, l_multiPlayerType, l_movement, l_animationInterface, l_destroyedAnimationInterface, l_rectangle, l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SimpleWeaponLayer__initFields(this)
+	jm_setCollidableInferface_1__hO(this, CollidableWeaponBehavior__new_1(1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SimpleWeaponLayer__new_8(p_name: int64, p_remoteInfo: int64, p_multiPlayerType: int64, p_movement: int64, p_animationInterface: int64, p_destroyedAnimationInterface: int64, p_rectangle: int64, p_viewPosition: int64): int64
+	SimpleWeaponLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SimpleWeaponLayer local jv_t1: int64 = jsize_SimpleWeaponLayer in jnew(jv_t0, jv_t1) end)
+	SimpleWeaponLayer__init_8(this, p_name, p_remoteInfo, p_multiPlayerType, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

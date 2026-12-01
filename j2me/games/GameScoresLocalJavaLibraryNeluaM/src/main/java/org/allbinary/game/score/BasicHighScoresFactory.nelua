@@ -1,0 +1,112 @@
+-- jpackage org.allbinary.game.score
+-- jclass BasicHighScoresFactory extends HighScoresBase
+-- jfield BasicHighScoresFactory logUtil abeClientInformation highScoresArray TOP SCORES PERSONAL_HIGH_SCORES FETCH
+global BasicHighScoresFactory__sinit: int64 = 0
+function BasicHighScoresFactory__clinit(): int64
+	if (BasicHighScoresFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__sinit = 1
+	HighScoresBase__clinit()
+	return 0
+end
+function BasicHighScoresFactory__initFields(this: int64): int64
+	BasicHighScoresFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__uset_highScoresArray(this, jr_newArray(1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__uset_TOP(this, jr_str("Top"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__uset_SCORES(this, jr_str("Scores"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__uset_PERSONAL_HIGH_SCORES(this, jr_str("Personal Top Scores"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__uset_FETCH(this, jr_str("fetchHighScores"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicHighScoresFactory__init_2(this: int64, p_abeClientInformation: int64, p_softwareInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_softwareInformation: int64 = p_softwareInformation
+	HighScoresBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresFactory__initFields(this)
+	BasicHighScoresFactory__uset_abeClientInformation(this, l_abeClientInformation)
+	return 0
+end
+function BasicHighScoresFactory__new_2(p_abeClientInformation: int64, p_softwareInformation: int64): int64
+	BasicHighScoresFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicHighScoresFactory local jv_t1: int64 = jsize_BasicHighScoresFactory in jnew(jv_t0, jv_t1) end)
+	BasicHighScoresFactory__init_2(this, p_abeClientInformation, p_softwareInformation)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicHighScoresFactory__m_fetchHighScores_2__pOO(this: int64, p_gameInfo: int64, p_highScoresResultsListener: int64): int64
+	local l_gameInfo: int64 = p_gameInfo
+	local l_highScoresResultsListener: int64 = p_highScoresResultsListener
+	do local jv_t0: int64 = BasicHighScoresFactory__uget_logUtil(this) local jv_t1: int64 = jr_str("Getting Local HighScores") local jv_t2: int64 = this local jv_t3: int64 = BasicHighScoresFactory__uget_FETCH(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_fetchHighScoresPreload_3__hOOZ(this, l_gameInfo, l_highScoresResultsListener, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicHighScoresFactory__m_fetchHighScoresPreload_3__pOOZ(this: int64, p_gameInfo: int64, p_highScoresResultsListener: int64, p_preload: int64): int64
+	local l_gameInfo: int64 = p_gameInfo
+	local l_highScoresResultsListener: int64 = p_highScoresResultsListener
+	local l_preload: int64 = p_preload
+	while true do
+		do local jv_t6: int64 = BasicHighScoresFactory__uget_highScoresArray(this) local jv_t7: int64 = (do local jv_t0: int64 = BasicHighScoresFactory__uget_abeClientInformation(this) local jv_t1: int64 = l_gameInfo local jv_t2: int64 = BasicHighScoresFactory__uget_TOP(this) local jv_t3: int64 = BasicHighScoresFactory__uget_PERSONAL_HIGH_SCORES(this) local jv_t4: int64 = BasicHighScoresFactory__uget_SCORES(this) local jv_t5: int64 = ScoreComparator__new_1(1) in RecordStoreHighScores__s_getInstance_6__hOOSSSO(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end) jr_aset(jv_t6, 0, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setHighScoresArray_1__hA(l_highScoresResultsListener, BasicHighScoresFactory__uget_highScoresArray(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = BasicHighScoresFactory__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(BasicHighScoresFactory__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = BasicHighScoresFactory__uget_FETCH(this) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicHighScoresFactory__m_createHighScoresHelper_0(this: int64): int64
+	return HighScoresHelper2__new_0()
+end
+function BasicHighScoresFactory__s_loaded_1__pI(p_index2: int64): int64
+	BasicHighScoresFactory__clinit()
+	local l_index2: int64 = p_index2
+	if (l_index2 >= 0) then
+		return 1
+	end
+	return 0
+end
+

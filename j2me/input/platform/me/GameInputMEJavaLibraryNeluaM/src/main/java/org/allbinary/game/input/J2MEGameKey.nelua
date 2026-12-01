@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.game.input
+-- jclass J2MEGameKey extends Input
+global J2MEGameKey__sinit: int64 = 0
+function J2MEGameKey__clinit(): int64
+	if (J2MEGameKey__sinit ~= 0) then
+		return 0
+	end
+	J2MEGameKey__sinit = 1
+	Input__clinit()
+	return 0
+end
+function J2MEGameKey__initFields(this: int64): int64
+	return 0
+end
+function J2MEGameKey__init_2(this: int64, p_key: int64, p_keyName: int64): int64
+	local l_key: int64 = p_key
+	local l_keyName: int64 = p_keyName
+	Input__init_2(this, l_key, l_keyName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	J2MEGameKey__initFields(this)
+	local l_id: int64 = jm_getId_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_id >= 0) then
+		local l_inputFactory: int64 = InputFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_2__hIO(l_inputFactory, l_id, this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function J2MEGameKey__new_2(p_key: int64, p_keyName: int64): int64
+	J2MEGameKey__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_J2MEGameKey local jv_t1: int64 = jsize_J2MEGameKey in jnew(jv_t0, jv_t1) end)
+	J2MEGameKey__init_2(this, p_key, p_keyName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function J2MEGameKey__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("J2MEGameKey: ")) local jv_t1: int64 = Input__m_toString_0(this) in jm_append_1__hS(jv_t0, jv_t1) end))
+end
+function J2MEGameKey__s_getString_1__pI(p_keyCode: int64): int64
+	J2MEGameKey__clinit()
+	local l_keyCode: int64 = p_keyCode
+	local l_input: int64 = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_input ~= 0) then
+		return jm_getName_0(l_input)
+	else
+		return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	end
+	return 0
+end
+

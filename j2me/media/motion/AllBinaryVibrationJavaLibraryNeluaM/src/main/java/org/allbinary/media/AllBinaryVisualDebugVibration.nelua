@@ -1,0 +1,90 @@
+-- jpackage org.allbinary.media
+-- jclass AllBinaryVisualDebugVibration extends AllBinaryVibrationME implements UpdateMyFontInterface
+-- jfield AllBinaryVisualDebugVibration displayInfoSingleton timeDelayHelper VIBRATING myFontProcessor anchor width
+global AllBinaryVisualDebugVibration__sinit: int64 = 0
+function AllBinaryVisualDebugVibration__clinit(): int64
+	if (AllBinaryVisualDebugVibration__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__sinit = 1
+	AllBinaryVibrationME__clinit()
+	return 0
+end
+function AllBinaryVisualDebugVibration__initFields(this: int64): int64
+	AllBinaryVisualDebugVibration__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__uset_timeDelayHelper(this, TimeDelayHelper__new_1(Integer__sget_MAX_VALUE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__uset_VIBRATING(this, jr_str("Vibrating"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryVisualDebugVibration__init_0(this: int64): int64
+	AllBinaryVibrationME__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AllBinaryVisualDebugVibration__initFields(this)
+end
+function AllBinaryVisualDebugVibration__new_0(): int64
+	AllBinaryVisualDebugVibration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryVisualDebugVibration local jv_t1: int64 = jsize_AllBinaryVisualDebugVibration in jnew(jv_t0, jv_t1) end)
+	AllBinaryVisualDebugVibration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryVisualDebugVibration__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__uset_width(this, jm_stringWidth_1__hS(l_font, AllBinaryVisualDebugVibration__uget_VIBRATING(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVisualDebugVibration__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryVisualDebugVibration__m_vibrate_3__pIII(this: int64, p_duration: int64, p_type: int64, p_volume: int64): int64
+	local l_duration: int64 = p_duration
+	local l_type: int64 = p_type
+	local l_volume: int64 = p_volume
+	jsetf_delay(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this), l_duration)
+	return 0
+end
+function AllBinaryVisualDebugVibration__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	if jt(jm_isTimeTNT_0(AllBinaryVisualDebugVibration__uget_timeDelayHelper(this))) then
+		do local jv_t0: int64 = AllBinaryVisualDebugVibration__uget_timeDelayHelper(this) local jv_t1: int64 = Integer__sget_MAX_VALUE() jsetf_delay(jv_t0, jv_t1) end
+		jm_process_1__hO(AllBinaryVisualDebugVibration__uget_myFontProcessor(this), l_graphics)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = l_graphics local jv_t4: int64 = AllBinaryVisualDebugVibration__uget_VIBRATING(this) local jv_t5: int64 = ji((do local jl_t2: int64 = jm_getLastHalfWidth_0(AllBinaryVisualDebugVibration__uget_displayInfoSingleton(this)) in (jl_t2 - (jishr(AllBinaryVisualDebugVibration__uget_width(this), 1))) end)) local jv_t6: int64 = AllBinaryVisualDebugVibration__uget_anchor(this) jm_drawString_4__hSIII(jv_t3, jv_t4, jv_t5, 0, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

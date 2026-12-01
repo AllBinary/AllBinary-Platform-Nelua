@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.graphics.opengles.shader
+-- jclass ShaderInitializer extends Object
+-- jfield ShaderInitializer commonStrings
+global ShaderInitializer__sinit: int64 = 0
+global ShaderInitializer__sv_instance: int64 = 0
+function ShaderInitializer__sget_instance(): int64
+	ShaderInitializer__clinit()
+	return ShaderInitializer__sv_instance
+end
+function ShaderInitializer__sset_instance(v: int64): int64
+	ShaderInitializer__clinit()
+	ShaderInitializer__sv_instance = v
+	return v
+end
+function ShaderInitializer__clinit(): int64
+	if (ShaderInitializer__sinit ~= 0) then
+		return 0
+	end
+	ShaderInitializer__sinit = 1
+	Object__clinit()
+	ShaderInitializer__sv_instance = ShaderInitializer__new_0()
+	return 0
+end
+function ShaderInitializer__initFields(this: int64): int64
+	ShaderInitializer__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShaderInitializer__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ShaderInitializer__initFields(this)
+end
+function ShaderInitializer__new_0(): int64
+	ShaderInitializer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ShaderInitializer local jv_t1: int64 = jsize_ShaderInitializer in jnew(jv_t0, jv_t1) end)
+	ShaderInitializer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ShaderInitializer__s_getInstance_0(): int64
+	ShaderInitializer__clinit()
+	return ShaderInitializer__sget_instance()
+end
+function ShaderInitializer__m_init_3__pOAA(this: int64, p_gl: int64, p_shader: int64, p_attributeArray: int64): int64
+	local l_gl: int64 = p_gl
+	local l_shader: int64 = p_shader
+	local l_attributeArray: int64 = p_attributeArray
+	return (-1)
+end
+

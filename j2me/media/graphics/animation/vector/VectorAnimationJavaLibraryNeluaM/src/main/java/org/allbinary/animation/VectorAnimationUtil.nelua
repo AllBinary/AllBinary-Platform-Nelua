@@ -1,0 +1,216 @@
+-- jpackage org.allbinary.animation
+-- jclass VectorAnimationUtil extends Object
+global VectorAnimationUtil__sinit: int64 = 0
+global VectorAnimationUtil__sv_instance: int64 = 0
+function VectorAnimationUtil__sget_instance(): int64
+	VectorAnimationUtil__clinit()
+	return VectorAnimationUtil__sv_instance
+end
+function VectorAnimationUtil__sset_instance(v: int64): int64
+	VectorAnimationUtil__clinit()
+	VectorAnimationUtil__sv_instance = v
+	return v
+end
+function VectorAnimationUtil__clinit(): int64
+	if (VectorAnimationUtil__sinit ~= 0) then
+		return 0
+	end
+	VectorAnimationUtil__sinit = 1
+	Object__clinit()
+	VectorAnimationUtil__sv_instance = VectorAnimationUtil__new_0()
+	return 0
+end
+function VectorAnimationUtil__initFields(this: int64): int64
+	return 0
+end
+function VectorAnimationUtil__s_getInstance_0(): int64
+	VectorAnimationUtil__clinit()
+	return VectorAnimationUtil__sget_instance()
+end
+function VectorAnimationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorAnimationUtil__initFields(this)
+	return 0
+end
+function VectorAnimationUtil__new_0(): int64
+	VectorAnimationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VectorAnimationUtil local jv_t1: int64 = jsize_VectorAnimationUtil in jnew(jv_t0, jv_t1) end)
+	VectorAnimationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI(this: int64, p_vector: int64, p_pointsPerFrame: int64): int64
+	local l_vector: int64 = p_vector
+	local l_pointsPerFrame: int64 = p_pointsPerFrame
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_points: int64 = jr_newArray3(l_size, l_pointsPerFrame, 2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nextBasicArrayList: int64 = 0
+	local l_framePoints: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N66680: boolean = true
+		while true do
+			if (not jfirst_N66680) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66680 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO(this, l_nextBasicArrayList)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_pointIndex: int64 = 0
+				local jfirst_N66784: boolean = true
+				while true do
+					if (not jfirst_N66784) then
+						l_pointIndex = ji((l_pointIndex + 1))
+					end
+					jfirst_N66784 = false
+					if (not (l_pointIndex < jr_alen(l_framePoints))) then
+						break
+					end
+					do local jv_t0: int64 = jr_aget(jr_aget(l_points, l_index), l_pointIndex) local jv_t1: int64 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 0) jr_aset(jv_t0, 0, jv_t1) end
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t2: int64 = jr_aget(jr_aget(l_points, l_index), l_pointIndex) local jv_t3: int64 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 1) jr_aset(jv_t2, 1, jv_t3) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_points
+end
+function VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO(this: int64, p_vector: int64): int64
+	local l_vector: int64 = p_vector
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_points: int64 = jr_newArray3(l_size, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nextBasicArrayList: int64 = 0
+	local l_framePoints: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N67376: boolean = true
+		while true do
+			if (not jfirst_N67376) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67376 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_nextBasicArrayList = jr_aget(jgetf_objectArray(l_vector), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_framePoints = jm_toFrameArrayFromPointBasicArrayList_1__hO(this, l_nextBasicArrayList)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_points, l_index, jr_newArray2(jr_alen(l_framePoints), 2))
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_pointIndex: int64 = 0
+				local jfirst_N67548: boolean = true
+				while true do
+					if (not jfirst_N67548) then
+						l_pointIndex = ji((l_pointIndex + 1))
+					end
+					jfirst_N67548 = false
+					if (not (l_pointIndex < jr_alen(l_framePoints))) then
+						break
+					end
+					do local jv_t0: int64 = jr_aget(jr_aget(l_points, l_index), l_pointIndex) local jv_t1: int64 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 0) jr_aset(jv_t0, 0, jv_t1) end
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t2: int64 = jr_aget(jr_aget(l_points, l_index), l_pointIndex) local jv_t3: int64 = jr_aget(jr_aget(l_framePoints, l_pointIndex), 1) jr_aset(jv_t2, 1, jv_t3) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_points
+end
+function VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_points: int64 = jr_newArray2(jm_size_0(l_list), 2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N68045: boolean = true
+		while true do
+			if (not jfirst_N68045) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68045 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_nextPoint: int64 = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = jr_aget(l_points, l_index) local jv_t1: int64 = jm_getX_0(l_nextPoint) jr_aset(jv_t0, 0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = jr_aget(l_points, l_index) local jv_t3: int64 = jm_getY_0(l_nextPoint) jr_aset(jv_t2, 1, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_points
+end
+

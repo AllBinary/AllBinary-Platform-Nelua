@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.animation.text
+-- jclass TextChangeListener extends Object
+global TextChangeListener__sinit: int64 = 0
+global TextChangeListener__sv_instance: int64 = 0
+function TextChangeListener__sget_instance(): int64
+	TextChangeListener__clinit()
+	return TextChangeListener__sv_instance
+end
+function TextChangeListener__sset_instance(v: int64): int64
+	TextChangeListener__clinit()
+	TextChangeListener__sv_instance = v
+	return v
+end
+function TextChangeListener__clinit(): int64
+	if (TextChangeListener__sinit ~= 0) then
+		return 0
+	end
+	TextChangeListener__sinit = 1
+	Object__clinit()
+	TextChangeListener__sv_instance = TextChangeListener__new_0()
+	return 0
+end
+function TextChangeListener__initFields(this: int64): int64
+	return 0
+end
+function TextChangeListener__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TextChangeListener__initFields(this)
+end
+function TextChangeListener__new_0(): int64
+	TextChangeListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TextChangeListener local jv_t1: int64 = jsize_TextChangeListener in jnew(jv_t0, jv_t1) end)
+	TextChangeListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TextChangeListener__s_getInstance_0(): int64
+	TextChangeListener__clinit()
+	return TextChangeListener__sget_instance()
+end
+function TextChangeListener__m_onMeasure_0(this: int64): int64
+	return 0
+end
+

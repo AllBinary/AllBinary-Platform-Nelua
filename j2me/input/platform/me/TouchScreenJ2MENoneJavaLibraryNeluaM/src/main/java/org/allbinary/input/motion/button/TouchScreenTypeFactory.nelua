@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchScreenTypeFactory extends Object
+global TouchScreenTypeFactory__sinit: int64 = 0
+global TouchScreenTypeFactory__sv_instance: int64 = 0
+function TouchScreenTypeFactory__sget_instance(): int64
+	TouchScreenTypeFactory__clinit()
+	return TouchScreenTypeFactory__sv_instance
+end
+function TouchScreenTypeFactory__sset_instance(v: int64): int64
+	TouchScreenTypeFactory__clinit()
+	TouchScreenTypeFactory__sv_instance = v
+	return v
+end
+function TouchScreenTypeFactory__clinit(): int64
+	if (TouchScreenTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	TouchScreenTypeFactory__sinit = 1
+	Object__clinit()
+	TouchScreenTypeFactory__sv_instance = TouchScreenTypeFactory__new_0()
+	return 0
+end
+function TouchScreenTypeFactory__initFields(this: int64): int64
+	return 0
+end
+function TouchScreenTypeFactory__s_getInstance_0(): int64
+	TouchScreenTypeFactory__clinit()
+	return TouchScreenTypeFactory__sget_instance()
+end
+function TouchScreenTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchScreenTypeFactory__initFields(this)
+	local l_touchScreenFactory: int64 = TouchScreenFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTouch_1__hZ(l_touchScreenFactory, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchScreenTypeFactory__new_0(): int64
+	TouchScreenTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchScreenTypeFactory local jv_t1: int64 = jsize_TouchScreenTypeFactory in jnew(jv_t0, jv_t1) end)
+	TouchScreenTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

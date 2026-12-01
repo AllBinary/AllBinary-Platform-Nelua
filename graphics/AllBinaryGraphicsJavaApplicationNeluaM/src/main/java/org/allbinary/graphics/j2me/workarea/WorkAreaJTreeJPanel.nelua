@@ -1,0 +1,827 @@
+-- jpackage org.allbinary.graphics.j2me.workarea
+-- jclass WorkAreaJTreeJPanel extends JPanel
+-- jfield WorkAreaJTreeJPanel logUtil commonStrings rootTreeNode workAreaJTree highlightedBasicArrayList copyJMenuItem deleteJMenuItem itemJPopupMenu itemJScrollPane1 rotateJMenuItem workAreaPropertiesJPanel
+global WorkAreaJTreeJPanel__sinit: int64 = 0
+function WorkAreaJTreeJPanel__clinit(): int64
+	if (WorkAreaJTreeJPanel__sinit ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function WorkAreaJTreeJPanel__initFields(this: int64): int64
+	WorkAreaJTreeJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__init_1(this: int64, p_workAreaName: int64): int64
+	local l_workAreaName: int64 = p_workAreaName
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_rootTreeNode(this, DefaultMutableTreeNode__new_1(l_workAreaName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAll_0(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateTree_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_highlightedBasicArrayList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__new_1(p_workAreaName: int64): int64
+	WorkAreaJTreeJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel local jv_t1: int64 = jsize_WorkAreaJTreeJPanel in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel__init_1(this, p_workAreaName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel__m_add_1__pO(this: int64, p_treeNode: int64): int64
+	local l_treeNode: int64 = p_treeNode
+	jm_add_1__hO(WorkAreaJTreeJPanel__uget_rootTreeNode(this), l_treeNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_updateTree_0(this: int64): int64
+	WorkAreaJTreeJPanel__uset_workAreaJTree(this, JTree__new_1(WorkAreaJTreeJPanel__uget_rootTreeNode(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WorkAreaJTreeJPanel__uget_workAreaJTree(this) local jv_t1: int64 = WorkAreaJTreeJPanel_1__new_1(this) jm_addMouseListener_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAll_0(WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this) local jv_t3: int64 = WorkAreaJTreeJPanel__uget_workAreaJTree(this) jm_add_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_getNode_1__pA(this: int64, p_treePathArray: int64): int64
+	local l_treePathArray: int64 = p_treePathArray
+	local l_basicArrayList: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_treePathArray ~= 0) then
+		do
+			local l_index: int64 = 0
+			local jfirst_N73773: boolean = true
+			while true do
+				if (not jfirst_N73773) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73773 = false
+				if (not (l_index < jr_alen(l_treePathArray))) then
+					break
+				end
+				jm_add_1__hO(l_basicArrayList, jm_getNode_1__hO(this, jr_aget(l_treePathArray, l_index)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_basicArrayList
+end
+function WorkAreaJTreeJPanel__m_getNode_1__pO(this: int64, p_treePath: int64): int64
+	local l_treePath: int64 = p_treePath
+	if (l_treePath ~= 0) then
+		local l_obj: int64 = jm_getPath_0(l_treePath)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_obj ~= 0) then
+			local l_node: int64 = jr_aget(l_obj, ji((jr_alen(l_obj) - 1)))
+			if (jexc ~= 0) then
+				return 0
+			end
+			return l_node
+		end
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_deselectAll_0(this: int64): int64
+	local l_size: int64 = jm_size_0(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WorkAreaJTreeJPanel__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("size: "), jr_strOfLong(l_size)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("deselectAll") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N74321: boolean = true
+		while true do
+			if (not jfirst_N74321) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74321 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_node: int64 = jm_get_1__hI(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DESELECT(), l_node)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_selectGraphicItem_1__pO(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	jm_add_1__hO(WorkAreaJTreeJPanel__uget_highlightedBasicArrayList(this), l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_SELECT(), l_node)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_removeGraphicItem_1__pO(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DELETE(), l_node)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_removeCanvas_1__pO(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DELETE(), l_node)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_remove_1__pO(this: int64, p_treePath: int64): int64
+	local l_treePath: int64 = p_treePath
+	local l_node: int64 = jm_getNode_1__hO(this, l_treePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_node ~= 0) then
+		if (do local jv_t0: int64 = jclass(jm_getUserObject_0(l_node)) local jv_t1: int64 = jcid_CanvasTreeLabel in jisa(jv_t0, jv_t1) end) then
+			jm_removeCanvas_1__hO(this, l_node)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			jm_removeGraphicItem_1__hO(this, l_node)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	local l_parent: int64 = jm_getParent_0(l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_remove_1__hO(l_parent, l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_copy_0(this: int64): int64
+	local l_treePath: int64 = jm_getSelectionPath_0(WorkAreaJTreeJPanel__uget_workAreaJTree(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_copy_1__hO(this, l_treePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateTree_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_expand_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_repaint_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_copy_1__pO(this: int64, p_treePath: int64): int64
+	local l_treePath: int64 = p_treePath
+	local l_node: int64 = jm_getNode_1__hO(this, l_treePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_node ~= 0) then
+		if (do local jv_t0: int64 = jclass(jm_getUserObject_0(l_node)) local jv_t1: int64 = jcid_CanvasTreeLabel in jisa(jv_t0, jv_t1) end) then
+			MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_DUPLICATE(), l_node)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_2(MyGraphicItemEventService__sget_DUPLICATE(), l_node)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_rotate_2__pOD(this: int64, p_treePath: int64, p_angle: int64): int64
+	local l_treePath: int64 = p_treePath
+	local l_angle: int64 = p_angle
+	local l_node: int64 = jm_getNode_1__hO(this, l_treePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_node ~= 0) then
+		if (do local jv_t0: int64 = jclass(jm_getUserObject_0(l_node)) local jv_t1: int64 = jcid_CanvasTreeLabel in jisa(jv_t0, jv_t1) end) then
+			MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_3(MyCanvasEventService__sget_ROTATE(), l_angle, l_node)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			MyGraphicItemEventService__s_fire_1__hO(MyGraphicItemEvent__new_1(MyGraphicItemEventSource__new_3(MyGraphicItemEventService__sget_ROTATE(), l_angle, l_node)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_getRootTreeNode_0(this: int64): int64
+	return WorkAreaJTreeJPanel__uget_rootTreeNode(this)
+end
+function WorkAreaJTreeJPanel__m_expand_0(this: int64): int64
+	jm_expandRow_1__hI(WorkAreaJTreeJPanel__uget_workAreaJTree(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_expandRow_1__hI(WorkAreaJTreeJPanel__uget_workAreaJTree(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_expand_1__pO(this: int64, p_treePath: int64): int64
+	local l_treePath: int64 = p_treePath
+	jm_expandPath_1__hO(WorkAreaJTreeJPanel__uget_workAreaJTree(this), l_treePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_initComponents_0(this: int64): int64
+	WorkAreaJTreeJPanel__uset_itemJPopupMenu(this, JPopupMenu__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_deleteJMenuItem(this, JMenuItem__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_copyJMenuItem(this, JMenuItem__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_rotateJMenuItem(this, JMenuItem__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_itemJScrollPane1(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__uset_workAreaPropertiesJPanel(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WorkAreaJTreeJPanel__uget_itemJPopupMenu(this) local jv_t1: int64 = WorkAreaJTreeJPanel_2__new_1(this) jm_addPopupMenuListener_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(WorkAreaJTreeJPanel__uget_deleteJMenuItem(this), jr_str("Delete"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = WorkAreaJTreeJPanel__uget_deleteJMenuItem(this) local jv_t3: int64 = WorkAreaJTreeJPanel_3__new_1(this) jm_addMouseListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = WorkAreaJTreeJPanel__uget_itemJPopupMenu(this) local jv_t5: int64 = WorkAreaJTreeJPanel__uget_deleteJMenuItem(this) jm_add_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(WorkAreaJTreeJPanel__uget_copyJMenuItem(this), jr_str("Copy"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = WorkAreaJTreeJPanel__uget_copyJMenuItem(this) local jv_t7: int64 = WorkAreaJTreeJPanel_4__new_1(this) jm_addMouseListener_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = WorkAreaJTreeJPanel__uget_itemJPopupMenu(this) local jv_t9: int64 = WorkAreaJTreeJPanel__uget_copyJMenuItem(this) jm_add_1__hO(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(WorkAreaJTreeJPanel__uget_rotateJMenuItem(this), jr_str("Rotate 45*"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = WorkAreaJTreeJPanel__uget_rotateJMenuItem(this) local jv_t11: int64 = WorkAreaJTreeJPanel_5__new_1(this) jm_addMouseListener_1__hO(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = WorkAreaJTreeJPanel__uget_itemJPopupMenu(this) local jv_t13: int64 = WorkAreaJTreeJPanel__uget_rotateJMenuItem(this) jm_add_1__hO(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__u_setLayout_1__hO(this, GridLayout__new_2(1, 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this) local jv_t15: int64 = WorkAreaJTreeJPanel_6__new_1(this) jm_addMouseListener_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this) local jv_t17: int64 = GridLayout__new_2(1, 0) jm_setLayout_1__hO(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = WorkAreaJTreeJPanel__uget_itemJScrollPane1(this) local jv_t19: int64 = WorkAreaJTreeJPanel__uget_workAreaPropertiesJPanel(this) jm_setViewportView_1__hO(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel__u_add_1__hO(this, WorkAreaJTreeJPanel__uget_itemJScrollPane1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_rotateJMenuItemMousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_treePath: int64 = jm_getSelectionPath_0(WorkAreaJTreeJPanel__uget_workAreaJTree(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_rotate_2__hOI(this, l_treePath, 45)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateTree_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_expand_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_repaint_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = WorkAreaJTreeJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("rotateJMenuItemMousePressed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_workAreaJTreeMousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_selectedTreePathArray: int64 = jm_getSelectionPaths_0(WorkAreaJTreeJPanel__uget_workAreaJTree(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = jm_getNode_1__hA(this, l_selectedTreePathArray)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_size_0(l_list) > 0) then
+			if (do local jl_t1: int64 = (do local jl_t0: int64 = jm_getModifiers_0(l_evt) in (jl_t0 & jgetf_BUTTON3_MASK(l_evt)) end) in (jl_t1 == jgetf_BUTTON3_MASK(l_evt)) end) then
+				do
+					local l_index: int64 = 0
+					local jfirst_N78221: boolean = true
+					while true do
+						if (not jfirst_N78221) then
+							l_index = ji((l_index + 1))
+						end
+						jfirst_N78221 = false
+						if (not (l_index < jr_alen(l_selectedTreePathArray))) then
+							break
+						end
+						local l_defaultMutableTreeNode: int64 = jm_get_1__hI(l_list, l_index)
+						if (jexc ~= 0) then
+							break
+						end
+						if (do local jv_t2: int64 = jclass(jm_getUserObject_0(l_defaultMutableTreeNode)) local jv_t3: int64 = jcid_CanvasTreeLabel in jisa(jv_t2, jv_t3) end) then
+							do local jv_t4: int64 = WorkAreaJTreeJPanel__uget_itemJPopupMenu(this) local jv_t5: int64 = this local jv_t6: int64 = jm_getX_0(l_evt) local jv_t7: int64 = jm_getY_0(l_evt) jm_show_3__hOUU(jv_t4, jv_t5, jv_t6, jv_t7) end
+							if (jexc ~= 0) then
+								break
+							end
+						else
+							do local jv_t8: int64 = WorkAreaJTreeJPanel__uget_itemJPopupMenu(this) local jv_t9: int64 = this local jv_t10: int64 = jm_getX_0(l_evt) local jv_t11: int64 = jm_getY_0(l_evt) jm_show_3__hOUU(jv_t8, jv_t9, jv_t10, jv_t11) end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (do local jl_t13: int64 = (do local jl_t12: int64 = jm_getModifiers_0(l_evt) in (jl_t12 & jgetf_BUTTON1_MASK(l_evt)) end) in (jl_t13 == jgetf_BUTTON1_MASK(l_evt)) end) then
+				jm_deselectAll_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				do
+					local l_index_d1: int64 = 0
+					local jfirst_N78625: boolean = true
+					while true do
+						if (not jfirst_N78625) then
+							l_index_d1 = ji((l_index_d1 + 1))
+						end
+						jfirst_N78625 = false
+						if (not (l_index_d1 < jr_alen(l_selectedTreePathArray))) then
+							break
+						end
+						local l_defaultMutableTreeNode_d1: int64 = jm_get_1__hI(l_list, l_index_d1)
+						if (jexc ~= 0) then
+							break
+						end
+						if (do local jv_t14: int64 = jclass(jm_getUserObject_0(l_defaultMutableTreeNode_d1)) local jv_t15: int64 = jcid_CanvasTreeLabel in jisa(jv_t14, jv_t15) end) then
+							MyCanvasEventService__s_fire_1__hO(MyCanvasEvent__new_1(MyCanvasEventSource__new_2(MyCanvasEventService__sget_SELECT(), l_defaultMutableTreeNode_d1)))
+							if (jexc ~= 0) then
+								break
+							end
+						else
+							jm_selectGraphicItem_1__hO(this, l_defaultMutableTreeNode_d1)
+							if (jexc ~= 0) then
+								break
+							end
+						end
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t16: int64 = WorkAreaJTreeJPanel__uget_logUtil(this) local jv_t17: int64 = jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)) local jv_t18: int64 = this local jv_t19: int64 = jr_str("workAreaJTreeMousePressed") local jv_t20: int64 = l_e jm_put_4__hSOSU(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeInvisible_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function WorkAreaJTreeJPanel__m_itemJPopupMenuPopupMenuWillBecomeVisible_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function WorkAreaJTreeJPanel__m_copyJMenuItemMousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		jm_copy_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = WorkAreaJTreeJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("copyJMenuItemMousePressed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_deleteJMenuItemMousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_selectedTreePathArray: int64 = jm_getSelectionPaths_0(WorkAreaJTreeJPanel__uget_workAreaJTree(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N79462: boolean = true
+			while true do
+				if (not jfirst_N79462) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N79462 = false
+				if (not (l_index < jr_alen(l_selectedTreePathArray))) then
+					break
+				end
+				local l_treePath: int64 = jr_aget(l_selectedTreePathArray, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_remove_1__hO(this, l_treePath)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_updateTree_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_expand_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_repaint_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = WorkAreaJTreeJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(WorkAreaJTreeJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("deleteJMenuItemMousePressed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel__m_workAreaPropertiesJPanelMousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+-- jclass WorkAreaJTreeJPanel_1 extends MouseAdapter
+-- jfield WorkAreaJTreeJPanel_1 jouter
+-- jouter WorkAreaJTreeJPanel_1 WorkAreaJTreeJPanel
+function WorkAreaJTreeJPanel_1__clinit(): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel_1 local jv_t1: int64 = jsize_WorkAreaJTreeJPanel_1 in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel_1__uset_jouter(this, p_jouter)
+	MouseAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel_1__m_mousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_1__u_workAreaJTreeMousePressed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass WorkAreaJTreeJPanel_2 extends PopupMenuListener
+-- jfield WorkAreaJTreeJPanel_2 jouter
+-- jouter WorkAreaJTreeJPanel_2 WorkAreaJTreeJPanel
+function WorkAreaJTreeJPanel_2__clinit(): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel_2 local jv_t1: int64 = jsize_WorkAreaJTreeJPanel_2 in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel_2__uset_jouter(this, p_jouter)
+	PopupMenuListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel_2__m_popupMenuCanceled_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeInvisible_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeInvisible_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WorkAreaJTreeJPanel_2__m_popupMenuWillBecomeVisible_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_2__u_itemJPopupMenuPopupMenuWillBecomeVisible_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass WorkAreaJTreeJPanel_3 extends MouseAdapter
+-- jfield WorkAreaJTreeJPanel_3 jouter
+-- jouter WorkAreaJTreeJPanel_3 WorkAreaJTreeJPanel
+function WorkAreaJTreeJPanel_3__clinit(): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel_3 local jv_t1: int64 = jsize_WorkAreaJTreeJPanel_3 in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel_3__uset_jouter(this, p_jouter)
+	MouseAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel_3__m_mousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_3__u_deleteJMenuItemMousePressed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass WorkAreaJTreeJPanel_4 extends MouseAdapter
+-- jfield WorkAreaJTreeJPanel_4 jouter
+-- jouter WorkAreaJTreeJPanel_4 WorkAreaJTreeJPanel
+function WorkAreaJTreeJPanel_4__clinit(): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel_4 local jv_t1: int64 = jsize_WorkAreaJTreeJPanel_4 in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel_4__uset_jouter(this, p_jouter)
+	MouseAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel_4__m_mousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_4__u_copyJMenuItemMousePressed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass WorkAreaJTreeJPanel_5 extends MouseAdapter
+-- jfield WorkAreaJTreeJPanel_5 jouter
+-- jouter WorkAreaJTreeJPanel_5 WorkAreaJTreeJPanel
+function WorkAreaJTreeJPanel_5__clinit(): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_5__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_5__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel_5 local jv_t1: int64 = jsize_WorkAreaJTreeJPanel_5 in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel_5__uset_jouter(this, p_jouter)
+	MouseAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel_5__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel_5__m_mousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_5__u_rotateJMenuItemMousePressed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass WorkAreaJTreeJPanel_6 extends MouseAdapter
+-- jfield WorkAreaJTreeJPanel_6 jouter
+-- jouter WorkAreaJTreeJPanel_6 WorkAreaJTreeJPanel
+function WorkAreaJTreeJPanel_6__clinit(): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_6__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaJTreeJPanel_6__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaJTreeJPanel_6 local jv_t1: int64 = jsize_WorkAreaJTreeJPanel_6 in jnew(jv_t0, jv_t1) end)
+	WorkAreaJTreeJPanel_6__uset_jouter(this, p_jouter)
+	MouseAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaJTreeJPanel_6__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaJTreeJPanel_6__m_mousePressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	WorkAreaJTreeJPanel_6__u_workAreaPropertiesJPanelMousePressed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

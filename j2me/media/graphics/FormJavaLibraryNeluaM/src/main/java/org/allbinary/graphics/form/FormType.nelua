@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass FormType extends Object
+-- jfield FormType name
+global FormType__sinit: int64 = 0
+function FormType__clinit(): int64
+	if (FormType__sinit ~= 0) then
+		return 0
+	end
+	FormType__sinit = 1
+	Object__clinit()
+	return 0
+end
+function FormType__initFields(this: int64): int64
+	return 0
+end
+function FormType__init_1(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FormType__initFields(this)
+	FormType__uset_name(this, l_name)
+	return 0
+end
+function FormType__new_1(p_name: int64): int64
+	FormType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FormType local jv_t1: int64 = jsize_FormType in jnew(jv_t0, jv_t1) end)
+	FormType__init_1(this, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FormType__m_toString_0(this: int64): int64
+	return FormType__uget_name(this)
+end
+

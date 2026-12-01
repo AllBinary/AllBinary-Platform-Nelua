@@ -1,0 +1,116 @@
+-- jpackage org.allbinary.game.layer
+-- jclass TiledLayerUtil extends Object
+global TiledLayerUtil__sinit: int64 = 0
+global TiledLayerUtil__sv_instance: int64 = 0
+function TiledLayerUtil__sget_instance(): int64
+	TiledLayerUtil__clinit()
+	return TiledLayerUtil__sv_instance
+end
+function TiledLayerUtil__sset_instance(v: int64): int64
+	TiledLayerUtil__clinit()
+	TiledLayerUtil__sv_instance = v
+	return v
+end
+function TiledLayerUtil__clinit(): int64
+	if (TiledLayerUtil__sinit ~= 0) then
+		return 0
+	end
+	TiledLayerUtil__sinit = 1
+	Object__clinit()
+	TiledLayerUtil__sv_instance = TiledLayerUtil__new_0()
+	return 0
+end
+function TiledLayerUtil__initFields(this: int64): int64
+	return 0
+end
+function TiledLayerUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TiledLayerUtil__initFields(this)
+end
+function TiledLayerUtil__new_0(): int64
+	TiledLayerUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TiledLayerUtil local jv_t1: int64 = jsize_TiledLayerUtil in jnew(jv_t0, jv_t1) end)
+	TiledLayerUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TiledLayerUtil__s_getInstance_0(): int64
+	TiledLayerUtil__clinit()
+	return TiledLayerUtil__sget_instance()
+end
+function TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII(this: int64, p_terrainTiledLayer: int64, p_x: int64, p_width: int64, p_mapBorderBufferWidth: int64): int64
+	local l_terrainTiledLayer: int64 = p_terrainTiledLayer
+	local l_x: int64 = p_x
+	local l_width: int64 = p_width
+	local l_mapBorderBufferWidth: int64 = p_mapBorderBufferWidth
+	local l_newX: int64 = l_x
+	local l_maxRight: int64 = ji((ji((jm_getWidth_0(l_terrainTiledLayer) - l_width)) - l_mapBorderBufferWidth))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (ji((l_x + l_width)) > l_maxRight) then
+		l_newX = l_maxRight
+	end
+	if (l_x < l_mapBorderBufferWidth) then
+		l_newX = l_mapBorderBufferWidth
+	end
+	return l_newX
+end
+function TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII(this: int64, p_terrainTiledLayer: int64, p_y: int64, p_height: int64, p_mapBorderBufferHeight: int64): int64
+	local l_terrainTiledLayer: int64 = p_terrainTiledLayer
+	local l_y: int64 = p_y
+	local l_height: int64 = p_height
+	local l_mapBorderBufferHeight: int64 = p_mapBorderBufferHeight
+	local l_newY: int64 = l_y
+	local l_maxBottom: int64 = ji((ji((jm_getHeight_0(l_terrainTiledLayer) - l_height)) - l_mapBorderBufferHeight))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (ji((l_y + l_height)) > l_maxBottom) then
+		l_newY = l_maxBottom
+	end
+	if (l_y < l_mapBorderBufferHeight) then
+		l_newY = l_mapBorderBufferHeight
+	end
+	return l_newY
+end
+function TiledLayerUtil__m_keepOnMapX_3__pOII(this: int64, p_terrainTiledLayer: int64, p_x: int64, p_width: int64): int64
+	local l_terrainTiledLayer: int64 = p_terrainTiledLayer
+	local l_x: int64 = p_x
+	local l_width: int64 = p_width
+	local l_newX: int64 = l_x
+	local l_maxRight: int64 = ji((jm_getWidth_0(l_terrainTiledLayer) - l_width))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_x >= l_maxRight) then
+		l_newX = l_maxRight
+	end
+	if (l_x < 0) then
+		l_newX = 0
+	end
+	return l_newX
+end
+function TiledLayerUtil__m_keepOnMapY_3__pOII(this: int64, p_terrainTiledLayer: int64, p_y: int64, p_height: int64): int64
+	local l_terrainTiledLayer: int64 = p_terrainTiledLayer
+	local l_y: int64 = p_y
+	local l_height: int64 = p_height
+	local l_newY: int64 = l_y
+	local l_maxBottom: int64 = ji((jm_getHeight_0(l_terrainTiledLayer) - l_height))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_y >= l_maxBottom) then
+		l_newY = l_maxBottom
+	end
+	if (l_y < 0) then
+		l_newY = 0
+	end
+	return l_newY
+end
+

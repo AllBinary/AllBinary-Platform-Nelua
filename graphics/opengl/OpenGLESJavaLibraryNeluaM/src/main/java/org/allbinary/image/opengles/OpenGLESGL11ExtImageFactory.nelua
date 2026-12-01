@@ -1,0 +1,37 @@
+-- jpackage org.allbinary.image.opengles
+-- jclass OpenGLESGL11ExtImageFactory extends OpenGLImageFactory
+global OpenGLESGL11ExtImageFactory__sinit: int64 = 0
+function OpenGLESGL11ExtImageFactory__clinit(): int64
+	if (OpenGLESGL11ExtImageFactory__sinit ~= 0) then
+		return 0
+	end
+	OpenGLESGL11ExtImageFactory__sinit = 1
+	OpenGLImageFactory__clinit()
+	return 0
+end
+function OpenGLESGL11ExtImageFactory__initFields(this: int64): int64
+	return 0
+end
+function OpenGLESGL11ExtImageFactory__init_0(this: int64): int64
+	OpenGLImageFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return OpenGLESGL11ExtImageFactory__initFields(this)
+end
+function OpenGLESGL11ExtImageFactory__new_0(): int64
+	OpenGLESGL11ExtImageFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLESGL11ExtImageFactory local jv_t1: int64 = jsize_OpenGLESGL11ExtImageFactory in jnew(jv_t0, jv_t1) end)
+	OpenGLESGL11ExtImageFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OpenGLESGL11ExtImageFactory__m_getInstance_3__pOOO(this: int64, p_image: int64, p_bitmapFactory: int64, p_textureFactory: int64): int64
+	local l_image: int64 = p_image
+	local l_bitmapFactory: int64 = p_bitmapFactory
+	local l_textureFactory: int64 = p_textureFactory
+	return OpenGLESGL11ExtImage__new_3(l_image, l_bitmapFactory, l_textureFactory)
+end
+

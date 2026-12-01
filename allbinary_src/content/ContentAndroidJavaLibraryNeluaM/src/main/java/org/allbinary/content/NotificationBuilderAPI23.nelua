@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.content
+-- jclass NotificationBuilderAPI23 extends NotificationBuilder
+global NotificationBuilderAPI23__sinit: int64 = 0
+function NotificationBuilderAPI23__clinit(): int64
+	if (NotificationBuilderAPI23__sinit ~= 0) then
+		return 0
+	end
+	NotificationBuilderAPI23__sinit = 1
+	NotificationBuilder__clinit()
+	return 0
+end
+function NotificationBuilderAPI23__initFields(this: int64): int64
+	return 0
+end
+function NotificationBuilderAPI23__init_0(this: int64): int64
+	NotificationBuilder__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NotificationBuilderAPI23__initFields(this)
+end
+function NotificationBuilderAPI23__new_0(): int64
+	NotificationBuilderAPI23__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NotificationBuilderAPI23 local jv_t1: int64 = jsize_NotificationBuilderAPI23 in jnew(jv_t0, jv_t1) end)
+	NotificationBuilderAPI23__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NotificationBuilderAPI23__m_build_5__pOOSOO(this: int64, p_context: int64, p_command: int64, p_message: int64, p_integer: int64, p_pendingIntent: int64): int64
+	local l_context: int64 = p_context
+	local l_command: int64 = p_command
+	local l_message: int64 = p_message
+	local l_integer: int64 = p_integer
+	local l_pendingIntent: int64 = p_pendingIntent
+	local l_notification: int64 = jm_build_0(jm_setContentIntent_1__hO(jm_setContentText_1__hS((do local jv_t4: int64 = (do local jv_t2: int64 = jm_setTicker_1__hS((do local jv_t0: int64 = Builder__new_1(l_context) local jv_t1: int64 = jm_intValue_0(l_integer) in jm_setSmallIcon_1__hI(jv_t0, jv_t1) end), l_message) local jv_t3: int64 = System__s_currentTimeMillis_0() in jm_setWhen_1__hL(jv_t2, jv_t3) end) local jv_t5: int64 = jm_getLabel_0(l_command) in jm_setContentTitle_1__hS(jv_t4, jv_t5) end), l_message), l_pendingIntent))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_notification
+end
+

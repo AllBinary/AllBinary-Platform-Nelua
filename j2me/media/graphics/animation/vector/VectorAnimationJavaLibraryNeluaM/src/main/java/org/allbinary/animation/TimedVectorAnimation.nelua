@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.animation
+-- jclass TimedVectorAnimation extends VectorAnimation
+-- jfield TimedVectorAnimation timeElapsedHelper
+global TimedVectorAnimation__sinit: int64 = 0
+function TimedVectorAnimation__clinit(): int64
+	if (TimedVectorAnimation__sinit ~= 0) then
+		return 0
+	end
+	TimedVectorAnimation__sinit = 1
+	VectorAnimation__clinit()
+	return 0
+end
+function TimedVectorAnimation__initFields(this: int64): int64
+	TimedVectorAnimation__uset_timeElapsedHelper(this, TimeDelayHelper__new_1(200))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TimedVectorAnimation__init_3(this: int64, p_currentPoints: int64, p_basicColor: int64, p_animationBehavior: int64): int64
+	local l_currentPoints: int64 = p_currentPoints
+	local l_basicColor: int64 = p_basicColor
+	local l_animationBehavior: int64 = p_animationBehavior
+	VectorAnimation__init_3(this, l_currentPoints, l_basicColor, l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TimedVectorAnimation__initFields(this)
+	return 0
+end
+function TimedVectorAnimation__new_3(p_currentPoints: int64, p_basicColor: int64, p_animationBehavior: int64): int64
+	TimedVectorAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TimedVectorAnimation local jv_t1: int64 = jsize_TimedVectorAnimation in jnew(jv_t0, jv_t1) end)
+	TimedVectorAnimation__init_3(this, p_currentPoints, p_basicColor, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TimedVectorAnimation__m_nextFrame_0(this: int64): int64
+	if jt((do local jv_t0: int64 = TimedVectorAnimation__uget_timeElapsedHelper(this) local jv_t1: int64 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+		VectorAnimation__m_nextFrame_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

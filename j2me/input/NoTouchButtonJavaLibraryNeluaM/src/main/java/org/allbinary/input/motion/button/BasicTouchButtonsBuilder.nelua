@@ -1,0 +1,77 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass BasicTouchButtonsBuilder extends BaseTouchInput
+-- jfield BasicTouchButtonsBuilder logUtil
+global BasicTouchButtonsBuilder__sinit: int64 = 0
+global BasicTouchButtonsBuilder__sv_SINGLETON: int64 = 0
+function BasicTouchButtonsBuilder__sget_SINGLETON(): int64
+	BasicTouchButtonsBuilder__clinit()
+	return BasicTouchButtonsBuilder__sv_SINGLETON
+end
+function BasicTouchButtonsBuilder__sset_SINGLETON(v: int64): int64
+	BasicTouchButtonsBuilder__clinit()
+	BasicTouchButtonsBuilder__sv_SINGLETON = v
+	return v
+end
+function BasicTouchButtonsBuilder__clinit(): int64
+	if (BasicTouchButtonsBuilder__sinit ~= 0) then
+		return 0
+	end
+	BasicTouchButtonsBuilder__sinit = 1
+	BaseTouchInput__clinit()
+	BasicTouchButtonsBuilder__sv_SINGLETON = BasicTouchButtonsBuilder__new_0()
+	return 0
+end
+function BasicTouchButtonsBuilder__initFields(this: int64): int64
+	BasicTouchButtonsBuilder__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchButtonsBuilder__init_0(this: int64): int64
+	BaseTouchInput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicTouchButtonsBuilder__initFields(this)
+end
+function BasicTouchButtonsBuilder__new_0(): int64
+	BasicTouchButtonsBuilder__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTouchButtonsBuilder local jv_t1: int64 = jsize_BasicTouchButtonsBuilder in jnew(jv_t0, jv_t1) end)
+	BasicTouchButtonsBuilder__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTouchButtonsBuilder__s_getInstance_0(): int64
+	BasicTouchButtonsBuilder__clinit()
+	return BasicTouchButtonsBuilder__sget_SINGLETON()
+end
+function BasicTouchButtonsBuilder__m_getList_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = BasicTouchButtonsBuilder__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		return l_list
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = BasicTouchButtonsBuilder__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,230 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass BasicTouchInputFactory extends Object
+-- jfield BasicTouchInputFactory logUtil SPECIAL_BUTTON_SEVEN_TESTING_ONLY SPECIAL_BUTTON_EIGHT_TESTING_ONLY SPECIAL_BUTTON_SIX SPECIAL_BUTTON_FIVE SPECIAL_BUTTON_FOUR SPECIAL_BUTTON_THREE SPECIAL_BUTTON_TWO SPECIAL_BUTTON_ONE UP LEFT RIGHT DOWN NONE initialized list
+global BasicTouchInputFactory__sinit: int64 = 0
+global BasicTouchInputFactory__sv_instance: int64 = 0
+function BasicTouchInputFactory__sget_instance(): int64
+	BasicTouchInputFactory__clinit()
+	return BasicTouchInputFactory__sv_instance
+end
+function BasicTouchInputFactory__sset_instance(v: int64): int64
+	BasicTouchInputFactory__clinit()
+	BasicTouchInputFactory__sv_instance = v
+	return v
+end
+function BasicTouchInputFactory__clinit(): int64
+	if (BasicTouchInputFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__sinit = 1
+	Object__clinit()
+	BasicTouchInputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function BasicTouchInputFactory__initFields(this: int64): int64
+	BasicTouchInputFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_initialized(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchInputFactory__s_getInstance_0(): int64
+	BasicTouchInputFactory__clinit()
+	if (do local jl_t0: int64 = BasicTouchInputFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		BasicTouchInputFactory__sset_instance(BasicTouchInputFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return BasicTouchInputFactory__sget_instance()
+end
+function BasicTouchInputFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__initFields(this)
+	local l_MAX: int64 = jgetf_MAX(InputFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_SEVEN_TESTING_ONLY(this, TouchButtonInput__new_2(ji((l_MAX - 41)), jr_str("Button 7 - Testing Only May Cross Over Key Values")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_EIGHT_TESTING_ONLY(this, TouchButtonInput__new_2(ji((l_MAX - 42)), jr_str("Button 8 - Testing Only May Cross Over Key Values")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_SIX(this, TouchButtonInput__new_2(ji((l_MAX - 30)), jr_str("Button 6")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_FIVE(this, TouchButtonInput__new_2(ji((l_MAX - 31)), jr_str("Button 5")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_FOUR(this, TouchButtonInput__new_2(ji((l_MAX - 32)), jr_str("Button 4")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_THREE(this, TouchButtonInput__new_2(ji((l_MAX - 33)), jr_str("Button 3")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_TWO(this, TouchButtonInput__new_2(ji((l_MAX - 34)), jr_str("Button 2")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_SPECIAL_BUTTON_ONE(this, TouchButtonInput__new_2(ji((l_MAX - 35)), jr_str("Button 1")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_UP(this, TouchButtonInput__new_2(ji((l_MAX - 36)), jr_str("Up Button")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_LEFT(this, TouchButtonInput__new_2(ji((l_MAX - 37)), jr_str("Left Button")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_RIGHT(this, TouchButtonInput__new_2(ji((l_MAX - 38)), jr_str("Right Button")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_DOWN(this, TouchButtonInput__new_2(ji((l_MAX - 39)), jr_str("Down Button")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchInputFactory__uset_NONE(this, TouchButtonInput__new_2(ji((l_MAX - 40)), jr_str("No Button")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchInputFactory__new_0(): int64
+	BasicTouchInputFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTouchInputFactory local jv_t1: int64 = jsize_BasicTouchInputFactory in jnew(jv_t0, jv_t1) end)
+	BasicTouchInputFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTouchInputFactory__m_init_1__pO(this: int64, p_inputToGameKeyMapping: int64): int64
+	local l_inputToGameKeyMapping: int64 = p_inputToGameKeyMapping
+	if jt(jnot(BasicTouchInputFactory__uget_initialized(this))) then
+		BasicTouchInputFactory__uset_initialized(this, 1)
+		do local jv_t0: int64 = BasicTouchInputFactory__uget_list(this) local jv_t1: int64 = BasicTouchInputFactory__uget_UP(this) jm_add_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = BasicTouchInputFactory__uget_list(this) local jv_t3: int64 = BasicTouchInputFactory__uget_LEFT(this) jm_add_1__hO(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = BasicTouchInputFactory__uget_list(this) local jv_t5: int64 = BasicTouchInputFactory__uget_RIGHT(this) jm_add_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = BasicTouchInputFactory__uget_list(this) local jv_t7: int64 = BasicTouchInputFactory__uget_DOWN(this) jm_add_1__hO(jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t8: int64 = BasicTouchInputFactory__uget_list(this) local jv_t9: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_TWO(this) jm_add_1__hO(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t10: int64 = BasicTouchInputFactory__uget_list(this) local jv_t11: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_FOUR(this) jm_add_1__hO(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t12: int64 = BasicTouchInputFactory__uget_list(this) local jv_t13: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_THREE(this) jm_add_1__hO(jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t14: int64 = BasicTouchInputFactory__uget_list(this) local jv_t15: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_ONE(this) jm_add_1__hO(jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t16: int64 = BasicTouchInputFactory__uget_list(this) local jv_t17: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_FIVE(this) jm_add_1__hO(jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t18: int64 = BasicTouchInputFactory__uget_list(this) local jv_t19: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_SIX(this) jm_add_1__hO(jv_t18, jv_t19) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t20: int64 = BasicTouchInputFactory__uget_list(this) local jv_t21: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_SIX(this) jm_add_1__hO(jv_t20, jv_t21) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t22: int64 = BasicTouchInputFactory__uget_list(this) local jv_t23: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_SEVEN_TESTING_ONLY(this) jm_add_1__hO(jv_t22, jv_t23) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t24: int64 = BasicTouchInputFactory__uget_list(this) local jv_t25: int64 = BasicTouchInputFactory__uget_SPECIAL_BUTTON_EIGHT_TESTING_ONLY(this) jm_add_1__hO(jv_t24, jv_t25) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateAllFromList_2__hOO(this, BasicTouchInputFactory__uget_list(this), l_inputToGameKeyMapping)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BasicTouchInputFactory__m_updateAll_1__pO(this: int64, p_inputToGameKeyMapping: int64): int64
+	local l_inputToGameKeyMapping: int64 = p_inputToGameKeyMapping
+	jm_updateAllFromList_2__hOO(this, BasicTouchInputFactory__uget_list(this), l_inputToGameKeyMapping)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchInputFactory__m_updateAllFromList_2__pOO(this: int64, p_list: int64, p_inputToGameKeyMapping: int64): int64
+	local l_list: int64 = p_list
+	local l_inputToGameKeyMapping: int64 = p_inputToGameKeyMapping
+	do local jv_t4: int64 = BasicTouchInputFactory__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_LABEL(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_size_0(l_list) in jm_appendint_1__hI(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("updateAll") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchButtonInput: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(l_list) - 1))
+		local jfirst_N71622: boolean = true
+		while true do
+			if (not jfirst_N71622) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N71622 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_touchButtonInput = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_update_1__hO(l_touchButtonInput, l_inputToGameKeyMapping)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchInputFactory__m_getList_0(this: int64): int64
+	return BasicTouchInputFactory__uget_list(this)
+end
+

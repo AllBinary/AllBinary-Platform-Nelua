@@ -1,0 +1,456 @@
+-- jpackage org.allbinary.input.automation.module.osgi
+-- jclass InputAutomationNewBundleRunnable extends Object implements RunnableInterface
+-- jfield InputAutomationNewBundleRunnable logUtil commonStrings inputAutomationBundleActivator running fileBasicArrayList
+global InputAutomationNewBundleRunnable__sinit: int64 = 0
+global InputAutomationNewBundleRunnable__sv_FILE: int64 = 0
+function InputAutomationNewBundleRunnable__sget_FILE(): int64
+	InputAutomationNewBundleRunnable__clinit()
+	return InputAutomationNewBundleRunnable__sv_FILE
+end
+function InputAutomationNewBundleRunnable__sset_FILE(v: int64): int64
+	InputAutomationNewBundleRunnable__clinit()
+	InputAutomationNewBundleRunnable__sv_FILE = v
+	return v
+end
+global InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP: int64 = 0
+function InputAutomationNewBundleRunnable__sget_JAR_DIR_PROP(): int64
+	InputAutomationNewBundleRunnable__clinit()
+	return InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP
+end
+function InputAutomationNewBundleRunnable__sset_JAR_DIR_PROP(v: int64): int64
+	InputAutomationNewBundleRunnable__clinit()
+	InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP = v
+	return v
+end
+global InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH: int64 = 0
+function InputAutomationNewBundleRunnable__sget_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH(): int64
+	InputAutomationNewBundleRunnable__clinit()
+	return InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH
+end
+function InputAutomationNewBundleRunnable__sset_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH(v: int64): int64
+	InputAutomationNewBundleRunnable__clinit()
+	InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH = v
+	return v
+end
+global InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL: int64 = 0
+function InputAutomationNewBundleRunnable__sget_MODULES_START_LEVEL(): int64
+	InputAutomationNewBundleRunnable__clinit()
+	return InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL
+end
+function InputAutomationNewBundleRunnable__sset_MODULES_START_LEVEL(v: int64): int64
+	InputAutomationNewBundleRunnable__clinit()
+	InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL = v
+	return v
+end
+function InputAutomationNewBundleRunnable__clinit(): int64
+	if (InputAutomationNewBundleRunnable__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationNewBundleRunnable__sinit = 1
+	Object__clinit()
+	InputAutomationNewBundleRunnable__sv_FILE = jr_str("file:")
+	InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP = jr_str("org.knopflerfish.gosg.jars")
+	InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH = jr_str("ia/auto")
+	InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL = 8
+	return 0
+end
+function InputAutomationNewBundleRunnable__initFields(this: int64): int64
+	InputAutomationNewBundleRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationNewBundleRunnable__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationNewBundleRunnable__init_1(this: int64, p_inputAutomationBundleActivator: int64): int64
+	local l_inputAutomationBundleActivator: int64 = p_inputAutomationBundleActivator
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationNewBundleRunnable__initFields(this)
+	InputAutomationNewBundleRunnable__uset_inputAutomationBundleActivator(this, l_inputAutomationBundleActivator)
+	InputAutomationNewBundleRunnable__uset_fileBasicArrayList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationNewBundleRunnable__new_1(p_inputAutomationBundleActivator: int64): int64
+	InputAutomationNewBundleRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationNewBundleRunnable local jv_t1: int64 = jsize_InputAutomationNewBundleRunnable in jnew(jv_t0, jv_t1) end)
+	InputAutomationNewBundleRunnable__init_1(this, p_inputAutomationBundleActivator)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationNewBundleRunnable__m_setThread_1__pO(this: int64, p_thread: int64): int64
+	local l_thread: int64 = p_thread
+	return 0
+end
+function InputAutomationNewBundleRunnable__m_isRunning_0(this: int64): int64
+	return InputAutomationNewBundleRunnable__uget_running(this)
+end
+function InputAutomationNewBundleRunnable__m_setRunning_1__pZ(this: int64, p_running: int64): int64
+	local l_running: int64 = p_running
+	InputAutomationNewBundleRunnable__uset_running(this, l_running)
+	return 0
+end
+function InputAutomationNewBundleRunnable__m_updateModules_0(this: int64): int64
+	do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("updateModules") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = jm_findNewModules_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bundle: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N73647: boolean = true
+		while true do
+			if (not jfirst_N73647) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73647 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_bundle = jm_install_1__hO(this, jm_get_1__hI(l_list, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_bundle ~= 0) then
+				jm_start_1__hI(l_bundle, InputAutomationNewBundleRunnable__sget_MODULES_START_LEVEL())
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0(this: int64): int64
+	do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getAllJarSymbolicNameHashMap") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_jarFileBasicArrayList: int64 = jm_getJarModuleFileBasicArrayList_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Jar Module Files: "), jr_strOf(l_jarFileBasicArrayList)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getAllJarSymbolicNameHashMap") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_jarFileBasicArrayList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_file: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N74175: boolean = true
+		while true do
+			if (not jfirst_N74175) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74175 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_file = jm_get_1__hI(l_jarFileBasicArrayList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jnot(jm_isDirectory_0(l_file))) then
+				local l_fileInputStream: int64 = FileInputStream__new_1(l_file)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_jarInputStream: int64 = JarInputStream__new_1(l_fileInputStream)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_manifest: int64 = jm_getManifest_0(l_jarInputStream)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_manifest == 0) then
+				else
+					local l_symbolicName: int64 = (do local jv_t8: int64 = jm_getMainAttributes_0(l_manifest) local jv_t9: int64 = Constants__sget_BUNDLE_SYMBOLICNAME() in jm_getValue_1__hS(jv_t8, jv_t9) end)
+					if (jexc ~= 0) then
+						break
+					end
+					if (l_symbolicName ~= 0) then
+						jm_put_2__hSO(l_hashMap, l_symbolicName, URL__new_1((do local jv_t10: int64 = InputAutomationNewBundleRunnable__sget_FILE() local jv_t11: int64 = jm_getAbsolutePath_0(l_file) in jr_concat(jv_t10, jv_t11) end)))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function InputAutomationNewBundleRunnable__m_getJarModuleFileBasicArrayList_0(this: int64): int64
+	do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getJarModuleFileBasicArrayList") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_baseJarPath: int64 = System__s_getProperty_1__hS(InputAutomationNewBundleRunnable__uget_JAR_DIR_PROP(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_startsWith_1__hS(l_baseJarPath, InputAutomationNewBundleRunnable__sget_FILE())) then
+		l_baseJarPath = jm_substring_1__hI(l_baseJarPath, jm_length_0(InputAutomationNewBundleRunnable__sget_FILE()))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_jarFileFilter: int64 = BasicFileFilterUtil__s_getInstance_1__hS(jr_str(".jar"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_path: int64 = jr_concat(l_baseJarPath, InputAutomationNewBundleRunnable__sget_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH())
+	do local jv_t4: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Path: "), l_path) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getJarModuleFileBasicArrayList") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_file: int64 = File__new_1(l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t11: int64 = (do local jv_t8: int64 = jr_concat(jr_concat(jr_str("File: "), jm_getAbsolutePath_0(l_file)), jr_str(" isDirectory: ")) local jv_t9: int64 = jr_strOfBool(jm_isDirectory_0(l_file)) in jr_concat(jv_t8, jv_t9) end) local jv_t12: int64 = this local jv_t13: int64 = jr_str("getJarModuleFileBasicArrayList") jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t14: int64 = SubDirectory__s_getInstance_0() local jv_t15: int64 = l_jarFileFilter local jv_t16: int64 = FileWrapperUtil__s_wrapFile_1__hO(l_file) in jm_search_2__hOU(jv_t14, jv_t15, jv_t16) end)
+end
+function InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArrayList_0(this: int64): int64
+	do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getInstalledJarSymbolicNameBasicArrayList") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bundleContext: int64 = InputAutomationBundleActivator__s_getBundleContext_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bundleArray: int64 = jm_getBundles_0(l_bundleContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_bundleArray ~= 0) then
+		do local jv_t4: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("bundleArray: "), jr_strOfLong(jr_alen(l_bundleArray))) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getInputAutomationModuleServices") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N75623: boolean = true
+			while true do
+				if (not jfirst_N75623) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N75623 = false
+				if (not (l_index < jr_alen(l_bundleArray))) then
+					break
+				end
+				local l_bundle: int64 = jr_aget(l_bundleArray, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_vector, jm_getSymbolicName_0(l_bundle))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_vector
+end
+function InputAutomationNewBundleRunnable__m_isInstalled_1__pS(this: int64, p_symbolicName: int64): int64
+	local l_symbolicName: int64 = p_symbolicName
+	do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_symbolicName) local jv_t2: int64 = this local jv_t3: int64 = jr_str("isInstalled") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = jm_getInstalledJarSymbolicNameBasicArrayList_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nextSymbolicName: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N76035: boolean = true
+		while true do
+			if (not jfirst_N76035) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N76035 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_nextSymbolicName = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_compareTo_1__hS(l_nextSymbolicName, l_symbolicName) == 0) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationNewBundleRunnable__m_findNewModules_0(this: int64): int64
+	do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("findNewModules") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_getAllJarSymbolicNameHashMap_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("All: "), jr_strOf(l_hashMap)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("findNewModules") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_set: int64 = jm_keySet_0(l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_symbolicNameArray: int64 = jm_toArray_0(l_set)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_symbolicNameArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N76608: boolean = true
+		while true do
+			if (not jfirst_N76608) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N76608 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_symbolicName: int64 = jr_aget(l_symbolicNameArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jnot(jm_isInstalled_1__hS(this, l_symbolicName))) then
+				jm_add_1__hU(l_vector, jm_get_1__hS(l_hashMap, l_symbolicName))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_vector
+end
+function InputAutomationNewBundleRunnable__m_install_1__pO(this: int64, p_url: int64): int64
+	local l_url: int64 = p_url
+	do local jv_t2: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = jgetf_START(CommonLabels__s_getInstance_0()) local jv_t1: int64 = jr_strOf(l_url) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jr_str("install") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bundleContext: int64 = InputAutomationBundleActivator__s_getBundleContext_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_installBundle_1__hS(l_bundleContext, jm_toString_0(l_url))
+end
+function InputAutomationNewBundleRunnable__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_timeHelper: int64 = TimeDelayHelper__new_1(1000)
+		if (jexc ~= 0) then
+			break
+		end
+		while jt(jm_isRunning_0(this)) do
+			jm_setStartTimeTNT_0(l_timeHelper)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t6: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t7: int64 = (do local jv_t4: int64 = jgetf_ELAPSED(CommonLabels__s_getInstance_0()) local jv_t5: int64 = jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)) in jr_concat(jv_t4, jv_t5) end) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_updateModules_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			break
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t11: int64 = jgetf_END(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t14: int64 = InputAutomationNewBundleRunnable__uget_logUtil(this) local jv_t15: int64 = jgetf_EXCEPTION(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t16: int64 = this local jv_t17: int64 = jgetf_RUN(InputAutomationNewBundleRunnable__uget_commonStrings(this)) local jv_t18: int64 = l_e jm_put_4__hSOSU(jv_t14, jv_t15, jv_t16, jv_t17, jv_t18) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

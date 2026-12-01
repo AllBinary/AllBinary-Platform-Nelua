@@ -1,0 +1,73 @@
+-- jpackage tags
+-- jclass HelperTag extends PropertiesTag
+-- jfield HelperTag logUtil tagHelperFactoryInterface anyType
+global HelperTag__sinit: int64 = 0
+function HelperTag__clinit(): int64
+	if (HelperTag__sinit ~= 0) then
+		return 0
+	end
+	HelperTag__sinit = 1
+	PropertiesTag__clinit()
+	return 0
+end
+function HelperTag__initFields(this: int64): int64
+	HelperTag__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HelperTag__init_1(this: int64, p_tagHelperFactoryInterface: int64): int64
+	local l_tagHelperFactoryInterface: int64 = p_tagHelperFactoryInterface
+	PropertiesTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HelperTag__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = HelperTag__uget_logUtil(this) local jv_t3: int64 = jgetf_START(HelperTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(HelperTag__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	HelperTag__uset_tagHelperFactoryInterface(this, l_tagHelperFactoryInterface)
+	return 0
+end
+function HelperTag__new_1(p_tagHelperFactoryInterface: int64): int64
+	HelperTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HelperTag local jv_t1: int64 = jsize_HelperTag in jnew(jv_t0, jv_t1) end)
+	HelperTag__init_1(this, p_tagHelperFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HelperTag__m_setHelper_0(this: int64): int64
+	if (HelperTag__uget_anyType(this) == 0) then
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = HelperTag__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Creating TagHelper with: \x0a"), jm_toString_0(jm_getPropertiesHashMap_0(this))) local jv_t4: int64 = this local jv_t5: int64 = jr_str("doStartTag") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		HelperTag__uset_anyType(this, (do local jv_t6: int64 = HelperTag__uget_tagHelperFactoryInterface(this) local jv_t7: int64 = jm_getPropertiesHashMap_0(this) local jv_t8: int64 = HelperTag__uget_pageContext(this) in jm_getInstance_2__hUU(jv_t6, jv_t7, jv_t8) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function HelperTag__m_getHelper_0(this: int64): int64
+	return HelperTag__uget_anyType(this)
+end
+function HelperTag__m_doEndTag_0(this: int64): int64
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		jm_putF_3__hSOS(HelperTag__uget_logUtil(this), jr_str("Tag Ended"), this, jr_str("doEndTag"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	HelperTag__uset_anyType(this, 0)
+	return PropertiesTag__m_doEndTag_0(this)
+end
+

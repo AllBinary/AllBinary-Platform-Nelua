@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.game.tracking
+-- jclass TrackingEventCircularStaticPool extends Object
+-- jfield TrackingEventCircularStaticPool EVENT_POOL
+global TrackingEventCircularStaticPool__sinit: int64 = 0
+global TrackingEventCircularStaticPool__sv_instance: int64 = 0
+function TrackingEventCircularStaticPool__sget_instance(): int64
+	TrackingEventCircularStaticPool__clinit()
+	return TrackingEventCircularStaticPool__sv_instance
+end
+function TrackingEventCircularStaticPool__sset_instance(v: int64): int64
+	TrackingEventCircularStaticPool__clinit()
+	TrackingEventCircularStaticPool__sv_instance = v
+	return v
+end
+function TrackingEventCircularStaticPool__clinit(): int64
+	if (TrackingEventCircularStaticPool__sinit ~= 0) then
+		return 0
+	end
+	TrackingEventCircularStaticPool__sinit = 1
+	Object__clinit()
+	TrackingEventCircularStaticPool__sv_instance = TrackingEventCircularStaticPool__new_0()
+	return 0
+end
+function TrackingEventCircularStaticPool__initFields(this: int64): int64
+	TrackingEventCircularStaticPool__uset_EVENT_POOL(this, AllBinaryEventCircularPool__new_1(20))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrackingEventCircularStaticPool__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TrackingEventCircularStaticPool__initFields(this)
+end
+function TrackingEventCircularStaticPool__new_0(): int64
+	TrackingEventCircularStaticPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TrackingEventCircularStaticPool local jv_t1: int64 = jsize_TrackingEventCircularStaticPool in jnew(jv_t0, jv_t1) end)
+	TrackingEventCircularStaticPool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TrackingEventCircularStaticPool__s_getInstance_0(): int64
+	TrackingEventCircularStaticPool__clinit()
+	return TrackingEventCircularStaticPool__sget_instance()
+end
+function TrackingEventCircularStaticPool__m_init_0(this: int64): int64
+	do local jv_t0: int64 = TrackingEventCircularStaticPool__uget_EVENT_POOL(this) local jv_t1: int64 = TrackingEventFactory__new_0() jm_initAllBinaryEventCircularPool_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrackingEventCircularStaticPool__m_getNextInstance_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_trackingEvent: int64 = jm_getNextInstance_0(TrackingEventCircularStaticPool__uget_EVENT_POOL(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayerInterfaceForCircularStaticPool_1__hO(l_trackingEvent, l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_trackingEvent
+end
+

@@ -1,0 +1,87 @@
+-- jpackage org.allbinary.input.automation.module.game
+-- jclass GraphicsAnalysisUtil extends Object
+global GraphicsAnalysisUtil__sinit: int64 = 0
+global GraphicsAnalysisUtil__sv_MAX: int64 = 0
+function GraphicsAnalysisUtil__sget_MAX(): int64
+	GraphicsAnalysisUtil__clinit()
+	return GraphicsAnalysisUtil__sv_MAX
+end
+function GraphicsAnalysisUtil__sset_MAX(v: int64): int64
+	GraphicsAnalysisUtil__clinit()
+	GraphicsAnalysisUtil__sv_MAX = v
+	return v
+end
+function GraphicsAnalysisUtil__clinit(): int64
+	if (GraphicsAnalysisUtil__sinit ~= 0) then
+		return 0
+	end
+	GraphicsAnalysisUtil__sinit = 1
+	Object__clinit()
+	GraphicsAnalysisUtil__sv_MAX = 122
+	return 0
+end
+function GraphicsAnalysisUtil__initFields(this: int64): int64
+	return 0
+end
+function GraphicsAnalysisUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsAnalysisUtil__initFields(this)
+	return 0
+end
+function GraphicsAnalysisUtil__new_0(): int64
+	GraphicsAnalysisUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GraphicsAnalysisUtil local jv_t1: int64 = jsize_GraphicsAnalysisUtil in jnew(jv_t0, jv_t1) end)
+	GraphicsAnalysisUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GraphicsAnalysisUtil__s_getNominator_4__pOOOO(p_bufferedImage: int64, p_min_x: int64, p_max_x: int64, p_y: int64): int64
+	GraphicsAnalysisUtil__clinit()
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_min_x: int64 = p_min_x
+	local l_max_x: int64 = p_max_x
+	local l_y: int64 = p_y
+	do
+		local l_index: int64 = jm_intValue_0(l_max_x)
+		local jfirst_N67176: boolean = true
+		while true do
+			if (not jfirst_N67176) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67176 = false
+			if (not (l_index > jm_intValue_0(l_min_x))) then
+				break
+			end
+			local l_colorInteger: int64 = Integer__s_valueOf_1__hU(jm_getRGB_2__hII(l_bufferedImage, l_index, jm_intValue_0(l_y)))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_automaticCacheInterface: int64 = ColorCacheFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_colorCacheable: int64 = jm_get_1__hO(l_automaticCacheInterface, l_colorInteger)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_color: int64 = jm_getColor_0(l_colorCacheable)
+			if (jexc ~= 0) then
+				break
+			end
+			if (((do local jl_t0: int64 = jm_getRed_0(l_color) in (jl_t0 < GraphicsAnalysisUtil__sget_MAX()) end) and (do local jl_t1: int64 = jm_getGreen_0(l_color) in (jl_t1 < GraphicsAnalysisUtil__sget_MAX()) end)) and (do local jl_t2: int64 = jm_getBlue_0(l_color) in (jl_t2 < GraphicsAnalysisUtil__sget_MAX()) end)) then
+			else
+				return jl2d(ji((l_index - jm_intValue_0(l_min_x))))
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jd(0.0)
+end
+

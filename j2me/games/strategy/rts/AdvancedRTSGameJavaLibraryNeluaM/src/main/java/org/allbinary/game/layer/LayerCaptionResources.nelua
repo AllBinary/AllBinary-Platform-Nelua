@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.game.layer
+-- jclass LayerCaptionResources extends Object
+-- jfield LayerCaptionResources RESOURCE
+global LayerCaptionResources__sinit: int64 = 0
+global LayerCaptionResources__sv_instance: int64 = 0
+function LayerCaptionResources__sget_instance(): int64
+	LayerCaptionResources__clinit()
+	return LayerCaptionResources__sv_instance
+end
+function LayerCaptionResources__sset_instance(v: int64): int64
+	LayerCaptionResources__clinit()
+	LayerCaptionResources__sv_instance = v
+	return v
+end
+function LayerCaptionResources__clinit(): int64
+	if (LayerCaptionResources__sinit ~= 0) then
+		return 0
+	end
+	LayerCaptionResources__sinit = 1
+	Object__clinit()
+	LayerCaptionResources__sv_instance = LayerCaptionResources__new_0()
+	return 0
+end
+function LayerCaptionResources__initFields(this: int64): int64
+	LayerCaptionResources__uset_RESOURCE(this, jr_str("/unit_message_bubbled_box.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LayerCaptionResources__s_getInstance_0(): int64
+	LayerCaptionResources__clinit()
+	return LayerCaptionResources__sget_instance()
+end
+function LayerCaptionResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerCaptionResources__initFields(this)
+	return 0
+end
+function LayerCaptionResources__new_0(): int64
+	LayerCaptionResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LayerCaptionResources local jv_t1: int64 = jsize_LayerCaptionResources in jnew(jv_t0, jv_t1) end)
+	LayerCaptionResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

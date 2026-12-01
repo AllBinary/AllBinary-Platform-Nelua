@@ -1,0 +1,86 @@
+-- jpackage org.allbinary.game.ag.layer.hud.basic
+-- jclass NumberStringHudFactory extends Object
+-- jfield NumberStringHudFactory NULL_NUMBER_STRING_HUD
+global NumberStringHudFactory__sinit: int64 = 0
+global NumberStringHudFactory__sv_instance: int64 = 0
+function NumberStringHudFactory__sget_instance(): int64
+	NumberStringHudFactory__clinit()
+	return NumberStringHudFactory__sv_instance
+end
+function NumberStringHudFactory__sset_instance(v: int64): int64
+	NumberStringHudFactory__clinit()
+	NumberStringHudFactory__sv_instance = v
+	return v
+end
+function NumberStringHudFactory__clinit(): int64
+	if (NumberStringHudFactory__sinit ~= 0) then
+		return 0
+	end
+	NumberStringHudFactory__sinit = 1
+	Object__clinit()
+	NumberStringHudFactory__sv_instance = NullUtil__s_getInstance_0()
+	return 0
+end
+function NumberStringHudFactory__initFields(this: int64): int64
+	NumberStringHudFactory__uset_NULL_NUMBER_STRING_HUD(this, jm_createHud_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NumberStringHudFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NumberStringHudFactory__initFields(this)
+end
+function NumberStringHudFactory__new_0(): int64
+	NumberStringHudFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NumberStringHudFactory local jv_t1: int64 = jsize_NumberStringHudFactory in jnew(jv_t0, jv_t1) end)
+	NumberStringHudFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NumberStringHudFactory__s_getInstance_0(): int64
+	NumberStringHudFactory__clinit()
+	if (do local jl_t0: int64 = NumberStringHudFactory__sget_instance() in (jl_t0 == NullUtil__s_getInstance_0()) end) then
+		NumberStringHudFactory__sset_instance(NumberStringHudFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return NumberStringHudFactory__sget_instance()
+end
+function NumberStringHudFactory__m_createHud_0(this: int64): int64
+	while true do
+		return (do local jv_t0: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t1: int64 = jgetf_ABSOLUTE(BasicHudFactory__s_getInstance_0()) local jv_t2: int64 = jgetf_NULL_COLOR(BasicColorFactory__s_getInstance_0()) in NumberStringHud__new_6(jv_t0, 9, jv_t1, 1, 0, jv_t2) end)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_logUtil: int64 = LogUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = l_logUtil local jv_t4: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t5: int64 = this local jv_t6: int64 = jgetf_CONSTRUCTOR(l_commonStrings) local jv_t7: int64 = l_e jm_put_4__hSOSU(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(RuntimeException__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

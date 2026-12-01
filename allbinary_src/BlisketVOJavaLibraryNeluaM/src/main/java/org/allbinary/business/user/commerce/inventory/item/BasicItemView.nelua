@@ -1,0 +1,166 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.item
+-- jclass BasicItemView extends Object implements DomNodeInterface
+-- jfield BasicItemView logUtil commonStrings basicItemData itemInterface vector
+global BasicItemView__sinit: int64 = 0
+function BasicItemView__clinit(): int64
+	if (BasicItemView__sinit ~= 0) then
+		return 0
+	end
+	BasicItemView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicItemView__initFields(this: int64): int64
+	BasicItemView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicItemView__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicItemView__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicItemView__init_2(this: int64, p_itemInterface: int64, p_vector: int64): int64
+	local l_itemInterface: int64 = p_itemInterface
+	local l_vector: int64 = p_vector
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicItemView__initFields(this)
+	BasicItemView__uset_itemInterface(this, l_itemInterface)
+	BasicItemView__uset_vector(this, l_vector)
+	return 0
+end
+function BasicItemView__new_2(p_itemInterface: int64, p_vector: int64): int64
+	BasicItemView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicItemView local jv_t1: int64 = jsize_BasicItemView in jnew(jv_t0, jv_t1) end)
+	BasicItemView__init_2(this, p_itemInterface, p_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicItemView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = BasicItemView__uget_logUtil(this) local jv_t3: int64 = jgetf_START(BasicItemView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("toXmlNode") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_hashMap: int64 = jm_toHashMap_0(BasicItemView__uget_itemInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_EMPTY_STRING: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, jgetf_IMAGE(BasicItemView__uget_basicItemData(this)), l_EMPTY_STRING)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keySet: int64 = jm_keySet_0(l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_node: int64 = jm_createElement_1__hS(l_document, jgetf_ITEM(BasicItemView__uget_basicItemData(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nameArray: int64 = jm_toArray_0(l_keySet)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size2: int64 = jr_alen(l_nameArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N70931: boolean = true
+		while true do
+			if (not jfirst_N70931) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70931 = false
+			if (not (l_index < l_size2)) then
+				break
+			end
+			local l_name: int64 = jr_aget(l_nameArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_value: int64 = jm_get_1__hS(l_hashMap, l_name)
+			if (jexc ~= 0) then
+				break
+			end
+			l_value = jm_getNonNull_1__hS(l_stringUtil, l_value)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalNode: int64 = (do local jv_t6: int64 = l_document local jv_t7: int64 = jgetf_TOTAL(BasicItemView__uget_basicItemData(this)) local jv_t8: int64 = jm_toString_0(jm_getTotal_0(BasicItemView__uget_itemInterface(this))) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t6, jv_t7, jv_t8) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_node, l_totalNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(BasicItemView__uget_vector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N71420: boolean = true
+		while true do
+			if (not jfirst_N71420) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N71420 = false
+			if (not (l_index_d1 < l_size)) then
+				break
+			end
+			local l_domNodeInterface: int64 = jm_get_1__hI(BasicItemView__uget_vector(this), l_index_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_customNode: int64 = jm_toXmlNode_1__hO(l_domNodeInterface, l_document)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hO(l_node, l_customNode)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+function BasicItemView__m_toXmlDoc_0(this: int64): int64
+	return 0
+end
+function BasicItemView__m_view_0(this: int64): int64
+	return 0
+end
+

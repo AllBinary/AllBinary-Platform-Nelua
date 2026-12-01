@@ -1,0 +1,232 @@
+-- jpackage org.allbinary.media.audio
+-- jclass PlayerComposite extends Object implements Controllable Player
+-- jfield PlayerComposite logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
+global PlayerComposite__sinit: int64 = 0
+function PlayerComposite__clinit(): int64
+	if (PlayerComposite__sinit ~= 0) then
+		return 0
+	end
+	PlayerComposite__sinit = 1
+	Object__clinit()
+	return 0
+end
+function PlayerComposite__initFields(this: int64): int64
+	PlayerComposite__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlayerComposite__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlayerComposite__uset_timeElapsedHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlayerComposite__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__init_2(this: int64, p_player: int64, p_repeatTime: int64): int64
+	local l_player: int64 = p_player
+	local l_repeatTime: int64 = p_repeatTime
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlayerComposite__initFields(this)
+	PlayerComposite__uset_player(this, l_player)
+	jsetf_delay(PlayerComposite__uget_timeElapsedHelper(this), l_repeatTime)
+	return 0
+end
+function PlayerComposite__new_2(p_player: int64, p_repeatTime: int64): int64
+	PlayerComposite__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlayerComposite local jv_t1: int64 = jsize_PlayerComposite in jnew(jv_t0, jv_t1) end)
+	PlayerComposite__init_2(this, p_player, p_repeatTime)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlayerComposite__m_addPlayerListener_1__pO(this: int64, p_playerListener: int64): int64
+	local l_playerListener: int64 = p_playerListener
+	jm_addPlayerListener_1__hO(PlayerComposite__uget_player(this), l_playerListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_removePlayerListener_1__pO(this: int64, p_playerListener: int64): int64
+	local l_playerListener: int64 = p_playerListener
+	jm_removePlayerListener_1__hO(PlayerComposite__uget_player(this), l_playerListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_close_0(this: int64): int64
+	jm_close_0(PlayerComposite__uget_player(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_deallocate_0(this: int64): int64
+	jm_deallocate_0(PlayerComposite__uget_player(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_getContentType_0(this: int64): int64
+	return jm_getContentType_0(PlayerComposite__uget_player(this))
+end
+function PlayerComposite__m_getDuration_0(this: int64): int64
+	return jm_getDuration_0(PlayerComposite__uget_player(this))
+end
+function PlayerComposite__m_getMediaTime_0(this: int64): int64
+	return jm_getMediaTime_0(PlayerComposite__uget_player(this))
+end
+function PlayerComposite__m_prefetch_0(this: int64): int64
+	while true do
+		jm_prefetch_0(PlayerComposite__uget_player(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = PlayerComposite__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("prefetch") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_realize_0(this: int64): int64
+	while true do
+		jm_realize_0(PlayerComposite__uget_player(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = PlayerComposite__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("realize") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_getState_0(this: int64): int64
+	return jm_getState_0(PlayerComposite__uget_player(this))
+end
+function PlayerComposite__m_setLoopCount_1__pI(this: int64, p_count: int64): int64
+	local l_count: int64 = p_count
+	jm_setLoopCount_1__hI(PlayerComposite__uget_player(this), l_count)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_setMediaTime_1__pL(this: int64, p_now: int64): int64
+	local l_now: int64 = p_now
+	while true do
+		return jm_setMediaTime_1__hL(PlayerComposite__uget_player(this), l_now)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = PlayerComposite__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setMediaTime") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return (-1)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_start_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = PlayerComposite__uget_timeElapsedHelper(this) local jv_t1: int64 = jgetf_startTime(PlayerComposite__uget_gameTickTimeDelayHelper(this)) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+			jm_start_0(PlayerComposite__uget_player(this))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = PlayerComposite__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_START_METHOD_NAME(PlayerComposite__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_stop_0(this: int64): int64
+	while true do
+		jm_stop_0(PlayerComposite__uget_player(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = PlayerComposite__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(PlayerComposite__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("stop") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_getControl_1__pS(this: int64, p_controlType: int64): int64
+	local l_controlType: int64 = p_controlType
+	return jm_getControl_1__hS(PlayerComposite__uget_player(this), l_controlType)
+end
+function PlayerComposite__m_getControls_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_setVolume_2__pII(this: int64, p_leftVolume: int64, p_rightVolume: int64): int64
+	local l_leftVolume: int64 = p_leftVolume
+	local l_rightVolume: int64 = p_rightVolume
+	local l_controllable2: int64 = (PlayerComposite__uget_player(this))
+	jm_setVolume_2__hII(l_controllable2, l_leftVolume, l_rightVolume)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlayerComposite__m_getPlayerP_0(this: int64): int64
+	return PlayerComposite__uget_player(this)
+end
+

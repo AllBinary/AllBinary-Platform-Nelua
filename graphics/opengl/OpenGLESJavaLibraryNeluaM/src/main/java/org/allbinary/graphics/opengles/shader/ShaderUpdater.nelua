@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.graphics.opengles.shader
+-- jclass ShaderUpdater extends Object
+-- jfield ShaderUpdater commonStrings rendererStrings
+global ShaderUpdater__sinit: int64 = 0
+global ShaderUpdater__sv_instance: int64 = 0
+function ShaderUpdater__sget_instance(): int64
+	ShaderUpdater__clinit()
+	return ShaderUpdater__sv_instance
+end
+function ShaderUpdater__sset_instance(v: int64): int64
+	ShaderUpdater__clinit()
+	ShaderUpdater__sv_instance = v
+	return v
+end
+function ShaderUpdater__clinit(): int64
+	if (ShaderUpdater__sinit ~= 0) then
+		return 0
+	end
+	ShaderUpdater__sinit = 1
+	Object__clinit()
+	ShaderUpdater__sv_instance = ShaderUpdater__new_0()
+	return 0
+end
+function ShaderUpdater__initFields(this: int64): int64
+	ShaderUpdater__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ShaderUpdater__uset_rendererStrings(this, RendererStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShaderUpdater__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ShaderUpdater__initFields(this)
+end
+function ShaderUpdater__new_0(): int64
+	ShaderUpdater__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ShaderUpdater local jv_t1: int64 = jsize_ShaderUpdater in jnew(jv_t0, jv_t1) end)
+	ShaderUpdater__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ShaderUpdater__s_getInstance_0(): int64
+	ShaderUpdater__clinit()
+	return ShaderUpdater__sget_instance()
+end
+function ShaderUpdater__m_onSurfaceCreated_2__pOO(this: int64, p_gl: int64, p_eglConfig: int64): int64
+	local l_gl: int64 = p_gl
+	local l_eglConfig: int64 = p_eglConfig
+	return 0
+end
+

@@ -1,0 +1,202 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass PopupMenuInputProcessor extends BasicMenuInputProcessor
+-- jfield PopupMenuInputProcessor rectangleCollisionUtil CLICK_DELAY clickTimeHelper rectangle
+global PopupMenuInputProcessor__sinit: int64 = 0
+function PopupMenuInputProcessor__clinit(): int64
+	if (PopupMenuInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	PopupMenuInputProcessor__sinit = 1
+	BasicMenuInputProcessor__clinit()
+	return 0
+end
+function PopupMenuInputProcessor__initFields(this: int64): int64
+	PopupMenuInputProcessor__uset_rectangleCollisionUtil(this, RectangleCollisionUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PopupMenuInputProcessor__uset_CLICK_DELAY(this, 120)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PopupMenuInputProcessor__uset_clickTimeHelper(this, TimeDelayHelper__new_1(PopupMenuInputProcessor__uget_CLICK_DELAY(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PopupMenuInputProcessor__init_4(this: int64, p_gameKeyEventList: int64, p_playerInputId: int64, p_gameCanvas: int64, p_rectangle: int64): int64
+	local l_gameKeyEventList: int64 = p_gameKeyEventList
+	local l_playerInputId: int64 = p_playerInputId
+	local l_gameCanvas: int64 = p_gameCanvas
+	local l_rectangle: int64 = p_rectangle
+	BasicMenuInputProcessor__init_3(this, l_gameKeyEventList, l_playerInputId, l_gameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PopupMenuInputProcessor__initFields(this)
+	PopupMenuInputProcessor__uset_rectangle(this, l_rectangle)
+	return 0
+end
+function PopupMenuInputProcessor__new_4(p_gameKeyEventList: int64, p_playerInputId: int64, p_gameCanvas: int64, p_rectangle: int64): int64
+	PopupMenuInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PopupMenuInputProcessor local jv_t1: int64 = jsize_PopupMenuInputProcessor in jnew(jv_t0, jv_t1) end)
+	PopupMenuInputProcessor__init_4(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas, p_rectangle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PopupMenuInputProcessor__m_init_1__pO(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	PopupMenuInputProcessor__uset_rectangle(this, l_rectangle)
+	return 0
+end
+function PopupMenuInputProcessor__m_processInput_1__pI(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	if (l_key == Canvas__sget_KEY_STAR()) then
+		local l_gameCanvas: int64 = jm_getCanvas_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_toggleMenu_0(l_gameCanvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 1
+	end
+	return 0
+end
+function PopupMenuInputProcessor__m_processInputList_0(this: int64): int64
+	while true do
+		local l_motionInputsIndex: int64 = jm_processMotionInputs_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = jm_getGameKeyEventList_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_key: int64 = 0
+		local l_gameKeyEvent: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N82819: boolean = true
+			while true do
+				if (not jfirst_N82819) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N82819 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_gameKeyEvent = jr_aget(jgetf_objectArray(l_list), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_gameKeyEvent ~= 0) then
+					l_key = jm_getKey_0(l_gameKeyEvent)
+					if (jexc ~= 0) then
+						break
+					end
+					if (jm_processInput_1__hI(this, l_key) == 1) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_clear_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		if ((l_size > 0) or (l_motionInputsIndex >= 0)) then
+			return 1
+		else
+			return (-1)
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = PopupMenuInputProcessor__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(PopupMenuInputProcessor__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS_INPUT(GameInputStrings__s_getInstance_0()) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return (-1)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PopupMenuInputProcessor__m_processMotionInputs_0(this: int64): int64
+	local l_lastIndex: int64 = ji((jm_size_0(PopupMenuInputProcessor__uget_motionGestureEventList(this)) - 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_lastIndex >= 0) then
+		local l_motionGestureEvent: int64 = jr_aget(jgetf_objectArray(PopupMenuInputProcessor__uget_motionGestureEventList(this)), l_lastIndex)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_processMotionInput_1__hO(this, l_motionGestureEvent)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_clear_0(PopupMenuInputProcessor__uget_motionGestureEventList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_lastIndex
+end
+function PopupMenuInputProcessor__m_processMotionInput_1__pO(this: int64, p_motionGestureEvent: int64): int64
+	local l_motionGestureEvent: int64 = p_motionGestureEvent
+	if (l_motionGestureEvent == 0) then
+		do local jv_t0: int64 = PopupMenuInputProcessor__uget_logUtil(this) local jv_t1: int64 = jr_str("Exception: Bug") local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS_MOTION_INPUT(PopupMenuInputProcessor__uget_gameInputStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	local l_touchMotionGestureFactory: int64 = TouchMotionGestureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_motionGestureInput: int64 = jm_getMotionGesture_0(l_motionGestureEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_motionGestureInput == jgetf_RELEASED(l_touchMotionGestureFactory)) then
+		local l_point: int64 = jm_getCurrentPoint_0(l_motionGestureEvent)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_rectPoint: int64 = jm_getPoint_0(PopupMenuInputProcessor__uget_rectangle(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t4: int64 = PopupMenuInputProcessor__uget_rectangleCollisionUtil(this) local jv_t5: int64 = jm_getX_0(l_rectPoint) local jv_t6: int64 = jm_getY_0(l_rectPoint) local jv_t7: int64 = ji((jm_getMaxX_0(PopupMenuInputProcessor__uget_rectangle(this)) + 20)) local jv_t8: int64 = jm_getMaxY_0(PopupMenuInputProcessor__uget_rectangle(this)) local jv_t9: int64 = jm_getX_0(l_point) local jv_t10: int64 = jm_getY_0(l_point) in jm_isInside_6__hIIIIII(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)) then
+			if jt(jm_isTimeTNT_0(PopupMenuInputProcessor__uget_clickTimeHelper(this))) then
+				local l_gameCanvas: int64 = jm_getCanvas_0(this)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_toggleMenu_0(l_gameCanvas)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+

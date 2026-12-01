@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.logic.io
+-- jclass AbFileOutputStream extends FileOutputStream
+global AbFileOutputStream__sinit: int64 = 0
+function AbFileOutputStream__clinit(): int64
+	if (AbFileOutputStream__sinit ~= 0) then
+		return 0
+	end
+	AbFileOutputStream__sinit = 1
+	FileOutputStream__clinit()
+	return 0
+end
+function AbFileOutputStream__initFields(this: int64): int64
+	return 0
+end
+function AbFileOutputStream__s_createFromAbFile_1__pO(p_file: int64): int64
+	AbFileOutputStream__clinit()
+	local l_file: int64 = p_file
+	return AbFileOutputStream__new_2(jm_getPath_0(l_file), 0)
+end
+function AbFileOutputStream__s_createFromAbFileAppend_2__pOZ(p_file: int64, p_append: int64): int64
+	AbFileOutputStream__clinit()
+	local l_file: int64 = p_file
+	local l_append: int64 = p_append
+	return AbFileOutputStream__new_2(jm_getPath_0(l_file), l_append)
+end
+function AbFileOutputStream__s_createFromFilePath_1__pS(p_name: int64): int64
+	AbFileOutputStream__clinit()
+	local l_name: int64 = p_name
+	return AbFileOutputStream__new_2(l_name, 0)
+end
+function AbFileOutputStream__s_createFromFilePathAppend_2__pSZ(p_name: int64, p_append: int64): int64
+	AbFileOutputStream__clinit()
+	local l_name: int64 = p_name
+	local l_append: int64 = p_append
+	return AbFileOutputStream__new_2(l_name, l_append)
+end
+function AbFileOutputStream__init_2(this: int64, p_name: int64, p_append: int64): int64
+	local l_name: int64 = p_name
+	local l_append: int64 = p_append
+	FileOutputStream__init_2(this, l_name, l_append)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbFileOutputStream__initFields(this)
+	return 0
+end
+function AbFileOutputStream__new_2(p_name: int64, p_append: int64): int64
+	AbFileOutputStream__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbFileOutputStream local jv_t1: int64 = jsize_AbFileOutputStream in jnew(jv_t0, jv_t1) end)
+	AbFileOutputStream__init_2(this, p_name, p_append)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

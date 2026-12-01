@@ -1,0 +1,110 @@
+-- jpackage org.allbinary.graphics.j2me.workarea.tools
+-- jclass ToolFactory extends Object
+-- jfield ToolFactory logUtil commonStrings selectedTool tool SELECTED_LABEL
+global ToolFactory__sinit: int64 = 0
+global ToolFactory__sv_instance: int64 = 0
+function ToolFactory__sget_instance(): int64
+	ToolFactory__clinit()
+	return ToolFactory__sv_instance
+end
+function ToolFactory__sset_instance(v: int64): int64
+	ToolFactory__clinit()
+	ToolFactory__sv_instance = v
+	return v
+end
+function ToolFactory__clinit(): int64
+	if (ToolFactory__sinit ~= 0) then
+		return 0
+	end
+	ToolFactory__sinit = 1
+	Object__clinit()
+	ToolFactory__sv_instance = ToolFactory__new_0()
+	return 0
+end
+function ToolFactory__initFields(this: int64): int64
+	ToolFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ToolFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ToolFactory__uset_selectedTool(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ToolFactory__uset_tool(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ToolFactory__uset_SELECTED_LABEL(this, jr_str("Selected: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ToolFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ToolFactory__initFields(this)
+end
+function ToolFactory__new_0(): int64
+	ToolFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ToolFactory local jv_t1: int64 = jsize_ToolFactory in jnew(jv_t0, jv_t1) end)
+	ToolFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ToolFactory__s_getInstance_0(): int64
+	ToolFactory__clinit()
+	return ToolFactory__sget_instance()
+end
+function ToolFactory__m_setSelectedTool_1__pS(this: int64, p_tool: int64): int64
+	local l_tool: int64 = p_tool
+	while true do
+		do local jv_t0: int64 = StatusFactory__s_getInstance_0() local jv_t1: int64 = jr_concat(ToolFactory__uget_SELECTED_LABEL(this), l_tool) jm_setStatus_1__hS(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		ToolFactory__uset_tool(this, l_tool)
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = ToolFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(ToolFactory__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setSelectionTool") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ToolFactory__m_getSelectedToolFactory_0(this: int64): int64
+	do local jv_t0: int64 = StatusFactory__s_getInstance_0() local jv_t1: int64 = jr_concat(jr_str("Tool In Use: "), ToolFactory__uget_tool(this)) jm_setStatus_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (ToolFactory__uget_tool(this) ~= 0) then
+		ToolFactory__uset_selectedTool(this, (do local jv_t2: int64 = GraphicItemFactory__s_getInstance_0() local jv_t3: int64 = ToolFactory__uget_tool(this) in jm_getInstance_1__hS(jv_t2, jv_t3) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = ToolFactory__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("New Tool: "), jr_strOf(ToolFactory__uget_selectedTool(this))) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getSelectedToolFactory") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return ToolFactory__uget_selectedTool(this)
+	else
+		return 0
+	end
+	return 0
+end
+

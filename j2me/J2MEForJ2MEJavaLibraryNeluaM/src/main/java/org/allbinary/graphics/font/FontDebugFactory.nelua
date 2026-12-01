@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.graphics.font
+-- jclass FontDebugFactory extends Object
+global FontDebugFactory__sinit: int64 = 0
+global FontDebugFactory__sv_instance: int64 = 0
+function FontDebugFactory__sget_instance(): int64
+	FontDebugFactory__clinit()
+	return FontDebugFactory__sv_instance
+end
+function FontDebugFactory__sset_instance(v: int64): int64
+	FontDebugFactory__clinit()
+	FontDebugFactory__sv_instance = v
+	return v
+end
+function FontDebugFactory__clinit(): int64
+	if (FontDebugFactory__sinit ~= 0) then
+		return 0
+	end
+	FontDebugFactory__sinit = 1
+	Object__clinit()
+	FontDebugFactory__sv_instance = FontDebugFactory__new_0()
+	return 0
+end
+function FontDebugFactory__initFields(this: int64): int64
+	return 0
+end
+function FontDebugFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FontDebugFactory__initFields(this)
+end
+function FontDebugFactory__new_0(): int64
+	FontDebugFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FontDebugFactory local jv_t1: int64 = jsize_FontDebugFactory in jnew(jv_t0, jv_t1) end)
+	FontDebugFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FontDebugFactory__s_getInstance_0(): int64
+	FontDebugFactory__clinit()
+	return FontDebugFactory__sget_instance()
+end
+function FontDebugFactory__m_setFont_2__pOO(this: int64, p_font: int64, p_graphics: int64): int64
+	local l_font: int64 = p_font
+	local l_graphics: int64 = p_graphics
+	jm_setFont_1__hO(l_graphics, l_font)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,348 @@
+-- jpackage org.allbinary.logic.control.workflow.request
+-- jclass BasicWorkFlow extends Object
+-- jfield BasicWorkFlow logUtil commonStrings workFlowDoc workFlowName storeName
+global BasicWorkFlow__sinit: int64 = 0
+function BasicWorkFlow__clinit(): int64
+	if (BasicWorkFlow__sinit ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicWorkFlow__initFields(this: int64): int64
+	BasicWorkFlow__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__initFields(this)
+	BasicWorkFlow__uset_workFlowName(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_workFlowNode: int64 = (do local jv_t0: int64 = BasicWorkFlow__uget_workFlowDoc(this) local jv_t1: int64 = jgetf_WORKFLOW(WorkFlowData__s_getInstance_0()) in jm_createElement_1__hU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(BasicWorkFlow__uget_workFlowDoc(this), l_workFlowNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__new_0(): int64
+	BasicWorkFlow__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicWorkFlow local jv_t1: int64 = jsize_BasicWorkFlow in jnew(jv_t0, jv_t1) end)
+	BasicWorkFlow__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicWorkFlow__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__initFields(this)
+	local l_weblisketSession: int64 = WeblisketSession__new_2(l_hashMap, l_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_storeName(this, jm_getStoreName_0(l_weblisketSession))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_requestHashMap: int64 = jm_toHashMap_0(RequestParams__new_1(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_workFlowName(this, jm_get_1__hS(l_requestHashMap, jgetf_NAME(WorkFlowData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_1__hO(jm_get_1__hS(l_requestHashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	BasicWorkFlow__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicWorkFlow local jv_t1: int64 = jsize_BasicWorkFlow in jnew(jv_t0, jv_t1) end)
+	BasicWorkFlow__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicWorkFlow__init_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__initFields(this)
+	BasicWorkFlow__uset_workFlowName(this, jm_get_1__hS(l_hashMap, jgetf_NAME(WorkFlowData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_storeName(this, jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWorkFlow__uset_workFlowDoc(this, DomDocumentHelper__s_create_1__hO(jm_get_1__hS(l_hashMap, jgetf_DATA(WorkFlowData__s_getInstance_0()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__new_1(p_hashMap: int64): int64
+	BasicWorkFlow__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicWorkFlow local jv_t1: int64 = jsize_BasicWorkFlow in jnew(jv_t0, jv_t1) end)
+	BasicWorkFlow__init_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicWorkFlow__m_getName_0(this: int64): int64
+	return BasicWorkFlow__uget_workFlowName(this)
+end
+function BasicWorkFlow__m_getStoreName_0(this: int64): int64
+	return BasicWorkFlow__uget_storeName(this)
+end
+function BasicWorkFlow__m_getKey_0(this: int64): int64
+	return jm_getName_0(this)
+end
+function BasicWorkFlow__m_toVector_0(this: int64): int64
+	local l_values: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, BasicWorkFlow__uget_workFlowName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, BasicWorkFlow__uget_storeName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, XmlDocumentHelper__s_toString_1__hO(BasicWorkFlow__uget_workFlowDoc(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_values
+end
+function BasicWorkFlow__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jgetf_NAME(WorkFlowData__s_getInstance_0()) local jv_t2: int64 = BasicWorkFlow__uget_workFlowName(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) local jv_t5: int64 = BasicWorkFlow__uget_storeName(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = jgetf_DATA(WorkFlowData__s_getInstance_0()) local jv_t8: int64 = XmlDocumentHelper__s_toString_1__hO(BasicWorkFlow__uget_workFlowDoc(this)) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function BasicWorkFlow__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_hashMap: int64 = jm_toHashMap_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_keySet: int64 = jm_keySet_0(l_hashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_node: int64 = jm_createElement_1__hU(l_document, jgetf_WORKFLOW(WorkFlowData__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nameArray: int64 = jm_toArray_0(l_keySet)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(l_nameArray)
+		do
+			local l_index: int64 = 0
+			local jfirst_N74795: boolean = true
+			while true do
+				if (not jfirst_N74795) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N74795 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_name: int64 = jr_aget(l_nameArray, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_value: int64 = jm_get_1__hS(l_hashMap, l_name)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, l_name, l_value))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_node
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = BasicWorkFlow__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("toXmlNode()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__m_toXmlDoc_0(this: int64): int64
+	while true do
+		return BasicWorkFlow__uget_workFlowDoc(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = BasicWorkFlow__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(BasicWorkFlow__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("toXmlDoc()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__m_isValid_0(this: int64): int64
+	while true do
+		local l_returnBoolean: int64 = 1
+		if (BasicWorkFlow__uget_workFlowName(this) == 0) then
+			l_returnBoolean = 0
+		end
+		return l_returnBoolean
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = BasicWorkFlow__uget_logUtil(this) local jv_t3: int64 = jr_str("Failed to validate") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(BasicWorkFlow__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if (BasicWorkFlow__uget_workFlowName(this) == 0) then
+			jm_append_1__hS(l_stringBuffer, jr_str("No WorkFlow name specified."))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(BasicWorkFlow__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWorkFlow__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function BasicWorkFlow__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+

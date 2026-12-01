@@ -1,0 +1,50 @@
+-- jpackage org.allbinary.physics.movement
+-- jclass SimpleGravityVelocityMovement extends BasicConstantVelocityMovement
+-- jfield SimpleGravityVelocityMovement gravityUtil
+global SimpleGravityVelocityMovement__sinit: int64 = 0
+function SimpleGravityVelocityMovement__clinit(): int64
+	if (SimpleGravityVelocityMovement__sinit ~= 0) then
+		return 0
+	end
+	SimpleGravityVelocityMovement__sinit = 1
+	BasicConstantVelocityMovement__clinit()
+	return 0
+end
+function SimpleGravityVelocityMovement__initFields(this: int64): int64
+	SimpleGravityVelocityMovement__uset_gravityUtil(this, GravityUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SimpleGravityVelocityMovement__init_1(this: int64, p_speedBasicDecimal: int64): int64
+	local l_speedBasicDecimal: int64 = p_speedBasicDecimal
+	BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, (do local jv_t0: int64 = ji(jm_getUnscaled_0(l_speedBasicDecimal)) local jv_t1: int64 = ji(jm_getUnscaled_0(l_speedBasicDecimal)) in VelocityProperties__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SimpleGravityVelocityMovement__initFields(this)
+	return 0
+end
+function SimpleGravityVelocityMovement__new_1(p_speedBasicDecimal: int64): int64
+	SimpleGravityVelocityMovement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SimpleGravityVelocityMovement local jv_t1: int64 = jsize_SimpleGravityVelocityMovement in jnew(jv_t0, jv_t1) end)
+	SimpleGravityVelocityMovement__init_1(this, p_speedBasicDecimal)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SimpleGravityVelocityMovement__m_process_1__pO(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	do local jv_t0: int64 = SimpleGravityVelocityMovement__uget_gravityUtil(this) local jv_t1: int64 = jm_getVelocityProperties_0(this) local jv_t2: int64 = jgetf_GAME_GRAVITY_VELOCITY(SimpleGravityVelocityMovement__uget_gravityUtil(this)) jm_process_2__hUI(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicConstantVelocityMovement__m_process_1__hO(this, l_layer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

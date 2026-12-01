@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.layer
+-- jclass AllBinaryLayerFactory extends Object implements AllBinaryLayerFactoryInterface
+-- jfield AllBinaryLayerFactory rectangle
+global AllBinaryLayerFactory__sinit: int64 = 0
+function AllBinaryLayerFactory__clinit(): int64
+	if (AllBinaryLayerFactory__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryLayerFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AllBinaryLayerFactory__initFields(this: int64): int64
+	return 0
+end
+function AllBinaryLayerFactory__init_1(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerFactory__initFields(this)
+	AllBinaryLayerFactory__uset_rectangle(this, l_rectangle)
+	return 0
+end
+function AllBinaryLayerFactory__new_1(p_rectangle: int64): int64
+	AllBinaryLayerFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryLayerFactory local jv_t1: int64 = jsize_AllBinaryLayerFactory in jnew(jv_t0, jv_t1) end)
+	AllBinaryLayerFactory__init_1(this, p_rectangle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryLayerFactory__m_getInstance_0(this: int64): int64
+	return (do local jv_t0: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t1: int64 = AllBinaryLayerFactory__uget_rectangle(this) local jv_t2: int64 = ViewPosition__s_getInstanceD_0() in AllBinaryLayer__new_3(jv_t0, jv_t1, jv_t2) end)
+end
+

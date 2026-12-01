@@ -1,0 +1,218 @@
+-- jpackage org.allbinary.media.graphics.geography.map.drop
+-- jclass DropCellPositionHistory extends Object
+-- jfield DropCellPositionHistory cellPositionFactory positionList layerList
+global DropCellPositionHistory__sinit: int64 = 0
+global DropCellPositionHistory__sv_SINGLETON: int64 = 0
+function DropCellPositionHistory__sget_SINGLETON(): int64
+	DropCellPositionHistory__clinit()
+	return DropCellPositionHistory__sv_SINGLETON
+end
+function DropCellPositionHistory__sset_SINGLETON(v: int64): int64
+	DropCellPositionHistory__clinit()
+	DropCellPositionHistory__sv_SINGLETON = v
+	return v
+end
+function DropCellPositionHistory__clinit(): int64
+	if (DropCellPositionHistory__sinit ~= 0) then
+		return 0
+	end
+	DropCellPositionHistory__sinit = 1
+	Object__clinit()
+	DropCellPositionHistory__sv_SINGLETON = DropCellPositionHistory__new_0()
+	return 0
+end
+function DropCellPositionHistory__initFields(this: int64): int64
+	DropCellPositionHistory__uset_cellPositionFactory(this, CellPositionFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DropCellPositionHistory__uset_positionList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DropCellPositionHistory__uset_layerList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DropCellPositionHistory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DropCellPositionHistory__initFields(this)
+end
+function DropCellPositionHistory__new_0(): int64
+	DropCellPositionHistory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DropCellPositionHistory local jv_t1: int64 = jsize_DropCellPositionHistory in jnew(jv_t0, jv_t1) end)
+	DropCellPositionHistory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DropCellPositionHistory__s_getInstance_0(): int64
+	DropCellPositionHistory__clinit()
+	return DropCellPositionHistory__sget_SINGLETON()
+end
+function DropCellPositionHistory__m_add_2__pOO(this: int64, p_cellPosition: int64, p_layerInterface: int64): int64
+	local l_cellPosition: int64 = p_cellPosition
+	local l_layerInterface: int64 = p_layerInterface
+	jm_add_1__hO(DropCellPositionHistory__uget_positionList(this), l_cellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hO(DropCellPositionHistory__uget_layerList(this), l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DropCellPositionHistory__m_addAll_2__pOO(this: int64, p_list: int64, p_layerInterface: int64): int64
+	local l_list: int64 = p_list
+	local l_layerInterface: int64 = p_layerInterface
+	do
+		local l_index: int64 = ji((jm_size_0(l_list) - 1))
+		local jfirst_N69148: boolean = true
+		while true do
+			if (not jfirst_N69148) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N69148 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_add_2__hOO(this, jm_get_1__hI(l_list, l_index), l_layerInterface)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DropCellPositionHistory__m_remove_1__pO(this: int64, p_cellPosition: int64): int64
+	local l_cellPosition: int64 = p_cellPosition
+	local l_index: int64 = jm_indexOf_1__hO(DropCellPositionHistory__uget_positionList(this), l_cellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_index >= 0) then
+		jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_removeAt_1__hI(DropCellPositionHistory__uget_layerList(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function DropCellPositionHistory__m_removeAll_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_index: int64 = 0
+	while (l_index ~= (-1)) do
+		l_index = jm_indexOf_1__hO(DropCellPositionHistory__uget_layerList(this), l_layerInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_index >= 0) then
+			jm_removeAt_1__hI(DropCellPositionHistory__uget_positionList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeAt_1__hI(DropCellPositionHistory__uget_layerList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DropCellPositionHistory__m_clear_0(this: int64): int64
+	jm_clear_0(DropCellPositionHistory__uget_positionList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(DropCellPositionHistory__uget_layerList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DropCellPositionHistory__m_isCellPositionWithDrop_1__pO(this: int64, p_cellPosition: int64): int64
+	local l_cellPosition: int64 = p_cellPosition
+	return jm_contains_1__hO(DropCellPositionHistory__uget_positionList(this), l_cellPosition)
+end
+function DropCellPositionHistory__m_anyCellPositionWithDrop_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	do
+		local l_index: int64 = ji((jm_size_0(l_list) - 1))
+		local jfirst_N69994: boolean = true
+		while true do
+			if (not jfirst_N69994) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N69994 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			if jt(jm_isCellPositionWithDrop_1__hO(this, jm_get_1__hI(l_list, l_index))) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DropCellPositionHistory__m_getCellPositionWithDrop_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_cellPosition: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(l_list) - 1))
+		local jfirst_N70245: boolean = true
+		while true do
+			if (not jfirst_N70245) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N70245 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_cellPosition = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isCellPositionWithDrop_1__hO(this, l_cellPosition)) then
+				return l_cellPosition
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jgetf_NONE(DropCellPositionHistory__uget_cellPositionFactory(this))
+end
+function DropCellPositionHistory__m_getLayerInterface_1__pO(this: int64, p_cellPosition: int64): int64
+	local l_cellPosition: int64 = p_cellPosition
+	local l_index: int64 = jm_indexOf_1__hO(DropCellPositionHistory__uget_positionList(this), l_cellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_index >= 0) then
+		return jm_get_1__hI(DropCellPositionHistory__uget_layerList(this), l_index)
+	else
+		return AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
+	end
+	return 0
+end
+

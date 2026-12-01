@@ -1,0 +1,256 @@
+-- jpackage org.allbinary.layer
+-- jclass LayerManager extends Object
+-- jfield LayerManager logUtil commonStrings systemWrapper tsUtil layerManagerLogging list anyType
+global LayerManager__sinit: int64 = 0
+function LayerManager__clinit(): int64
+	if (LayerManager__sinit ~= 0) then
+		return 0
+	end
+	LayerManager__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LayerManager__initFields(this: int64): int64
+	LayerManager__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__uset_systemWrapper(this, ABSystemWrapper__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__uset_anyType(this, SynchObject__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LayerManager__init_1(this: int64, p_layerManagerLogging: int64): int64
+	local l_layerManagerLogging: int64 = p_layerManagerLogging
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__initFields(this)
+	do local jv_t0: int64 = LayerManager__uget_logUtil(this) local jv_t1: int64 = jgetf_START(LayerManager__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(LayerManager__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__uset_layerManagerLogging(this, l_layerManagerLogging)
+	return 0
+end
+function LayerManager__new_1(p_layerManagerLogging: int64): int64
+	LayerManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LayerManager local jv_t1: int64 = jsize_LayerManager in jnew(jv_t0, jv_t1) end)
+	LayerManager__init_1(this, p_layerManagerLogging)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LayerManager__m_contains_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	return jm_contains_1__hO(LayerManager__uget_list(this), l_layerInterface)
+end
+function LayerManager__m_update_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_had: int64 = jm_remove_1__hO(LayerManager__uget_list(this), l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_had) then
+		local l_nextLayerInterface: int64 = 0
+		local l_size: int64 = jm_size_0(LayerManager__uget_list(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N71513: boolean = true
+			while true do
+				if (not jfirst_N71513) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71513 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_nextLayerInterface = jm_get_1__hI(LayerManager__uget_list(this), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (do local jl_t0: int64 = jm_getZP_0(l_layerInterface) in (jl_t0 > jm_getZP_0(l_nextLayerInterface)) end) then
+					jm_addAt_2__hIO(LayerManager__uget_list(this), l_index, l_layerInterface)
+					if (jexc ~= 0) then
+						break
+					end
+					return 0
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hO(LayerManager__uget_list(this), l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function LayerManager__m_insert_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_nextLayerInterface: int64 = 0
+	local l_size: int64 = jm_size_0(LayerManager__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N71915: boolean = true
+		while true do
+			if (not jfirst_N71915) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71915 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_nextLayerInterface = jm_get_1__hI(LayerManager__uget_list(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t0: int64 = jm_getZP_0(l_layerInterface) in (jl_t0 > jm_getZP_0(l_nextLayerInterface)) end) then
+				jm_appendAt_2__hOI(this, l_layerInterface, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hO(this, l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LayerManager__m_append_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	jm_append_1__hO(LayerManager__uget_layerManagerLogging(this), l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hO(LayerManager__uget_list(this), l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LayerManager__m_appendAt_2__pOI(this: int64, p_layerInterface: int64, p_index: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_index: int64 = p_index
+	jm_appendAt_2__hOI(LayerManager__uget_layerManagerLogging(this), l_layerInterface, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addAt_2__hIO(LayerManager__uget_list(this), l_index, l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LayerManager__m_remove_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	do
+		jm_remove_1__hO(LayerManager__uget_layerManagerLogging(this), l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_result: int64 = jm_remove_1__hO(LayerManager__uget_list(this), l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_removeResult_3__hOOZ(LayerManager__uget_layerManagerLogging(this), this, l_layerInterface, l_result)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function LayerManager__m_getLayerAt_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jr_aget(jgetf_objectArray(LayerManager__uget_list(this)), l_index)
+end
+function LayerManager__m_getSize_0(this: int64): int64
+	return jm_size_0(LayerManager__uget_list(this))
+end
+function LayerManager__m_cleanup_0(this: int64): int64
+	do
+		jm_clear_0(LayerManager__uget_list(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_clear_0(LayerManager__uget_layerManagerLogging(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_gc_0(LayerManager__uget_tsUtil(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_gc_0(LayerManager__uget_tsUtil(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function LayerManager__m_paint_3__pOII(this: int64, p_g: int64, p_x: int64, p_y: int64): int64
+	local l_g: int64 = p_g
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do
+		local l_comp: int64 = 0
+		do
+			local l_index: int64 = jm_size_0(LayerManager__uget_list(this))
+			local jfirst_N73086: boolean = true
+			while true do
+				jfirst_N73086 = false
+				if (not (jr_predec(&l_index) >= 0)) then
+					break
+				end
+				l_comp = jr_aget(jgetf_objectArray(LayerManager__uget_list(this)), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if ((l_comp ~= 0) and jt(jm_isVisible_0(l_comp))) then
+					jm_paint_1__hO(l_comp, l_g)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

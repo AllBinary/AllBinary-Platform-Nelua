@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.game.input.mapping
+-- jclass MotionInputMappingEventListener extends Object implements InputMappingEventListenerInterface
+global MotionInputMappingEventListener__sinit: int64 = 0
+function MotionInputMappingEventListener__clinit(): int64
+	if (MotionInputMappingEventListener__sinit ~= 0) then
+		return 0
+	end
+	MotionInputMappingEventListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MotionInputMappingEventListener__initFields(this: int64): int64
+	return 0
+end
+function MotionInputMappingEventListener__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MotionInputMappingEventListener__initFields(this)
+end
+function MotionInputMappingEventListener__new_0(): int64
+	MotionInputMappingEventListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionInputMappingEventListener local jv_t1: int64 = jsize_MotionInputMappingEventListener in jnew(jv_t0, jv_t1) end)
+	MotionInputMappingEventListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MotionInputMappingEventListener__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionInputMappingEventListener__m_onInputMappingEvent_1__pO(this: int64, p_inputMappingEvent: int64): int64
+	local l_inputMappingEvent: int64 = p_inputMappingEvent
+	jm_updateAll_0(GameKeyCompleteMotionGestureInputEventFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BasicTouchInputFactory__s_getInstance_0() local jv_t1: int64 = jm_getInputToGameKeyMapping_0(l_inputMappingEvent) jm_updateAll_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

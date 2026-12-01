@@ -1,0 +1,133 @@
+-- jpackage org.allbinary.input.automation.module
+-- jclass InputAutomationModuleFactoryFactory extends Object
+-- jfield InputAutomationModuleFactoryFactory logUtil hashMap defaultListModelHelper helpSetListenerInterface
+global InputAutomationModuleFactoryFactory__sinit: int64 = 0
+function InputAutomationModuleFactoryFactory__clinit(): int64
+	if (InputAutomationModuleFactoryFactory__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationModuleFactoryFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputAutomationModuleFactoryFactory__initFields(this: int64): int64
+	InputAutomationModuleFactoryFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleFactoryFactory__init_2(this: int64, p_inputAutomationModuleConfigurations: int64, p_helpSetListenerInterface: int64): int64
+	local l_inputAutomationModuleConfigurations: int64 = p_inputAutomationModuleConfigurations
+	local l_helpSetListenerInterface: int64 = p_helpSetListenerInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleFactoryFactory__initFields(this)
+	InputAutomationModuleFactoryFactory__uset_helpSetListenerInterface(this, l_helpSetListenerInterface)
+	InputAutomationModuleFactoryFactory__uset_defaultListModelHelper(this, DefaultListModelHelper__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleFactoryFactory__uset_hashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_collection: int64 = jm_values_0(jm_getHashMap_0(l_inputAutomationModuleConfigurations))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_iterator: int64 = jm_iterator_0(l_collection)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputAutomationModuleConfiguration: int64 = 0
+	while jt(jm_hasNext_0(l_iterator)) do
+		l_inputAutomationModuleConfiguration = jm_next_0(l_iterator)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(this, l_inputAutomationModuleConfiguration)
+		if (jexc ~= 0) then
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initDefaultModelList_0(InputAutomationModuleFactoryFactory__uget_defaultListModelHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = InputAutomationModuleFactoryFactory__uget_logUtil(this) local jv_t3: int64 = jr_concat((do local jv_t0: int64 = jr_concat(jr_concat(jr_str("Loaded "), jr_strOfLong(jm_size_0(InputAutomationModuleFactoryFactory__uget_hashMap(this)))), jr_str("/")) local jv_t1: int64 = jr_strOf(jm_getSize_0(jm_getListModel_0(InputAutomationModuleFactoryFactory__uget_defaultListModelHelper(this)))) in jr_concat(jv_t0, jv_t1) end), jr_str(" Input Automation Modules")) local jv_t4: int64 = this local jv_t5: int64 = jr_str("Contructor") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleFactoryFactory__new_2(p_inputAutomationModuleConfigurations: int64, p_helpSetListenerInterface: int64): int64
+	InputAutomationModuleFactoryFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationModuleFactoryFactory local jv_t1: int64 = jsize_InputAutomationModuleFactoryFactory in jnew(jv_t0, jv_t1) end)
+	InputAutomationModuleFactoryFactory__init_2(this, p_inputAutomationModuleConfigurations, p_helpSetListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationModuleFactoryFactory__m_add_1__pO(this: int64, p_inputAutomationModuleConfiguration: int64): int64
+	local l_inputAutomationModuleConfiguration: int64 = p_inputAutomationModuleConfiguration
+	local l_inputAutomationModuleInterface: int64 = jm_getInputAutomationModuleInterface_0(l_inputAutomationModuleConfiguration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = InputAutomationModuleFactoryFactory__uget_hashMap(this) local jv_t1: int64 = jm_getName_0(l_inputAutomationModuleConfiguration) local jv_t2: int64 = l_inputAutomationModuleInterface jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = InputAutomationModuleFactoryFactory__uget_defaultListModelHelper(this) local jv_t4: int64 = jm_getName_0(l_inputAutomationModuleConfiguration) jm_add_1__hS(jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_helpSet: int64 = jm_getHelpSet_0(l_inputAutomationModuleInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(JavaHelpSetNotifier__s_isNotified_1__hO(l_helpSet))) then
+		local l_helpSetEvent: int64 = HelpSetEvent__new_3(this, l_helpSet, HelpSetEvent__sget_HELPSET_ADDED())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_helpSetAdded_1__hO(InputAutomationModuleFactoryFactory__uget_helpSetListenerInterface(this), l_helpSetEvent)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function InputAutomationModuleFactoryFactory__m_getListModel_0(this: int64): int64
+	return jm_getListModel_0(InputAutomationModuleFactoryFactory__uget_defaultListModelHelper(this))
+end
+function InputAutomationModuleFactoryFactory__m_getInstance_1__pS(this: int64, p_moduleName: int64): int64
+	local l_moduleName: int64 = p_moduleName
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = InputAutomationModuleFactoryFactory__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Getting Module: "), l_moduleName) local jv_t2: int64 = this local jv_t3: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputAutomationModuleFactoryInterface: int64 = jm_get_1__hS(InputAutomationModuleFactoryFactory__uget_hashMap(this), l_moduleName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputAutomationModuleFactoryInterface == 0) then
+		do local jv_t4: int64 = InputAutomationModuleFactoryFactory__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_concat(jr_str("Module: "), l_moduleName), jr_str(" was null")) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_inputAutomationModuleFactoryInterface
+end
+

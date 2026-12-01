@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass ReleaseHelper extends Object
+-- jfield ReleaseHelper touchButtonRecognizer
+global ReleaseHelper__sinit: int64 = 0
+function ReleaseHelper__clinit(): int64
+	if (ReleaseHelper__sinit ~= 0) then
+		return 0
+	end
+	ReleaseHelper__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ReleaseHelper__initFields(this: int64): int64
+	return 0
+end
+function ReleaseHelper__init_1(this: int64, p_touchButtonRecognizer: int64): int64
+	local l_touchButtonRecognizer: int64 = p_touchButtonRecognizer
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ReleaseHelper__initFields(this)
+	ReleaseHelper__uset_touchButtonRecognizer(this, l_touchButtonRecognizer)
+	return 0
+end
+function ReleaseHelper__new_1(p_touchButtonRecognizer: int64): int64
+	ReleaseHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ReleaseHelper local jv_t1: int64 = jsize_ReleaseHelper in jnew(jv_t0, jv_t1) end)
+	ReleaseHelper__init_1(this, p_touchButtonRecognizer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ReleaseHelper__m_release_2__pOI(this: int64, p_touchButtonInput: int64, p_deviceId: int64): int64
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	local l_deviceId: int64 = p_deviceId
+	local l_nextTouchButtonInput: int64 = 0
+	local l_gameKeyEvent: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this))) - 1))
+		local jfirst_N67207: boolean = true
+		while true do
+			if (not jfirst_N67207) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67207 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this)), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this)), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(ReleaseHelper__uget_touchButtonRecognizer(this)), l_deviceId), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(ReleaseHelper__uget_touchButtonRecognizer(this)), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

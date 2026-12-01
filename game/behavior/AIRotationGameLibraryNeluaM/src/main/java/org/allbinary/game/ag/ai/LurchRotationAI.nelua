@@ -1,0 +1,90 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass LurchRotationAI extends LurchAI
+-- jfield LurchRotationAI rotationAnimationInterface
+global LurchRotationAI__sinit: int64 = 0
+function LurchRotationAI__clinit(): int64
+	if (LurchRotationAI__sinit ~= 0) then
+		return 0
+	end
+	LurchRotationAI__sinit = 1
+	LurchAI__clinit()
+	return 0
+end
+function LurchRotationAI__initFields(this: int64): int64
+	return 0
+end
+function LurchRotationAI__init_2(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	LurchAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LurchRotationAI__initFields(this)
+	local l_rotationAnimationInterfaceCompositeInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LurchRotationAI__uset_rotationAnimationInterface(this, jm_getRotationAnimationInterface_0(l_rotationAnimationInterfaceCompositeInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LurchRotationAI__new_2(p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	LurchRotationAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LurchRotationAI local jv_t1: int64 = jsize_LurchRotationAI in jnew(jv_t0, jv_t1) end)
+	LurchRotationAI__init_2(this, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LurchRotationAI__m_reverse_0(this: int64): int64
+	LurchAI__m_reverse_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LurchRotationAI__m_update_0(this: int64): int64
+	if (LurchRotationAI__uget_currentRelativeAngle(this) == 0) then
+		local l_rotationAnimationInterface: int64 = LurchRotationAI__uget_rotationAnimationInterface(this)
+		local l_angleIncrementInfo: int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_rotationAnimationInterfaceCompositeInterface: int64 = jm_getOwnerLayerInterface_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (LurchRotationAI__uget_currentRelativeAngle(this) == 180) then
+		local l_rotationAnimationInterface_d1: int64 = LurchRotationAI__uget_rotationAnimationInterface(this)
+		local l_angleIncrementInfo_d1: int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface_d1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_rotationAnimationInterfaceCompositeInterface_d1: int64 = jm_getOwnerLayerInterface_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface_d1, jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo_d1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

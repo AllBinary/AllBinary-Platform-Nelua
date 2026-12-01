@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.collision
+-- jclass RectangleCollisionUtil extends Object
+global RectangleCollisionUtil__sinit: int64 = 0
+function RectangleCollisionUtil__clinit(): int64
+	if (RectangleCollisionUtil__sinit ~= 0) then
+		return 0
+	end
+	RectangleCollisionUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RectangleCollisionUtil__initFields(this: int64): int64
+	return 0
+end
+function RectangleCollisionUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RectangleCollisionUtil__initFields(this)
+	return 0
+end
+function RectangleCollisionUtil__new_0(): int64
+	RectangleCollisionUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RectangleCollisionUtil local jv_t1: int64 = jsize_RectangleCollisionUtil in jnew(jv_t0, jv_t1) end)
+	RectangleCollisionUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RectangleCollisionUtil__s_isCollision_2__pOO(p_rectangle: int64, p_point: int64): int64
+	RectangleCollisionUtil__clinit()
+	local l_rectangle: int64 = p_rectangle
+	local l_point: int64 = p_point
+	if ((((do local jl_t1: int64 = jm_getX_0(l_point) in (jl_t1 > (ji((do local jl_t0: int64 = jgetf_x(l_rectangle) in (jl_t0 + jm_getWidth_0(l_rectangle)) end)))) end) or (do local jl_t3: int64 = jm_getY_0(l_point) in (jl_t3 > (ji((do local jl_t2: int64 = jgetf_y(l_rectangle) in (jl_t2 + jm_getHeight_0(l_rectangle)) end)))) end)) or (do local jl_t4: int64 = jm_getX_0(l_point) in (jl_t4 < jgetf_x(l_rectangle)) end)) or (do local jl_t5: int64 = jm_getY_0(l_point) in (jl_t5 < jgetf_y(l_rectangle)) end)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function RectangleCollisionUtil__s_isCollision_2__pOO(p_rectangle1: int64, p_rectangle2: int64): int64
+	RectangleCollisionUtil__clinit()
+	local l_rectangle1: int64 = p_rectangle1
+	local l_rectangle2: int64 = p_rectangle2
+	return (do local jv_t4: int64 = jgetf_x(l_rectangle1) local jv_t5: int64 = jgetf_y(l_rectangle1) local jv_t6: int64 = ji((do local jl_t0: int64 = jgetf_x(l_rectangle1) in (jl_t0 + jgetf_width(l_rectangle1)) end)) local jv_t7: int64 = ji((do local jl_t1: int64 = jgetf_y(l_rectangle1) in (jl_t1 + jgetf_height(l_rectangle1)) end)) local jv_t8: int64 = jgetf_x(l_rectangle2) local jv_t9: int64 = jgetf_y(l_rectangle2) local jv_t10: int64 = ji((do local jl_t2: int64 = jgetf_x(l_rectangle2) in (jl_t2 + jgetf_width(l_rectangle2)) end)) local jv_t11: int64 = ji((do local jl_t3: int64 = jgetf_y(l_rectangle2) in (jl_t3 + jgetf_height(l_rectangle2)) end)) in RectangleCollisionUtil__s_isCollision_8__hIIIIIIII(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end)
+end
+function RectangleCollisionUtil__s_isCollision_8__pIIIIIIII(p_rectX1: int64, p_rectY1: int64, p_rectX2: int64, p_rectY2: int64, p_rect2X1: int64, p_rect2Y1: int64, p_rect2X2: int64, p_rect2Y2: int64): int64
+	RectangleCollisionUtil__clinit()
+	local l_rectX1: int64 = p_rectX1
+	local l_rectY1: int64 = p_rectY1
+	local l_rectX2: int64 = p_rectX2
+	local l_rectY2: int64 = p_rectY2
+	local l_rect2X1: int64 = p_rect2X1
+	local l_rect2Y1: int64 = p_rect2Y1
+	local l_rect2X2: int64 = p_rect2X2
+	local l_rect2Y2: int64 = p_rect2Y2
+	if ((((l_rect2X1 >= l_rectX2) or (l_rect2Y1 >= l_rectY2)) or (l_rect2X2 <= l_rectX1)) or (l_rect2Y2 <= l_rectY1)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+

@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass PreGameSelectorPaintable extends InitUpdatePaintable
+-- jfield PreGameSelectorPaintable title canvasDrawLineString preGameScrollSelectionForm
+global PreGameSelectorPaintable__sinit: int64 = 0
+function PreGameSelectorPaintable__clinit(): int64
+	if (PreGameSelectorPaintable__sinit ~= 0) then
+		return 0
+	end
+	PreGameSelectorPaintable__sinit = 1
+	InitUpdatePaintable__clinit()
+	return 0
+end
+function PreGameSelectorPaintable__initFields(this: int64): int64
+	return 0
+end
+function PreGameSelectorPaintable__init_2(this: int64, p_title: int64, p_preGameScrollSelectionForm: int64): int64
+	local l_title: int64 = p_title
+	local l_preGameScrollSelectionForm: int64 = p_preGameScrollSelectionForm
+	InitUpdatePaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectorPaintable__initFields(this)
+	PreGameSelectorPaintable__uset_title(this, l_title)
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectorPaintable__uset_canvasDrawLineString(this, CanvasDrawLineString__new_2(jm_getLastHalfWidth_0(l_displayInfo), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectorPaintable__uset_preGameScrollSelectionForm(this, l_preGameScrollSelectionForm)
+	return 0
+end
+function PreGameSelectorPaintable__new_2(p_title: int64, p_preGameScrollSelectionForm: int64): int64
+	PreGameSelectorPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreGameSelectorPaintable local jv_t1: int64 = jsize_PreGameSelectorPaintable in jnew(jv_t0, jv_t1) end)
+	PreGameSelectorPaintable__init_2(this, p_title, p_preGameScrollSelectionForm)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreGameSelectorPaintable__m_update_0(this: int64): int64
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectorPaintable__uset_canvasDrawLineString(this, CanvasDrawLineString__new_2(jm_getLastHalfWidth_0(l_displayInfo), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PreGameSelectorPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_setColor_1__hI(l_graphics, jm_intValue_0(jgetf_WHITE(BasicColorFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = PreGameSelectorPaintable__uget_canvasDrawLineString(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = PreGameSelectorPaintable__uget_title(this) jm_paint_3__hOSI(jv_t0, jv_t1, jv_t2, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(jm_getPreGameSelectionForm_0(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PreGameSelectorPaintable__m_getPreGameSelectionForm_0(this: int64): int64
+	return PreGameSelectorPaintable__uget_preGameScrollSelectionForm(this)
+end
+

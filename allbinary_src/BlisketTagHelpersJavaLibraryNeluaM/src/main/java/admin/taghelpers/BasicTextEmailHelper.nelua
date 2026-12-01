@@ -1,0 +1,68 @@
+-- jpackage admin.taghelpers
+-- jclass BasicTextEmailHelper extends TagHelper
+-- jfield BasicTextEmailHelper abeClientInformation hashMap pageContext
+global BasicTextEmailHelper__sinit: int64 = 0
+function BasicTextEmailHelper__clinit(): int64
+	if (BasicTextEmailHelper__sinit ~= 0) then
+		return 0
+	end
+	BasicTextEmailHelper__sinit = 1
+	TagHelper__clinit()
+	return 0
+end
+function BasicTextEmailHelper__initFields(this: int64): int64
+	BasicTextEmailHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTextEmailHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	TagHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextEmailHelper__initFields(this)
+	BasicTextEmailHelper__uset_pageContext(this, l_pageContext)
+	BasicTextEmailHelper__uset_hashMap(this, l_hashMap)
+	return 0
+end
+function BasicTextEmailHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	BasicTextEmailHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTextEmailHelper local jv_t1: int64 = jsize_BasicTextEmailHelper in jnew(jv_t0, jv_t1) end)
+	BasicTextEmailHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTextEmailHelper__m_send_0(this: int64): int64
+	local l_adminEmailSubject: int64 = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap(this), jr_str("Subject"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adminEmailTextBody: int64 = jm_get_1__hS(BasicTextEmailHelper__uget_hashMap(this), jr_str("Body"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adminBasicEmailInfo: int64 = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adminEmailInfo: int64 = EmailInfo__new_1(l_adminBasicEmailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adminUserEmailEventHandler: int64 = (do local jv_t0: int64 = AdminUserEmailEventHandlerSingletons__s_getInstance_0() local jv_t1: int64 = BasicTextEmailHelper__uget_abeClientInformation(this) local jv_t2: int64 = UserEmailEventNameData__sget_INSTALLER() in jm_getInstance_2__hOU(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_INSTALLER(), l_adminEmailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

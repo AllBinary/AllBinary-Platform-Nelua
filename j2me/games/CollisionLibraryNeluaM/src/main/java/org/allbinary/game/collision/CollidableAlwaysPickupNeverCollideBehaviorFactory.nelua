@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.game.collision
+-- jclass CollidableAlwaysPickupNeverCollideBehaviorFactory extends CollidableBaseBehaviorFactory
+-- jfield CollidableAlwaysPickupNeverCollideBehaviorFactory instance
+global CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit: int64 = 0
+global CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC: int64 = 0
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC(): int64
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
+	return CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__sset_instanceC(v: int64): int64
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC = v
+	return v
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit(): int64
+	if (CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit ~= 0) then
+		return 0
+	end
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__sinit = 1
+	CollidableBaseBehaviorFactory__clinit()
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__sv_instanceC = CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0()
+	return 0
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__initFields(this: int64): int64
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__uset_instance(this, CollidableAlwaysPickupNeverCollideBehavior__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__init_0(this: int64): int64
+	CollidableBaseBehaviorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CollidableAlwaysPickupNeverCollideBehaviorFactory__initFields(this)
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__new_0(): int64
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollidableAlwaysPickupNeverCollideBehaviorFactory local jv_t1: int64 = jsize_CollidableAlwaysPickupNeverCollideBehaviorFactory in jnew(jv_t0, jv_t1) end)
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__s_getInstance_0(): int64
+	CollidableAlwaysPickupNeverCollideBehaviorFactory__clinit()
+	return CollidableAlwaysPickupNeverCollideBehaviorFactory__sget_instanceC()
+end
+function CollidableAlwaysPickupNeverCollideBehaviorFactory__m_createBehavior_0(this: int64): int64
+	return CollidableAlwaysPickupNeverCollideBehaviorFactory__uget_instance(this)
+end
+

@@ -1,0 +1,96 @@
+-- jpackage org.allbinary.time
+-- jclass TimeTypeUtil extends Object
+-- jfield TimeTypeUtil NIGHT DAY
+global TimeTypeUtil__sinit: int64 = 0
+global TimeTypeUtil__sv_instance: int64 = 0
+function TimeTypeUtil__sget_instance(): int64
+	TimeTypeUtil__clinit()
+	return TimeTypeUtil__sv_instance
+end
+function TimeTypeUtil__sset_instance(v: int64): int64
+	TimeTypeUtil__clinit()
+	TimeTypeUtil__sv_instance = v
+	return v
+end
+function TimeTypeUtil__clinit(): int64
+	if (TimeTypeUtil__sinit ~= 0) then
+		return 0
+	end
+	TimeTypeUtil__sinit = 1
+	Object__clinit()
+	TimeTypeUtil__sv_instance = TimeTypeUtil__new_0()
+	return 0
+end
+function TimeTypeUtil__initFields(this: int64): int64
+	TimeTypeUtil__uset_NIGHT(this, jr_str("Night"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TimeTypeUtil__uset_DAY(this, jr_str("Day"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TimeTypeUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TimeTypeUtil__initFields(this)
+end
+function TimeTypeUtil__new_0(): int64
+	TimeTypeUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TimeTypeUtil local jv_t1: int64 = jsize_TimeTypeUtil in jnew(jv_t0, jv_t1) end)
+	TimeTypeUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TimeTypeUtil__s_getInstance_0(): int64
+	TimeTypeUtil__clinit()
+	return TimeTypeUtil__sget_instance()
+end
+function TimeTypeUtil__m_isNight_0(this: int64): int64
+	local l_hoursOfDay: int64 = jm_getHourOfDay_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jb(((l_hoursOfDay < 6) or (l_hoursOfDay > 18)))
+end
+function TimeTypeUtil__m_getHourOfDay_0(this: int64): int64
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY())
+end
+function TimeTypeUtil__m_getNightOrDay_0(this: int64): int64
+	return (do if jt(jm_isNight_0(this)) then in TimeTypeUtil__uget_NIGHT(this) else in TimeTypeUtil__uget_DAY(this) end end)
+end
+function TimeTypeUtil__m_getHourOfDay_1__pL(this: int64, p_timeInMillis: int64): int64
+	local l_timeInMillis: int64 = p_timeInMillis
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTimeInMillis_1__hL(l_calendar, l_timeInMillis)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_get_1__hI(l_calendar, Calendar__sget_HOUR_OF_DAY())
+end
+function TimeTypeUtil__m_isNight_1__pL(this: int64, p_timeInMillis: int64): int64
+	local l_timeInMillis: int64 = p_timeInMillis
+	local l_hoursOfDay: int64 = jm_getHourOfDay_1__hL(this, l_timeInMillis)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jb(((l_hoursOfDay < 6) or (l_hoursOfDay > 18)))
+end
+function TimeTypeUtil__m_getNightOrDay_1__pL(this: int64, p_timeInMillis: int64): int64
+	local l_timeInMillis: int64 = p_timeInMillis
+	return (do if jt(jm_isNight_1__hL(this, l_timeInMillis)) then in TimeTypeUtil__uget_NIGHT(this) else in TimeTypeUtil__uget_DAY(this) end end)
+end
+

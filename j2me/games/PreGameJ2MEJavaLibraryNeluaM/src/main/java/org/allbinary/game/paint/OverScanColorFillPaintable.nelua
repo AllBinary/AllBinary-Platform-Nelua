@@ -1,0 +1,45 @@
+-- jpackage org.allbinary.game.paint
+-- jclass OverScanColorFillPaintable extends ColorFillPaintable
+global OverScanColorFillPaintable__sinit: int64 = 0
+function OverScanColorFillPaintable__clinit(): int64
+	if (OverScanColorFillPaintable__sinit ~= 0) then
+		return 0
+	end
+	OverScanColorFillPaintable__sinit = 1
+	ColorFillPaintable__clinit()
+	return 0
+end
+function OverScanColorFillPaintable__initFields(this: int64): int64
+	return 0
+end
+function OverScanColorFillPaintable__init_1(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	ColorFillPaintable__init_1(this, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OverScanColorFillPaintable__initFields(this)
+	return 0
+end
+function OverScanColorFillPaintable__new_1(p_basicColor: int64): int64
+	OverScanColorFillPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OverScanColorFillPaintable local jv_t1: int64 = jsize_OverScanColorFillPaintable in jnew(jv_t0, jv_t1) end)
+	OverScanColorFillPaintable__init_1(this, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OverScanColorFillPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_setColor_1__hU(l_graphics, OverScanColorFillPaintable__uget_colorP(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = l_graphics local jv_t3: int64 = ji((0 - jm_getClipX_0(l_graphics))) local jv_t4: int64 = ji((0 - jm_getClipY_0(l_graphics))) local jv_t5: int64 = ji((do local jl_t0: int64 = jm_getLastWidth_0(OverScanColorFillPaintable__uget_displayInfoSingleton(this)) in (jl_t0 + (ji((jm_getClipX_0(l_graphics) * 2)))) end)) local jv_t6: int64 = ji((do local jl_t1: int64 = jm_getLastHeight_0(OverScanColorFillPaintable__uget_displayInfoSingleton(this)) in (jl_t1 + (ji((jm_getClipY_0(l_graphics) * 2)))) end)) jm_fillRect_4__hIIII(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

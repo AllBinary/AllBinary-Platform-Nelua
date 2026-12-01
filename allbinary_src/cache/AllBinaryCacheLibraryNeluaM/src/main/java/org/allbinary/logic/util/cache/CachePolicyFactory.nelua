@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.logic.util.cache
+-- jclass CachePolicyFactory extends Object
+-- jfield CachePolicyFactory NAME MAX_TIME_THOUSAND_MAX THIRTY_MINUTES_TEN_THOUSAND_MAX THIRTY_MINUTES_FIFTY_THOUSAND_MAX ONE_MINUTE_FIVE_MAX ONE_MINUTE_TEN_MAX ONE_MINUTE_ONE_HUNDRED_MAX
+global CachePolicyFactory__sinit: int64 = 0
+global CachePolicyFactory__sv_instance: int64 = 0
+function CachePolicyFactory__sget_instance(): int64
+	CachePolicyFactory__clinit()
+	return CachePolicyFactory__sv_instance
+end
+function CachePolicyFactory__sset_instance(v: int64): int64
+	CachePolicyFactory__clinit()
+	CachePolicyFactory__sv_instance = v
+	return v
+end
+function CachePolicyFactory__clinit(): int64
+	if (CachePolicyFactory__sinit ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__sinit = 1
+	Object__clinit()
+	CachePolicyFactory__sv_instance = CachePolicyFactory__new_0()
+	return 0
+end
+function CachePolicyFactory__initFields(this: int64): int64
+	CachePolicyFactory__uset_NAME(this, jr_str("lru"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__uset_MAX_TIME_THOUSAND_MAX(this, (do local jv_t0: int64 = CachePolicyFactory__uget_NAME(this) local jv_t1: int64 = Long__sget_MAX_VALUE() in CachePolicy__new_3(jv_t0, jv_t1, 1000) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__uset_THIRTY_MINUTES_TEN_THOUSAND_MAX(this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this), ji((ji((1000 * 60)) * 30)), 10000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__uset_THIRTY_MINUTES_FIFTY_THOUSAND_MAX(this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this), ji((ji((1000 * 60)) * 30)), 100000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__uset_ONE_MINUTE_FIVE_MAX(this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this), ji((ji((1000 * 60)) * 1)), 5))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__uset_ONE_MINUTE_TEN_MAX(this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this), ji((ji((1000 * 60)) * 1)), 10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicyFactory__uset_ONE_MINUTE_ONE_HUNDRED_MAX(this, CachePolicy__new_3(CachePolicyFactory__uget_NAME(this), ji((ji((1000 * 60)) * 1)), 100))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CachePolicyFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CachePolicyFactory__initFields(this)
+end
+function CachePolicyFactory__new_0(): int64
+	CachePolicyFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CachePolicyFactory local jv_t1: int64 = jsize_CachePolicyFactory in jnew(jv_t0, jv_t1) end)
+	CachePolicyFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CachePolicyFactory__s_getInstance_0(): int64
+	CachePolicyFactory__clinit()
+	return CachePolicyFactory__sget_instance()
+end
+

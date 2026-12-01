@@ -1,0 +1,160 @@
+-- jpackage org.allbinary.java.runtime.process.git
+-- jclass GitProcessHelper extends Object
+-- jfield GitProcessHelper trackedStrings
+global GitProcessHelper__sinit: int64 = 0
+global GitProcessHelper__sv_instance: int64 = 0
+function GitProcessHelper__sget_instance(): int64
+	GitProcessHelper__clinit()
+	return GitProcessHelper__sv_instance
+end
+function GitProcessHelper__sset_instance(v: int64): int64
+	GitProcessHelper__clinit()
+	GitProcessHelper__sv_instance = v
+	return v
+end
+function GitProcessHelper__clinit(): int64
+	if (GitProcessHelper__sinit ~= 0) then
+		return 0
+	end
+	GitProcessHelper__sinit = 1
+	Object__clinit()
+	GitProcessHelper__sv_instance = GitProcessHelper__new_0()
+	return 0
+end
+function GitProcessHelper__initFields(this: int64): int64
+	GitProcessHelper__uset_trackedStrings(this, TrackedStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GitProcessHelper__s_getInstance_0(): int64
+	GitProcessHelper__clinit()
+	return GitProcessHelper__sget_instance()
+end
+function GitProcessHelper__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GitProcessHelper__initFields(this)
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_THIS_IS_SLOW: int64 = jr_str("This is slow consider path exclusion instead")
+	jm_putF_3__hSOS(l_logUtil, l_THIS_IS_SLOW, this, jgetf_CONSTRUCTOR(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GitProcessHelper__new_0(): int64
+	GitProcessHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GitProcessHelper local jv_t1: int64 = jsize_GitProcessHelper in jnew(jv_t0, jv_t1) end)
+	GitProcessHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GitProcessHelper__m_trackedFiles_2__pSS(this: int64, p_rootAsString: int64, p_pathspec: int64): int64
+	local l_rootAsString: int64 = p_rootAsString
+	local l_pathspec: int64 = p_pathspec
+	return jm_trackedFiles_3__hSSS(this, l_rootAsString, l_pathspec, jr_str(".java"))
+end
+function GitProcessHelper__m_trackedFiles_3__pSSS(this: int64, p_rootAsString: int64, p_pathspec: int64, p_suffix: int64): int64
+	local l_rootAsString: int64 = p_rootAsString
+	local l_pathspec: int64 = p_pathspec
+	local l_suffix: int64 = p_suffix
+	local l_process: int64 = jm_start_0((do local jv_t7: int64 = (do local jv_t0: int64 = jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this)) local jv_t1: int64 = jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this)) local jv_t2: int64 = l_rootAsString local jv_t3: int64 = jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this)) local jv_t4: int64 = jgetf_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(GitProcessHelper__uget_trackedStrings(this)) local jv_t5: int64 = jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this)) local jv_t6: int64 = l_pathspec in ProcessBuilder__new_7(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end) local jv_t8: int64 = jgetf_INHERIT(ProcessBuilder__sget_Redirect()) in jm_redirectError_1__hU(jv_t7, jv_t8) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_output: int64 = jm_readAllBytes_0(jm_getInputStream_0(l_process))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_exitCode: int64 = jm_waitFor_0(l_process)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_exitCode ~= 0) then
+		jthrow(IllegalStateException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("git ls-files failed for ")), l_rootAsString), jr_str(" with exit code ")), l_exitCode))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_files: int64 = ArrayList__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_start: int64 = 0
+	local l_relativePath: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N78428: boolean = true
+		while true do
+			if (not jfirst_N78428) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N78428 = false
+			if (not (l_index < jr_alen(l_output))) then
+				break
+			end
+			if (jr_aget(l_output, l_index) == 0) then
+				l_relativePath = jr_newString1(l_output)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jm_endsWith_1__hS(l_relativePath, l_suffix)) then
+					jm_add_1__hS(l_files, l_relativePath)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				l_start = ji((l_index + 1))
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_files
+end
+function GitProcessHelper__m_isTracked_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	while true do
+		local l_nativeFile: int64 = AbFileNativeUtil__s_get_1__hO(l_file)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_parentFile: int64 = jm_getParentFile_0(l_nativeFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_process: int64 = jm_start_0(jm_redirectErrorStream_1__hZ((do local jv_t0: int64 = jgetf_GIT_COMMAND(GitProcessHelper__uget_trackedStrings(this)) local jv_t1: int64 = jgetf_CHANGE_DIRECTORY_OPTION(GitProcessHelper__uget_trackedStrings(this)) local jv_t2: int64 = jm_getPath_0(l_parentFile) local jv_t3: int64 = jgetf_LIST_FILES_COMMAND(GitProcessHelper__uget_trackedStrings(this)) local jv_t4: int64 = jgetf_ERROR_UNMATCH_OPTION(GitProcessHelper__uget_trackedStrings(this)) local jv_t5: int64 = jgetf_PATHSPEC_SEPARATOR(GitProcessHelper__uget_trackedStrings(this)) local jv_t6: int64 = jm_getName_0(l_nativeFile) in ProcessBuilder__new_7(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end), 1))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_readAllBytes_0(jm_getInputStream_0(l_process))
+		if (jexc ~= 0) then
+			break
+		end
+		return jb((jm_waitFor_0(l_process) == 0))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,151 @@
+-- jpackage org.allbinary.android.input.motion.button
+-- jclass TouchButtonAndroidResources extends Init
+global TouchButtonAndroidResources__sinit: int64 = 0
+function TouchButtonAndroidResources__clinit(): int64
+	if (TouchButtonAndroidResources__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonAndroidResources__sinit = 1
+	Init__clinit()
+	return 0
+end
+function TouchButtonAndroidResources__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonAndroidResources__init_0(this: int64): int64
+	Init__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TouchButtonAndroidResources__initFields(this)
+end
+function TouchButtonAndroidResources__new_0(): int64
+	TouchButtonAndroidResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonAndroidResources local jv_t1: int64 = jsize_TouchButtonAndroidResources in jnew(jv_t0, jv_t1) end)
+	TouchButtonAndroidResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchButtonAndroidResources__m_init_0(this: int64): int64
+	local l_resourceUtil: int64 = ResourceUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_androidResources: int64 = AndroidResources__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_RESOURCE_STRING_ARRAY: int64 = (do local jv_t0: int64 = TouchButtonBlankResource__s_getInstance_0() local jv_t1: int64 = TouchButtonGenericActionResource__s_getInstance_0() local jv_t2: int64 = TouchButtonStartResource__s_getInstance_0() local jv_t3: int64 = TouchButtonUpResource__s_getInstance_0() local jv_t4: int64 = TouchButtonDownResource__s_getInstance_0() local jv_t5: int64 = TouchButtonTurnLeftResource__s_getInstance_0() local jv_t6: int64 = TouchButtonTurnRightResource__s_getInstance_0() local jv_t7: int64 = TouchButtonStrafeLeftResource__s_getInstance_0() local jv_t8: int64 = TouchButtonStrafeRightResource__s_getInstance_0() local ja_t9: [9]int64 = {jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8} in jr_arrayOfN((@*[0]int64)(&ja_t9), 9) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_RESOURCE_ARRAY: int64 = jr_newArray(jr_alen(l_RESOURCE_STRING_ARRAY))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) == 128) then
+		jr_aset(l_RESOURCE_ARRAY, 0, jgetf_touch_button_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 1, jgetf_touch_button_generic_action_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 2, jgetf_touch_button_start_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 3, jgetf_touch_button_up_arrow_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 4, jgetf_touch_button_down_arrow_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 5, jgetf_touch_button_turn_left_arrow_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 6, jgetf_touch_button_turn_right_arrow_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 7, jgetf_touch_button_strafe_left_arrow_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 8, jgetf_touch_button_strafe_right_arrow_128_by_128(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))) then
+			do local jv_t10: int64 = l_resourceUtil local jv_t11: int64 = jgetf_HINT(jr_aget(l_RESOURCE_STRING_ARRAY, 2)) local jv_t12: int64 = Integer__s_valueOf_1__hI(jgetf_ouya_o(jgetf_raw(l_androidResources))) jm_addResource_2__hSU(jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		jr_aset(l_RESOURCE_ARRAY, 0, jgetf_touch_button_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 1, jgetf_touch_button_generic_action_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 2, jgetf_touch_button_start_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 3, jgetf_touch_button_up_arrow_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 4, jgetf_touch_button_down_arrow_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 5, jgetf_touch_button_turn_left_arrow_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 6, jgetf_touch_button_turn_right_arrow_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 7, jgetf_touch_button_strafe_left_arrow_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_aset(l_RESOURCE_ARRAY, 8, jgetf_touch_button_strafe_right_arrow_64_by_64(jgetf_raw(l_androidResources)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70302: boolean = true
+		while true do
+			if (not jfirst_N70302) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70302 = false
+			if (not (l_index < jr_alen(l_RESOURCE_ARRAY))) then
+				break
+			end
+			do local jv_t13: int64 = l_resourceUtil local jv_t14: int64 = jgetf_RESOURCE(jr_aget(l_RESOURCE_STRING_ARRAY, l_index)) local jv_t15: int64 = Integer__s_valueOf_1__hI(jr_aget(l_RESOURCE_ARRAY, l_index)) jm_addResource_2__hSU(jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

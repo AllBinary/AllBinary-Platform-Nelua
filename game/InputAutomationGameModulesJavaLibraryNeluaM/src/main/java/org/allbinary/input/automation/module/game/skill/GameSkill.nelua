@@ -1,0 +1,163 @@
+-- jpackage org.allbinary.input.automation.module.game.skill
+-- jclass GameSkill extends Object
+-- jfield GameSkill gameSkillType extra time vector GAME_SKILL_LABEL EXTRA_LABEL TIME_LABEL
+global GameSkill__sinit: int64 = 0
+global GameSkill__sv_hashMap: int64 = 0
+function GameSkill__sget_hashMap(): int64
+	GameSkill__clinit()
+	return GameSkill__sv_hashMap
+end
+function GameSkill__sset_hashMap(v: int64): int64
+	GameSkill__clinit()
+	GameSkill__sv_hashMap = v
+	return v
+end
+function GameSkill__clinit(): int64
+	if (GameSkill__sinit ~= 0) then
+		return 0
+	end
+	GameSkill__sinit = 1
+	Object__clinit()
+	GameSkill__sv_hashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	return 0
+end
+function GameSkill__initFields(this: int64): int64
+	GameSkill__uset_GAME_SKILL_LABEL(this, jr_str("GameSkill: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameSkill__uset_EXTRA_LABEL(this, jr_str("Extra: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameSkill__uset_TIME_LABEL(this, jr_str("Time: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameSkill__init_3(this: int64, p_gameSkillType: int64, p_extra: int64, p_time: int64): int64
+	local l_gameSkillType: int64 = p_gameSkillType
+	local l_extra: int64 = p_extra
+	local l_time: int64 = p_time
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameSkill__initFields(this)
+	jm_setGameSkillType_1__hO(this, l_gameSkillType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setExtra_1__hS(this, l_extra)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTime_1__hI(this, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameSkill__uset_vector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = GameSkill__sget_hashMap() local jv_t5: int64 = jm_toString_0(jm_append_1__hS((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(jm_getGameSkillType_0(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end), l_extra)) local jv_t6: int64 = this jm_put_2__hSO(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameSkill__new_3(p_gameSkillType: int64, p_extra: int64, p_time: int64): int64
+	GameSkill__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameSkill local jv_t1: int64 = jsize_GameSkill in jnew(jv_t0, jv_t1) end)
+	GameSkill__init_3(this, p_gameSkillType, p_extra, p_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameSkill__m_getGameSkillType_0(this: int64): int64
+	return GameSkill__uget_gameSkillType(this)
+end
+function GameSkill__m_setGameSkillType_1__pO(this: int64, p_gameSkillType: int64): int64
+	local l_gameSkillType: int64 = p_gameSkillType
+	GameSkill__uset_gameSkillType(this, l_gameSkillType)
+	return 0
+end
+function GameSkill__m_getExtra_0(this: int64): int64
+	return GameSkill__uget_extra(this)
+end
+function GameSkill__m_setExtra_1__pS(this: int64, p_extra: int64): int64
+	local l_extra: int64 = p_extra
+	GameSkill__uset_extra(this, l_extra)
+	return 0
+end
+function GameSkill__m_getTime_0(this: int64): int64
+	return GameSkill__uget_time(this)
+end
+function GameSkill__m_setTime_1__pI(this: int64, p_time: int64): int64
+	local l_time: int64 = p_time
+	GameSkill__uset_time(this, l_time)
+	return 0
+end
+function GameSkill__m_addProperty_1__pO(this: int64, p_gameSkillPropertyInterface: int64): int64
+	local l_gameSkillPropertyInterface: int64 = p_gameSkillPropertyInterface
+	jm_add_1__hO(GameSkill__uget_vector(this), l_gameSkillPropertyInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameSkill__m_getProperties_0(this: int64): int64
+	return GameSkill__uget_vector(this)
+end
+function GameSkill__s_getInstance_2__pOS(p_gameSkillType: int64, p_extra: int64): int64
+	GameSkill__clinit()
+	local l_gameSkillType: int64 = p_gameSkillType
+	local l_extra: int64 = p_extra
+	return (do local jv_t4: int64 = GameSkill__sget_hashMap() local jv_t5: int64 = jm_toString_0(jm_append_1__hS((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_gameSkillType) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end), l_extra)) in jm_get_1__hS(jv_t4, jv_t5) end)
+end
+function GameSkill__m_toString_0(this: int64): int64
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameSkill__uget_GAME_SKILL_LABEL(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getGameSkillType_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameSkill__uget_EXTRA_LABEL(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getExtra_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, GameSkill__uget_TIME_LABEL(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendlong_1__hI(l_stringBuffer, jm_getTime_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

@@ -1,0 +1,144 @@
+-- jpackage org.allbinary.logic.io
+-- jclass LineReader extends Object
+-- jfield LineReader logUtil commonStrings fileName string index idFile idData
+global LineReader__sinit: int64 = 0
+function LineReader__clinit(): int64
+	if (LineReader__sinit ~= 0) then
+		return 0
+	end
+	LineReader__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LineReader__initFields(this: int64): int64
+	LineReader__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LineReader__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LineReader__uset_index(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LineReader__init_1(this: int64, p_fileName: int64): int64
+	local l_fileName: int64 = p_fileName
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LineReader__initFields(this)
+	while true do
+		local l_bytes: int64 = jr_newArray(100000)
+		if (jexc ~= 0) then
+			break
+		end
+		LineReader__uset_fileName(this, l_fileName)
+		LineReader__uset_idFile(this, AbFileInputStream__new_1(l_fileName))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_read_1__hA(LineReader__uget_idFile(this), l_bytes)
+		if (jexc ~= 0) then
+			break
+		end
+		LineReader__uset_string(this, jr_newString1(l_bytes))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = LineReader__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("File: "), l_fileName) local jv_t2: int64 = this local jv_t3: int64 = jr_str("LineReader") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LineReader__new_1(p_fileName: int64): int64
+	LineReader__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LineReader local jv_t1: int64 = jsize_LineReader in jnew(jv_t0, jv_t1) end)
+	LineReader__init_1(this, p_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LineReader__m_hasNext_0(this: int64): int64
+	while true do
+		local l_nextIndex: int64 = (do local jv_t0: int64 = LineReader__uget_string(this) local jv_t1: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) local jv_t2: int64 = LineReader__uget_index(this) in jm_indexOf_2__hSI(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_nextIndex == (-1)) then
+			return 0
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t3: int64 = LineReader__uget_logUtil(this) local jv_t4: int64 = jgetf_EXCEPTION(LineReader__uget_commonStrings(this)) local jv_t5: int64 = this local jv_t6: int64 = jr_str("hasNext") local jv_t7: int64 = l_e jm_put_4__hSOSU(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LineReader__m_next_0(this: int64): int64
+	while true do
+		local l_nextIndex: int64 = (do local jv_t0: int64 = LineReader__uget_string(this) local jv_t1: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) local jv_t2: int64 = LineReader__uget_index(this) in jm_indexOf_2__hSI(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_nextIndex == (-1)) then
+			jthrow(Exception__new_1(jr_str("next() should have been called first")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_temp: int64 = (do local jv_t3: int64 = LineReader__uget_string(this) local jv_t4: int64 = LineReader__uget_index(this) local jv_t5: int64 = l_nextIndex in jm_substring_2__hII(jv_t3, jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		LineReader__uset_index(this, ji((l_nextIndex + 1)))
+		return l_temp
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = LineReader__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(LineReader__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("next") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

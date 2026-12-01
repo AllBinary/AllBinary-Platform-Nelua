@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.business.context.modules.storefront.statistics.orders.history
+-- jclass StoreFrontOrdersHistoryStatisticsView extends Object implements DomNodeInterface
+-- jfield StoreFrontOrdersHistoryStatisticsView storeFrontOrdersHistoryStatisticsInterface
+global StoreFrontOrdersHistoryStatisticsView__sinit: int64 = 0
+function StoreFrontOrdersHistoryStatisticsView__clinit(): int64
+	if (StoreFrontOrdersHistoryStatisticsView__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StoreFrontOrdersHistoryStatisticsView__initFields(this: int64): int64
+	return 0
+end
+function StoreFrontOrdersHistoryStatisticsView__init_1(this: int64, p_storeFrontOrdersHistoryStatisticsInterface: int64): int64
+	local l_storeFrontOrdersHistoryStatisticsInterface: int64 = p_storeFrontOrdersHistoryStatisticsInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsView__initFields(this)
+	StoreFrontOrdersHistoryStatisticsView__uset_storeFrontOrdersHistoryStatisticsInterface(this, l_storeFrontOrdersHistoryStatisticsInterface)
+	return 0
+end
+function StoreFrontOrdersHistoryStatisticsView__new_1(p_storeFrontOrdersHistoryStatisticsInterface: int64): int64
+	StoreFrontOrdersHistoryStatisticsView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontOrdersHistoryStatisticsView local jv_t1: int64 = jsize_StoreFrontOrdersHistoryStatisticsView in jnew(jv_t0, jv_t1) end)
+	StoreFrontOrdersHistoryStatisticsView__init_1(this, p_storeFrontOrdersHistoryStatisticsInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontOrdersHistoryStatisticsView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_hashMap: int64 = jm_toHashMap_0(StoreFrontOrdersHistoryStatisticsView__uget_storeFrontOrdersHistoryStatisticsInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_node: int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(StoreFrontOrdersHistoryStatisticsData__s_getInstance_0()), l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

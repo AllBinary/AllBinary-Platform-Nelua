@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.business.context.modules.storefront
+-- jclass StoreFrontsData extends Object
+-- jfield StoreFrontsData TYPE RETAIL SUBSCRIPTION AUCTION NEWS BLOG FORUM
+global StoreFrontsData__sinit: int64 = 0
+global StoreFrontsData__sv_instance: int64 = 0
+function StoreFrontsData__sget_instance(): int64
+	StoreFrontsData__clinit()
+	return StoreFrontsData__sv_instance
+end
+function StoreFrontsData__sset_instance(v: int64): int64
+	StoreFrontsData__clinit()
+	StoreFrontsData__sv_instance = v
+	return v
+end
+function StoreFrontsData__clinit(): int64
+	if (StoreFrontsData__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontsData__sinit = 1
+	Object__clinit()
+	StoreFrontsData__sv_instance = StoreFrontsData__new_0()
+	return 0
+end
+function StoreFrontsData__initFields(this: int64): int64
+	StoreFrontsData__uset_TYPE(this, jr_str("STOREFRONTS_TYPE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsData__uset_RETAIL(this, jr_str("STOREFRONTS_RETAIL"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsData__uset_SUBSCRIPTION(this, jr_str("STOREFRONTS_SUBSCRIPTION"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsData__uset_AUCTION(this, jr_str("STOREFRONTS_AUCTION"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsData__uset_NEWS(this, jr_str("STOREFRONTS_NEWS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsData__uset_BLOG(this, jr_str("STOREFRONTS_BLOG"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsData__uset_FORUM(this, jr_str("STOREFRONTS_FORUM"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return StoreFrontsData__initFields(this)
+end
+function StoreFrontsData__new_0(): int64
+	StoreFrontsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontsData local jv_t1: int64 = jsize_StoreFrontsData in jnew(jv_t0, jv_t1) end)
+	StoreFrontsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontsData__s_getInstance_0(): int64
+	StoreFrontsData__clinit()
+	return StoreFrontsData__sget_instance()
+end
+

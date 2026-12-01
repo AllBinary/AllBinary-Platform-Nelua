@@ -1,0 +1,238 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass AbeClientLicense extends Object implements AbeLicenseInterface
+-- jfield AbeClientLicense hashtable id servers special licenseType
+global AbeClientLicense__sinit: int64 = 0
+function AbeClientLicense__clinit(): int64
+	if (AbeClientLicense__sinit ~= 0) then
+		return 0
+	end
+	AbeClientLicense__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AbeClientLicense__initFields(this: int64): int64
+	return 0
+end
+function AbeClientLicense__init_1(this: int64, p_hashtable: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClientLicense__initFields(this)
+	AbeClientLicense__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_abeClientInformationData: int64 = AbeClientInformationData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keyValue: int64 = jm_get_1__hS(l_hashtable, jgetf_KEY(l_abeClientInformationData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_keyValue ~= 0) then
+		if (do local jv_t0: int64 = jclass(l_keyValue) local jv_t1: int64 = jcid_String in jisa(jv_t0, jv_t1) end) then
+			do local jv_t2: int64 = AbeClientLicense__uget_hashtable(this) local jv_t3: int64 = jgetf_KEY(l_abeClientInformationData) local jv_t4: int64 = l_keyValue jm_put_2__hSO(jv_t2, jv_t3, jv_t4) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	AbeClientLicense__uset_id(this, jm_get_1__hS(l_hashtable, jgetf_LICENSEID(l_abeClientInformationData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = jm_get_1__hS(l_hashtable, jgetf_LICENSESERVERS(l_abeClientInformationData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClientLicense__uset_servers(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69126: boolean = true
+		while true do
+			if (not jfirst_N69126) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69126 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do local jv_t5: int64 = AbeClientLicense__uget_servers(this) local jv_t6: int64 = jm_get_1__hI(l_vector, l_index) jm_add_1__hU(jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSpecial_1__hS(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashtable, jgetf_SPECIAL(l_abeClientInformationData))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_licenseTypeString: int64 = jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashtable, jgetf_LICENSE_TYPE(l_abeClientInformationData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClientLicense__uset_licenseType(this, jm_getInstance_1__hS(LicenseTypeFactory__s_getInstance_0(), l_licenseTypeString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeClientLicense__new_1(p_hashtable: int64): int64
+	AbeClientLicense__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeClientLicense local jv_t1: int64 = jsize_AbeClientLicense in jnew(jv_t0, jv_t1) end)
+	AbeClientLicense__init_1(this, p_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeClientLicense__s_hasRequiredKeys_1__pO(p_resultHashtable: int64): int64
+	AbeClientLicense__clinit()
+	local l_resultHashtable: int64 = p_resultHashtable
+	local l_abeClientInformationData: int64 = AbeClientInformationData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (((jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSEID(l_abeClientInformationData))) and jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSESERVERS(l_abeClientInformationData)))) and jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_KEY(l_abeClientInformationData)))) and jt(jm_containsKey_1__hS(l_resultHashtable, jgetf_LICENSE_TYPE(l_abeClientInformationData)))) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function AbeClientLicense__m_hasKey_0(this: int64): int64
+	return jm_isValid_0(this)
+end
+function AbeClientLicense__m_getKey_1__pS(this: int64, p_keyName: int64): int64
+	local l_keyName: int64 = p_keyName
+	return jm_get_1__hS(AbeClientLicense__uget_hashtable(this), l_keyName)
+end
+function AbeClientLicense__m_getLicenseId_0(this: int64): int64
+	return AbeClientLicense__uget_id(this)
+end
+function AbeClientLicense__m_getServers_0(this: int64): int64
+	return AbeClientLicense__uget_servers(this)
+end
+function AbeClientLicense__m_isValid_0(this: int64): int64
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isEmpty_1__hO(l_stringValidationUtil, jm_getKey_1__hS(this, jgetf_KEY(AbeClientInformationData__s_getInstance_0()))))) then
+		return 1
+	end
+	return 0
+end
+function AbeClientLicense__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_BREAK: int64 = jr_str("<br/>")
+	jm_append_1__hS(l_stringBuffer, jr_str("License Id: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getLicenseId_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_BREAK)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Is Valid: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isValid_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_BREAK)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Keys: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(AbeClientLicense__uget_hashtable(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_BREAK)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_serverVector: int64 = jm_getServers_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_serverVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70742: boolean = true
+		while true do
+			if (not jfirst_N70742) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70742 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_nextServerString: int64 = jm_get_1__hI(l_serverVector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Server: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_nextServerString)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_BREAK)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function AbeClientLicense__m_setSpecial_1__pS(this: int64, p_special: int64): int64
+	local l_special: int64 = p_special
+	AbeClientLicense__uset_special(this, l_special)
+	return 0
+end
+function AbeClientLicense__m_getSpecial_0(this: int64): int64
+	return AbeClientLicense__uget_special(this)
+end
+function AbeClientLicense__m_getLicenseType_0(this: int64): int64
+	return AbeClientLicense__uget_licenseType(this)
+end
+

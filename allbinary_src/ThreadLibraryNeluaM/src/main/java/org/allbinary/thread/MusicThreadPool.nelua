@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.thread
+-- jclass MusicThreadPool extends ThreadPool
+global MusicThreadPool__sinit: int64 = 0
+global MusicThreadPool__sv_THREAD_POOL: int64 = 0
+function MusicThreadPool__sget_THREAD_POOL(): int64
+	MusicThreadPool__clinit()
+	return MusicThreadPool__sv_THREAD_POOL
+end
+function MusicThreadPool__sset_THREAD_POOL(v: int64): int64
+	MusicThreadPool__clinit()
+	MusicThreadPool__sv_THREAD_POOL = v
+	return v
+end
+function MusicThreadPool__clinit(): int64
+	if (MusicThreadPool__sinit ~= 0) then
+		return 0
+	end
+	MusicThreadPool__sinit = 1
+	ThreadPool__clinit()
+	MusicThreadPool__sv_THREAD_POOL = ThreadPool__new_3(jr_str("Music"), 2, ThreadPool__sget_NORMAL_PRIORITY())
+	return 0
+end
+function MusicThreadPool__initFields(this: int64): int64
+	return 0
+end
+function MusicThreadPool__s_getInstance_0(): int64
+	MusicThreadPool__clinit()
+	return MusicThreadPool__sget_THREAD_POOL()
+end
+function MusicThreadPool__init_3(this: int64, p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
+	local l_poolName: int64 = p_poolName
+	local l_numThreads: int64 = p_numThreads
+	local l_priority: int64 = p_priority
+	ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicThreadPool__initFields(this)
+	return 0
+end
+function MusicThreadPool__new_3(p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
+	MusicThreadPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MusicThreadPool local jv_t1: int64 = jsize_MusicThreadPool in jnew(jv_t0, jv_t1) end)
+	MusicThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MusicThreadPool__m_runTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	do local jv_t4: int64 = MusicThreadPool__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ADD_TASK(MusicThreadPool__uget_threadPoolStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThreadPool__m_runTask_1__hO(this, l_task)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MusicThreadPool__m_startTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	do local jv_t6: int64 = MusicThreadPool__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MusicThreadPool__m_completedTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	do local jv_t6: int64 = MusicThreadPool__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_COMPLETE_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

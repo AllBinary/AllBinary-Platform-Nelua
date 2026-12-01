@@ -1,0 +1,109 @@
+-- jpackage org.allbinary.game.combat.damage
+-- jclass DamageUtil extends Object
+-- jfield DamageUtil logUtil COLLIDE
+global DamageUtil__sinit: int64 = 0
+global DamageUtil__sv_instance: int64 = 0
+function DamageUtil__sget_instance(): int64
+	DamageUtil__clinit()
+	return DamageUtil__sv_instance
+end
+function DamageUtil__sset_instance(v: int64): int64
+	DamageUtil__clinit()
+	DamageUtil__sv_instance = v
+	return v
+end
+function DamageUtil__clinit(): int64
+	if (DamageUtil__sinit ~= 0) then
+		return 0
+	end
+	DamageUtil__sinit = 1
+	Object__clinit()
+	DamageUtil__sv_instance = DamageUtil__new_0()
+	return 0
+end
+function DamageUtil__initFields(this: int64): int64
+	DamageUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DamageUtil__uset_COLLIDE(this, jr_str("collide"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DamageUtil__s_getInstance_0(): int64
+	DamageUtil__clinit()
+	return DamageUtil__sget_instance()
+end
+function DamageUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DamageUtil__initFields(this)
+	return 0
+end
+function DamageUtil__new_0(): int64
+	DamageUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DamageUtil local jv_t1: int64 = jsize_DamageUtil in jnew(jv_t0, jv_t1) end)
+	DamageUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DamageUtil__m_process_2__pOO(this: int64, p_damageableInterface: int64, p_damageableInterface2: int64): int64
+	local l_damageableInterface: int64 = p_damageableInterface
+	local l_damageableInterface2: int64 = p_damageableInterface2
+	jm_damage_2__hII(l_damageableInterface, jm_getDamage_1__hI(l_damageableInterface2, 0), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DamageUtil__m_debugDamage_2__pOO(this: int64, p_collidableInterfaceCompositeInterface1: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_collidableInterfaceCompositeInterface1: int64 = p_collidableInterfaceCompositeInterface1
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_collidableDestroyableDamageableLayer: int64 = l_collidableInterfaceCompositeInterface
+	local l_damage: int64 = jm_getDamage_1__hI(l_collidableDestroyableDamageableLayer, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_damage > 20000) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Collision "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(l_collidableInterfaceCompositeInterface1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" with: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(l_collidableInterfaceCompositeInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" damage: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_damage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = DamageUtil__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = l_collidableInterfaceCompositeInterface1 local jv_t3: int64 = DamageUtil__uget_COLLIDE(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

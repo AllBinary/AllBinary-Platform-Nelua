@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.logic.visual.transform
+-- jclass ContextTransformer extends BasicTransformer
+global ContextTransformer__sinit: int64 = 0
+function ContextTransformer__clinit(): int64
+	if (ContextTransformer__sinit ~= 0) then
+		return 0
+	end
+	ContextTransformer__sinit = 1
+	BasicTransformer__clinit()
+	return 0
+end
+function ContextTransformer__initFields(this: int64): int64
+	return 0
+end
+function ContextTransformer__init_2(this: int64, p_abeClientInformation: int64, p_transformInfoInterface: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	BasicTransformer__init_2(this, l_abeClientInformation, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextTransformer__initFields(this)
+	jm_setURIResolver_1__hO(this, ContextUriResolver__new_1(jm_getURIResolver_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ContextTransformer__new_2(p_abeClientInformation: int64, p_transformInfoInterface: int64): int64
+	ContextTransformer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ContextTransformer local jv_t1: int64 = jsize_ContextTransformer in jnew(jv_t0, jv_t1) end)
+	ContextTransformer__init_2(this, p_abeClientInformation, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

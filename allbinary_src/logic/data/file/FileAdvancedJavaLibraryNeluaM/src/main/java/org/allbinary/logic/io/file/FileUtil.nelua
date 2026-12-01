@@ -1,0 +1,1317 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FileUtil extends Object
+-- jfield FileUtil logUtil directory logConfigTypeFactory commonStrings streamUtil WRITE_LABEL DATA_LABEL WRITE_METHOD
+global FileUtil__sinit: int64 = 0
+global FileUtil__sv_instance: int64 = 0
+function FileUtil__sget_instance(): int64
+	FileUtil__clinit()
+	return FileUtil__sv_instance
+end
+function FileUtil__sset_instance(v: int64): int64
+	FileUtil__clinit()
+	FileUtil__sv_instance = v
+	return v
+end
+function FileUtil__clinit(): int64
+	if (FileUtil__sinit ~= 0) then
+		return 0
+	end
+	FileUtil__sinit = 1
+	Object__clinit()
+	FileUtil__sv_instance = FileUtil__new_0()
+	return 0
+end
+function FileUtil__initFields(this: int64): int64
+	FileUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_directory(this, Directory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_logConfigTypeFactory(this, LogConfigTypeFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_streamUtil(this, StreamUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_WRITE_LABEL(this, jr_str("Write file: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_DATA_LABEL(this, jr_str(" data: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__uset_WRITE_METHOD(this, jr_str("write"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__s_getInstance_0(): int64
+	FileUtil__clinit()
+	return FileUtil__sget_instance()
+end
+function FileUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil__initFields(this)
+	return 0
+end
+function FileUtil__new_0(): int64
+	FileUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileUtil local jv_t1: int64 = jsize_FileUtil in jnew(jv_t0, jv_t1) end)
+	FileUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileUtil__m_write_2__pOO(this: int64, p_inputStream: int64, p_file: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_file: int64 = p_file
+	local l_dataOutputStream: int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_2__hOO(this, l_inputStream, l_dataOutputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_write_2__pOO(this: int64, p_inputStream: int64, p_dataOutputStream: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_dataOutputStream: int64 = p_dataOutputStream
+	while true do
+		l_dataOutputStream = (do local jv_t0: int64 = StreamUtil__s_getInstance_0() local jv_t1: int64 = l_inputStream local jv_t2: int64 = l_dataOutputStream local jv_t3: int64 = jr_newArray(16384) in jm_get_3__hOOA(jv_t0, jv_t1, jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_flush_0(l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	do
+		local jsave_N73292: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73292
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_write_3__pOOA(this: int64, p_inputStream: int64, p_dataOutputStream: int64, p_buffer: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_dataOutputStream: int64 = p_dataOutputStream
+	local l_buffer: int64 = p_buffer
+	while true do
+		l_dataOutputStream = jm_get_3__hOOA(StreamUtil__s_getInstance_0(), l_inputStream, l_dataOutputStream, l_buffer)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_flush_0(l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	do
+		local jsave_N73533: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73533
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copy_2__pOO(this: int64, p_dataInputStream: int64, p_dataOutputStream: int64): int64
+	local l_dataInputStream: int64 = p_dataInputStream
+	local l_dataOutputStream: int64 = p_dataOutputStream
+	while true do
+		l_dataOutputStream = (do local jv_t0: int64 = StreamUtil__s_getInstance_0() local jv_t1: int64 = l_dataInputStream local jv_t2: int64 = l_dataOutputStream local jv_t3: int64 = jr_newArray(16384) in jm_get_3__hOOA(jv_t0, jv_t1, jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_flush_0(l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	do
+		local jsave_N73781: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataInputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73781
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_fixPath_4__pOOOS(this: int64, p_file: int64, p_path: int64, p_realPath: int64, p_cloud: int64): int64
+	local l_file: int64 = p_file
+	local l_path: int64 = p_path
+	local l_realPath: int64 = p_realPath
+	local l_cloud: int64 = p_cloud
+	local l_beginIndex: int64 = ji((do local jl_t0: int64 = jm_indexOf_1__hS(jm_getPath_0(l_file), l_cloud) in (jl_t0 + jm_length_0(l_cloud)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_endIndex: int64 = (do local jv_t1: int64 = jm_getPath_0(l_file) local jv_t2: int64 = jm_getName_0(l_file) in jm_indexOf_1__hS(jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fixedPathString: int64 = (do local jv_t3: int64 = jm_toFileSystemString_0(l_realPath) local jv_t4: int64 = jm_substring_2__hII(jm_getPath_0(l_file), l_beginIndex, l_endIndex) in jr_concat(jv_t3, jv_t4) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fixedPath: int64 = AbPath__new_2(l_fixedPathString, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_create_1__hO(FileUtil__uget_directory(this), l_fixedPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_string: int64 = jm_toFileSystemString_0(l_fixedPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+		jm_putF_3__hSOS(FileUtil__uget_logUtil(this), l_string, this, jr_str("fixPath"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_outPath: int64 = AbPath__new_2(l_string, jm_getName_0(l_file))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_outPath
+end
+function FileUtil__m_copyToCloud_4__pOOOS(this: int64, p_file: int64, p_path: int64, p_realPath: int64, p_cloud: int64): int64
+	local l_file: int64 = p_file
+	local l_path: int64 = p_path
+	local l_realPath: int64 = p_realPath
+	local l_cloud: int64 = p_cloud
+	jm_copyToCloud_6__hOOOSZZ(this, l_file, l_path, l_realPath, l_cloud, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copyToCloud_6__pOOOSZZ(this: int64, p_file: int64, p_path: int64, p_realPath: int64, p_cloud: int64, p_overwriteNewer: int64, p_overwriteAll: int64): int64
+	local l_file: int64 = p_file
+	local l_path: int64 = p_path
+	local l_realPath: int64 = p_realPath
+	local l_cloud: int64 = p_cloud
+	local l_overwriteNewer: int64 = p_overwriteNewer
+	local l_overwriteAll: int64 = p_overwriteAll
+	while true do
+		local l_outPath: int64 = jm_fixPath_4__hOOOS(this, l_file, l_path, l_realPath, l_cloud)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_outFile: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_outPath)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_copyPrepare_4__hOOZZ(this, l_file, l_outFile, l_overwriteNewer, l_overwriteAll))) then
+			return 0
+		else
+			if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+				local l_stringBuffer: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Out File: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_outFile))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" In File: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" to cloud."))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = jr_str("copyToCloud") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		local l_dataOutputStream: int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_outFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileInputStream: int64 = AbFileLocalInputStream__new_1(l_file)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_copy_2__hOO(this, l_fileInputStream, l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			local l_stringBuffer_d1: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("Error Copying File File: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jm_toString_0(l_file))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str(" to cloud."))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t8: int64 = FileUtil__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t10: int64 = FileUtil__s_getInstance_0() local jv_t11: int64 = jr_str("copyToCloud") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copyToCloud_2__pOO(this: int64, p_file: int64, p_outFile: int64): int64
+	local l_file: int64 = p_file
+	local l_outFile: int64 = p_outFile
+	jm_copyToCloud_4__hOOZZ(this, l_file, l_outFile, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copyToCloud_4__pOOZZ(this: int64, p_file: int64, p_outFile: int64, p_overwriteNewer: int64, p_overwriteAll: int64): int64
+	local l_file: int64 = p_file
+	local l_outFile: int64 = p_outFile
+	local l_overwriteNewer: int64 = p_overwriteNewer
+	local l_overwriteAll: int64 = p_overwriteAll
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_copyPrepare_4__hOOZZ(this, l_file, l_outFile, l_overwriteNewer, l_overwriteAll))) then
+			return 0
+		else
+			if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Out File: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_outFile))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" In File: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" to cloud."))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = jr_str("copyToCloud") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		local l_dataOutputStream: int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_outFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileInputStream: int64 = AbFileLocalInputStream__new_1(l_file)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_copy_2__hOO(this, l_fileInputStream, l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			local l_stringBuffer_d1: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("Error Copying File File: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jm_toString_0(l_file))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str(" to cloud."))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t8: int64 = FileUtil__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t10: int64 = FileUtil__s_getInstance_0() local jv_t11: int64 = jr_str("copyToCloud") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copyPrepare_4__pOOZZ(this: int64, p_fromFile: int64, p_toFile: int64, p_overwriteNewer: int64, p_overwriteAll: int64): int64
+	local l_fromFile: int64 = p_fromFile
+	local l_toFile: int64 = p_toFile
+	local l_overwriteNewer: int64 = p_overwriteNewer
+	local l_overwriteAll: int64 = p_overwriteAll
+	if jt(jm_exists_0(l_toFile)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(l_overwriteAll) then
+			if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Overwriting File: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = jr_str("copyFile") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			jm_delete_0(l_toFile)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_createNewFile_0(l_toFile)
+			if (jexc ~= 0) then
+				return 0
+			end
+		elseif ((do local jl_t6: int64 = jm_lastModified_0(l_toFile) in (jl_t6 < jm_lastModified_0(l_fromFile)) end) and jt(l_overwriteNewer)) then
+			if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Newer by: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_appendlong_1__hL(l_stringBuffer, (do local jv_t9: int64 = jm_lastModified_0(l_fromFile) local jv_t10: int64 = jm_lastModified_0(l_toFile) in jlsub(jv_t9, jv_t10) end))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("ms "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Copying File: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t11: int64 = FileUtil__uget_logUtil(this) local jv_t12: int64 = jm_toString_0(l_stringBuffer) local jv_t13: int64 = FileUtil__s_getInstance_0() local jv_t14: int64 = jr_str("copyFile") jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			jm_delete_0(l_toFile)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_createNewFile_0(l_toFile)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			if jt((do local jv_t15: int64 = LogConfigTypes__sget_LOGGING() local jv_t16: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t15, jv_t16) end)) then
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("File Already Exists"))
+				if (jexc ~= 0) then
+					return 0
+				end
+				if jt(l_overwriteNewer) then
+					jm_append_1__hS(l_stringBuffer, jr_str(" And Is Not Older"))
+					if (jexc ~= 0) then
+						return 0
+					end
+				else
+					jm_append_1__hS(l_stringBuffer, jr_str(" And Not A In Overwrite Mode"))
+					if (jexc ~= 0) then
+						return 0
+					end
+				end
+				jm_append_1__hS(l_stringBuffer, jgetf_COLON_SEP(CommonLabels__s_getInstance_0()))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t17: int64 = FileUtil__uget_logUtil(this) local jv_t18: int64 = jm_toString_0(l_stringBuffer) local jv_t19: int64 = FileUtil__s_getInstance_0() local jv_t20: int64 = jr_str("copyFile") jm_putF_3__hSOS(jv_t17, jv_t18, jv_t19, jv_t20) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			return 0
+		end
+	else
+		jm_createNewFile_0(l_toFile)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 1
+end
+function FileUtil__m_copyFile_2__pOO(this: int64, p_fromFile: int64, p_toFile: int64): int64
+	local l_fromFile: int64 = p_fromFile
+	local l_toFile: int64 = p_toFile
+	jm_copyFile_4__hOOZZ(this, l_fromFile, l_toFile, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copyFile_4__pOOZZ(this: int64, p_fromFile: int64, p_toFile: int64, p_overwriteNewer: int64, p_overwriteAll: int64): int64
+	local l_fromFile: int64 = p_fromFile
+	local l_toFile: int64 = p_toFile
+	local l_overwriteNewer: int64 = p_overwriteNewer
+	local l_overwriteAll: int64 = p_overwriteAll
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Copying "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_fromFile))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" bytes from File: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_fromFile))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" to: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_toFile))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = jr_str("copyFile") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot(jm_copyPrepare_4__hOOZZ(this, l_fromFile, l_toFile, l_overwriteNewer, l_overwriteAll))) then
+			return 0
+		end
+		local l_dataOutputStream: int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_toFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileInputStream: int64 = AbFileInputStream__s_createFromAbFile_1__hO(l_fromFile)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_copy_2__hOO(this, l_fileInputStream, l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			local l_stringBuffer_d1: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("Error Copying File fromFile: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jm_toString_0(l_fromFile))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str(" to: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jm_toString_0(l_toFile))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t8: int64 = FileUtil__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t10: int64 = FileUtil__s_getInstance_0() local jv_t11: int64 = jr_str("copyFile") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__s_getNewDirectory_1__pO(p_fromFile: int64): int64
+	FileUtil__clinit()
+	local l_fromFile: int64 = p_fromFile
+	local l_newDirectory: int64 = jm_getPath_0(l_fromFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_separatorChar: int64 = jgetf_PATH_START(FilePathData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) then
+		l_separatorChar = jgetf_SEPARATOR(AbPathData__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_lastIndex: int64 = jm_lastIndexOf_1__hS(l_newDirectory, l_separatorChar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_lastIndex >= jm_length_0(l_newDirectory)) then
+		l_newDirectory = jm_substring_2__hII(l_newDirectory, 0, ji((jm_length_0(l_newDirectory) - 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_lastIndex = jm_lastIndexOf_1__hS(l_newDirectory, l_separatorChar)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_substring_2__hII(l_newDirectory, l_lastIndex, jm_length_0(l_newDirectory))
+end
+function FileUtil__m_copyDirectoryPortion_6__pOOZZII(this: int64, p_fromDirectoryAbPath: int64, p_toDirectoryAbPath: int64, p_overwriteNewer: int64, p_overwriteAll: int64, p_current: int64, p_total: int64): int64
+	local l_fromDirectoryAbPath: int64 = p_fromDirectoryAbPath
+	local l_toDirectoryAbPath: int64 = p_toDirectoryAbPath
+	local l_overwriteNewer: int64 = p_overwriteNewer
+	local l_overwriteAll: int64 = p_overwriteAll
+	local l_current: int64 = p_current
+	local l_total: int64 = p_total
+	local l_file: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_fromDirectoryAbPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isDirectory_0(l_file))) then
+		jthrow(Exception__new_1(jr_concat(jr_str("Not a directory: "), jm_getPath_0(l_file))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_fileList: int64 = jm_search_2__hOZ(FileUtil__uget_directory(this), l_file, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_fileList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Searched: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Total: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_portion: int64 = ji((jidiv(l_size, l_total) + 1))
+	local l_start: int64 = ji((l_portion * l_current))
+	local l_end: int64 = ji((l_start + l_portion))
+	if (l_end > l_size) then
+		l_end = l_size
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Section: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_start)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" - "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = jr_str("copySomeFilesToDirectory()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_nextFile: int64 = 0
+	do
+		local l_index: int64 = l_start
+		local jfirst_N80906: boolean = true
+		while true do
+			if (not jfirst_N80906) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N80906 = false
+			if (not (l_index < l_end)) then
+				break
+			end
+			l_nextFile = jm_get_1__hI(l_fileList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isDirectory_0(l_nextFile)) then
+			else
+				local l_path: int64 = jm_getPath_0((do local jv_t6: int64 = jm_getPath_0(l_nextFile) local jv_t7: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t6, jv_t7) end))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_beginIndex: int64 = jm_length_0(jm_getPath_0(l_fromDirectoryAbPath))
+				if (jexc ~= 0) then
+					break
+				end
+				if (jm_indexOf_1__hS(l_path, URLGLOBALS__s_getWebappPath_0()) < 0) then
+					l_beginIndex = ji((l_beginIndex - jm_length_0(jm_getPath_0((do local jv_t8: int64 = URLGLOBALS__s_getWebappPath_0() local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t8, jv_t9) end)))))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				local l_newPath: int64 = (do local jv_t10: int64 = jm_toFileSystemString_0(l_toDirectoryAbPath) local jv_t11: int64 = jm_substring_1__hI(l_path, l_beginIndex) in jr_concat(jv_t10, jv_t11) end)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_toFile: int64 = AbFile__s_createAbFileFromAbPath_1__hO(AbPath__new_2(l_newPath, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_copyFile_4__hOOZZ(this, l_nextFile, l_toFile, l_overwriteNewer, l_overwriteAll)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copyDirectory_2__pOO(this: int64, p_fromFile: int64, p_to: int64): int64
+	local l_fromFile: int64 = p_fromFile
+	local l_to: int64 = p_to
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Copying Directory from: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_fromFile))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" to: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_to))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = jr_str("copyDirectory") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_newDirectory: int64 = FileUtil__s_getNewDirectory_1__hO(l_fromFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_newDirectoryAbPath: int64 = (do local jv_t8: int64 = jr_concat((do local jv_t6: int64 = jm_getPath_0(l_to) local jv_t7: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jr_concat(jv_t6, jv_t7) end), l_newDirectory) local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t8, jv_t9) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_create_1__hO(FileUtil__uget_directory(this), l_newDirectoryAbPath))) then
+			jthrow(Exception__new_1(jr_concat(jr_str("Failed to create directory: "), jr_strOf(l_newDirectoryAbPath))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_fileArray: int64 = FileWrapperUtil__s_wrapFiles_1__hU(jm_listFiles_0(l_fromFile))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(l_fileArray)
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			local l_stringBuffer_d1: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("Copying "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer_d1, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str(" files from: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jm_getPath_0(l_fromFile))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str(" to: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jm_getPath_0(l_to))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t12: int64 = FileUtil__uget_logUtil(this) local jv_t13: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t14: int64 = FileUtil__s_getInstance_0() local jv_t15: int64 = jr_str("copyDirectory") jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_file: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N82824: boolean = true
+			while true do
+				if (not jfirst_N82824) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N82824 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_file = jr_aget(l_fileArray, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jm_isFile_0(l_file)) then
+					jm_copyFile_2__hOU(this, l_file, (do local jv_t16: int64 = jm_toString_0(l_newDirectoryAbPath) local jv_t17: int64 = jm_getName_0(l_file) in AbFile__s_createAbFilePathAndName_2__hSS(jv_t16, jv_t17) end))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif jt(jm_isDirectory_0(l_file)) then
+					jm_copyDirectory_2__hOU(this, l_file, AbFile__s_createAbFileFromAbPath_1__hO(l_newDirectoryAbPath))
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					jthrow(Exception__new_1(jr_str("File Copy Error")))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+			local l_stringBuffer_d2: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_str("Error Copying Directory fromFile: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jm_toString_0(l_fromFile))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_str(" to: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jm_toString_0(l_to))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t20: int64 = FileUtil__uget_logUtil(this) local jv_t21: int64 = jm_toString_0(l_stringBuffer_d2) local jv_t22: int64 = FileUtil__s_getInstance_0() local jv_t23: int64 = jr_str("copyDirectory") local jv_t24: int64 = l_e jm_put_4__hSOSU(jv_t20, jv_t21, jv_t22, jv_t23, jv_t24) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_copy_2__pOO(this: int64, p_fromAbPath: int64, p_to: int64): int64
+	local l_fromAbPath: int64 = p_fromAbPath
+	local l_to: int64 = p_to
+	local l_COPY: int64 = jr_str("copy")
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Copying AbPaths from: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromAbPath))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" to: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(l_to))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = FileUtil__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = l_COPY jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (l_fromAbPath == 0) then
+			jthrow(Exception__new_1(jr_str("Cannot Copy From A Null Location")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (l_to == 0) then
+			jthrow(Exception__new_1(jr_str("Cannot Copy To A Null Location")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_fromLocationFile: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_fromAbPath)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_toLocationFile: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_to)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isFile_0(l_fromLocationFile)) then
+			if jt(jm_isDirectory_0(l_toLocationFile)) then
+				local l_file: int64 = AbFile__s_createAbFileWithChild_2__hOS(l_toLocationFile, jm_getName_0(l_fromLocationFile))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_copyFile_2__hOO(this, l_fromLocationFile, l_file)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+					local l_stringBuffer_d1: int64 = StringMaker__new_0()
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d1, jr_str("Copied file="))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d1, jm_getName_0(l_fromLocationFile))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d1, jr_str(" from: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d1, jm_getPath_0(l_fromLocationFile))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d1, jr_str(" to: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d1, jm_getPath_0(l_toLocationFile))
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t8: int64 = FileUtil__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t10: int64 = FileUtil__s_getInstance_0() local jv_t11: int64 = l_COPY jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			else
+				jm_copyFile_2__hOO(this, l_fromLocationFile, l_toLocationFile)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+					local l_stringBuffer_d2: int64 = StringMaker__new_0()
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d2, jr_str("Copied file with new name "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d2, jr_str(" from: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d2, jm_getPath_0(l_fromLocationFile))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d2, jr_str(" to: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer_d2, jm_getPath_0(l_toLocationFile))
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t14: int64 = FileUtil__uget_logUtil(this) local jv_t15: int64 = jm_toString_0(l_stringBuffer_d2) local jv_t16: int64 = FileUtil__s_getInstance_0() local jv_t17: int64 = l_COPY jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		elseif (jt(jm_isDirectory_0(l_fromLocationFile)) and jt(jm_isDirectory_0(l_toLocationFile))) then
+			if (do local jl_t20: int64 = (do local jv_t18: int64 = jm_toFileSystemString_0(l_fromAbPath) local jv_t19: int64 = ji((jm_length_0(jm_toFileSystemString_0(l_fromAbPath)) - 1)) in jm_charAt_1__hI(jv_t18, jv_t19) end) in (jl_t20 == File__sget_separatorChar()) end) then
+				if jt((do local jv_t21: int64 = LogConfigTypes__sget_LOGGING() local jv_t22: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t21, jv_t22) end)) then
+					do local jv_t23: int64 = FileUtil__uget_logUtil(this) local jv_t24: int64 = jr_str("Copying subdirectories") local jv_t25: int64 = FileUtil__s_getInstance_0() local jv_t26: int64 = l_COPY jm_putF_3__hSOS(jv_t23, jv_t24, jv_t25, jv_t26) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				local l_fileArray: int64 = FileWrapperUtil__s_wrapFiles_1__hU(jm_listFiles_0(l_fromLocationFile))
+				if (jexc ~= 0) then
+					break
+				end
+				do
+					local l_index: int64 = 0
+					local jfirst_N84714: boolean = true
+					while true do
+						if (not jfirst_N84714) then
+							l_index = ji((l_index + 1))
+						end
+						jfirst_N84714 = false
+						if (not (l_index < jr_alen(l_fileArray))) then
+							break
+						end
+						local l_file_d1: int64 = jr_aget(l_fileArray, l_index)
+						if (jexc ~= 0) then
+							break
+						end
+						if jt(jm_isFile_0(l_file_d1)) then
+							local l_aFile: int64 = AbFile__s_createAbFileWithChild_2__hOS(l_toLocationFile, jm_getName_0(l_file_d1))
+							if (jexc ~= 0) then
+								break
+							end
+							jm_copyFile_2__hOO(this, l_file_d1, l_aFile)
+							if (jexc ~= 0) then
+								break
+							end
+						elseif jt(jm_isDirectory_0(l_file_d1)) then
+							jm_copyDirectory_2__hOO(this, l_file_d1, l_toLocationFile)
+							if (jexc ~= 0) then
+								break
+							end
+						else
+							jthrow(Exception__new_1(jr_str("File Copy Error")))
+							if (jexc ~= 0) then
+								break
+							end
+						end
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t27: int64 = LogConfigTypes__sget_LOGGING() local jv_t28: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t27, jv_t28) end)) then
+					do local jv_t29: int64 = FileUtil__uget_logUtil(this) local jv_t30: int64 = jr_str("Copied subdirectories") local jv_t31: int64 = FileUtil__s_getInstance_0() local jv_t32: int64 = l_COPY jm_putF_3__hSOS(jv_t29, jv_t30, jv_t31, jv_t32) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			else
+				if jt((do local jv_t33: int64 = LogConfigTypes__sget_LOGGING() local jv_t34: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t33, jv_t34) end)) then
+					do local jv_t35: int64 = FileUtil__uget_logUtil(this) local jv_t36: int64 = jr_str("Copyinhg directory") local jv_t37: int64 = FileUtil__s_getInstance_0() local jv_t38: int64 = l_COPY jm_putF_3__hSOS(jv_t35, jv_t36, jv_t37, jv_t38) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				jm_copyDirectory_2__hOO(this, l_fromLocationFile, l_toLocationFile)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t39: int64 = LogConfigTypes__sget_LOGGING() local jv_t40: int64 = jgetf_FILE(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t39, jv_t40) end)) then
+					do local jv_t41: int64 = FileUtil__uget_logUtil(this) local jv_t42: int64 = jr_str("Copied directory") local jv_t43: int64 = FileUtil__s_getInstance_0() local jv_t44: int64 = l_COPY jm_putF_3__hSOS(jv_t41, jv_t42, jv_t43, jv_t44) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t45: int64 = LogConfigTypes__sget_LOGGING() local jv_t46: int64 = jgetf_FILEERROR(FileUtil__uget_logConfigTypeFactory(this)) in jm_contains_1__hU(jv_t45, jv_t46) end)) then
+			local l_stringBuffer_d3: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d3, jr_str("Error Copying fromAbPath: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d3, jm_toString_0(l_fromAbPath))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d3, jr_str(" to: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d3, jm_toString_0(l_to))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t47: int64 = FileUtil__uget_logUtil(this) local jv_t48: int64 = jm_toString_0(l_stringBuffer_d3) local jv_t49: int64 = FileUtil__s_getInstance_0() local jv_t50: int64 = l_COPY local jv_t51: int64 = l_e jm_put_4__hSOSU(jv_t47, jv_t48, jv_t49, jv_t50, jv_t51) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_shouldSkip_2__pOA(this: int64, p_file: int64, p_skipFiles: int64): int64
+	local l_file: int64 = p_file
+	local l_skipFiles: int64 = p_skipFiles
+	local l_size: int64 = jr_alen(l_skipFiles)
+	local l_skipFile: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N86563: boolean = true
+		while true do
+			if (not jfirst_N86563) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N86563 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_skipFile = jr_aget(l_skipFiles, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_compareTo_1__hS(jm_getPath_0(l_file), l_skipFile) == 0) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_write_2__pSS(this: int64, p_filePath: int64, p_string: int64): int64
+	local l_filePath: int64 = p_filePath
+	local l_string: int64 = p_string
+	local l_dataOutputStream: int64 = 0
+	while true do
+		do local jv_t4: int64 = jm_toString_0(jm_append_1__hS((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = FileUtil__uget_WRITE_LABEL(this) in jm_append_1__hS(jv_t0, jv_t1) end), l_filePath) local jv_t3: int64 = FileUtil__uget_DATA_LABEL(this) in jm_append_1__hS(jv_t2, jv_t3) end), l_string)) local jv_t5: int64 = this local jv_t6: int64 = FileUtil__uget_WRITE_METHOD(this) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileInputStreamFactory: int64 = FileStreamFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileOutputStream: int64 = jm_getFileOutputStreamInstance_2__hSS(l_fileInputStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t7: int64 = l_dataOutputStream local jv_t8: int64 = jm_getBytes_0(l_string) local jv_t9: int64 = jm_length_0(l_string) jm_write_3__hUII(jv_t7, jv_t8, 0, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_flush_0(l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	do
+		local jsave_N86975: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N86975
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil__m_loadFileAsList_3__pOIA(this: int64, p_file: int64, p_max: int64, p_byteArray1: int64): int64
+	local l_file: int64 = p_file
+	local l_max: int64 = p_max
+	local l_byteArray1: int64 = p_byteArray1
+	return jm_loadFileAsList_3__hOIA(FileUtil2__s_getInstance_0(), l_file, l_max, l_byteArray1)
+end
+

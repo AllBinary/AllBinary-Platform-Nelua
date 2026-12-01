@@ -1,0 +1,119 @@
+-- jpackage org.allbinary.business.user.role
+-- jclass UserRoleFactory extends Object
+-- jfield UserRoleFactory basicUserRoleFactory INSTALLER ADMINISTRATOR CUSTOMER SUBSCRIBERCUSTOMER WHOLESALECUSTOMER STOREMANAGER PRODUCTMANAGER CUSTOMERMANAGER PAYMENTMANAGER ORDERMANAGER WEBMANAGER REVIEWER SHIPPING ADJUSTER WORKFLOWEDITOR WIZARD VIEWEDITOR
+global UserRoleFactory__sinit: int64 = 0
+global UserRoleFactory__sv_instance: int64 = 0
+function UserRoleFactory__sget_instance(): int64
+	UserRoleFactory__clinit()
+	return UserRoleFactory__sv_instance
+end
+function UserRoleFactory__sset_instance(v: int64): int64
+	UserRoleFactory__clinit()
+	UserRoleFactory__sv_instance = v
+	return v
+end
+function UserRoleFactory__clinit(): int64
+	if (UserRoleFactory__sinit ~= 0) then
+		return 0
+	end
+	UserRoleFactory__sinit = 1
+	Object__clinit()
+	UserRoleFactory__sv_instance = UserRoleFactory__new_0()
+	return 0
+end
+function UserRoleFactory__initFields(this: int64): int64
+	UserRoleFactory__uset_basicUserRoleFactory(this, BasicUserRoleFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_INSTALLER(this, UserRoleB__new_2(jgetf_INSTALLER(UserRoleFactory__uget_basicUserRoleFactory(this)), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_ADMINISTRATOR(this, (do local jv_t0: int64 = jgetf_ADMINISTRATOR(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t1: int64 = AdminUserFactory__new_0() in UserRoleB__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_CUSTOMER(this, (do local jv_t2: int64 = jgetf_CUSTOMER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t3: int64 = UserFactory__new_0() in UserRoleB__new_2(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_SUBSCRIBERCUSTOMER(this, (do local jv_t4: int64 = jgetf_SUBSCRIBERCUSTOMER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t5: int64 = SubscriberUserFactory__new_0() in UserRoleB__new_2(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_WHOLESALECUSTOMER(this, (do local jv_t6: int64 = jgetf_WHOLESALECUSTOMER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t7: int64 = WholesaleUserFactory__new_0() in UserRoleB__new_2(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_STOREMANAGER(this, (do local jv_t8: int64 = jgetf_STOREMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t9: int64 = StoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_PRODUCTMANAGER(this, (do local jv_t10: int64 = jgetf_PRODUCTMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t11: int64 = ProductStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t10, jv_t11) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_CUSTOMERMANAGER(this, (do local jv_t12: int64 = jgetf_CUSTOMERMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t13: int64 = CustomerStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t12, jv_t13) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_PAYMENTMANAGER(this, (do local jv_t14: int64 = jgetf_PAYMENTMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t15: int64 = PaymentStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_ORDERMANAGER(this, (do local jv_t16: int64 = jgetf_ORDERMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t17: int64 = OrderStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t16, jv_t17) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_WEBMANAGER(this, (do local jv_t18: int64 = jgetf_WEBMANAGER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t19: int64 = WebStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t18, jv_t19) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_REVIEWER(this, (do local jv_t20: int64 = jgetf_REVIEWER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t21: int64 = ReviewOrderStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t20, jv_t21) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_SHIPPING(this, (do local jv_t22: int64 = jgetf_SHIPPING(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t23: int64 = ShipOrderStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_ADJUSTER(this, (do local jv_t24: int64 = jgetf_ADJUSTER(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t25: int64 = AdjustOrderStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t24, jv_t25) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_WORKFLOWEDITOR(this, (do local jv_t26: int64 = jgetf_WORKFLOWEDITOR(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t27: int64 = WorkflowEditorWebStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t26, jv_t27) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_WIZARD(this, (do local jv_t28: int64 = jgetf_WIZARD(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t29: int64 = WizardWebStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t28, jv_t29) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRoleFactory__uset_VIEWEDITOR(this, (do local jv_t30: int64 = jgetf_VIEWEDITOR(UserRoleFactory__uget_basicUserRoleFactory(this)) local jv_t31: int64 = ViewEditorWebStoreAdminUserFactory__new_0() in UserRoleB__new_2(jv_t30, jv_t31) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserRoleFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return UserRoleFactory__initFields(this)
+end
+function UserRoleFactory__new_0(): int64
+	UserRoleFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserRoleFactory local jv_t1: int64 = jsize_UserRoleFactory in jnew(jv_t0, jv_t1) end)
+	UserRoleFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserRoleFactory__s_getInstance_0(): int64
+	UserRoleFactory__clinit()
+	return UserRoleFactory__sget_instance()
+end
+

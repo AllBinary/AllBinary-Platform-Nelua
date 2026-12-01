@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.business.init.db
+-- jclass StaticPagesDbInitInfo extends DbInitInfo
+global StaticPagesDbInitInfo__sinit: int64 = 0
+global StaticPagesDbInitInfo__sv_INITFILE: int64 = 0
+function StaticPagesDbInitInfo__sget_INITFILE(): int64
+	StaticPagesDbInitInfo__clinit()
+	return StaticPagesDbInitInfo__sv_INITFILE
+end
+function StaticPagesDbInitInfo__sset_INITFILE(v: int64): int64
+	StaticPagesDbInitInfo__clinit()
+	StaticPagesDbInitInfo__sv_INITFILE = v
+	return v
+end
+function StaticPagesDbInitInfo__clinit(): int64
+	if (StaticPagesDbInitInfo__sinit ~= 0) then
+		return 0
+	end
+	StaticPagesDbInitInfo__sinit = 1
+	DbInitInfo__clinit()
+	StaticPagesDbInitInfo__sv_INITFILE = jr_str("staticpagesbinitdata.dat")
+	return 0
+end
+function StaticPagesDbInitInfo__initFields(this: int64): int64
+	return 0
+end
+function StaticPagesDbInitInfo__init_0(this: int64): int64
+	DbInitInfo__init_2(this, StaticPagesDbInitInfo__uget_INITFILE(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StaticPagesDbInitInfo__initFields(this)
+	return 0
+end
+function StaticPagesDbInitInfo__new_0(): int64
+	StaticPagesDbInitInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StaticPagesDbInitInfo local jv_t1: int64 = jsize_StaticPagesDbInitInfo in jnew(jv_t0, jv_t1) end)
+	StaticPagesDbInitInfo__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StaticPagesDbInitInfo__init_1(this: int64, p_read: int64): int64
+	local l_read: int64 = p_read
+	DbInitInfo__init_2(this, StaticPagesDbInitInfo__uget_INITFILE(this), l_read)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StaticPagesDbInitInfo__initFields(this)
+	return 0
+end
+function StaticPagesDbInitInfo__new_1(p_read: int64): int64
+	StaticPagesDbInitInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StaticPagesDbInitInfo local jv_t1: int64 = jsize_StaticPagesDbInitInfo in jnew(jv_t0, jv_t1) end)
+	StaticPagesDbInitInfo__init_1(this, p_read)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

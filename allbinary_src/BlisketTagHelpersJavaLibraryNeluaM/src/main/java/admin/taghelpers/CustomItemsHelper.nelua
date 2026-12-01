@@ -1,0 +1,169 @@
+-- jpackage admin.taghelpers
+-- jclass CustomItemsHelper extends BasicTable
+-- jfield CustomItemsHelper logUtil portion
+global CustomItemsHelper__sinit: int64 = 0
+function CustomItemsHelper__clinit(): int64
+	if (CustomItemsHelper__sinit ~= 0) then
+		return 0
+	end
+	CustomItemsHelper__sinit = 1
+	BasicTable__clinit()
+	return 0
+end
+function CustomItemsHelper__initFields(this: int64): int64
+	CustomItemsHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemsHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	BasicTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomItemsHelper__initFields(this)
+	CustomItemsHelper__uset_portion(this, Portion__new_1(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemsHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	CustomItemsHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomItemsHelper local jv_t1: int64 = jsize_CustomItemsHelper in jnew(jv_t0, jv_t1) end)
+	CustomItemsHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomItemsHelper__m_create_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_createTable_0(jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(CustomItemsHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create table")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = CustomItemsHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(CustomItemsHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("create()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemsHelper__m_drop_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_dropTable_0(jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = CustomItemsHelper__uget_logUtil(this) local jv_t3: int64 = l_success local jv_t4: int64 = this local jv_t5: int64 = jgetf_DROP(CustomItemsHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop pricing tables")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = CustomItemsHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(CustomItemsHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_DROP(CustomItemsHelper__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemsHelper__m_restore_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0()) local jv_t2: int64 = CustomItemsHelper__uget_portion(this) in jm_restoreTable_2__hUO(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			jm_putF_3__hSOS(CustomItemsHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = CustomItemsHelper__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(CustomItemsHelper__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("restore()") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemsHelper__m_backup_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Backup Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = jm_getCustomItemsEntityInstance_0(CustomItemsEntityFactory__s_getInstance_0()) in jm_backupTable_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(CustomItemsHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = CustomItemsHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(CustomItemsHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("backup()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

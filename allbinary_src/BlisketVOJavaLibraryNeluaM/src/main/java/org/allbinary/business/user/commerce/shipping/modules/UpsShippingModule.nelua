@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.business.user.commerce.shipping.modules
+-- jclass UpsShippingModule extends Object implements ShippingInterface
+-- jfield UpsShippingModule name description
+global UpsShippingModule__sinit: int64 = 0
+function UpsShippingModule__clinit(): int64
+	if (UpsShippingModule__sinit ~= 0) then
+		return 0
+	end
+	UpsShippingModule__sinit = 1
+	Object__clinit()
+	return 0
+end
+function UpsShippingModule__initFields(this: int64): int64
+	UpsShippingModule__uset_name(this, jr_str("UPS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UpsShippingModule__uset_description(this, jr_str("Brown Mail"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpsShippingModule__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UpsShippingModule__initFields(this)
+	return 0
+end
+function UpsShippingModule__new_0(): int64
+	UpsShippingModule__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UpsShippingModule local jv_t1: int64 = jsize_UpsShippingModule in jnew(jv_t0, jv_t1) end)
+	UpsShippingModule__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UpsShippingModule__m_getCost_1__pO(this: int64, p_order: int64): int64
+	local l_order: int64 = p_order
+	return Money__new_0()
+end
+function UpsShippingModule__m_getDescription_0(this: int64): int64
+	return UpsShippingModule__uget_description(this)
+end
+function UpsShippingModule__m_getName_0(this: int64): int64
+	return UpsShippingModule__uget_name(this)
+end
+

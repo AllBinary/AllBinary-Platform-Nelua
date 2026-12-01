@@ -1,0 +1,468 @@
+-- jpackage org.allbinary.game.layer.unit
+-- jclass UnitWaypointBehavior extends WaypointBehaviorBase implements WaypointEventListenerInterface
+-- jfield UnitWaypointBehavior commonSeps unitWaypointStrings longWeaponRange sensorAction completeTimeDelayHelper currentGeographicMapCellHistoryP lastPathGeographicMapCellPosition currentPathGeographicMapCellPosition FAKE_WAYPOINT_LAYER targetList possibleTargetList associatedAdvancedRTSGameLayer moving movingFromStopped waypointPathsListP currentTargetDistance currentTargetLayerInterfaceP trackingWaypoint repeatedToLong
+global UnitWaypointBehavior__sinit: int64 = 0
+function UnitWaypointBehavior__clinit(): int64
+	if (UnitWaypointBehavior__sinit ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__sinit = 1
+	WaypointBehaviorBase__clinit()
+	return 0
+end
+function UnitWaypointBehavior__initFields(this: int64): int64
+	UnitWaypointBehavior__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_unitWaypointStrings(this, UnitWaypointStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_longWeaponRange(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_sensorAction(this, jgetf_ATTACK(SensorActionFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_lastPathGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_currentPathGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_moving(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_movingFromStopped(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_waypointPathsListP(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_currentTargetDistance(this, Integer__sget_MAX_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_currentTargetLayerInterfaceP(this, CollidableDestroyableDamageableLayer__s_getNullInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_repeatedToLong(this, TimeDelayHelper__new_1(22000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitWaypointBehavior__init_2(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_fakeWaypoint: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_fakeWaypoint: int64 = p_fakeWaypoint
+	WaypointBehaviorBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__initFields(this)
+	UnitWaypointBehavior__uset_associatedAdvancedRTSGameLayer(this, l_associatedAdvancedRTSGameLayer)
+	UnitWaypointBehavior__uset_completeTimeDelayHelper(this, TimeDelayHelper__new_1(30000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_targetList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_possibleTargetList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setWaypointPathsList_1__hU(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_currentGeographicMapCellHistoryP(this, GeographicMapCellHistory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitWaypointBehavior__uset_FAKE_WAYPOINT_LAYER(this, l_fakeWaypoint)
+	return 0
+end
+function UnitWaypointBehavior__new_2(p_associatedAdvancedRTSGameLayer: int64, p_fakeWaypoint: int64): int64
+	UnitWaypointBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UnitWaypointBehavior local jv_t1: int64 = jsize_UnitWaypointBehavior in jnew(jv_t0, jv_t1) end)
+	UnitWaypointBehavior__init_2(this, p_associatedAdvancedRTSGameLayer, p_fakeWaypoint)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UnitWaypointBehavior__m_initRange_1__pI(this: int64, p_weaponRange: int64): int64
+	local l_weaponRange: int64 = p_weaponRange
+	UnitWaypointBehavior__uset_longWeaponRange(this, jidiv(l_weaponRange, 2))
+	return 0
+end
+function UnitWaypointBehavior__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_onWaypointEvent_1__pO(this: int64, p_event: int64): int64
+	local l_event: int64 = p_event
+	local l_advancedRTSGameLayer: int64 = jm_getRtsLayer_0(l_event)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t1: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t2: int64 = l_advancedRTSGameLayer jm_onWaypointEvent_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isSelected_0(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this))) then
+		jm_addWaypointFromUser_1__hO(this, l_advancedRTSGameLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt(jm_shouldAddWaypointFromBuilding_0(l_advancedRTSGameLayer)) then
+		jm_addWaypointFromBuilding_1__hO(this, l_advancedRTSGameLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_addWaypointFromUser_1__pO(this: int64, p_advancedRTSGameLayer: int64): int64
+	local l_advancedRTSGameLayer: int64 = p_advancedRTSGameLayer
+	return 0
+end
+function UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO(this: int64, p_advancedRTSGameLayer: int64): int64
+	local l_advancedRTSGameLayer: int64 = p_advancedRTSGameLayer
+	if ((l_advancedRTSGameLayer == jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0())) or (do local jl_t0: int64 = jm_getParentLayer_0(l_advancedRTSGameLayer) in (jl_t0 == jm_getParentLayer_0(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this))) end)) then
+		if jt(jnot(jm_contains_1__hO(UnitWaypointBehavior__uget_targetList(this), l_advancedRTSGameLayer))) then
+			do local jv_t1: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t2: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t3: int64 = l_advancedRTSGameLayer jm_addWaypointFromBuilding_2__hOO(jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			if jt(jm_isDestroyed_0(l_advancedRTSGameLayer)) then
+				jthrow(Exception__new_1(jr_concat(jr_str("Trying to add a dead: "), jr_strOf(l_advancedRTSGameLayer))))
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			jm_add_1__hO(UnitWaypointBehavior__uget_targetList(this), l_advancedRTSGameLayer)
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t4: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t5: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t6: int64 = l_advancedRTSGameLayer local jv_t7: int64 = UnitWaypointBehavior__uget_targetList(this) jm_addWaypointFromBuildingList_3__hOOO(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_isWaypointListEmptyOrOnlyTargets_0(this: int64): int64
+	return 0
+end
+function UnitWaypointBehavior__m_insertWaypoint_2__pIO(this: int64, p_index: int64, p_rtsLayer: int64): int64
+	local l_index: int64 = p_index
+	local l_rtsLayer: int64 = p_rtsLayer
+	if jt(jm_canInsertWaypoint_2__hIO(this, l_index, l_rtsLayer)) then
+		do local jv_t0: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t1: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t2: int64 = l_index local jv_t3: int64 = l_rtsLayer local jv_t4: int64 = jm_getName_0(this) jm_insertWaypoint_4__hOIOS(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_isDestroyed_0(l_rtsLayer)) then
+			jthrow(Exception__new_1(jr_concat(jr_str("Trying to add a dead: "), jr_strOf(l_rtsLayer))))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_addAt_2__hIO(UnitWaypointBehavior__uget_targetList(this), l_index, l_rtsLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t5: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t6: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t7: int64 = l_index local jv_t8: int64 = l_rtsLayer local jv_t9: int64 = jm_getName_0(this) local jv_t10: int64 = UnitWaypointBehavior__uget_targetList(this) jm_insertWaypointList_5__hOIOSO(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 1
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_move_0(this: int64): int64
+	if jt(jm_isMoving_0(this)) then
+		jm_setMovingFromStopped_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setMovingFromStopped_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setMoving_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO(this: int64, p_pathsList: int64): int64
+	local l_pathsList: int64 = p_pathsList
+	local l_size: int64 = jm_size_0(l_pathsList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t1: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t2: int64 = l_pathsList jm_setRandomGeographicMapCellHistoryList_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_size > 0) then
+		local l_geographicMapCellPositionBasicArrayList: int64 = jm_getRandom_1__hO(BasicArrayListUtil__s_getInstance_0(), l_pathsList)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setGeographicMapCellHistoryPath_1__hO(this, l_geographicMapCellPositionBasicArrayList)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO(this: int64, p_geographicMapCellPositionBasicArrayList: int64): int64
+	local l_geographicMapCellPositionBasicArrayList: int64 = p_geographicMapCellPositionBasicArrayList
+	UnitWaypointBehavior__uset_lastPathGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if jt(jgetf_showMoreCaptionStates(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this))) then
+		do local jv_t0: int64 = jm_getCaptionAnimationHelper_0(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t1: int64 = jgetf_PATHING(UnitWaypointBehavior__uget_unitWaypointStrings(this)) local jv_t2: int64 = jgetf_GREEN(BasicColorFactory__s_getInstance_0()) jm_update_2__hSU(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_init_0(UnitWaypointBehavior__uget_currentGeographicMapCellHistoryP(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t4: int64 = UnitWaypointBehavior__uget_currentGeographicMapCellHistoryP(this) local jv_t5: int64 = l_geographicMapCellPositionBasicArrayList jm_init_2__hOO(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTrackingWaypoint_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setStartTimeTNT_0(jm_getCompleteTimeDelayHelper_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_canInsertWaypoint_2__pIO(this: int64, p_index: int64, p_rtsLayer: int64): int64
+	local l_index: int64 = p_index
+	local l_rtsLayer: int64 = p_rtsLayer
+	if (jm_size_0(UnitWaypointBehavior__uget_targetList(this)) > 4) then
+	elseif jt(jm_contains_1__hO(UnitWaypointBehavior__uget_targetList(this), l_rtsLayer)) then
+	else
+		return 1
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_addBuildingChase_2__pOO(this: int64, p_allbinaryLayer: int64, p_cellPosition: int64): int64
+	local l_allbinaryLayer: int64 = p_allbinaryLayer
+	local l_cellPosition: int64 = p_cellPosition
+	return 0
+end
+function UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO(this: int64, p_buildingLayer: int64): int64
+	local l_buildingLayer: int64 = p_buildingLayer
+	local l_geographicMapCellPosition: int64 = jm_getCurrentGeographicMapCellPosition_0(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = jm_getOccupyingGeographicMapCellPositionList_0(jgetf_geographicMapCellPositionAreaBase(l_buildingLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_contains_1__hO(l_list, l_geographicMapCellPosition)) then
+		if jt(jm_insertWaypoint_2__hIO(this, 0, UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER(this))) then
+			do local jv_t0: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t1: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) jm_moveAwayFromBuilding_1__hO(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setCurrentTargetLayerInterface_1__hO(this, UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_pathsList: int64 = jm_getMoveOutOfBuildAreaPath_1__hO(l_buildingLayer, l_geographicMapCellPosition)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setClosestGeographicMapCellHistory_1__hO(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this), l_pathsList)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_needToMove_0(this: int64): int64
+	do local jv_t0: int64 = jgetf_waypointLogHelperP(UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this)) local jv_t1: int64 = UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this) local jv_t2: int64 = this jm_needToMove_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jt(jm_isTrackingWaypoint_0(this)) or (do local jl_t3: int64 = UnitWaypointBehavior__uget_sensorAction(this) in (jl_t3 == jgetf_EVADE(SensorActionFactory__s_getInstance_0())) end)) or ((do local jl_t4: int64 = UnitWaypointBehavior__uget_currentTargetLayerInterfaceP(this) in (jl_t4 ~= CollidableDestroyableDamageableLayer__s_getNullInstance_0()) end) and (do local jl_t6: int64 = jm_getCurrentTargetDistance_0(this) in (jl_t6 >= ji((do local jl_t5: int64 = UnitWaypointBehavior__uget_longWeaponRange(this) in (jl_t5 + jm_getHalfHeight_0(UnitWaypointBehavior__uget_currentTargetLayerInterfaceP(this))) end))) end))) then
+		jm_setStartTimeTNT_0(UnitWaypointBehavior__uget_repeatedToLong(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 1
+	end
+	if jt(jm_isTimeTNT_0(UnitWaypointBehavior__uget_repeatedToLong(this))) then
+		local l_message: int64 = jr_concat(jr_str("Repeating too long: "), jr_strOf(jm_getMovementLogicAsString_0(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		ForcedLogUtil__s_log_2__hSO(l_message, UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function UnitWaypointBehavior__m_getMovementLogicAsString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("isTrackingWaypoint: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isTrackingWaypoint_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" sensorAction: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_name(UnitWaypointBehavior__uget_sensorAction(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" getCurrentTargetLayerInterface: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, (do local jv_t0: int64 = StringUtil__s_getInstance_0() local jv_t1: int64 = UnitWaypointBehavior__uget_currentTargetLayerInterfaceP(this) in jm_toString_1__hO(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t2: int64 = UnitWaypointBehavior__uget_currentTargetLayerInterfaceP(this) in (jl_t2 ~= CollidableDestroyableDamageableLayer__s_getNullInstance_0()) end) then
+		jm_append_1__hS(l_stringBuffer, jr_str(" Target Range: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, jm_getCurrentTargetDistance_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" >= "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, ji((do local jl_t3: int64 = UnitWaypointBehavior__uget_longWeaponRange(this) in (jl_t3 + jm_getHalfHeight_0(UnitWaypointBehavior__uget_currentTargetLayerInterfaceP(this))) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function UnitWaypointBehavior__m_isMovingFromStopped_0(this: int64): int64
+	return UnitWaypointBehavior__uget_movingFromStopped(this)
+end
+function UnitWaypointBehavior__m_setMovingFromStopped_1__pZ(this: int64, p_movingFromStopped: int64): int64
+	local l_movingFromStopped: int64 = p_movingFromStopped
+	UnitWaypointBehavior__uset_movingFromStopped(this, l_movingFromStopped)
+	return 0
+end
+function UnitWaypointBehavior__m_setWaypointPathsList_1__pO(this: int64, p_waypointPathsList: int64): int64
+	local l_waypointPathsList: int64 = p_waypointPathsList
+	UnitWaypointBehavior__uset_waypointPathsListP(this, l_waypointPathsList)
+	return 0
+end
+function UnitWaypointBehavior__m_getWaypointPathsList_0(this: int64): int64
+	return UnitWaypointBehavior__uget_waypointPathsListP(this)
+end
+function UnitWaypointBehavior__m_isMoving_0(this: int64): int64
+	return UnitWaypointBehavior__uget_moving(this)
+end
+function UnitWaypointBehavior__m_setMoving_1__pZ(this: int64, p_moving: int64): int64
+	local l_moving: int64 = p_moving
+	UnitWaypointBehavior__uset_moving(this, l_moving)
+	return 0
+end
+function UnitWaypointBehavior__m_isTrackingWaypoint_0(this: int64): int64
+	return UnitWaypointBehavior__uget_trackingWaypoint(this)
+end
+function UnitWaypointBehavior__m_getPossibleTargetList_0(this: int64): int64
+	return UnitWaypointBehavior__uget_possibleTargetList(this)
+end
+function UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO(this: int64, p_lastPathGeographicMapCellPosition: int64): int64
+	local l_lastPathGeographicMapCellPosition: int64 = p_lastPathGeographicMapCellPosition
+	UnitWaypointBehavior__uset_lastPathGeographicMapCellPosition(this, l_lastPathGeographicMapCellPosition)
+	return 0
+end
+function UnitWaypointBehavior__m_getLastPathGeographicMapCellPosition_0(this: int64): int64
+	return UnitWaypointBehavior__uget_lastPathGeographicMapCellPosition(this)
+end
+function UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO(this: int64, p_currentPathGeographicMapCellPosition: int64): int64
+	local l_currentPathGeographicMapCellPosition: int64 = p_currentPathGeographicMapCellPosition
+	UnitWaypointBehavior__uset_currentPathGeographicMapCellPosition(this, l_currentPathGeographicMapCellPosition)
+	return 0
+end
+function UnitWaypointBehavior__m_getCurrentPathGeographicMapCellPosition_0(this: int64): int64
+	return UnitWaypointBehavior__uget_currentPathGeographicMapCellPosition(this)
+end
+function UnitWaypointBehavior__m_setSensorAction_1__pO(this: int64, p_sensorAction: int64): int64
+	local l_sensorAction: int64 = p_sensorAction
+	UnitWaypointBehavior__uset_sensorAction(this, l_sensorAction)
+	return 0
+end
+function UnitWaypointBehavior__m_getSensorAction_0(this: int64): int64
+	return UnitWaypointBehavior__uget_sensorAction(this)
+end
+function UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO(this: int64, p_currentTargetLayerInterface: int64): int64
+	local l_currentTargetLayerInterface: int64 = p_currentTargetLayerInterface
+	UnitWaypointBehavior__uset_currentTargetLayerInterfaceP(this, l_currentTargetLayerInterface)
+	return 0
+end
+function UnitWaypointBehavior__m_getCurrentTargetLayerInterface_0(this: int64): int64
+	return UnitWaypointBehavior__uget_currentTargetLayerInterfaceP(this)
+end
+function UnitWaypointBehavior__m_setCurrentTargetDistance_1__pI(this: int64, p_currentTargetDistance: int64): int64
+	local l_currentTargetDistance: int64 = p_currentTargetDistance
+	UnitWaypointBehavior__uset_currentTargetDistance(this, l_currentTargetDistance)
+	return 0
+end
+function UnitWaypointBehavior__m_getCurrentTargetDistance_0(this: int64): int64
+	return UnitWaypointBehavior__uget_currentTargetDistance(this)
+end
+function UnitWaypointBehavior__m_getCompleteTimeDelayHelper_0(this: int64): int64
+	return UnitWaypointBehavior__uget_completeTimeDelayHelper(this)
+end
+function UnitWaypointBehavior__m_getCurrentGeographicMapCellHistory_0(this: int64): int64
+	return UnitWaypointBehavior__uget_currentGeographicMapCellHistoryP(this)
+end
+function UnitWaypointBehavior__m_setTrackingWaypoint_1__pZ(this: int64, p_trackingWaypoint: int64): int64
+	local l_trackingWaypoint: int64 = p_trackingWaypoint
+	UnitWaypointBehavior__uset_trackingWaypoint(this, l_trackingWaypoint)
+	return 0
+end
+

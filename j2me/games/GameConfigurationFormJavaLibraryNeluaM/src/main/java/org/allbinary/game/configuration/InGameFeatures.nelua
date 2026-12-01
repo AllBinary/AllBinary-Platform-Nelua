@@ -1,0 +1,141 @@
+-- jpackage org.allbinary.game.configuration
+-- jclass InGameFeatures extends Init
+global InGameFeatures__sinit: int64 = 0
+function InGameFeatures__clinit(): int64
+	if (InGameFeatures__sinit ~= 0) then
+		return 0
+	end
+	InGameFeatures__sinit = 1
+	Init__clinit()
+	return 0
+end
+function InGameFeatures__initFields(this: int64): int64
+	return 0
+end
+function InGameFeatures__init_0(this: int64): int64
+	Init__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InGameFeatures__initFields(this)
+end
+function InGameFeatures__new_0(): int64
+	InGameFeatures__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InGameFeatures local jv_t1: int64 = jsize_InGameFeatures in jnew(jv_t0, jv_t1) end)
+	InGameFeatures__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InGameFeatures__m_init_0(this: int64): int64
+	local l_LABEL: int64 = jr_str("Screen Buttons")
+	local l_orientationData: int64 = OrientationData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_exclusiveOrientationSensorVector: int64 = (do local jv_t0: int64 = jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()) local jv_t1: int64 = jgetf_ORIENTATION_SENSOR_INPUT(l_orientationData) in jm_get_1__hO(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inGameFeatureChoiceGroups: int64 = InGameFeatureChoiceGroups__s_getExclusiveInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_exclusiveOrientationSensorVector ~= 0) then
+		local l_inGameExclusiveOrientationSensorVectorCanBeNull: int64 = (do local jv_t2: int64 = jm_get_0(l_inGameFeatureChoiceGroups) local jv_t3: int64 = jgetf_ORIENTATION_SENSOR_INPUT(l_orientationData) in jm_get_1__hO(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_inGameExclusiveOrientationSensorVectorCanBeNull == 0) then
+			jm_addToInGameMenu_0(this)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			local l_inGameExclusiveOrientationSensorVector: int64 = l_inGameExclusiveOrientationSensorVectorCanBeNull
+			if (jm_size_0(l_inGameExclusiveOrientationSensorVector) == 0) then
+				jm_addToInGameMenu_0(this)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jt(jm_isFeature_1__hU(l_features, jgetf_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0()))) or jt(jm_isFeature_1__hU(l_features, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0())))) or jt(jm_isFeature_1__hU(l_features, jgetf_HIDE_SCREEN_BUTTONS(TouchFeatureFactory__s_getInstance_0())))) then
+		local l_exclusiveScreenButtonsVector: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_touchFeatureFactory: int64 = TouchFeatureFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_exclusiveScreenButtonsVector, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_exclusiveScreenButtonsVector, jgetf_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_exclusiveScreenButtonsVector, jgetf_HIDE_SCREEN_BUTTONS(l_touchFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_2__hSO(l_inGameFeatureChoiceGroups, l_LABEL, l_exclusiveScreenButtonsVector)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function InGameFeatures__m_addToInGameMenu_0(this: int64): int64
+	local l_orientationData: int64 = OrientationData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inGameExclusiveOrientationSensorVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_inGameExclusiveOrientationSensorVector, jgetf_ORIENTATION_SENSORS(SensorFeatureFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_inGameExclusiveOrientationSensorVector, jgetf_NO_ORIENTATION(SensorFeatureFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = InGameFeatureChoiceGroups__s_getExclusiveInstance_0() local jv_t1: int64 = jgetf_ORIENTATION_SENSOR_INPUT(l_orientationData) local jv_t2: int64 = l_inGameExclusiveOrientationSensorVector jm_add_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameFeatures__m_isAny_0(this: int64): int64
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchFeatureFactory: int64 = TouchFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jt(jm_isFeature_1__hU(l_features, jgetf_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory))) or jt(jm_isFeature_1__hU(l_features, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(l_touchFeatureFactory)))) or jt(jm_isFeature_1__hU(l_features, jgetf_HIDE_SCREEN_BUTTONS(l_touchFeatureFactory)))) then
+		return 1
+	end
+	local l_exclusiveOrientationSensorVector: int64 = (do local jv_t0: int64 = jm_get_0(GameFeatureChoiceGroups__s_getExclusiveInstance_0()) local jv_t1: int64 = jgetf_ORIENTATION_SENSOR_INPUT(OrientationData__s_getInstance_0()) in jm_get_1__hO(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_exclusiveOrientationSensorVector ~= 0) then
+		return 1
+	end
+	return 0
+end
+

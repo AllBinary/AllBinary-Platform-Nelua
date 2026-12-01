@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.graphics.form.item.validation
+-- jclass TextFieldItemValidator extends ValidatorBase
+-- jfield TextFieldItemValidator textFieldItem min max allowOnEmpty
+global TextFieldItemValidator__sinit: int64 = 0
+function TextFieldItemValidator__clinit(): int64
+	if (TextFieldItemValidator__sinit ~= 0) then
+		return 0
+	end
+	TextFieldItemValidator__sinit = 1
+	ValidatorBase__clinit()
+	return 0
+end
+function TextFieldItemValidator__initFields(this: int64): int64
+	return 0
+end
+function TextFieldItemValidator__init_4(this: int64, p_textFieldItem: int64, p_min: int64, p_max: int64, p_allowOnEmpty: int64): int64
+	local l_textFieldItem: int64 = p_textFieldItem
+	local l_min: int64 = p_min
+	local l_max: int64 = p_max
+	local l_allowOnEmpty: int64 = p_allowOnEmpty
+	ValidatorBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TextFieldItemValidator__initFields(this)
+	TextFieldItemValidator__uset_textFieldItem(this, l_textFieldItem)
+	TextFieldItemValidator__uset_min(this, l_min)
+	TextFieldItemValidator__uset_max(this, l_max)
+	TextFieldItemValidator__uset_allowOnEmpty(this, l_allowOnEmpty)
+	return 0
+end
+function TextFieldItemValidator__new_4(p_textFieldItem: int64, p_min: int64, p_max: int64, p_allowOnEmpty: int64): int64
+	TextFieldItemValidator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TextFieldItemValidator local jv_t1: int64 = jsize_TextFieldItemValidator in jnew(jv_t0, jv_t1) end)
+	TextFieldItemValidator__init_4(this, p_textFieldItem, p_min, p_max, p_allowOnEmpty)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TextFieldItemValidator__m_isValid_0(this: int64): int64
+	local l_booleanFactory: int64 = BooleanFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_result: int64 = jgetf_TRUE(l_booleanFactory)
+	local l_string: int64 = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_textLength: int64 = jm_length_0(l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (((l_textLength == 0) and jt(TextFieldItemValidator__uget_allowOnEmpty(this))) or ((l_textLength > TextFieldItemValidator__uget_min(this)) and (l_textLength < TextFieldItemValidator__uget_max(this)))) then
+	else
+		if (l_textLength < TextFieldItemValidator__uget_min(this)) then
+			l_result = jgetf_FALSE(l_booleanFactory)
+		elseif (l_textLength > TextFieldItemValidator__uget_max(this)) then
+			l_result = jgetf_FALSE(l_booleanFactory)
+		end
+	end
+	return l_result
+end
+function TextFieldItemValidator__m_toList_0(this: int64): int64
+	local l_list: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_string: int64 = jm_getString_0(TextFieldItemValidator__uget_textFieldItem(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_textLength: int64 = jm_length_0(l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((l_textLength > TextFieldItemValidator__uget_min(this)) and (l_textLength < TextFieldItemValidator__uget_max(this))) then
+	else
+		local l_label: int64 = jm_getLabel_0(TextFieldItemValidator__uget_textFieldItem(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_name: int64 = jm_substring_2__hII(l_label, 0, ji((jm_length_0(l_label) - 2)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_textLength < TextFieldItemValidator__uget_min(this)) then
+			jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(" is to short"))))
+			if (jexc ~= 0) then
+				return 0
+			end
+		elseif (l_textLength > TextFieldItemValidator__uget_max(this)) then
+			jm_add_1__hS(l_list, jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), l_name), jr_str(" is to long"))))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return l_list
+end
+

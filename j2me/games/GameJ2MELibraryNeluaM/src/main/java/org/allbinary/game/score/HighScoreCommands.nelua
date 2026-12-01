@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.game.score
+-- jclass HighScoreCommands extends Object
+-- jfield HighScoreCommands DISPLAY PERSONAL WORLD
+global HighScoreCommands__sinit: int64 = 0
+global HighScoreCommands__sv_instance: int64 = 0
+function HighScoreCommands__sget_instance(): int64
+	HighScoreCommands__clinit()
+	return HighScoreCommands__sv_instance
+end
+function HighScoreCommands__sset_instance(v: int64): int64
+	HighScoreCommands__clinit()
+	HighScoreCommands__sv_instance = v
+	return v
+end
+function HighScoreCommands__clinit(): int64
+	if (HighScoreCommands__sinit ~= 0) then
+		return 0
+	end
+	HighScoreCommands__sinit = 1
+	Object__clinit()
+	HighScoreCommands__sv_instance = HighScoreCommands__new_0()
+	return 0
+end
+function HighScoreCommands__initFields(this: int64): int64
+	HighScoreCommands__uset_DISPLAY(this, (do local jv_t0: int64 = jr_str("Scores") local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = Command__sget_SCREEN() in Command__new_4(jv_t0, jv_t1, jv_t2, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreCommands__uset_PERSONAL(this, (do local jv_t3: int64 = jr_str("Personal") local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = Command__sget_SCREEN() in Command__new_4(jv_t3, jv_t4, jv_t5, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreCommands__uset_WORLD(this, (do local jv_t6: int64 = jr_str("World") local jv_t7: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t8: int64 = Command__sget_SCREEN() in Command__new_4(jv_t6, jv_t7, jv_t8, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreCommands__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HighScoreCommands__initFields(this)
+end
+function HighScoreCommands__new_0(): int64
+	HighScoreCommands__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoreCommands local jv_t1: int64 = jsize_HighScoreCommands in jnew(jv_t0, jv_t1) end)
+	HighScoreCommands__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoreCommands__s_getInstance_0(): int64
+	HighScoreCommands__clinit()
+	return HighScoreCommands__sget_instance()
+end
+

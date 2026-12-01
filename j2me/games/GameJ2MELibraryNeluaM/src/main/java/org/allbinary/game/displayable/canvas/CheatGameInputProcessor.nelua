@@ -1,0 +1,161 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass CheatGameInputProcessor extends PlayerGameInput
+-- jfield CheatGameInputProcessor PROCESS_GAME gameCanvas gameKeyFactory
+global CheatGameInputProcessor__sinit: int64 = 0
+global CheatGameInputProcessor__sv_inputProcessor: int64 = 0
+function CheatGameInputProcessor__sget_inputProcessor(): int64
+	CheatGameInputProcessor__clinit()
+	return CheatGameInputProcessor__sv_inputProcessor
+end
+function CheatGameInputProcessor__sset_inputProcessor(v: int64): int64
+	CheatGameInputProcessor__clinit()
+	CheatGameInputProcessor__sv_inputProcessor = v
+	return v
+end
+function CheatGameInputProcessor__clinit(): int64
+	if (CheatGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	CheatGameInputProcessor__sinit = 1
+	PlayerGameInput__clinit()
+	CheatGameInputProcessor__sv_inputProcessor = SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT()
+	return 0
+end
+function CheatGameInputProcessor__initFields(this: int64): int64
+	CheatGameInputProcessor__uset_PROCESS_GAME(this, jr_str("processGame"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CheatGameInputProcessor__uset_gameKeyFactory(this, GameKeyFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CheatGameInputProcessor__init_1(this: int64, p_gameCanvas: int64): int64
+	local l_gameCanvas: int64 = p_gameCanvas
+	do local jv_t0: int64 = this local jv_t1: int64 = BasicArrayListD__new_0() local jv_t2: int64 = BasicArrayListD__new_0() PlayerGameInput__init_3(jv_t0, jv_t1, jv_t2, (-1)) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	CheatGameInputProcessor__initFields(this)
+	CheatGameInputProcessor__uset_gameCanvas(this, l_gameCanvas)
+	return 0
+end
+function CheatGameInputProcessor__new_1(p_gameCanvas: int64): int64
+	CheatGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CheatGameInputProcessor local jv_t1: int64 = jsize_CheatGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	CheatGameInputProcessor__init_1(this, p_gameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CheatGameInputProcessor__m_update_0(this: int64): int64
+	while true do
+		local l_gameLayerManager: int64 = jm_getLayerManager_0(CheatGameInputProcessor__uget_gameCanvas(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = jm_getGameKeyEventList_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N83136: boolean = true
+			while true do
+				if (not jfirst_N83136) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N83136 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_anyType: int64 = jr_aget(jgetf_objectArray(l_list), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_key: int64 = GameKeyEventUtil__s_getKey_1__hO(l_anyType)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_key == jm_getId_0(jgetf_LEVEL_DOWN(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					jm_strafeLeft_0(CheatGameInputProcessor__sget_inputProcessor())
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				elseif (l_key == jm_getId_0(jgetf_LEVEL_UP(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					jm_strafeRight_0(CheatGameInputProcessor__sget_inputProcessor())
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				end
+				if (l_key == jm_getId_0(jgetf_LEFT(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					jm_left_0(CheatGameInputProcessor__sget_inputProcessor())
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				elseif (l_key == jm_getId_0(jgetf_RIGHT(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					jm_right_0(CheatGameInputProcessor__sget_inputProcessor())
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				elseif (l_key == jm_getId_0(jgetf_UP(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					jm_up_0(CheatGameInputProcessor__sget_inputProcessor())
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				elseif (l_key == jm_getId_0(jgetf_DOWN(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					jm_down_0(CheatGameInputProcessor__sget_inputProcessor())
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				elseif (l_key == jm_getId_0(jgetf_KEY_NUM1(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					do local jv_t0: int64 = CheatGameInputProcessor__sget_inputProcessor() local jv_t1: int64 = l_gameLayerManager local jv_t2: int64 = GameKeyEvent__sget_NONE() jm_special1_2__hOU(jv_t0, jv_t1, jv_t2) end
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				elseif (l_key == jm_getId_0(jgetf_KEY_NUM3(CheatGameInputProcessor__uget_gameKeyFactory(this)))) then
+					do local jv_t3: int64 = CheatGameInputProcessor__sget_inputProcessor() local jv_t4: int64 = l_gameLayerManager local jv_t5: int64 = GameKeyEvent__sget_NONE() jm_special2_2__hOU(jv_t3, jv_t4, jv_t5) end
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_clear_0(l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = CheatGameInputProcessor__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(CheatGameInputProcessor__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_UPDATE(CheatGameInputProcessor__uget_commonStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

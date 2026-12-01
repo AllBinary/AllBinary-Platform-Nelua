@@ -1,0 +1,165 @@
+-- jpackage org.allbinary.logic.communication.log
+-- jclass LogUtil extends Object
+-- jfield LogUtil logFormatUtil LOG_SUCCESS
+global LogUtil__sinit: int64 = 0
+global LogUtil__sv_instance: int64 = 0
+function LogUtil__sget_instance(): int64
+	LogUtil__clinit()
+	return LogUtil__sv_instance
+end
+function LogUtil__sset_instance(v: int64): int64
+	LogUtil__clinit()
+	LogUtil__sv_instance = v
+	return v
+end
+function LogUtil__clinit(): int64
+	if (LogUtil__sinit ~= 0) then
+		return 0
+	end
+	LogUtil__sinit = 1
+	Object__clinit()
+	LogUtil__sv_instance = LogUtil__new_0()
+	return 0
+end
+function LogUtil__initFields(this: int64): int64
+	LogUtil__uset_logFormatUtil(this, LogFormatUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogUtil__uset_LOG_SUCCESS(this, jr_str("org.allbinary: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogUtil__s_getInstance_0(): int64
+	LogUtil__clinit()
+	return LogUtil__sget_instance()
+end
+function LogUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogUtil__initFields(this)
+	return 0
+end
+function LogUtil__new_0(): int64
+	LogUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogUtil local jv_t1: int64 = jsize_LogUtil in jnew(jv_t0, jv_t1) end)
+	LogUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogUtil__m_putL_1__pO(this: int64, p_log: int64): int64
+	local l_log: int64 = p_log
+	if (l_log == 0) then
+		return 0
+	end
+	local l_specialMessage: int64 = jm_getSpecialMessage_0(l_log)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_anyType: int64 = jm_getObject_0(l_log)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_functionName: int64 = jm_getFunctionName_0(l_log)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_exception: int64 = jm_getThrowable_0(l_log)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_4__hSOSO(this, l_specialMessage, l_anyType, l_functionName, l_exception)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogUtil__m_putF_3__pSOS(this: int64, p_specialMessage: int64, p_anyType: int64, p_functionName: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_functionName: int64 = p_functionName
+	local l_className: int64 = PreLogUtil__s_getClassName_1__hO(l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_className == 0) then
+		l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_message: int64 = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_playN: int64 = PlayN__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_log_0(l_playN) local jv_t1: int64 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message) jm_debug_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogUtil__m_putFS_3__pSSS(this: int64, p_specialMessage: int64, p_className: int64, p_functionName: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_className: int64 = p_className
+	local l_functionName: int64 = p_functionName
+	local l_message: int64 = jm_getS_3__hSSS(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_playN: int64 = PlayN__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_log_0(l_playN) local jv_t1: int64 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message) jm_debug_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogUtil__m_put_4__pSOSO(this: int64, p_specialMessage: int64, p_anyType: int64, p_functionName: int64, p_exception: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_functionName: int64 = p_functionName
+	local l_exception: int64 = p_exception
+	local l_className: int64 = PreLogUtil__s_getClassName_1__hO(l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_className == 0) then
+		l_className = jgetf_EMPTY(CommonStrings__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_message: int64 = jm_get_4__hSSSO(LogUtil__uget_logFormatUtil(this), l_className, l_functionName, l_specialMessage, l_exception)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_playN: int64 = PlayN__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_exception ~= 0) then
+		do local jv_t0: int64 = jm_log_0(l_playN) local jv_t1: int64 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message) local jv_t2: int64 = l_exception jm_error_2__hSO(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t3: int64 = jm_log_0(l_playN) local jv_t4: int64 = jr_concat(LogUtil__uget_LOG_SUCCESS(this), l_message) jm_debug_1__hS(jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

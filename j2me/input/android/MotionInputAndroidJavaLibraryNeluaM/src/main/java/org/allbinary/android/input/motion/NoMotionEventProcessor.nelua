@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.android.input.motion
+-- jclass NoMotionEventProcessor extends MotionEventProcessor
+global NoMotionEventProcessor__sinit: int64 = 0
+global NoMotionEventProcessor__sv_SINGLETON: int64 = 0
+function NoMotionEventProcessor__sget_SINGLETON(): int64
+	NoMotionEventProcessor__clinit()
+	return NoMotionEventProcessor__sv_SINGLETON
+end
+function NoMotionEventProcessor__sset_SINGLETON(v: int64): int64
+	NoMotionEventProcessor__clinit()
+	NoMotionEventProcessor__sv_SINGLETON = v
+	return v
+end
+function NoMotionEventProcessor__clinit(): int64
+	if (NoMotionEventProcessor__sinit ~= 0) then
+		return 0
+	end
+	NoMotionEventProcessor__sinit = 1
+	MotionEventProcessor__clinit()
+	NoMotionEventProcessor__sv_SINGLETON = MotionEventProcessor__new_0()
+	return 0
+end
+function NoMotionEventProcessor__initFields(this: int64): int64
+	return 0
+end
+function NoMotionEventProcessor__init_0(this: int64): int64
+	MotionEventProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NoMotionEventProcessor__initFields(this)
+end
+function NoMotionEventProcessor__new_0(): int64
+	NoMotionEventProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoMotionEventProcessor local jv_t1: int64 = jsize_NoMotionEventProcessor in jnew(jv_t0, jv_t1) end)
+	NoMotionEventProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoMotionEventProcessor__s_getInstance_0(): int64
+	NoMotionEventProcessor__clinit()
+	return NoMotionEventProcessor__sget_SINGLETON()
+end
+

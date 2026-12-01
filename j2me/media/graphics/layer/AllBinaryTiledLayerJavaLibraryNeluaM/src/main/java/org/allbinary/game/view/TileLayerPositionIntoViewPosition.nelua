@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.game.view
+-- jclass TileLayerPositionIntoViewPosition extends ViewPosition
+-- jfield TileLayerPositionIntoViewPosition tiledLayer
+global TileLayerPositionIntoViewPosition__sinit: int64 = 0
+function TileLayerPositionIntoViewPosition__clinit(): int64
+	if (TileLayerPositionIntoViewPosition__sinit ~= 0) then
+		return 0
+	end
+	TileLayerPositionIntoViewPosition__sinit = 1
+	ViewPosition__clinit()
+	return 0
+end
+function TileLayerPositionIntoViewPosition__initFields(this: int64): int64
+	TileLayerPositionIntoViewPosition__uset_tiledLayer(this, NullLayer__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TileLayerPositionIntoViewPosition__init_0(this: int64): int64
+	ViewPosition__init_3(this, 0, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TileLayerPositionIntoViewPosition__initFields(this)
+	return 0
+end
+function TileLayerPositionIntoViewPosition__new_0(): int64
+	TileLayerPositionIntoViewPosition__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TileLayerPositionIntoViewPosition local jv_t1: int64 = jsize_TileLayerPositionIntoViewPosition in jnew(jv_t0, jv_t1) end)
+	TileLayerPositionIntoViewPosition__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TileLayerPositionIntoViewPosition__m_getX_0(this: int64): int64
+	return ji((do local jl_t0: int64 = ViewPosition__m_getX_0(this) in (jl_t0 - jm_getXP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(this))) end))
+end
+function TileLayerPositionIntoViewPosition__m_getY_0(this: int64): int64
+	return ji((do local jl_t0: int64 = ViewPosition__m_getY_0(this) in (jl_t0 - jm_getYP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(this))) end))
+end
+function TileLayerPositionIntoViewPosition__m_getZ_0(this: int64): int64
+	return ji((do local jl_t0: int64 = ViewPosition__m_getZ_0(this) in (jl_t0 - jm_getZP_0(TileLayerPositionIntoViewPosition__uget_tiledLayer(this))) end))
+end
+function TileLayerPositionIntoViewPosition__m_setTiledLayer_1__pO(this: int64, p_tiledLayer: int64): int64
+	local l_tiledLayer: int64 = p_tiledLayer
+	TileLayerPositionIntoViewPosition__uset_tiledLayer(this, l_tiledLayer)
+	return 0
+end
+

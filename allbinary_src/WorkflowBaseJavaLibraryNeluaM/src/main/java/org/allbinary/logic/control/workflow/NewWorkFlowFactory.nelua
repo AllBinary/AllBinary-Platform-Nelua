@@ -1,0 +1,193 @@
+-- jpackage org.allbinary.logic.control.workflow
+-- jclass NewWorkFlowFactory extends Object
+-- jfield NewWorkFlowFactory logUtil
+global NewWorkFlowFactory__sinit: int64 = 0
+global NewWorkFlowFactory__sv_instance: int64 = 0
+function NewWorkFlowFactory__sget_instance(): int64
+	NewWorkFlowFactory__clinit()
+	return NewWorkFlowFactory__sv_instance
+end
+function NewWorkFlowFactory__sset_instance(v: int64): int64
+	NewWorkFlowFactory__clinit()
+	NewWorkFlowFactory__sv_instance = v
+	return v
+end
+function NewWorkFlowFactory__clinit(): int64
+	if (NewWorkFlowFactory__sinit ~= 0) then
+		return 0
+	end
+	NewWorkFlowFactory__sinit = 1
+	Object__clinit()
+	NewWorkFlowFactory__sv_instance = NewWorkFlowFactory__new_0()
+	return 0
+end
+function NewWorkFlowFactory__initFields(this: int64): int64
+	NewWorkFlowFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewWorkFlowFactory__s_getInstance_0(): int64
+	NewWorkFlowFactory__clinit()
+	return NewWorkFlowFactory__sget_instance()
+end
+function NewWorkFlowFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewWorkFlowFactory__initFields(this)
+	return 0
+end
+function NewWorkFlowFactory__new_0(): int64
+	NewWorkFlowFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NewWorkFlowFactory local jv_t1: int64 = jsize_NewWorkFlowFactory in jnew(jv_t0, jv_t1) end)
+	NewWorkFlowFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NewWorkFlowFactory__m_getInstance_3__pOOO(this: int64, p_abeClientInformation: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	while true do
+		local l_className: int64 = jm_get_1__hS(l_hashMap, DynamicObjectData__sget_NAME())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_params: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_classes: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 0, jr_classNameOf(l_hashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 1, jm_getClass_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, jr_str("javax.servlet.jsp.PageContext")))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 0, l_hashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 1, l_pageContext)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_anyType: int64 = jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className, l_classes, l_params)
+		if (jexc ~= 0) then
+			break
+		end
+		return WorkFlowWrapper__new_1(l_anyType)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = NewWorkFlowFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getInstance(HashMap)") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t9: int64 = NewWorkFlowFactory__uget_logUtil(this) local jv_t10: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_t11: int64 = this local jv_t12: int64 = jr_str("getInstance(HashMap)") local jv_t13: int64 = l_e_d1 jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewWorkFlowFactory__m_getInstance_2__pOS(this: int64, p_abeClientInformation: int64, p_className: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_className: int64 = p_className
+	while true do
+		local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if ((l_className ~= 0) and (jm_compareTo_1__hS(l_className, jgetf_EMPTY_STRING(l_stringUtil)) ~= 0)) then
+			local l_anyType: int64 = jm_getInstance_4__hOSNN(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className, 0, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			return WorkFlowWrapper__new_1(l_anyType)
+		else
+			jthrow(Exception__new_1(jr_str("No WorkFlow ClassName")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = NewWorkFlowFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t9: int64 = NewWorkFlowFactory__uget_logUtil(this) local jv_t10: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_t11: int64 = this local jv_t12: int64 = jgetf_GET_INSTANCE(l_commonStrings_d1) local jv_t13: int64 = l_e_d1 jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

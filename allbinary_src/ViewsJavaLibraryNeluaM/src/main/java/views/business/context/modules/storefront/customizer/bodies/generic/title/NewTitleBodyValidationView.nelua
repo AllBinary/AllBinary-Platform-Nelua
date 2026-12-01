@@ -1,0 +1,124 @@
+-- jpackage views.business.context.modules.storefront.customizer.bodies.generic.title
+-- jclass NewTitleBodyValidationView extends TitleBodyCustomizerView implements ValidationComponentInterface
+-- jfield NewTitleBodyValidationView logUtil
+global NewTitleBodyValidationView__sinit: int64 = 0
+function NewTitleBodyValidationView__clinit(): int64
+	if (NewTitleBodyValidationView__sinit ~= 0) then
+		return 0
+	end
+	NewTitleBodyValidationView__sinit = 1
+	TitleBodyCustomizerView__clinit()
+	return 0
+end
+function NewTitleBodyValidationView__initFields(this: int64): int64
+	NewTitleBodyValidationView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewTitleBodyValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	TitleBodyCustomizerView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewTitleBodyValidationView__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = NewTitleBodyValidationView__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("NewTitleBodyValidationView()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	NewTitleBodyValidationView__uset_titleBody(this, TitleBodyValidation__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewTitleBodyValidationView__new_1(p_transformInfoInterface: int64): int64
+	NewTitleBodyValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NewTitleBodyValidationView local jv_t1: int64 = jsize_NewTitleBodyValidationView in jnew(jv_t0, jv_t1) end)
+	NewTitleBodyValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NewTitleBodyValidationView__m_toXmlDoc_0(this: int64): int64
+	return 0
+end
+function NewTitleBodyValidationView__m_isValid_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = NewTitleBodyValidationView__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("View Name: "), jm_getName_0(jm_getTransformInfoInterface_0(this))) local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(NewTitleBodyValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		do
+			do local jv_t6: int64 = CustomizerUtil__s_getInstance_0() local jv_t7: int64 = jm_getTransformInfoInterface_0(this) local jv_t8: int64 = jr_strOf(NewTitleBodyValidationView__uget_titleBody(this)) jm_insert_2(jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+			do local jv_t11: int64 = NewTitleBodyValidationView__uget_logUtil(this) local jv_t12: int64 = jr_str("Failed to validate") local jv_t13: int64 = this local jv_t14: int64 = jgetf_IS_VALID(NewTitleBodyValidationView__uget_commonStrings(this)) local jv_t15: int64 = l_e jm_put_4__hSOSU(jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewTitleBodyValidationView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(NewTitleBodyValidationView__uget_titleBody(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(NewTitleBodyValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewTitleBodyValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function NewTitleBodyValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function NewTitleBodyValidationView__m_view_0(this: int64): int64
+	return jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this)
+end
+function NewTitleBodyValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return TitleBodyCustomizerView__m_getTransformInfoInterface_0(this)
+end
+

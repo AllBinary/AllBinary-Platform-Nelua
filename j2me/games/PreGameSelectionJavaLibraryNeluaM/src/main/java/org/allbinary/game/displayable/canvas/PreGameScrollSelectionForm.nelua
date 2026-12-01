@@ -1,0 +1,45 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass PreGameScrollSelectionForm extends ScrollCurrentSelectionForm
+global PreGameScrollSelectionForm__sinit: int64 = 0
+function PreGameScrollSelectionForm__clinit(): int64
+	if (PreGameScrollSelectionForm__sinit ~= 0) then
+		return 0
+	end
+	PreGameScrollSelectionForm__sinit = 1
+	ScrollCurrentSelectionForm__clinit()
+	return 0
+end
+function PreGameScrollSelectionForm__initFields(this: int64): int64
+	return 0
+end
+function PreGameScrollSelectionForm__init_5(this: int64, p_title: int64, p_items: int64, p_formPaintableFactory: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_title: int64 = p_title
+	local l_items: int64 = p_items
+	local l_formPaintableFactory: int64 = p_formPaintableFactory
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	ScrollCurrentSelectionForm__init_8(this, l_title, l_items, l_formPaintableFactory, 0, 3, 0, l_backgroundBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameScrollSelectionForm__initFields(this)
+	return 0
+end
+function PreGameScrollSelectionForm__new_5(p_title: int64, p_items: int64, p_formPaintableFactory: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	PreGameScrollSelectionForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreGameScrollSelectionForm local jv_t1: int64 = jsize_PreGameScrollSelectionForm in jnew(jv_t0, jv_t1) end)
+	PreGameScrollSelectionForm__init_5(this, p_title, p_items, p_formPaintableFactory, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreGameScrollSelectionForm__m_init_1__pO(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	ScrollCurrentSelectionForm__m_init_2__hOU(this, l_rectangle, jgetf_TEMP_HORIZONTAL_FORM(FormTypeFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

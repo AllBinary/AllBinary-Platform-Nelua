@@ -1,0 +1,359 @@
+-- jpackage org.allbinary.logic.system.loader
+-- jclass AbeClassLoader extends ClassLoader
+-- jfield AbeClassLoader logUtil abCryptUtil LOAD_CLASS ENCRYPTED_EXTENSION key
+global AbeClassLoader__sinit: int64 = 0
+global AbeClassLoader__sv_classes: int64 = 0
+function AbeClassLoader__sget_classes(): int64
+	AbeClassLoader__clinit()
+	return AbeClassLoader__sv_classes
+end
+function AbeClassLoader__sset_classes(v: int64): int64
+	AbeClassLoader__clinit()
+	AbeClassLoader__sv_classes = v
+	return v
+end
+global AbeClassLoader__sv_PATH: int64 = 0
+function AbeClassLoader__sget_PATH(): int64
+	AbeClassLoader__clinit()
+	return AbeClassLoader__sv_PATH
+end
+function AbeClassLoader__sset_PATH(v: int64): int64
+	AbeClassLoader__clinit()
+	AbeClassLoader__sv_PATH = v
+	return v
+end
+function AbeClassLoader__clinit(): int64
+	if (AbeClassLoader__sinit ~= 0) then
+		return 0
+	end
+	AbeClassLoader__sinit = 1
+	ClassLoader__clinit()
+	AbeClassLoader__sv_classes = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	return 0
+end
+function AbeClassLoader__initFields(this: int64): int64
+	AbeClassLoader__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClassLoader__uset_abCryptUtil(this, AbCryptUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClassLoader__uset_LOAD_CLASS(this, jr_str("loadClass"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClassLoader__uset_ENCRYPTED_EXTENSION(this, jr_concat(jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jr_str("abc")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeClassLoader__init_2(this: int64, p_parent: int64, p_key: int64): int64
+	local l_parent: int64 = p_parent
+	local l_key: int64 = p_key
+	ClassLoader__init_1(this, l_parent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClassLoader__initFields(this)
+	AbeClassLoader__uset_key(this, l_key)
+	AbeClassLoader__sset_PATH(jr_concat(URLGLOBALS__s_getWebappPath_0(), jr_str("WEB-INF/classes/")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeClassLoader__new_2(p_parent: int64, p_key: int64): int64
+	AbeClassLoader__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeClassLoader local jv_t1: int64 = jsize_AbeClassLoader in jnew(jv_t0, jv_t1) end)
+	AbeClassLoader__init_2(this, p_parent, p_key)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeClassLoader__m_findLoadedClass1_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	return jm_get_1__hS(AbeClassLoader__sget_classes(), l_name)
+end
+function AbeClassLoader__m_loadClass_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	return jm_loadClass_2__hSZ(this, l_name, 0)
+end
+function AbeClassLoader__m_loadClass_2__pSZ(this: int64, p_name: int64, p_resolve: int64): int64
+	local l_name: int64 = p_name
+	local l_resolve: int64 = p_resolve
+	local l_loadedWith: int64 = jr_str("findLoadedClass1")
+	local l_logBuffer: int64 = LogBuffer__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_myClass: int64 = jm_findLoadedClass1_1__hS(this, l_name)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_myClass == 0) then
+			while true do
+				l_loadedWith = jr_str("super.loadClass")
+				local l_normalClass: int64 = ClassLoader__m_loadClass_2__hSZ(this, l_name, l_resolve)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_normalClass ~= 0) then
+					return l_normalClass
+				end
+				break
+			end
+			if ((jexc ~= 0) and (jr_catch(jcid_ClassNotFoundException))) then
+				local l_e: int64 = jexc
+				jexc = 0
+				jm_add_1__hU(l_logBuffer, (do local jv_t0: int64 = jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), l_name), jr_str("\x0awith: ")), l_loadedWith) local jv_t1: int64 = this local jv_t2: int64 = AbeClassLoader__uget_LOAD_CLASS(this) local jv_t3: int64 = l_e in LogFactory__s_getInstance_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3) end))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+				local l_e_d1: int64 = jexc
+				jexc = 0
+				jm_add_1__hU(l_logBuffer, (do local jv_t4: int64 = jr_concat(jr_concat(jr_concat(jr_str("Failed to Load Class: "), l_name), jr_str("\x0awith: ")), l_loadedWith) local jv_t5: int64 = this local jv_t6: int64 = AbeClassLoader__uget_LOAD_CLASS(this) local jv_t7: int64 = l_e_d1 in LogFactory__s_getInstance_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7) end))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((jexc ~= 0) and (jr_catch(jcid_NoClassDefFoundError))) then
+				local l_e_d2: int64 = jexc
+				jexc = 0
+				jm_add_1__hU(l_logBuffer, (do local jv_t8: int64 = jr_concat(jr_concat(jr_concat(jr_str("NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str("\x0awith: ")), l_loadedWith) local jv_t9: int64 = this local jv_t10: int64 = AbeClassLoader__uget_LOAD_CLASS(this) in LogFactory__s_getInstanceF_3__hSOS(jv_t8, jv_t9, jv_t10) end))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			local l_classBytes: int64 = jm_loadClassBytesFromFile_1__hS(this, l_name)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_classBytes == 0) then
+				jthrow(ClassNotFoundException__new_1(jr_concat(jr_concat(jr_concat(jr_str("My Bytes not loaded for: "), l_name), jr_str("\x0awith: ")), jr_str("loadClassBytes"))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			l_myClass = AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes))
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_myClass == 0) then
+				jthrow(ClassNotFoundException__new_1(jr_concat(jr_concat(jr_concat(jr_str("My Class Not Defineable for: "), l_name), jr_str("\x0awith: ")), jr_str("loadClassBytes"))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_put_2__hSO(AbeClassLoader__sget_classes(), l_name, l_myClass)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_add_1__hU(l_logBuffer, (do local jv_t11: int64 = jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), l_name), jr_str("\x0awith: ")), l_loadedWith) local jv_t12: int64 = this local jv_t13: int64 = AbeClassLoader__uget_LOAD_CLASS(this) in LogFactory__s_getInstanceF_3__hSOS(jv_t11, jv_t12, jv_t13) end))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		AbeClassLoader__u_resolveClass_1__hO(this, l_myClass)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_myClass
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d3: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t14: int64 = LogConfigTypes__sget_LOGGING() local jv_t15: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t14, jv_t15) end)) then
+			jm_logAll_0(l_logBuffer)
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t16: int64 = AbeClassLoader__uget_logUtil(this) local jv_t17: int64 = jr_concat(jr_concat(jr_concat(jr_str("Failure loading: "), l_name), jr_str("\x0awith: ")), l_loadedWith) local jv_t18: int64 = this local jv_t19: int64 = AbeClassLoader__uget_LOAD_CLASS(this) local jv_t20: int64 = l_e_d3 jm_put_4__hSOSU(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeClassLoader__m_loadClassBytesFromFile_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	local l_in: int64 = 0
+	local l_cname: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		l_cname = (do local jv_t2: int64 = (do local jv_t0: int64 = AbeClassLoader__sget_PATH() local jv_t1: int64 = String__m_replaceChar_2(l_name, 46, jgetf_SEPARATORCHAR(AbPathData__s_getInstance_0())) in jr_concat(jv_t0, jv_t1) end) local jv_t3: int64 = AbeClassLoader__uget_ENCRYPTED_EXTENSION(this) in jr_concat(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		l_in = FileInputStream__new_1(l_cname)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_decrypted: int64 = (do local jv_t4: int64 = AbeClassLoader__uget_abCryptUtil(this) local jv_t5: int64 = l_in local jv_t6: int64 = AbeClassLoader__uget_key(this) in jm_decrypt_2__hOS(jv_t4, jv_t5, jv_t6) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_decrypted
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_IOException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = AbeClassLoader__uget_logUtil(this) local jv_t10: int64 = jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failure loading Encrypted: "), l_name), jr_str(" File: ")), l_cname) local jv_t11: int64 = jr_str("AbeClassLoader") local jv_t12: int64 = jr_str("loadClassBytes") local jv_t13: int64 = l_e jm_put_4__hSSSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_in)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		local l_loadedWith: int64 = jr_str("loadClassBytes")
+		if jt((do local jv_t14: int64 = LogConfigTypes__sget_LOGGING() local jv_t15: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t14, jv_t15) end)) then
+			do local jv_t16: int64 = AbeClassLoader__uget_logUtil(this) local jv_t17: int64 = jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) Failed to Loaded Class: "), l_name), jr_str(" File: ")), l_cname), jr_str("\x0awith: ")), l_loadedWith) local jv_t18: int64 = this local jv_t19: int64 = jr_str("loadClassBytes") local jv_t20: int64 = l_e_d1 jm_put_4__hSOSU(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_NoClassDefFoundError))) then
+		local l_e_d2: int64 = jexc
+		jexc = 0
+		local l_loadedWith_d1: int64 = jr_str("loadClassBytes")
+		if jt((do local jv_t21: int64 = LogConfigTypes__sget_LOGGING() local jv_t22: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t21, jv_t22) end)) then
+			do local jv_t23: int64 = AbeClassLoader__uget_logUtil(this) local jv_t24: int64 = jr_concat(jr_concat(jr_concat(jr_concat(jr_concat(jr_str("(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: "), l_name), jr_str(" File: ")), l_cname), jr_str("\x0awith: ")), l_loadedWith_d1) local jv_t25: int64 = this local jv_t26: int64 = jr_str("loadClassBytes") jm_putF_3__hSOS(jv_t23, jv_t24, jv_t25, jv_t26) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeClassLoader__m_oldLoadClass_2__pSZ(this: int64, p_name: int64, p_resolve: int64): int64
+	local l_name: int64 = p_name
+	local l_resolve: int64 = p_resolve
+	local l_loadedWith: int64 = jr_str("findLoadedClass1")
+	while true do
+		local l_myClass: int64 = jm_findLoadedClass1_1__hS(this, l_name)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_myClass == 0) then
+			while true do
+				l_loadedWith = jr_str("super.loadClass")
+				local l_normalClass: int64 = ClassLoader__m_loadClass_2__hSZ(this, l_name, l_resolve)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_normalClass ~= 0) then
+					return l_normalClass
+				end
+				break
+			end
+			if ((jexc ~= 0) and (jr_catch(jcid_ClassNotFoundException))) then
+				local l_e: int64 = jexc
+				jexc = 0
+				if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+					do local jv_t2: int64 = AbeClassLoader__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith) local jv_t4: int64 = this local jv_t5: int64 = AbeClassLoader__uget_LOAD_CLASS(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+				local l_e_d1: int64 = jexc
+				jexc = 0
+				if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+					do local jv_t8: int64 = AbeClassLoader__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith) local jv_t10: int64 = this local jv_t11: int64 = AbeClassLoader__uget_LOAD_CLASS(this) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			elseif ((jexc ~= 0) and (jr_catch(jcid_NoClassDefFoundError))) then
+				local l_e_d2: int64 = jexc
+				jexc = 0
+				if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+					do local jv_t14: int64 = AbeClassLoader__uget_logUtil(this) local jv_t15: int64 = jr_concat(jr_concat(jr_concat(jr_str("Failed Loaded Class: "), l_name), jr_str(" with: ")), l_loadedWith) local jv_t16: int64 = this local jv_t17: int64 = AbeClassLoader__uget_LOAD_CLASS(this) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			l_loadedWith = jr_str("loadClassBytes")
+			local l_classBytes: int64 = jm_loadClassBytesFromFile_1__hS(this, l_name)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_classBytes == 0) then
+				jthrow(ClassNotFoundException__new_1(jr_concat(jr_str("Bytes not loaded for: "), l_name)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			l_myClass = AbeClassLoader__u_defineClass_4__hSAII(this, l_name, l_classBytes, 0, jr_alen(l_classBytes))
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_myClass == 0) then
+				jthrow(ClassNotFoundException__new_1(jr_concat(jr_str("Class Not Defineable for: "), l_name)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_put_2__hSO(AbeClassLoader__sget_classes(), l_name, l_myClass)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_LOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+				do local jv_t20: int64 = AbeClassLoader__uget_logUtil(this) local jv_t21: int64 = jr_concat(jr_concat(jr_concat(jr_str("Already Loaded: "), l_name), jr_str(" with: ")), l_loadedWith) local jv_t22: int64 = this local jv_t23: int64 = AbeClassLoader__uget_LOAD_CLASS(this) jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		AbeClassLoader__u_resolveClass_1__hO(this, l_myClass)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_myClass
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d3: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t24: int64 = LogConfigTypes__sget_LOGGING() local jv_t25: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t24, jv_t25) end)) then
+			do local jv_t26: int64 = AbeClassLoader__uget_logUtil(this) local jv_t27: int64 = jr_concat(jr_str("Failure loading: "), l_name) local jv_t28: int64 = jr_str("AbeClassLoader") local jv_t29: int64 = AbeClassLoader__uget_LOAD_CLASS(this) local jv_t30: int64 = l_e_d3 jm_put_4__hSSSU(jv_t26, jv_t27, jv_t28, jv_t29, jv_t30) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

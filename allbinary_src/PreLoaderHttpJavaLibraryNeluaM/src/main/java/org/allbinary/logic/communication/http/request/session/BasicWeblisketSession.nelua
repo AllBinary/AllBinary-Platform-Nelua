@@ -1,0 +1,170 @@
+-- jpackage org.allbinary.logic.communication.http.request.session
+-- jclass BasicWeblisketSession extends Object
+-- jfield BasicWeblisketSession session pageContext
+global BasicWeblisketSession__sinit: int64 = 0
+function BasicWeblisketSession__clinit(): int64
+	if (BasicWeblisketSession__sinit ~= 0) then
+		return 0
+	end
+	BasicWeblisketSession__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicWeblisketSession__initFields(this: int64): int64
+	return 0
+end
+function BasicWeblisketSession__init_1(this: int64, p_pageContext: int64): int64
+	local l_pageContext: int64 = p_pageContext
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWeblisketSession__initFields(this)
+	BasicWeblisketSession__uset_pageContext(this, l_pageContext)
+	local l_request: int64 = jm_getRequest_0(l_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWeblisketSession__uset_session(this, jm_getSession_1__hZ(l_request, 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__new_1(p_pageContext: int64): int64
+	BasicWeblisketSession__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicWeblisketSession local jv_t1: int64 = jsize_BasicWeblisketSession in jnew(jv_t0, jv_t1) end)
+	BasicWeblisketSession__init_1(this, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicWeblisketSession__m_setRole_1__pO(this: int64, p_aRole: int64): int64
+	local l_aRole: int64 = p_aRole
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = jm_toString_0(BasicUserRoleData__sget_NAME()) local jv_t2: int64 = l_aRole jm_setAttribute_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_getRole_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = jm_toString_0(BasicUserRoleData__sget_NAME()) in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_setPassword_1__pS(this: int64, p_password: int64): int64
+	local l_password: int64 = p_password
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = UserData__sget_PASSWORD() local jv_t2: int64 = l_password jm_setAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_setUserName_1__pS(this: int64, p_userName: int64): int64
+	local l_userName: int64 = p_userName
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = UserData__sget_USERNAME() local jv_t2: int64 = l_userName jm_setAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_setPaymentMethod_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = jm_toString_0(PaymentGatewayData__sget_NAME()) local jv_t2: int64 = l_value jm_setAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_setAuthenticated_0(this: int64): int64
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_AUTHENTICATED() local jv_t2: int64 = jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()) jm_setAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_setAttempts_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_ATTEMPTS() local jv_t2: int64 = l_value jm_setAttribute_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_setTimeout_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_TIMEOUT() local jv_t2: int64 = l_value jm_setAttribute_2__hUS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_setStoreName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) local jv_t2: int64 = l_value jm_setAttribute_2__hUS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_getWebAppPath_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = GLOBALS2__sget_WEBAPPPATH() in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getUserName_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = UserData__sget_USERNAME() in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getPassword_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = UserData__sget_PASSWORD() in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getPaymentMethod_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = jm_toString_0(PaymentGatewayData__sget_NAME()) in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getAuthentication_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_AUTHENTICATED() in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getAttempts_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_ATTEMPTS() in jm_getAttribute_1__hS(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getTimeout_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_TIMEOUT() in jm_getAttribute_1__hU(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_getStoreName_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) in jm_getAttribute_1__hU(jv_t0, jv_t1) end)
+end
+function BasicWeblisketSession__m_setAuthenticated_1__pZ(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_AUTHENTICATED() local jv_t2: int64 = jgetf_FALSE_STRING(BooleanFactory__s_getInstance_0()) jm_setAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_clear_0(this: int64): int64
+	do local jv_t0: int64 = BasicWeblisketSession__uget_session(this) local jv_t1: int64 = WeblisketSessionData__sget_AUTHENTICATED() jm_removeAttribute_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = BasicWeblisketSession__uget_session(this) local jv_t3: int64 = WeblisketSessionData__sget_TIMEOUT() jm_removeAttribute_1__hU(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = BasicWeblisketSession__uget_session(this) local jv_t5: int64 = jm_toString_0(BasicUserRoleData__sget_NAME()) jm_removeAttribute_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = BasicWeblisketSession__uget_session(this) local jv_t7: int64 = UserData__sget_USERNAME() jm_removeAttribute_1__hS(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeblisketSession__m_getCreationTime_0(this: int64): int64
+	return jm_getCreationTime_0(BasicWeblisketSession__uget_session(this))
+end
+function BasicWeblisketSession__m_getLastAccessedTime_0(this: int64): int64
+	local l_lastAccessedTime: int64 = jm_getLastAccessedTime_0(BasicWeblisketSession__uget_session(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_lastAccessedTime
+end
+

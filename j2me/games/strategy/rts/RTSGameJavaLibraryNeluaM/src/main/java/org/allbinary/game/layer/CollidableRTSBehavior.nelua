@@ -1,0 +1,86 @@
+-- jpackage org.allbinary.game.layer
+-- jclass CollidableRTSBehavior extends CollidableDestroyableDamageableBehavior
+global CollidableRTSBehavior__sinit: int64 = 0
+function CollidableRTSBehavior__clinit(): int64
+	if (CollidableRTSBehavior__sinit ~= 0) then
+		return 0
+	end
+	CollidableRTSBehavior__sinit = 1
+	CollidableDestroyableDamageableBehavior__clinit()
+	return 0
+end
+function CollidableRTSBehavior__initFields(this: int64): int64
+	return 0
+end
+function CollidableRTSBehavior__init_1(this: int64, p_collidable: int64): int64
+	local l_collidable: int64 = p_collidable
+	CollidableDestroyableDamageableBehavior__init_1(this, l_collidable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollidableRTSBehavior__initFields(this)
+	return 0
+end
+function CollidableRTSBehavior__new_1(p_collidable: int64): int64
+	CollidableRTSBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollidableRTSBehavior local jv_t1: int64 = jsize_CollidableRTSBehavior in jnew(jv_t0, jv_t1) end)
+	CollidableRTSBehavior__init_1(this, p_collidable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollidableRTSBehavior__m_isCollision_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_collisionTypeFactory: int64 = CollisionTypeFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_collisionType: int64 = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) then
+	elseif (l_collisionType == jgetf_COLLISION(l_collisionTypeFactory)) then
+		return CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
+	else
+		if ((((do local jl_t0: int64 = jm_getX2_0(l_collidableInterfaceCompositeInterface) in (jl_t0 <= jm_getXP_0(l_ownerLayer)) end) or (do local jl_t1: int64 = jm_getY2_0(l_collidableInterfaceCompositeInterface) in (jl_t1 <= jm_getYP_0(l_ownerLayer)) end)) or (do local jl_t2: int64 = jm_getYP_0(l_collidableInterfaceCompositeInterface) in (jl_t2 >= jm_getY2_0(l_ownerLayer)) end)) or (do local jl_t3: int64 = jm_getXP_0(l_collidableInterfaceCompositeInterface) in (jl_t3 >= jm_getX2_0(l_ownerLayer)) end)) then
+			return 0
+		else
+			return 1
+		end
+	end
+	return 0
+end
+function CollidableRTSBehavior__m_collide_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_collisionTypeFactory: int64 = CollisionTypeFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_collisionType: int64 = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) then
+	elseif (l_collisionType == jgetf_COLLISION(l_collisionTypeFactory)) then
+		CollidableDestroyableDamageableBehavior__m_collide_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_collideNone_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CollidableRTSBehavior__m_collideNone_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterface: int64 = p_collidableInterface
+	return 0
+end
+

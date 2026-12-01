@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.game.terrain
+-- jclass BasicTerrainInfo extends Object
+-- jfield BasicTerrainInfo angle
+global BasicTerrainInfo__sinit: int64 = 0
+global BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO: int64 = 0
+function BasicTerrainInfo__sget_NULL_BASIC_TERRAIN_INFO(): int64
+	BasicTerrainInfo__clinit()
+	return BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO
+end
+function BasicTerrainInfo__sset_NULL_BASIC_TERRAIN_INFO(v: int64): int64
+	BasicTerrainInfo__clinit()
+	BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = v
+	return v
+end
+function BasicTerrainInfo__clinit(): int64
+	if (BasicTerrainInfo__sinit ~= 0) then
+		return 0
+	end
+	BasicTerrainInfo__sinit = 1
+	Object__clinit()
+	BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO = BasicTerrainInfo__new_1(jgetf_NOT_ANGLE(AngleFactory__s_getInstance_0()))
+	return 0
+end
+function BasicTerrainInfo__initFields(this: int64): int64
+	return 0
+end
+function BasicTerrainInfo__init_1(this: int64, p_angle: int64): int64
+	local l_angle: int64 = p_angle
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTerrainInfo__initFields(this)
+	BasicTerrainInfo__uset_angle(this, l_angle)
+	return 0
+end
+function BasicTerrainInfo__new_1(p_angle: int64): int64
+	BasicTerrainInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTerrainInfo local jv_t1: int64 = jsize_BasicTerrainInfo in jnew(jv_t0, jv_t1) end)
+	BasicTerrainInfo__init_1(this, p_angle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTerrainInfo__m_getAngle_0(this: int64): int64
+	return BasicTerrainInfo__uget_angle(this)
+end
+function BasicTerrainInfo__m_setAngle_1__pO(this: int64, p_angle: int64): int64
+	local l_angle: int64 = p_angle
+	BasicTerrainInfo__uset_angle(this, l_angle)
+	return 0
+end
+

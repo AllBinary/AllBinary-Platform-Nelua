@@ -1,0 +1,172 @@
+-- jpackage org.allbinary.business.user.commerce.money.tax
+-- jclass TaxFactory extends Object
+-- jfield TaxFactory logUtil commonStrings TAXATIONFILENAME
+global TaxFactory__sinit: int64 = 0
+global TaxFactory__sv_instance: int64 = 0
+function TaxFactory__sget_instance(): int64
+	TaxFactory__clinit()
+	return TaxFactory__sv_instance
+end
+function TaxFactory__sset_instance(v: int64): int64
+	TaxFactory__clinit()
+	TaxFactory__sv_instance = v
+	return v
+end
+function TaxFactory__clinit(): int64
+	if (TaxFactory__sinit ~= 0) then
+		return 0
+	end
+	TaxFactory__sinit = 1
+	Object__clinit()
+	TaxFactory__sv_instance = TaxFactory__new_0()
+	return 0
+end
+function TaxFactory__initFields(this: int64): int64
+	TaxFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TaxFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TaxFactory__uset_TAXATIONFILENAME(this, jr_str("taxationMethod.xml"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TaxFactory__s_getInstance_0(): int64
+	TaxFactory__clinit()
+	return TaxFactory__sget_instance()
+end
+function TaxFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TaxFactory__initFields(this)
+	return 0
+end
+function TaxFactory__new_0(): int64
+	TaxFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TaxFactory local jv_t1: int64 = jsize_TaxFactory in jnew(jv_t0, jv_t1) end)
+	TaxFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TaxFactory__m_getInstance_2__pOO(this: int64, p_abeClientInformation: int64, p_storeFrontInterface: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_storeFrontInterface: int64 = p_storeFrontInterface
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFrontInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("generic"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("taxes"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_abPath: int64 = (do local jv_t0: int64 = jm_toString_0(l_stringBuffer) local jv_t1: int64 = TaxFactory__uget_TAXATIONFILENAME(this) in AbPath__new_2(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_transformInfoObjectConfigData: int64 = TransformInfoObjectConfigData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_data: int64 = jm_get_1__hO((do local jv_t2: int64 = jgetf_UNCRYPTED_EXTENSION(l_transformInfoObjectConfigData) local jv_t3: int64 = jgetf_ENCRYPTED_EXTENSION(l_transformInfoObjectConfigData) in CryptFileReader__new_2(jv_t2, jv_t3) end), l_abPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_document: int64 = DomDocumentHelper__s_create_1__hS(l_data)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_taxNameNodeList: int64 = jm_getElementsByTagName_1__hS(l_document, TaxData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N73078: boolean = true
+		while true do
+			if (not jfirst_N73078) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73078 = false
+			if (not (l_index < jm_getLength_0(l_taxNameNodeList))) then
+				break
+			end
+			local l_node: int64 = jm_item_1__hI(l_taxNameNodeList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_nodeList: int64 = jm_getChildNodes_0(l_node)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_nodeList ~= 0) then
+				local l_classNameNode: int64 = DomSearchHelper__s_getNode_2__hSO(DynamicObjectData__sget_NAME(), l_nodeList)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_classNameNode ~= 0) then
+					local l_className: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_classNameNode)
+					if (jexc ~= 0) then
+						break
+					end
+					return jm_getInstance_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className)
+				else
+					if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_TAX(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+						do local jv_t6: int64 = TaxFactory__uget_logUtil(this) local jv_t7: int64 = jr_str("Class Node Null") local jv_t8: int64 = this local jv_t9: int64 = jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			else
+				if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_TAX(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+					do local jv_t12: int64 = TaxFactory__uget_logUtil(this) local jv_t13: int64 = jr_str("Tax Name Node Node Children") local jv_t14: int64 = this local jv_t15: int64 = jgetf_GET_INSTANCE(TaxFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SimpleStateTaxModule__new_0()
+end
+

@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.media
+-- jclass AllBinaryVibration extends AllBinaryVibrationME
+-- jfield AllBinaryVibration vibrator
+global AllBinaryVibration__sinit: int64 = 0
+global AllBinaryVibration__sv_VIBRATION: int64 = 0
+function AllBinaryVibration__sget_VIBRATION(): int64
+	AllBinaryVibration__clinit()
+	return AllBinaryVibration__sv_VIBRATION
+end
+function AllBinaryVibration__sset_VIBRATION(v: int64): int64
+	AllBinaryVibration__clinit()
+	AllBinaryVibration__sv_VIBRATION = v
+	return v
+end
+function AllBinaryVibration__clinit(): int64
+	if (AllBinaryVibration__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryVibration__sinit = 1
+	AllBinaryVibrationME__clinit()
+	AllBinaryVibration__sv_VIBRATION = AllBinaryNoVibration__sget_NO_VIBRATION()
+	return 0
+end
+function AllBinaryVibration__initFields(this: int64): int64
+	AllBinaryVibration__uset_vibrator(this, (do local jv_t0: int64 = jm_getContext_0(ResourceUtil__s_getInstance_0()) local jv_t1: int64 = Context__sget_VIBRATOR_SERVICE() in jm_getSystemService_1__hU(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryVibration__init_0(this: int64): int64
+	AllBinaryVibrationME__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryVibration__initFields(this)
+	return 0
+end
+function AllBinaryVibration__new_0(): int64
+	AllBinaryVibration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryVibration local jv_t1: int64 = jsize_AllBinaryVibration in jnew(jv_t0, jv_t1) end)
+	AllBinaryVibration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryVibration__s_getInstance_0(): int64
+	AllBinaryVibration__clinit()
+	return AllBinaryVibration__sget_VIBRATION()
+end
+function AllBinaryVibration__s_init_0(): int64
+	AllBinaryVibration__clinit()
+	if (jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0()))) == 0) then
+		AllBinaryVibration__sset_VIBRATION(AllBinaryNoVibration__sget_NO_VIBRATION())
+	else
+		AllBinaryVibration__sset_VIBRATION(AllBinaryVibration__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryVibration__m_vibrate_3__pIII(this: int64, p_duration: int64, p_type: int64, p_volume: int64): int64
+	local l_duration: int64 = p_duration
+	local l_type: int64 = p_type
+	local l_volume: int64 = p_volume
+	jm_vibrate_1__hL(AllBinaryVibration__uget_vibrator(this), l_duration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

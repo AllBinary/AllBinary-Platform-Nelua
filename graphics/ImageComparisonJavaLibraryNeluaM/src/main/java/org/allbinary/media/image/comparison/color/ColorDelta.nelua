@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.media.image.comparison.color
+-- jclass ColorDelta extends Object implements CacheableInterface
+-- jfield ColorDelta rgb1 rgb2 key
+global ColorDelta__sinit: int64 = 0
+function ColorDelta__clinit(): int64
+	if (ColorDelta__sinit ~= 0) then
+		return 0
+	end
+	ColorDelta__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ColorDelta__initFields(this: int64): int64
+	return 0
+end
+function ColorDelta__init_2(this: int64, p_rgb1: int64, p_rgb2: int64): int64
+	local l_rgb1: int64 = p_rgb1
+	local l_rgb2: int64 = p_rgb2
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorDelta__initFields(this)
+	jm_setRgb1_1__hI(this, l_rgb1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRgb2_1__hI(this, l_rgb2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorDelta__uset_key(this, ColorDelta__s_getKey_2__hII(l_rgb1, l_rgb2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorDelta__new_2(p_rgb1: int64, p_rgb2: int64): int64
+	ColorDelta__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorDelta local jv_t1: int64 = jsize_ColorDelta in jnew(jv_t0, jv_t1) end)
+	ColorDelta__init_2(this, p_rgb1, p_rgb2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorDelta__m_getKey_0(this: int64): int64
+	return ColorDelta__uget_key(this)
+end
+function ColorDelta__s_getKey_2__pII(p_rgb1: int64, p_rgb2: int64): int64
+	ColorDelta__clinit()
+	local l_rgb1: int64 = p_rgb1
+	local l_rgb2: int64 = p_rgb2
+	return jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jr_strOfLong(l_rgb1) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jr_strOfLong(l_rgb2) in jm_append_1__hS(jv_t4, jv_t5) end))
+end
+function ColorDelta__m_getRgb1_0(this: int64): int64
+	return ColorDelta__uget_rgb1(this)
+end
+function ColorDelta__m_setRgb1_1__pI(this: int64, p_rgb1: int64): int64
+	local l_rgb1: int64 = p_rgb1
+	ColorDelta__uset_rgb1(this, l_rgb1)
+	return 0
+end
+function ColorDelta__m_getRgb2_0(this: int64): int64
+	return ColorDelta__uget_rgb2(this)
+end
+function ColorDelta__m_setRgb2_1__pI(this: int64, p_rgb2: int64): int64
+	local l_rgb2: int64 = p_rgb2
+	ColorDelta__uset_rgb2(this, l_rgb2)
+	return 0
+end
+function ColorDelta__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t6: int64 = jm_append_1__hS((do local jv_t4: int64 = jm_append_1__hS((do local jv_t2: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("ColorDelta: ")) local jv_t3: int64 = (do local jv_t0: int64 = StringUtil__s_getInstance_0() local jv_t1: int64 = jm_getKey_0(this) in jm_toString_1__hO(jv_t0, jv_t1) end) in jm_append_1__hS(jv_t2, jv_t3) end), jr_str(" RGB1: ")) local jv_t5: int64 = jm_getRgb1_0(this) in jm_appendint_1__hI(jv_t4, jv_t5) end), jr_str(" RGB2: ")) local jv_t7: int64 = jm_getRgb2_0(this) in jm_appendint_1__hI(jv_t6, jv_t7) end))
+end
+

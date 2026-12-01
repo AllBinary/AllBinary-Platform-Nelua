@@ -1,0 +1,288 @@
+-- jpackage org.allbinary.graphics.j2me.dialog
+-- jclass NewWorkAreaJDialog extends JDialog
+-- jfield NewWorkAreaJDialog parent dimension xSizeJTextField ySizeJTextField nameJTextField
+global NewWorkAreaJDialog__sinit: int64 = 0
+function NewWorkAreaJDialog__clinit(): int64
+	if (NewWorkAreaJDialog__sinit ~= 0) then
+		return 0
+	end
+	NewWorkAreaJDialog__sinit = 1
+	JDialog__clinit()
+	return 0
+end
+function NewWorkAreaJDialog__initFields(this: int64): int64
+	return 0
+end
+function NewWorkAreaJDialog__init_4(this: int64, p_parent: int64, p_modal: int64, p_dimension: int64, p_newName: int64): int64
+	local l_parent: int64 = p_parent
+	local l_modal: int64 = p_modal
+	local l_dimension: int64 = p_dimension
+	local l_newName: int64 = p_newName
+	JDialog__init_2(this, l_parent, l_modal)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewWorkAreaJDialog__initFields(this)
+	while true do
+		jm_initComponents_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		NewWorkAreaJDialog__uset_parent(this, l_parent)
+		NewWorkAreaJDialog__uset_xSizeJTextField(this, JTextField__new_1(jr_str("12")))
+		if (jexc ~= 0) then
+			break
+		end
+		NewWorkAreaJDialog__uset_ySizeJTextField(this, JTextField__new_1(jr_str("12")))
+		if (jexc ~= 0) then
+			break
+		end
+		NewWorkAreaJDialog__uset_nameJTextField(this, JTextField__new_1(l_newName))
+		if (jexc ~= 0) then
+			break
+		end
+		NewWorkAreaJDialog__uset_dimension(this, l_dimension)
+		local l_submitButton: int64 = JButton__new_1(jr_str("Ok"))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_addActionListener_1__hO(l_submitButton, NewWorkAreaJDialog_1__new_1(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setSize_2__hII(this, 150, 100)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = jm_getContentPane_0(this) local jv_t1: int64 = GridLayout__new_2(5, 2) jm_setLayout_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = jm_getContentPane_0(this) local jv_t3: int64 = JLabel__new_1(jr_str("Please enter")) jm_add_1__hO(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = jm_getContentPane_0(this) local jv_t5: int64 = JLabel__new_1(jr_str(" the size.")) jm_add_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t6: int64 = jm_getContentPane_0(this) local jv_t7: int64 = JLabel__new_1(jr_str("Name:")) jm_add_1__hO(jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t8: int64 = jm_getContentPane_0(this) local jv_t9: int64 = NewWorkAreaJDialog__uget_nameJTextField(this) jm_add_1__hO(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = jm_getContentPane_0(this) local jv_t11: int64 = JLabel__new_1(jr_str("X: ")) jm_add_1__hO(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t12: int64 = jm_getContentPane_0(this) local jv_t13: int64 = NewWorkAreaJDialog__uget_xSizeJTextField(this) jm_add_1__hO(jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t14: int64 = jm_getContentPane_0(this) local jv_t15: int64 = JLabel__new_1(jr_str("Y: ")) jm_add_1__hO(jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t16: int64 = jm_getContentPane_0(this) local jv_t17: int64 = NewWorkAreaJDialog__uget_ySizeJTextField(this) jm_add_1__hO(jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(jm_getContentPane_0(this), l_submitButton)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_show_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewWorkAreaJDialog__new_4(p_parent: int64, p_modal: int64, p_dimension: int64, p_newName: int64): int64
+	NewWorkAreaJDialog__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NewWorkAreaJDialog local jv_t1: int64 = jsize_NewWorkAreaJDialog in jnew(jv_t0, jv_t1) end)
+	NewWorkAreaJDialog__init_4(this, p_parent, p_modal, p_dimension, p_newName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NewWorkAreaJDialog__m_disposeNewDialog_0(this: int64): int64
+	while true do
+		local l_canvasWidth: int64 = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_xSizeJTextField(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_canvasHeight: int64 = Integer__new_1(jm_getText_0(NewWorkAreaJDialog__uget_ySizeJTextField(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_newName: int64 = jm_getText_0(NewWorkAreaJDialog__uget_nameJTextField(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_newName == 0) then
+			jthrow(GraphicsException__new_3(jr_str("No Name"), this, jr_str("disposeNewDialog")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_workAreaJPanel: int64 = (do local jv_t0: int64 = l_newName local jv_t1: int64 = NewWorkAreaJDialog__uget_dimension(this) local jv_t2: int64 = jm_intValue_0(l_canvasWidth) local jv_t3: int64 = jm_intValue_0(l_canvasHeight) in WorkAreaJPanel__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setLayout_1__hO(l_workAreaJPanel, GridLayout__new_2(1, 1))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(NewWorkAreaJDialog__uget_parent(this), l_workAreaJPanel)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_dispose_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewWorkAreaJDialog__m_initComponents_0(this: int64): int64
+	NewWorkAreaJDialog__u_addWindowListener_1__hO(this, NewWorkAreaJDialog_2__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewWorkAreaJDialog__u_pack_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewWorkAreaJDialog__m_closeDialog_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	NewWorkAreaJDialog__u_setVisible_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewWorkAreaJDialog__u_dispose_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NewWorkAreaJDialog__s_main_1__pA(p_args: int64): int64
+	NewWorkAreaJDialog__clinit()
+	local l_args: int64 = p_args
+	while true do
+		jm_show_0((do local jv_t0: int64 = MyFrame__new_0() local jv_t1: int64 = Dimension__new_2(100, 100) local jv_t2: int64 = jr_str("testing") in NewWorkAreaJDialog__new_4(jv_t0, 1, jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass NewWorkAreaJDialog_1 extends ActionListener
+-- jfield NewWorkAreaJDialog_1 jouter
+-- jouter NewWorkAreaJDialog_1 NewWorkAreaJDialog
+function NewWorkAreaJDialog_1__clinit(): int64
+	return 0
+end
+function NewWorkAreaJDialog_1__initFields(this: int64): int64
+	return 0
+end
+function NewWorkAreaJDialog_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_NewWorkAreaJDialog_1 local jv_t1: int64 = jsize_NewWorkAreaJDialog_1 in jnew(jv_t0, jv_t1) end)
+	NewWorkAreaJDialog_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewWorkAreaJDialog_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NewWorkAreaJDialog_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		NewWorkAreaJDialog_1__u_disposeNewDialog_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass NewWorkAreaJDialog_2 extends WindowAdapter
+-- jfield NewWorkAreaJDialog_2 jouter
+-- jouter NewWorkAreaJDialog_2 NewWorkAreaJDialog
+function NewWorkAreaJDialog_2__clinit(): int64
+	return 0
+end
+function NewWorkAreaJDialog_2__initFields(this: int64): int64
+	return 0
+end
+function NewWorkAreaJDialog_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_NewWorkAreaJDialog_2 local jv_t1: int64 = jsize_NewWorkAreaJDialog_2 in jnew(jv_t0, jv_t1) end)
+	NewWorkAreaJDialog_2__uset_jouter(this, p_jouter)
+	WindowAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NewWorkAreaJDialog_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NewWorkAreaJDialog_2__m_windowClosing_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	NewWorkAreaJDialog_2__u_closeDialog_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

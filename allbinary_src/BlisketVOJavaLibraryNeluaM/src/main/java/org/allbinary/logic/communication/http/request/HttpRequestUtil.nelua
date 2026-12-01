@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.logic.communication.http.request
+-- jclass HttpRequestUtil extends Object
+global HttpRequestUtil__sinit: int64 = 0
+global HttpRequestUtil__sv_instance: int64 = 0
+function HttpRequestUtil__sget_instance(): int64
+	HttpRequestUtil__clinit()
+	return HttpRequestUtil__sv_instance
+end
+function HttpRequestUtil__sset_instance(v: int64): int64
+	HttpRequestUtil__clinit()
+	HttpRequestUtil__sv_instance = v
+	return v
+end
+function HttpRequestUtil__clinit(): int64
+	if (HttpRequestUtil__sinit ~= 0) then
+		return 0
+	end
+	HttpRequestUtil__sinit = 1
+	Object__clinit()
+	HttpRequestUtil__sv_instance = HttpRequestUtil__new_0()
+	return 0
+end
+function HttpRequestUtil__initFields(this: int64): int64
+	return 0
+end
+function HttpRequestUtil__s_getInstance_0(): int64
+	HttpRequestUtil__clinit()
+	return HttpRequestUtil__sget_instance()
+end
+function HttpRequestUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HttpRequestUtil__initFields(this)
+	return 0
+end
+function HttpRequestUtil__new_0(): int64
+	HttpRequestUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HttpRequestUtil local jv_t1: int64 = jsize_HttpRequestUtil in jnew(jv_t0, jv_t1) end)
+	HttpRequestUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HttpRequestUtil__m_getLastSeparatorIndex_1__pS(this: int64, p_requestPath: int64): int64
+	local l_requestPath: int64 = p_requestPath
+	local l_beginIndex: int64 = jm_lastIndexOf_1__hS(l_requestPath, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_beginIndex < 0) then
+		l_beginIndex = jm_lastIndexOf_1__hS(l_requestPath, jr_str("\\"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_beginIndex
+end
+function HttpRequestUtil__m_generateFileName_1__pS(this: int64, p_requestPath: int64): int64
+	local l_requestPath: int64 = p_requestPath
+	local l_beginIndex: int64 = jm_getLastSeparatorIndex_1__hS(this, l_requestPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_beginIndex < 0) then
+		return l_requestPath
+	else
+		return jm_substring_1__hI(l_requestPath, ji((l_beginIndex + 1)))
+	end
+	return 0
+end
+

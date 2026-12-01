@@ -1,0 +1,175 @@
+-- jpackage org.allbinary.game.ai.path
+-- jclass BasicAIProcessor extends Object
+-- jfield BasicAIProcessor name geographicMapCellHistory geographicMapCellPositionBasicArrayList geographicMapCellPathHistoryInfo basicAI geographicMapDirectionUtil
+global BasicAIProcessor__sinit: int64 = 0
+function BasicAIProcessor__clinit(): int64
+	if (BasicAIProcessor__sinit ~= 0) then
+		return 0
+	end
+	BasicAIProcessor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicAIProcessor__initFields(this: int64): int64
+	BasicAIProcessor__uset_geographicMapDirectionUtil(this, GeographicMapDirectionUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAIProcessor__init_6(this: int64, p_name: int64, p_geographicMapCellHistory: int64, p_geographicMapCellPathHistoryInfo: int64, p_chosenPathList: int64, p_angleInfo: int64, p_seed: int64): int64
+	local l_name: int64 = p_name
+	local l_geographicMapCellHistory: int64 = p_geographicMapCellHistory
+	local l_geographicMapCellPathHistoryInfo: int64 = p_geographicMapCellPathHistoryInfo
+	local l_chosenPathList: int64 = p_chosenPathList
+	local l_angleInfo: int64 = p_angleInfo
+	local l_seed: int64 = p_seed
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAIProcessor__initFields(this)
+	BasicAIProcessor__uset_name(this, l_name)
+	BasicAIProcessor__uset_geographicMapCellHistory(this, l_geographicMapCellHistory)
+	BasicAIProcessor__uset_geographicMapCellPositionBasicArrayList(this, l_chosenPathList)
+	BasicAIProcessor__uset_geographicMapCellPathHistoryInfo(this, l_geographicMapCellPathHistoryInfo)
+	jm_setName_1__hS(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setNewPath_2__hOO(this, l_geographicMapCellHistory, l_chosenPathList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAIProcessor__uset_basicAI(this, BasicDirectionAIHelper__new_2(jm_getName_0(this), l_angleInfo))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAIProcessor__new_6(p_name: int64, p_geographicMapCellHistory: int64, p_geographicMapCellPathHistoryInfo: int64, p_chosenPathList: int64, p_angleInfo: int64, p_seed: int64): int64
+	BasicAIProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicAIProcessor local jv_t1: int64 = jsize_BasicAIProcessor in jnew(jv_t0, jv_t1) end)
+	BasicAIProcessor__init_6(this, p_name, p_geographicMapCellHistory, p_geographicMapCellPathHistoryInfo, p_chosenPathList, p_angleInfo, p_seed)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicAIProcessor__m_setNewPath_2__pOO(this: int64, p_geographicMapCellHistory: int64, p_chosenPathList: int64): int64
+	local l_geographicMapCellHistory: int64 = p_geographicMapCellHistory
+	local l_chosenPathList: int64 = p_chosenPathList
+	jm_setGeographicMapCellHistory_1__hO(this, l_geographicMapCellHistory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAIProcessor__uset_geographicMapCellPositionBasicArrayList(this, l_chosenPathList)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAIProcessor__m_init_0(this: int64): int64
+	BasicAIProcessor__uset_geographicMapCellPathHistoryInfo(this, GeographicMapCellPathHistoryInfo__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this) local jv_t3: int64 = (do local jv_t0: int64 = BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this) local jv_t1: int64 = ji((jm_size_0(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this)) - 1)) in jm_get_1__hI(jv_t0, jv_t1) end) jm_setPreviousOnPathGeographicMapCellPosition_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this) local jv_t7: int64 = (do local jv_t4: int64 = BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this) local jv_t5: int64 = ji((jm_size_0(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this)) - 1)) in jm_get_1__hI(jv_t4, jv_t5) end) jm_setNextOnPathGeographicMapCellPosition_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAIProcessor__m_goTowardNextChosenOnPathPosition_1__pO(this: int64, p_currentGeographicMapCellPosition: int64): int64
+	local l_currentGeographicMapCellPosition: int64 = p_currentGeographicMapCellPosition
+	local l_keyDirection: int64 = (-1)
+	local l_goToGeographicMapCellPosition: int64 = jm_getNextChosenOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapDirectionData: int64 = jm_getDirectionFromCellPositionToAdjacentCellPosition_2__hOO(BasicAIProcessor__uget_geographicMapDirectionUtil(this), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_geographicMapDirectionData == jgetf_NOT_BORDERED_WITH(DirectionFactory__s_getInstance_0())) then
+		l_geographicMapDirectionData = jm_getDirectionFromCellPositionToCellPosition_2__hOO(BasicAIProcessor__uget_geographicMapDirectionUtil(this), l_currentGeographicMapCellPosition, l_goToGeographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	l_keyDirection = jm_getAIKeyPressedFromDirection_1__hO(BasicAIProcessor__uget_basicAI(this), l_geographicMapDirectionData)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_keyDirection
+end
+function BasicAIProcessor__m_update_0(this: int64): int64
+	do local jv_t0: int64 = BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this) local jv_t1: int64 = jm_getFirstUnvisited_0(jm_getGeographicMapCellHistory_0(this)) jm_setNextUnvisitedOnPathGeographicMapCellPosition_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this) local jv_t3: int64 = jm_getNextUnvisitedOnPathGeographicMapCellPosition_0(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this)) jm_setNextChosenOnPathGeographicMapCellPosition_1__hU(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicAIProcessor__m_processAI_2__pOO(this: int64, p_myManager: int64, p_currentGeographicMapCellPosition: int64): int64
+	local l_myManager: int64 = p_myManager
+	local l_currentGeographicMapCellPosition: int64 = p_currentGeographicMapCellPosition
+	local l_keyDirection: int64 = (-1)
+	if jt(jm_contains_1__hO(BasicAIProcessor__uget_geographicMapCellPositionBasicArrayList(this), l_currentGeographicMapCellPosition)) then
+		jm_update_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO(this, l_currentGeographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setPreviousOnPathGeographicMapCellPosition_1__hO(BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this), l_currentGeographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_keyDirection = jm_goTowardNextChosenOnPathPosition_1__hO(this, l_currentGeographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_keyDirection
+end
+function BasicAIProcessor__m_getName_0(this: int64): int64
+	return BasicAIProcessor__uget_name(this)
+end
+function BasicAIProcessor__m_setName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	BasicAIProcessor__uset_name(this, l_name)
+	return 0
+end
+function BasicAIProcessor__m_getGeographicMapCellPathHistoryInfo_0(this: int64): int64
+	return BasicAIProcessor__uget_geographicMapCellPathHistoryInfo(this)
+end
+function BasicAIProcessor__m_setGeographicMapCellPathHistoryInfo_1__pO(this: int64, p_geographicMapCellPathHistoryInfo: int64): int64
+	local l_geographicMapCellPathHistoryInfo: int64 = p_geographicMapCellPathHistoryInfo
+	BasicAIProcessor__uset_geographicMapCellPathHistoryInfo(this, l_geographicMapCellPathHistoryInfo)
+	return 0
+end
+function BasicAIProcessor__m_getGeographicMapCellHistory_0(this: int64): int64
+	return BasicAIProcessor__uget_geographicMapCellHistory(this)
+end
+function BasicAIProcessor__m_setGeographicMapCellHistory_1__pO(this: int64, p_geographicMapCellHistory: int64): int64
+	local l_geographicMapCellHistory: int64 = p_geographicMapCellHistory
+	BasicAIProcessor__uset_geographicMapCellHistory(this, l_geographicMapCellHistory)
+	return 0
+end
+

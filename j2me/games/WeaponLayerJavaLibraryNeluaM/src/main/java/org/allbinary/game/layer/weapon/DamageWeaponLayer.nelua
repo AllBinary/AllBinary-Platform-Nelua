@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.game.layer.weapon
+-- jclass DamageWeaponLayer extends WeaponLayer
+global DamageWeaponLayer__sinit: int64 = 0
+function DamageWeaponLayer__clinit(): int64
+	if (DamageWeaponLayer__sinit ~= 0) then
+		return 0
+	end
+	DamageWeaponLayer__sinit = 1
+	WeaponLayer__clinit()
+	return 0
+end
+function DamageWeaponLayer__initFields(this: int64): int64
+	return 0
+end
+function DamageWeaponLayer__init_11(this: int64, p_name: int64, p_remoteInfo: int64, p_movement: int64, p_animationInterface: int64, p_destroyedAnimationInterface: int64, p_rectangle: int64, p_viewPosition: int64, p_username: int64, p_actorSessionId: int64, p_id: int64, p_multiPlayerType: int64): int64
+	local l_name: int64 = p_name
+	local l_remoteInfo: int64 = p_remoteInfo
+	local l_movement: int64 = p_movement
+	local l_animationInterface: int64 = p_animationInterface
+	local l_destroyedAnimationInterface: int64 = p_destroyedAnimationInterface
+	local l_rectangle: int64 = p_rectangle
+	local l_viewPosition: int64 = p_viewPosition
+	local l_username: int64 = p_username
+	local l_actorSessionId: int64 = p_actorSessionId
+	local l_id: int64 = p_id
+	local l_multiPlayerType: int64 = p_multiPlayerType
+	WeaponLayer__init_8(this, l_name, l_remoteInfo, l_multiPlayerType, l_movement, l_animationInterface, l_destroyedAnimationInterface, l_rectangle, l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DamageWeaponLayer__initFields(this)
+	jm_setCollidableInferface_1__hO(this, CollidableDamageWeaponBehavior__new_1(1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DamageWeaponLayer__new_11(p_name: int64, p_remoteInfo: int64, p_movement: int64, p_animationInterface: int64, p_destroyedAnimationInterface: int64, p_rectangle: int64, p_viewPosition: int64, p_username: int64, p_actorSessionId: int64, p_id: int64, p_multiPlayerType: int64): int64
+	DamageWeaponLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DamageWeaponLayer local jv_t1: int64 = jsize_DamageWeaponLayer in jnew(jv_t0, jv_t1) end)
+	DamageWeaponLayer__init_11(this, p_name, p_remoteInfo, p_movement, p_animationInterface, p_destroyedAnimationInterface, p_rectangle, p_viewPosition, p_username, p_actorSessionId, p_id, p_multiPlayerType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

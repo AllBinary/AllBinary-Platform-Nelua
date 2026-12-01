@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.animation.compound
+-- jclass AutoCompoundRotationAnimationInterfaceFactory extends CompoundAnimationInterfaceFactory
+global AutoCompoundRotationAnimationInterfaceFactory__sinit: int64 = 0
+function AutoCompoundRotationAnimationInterfaceFactory__clinit(): int64
+	if (AutoCompoundRotationAnimationInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	AutoCompoundRotationAnimationInterfaceFactory__sinit = 1
+	CompoundAnimationInterfaceFactory__clinit()
+	return 0
+end
+function AutoCompoundRotationAnimationInterfaceFactory__initFields(this: int64): int64
+	return 0
+end
+function AutoCompoundRotationAnimationInterfaceFactory__init_2(this: int64, p_basicAnimationInterfaceFactoryInterfaceArray: int64, p_animationBehaviorFactory: int64): int64
+	local l_basicAnimationInterfaceFactoryInterfaceArray: int64 = p_basicAnimationInterfaceFactoryInterfaceArray
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	CompoundAnimationInterfaceFactory__init_2(this, l_basicAnimationInterfaceFactoryInterfaceArray, l_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AutoCompoundRotationAnimationInterfaceFactory__initFields(this)
+	return 0
+end
+function AutoCompoundRotationAnimationInterfaceFactory__new_2(p_basicAnimationInterfaceFactoryInterfaceArray: int64, p_animationBehaviorFactory: int64): int64
+	AutoCompoundRotationAnimationInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AutoCompoundRotationAnimationInterfaceFactory local jv_t1: int64 = jsize_AutoCompoundRotationAnimationInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	AutoCompoundRotationAnimationInterfaceFactory__init_2(this, p_basicAnimationInterfaceFactoryInterfaceArray, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AutoCompoundRotationAnimationInterfaceFactory__m_createArray_1__pI(this: int64, p_size: int64): int64
+	local l_size: int64 = p_size
+	return jr_newArray(l_size)
+end
+function AutoCompoundRotationAnimationInterfaceFactory__m_createAnimation_1__pA(this: int64, p_animationInterfaceArray: int64): int64
+	local l_animationInterfaceArray: int64 = p_animationInterfaceArray
+	return AutoCompoundRotationAnimation__new_2(l_animationInterfaceArray, jm_getOrCreateInstance_0(AutoCompoundRotationAnimationInterfaceFactory__uget_animationBehaviorFactory(this)))
+end
+

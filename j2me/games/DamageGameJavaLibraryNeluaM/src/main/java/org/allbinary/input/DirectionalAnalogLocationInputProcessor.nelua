@@ -1,0 +1,190 @@
+-- jpackage org.allbinary.input
+-- jclass DirectionalAnalogLocationInputProcessor extends AnalogLocationInputProcessor implements GameKeyEventSourceInterface
+-- jfield DirectionalAnalogLocationInputProcessor logUtil inputProcessorArray gameKeyFactory leftGameKeyEvent rightGameKeyEvent upGameKeyEvent downGameKeyEvent leftTriggerGameKeyEvent rightTriggerGameKeyEvent
+global DirectionalAnalogLocationInputProcessor__sinit: int64 = 0
+function DirectionalAnalogLocationInputProcessor__clinit(): int64
+	if (DirectionalAnalogLocationInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__sinit = 1
+	AnalogLocationInputProcessor__clinit()
+	return 0
+end
+function DirectionalAnalogLocationInputProcessor__initFields(this: int64): int64
+	DirectionalAnalogLocationInputProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_gameKeyFactory(this, GameKeyFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_leftGameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_rightGameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_upGameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_downGameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_leftTriggerGameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__uset_rightTriggerGameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DirectionalAnalogLocationInputProcessor__init_1(this: int64, p_inputProcessorArray: int64): int64
+	local l_inputProcessorArray: int64 = p_inputProcessorArray
+	AnalogLocationInputProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DirectionalAnalogLocationInputProcessor__initFields(this)
+	DirectionalAnalogLocationInputProcessor__uset_inputProcessorArray(this, l_inputProcessorArray)
+	while true do
+		DirectionalAnalogLocationInputProcessor__uset_leftGameKeyEvent(this, (do local jv_t0: int64 = GameKeyEventFactory__s_getInstance_0() local jv_t1: int64 = this local jv_t2: int64 = jgetf_LEFT(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory(this)) in jm_getInstanceForInput_2__hOU(jv_t0, jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			break
+		end
+		DirectionalAnalogLocationInputProcessor__uset_rightGameKeyEvent(this, (do local jv_t3: int64 = GameKeyEventFactory__s_getInstance_0() local jv_t4: int64 = this local jv_t5: int64 = jgetf_RIGHT(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory(this)) in jm_getInstanceForInput_2__hOU(jv_t3, jv_t4, jv_t5) end))
+		if (jexc ~= 0) then
+			break
+		end
+		DirectionalAnalogLocationInputProcessor__uset_upGameKeyEvent(this, (do local jv_t6: int64 = GameKeyEventFactory__s_getInstance_0() local jv_t7: int64 = this local jv_t8: int64 = jgetf_UP(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory(this)) in jm_getInstanceForInput_2__hOU(jv_t6, jv_t7, jv_t8) end))
+		if (jexc ~= 0) then
+			break
+		end
+		DirectionalAnalogLocationInputProcessor__uset_downGameKeyEvent(this, (do local jv_t9: int64 = GameKeyEventFactory__s_getInstance_0() local jv_t10: int64 = this local jv_t11: int64 = jgetf_DOWN(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory(this)) in jm_getInstanceForInput_2__hOU(jv_t9, jv_t10, jv_t11) end))
+		if (jexc ~= 0) then
+			break
+		end
+		DirectionalAnalogLocationInputProcessor__uset_leftTriggerGameKeyEvent(this, (do local jv_t12: int64 = GameKeyEventFactory__s_getInstance_0() local jv_t13: int64 = this local jv_t14: int64 = jgetf_KEY_NUM0(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory(this)) in jm_getInstanceForInput_2__hOU(jv_t12, jv_t13, jv_t14) end))
+		if (jexc ~= 0) then
+			break
+		end
+		DirectionalAnalogLocationInputProcessor__uset_rightTriggerGameKeyEvent(this, (do local jv_t15: int64 = GameKeyEventFactory__s_getInstance_0() local jv_t16: int64 = this local jv_t17: int64 = jgetf_KEY_NUM5(DirectionalAnalogLocationInputProcessor__uget_gameKeyFactory(this)) in jm_getInstanceForInput_2__hOU(jv_t15, jv_t16, jv_t17) end))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t18: int64 = DirectionalAnalogLocationInputProcessor__uget_logUtil(this) local jv_t19: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t20: int64 = this local jv_t21: int64 = jgetf_CONSTRUCTOR(l_commonStrings) local jv_t22: int64 = l_e jm_put_4__hSOSU(jv_t18, jv_t19, jv_t20, jv_t21, jv_t22) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DirectionalAnalogLocationInputProcessor__new_1(p_inputProcessorArray: int64): int64
+	DirectionalAnalogLocationInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DirectionalAnalogLocationInputProcessor local jv_t1: int64 = jsize_DirectionalAnalogLocationInputProcessor in jnew(jv_t0, jv_t1) end)
+	DirectionalAnalogLocationInputProcessor__init_1(this, p_inputProcessorArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DirectionalAnalogLocationInputProcessor__m_process_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_analogLocationInput: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_analogLocationInput: int64 = p_analogLocationInput
+	while true do
+		local l_customGPoint: int64 = 0
+		l_customGPoint = jm_getCustomGPoint_0(l_analogLocationInput)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_x: int64 = jm_getX_0(l_customGPoint)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_y: int64 = jm_getY_0(l_customGPoint)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_leftTrigger: int64 = jm_getLeftTrigger_0(l_analogLocationInput)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_rightTrigger: int64 = jm_getRightTrigger_0(l_analogLocationInput)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_x < 0) then
+			do local jv_t2: int64 = (do local jv_t0: int64 = DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this) local jv_t1: int64 = jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent(this)) in jr_aget(jv_t0, jv_t1) end) local jv_t3: int64 = l_allbinaryLayerManager local jv_t4: int64 = DirectionalAnalogLocationInputProcessor__uget_leftGameKeyEvent(this) local jv_t5: int64 = l_x jm_processAnalog_3__hOOI(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_x > 0) then
+			do local jv_t8: int64 = (do local jv_t6: int64 = DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this) local jv_t7: int64 = jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent(this)) in jr_aget(jv_t6, jv_t7) end) local jv_t9: int64 = l_allbinaryLayerManager local jv_t10: int64 = DirectionalAnalogLocationInputProcessor__uget_rightGameKeyEvent(this) local jv_t11: int64 = l_x jm_processAnalog_3__hOOI(jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (l_y < 0) then
+			do local jv_t14: int64 = (do local jv_t12: int64 = DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this) local jv_t13: int64 = jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent(this)) in jr_aget(jv_t12, jv_t13) end) local jv_t15: int64 = l_allbinaryLayerManager local jv_t16: int64 = DirectionalAnalogLocationInputProcessor__uget_downGameKeyEvent(this) local jv_t17: int64 = l_y jm_processAnalog_3__hOOI(jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_y > 0) then
+			do local jv_t20: int64 = (do local jv_t18: int64 = DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this) local jv_t19: int64 = jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent(this)) in jr_aget(jv_t18, jv_t19) end) local jv_t21: int64 = l_allbinaryLayerManager local jv_t22: int64 = DirectionalAnalogLocationInputProcessor__uget_upGameKeyEvent(this) local jv_t23: int64 = l_y jm_processAnalog_3__hOOI(jv_t20, jv_t21, jv_t22, jv_t23) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (l_leftTrigger > 0) then
+			do local jv_t26: int64 = (do local jv_t24: int64 = DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this) local jv_t25: int64 = jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent(this)) in jr_aget(jv_t24, jv_t25) end) local jv_t27: int64 = l_allbinaryLayerManager local jv_t28: int64 = DirectionalAnalogLocationInputProcessor__uget_leftTriggerGameKeyEvent(this) local jv_t29: int64 = l_leftTrigger jm_processAnalog_3__hOOI(jv_t26, jv_t27, jv_t28, jv_t29) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (l_rightTrigger > 0) then
+			do local jv_t32: int64 = (do local jv_t30: int64 = DirectionalAnalogLocationInputProcessor__uget_inputProcessorArray(this) local jv_t31: int64 = jm_getKey_0(DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent(this)) in jr_aget(jv_t30, jv_t31) end) local jv_t33: int64 = l_allbinaryLayerManager local jv_t34: int64 = DirectionalAnalogLocationInputProcessor__uget_rightTriggerGameKeyEvent(this) local jv_t35: int64 = l_rightTrigger jm_processAnalog_3__hOOI(jv_t32, jv_t33, jv_t34, jv_t35) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t36: int64 = DirectionalAnalogLocationInputProcessor__uget_logUtil(this) local jv_t37: int64 = jr_str("Unable to process analog input") local jv_t38: int64 = this local jv_t39: int64 = jgetf_PROCESS(l_commonStrings) local jv_t40: int64 = l_e jm_put_4__hSOSU(jv_t36, jv_t37, jv_t38, jv_t39, jv_t40) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DirectionalAnalogLocationInputProcessor__m_getSourceId_0(this: int64): int64
+	return 0
+end
+

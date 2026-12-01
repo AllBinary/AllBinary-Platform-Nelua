@@ -1,0 +1,88 @@
+-- jpackage org.allbinary.game.input
+-- jclass PlatformKeyFactory extends Object
+global PlatformKeyFactory__sinit: int64 = 0
+global PlatformKeyFactory__sv_instance: int64 = 0
+function PlatformKeyFactory__sget_instance(): int64
+	PlatformKeyFactory__clinit()
+	return PlatformKeyFactory__sv_instance
+end
+function PlatformKeyFactory__sset_instance(v: int64): int64
+	PlatformKeyFactory__clinit()
+	PlatformKeyFactory__sv_instance = v
+	return v
+end
+function PlatformKeyFactory__clinit(): int64
+	if (PlatformKeyFactory__sinit ~= 0) then
+		return 0
+	end
+	PlatformKeyFactory__sinit = 1
+	Object__clinit()
+	PlatformKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function PlatformKeyFactory__initFields(this: int64): int64
+	return 0
+end
+function PlatformKeyFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlatformKeyFactory__initFields(this)
+end
+function PlatformKeyFactory__new_0(): int64
+	PlatformKeyFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlatformKeyFactory local jv_t1: int64 = jsize_PlatformKeyFactory in jnew(jv_t0, jv_t1) end)
+	PlatformKeyFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlatformKeyFactory__s_getInstance_0(): int64
+	PlatformKeyFactory__clinit()
+	if (do local jl_t0: int64 = PlatformKeyFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		PlatformKeyFactory__sset_instance(PlatformKeyFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return PlatformKeyFactory__sget_instance()
+end
+function PlatformKeyFactory__m_getString_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	return J2MEGameKey__s_getString_1__hI(l_keyCode)
+end
+function PlatformKeyFactory__m_isSubmission_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isSubmission_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isDelete_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isDelete_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isBackSpace_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isBackSpace_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isLeft_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isLeft_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isRight_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isRight_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isUp_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isUp_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isDown_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isDown_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+function PlatformKeyFactory__m_isEnter_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return jm_isEnter_1__hO(J2MEKeyFactory__s_getInstance_0(), l_input)
+end
+

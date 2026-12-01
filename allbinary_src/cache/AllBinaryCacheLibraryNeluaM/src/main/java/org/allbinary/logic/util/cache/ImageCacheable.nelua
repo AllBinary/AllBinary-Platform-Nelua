@@ -1,0 +1,45 @@
+-- jpackage org.allbinary.logic.util.cache
+-- jclass ImageCacheable extends Object
+-- jfield ImageCacheable name
+global ImageCacheable__sinit: int64 = 0
+function ImageCacheable__clinit(): int64
+	if (ImageCacheable__sinit ~= 0) then
+		return 0
+	end
+	ImageCacheable__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageCacheable__initFields(this: int64): int64
+	ImageCacheable__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCacheable__init_2(this: int64, p_name: int64, p_anyType: int64): int64
+	local l_name: int64 = p_name
+	local l_anyType: int64 = p_anyType
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheable__initFields(this)
+	return 0
+end
+function ImageCacheable__new_2(p_name: int64, p_anyType: int64): int64
+	ImageCacheable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageCacheable local jv_t1: int64 = jsize_ImageCacheable in jnew(jv_t0, jv_t1) end)
+	ImageCacheable__init_2(this, p_name, p_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageCacheable__m_getKey_0(this: int64): int64
+	return ImageCacheable__uget_name(this)
+end
+function ImageCacheable__m_toString_0(this: int64): int64
+	return ImageCacheable__uget_name(this)
+end
+

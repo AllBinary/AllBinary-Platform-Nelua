@@ -1,0 +1,181 @@
+-- jpackage org.allbinary.logic.communication.log
+-- jclass GuiLog extends Object
+-- jfield GuiLog logFormatUtil commonStrings
+global GuiLog__sinit: int64 = 0
+global GuiLog__sv_instance: int64 = 0
+function GuiLog__sget_instance(): int64
+	GuiLog__clinit()
+	return GuiLog__sv_instance
+end
+function GuiLog__sset_instance(v: int64): int64
+	GuiLog__clinit()
+	GuiLog__sv_instance = v
+	return v
+end
+function GuiLog__clinit(): int64
+	if (GuiLog__sinit ~= 0) then
+		return 0
+	end
+	GuiLog__sinit = 1
+	Object__clinit()
+	GuiLog__sv_instance = GuiLog__new_0()
+	return 0
+end
+function GuiLog__initFields(this: int64): int64
+	GuiLog__uset_logFormatUtil(this, LogFormatUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GuiLog__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GuiLog__s_getInstance_0(): int64
+	GuiLog__clinit()
+	return GuiLog__sget_instance()
+end
+function GuiLog__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GuiLog__initFields(this)
+	return 0
+end
+function GuiLog__new_0(): int64
+	GuiLog__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GuiLog local jv_t1: int64 = jsize_GuiLog in jnew(jv_t0, jv_t1) end)
+	GuiLog__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GuiLog__m_showDialog_1__pS(this: int64, p_msg: int64): int64
+	local l_msg: int64 = p_msg
+	local l_error: int64 = JDialog__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = ji((jm_length_0(l_msg) * 9))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_x: int64 = l_size
+	if (l_x > 550) then
+		l_x = 550
+	end
+	do local jv_t0: int64 = jm_getContentPane_0(l_error) local jv_t1: int64 = GridLayout__new_2(1, 1) jm_setLayout_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_size > 255) then
+		local l_y: int64 = 550
+		jm_setSize_2__hII(l_error, l_x, l_y)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = jm_getContentPane_0(l_error) local jv_t3: int64 = JScrollPane__new_1(JTextArea__new_1(l_msg)) jm_add_1__hO(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_size > 0) then
+		local l_y_d1: int64 = 50
+		jm_setSize_2__hII(l_error, l_x, l_y_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = jm_getContentPane_0(l_error) local jv_t5: int64 = JScrollPane__new_1(JLabel__new_1(l_msg)) jm_add_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_show_0(l_error)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GuiLog__m_put_3__pSOS(this: int64, p_specialMessage: int64, p_anyType: int64, p_functionName: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_functionName: int64 = p_functionName
+	return jm_put_4__hSOSN(this, l_specialMessage, l_anyType, l_functionName, 0)
+end
+function GuiLog__m_put_4__pSOSO(this: int64, p_specialMessage: int64, p_anyType: int64, p_functionName: int64, p_exception: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_functionName: int64 = p_functionName
+	local l_exception: int64 = p_exception
+	while true do
+		local l_data: int64 = (do local jv_t0: int64 = GuiLog__uget_logFormatUtil(this) local jv_t1: int64 = l_specialMessage local jv_t2: int64 = jr_classNameOf(l_anyType) local jv_t3: int64 = l_functionName local jv_t4: int64 = l_exception in jm_get_4__hSSSO(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_showDialog_1__hS(this, l_data)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_println(l_data)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_data
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)), this, jr_str("put"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jr_str("Logging Error")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GuiLog__m_put_3__pSSS(this: int64, p_specialMessage: int64, p_className: int64, p_functionName: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_className: int64 = p_className
+	local l_functionName: int64 = p_functionName
+	return jm_put_4__hSSSN(this, l_specialMessage, l_className, l_functionName, 0)
+end
+function GuiLog__m_put_4__pSSSO(this: int64, p_specialMessage: int64, p_className: int64, p_functionName: int64, p_exception: int64): int64
+	local l_specialMessage: int64 = p_specialMessage
+	local l_className: int64 = p_className
+	local l_functionName: int64 = p_functionName
+	local l_exception: int64 = p_exception
+	while true do
+		local l_data: int64 = jm_get_4__hSSSO(GuiLog__uget_logFormatUtil(this), l_specialMessage, l_className, l_functionName, l_exception)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_showDialog_1__hS(this, l_data)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_println(l_data)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_data
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(GuiLog__uget_commonStrings(this)), this, jr_str("put"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jr_str("Logging Error")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

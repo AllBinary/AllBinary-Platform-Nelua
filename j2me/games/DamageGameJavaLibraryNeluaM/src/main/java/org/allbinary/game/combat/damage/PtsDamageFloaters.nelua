@@ -1,0 +1,173 @@
+-- jpackage org.allbinary.game.combat.damage
+-- jclass PtsDamageFloaters extends DamageFloaters
+-- jfield PtsDamageFloaters basicSetColorUtil layerInterface lastDamage lastDamageString lastDamageStringSizeArray circularIndexUtil primitiveLongUtil myRandomFactory
+global PtsDamageFloaters__sinit: int64 = 0
+global PtsDamageFloaters__sv_basicColorArrayIndexer: int64 = 0
+function PtsDamageFloaters__sget_basicColorArrayIndexer(): int64
+	PtsDamageFloaters__clinit()
+	return PtsDamageFloaters__sv_basicColorArrayIndexer
+end
+function PtsDamageFloaters__sset_basicColorArrayIndexer(v: int64): int64
+	PtsDamageFloaters__clinit()
+	PtsDamageFloaters__sv_basicColorArrayIndexer = v
+	return v
+end
+function PtsDamageFloaters__clinit(): int64
+	if (PtsDamageFloaters__sinit ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__sinit = 1
+	DamageFloaters__clinit()
+	PtsDamageFloaters__sv_basicColorArrayIndexer = BasicColorArrayIndexer__new_1((do local jv_t0: int64 = jgetf_WHITE(BasicColorFactory__s_getInstance_0()) local jv_t1: int64 = jgetf_RED(BasicColorFactory__s_getInstance_0()) local jv_t2: int64 = jgetf_YELLOW(BasicColorFactory__s_getInstance_0()) local jv_t3: int64 = jgetf_BLUE(BasicColorFactory__s_getInstance_0()) local ja_t4: [4]int64 = {jv_t0, jv_t1, jv_t2, jv_t3} in jr_arrayOfN((@*[0]int64)(&ja_t4), 4) end))
+	return 0
+end
+function PtsDamageFloaters__initFields(this: int64): int64
+	PtsDamageFloaters__uset_basicSetColorUtil(this, BasicColorSetUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__uset_lastDamage(this, jr_newArray(5))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__uset_lastDamageString(this, jr_newArray2(5, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__uset_lastDamageStringSizeArray(this, jr_newArray(5))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(5))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PtsDamageFloaters__init_1(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	DamageFloaters__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__initFields(this)
+	PtsDamageFloaters__uset_primitiveLongUtil(this, PrimitiveLongUtil__s_createPowerOfTen_1__hI(100000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PtsDamageFloaters__uset_layerInterface(this, l_layerInterface)
+	local l_CHAR_ARRAY: int64 = jm_getZeroCharArray_0(CharArrayFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jr_alen(PtsDamageFloaters__uget_lastDamageString(this)) - 1))
+		local jfirst_N70656: boolean = true
+		while true do
+			if (not jfirst_N70656) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N70656 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jr_aset(PtsDamageFloaters__uget_lastDamageString(this), l_index, l_CHAR_ARRAY)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PtsDamageFloaters__new_1(p_layerInterface: int64): int64
+	PtsDamageFloaters__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PtsDamageFloaters local jv_t1: int64 = jsize_PtsDamageFloaters in jnew(jv_t0, jv_t1) end)
+	PtsDamageFloaters__init_1(this, p_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PtsDamageFloaters__m_add_1__pI(this: int64, p_damage: int64): int64
+	local l_damage: int64 = p_damage
+	local l_index: int64 = jm_getIndex_0(PtsDamageFloaters__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(PtsDamageFloaters__uget_lastDamage(this), l_index, l_damage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = PtsDamageFloaters__uget_lastDamageString(this) local jv_t3: int64 = l_index local jv_t4: int64 = (do local jv_t0: int64 = PtsDamageFloaters__uget_primitiveLongUtil(this) local jv_t1: int64 = jr_aget(PtsDamageFloaters__uget_lastDamage(this), l_index) in jm_getCharArray_1__hI(jv_t0, jv_t1) end) jr_aset(jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = PtsDamageFloaters__uget_lastDamageStringSizeArray(this) local jv_t6: int64 = l_index local jv_t7: int64 = jm_getCurrentTotalDigits_0(PtsDamageFloaters__uget_primitiveLongUtil(this)) jr_aset(jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_next_0(PtsDamageFloaters__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PtsDamageFloaters__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_viewPosition: int64 = jm_getViewPosition_0(PtsDamageFloaters__uget_layerInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_x: int64 = jm_getX_0(l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = jm_getY_0(l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jr_alen(PtsDamageFloaters__uget_lastDamage(this)) - 1))
+		local jfirst_N71316: boolean = true
+		while true do
+			if (not jfirst_N71316) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N71316 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			if (jr_aget(PtsDamageFloaters__uget_lastDamage(this), l_index) ~= 0) then
+				local l_delta: int64 = ji((10 * (ji((l_index + 2)))))
+				do local jv_t0: int64 = PtsDamageFloaters__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = jm_get_0(PtsDamageFloaters__sget_basicColorArrayIndexer()) jm_setBasicColorP_2__hOU(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t3: int64 = l_graphics local jv_t4: int64 = jr_aget(PtsDamageFloaters__uget_lastDamageString(this), l_index) local jv_t5: int64 = jr_aget(PtsDamageFloaters__uget_lastDamageStringSizeArray(this), l_index) local jv_t6: int64 = ji((l_x - jm_getNextInt_1__hI(PtsDamageFloaters__uget_myRandomFactory(this), l_delta))) local jv_t7: int64 = ji((l_y - l_delta)) jm_drawChars_6__hAIIIII(jv_t3, jv_t4, 0, jv_t5, jv_t6, jv_t7, 0) end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_next_0(PtsDamageFloaters__sget_basicColorArrayIndexer())
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jr_aset(PtsDamageFloaters__uget_lastDamage(this), l_index, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

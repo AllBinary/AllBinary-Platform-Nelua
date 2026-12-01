@@ -1,0 +1,103 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.gateway.transaction
+-- jclass PaymentTransactionInterfaceFactory extends Object
+-- jfield PaymentTransactionInterfaceFactory logUtil
+global PaymentTransactionInterfaceFactory__sinit: int64 = 0
+global PaymentTransactionInterfaceFactory__sv_instance: int64 = 0
+function PaymentTransactionInterfaceFactory__sget_instance(): int64
+	PaymentTransactionInterfaceFactory__clinit()
+	return PaymentTransactionInterfaceFactory__sv_instance
+end
+function PaymentTransactionInterfaceFactory__sset_instance(v: int64): int64
+	PaymentTransactionInterfaceFactory__clinit()
+	PaymentTransactionInterfaceFactory__sv_instance = v
+	return v
+end
+function PaymentTransactionInterfaceFactory__clinit(): int64
+	if (PaymentTransactionInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	PaymentTransactionInterfaceFactory__sinit = 1
+	Object__clinit()
+	PaymentTransactionInterfaceFactory__sv_instance = PaymentTransactionInterfaceFactory__new_0()
+	return 0
+end
+function PaymentTransactionInterfaceFactory__initFields(this: int64): int64
+	PaymentTransactionInterfaceFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentTransactionInterfaceFactory__s_getInstance_0(): int64
+	PaymentTransactionInterfaceFactory__clinit()
+	return PaymentTransactionInterfaceFactory__sget_instance()
+end
+function PaymentTransactionInterfaceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentTransactionInterfaceFactory__initFields(this)
+	return 0
+end
+function PaymentTransactionInterfaceFactory__new_0(): int64
+	PaymentTransactionInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentTransactionInterfaceFactory local jv_t1: int64 = jsize_PaymentTransactionInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	PaymentTransactionInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentTransactionInterfaceFactory__m_getInstance_1__pO(this: int64, p_orderReview: int64): int64
+	local l_orderReview: int64 = p_orderReview
+	while true do
+		local l_gatewayName: int64 = jm_getPaymentMethod_0(l_orderReview)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_gatewayName ~= 0) then
+			local l_paymentType: int64 = jm_get_1__hS(PaymentTypeUtil__s_getInstance_0(), l_gatewayName)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_paymentTransactionInterfaceFactoryInterface: int64 = jm_getPaymentTransactionInterfaceFactoryInterface_0(l_paymentType)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_paymentTransactionInterface: int64 = jm_getInstance_1__hO(l_paymentTransactionInterfaceFactoryInterface, l_orderReview)
+			if (jexc ~= 0) then
+				break
+			end
+			return l_paymentTransactionInterface
+		end
+		jthrow(Exception__new_1(jr_concat(jr_concat(jr_str("Failed to create PaymentTransactionInterface: "), jr_str("GatewayName is: ")), l_gatewayName)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = PaymentTransactionInterfaceFactory__uget_logUtil(this) local jv_t3: int64 = jr_str("Failed to generate test data") local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

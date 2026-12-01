@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.graphics.displayable.screen
+-- jclass AboutPaintableFactory extends Object
+-- jfield AboutPaintableFactory paintableArray
+global AboutPaintableFactory__sinit: int64 = 0
+global AboutPaintableFactory__sv_instance: int64 = 0
+function AboutPaintableFactory__sget_instance(): int64
+	AboutPaintableFactory__clinit()
+	return AboutPaintableFactory__sv_instance
+end
+function AboutPaintableFactory__sset_instance(v: int64): int64
+	AboutPaintableFactory__clinit()
+	AboutPaintableFactory__sv_instance = v
+	return v
+end
+function AboutPaintableFactory__clinit(): int64
+	if (AboutPaintableFactory__sinit ~= 0) then
+		return 0
+	end
+	AboutPaintableFactory__sinit = 1
+	Object__clinit()
+	AboutPaintableFactory__sv_instance = AboutPaintableFactory__new_0()
+	return 0
+end
+function AboutPaintableFactory__initFields(this: int64): int64
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [1]int64 = {NullPaintable__s_getInstance_0()} in jr_arrayOfN((@*[0]int64)(&ja_t0), 1) end) AboutPaintableFactory__uset_paintableArray(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AboutPaintableFactory__s_getInstance_0(): int64
+	AboutPaintableFactory__clinit()
+	return AboutPaintableFactory__sget_instance()
+end
+function AboutPaintableFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AboutPaintableFactory__initFields(this)
+	local l_INFO: int64 = (do local ja_t0: [5]int64 = {jr_str("Built with the"), jr_str("AllBinary Platform"), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_str("Comments or Questions:"), jr_str("support@allbinary.com")} in jr_arrayOfN((@*[0]int64)(&ja_t0), 5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_DEVELOPERS: int64 = (do local ja_t1: [2]int64 = {jr_str("Developed By:"), jr_str("Travis Berthelot")} in jr_arrayOfN((@*[0]int64)(&ja_t1), 2) end)
+	AboutPaintableFactory__uset_paintableArray(this, jm_getPaintableArrayInstance_0(AboutPaintable__s_getInstance_2__hAA(l_INFO, l_DEVELOPERS)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AboutPaintableFactory__new_0(): int64
+	AboutPaintableFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AboutPaintableFactory local jv_t1: int64 = jsize_AboutPaintableFactory in jnew(jv_t0, jv_t1) end)
+	AboutPaintableFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,175 @@
+-- jpackage org.allbinary.logic.visual.transform.info
+-- jclass TransformInfoObjectFactory extends Object
+-- jfield TransformInfoObjectFactory logUtil
+global TransformInfoObjectFactory__sinit: int64 = 0
+global TransformInfoObjectFactory__sv_instance: int64 = 0
+function TransformInfoObjectFactory__sget_instance(): int64
+	TransformInfoObjectFactory__clinit()
+	return TransformInfoObjectFactory__sv_instance
+end
+function TransformInfoObjectFactory__sset_instance(v: int64): int64
+	TransformInfoObjectFactory__clinit()
+	TransformInfoObjectFactory__sv_instance = v
+	return v
+end
+function TransformInfoObjectFactory__clinit(): int64
+	if (TransformInfoObjectFactory__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoObjectFactory__sinit = 1
+	Object__clinit()
+	TransformInfoObjectFactory__sv_instance = TransformInfoObjectFactory__new_0()
+	return 0
+end
+function TransformInfoObjectFactory__initFields(this: int64): int64
+	TransformInfoObjectFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoObjectFactory__s_getInstance_0(): int64
+	TransformInfoObjectFactory__clinit()
+	return TransformInfoObjectFactory__sget_instance()
+end
+function TransformInfoObjectFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoObjectFactory__initFields(this)
+	return 0
+end
+function TransformInfoObjectFactory__new_0(): int64
+	TransformInfoObjectFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoObjectFactory local jv_t1: int64 = jsize_TransformInfoObjectFactory in jnew(jv_t0, jv_t1) end)
+	TransformInfoObjectFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformInfoObjectFactory__m_getInstance_2__pOO(this: int64, p_abeClientInformation: int64, p_transformInfoInterface: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = TransformInfoObjectFactory__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Creating View: "), jm_getName_0(l_transformInfoInterface)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_params: int64 = jr_newArray(1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_classes: int64 = jr_newArray(1)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 0, jr_str("TransformInfoInterface"))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 0, l_transformInfoInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_anyType: int64 = (do local jv_t6: int64 = AbeFactory__s_getInstance_0() local jv_t7: int64 = l_abeClientInformation local jv_t8: int64 = jm_getObjectFile_0(l_transformInfoInterface) local jv_t9: int64 = l_classes local jv_t10: int64 = l_params in jm_getInstance_4__hOSAA(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_anyType == 0) then
+			if (l_transformInfoInterface ~= 0) then
+				local l_stringBuffer: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("\x0aNo Such View Name: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getName_0(l_transformInfoInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("\x0aNo Such View Object: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getObjectFile_0(l_transformInfoInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				jthrow(Exception__new_1(jm_toString_0(l_stringBuffer)))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_str("No Such View Object since transformInfo is null")))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return l_anyType
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed To Get Instance: ")
+		if (l_transformInfoInterface ~= 0) then
+			l_error = jr_concat(l_error, jm_getName_0(l_transformInfoInterface))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if jt((do local jv_t11: int64 = LogConfigTypes__sget_LOGGING() local jv_t12: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t11, jv_t12) end)) then
+			local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t13: int64 = TransformInfoObjectFactory__uget_logUtil(this) local jv_t14: int64 = l_error local jv_t15: int64 = this local jv_t16: int64 = jgetf_GET_INSTANCE(l_commonStrings_d1) local jv_t17: int64 = l_e jm_put_4__hSOSU(jv_t13, jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		local l_error_d1: int64 = jr_str("Failed To Get Instance: ")
+		if (l_transformInfoInterface ~= 0) then
+			l_error_d1 = jr_concat(l_error_d1, jm_getName_0(l_transformInfoInterface))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+			local l_commonStrings_d2: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t20: int64 = TransformInfoObjectFactory__uget_logUtil(this) local jv_t21: int64 = l_error_d1 local jv_t22: int64 = this local jv_t23: int64 = jgetf_GET_INSTANCE(l_commonStrings_d2) local jv_t24: int64 = l_e_d1 jm_put_4__hSOSU(jv_t20, jv_t21, jv_t22, jv_t23, jv_t24) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

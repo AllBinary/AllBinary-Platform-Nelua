@@ -1,0 +1,121 @@
+-- jpackage tags.admin.inventory
+-- jclass InventoryTag extends StoreValidationTransformTag
+global InventoryTag__sinit: int64 = 0
+function InventoryTag__clinit(): int64
+	if (InventoryTag__sinit ~= 0) then
+		return 0
+	end
+	InventoryTag__sinit = 1
+	StoreValidationTransformTag__clinit()
+	return 0
+end
+function InventoryTag__initFields(this: int64): int64
+	return 0
+end
+function InventoryTag__init_0(this: int64): int64
+	StoreValidationTransformTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryTag__initFields(this)
+	return 0
+end
+function InventoryTag__new_0(): int64
+	InventoryTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryTag local jv_t1: int64 = jsize_InventoryTag in jnew(jv_t0, jv_t1) end)
+	InventoryTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryTag__m_doStartTag_0(this: int64): int64
+	while true do
+		if (jm_getCommand_0(this) ~= 0) then
+			if ((do local jv_t0: int64 = jm_getCommand_0(this) local jv_t1: int64 = GLOBALS2__sget_VIEW() in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0) then
+				jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0(this)))))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t2: int64 = jm_getCommand_0(this) local jv_t3: int64 = jgetf_INSERT(InventoryTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t2, jv_t3) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Add Inventory Item Validation View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.inventory.AddFileValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t4: int64 = jm_getCommand_0(this) local jv_t5: int64 = jgetf_DELETE(InventoryTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t4, jv_t5) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Delete Inventory Item Validation View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.inventory.DeleteFileValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t6: int64 = jm_getCommand_0(this) local jv_t7: int64 = GLOBALS2__sget_EDIT() in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Edit Inventory Item Validation View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.inventory.EditValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t8: int64 = jm_getCommand_0(this) local jv_t9: int64 = GLOBALS2__sget_NEW() in jm_compareTo_1__hS(jv_t8, jv_t9) end) == 0) then
+				jm_setName_1__hS(this, jr_str("New Inventory Item Validation View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.inventory.NewValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t10: int64 = jm_getCommand_0(this) local jv_t11: int64 = jgetf_UPDATE(InventoryTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t10, jv_t11) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Update Inventory Item Validation View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.inventory.UpdateFileValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0(this)))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return StoreValidationTransformTag__m_doStartTag_0(this)
+		end
+		jthrow(Exception__new_1(jr_str("Command Null")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(InventoryTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return InventoryTag__uget_SKIP_BODY(this)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(InventoryTag__uget_pageContext(this), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return InventoryTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

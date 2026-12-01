@@ -1,0 +1,56 @@
+-- jpackage views.generic.address.billing
+-- jclass UpdateValidationView extends BillingAddressView implements ValidationComponentInterface
+global UpdateValidationView__sinit: int64 = 0
+function UpdateValidationView__clinit(): int64
+	if (UpdateValidationView__sinit ~= 0) then
+		return 0
+	end
+	UpdateValidationView__sinit = 1
+	BillingAddressView__clinit()
+	return 0
+end
+function UpdateValidationView__initFields(this: int64): int64
+	return 0
+end
+function UpdateValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	BillingAddressView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UpdateValidationView__initFields(this)
+	return 0
+end
+function UpdateValidationView__new_1(p_transformInfoInterface: int64): int64
+	UpdateValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UpdateValidationView local jv_t1: int64 = jsize_UpdateValidationView in jnew(jv_t0, jv_t1) end)
+	UpdateValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UpdateValidationView__m_isValid_0(this: int64): int64
+	UpdateValidationView__uset_streetAddress(this, StreetAddress__new_1(jm_getRequest_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_isValid_0(UpdateValidationView__uget_streetAddress(this)) == 0) then
+		return 0
+	end
+	return jm_isValid_0(UpdateValidationView__uget_streetAddress(this))
+end
+function UpdateValidationView__m_validationInfo_0(this: int64): int64
+	return jm_validationInfo_0(UpdateValidationView__uget_streetAddress(this))
+end
+function UpdateValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function UpdateValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function UpdateValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return BillingAddressView__m_getTransformInfoInterface_0(this)
+end
+

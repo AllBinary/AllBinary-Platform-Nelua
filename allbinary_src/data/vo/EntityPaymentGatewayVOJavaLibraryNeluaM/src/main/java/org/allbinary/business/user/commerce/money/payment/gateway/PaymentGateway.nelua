@@ -1,0 +1,930 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.gateway
+-- jclass PaymentGateway extends Object implements PaymentGatewayInterface
+-- jfield PaymentGateway storeName name enable paymentMethod mode testProtocol testServer testPort testPath serverProtocol server serverPort serverPath timeout userName password proxyProtocol proxyServer proxyPort proxyPath proxyUserName proxyPassword proxyTimeout special1 special2 special3 special4 special5 special6 special7 special8 special9 lastModified timeEntered
+global PaymentGateway__sinit: int64 = 0
+function PaymentGateway__clinit(): int64
+	if (PaymentGateway__sinit ~= 0) then
+		return 0
+	end
+	PaymentGateway__sinit = 1
+	Object__clinit()
+	return 0
+end
+function PaymentGateway__initFields(this: int64): int64
+	return 0
+end
+function PaymentGateway__init_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__initFields(this)
+	jm_getFormData_1__hO(this, l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGateway__new_1(p_hashMap: int64): int64
+	PaymentGateway__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentGateway local jv_t1: int64 = jsize_PaymentGateway in jnew(jv_t0, jv_t1) end)
+	PaymentGateway__init_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentGateway__m_getFormData_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_empty: int64 = jgetf_EMPTY_STRING(l_stringUtil)
+	PaymentGateway__uset_storeName(this, jm_get_1__hS(l_hashMap, jm_toString_0(jgetf_NAME(StoreFrontData__s_getInstance_0()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_name(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_NAME())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_enable(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jm_toString_0(jgetf_ENABLE(EntryData__s_getInstance_0())))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_paymentMethod(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentData__sget_METHOD()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_mode(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_MODE()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_testProtocol(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_TESTPROTOCOL()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_testServer(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_TESTSERVER()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_testPort(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_TESTPORT()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGateway__uset_testPath(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_TESTPATH())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_testPath(this) == 0) then
+		PaymentGateway__uset_testPath(this, l_empty)
+	end
+	PaymentGateway__uset_serverProtocol(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SERVERPROTOCOL())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_serverProtocol(this) == 0) then
+		PaymentGateway__uset_serverProtocol(this, l_empty)
+	end
+	PaymentGateway__uset_server(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SERVER())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_server(this) == 0) then
+		PaymentGateway__uset_server(this, l_empty)
+	end
+	PaymentGateway__uset_serverPort(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SERVERPORT())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_serverPort(this) == 0) then
+		PaymentGateway__uset_serverPort(this, l_empty)
+	end
+	PaymentGateway__uset_serverPath(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SERVERPATH())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_serverPath(this) == 0) then
+		PaymentGateway__uset_serverPath(this, l_empty)
+	end
+	PaymentGateway__uset_userName(this, jm_get_1__hS(l_hashMap, jm_toString_0(UserData__sget_USERNAME())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_userName(this) == 0) then
+		PaymentGateway__uset_userName(this, l_empty)
+	end
+	PaymentGateway__uset_password(this, jm_get_1__hS(l_hashMap, jm_toString_0(UserData__sget_PASSWORD())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_password(this) == 0) then
+		PaymentGateway__uset_password(this, l_empty)
+	end
+	PaymentGateway__uset_timeout(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_TIMEOUT())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_timeout(this) == 0) then
+		PaymentGateway__uset_timeout(this, l_empty)
+	end
+	PaymentGateway__uset_proxyProtocol(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYPROTOCOL())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyProtocol(this) == 0) then
+		PaymentGateway__uset_proxyProtocol(this, l_empty)
+	end
+	PaymentGateway__uset_proxyServer(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYSERVER())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyServer(this) == 0) then
+		PaymentGateway__uset_proxyServer(this, l_empty)
+	end
+	PaymentGateway__uset_proxyPort(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYPORT())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyPort(this) == 0) then
+		PaymentGateway__uset_proxyPort(this, l_empty)
+	end
+	PaymentGateway__uset_proxyPath(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYPATH())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyPath(this) == 0) then
+		PaymentGateway__uset_proxyPath(this, l_empty)
+	end
+	PaymentGateway__uset_proxyUserName(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYUSERNAME())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyUserName(this) == 0) then
+		PaymentGateway__uset_proxyUserName(this, l_empty)
+	end
+	PaymentGateway__uset_proxyPassword(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYPASSWORD())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyPassword(this) == 0) then
+		PaymentGateway__uset_proxyPassword(this, l_empty)
+	end
+	PaymentGateway__uset_proxyTimeout(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_PROXYTIMEOUT())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_proxyTimeout(this) == 0) then
+		PaymentGateway__uset_proxyTimeout(this, l_empty)
+	end
+	PaymentGateway__uset_special1(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL1())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special1(this) == 0) then
+		PaymentGateway__uset_special1(this, l_empty)
+	end
+	PaymentGateway__uset_special2(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL2())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special2(this) == 0) then
+		PaymentGateway__uset_special2(this, l_empty)
+	end
+	PaymentGateway__uset_special3(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL3())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special3(this) == 0) then
+		PaymentGateway__uset_special3(this, l_empty)
+	end
+	PaymentGateway__uset_special4(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL4())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special4(this) == 0) then
+		PaymentGateway__uset_special4(this, l_empty)
+	end
+	PaymentGateway__uset_special5(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL5())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special5(this) == 0) then
+		PaymentGateway__uset_special5(this, l_empty)
+	end
+	PaymentGateway__uset_special6(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL6())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special6(this) == 0) then
+		PaymentGateway__uset_special6(this, l_empty)
+	end
+	PaymentGateway__uset_special7(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL7())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special7(this) == 0) then
+		PaymentGateway__uset_special7(this, l_empty)
+	end
+	PaymentGateway__uset_special8(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL8())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special8(this) == 0) then
+		PaymentGateway__uset_special8(this, l_empty)
+	end
+	PaymentGateway__uset_special9(this, jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_SPECIAL9())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_special9(this) == 0) then
+		PaymentGateway__uset_special9(this, l_empty)
+	end
+	PaymentGateway__uset_lastModified(this, jm_get_1__hS(l_hashMap, jm_toString_0(jgetf_LASTMODIFIED(EntryData__s_getInstance_0()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_lastModified(this) == 0) then
+		PaymentGateway__uset_lastModified(this, l_empty)
+	end
+	PaymentGateway__uset_timeEntered(this, jm_get_1__hS(l_hashMap, jm_toString_0(jgetf_TIMECREATED(EntryData__s_getInstance_0()))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (PaymentGateway__uget_timeEntered(this) == 0) then
+		PaymentGateway__uset_timeEntered(this, l_empty)
+	end
+	return 0
+end
+function PaymentGateway__m_getStoreName_0(this: int64): int64
+	return PaymentGateway__uget_storeName(this)
+end
+function PaymentGateway__m_getName_0(this: int64): int64
+	return PaymentGateway__uget_name(this)
+end
+function PaymentGateway__m_getEnable_0(this: int64): int64
+	return PaymentGateway__uget_enable(this)
+end
+function PaymentGateway__m_getPaymentMethod_0(this: int64): int64
+	return PaymentGateway__uget_paymentMethod(this)
+end
+function PaymentGateway__m_getMode_0(this: int64): int64
+	return PaymentGateway__uget_mode(this)
+end
+function PaymentGateway__m_getTestProtocol_0(this: int64): int64
+	return PaymentGateway__uget_testProtocol(this)
+end
+function PaymentGateway__m_getTestServer_0(this: int64): int64
+	return PaymentGateway__uget_testServer(this)
+end
+function PaymentGateway__m_getTestPort_0(this: int64): int64
+	return PaymentGateway__uget_testPort(this)
+end
+function PaymentGateway__m_getTestPath_0(this: int64): int64
+	return PaymentGateway__uget_testPath(this)
+end
+function PaymentGateway__m_getServerProtocol_0(this: int64): int64
+	return PaymentGateway__uget_serverProtocol(this)
+end
+function PaymentGateway__m_getServer_0(this: int64): int64
+	return PaymentGateway__uget_server(this)
+end
+function PaymentGateway__m_getServerPort_0(this: int64): int64
+	return PaymentGateway__uget_serverPort(this)
+end
+function PaymentGateway__m_getServerPath_0(this: int64): int64
+	return PaymentGateway__uget_serverPath(this)
+end
+function PaymentGateway__m_getUserName_0(this: int64): int64
+	return PaymentGateway__uget_userName(this)
+end
+function PaymentGateway__m_getPassword_0(this: int64): int64
+	return PaymentGateway__uget_password(this)
+end
+function PaymentGateway__m_getProxyProtocol_0(this: int64): int64
+	return PaymentGateway__uget_proxyProtocol(this)
+end
+function PaymentGateway__m_getProxyServer_0(this: int64): int64
+	return PaymentGateway__uget_proxyServer(this)
+end
+function PaymentGateway__m_getProxyPath_0(this: int64): int64
+	return PaymentGateway__uget_proxyPath(this)
+end
+function PaymentGateway__m_getProxyPort_0(this: int64): int64
+	return PaymentGateway__uget_proxyPort(this)
+end
+function PaymentGateway__m_getProxyUserName_0(this: int64): int64
+	return PaymentGateway__uget_proxyUserName(this)
+end
+function PaymentGateway__m_getProxyPassword_0(this: int64): int64
+	return PaymentGateway__uget_proxyPassword(this)
+end
+function PaymentGateway__m_getTimeout_0(this: int64): int64
+	return PaymentGateway__uget_timeout(this)
+end
+function PaymentGateway__m_getProxyTimeout_0(this: int64): int64
+	return PaymentGateway__uget_proxyTimeout(this)
+end
+function PaymentGateway__m_getSpecial1_0(this: int64): int64
+	return PaymentGateway__uget_special1(this)
+end
+function PaymentGateway__m_getSpecial2_0(this: int64): int64
+	return PaymentGateway__uget_special2(this)
+end
+function PaymentGateway__m_getSpecial3_0(this: int64): int64
+	return PaymentGateway__uget_special3(this)
+end
+function PaymentGateway__m_getSpecial4_0(this: int64): int64
+	return PaymentGateway__uget_special4(this)
+end
+function PaymentGateway__m_getSpecial5_0(this: int64): int64
+	return PaymentGateway__uget_special5(this)
+end
+function PaymentGateway__m_getSpecial6_0(this: int64): int64
+	return PaymentGateway__uget_special6(this)
+end
+function PaymentGateway__m_getSpecial7_0(this: int64): int64
+	return PaymentGateway__uget_special7(this)
+end
+function PaymentGateway__m_getSpecial8_0(this: int64): int64
+	return PaymentGateway__uget_special8(this)
+end
+function PaymentGateway__m_getSpecial9_0(this: int64): int64
+	return PaymentGateway__uget_special9(this)
+end
+function PaymentGateway__m_getLastModified_0(this: int64): int64
+	return PaymentGateway__uget_lastModified(this)
+end
+function PaymentGateway__m_getTimeEntered_0(this: int64): int64
+	return PaymentGateway__uget_timeEntered(this)
+end
+function PaymentGateway__m_setEnable_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_enable(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setStoreName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_storeName(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_name(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setPaymentMethod_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_paymentMethod(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setMode_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_mode(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setTestProtocol_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_testProtocol(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setTestServer_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_testServer(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setTestPort_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_testPort(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setTestPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_testPath(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setServerProtocol_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_serverProtocol(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setServer_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_server(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setServerPort_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_serverPort(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setServerPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_serverPath(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setTimeout_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_timeout(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setUserName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_userName(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setPassword_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_password(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyProtocol_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyProtocol(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyServer_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyServer(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyPort_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyPort(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyPath(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyUserName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyUserName(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyPassword_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyPassword(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setProxyTimeout_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_proxyTimeout(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial1_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special1(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial2_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special2(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial3_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special3(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial4_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special4(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial5_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special5(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial6_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special6(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial7_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special7(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial8_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special8(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setSpecial9_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_special9(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setLastModified_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_lastModified(this, l_value)
+	return 0
+end
+function PaymentGateway__m_setTimeEntered_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	PaymentGateway__uset_timeEntered(this, l_value)
+	return 0
+end
+function PaymentGateway__m_toHashMap_0(this: int64): int64
+	return jm_toHashMap_1__hZ(this, 1)
+end
+function PaymentGateway__m_toHashMap_1__pZ(this: int64, p_isEncrypted: int64): int64
+	local l_isEncrypted: int64 = p_isEncrypted
+	local l_paymentGatewayHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_paymentGatewayHashMap local jv_t1: int64 = jgetf_ENABLE(EntryData__s_getInstance_0()) local jv_t2: int64 = PaymentGateway__uget_enable(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_paymentGatewayHashMap local jv_t4: int64 = jm_toString_0(jgetf_NAME(StoreFrontData__s_getInstance_0())) local jv_t5: int64 = PaymentGateway__uget_storeName(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_paymentGatewayHashMap local jv_t7: int64 = jm_toString_0(PaymentGatewayData__sget_NAME()) local jv_t8: int64 = jm_getName_0(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_paymentGatewayHashMap local jv_t10: int64 = jm_toString_0(PaymentData__sget_METHOD()) local jv_t11: int64 = PaymentGateway__uget_paymentMethod(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_paymentGatewayHashMap local jv_t13: int64 = jm_toString_0(PaymentGatewayData__sget_MODE()) local jv_t14: int64 = PaymentGateway__uget_mode(this) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_paymentGatewayHashMap local jv_t16: int64 = jm_toString_0(PaymentGatewayData__sget_TESTPROTOCOL()) local jv_t17: int64 = PaymentGateway__uget_testProtocol(this) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_paymentGatewayHashMap local jv_t19: int64 = jm_toString_0(PaymentGatewayData__sget_TESTSERVER()) local jv_t20: int64 = PaymentGateway__uget_testServer(this) jm_put_2__hSS(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_paymentGatewayHashMap local jv_t22: int64 = jm_toString_0(PaymentGatewayData__sget_TESTPORT()) local jv_t23: int64 = PaymentGateway__uget_testPort(this) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_paymentGatewayHashMap local jv_t25: int64 = jm_toString_0(PaymentGatewayData__sget_TESTPATH()) local jv_t26: int64 = PaymentGateway__uget_testPath(this) jm_put_2__hSS(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t27: int64 = l_paymentGatewayHashMap local jv_t28: int64 = jm_toString_0(PaymentGatewayData__sget_SERVERPROTOCOL()) local jv_t29: int64 = PaymentGateway__uget_serverProtocol(this) jm_put_2__hSS(jv_t27, jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = l_paymentGatewayHashMap local jv_t31: int64 = jm_toString_0(PaymentGatewayData__sget_SERVER()) local jv_t32: int64 = PaymentGateway__uget_server(this) jm_put_2__hSS(jv_t30, jv_t31, jv_t32) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t33: int64 = l_paymentGatewayHashMap local jv_t34: int64 = jm_toString_0(PaymentGatewayData__sget_SERVERPORT()) local jv_t35: int64 = PaymentGateway__uget_serverPort(this) jm_put_2__hSS(jv_t33, jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = l_paymentGatewayHashMap local jv_t37: int64 = jm_toString_0(PaymentGatewayData__sget_SERVERPATH()) local jv_t38: int64 = PaymentGateway__uget_serverPath(this) jm_put_2__hSS(jv_t36, jv_t37, jv_t38) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isEncrypted) then
+		local l_superCrypt: int64 = SuperCrypt__new_1(PaymentGatewayData__sget_CRYPTNUM())
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t39: int64 = l_paymentGatewayHashMap local jv_t40: int64 = jm_toString_0(UserData__sget_USERNAME()) local jv_t41: int64 = jm_encrypt_1__hS(l_superCrypt, PaymentGateway__uget_userName(this)) jm_put_2__hSU(jv_t39, jv_t40, jv_t41) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t42: int64 = l_paymentGatewayHashMap local jv_t43: int64 = jm_toString_0(UserData__sget_PASSWORD()) local jv_t44: int64 = jm_encrypt_1__hS(l_superCrypt, PaymentGateway__uget_password(this)) jm_put_2__hSU(jv_t42, jv_t43, jv_t44) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t45: int64 = l_paymentGatewayHashMap local jv_t46: int64 = jm_toString_0(UserData__sget_USERNAME()) local jv_t47: int64 = PaymentGateway__uget_userName(this) jm_put_2__hSS(jv_t45, jv_t46, jv_t47) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t48: int64 = l_paymentGatewayHashMap local jv_t49: int64 = jm_toString_0(UserData__sget_PASSWORD()) local jv_t50: int64 = PaymentGateway__uget_password(this) jm_put_2__hSS(jv_t48, jv_t49, jv_t50) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t51: int64 = l_paymentGatewayHashMap local jv_t52: int64 = jm_toString_0(PaymentGatewayData__sget_TIMEOUT()) local jv_t53: int64 = PaymentGateway__uget_timeout(this) jm_put_2__hSS(jv_t51, jv_t52, jv_t53) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t54: int64 = l_paymentGatewayHashMap local jv_t55: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYPROTOCOL()) local jv_t56: int64 = PaymentGateway__uget_proxyProtocol(this) jm_put_2__hSS(jv_t54, jv_t55, jv_t56) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t57: int64 = l_paymentGatewayHashMap local jv_t58: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYSERVER()) local jv_t59: int64 = PaymentGateway__uget_proxyServer(this) jm_put_2__hSS(jv_t57, jv_t58, jv_t59) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t60: int64 = l_paymentGatewayHashMap local jv_t61: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYPORT()) local jv_t62: int64 = PaymentGateway__uget_proxyPort(this) jm_put_2__hSS(jv_t60, jv_t61, jv_t62) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t63: int64 = l_paymentGatewayHashMap local jv_t64: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYPATH()) local jv_t65: int64 = PaymentGateway__uget_proxyPath(this) jm_put_2__hSS(jv_t63, jv_t64, jv_t65) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t66: int64 = l_paymentGatewayHashMap local jv_t67: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYUSERNAME()) local jv_t68: int64 = PaymentGateway__uget_proxyUserName(this) jm_put_2__hSS(jv_t66, jv_t67, jv_t68) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t69: int64 = l_paymentGatewayHashMap local jv_t70: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYPASSWORD()) local jv_t71: int64 = PaymentGateway__uget_proxyPassword(this) jm_put_2__hSS(jv_t69, jv_t70, jv_t71) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t72: int64 = l_paymentGatewayHashMap local jv_t73: int64 = jm_toString_0(PaymentGatewayData__sget_PROXYTIMEOUT()) local jv_t74: int64 = PaymentGateway__uget_proxyTimeout(this) jm_put_2__hSS(jv_t72, jv_t73, jv_t74) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isEncrypted) then
+		local l_superCrypt_d1: int64 = SuperCrypt__new_1(PaymentGatewayData__sget_CRYPTNUM())
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t75: int64 = l_paymentGatewayHashMap local jv_t76: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL1()) local jv_t77: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special1(this)) jm_put_2__hSU(jv_t75, jv_t76, jv_t77) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t78: int64 = l_paymentGatewayHashMap local jv_t79: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL2()) local jv_t80: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special2(this)) jm_put_2__hSU(jv_t78, jv_t79, jv_t80) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t81: int64 = l_paymentGatewayHashMap local jv_t82: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL3()) local jv_t83: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special3(this)) jm_put_2__hSU(jv_t81, jv_t82, jv_t83) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t84: int64 = l_paymentGatewayHashMap local jv_t85: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL4()) local jv_t86: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special4(this)) jm_put_2__hSU(jv_t84, jv_t85, jv_t86) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t87: int64 = l_paymentGatewayHashMap local jv_t88: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL5()) local jv_t89: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special5(this)) jm_put_2__hSU(jv_t87, jv_t88, jv_t89) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t90: int64 = l_paymentGatewayHashMap local jv_t91: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL6()) local jv_t92: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special6(this)) jm_put_2__hSU(jv_t90, jv_t91, jv_t92) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t93: int64 = l_paymentGatewayHashMap local jv_t94: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL7()) local jv_t95: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special7(this)) jm_put_2__hSU(jv_t93, jv_t94, jv_t95) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t96: int64 = l_paymentGatewayHashMap local jv_t97: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL8()) local jv_t98: int64 = jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special8(this)) jm_put_2__hSU(jv_t96, jv_t97, jv_t98) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t99: int64 = l_paymentGatewayHashMap local jv_t100: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL1()) local jv_t101: int64 = PaymentGateway__uget_special1(this) jm_put_2__hSS(jv_t99, jv_t100, jv_t101) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t102: int64 = l_paymentGatewayHashMap local jv_t103: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL2()) local jv_t104: int64 = PaymentGateway__uget_special2(this) jm_put_2__hSS(jv_t102, jv_t103, jv_t104) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t105: int64 = l_paymentGatewayHashMap local jv_t106: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL3()) local jv_t107: int64 = PaymentGateway__uget_special3(this) jm_put_2__hSS(jv_t105, jv_t106, jv_t107) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t108: int64 = l_paymentGatewayHashMap local jv_t109: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL4()) local jv_t110: int64 = PaymentGateway__uget_special4(this) jm_put_2__hSS(jv_t108, jv_t109, jv_t110) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t111: int64 = l_paymentGatewayHashMap local jv_t112: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL5()) local jv_t113: int64 = PaymentGateway__uget_special5(this) jm_put_2__hSS(jv_t111, jv_t112, jv_t113) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t114: int64 = l_paymentGatewayHashMap local jv_t115: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL6()) local jv_t116: int64 = PaymentGateway__uget_special6(this) jm_put_2__hSS(jv_t114, jv_t115, jv_t116) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t117: int64 = l_paymentGatewayHashMap local jv_t118: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL7()) local jv_t119: int64 = PaymentGateway__uget_special7(this) jm_put_2__hSS(jv_t117, jv_t118, jv_t119) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t120: int64 = l_paymentGatewayHashMap local jv_t121: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL8()) local jv_t122: int64 = PaymentGateway__uget_special8(this) jm_put_2__hSS(jv_t120, jv_t121, jv_t122) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t123: int64 = l_paymentGatewayHashMap local jv_t124: int64 = jm_toString_0(PaymentGatewayData__sget_SPECIAL9()) local jv_t125: int64 = PaymentGateway__uget_special9(this) jm_put_2__hSS(jv_t123, jv_t124, jv_t125) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t126: int64 = l_paymentGatewayHashMap local jv_t127: int64 = jm_toString_0(jgetf_LASTMODIFIED(EntryData__s_getInstance_0())) local jv_t128: int64 = PaymentGateway__uget_lastModified(this) jm_put_2__hSS(jv_t126, jv_t127, jv_t128) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_paymentGatewayHashMap
+end
+function PaymentGateway__m_toVector_0(this: int64): int64
+	return jm_toVector_1__hZ(this, 1)
+end
+function PaymentGateway__m_toVector_1__pZ(this: int64, p_isEncrypted: int64): int64
+	local l_isEncrypted: int64 = p_isEncrypted
+	local l_updateVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_enable(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_storeName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, jm_getName_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_paymentMethod(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_mode(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_testProtocol(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_testServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_testPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_testPath(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_serverProtocol(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_server(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_serverPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_serverPath(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isEncrypted) then
+		local l_superCrypt: int64 = SuperCrypt__new_1(PaymentGatewayData__sget_CRYPTNUM())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt, PaymentGateway__uget_userName(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt, PaymentGateway__uget_password(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_userName(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_password(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_timeout(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyProtocol(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyPath(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_updateVector, PaymentGateway__uget_proxyTimeout(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isEncrypted) then
+		local l_superCrypt_d1: int64 = SuperCrypt__new_1(PaymentGatewayData__sget_CRYPTNUM())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special1(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special2(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special3(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special4(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special5(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special6(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special7(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special8(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hU(l_updateVector, jm_encrypt_1__hS(l_superCrypt_d1, PaymentGateway__uget_special9(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special2(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special3(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special4(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special5(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special6(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special7(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special8(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hS(l_updateVector, PaymentGateway__uget_special9(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_updateVector
+end
+function PaymentGateway__m_getKey_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getStoreName_0(this) local jv_t1: int64 = jm_getName_0(this) in PaymentGatewayPrimaryKey__new_2(jv_t0, jv_t1) end)
+end
+

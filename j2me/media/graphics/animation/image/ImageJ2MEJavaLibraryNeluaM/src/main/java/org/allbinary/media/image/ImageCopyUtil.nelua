@@ -1,0 +1,164 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageCopyUtil extends Object
+-- jfield ImageCopyUtil logUtil commonStrings imageCreationUtil anchor gameFeatureFactory features NO_COPY
+global ImageCopyUtil__sinit: int64 = 0
+global ImageCopyUtil__sv_instance: int64 = 0
+function ImageCopyUtil__sget_instance(): int64
+	ImageCopyUtil__clinit()
+	return ImageCopyUtil__sv_instance
+end
+function ImageCopyUtil__sset_instance(v: int64): int64
+	ImageCopyUtil__clinit()
+	ImageCopyUtil__sv_instance = v
+	return v
+end
+function ImageCopyUtil__clinit(): int64
+	if (ImageCopyUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__sinit = 1
+	Object__clinit()
+	ImageCopyUtil__sv_instance = ImageCopyUtil__new_0()
+	return 0
+end
+function ImageCopyUtil__initFields(this: int64): int64
+	ImageCopyUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_imageCreationUtil(this, ImageCreationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_gameFeatureFactory(this, GameFeatureFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_features(this, Features__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_NO_COPY(this, jr_str("J2ME does not need to copy images after initial loading"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCopyUtil__s_getInstance_0(): int64
+	ImageCopyUtil__clinit()
+	return ImageCopyUtil__sget_instance()
+end
+function ImageCopyUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__initFields(this)
+	return 0
+end
+function ImageCopyUtil__new_0(): int64
+	ImageCopyUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageCopyUtil local jv_t1: int64 = jsize_ImageCopyUtil in jnew(jv_t0, jv_t1) end)
+	ImageCopyUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageCopyUtil__m_createImageForRotation_1__pO(this: int64, p_originalImage: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	return jm_createImage_1__hO(this, l_originalImage)
+end
+function ImageCopyUtil__m_createImage_1__pO(this: int64, p_originalImage: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	if jt(jnot((do local jv_t0: int64 = ImageCopyUtil__uget_features(this) local jv_t1: int64 = jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this)) in jm_isFeature_1__hU(jv_t0, jv_t1) end))) then
+		do local jv_t2: int64 = ImageCopyUtil__uget_logUtil(this) local jv_t3: int64 = ImageCopyUtil__uget_NO_COPY(this) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this)) local jv_t6: int64 = Exception__new_0() jm_put_4__hSOSO(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_originalImage
+	end
+	local l_image: int64 = (do local jv_t7: int64 = ImageCopyUtil__uget_imageCreationUtil(this) local jv_t8: int64 = jm_getWidth_0(l_originalImage) local jv_t9: int64 = jm_getHeight_0(l_originalImage) in jm_createImageWH_2__hII(jv_t7, jv_t8, jv_t9) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isMutable_0(l_image)) then
+		do local jv_t10: int64 = jm_getGraphics_0(l_image) local jv_t11: int64 = l_originalImage local jv_t12: int64 = ImageCopyUtil__uget_anchor(this) jm_drawImage_4__hOIII(jv_t10, jv_t11, 0, 0, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image
+	else
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageCopyUtil__m_createImageScale_3__pODZ(this: int64, p_originalImage: int64, p_canvasScale: int64, p_resize: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_canvasScale: int64 = p_canvasScale
+	local l_resize: int64 = p_resize
+	if jt(jnot((do local jv_t0: int64 = ImageCopyUtil__uget_features(this) local jv_t1: int64 = jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageCopyUtil__uget_gameFeatureFactory(this)) in jm_isFeature_1__hU(jv_t0, jv_t1) end))) then
+		do local jv_t2: int64 = ImageCopyUtil__uget_logUtil(this) local jv_t3: int64 = ImageCopyUtil__uget_NO_COPY(this) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(ImageCopyUtil__uget_commonStrings(this)) local jv_t6: int64 = Exception__new_0() jm_put_4__hSOSO(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_originalImage
+	end
+	local l_newWidth: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newHeight: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_canvasScale))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_resize) then
+		if (l_newWidth < l_newHeight) then
+			l_newWidth = l_newHeight
+		end
+		if (l_newHeight < l_newWidth) then
+			l_newHeight = l_newWidth
+		end
+	end
+	local l_image: int64 = jm_createImageWH_2__hII(ImageCopyUtil__uget_imageCreationUtil(this), l_newWidth, l_newHeight)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isMutable_0(l_image)) then
+		local l_halfWidthDelta: int64 = jidiv((ji((l_newWidth - jm_getWidth_0(l_originalImage)))), 2)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_halfHeightDelta: int64 = jidiv((ji((l_newHeight - jm_getHeight_0(l_originalImage)))), 2)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_graphics: int64 = jm_getGraphics_0(l_image)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_drawImage_4__hOIII(l_graphics, l_originalImage, l_halfWidthDelta, l_halfHeightDelta, ImageCopyUtil__uget_anchor(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image
+	else
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

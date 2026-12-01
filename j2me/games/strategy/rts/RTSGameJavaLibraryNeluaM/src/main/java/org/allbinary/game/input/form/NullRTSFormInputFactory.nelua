@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.game.input.form
+-- jclass NullRTSFormInputFactory extends Object
+global NullRTSFormInputFactory__sinit: int64 = 0
+global NullRTSFormInputFactory__sv_SINGLETON: int64 = 0
+function NullRTSFormInputFactory__sget_SINGLETON(): int64
+	NullRTSFormInputFactory__clinit()
+	return NullRTSFormInputFactory__sv_SINGLETON
+end
+function NullRTSFormInputFactory__sset_SINGLETON(v: int64): int64
+	NullRTSFormInputFactory__clinit()
+	NullRTSFormInputFactory__sv_SINGLETON = v
+	return v
+end
+function NullRTSFormInputFactory__clinit(): int64
+	if (NullRTSFormInputFactory__sinit ~= 0) then
+		return 0
+	end
+	NullRTSFormInputFactory__sinit = 1
+	Object__clinit()
+	NullRTSFormInputFactory__sv_SINGLETON = RTSFormInput__new_1(jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0()))
+	return 0
+end
+function NullRTSFormInputFactory__initFields(this: int64): int64
+	return 0
+end
+function NullRTSFormInputFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullRTSFormInputFactory__initFields(this)
+end
+function NullRTSFormInputFactory__new_0(): int64
+	NullRTSFormInputFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullRTSFormInputFactory local jv_t1: int64 = jsize_NullRTSFormInputFactory in jnew(jv_t0, jv_t1) end)
+	NullRTSFormInputFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullRTSFormInputFactory__s_getInstance_0(): int64
+	NullRTSFormInputFactory__clinit()
+	return NullRTSFormInputFactory__sget_SINGLETON()
+end
+

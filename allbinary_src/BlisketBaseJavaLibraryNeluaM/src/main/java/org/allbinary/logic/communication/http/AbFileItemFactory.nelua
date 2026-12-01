@@ -1,0 +1,32 @@
+-- jpackage org.allbinary.logic.communication.http
+-- jclass AbFileItemFactory extends DefaultFileItemFactory
+global AbFileItemFactory__sinit: int64 = 0
+function AbFileItemFactory__clinit(): int64
+	if (AbFileItemFactory__sinit ~= 0) then
+		return 0
+	end
+	AbFileItemFactory__sinit = 1
+	DefaultFileItemFactory__clinit()
+	return 0
+end
+function AbFileItemFactory__initFields(this: int64): int64
+	return 0
+end
+function AbFileItemFactory__init_0(this: int64): int64
+	DefaultFileItemFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbFileItemFactory__initFields(this)
+	return 0
+end
+function AbFileItemFactory__new_0(): int64
+	AbFileItemFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbFileItemFactory local jv_t1: int64 = jsize_AbFileItemFactory in jnew(jv_t0, jv_t1) end)
+	AbFileItemFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

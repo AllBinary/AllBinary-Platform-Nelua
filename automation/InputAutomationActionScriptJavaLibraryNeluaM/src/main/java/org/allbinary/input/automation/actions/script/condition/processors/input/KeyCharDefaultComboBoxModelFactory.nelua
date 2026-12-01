@@ -1,0 +1,76 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass KeyCharDefaultComboBoxModelFactory extends Object
+global KeyCharDefaultComboBoxModelFactory__sinit: int64 = 0
+function KeyCharDefaultComboBoxModelFactory__clinit(): int64
+	if (KeyCharDefaultComboBoxModelFactory__sinit ~= 0) then
+		return 0
+	end
+	KeyCharDefaultComboBoxModelFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function KeyCharDefaultComboBoxModelFactory__initFields(this: int64): int64
+	return 0
+end
+function KeyCharDefaultComboBoxModelFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyCharDefaultComboBoxModelFactory__initFields(this)
+	return 0
+end
+function KeyCharDefaultComboBoxModelFactory__new_0(): int64
+	KeyCharDefaultComboBoxModelFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyCharDefaultComboBoxModelFactory local jv_t1: int64 = jsize_KeyCharDefaultComboBoxModelFactory in jnew(jv_t0, jv_t1) end)
+	KeyCharDefaultComboBoxModelFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyCharDefaultComboBoxModelFactory__s_getInstance_0(): int64
+	KeyCharDefaultComboBoxModelFactory__clinit()
+	local l_defaultComboBoxModel: int64 = DefaultComboBoxModel__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keyArray: int64 = KeySingletonFactory__s_getArray_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N66921: boolean = true
+		while true do
+			if (not jfirst_N66921) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66921 = false
+			if (not (l_index < jr_alen(l_keyArray))) then
+				break
+			end
+			local l_nextKey: int64 = jr_aget(l_keyArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_keyStroke: int64 = KeyStroke__s_getKeyStroke_2__hII(jm_intValue_0(l_nextKey), 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_keyChar: int64 = KeyStrokeMap__s_getChar_1__hO(l_keyStroke)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addElement_1__hS(l_defaultComboBoxModel, jr_strOfChar(l_keyChar))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_defaultComboBoxModel
+end
+

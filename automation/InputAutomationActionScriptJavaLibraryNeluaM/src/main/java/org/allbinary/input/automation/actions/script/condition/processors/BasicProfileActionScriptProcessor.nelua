@@ -1,0 +1,84 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors
+-- jclass BasicProfileActionScriptProcessor extends ProfileActionScriptItem implements ProfileActionScriptProcessorInterface
+global BasicProfileActionScriptProcessor__sinit: int64 = 0
+function BasicProfileActionScriptProcessor__clinit(): int64
+	if (BasicProfileActionScriptProcessor__sinit ~= 0) then
+		return 0
+	end
+	BasicProfileActionScriptProcessor__sinit = 1
+	ProfileActionScriptItem__clinit()
+	return 0
+end
+function BasicProfileActionScriptProcessor__initFields(this: int64): int64
+	return 0
+end
+function BasicProfileActionScriptProcessor__init_2(this: int64, p_label: int64, p_node: int64): int64
+	local l_label: int64 = p_label
+	local l_node: int64 = p_node
+	ProfileActionScriptItem__init_2(this, l_label, l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicProfileActionScriptProcessor__initFields(this)
+	return 0
+end
+function BasicProfileActionScriptProcessor__new_2(p_label: int64, p_node: int64): int64
+	BasicProfileActionScriptProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicProfileActionScriptProcessor local jv_t1: int64 = jsize_BasicProfileActionScriptProcessor in jnew(jv_t0, jv_t1) end)
+	BasicProfileActionScriptProcessor__init_2(this, p_label, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicProfileActionScriptProcessor__init_1(this: int64, p_label: int64): int64
+	local l_label: int64 = p_label
+	ProfileActionScriptItem__init_1(this, l_label)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicProfileActionScriptProcessor__initFields(this)
+	return 0
+end
+function BasicProfileActionScriptProcessor__new_1(p_label: int64): int64
+	BasicProfileActionScriptProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicProfileActionScriptProcessor local jv_t1: int64 = jsize_BasicProfileActionScriptProcessor in jnew(jv_t0, jv_t1) end)
+	BasicProfileActionScriptProcessor__init_1(this, p_label)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicProfileActionScriptProcessor__m_actionPerformed_1__pO(this: int64, p_actionEvent: int64): int64
+	local l_actionEvent: int64 = p_actionEvent
+	ProfileActionScriptItem__m_actionPerformed_1__hO(this, l_actionEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((do local jv_t0: int64 = jm_getActionCommand_0(l_actionEvent) local jv_t1: int64 = BasicProfileActionScriptProcessor__uget_DELETE(this) in jm_compareTo_1__hU(jv_t0, jv_t1) end) == 0) then
+		if (do local jv_t2: int64 = jclass(jm_getParent_0(this)) local jv_t3: int64 = jcid_ProfileActionScriptConditionInterface in jisa(jv_t2, jv_t3) end) then
+			local l_profileActionScriptConditionInterface: int64 = jm_getParent_0(this)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_removeProcessor_1__hO(l_profileActionScriptConditionInterface, this)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_updateJTree_0(jm_getJTreeInterface_0(JTreeInterfaceFactory__s_getInstance_0()))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function BasicProfileActionScriptProcessor__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = jm_createElement_1__hS(l_document, GenericProfileActionScriptProcessorData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

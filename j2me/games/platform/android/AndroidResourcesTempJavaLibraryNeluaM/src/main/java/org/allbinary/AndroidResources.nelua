@@ -1,0 +1,67 @@
+-- jpackage org.allbinary
+-- jclass AndroidResources extends Object
+-- jfield AndroidResources drawable id layout raw string
+global AndroidResources__sinit: int64 = 0
+global AndroidResources__sv_instance: int64 = 0
+function AndroidResources__sget_instance(): int64
+	AndroidResources__clinit()
+	return AndroidResources__sv_instance
+end
+function AndroidResources__sset_instance(v: int64): int64
+	AndroidResources__clinit()
+	AndroidResources__sv_instance = v
+	return v
+end
+function AndroidResources__clinit(): int64
+	if (AndroidResources__sinit ~= 0) then
+		return 0
+	end
+	AndroidResources__sinit = 1
+	Object__clinit()
+	AndroidResources__sv_instance = AndroidResources__new_0()
+	return 0
+end
+function AndroidResources__initFields(this: int64): int64
+	AndroidResources__uset_drawable(this, drawable__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidResources__uset_id(this, id__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidResources__uset_layout(this, layout__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidResources__uset_raw(this, raw__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidResources__uset_string(this, string__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AndroidResources__initFields(this)
+end
+function AndroidResources__new_0(): int64
+	AndroidResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidResources local jv_t1: int64 = jsize_AndroidResources in jnew(jv_t0, jv_t1) end)
+	AndroidResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidResources__s_getInstance_0(): int64
+	AndroidResources__clinit()
+	return AndroidResources__sget_instance()
+end
+

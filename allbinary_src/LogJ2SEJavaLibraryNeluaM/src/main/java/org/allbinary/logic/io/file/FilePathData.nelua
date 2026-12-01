@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FilePathData extends Object
+-- jfield FilePathData SEPARATORCHAR PATH_START
+global FilePathData__sinit: int64 = 0
+global FilePathData__sv_instance: int64 = 0
+function FilePathData__sget_instance(): int64
+	FilePathData__clinit()
+	return FilePathData__sv_instance
+end
+function FilePathData__sset_instance(v: int64): int64
+	FilePathData__clinit()
+	FilePathData__sv_instance = v
+	return v
+end
+function FilePathData__clinit(): int64
+	if (FilePathData__sinit ~= 0) then
+		return 0
+	end
+	FilePathData__sinit = 1
+	Object__clinit()
+	FilePathData__sv_instance = FilePathData__new_0()
+	return 0
+end
+function FilePathData__initFields(this: int64): int64
+	FilePathData__uset_SEPARATORCHAR(this, File__sget_separatorChar())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FilePathData__uset_PATH_START(this, File__sget_separator())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FilePathData__s_getInstance_0(): int64
+	FilePathData__clinit()
+	return FilePathData__sget_instance()
+end
+function FilePathData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FilePathData__initFields(this)
+	if (File__sget_separatorChar() == 92) then
+		FilePathData__uset_PATH_START(this, (do local jv_t0: int64 = File__sget_separator() local jv_t1: int64 = File__sget_separator() in jr_concat(jv_t0, jv_t1) end))
+	end
+	return 0
+end
+function FilePathData__new_0(): int64
+	FilePathData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FilePathData local jv_t1: int64 = jsize_FilePathData in jnew(jv_t0, jv_t1) end)
+	FilePathData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

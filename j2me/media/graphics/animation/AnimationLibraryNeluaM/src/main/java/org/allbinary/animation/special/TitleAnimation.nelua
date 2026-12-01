@@ -1,0 +1,257 @@
+-- jpackage org.allbinary.animation.special
+-- jclass TitleAnimation extends SpecialAnimation
+-- jfield TitleAnimation systemWrapper deltaX deltaY deltaZ basicColorArray dxArray dyArray widthP animationInterfaceArray sizeP y lastFrameStartTime displayInfoSingleton CLEAR_COLOR
+global TitleAnimation__sinit: int64 = 0
+function TitleAnimation__clinit(): int64
+	if (TitleAnimation__sinit ~= 0) then
+		return 0
+	end
+	TitleAnimation__sinit = 1
+	SpecialAnimation__clinit()
+	return 0
+end
+function TitleAnimation__initFields(this: int64): int64
+	TitleAnimation__uset_systemWrapper(this, ABSystemWrapper__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleAnimation__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleAnimation__uset_CLEAR_COLOR(this, jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__s_createAnimation_6__pAAAAII(p_animationInterfaceArray: int64, p_basicColorArray: int64, p_dxArray: int64, p_dyArray: int64, p_y: int64, p_width: int64): int64
+	TitleAnimation__clinit()
+	local l_animationInterfaceArray: int64 = p_animationInterfaceArray
+	local l_basicColorArray: int64 = p_basicColorArray
+	local l_dxArray: int64 = p_dxArray
+	local l_dyArray: int64 = p_dyArray
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	return TitleAnimation__new_7(l_animationInterfaceArray, l_basicColorArray, l_dxArray, l_dyArray, l_y, l_width, IndexedAnimationBehavior__new_2(1, 250))
+end
+function TitleAnimation__init_7(this: int64, p_animationInterfaceArray: int64, p_basicColorArray: int64, p_dxArray: int64, p_dyArray: int64, p_y: int64, p_width: int64, p_animationBehavior: int64): int64
+	local l_animationInterfaceArray: int64 = p_animationInterfaceArray
+	local l_basicColorArray: int64 = p_basicColorArray
+	local l_dxArray: int64 = p_dxArray
+	local l_dyArray: int64 = p_dyArray
+	local l_y: int64 = p_y
+	local l_width: int64 = p_width
+	local l_animationBehavior: int64 = p_animationBehavior
+	SpecialAnimation__init_1(this, l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleAnimation__initFields(this)
+	TitleAnimation__uset_lastFrameStartTime(this, jm_currentTimeMillis_0(TitleAnimation__uget_systemWrapper(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleAnimation__uset_animationInterfaceArray(this, l_animationInterfaceArray)
+	TitleAnimation__uset_sizeP(this, jr_alen(TitleAnimation__uget_animationInterfaceArray(this)))
+	TitleAnimation__uset_basicColorArray(this, l_basicColorArray)
+	TitleAnimation__uset_dxArray(this, l_dxArray)
+	TitleAnimation__uset_dyArray(this, l_dyArray)
+	TitleAnimation__uset_y(this, l_y)
+	TitleAnimation__uset_widthP(this, l_width)
+	jm_reset_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__new_7(p_animationInterfaceArray: int64, p_basicColorArray: int64, p_dxArray: int64, p_dyArray: int64, p_y: int64, p_width: int64, p_animationBehavior: int64): int64
+	TitleAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TitleAnimation local jv_t1: int64 = jsize_TitleAnimation in jnew(jv_t0, jv_t1) end)
+	TitleAnimation__init_7(this, p_animationInterfaceArray, p_basicColorArray, p_dxArray, p_dyArray, p_y, p_width, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TitleAnimation__m_nextFrame_0(this: int64): int64
+	local l_currentTime: int64 = jm_currentTimeMillis_0(TitleAnimation__uget_systemWrapper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalTimeElapsed: int64 = jlsub(l_currentTime, TitleAnimation__uget_lastFrameStartTime(this))
+	local l_indexedAnimationBehavior: int64 = jm_getAnimationBehavior_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_totalTimeElapsed > jgetf_frameDelayTime(l_indexedAnimationBehavior)) then
+		jm_previousFrame_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		TitleAnimation__uset_lastFrameStartTime(this, l_currentTime)
+	end
+	if (jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(this), 0)) == 0) then
+		jsetf_loopIndex(l_indexedAnimationBehavior, ji((jgetf_loopIndex(l_indexedAnimationBehavior) + 1)))
+	end
+	return 0
+end
+function TitleAnimation__m_isComplete_0(this: int64): int64
+	local l_indexedAnimationBehavior: int64 = jm_getAnimationBehavior_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (((jgetf_loopTotal(l_indexedAnimationBehavior) == (-1)) or (do local jl_t0: int64 = jgetf_loopIndex(l_indexedAnimationBehavior) in (jl_t0 < jgetf_loopTotal(l_indexedAnimationBehavior)) end)) or (jm_getFrame_0(this) ~= 0)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function TitleAnimation__m_setSequence_1__pA(this: int64, p_sequence: int64): int64
+	local l_sequence: int64 = p_sequence
+	return 0
+end
+function TitleAnimation__m_getSequence_0(this: int64): int64
+	return PrimitiveIntUtil__s_getArrayInstance_0()
+end
+function TitleAnimation__m_getSize_0(this: int64): int64
+	return jm_getSize_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(this), 0))
+end
+function TitleAnimation__m_getFrame_0(this: int64): int64
+	return jm_getFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(this), 0))
+end
+function TitleAnimation__m_setFrame_1__pI(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	do
+		local l_index: int64 = 0
+		local jfirst_N71363: boolean = true
+		while true do
+			if (not jfirst_N71363) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71363 = false
+			if (not (l_index < TitleAnimation__uget_sizeP(this))) then
+				break
+			end
+			jm_setFrame_1__hI(jr_aget(TitleAnimation__uget_animationInterfaceArray(this), l_index), l_frame)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__m_setLastFrame_0(this: int64): int64
+	jm_setFrame_1__hI(this, ji((jm_getSize_0(this) - 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__m_reset_0(this: int64): int64
+	jm_setLastFrame_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_indexedAnimationBehavior: int64 = (jm_getAnimationBehavior_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_reset_0(l_indexedAnimationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__m_previousFrame_0(this: int64): int64
+	do
+		local l_index: int64 = 0
+		local jfirst_N71755: boolean = true
+		while true do
+			if (not jfirst_N71755) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71755 = false
+			if (not (l_index < TitleAnimation__uget_sizeP(this))) then
+				break
+			end
+			jm_previousFrame_0(jr_aget(TitleAnimation__uget_animationInterfaceArray(this), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__m_paintFrameXY_4__pOIII(this: int64, p_graphics: int64, p_frame: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_frame: int64 = p_frame
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_setFrame_1__hI(this, l_frame)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paintXY_3__hOII(this, l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_ax: int64, p_ay: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_ax: int64 = p_ax
+	local l_ay: int64 = p_ay
+	local l_x: int64 = 0
+	if (do local jl_t0: int64 = TitleAnimation__uget_widthP(this) in (jl_t0 ~= Integer__sget_MIN_VALUE()) end) then
+		l_x = (jidiv((ji((do local jl_t1: int64 = jm_getLastWidth_0(TitleAnimation__uget_displayInfoSingleton(this)) in (jl_t1 - TitleAnimation__uget_widthP(this)) end))), 2))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_deltaX: int64 = 0
+	local l_deltaY: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N72338: boolean = true
+		while true do
+			if (not jfirst_N72338) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72338 = false
+			if (not (l_index < TitleAnimation__uget_sizeP(this))) then
+				break
+			end
+			l_deltaX = ji((jr_aget(TitleAnimation__uget_dxArray(this), l_index) + l_x))
+			if (jexc ~= 0) then
+				break
+			end
+			l_deltaY = ji((do local jl_t2: int64 = jr_aget(TitleAnimation__uget_dyArray(this), l_index) in (jl_t2 + TitleAnimation__uget_y(this)) end))
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t3: int64 = jr_aget(TitleAnimation__uget_basicColorArray(this), l_index) in (jl_t3 ~= TitleAnimation__uget_CLEAR_COLOR(this)) end) then
+				do local jv_t4: int64 = TitleAnimation__uget_basicSetColorUtil(this) local jv_t5: int64 = l_graphics local jv_t6: int64 = jr_aget(TitleAnimation__uget_basicColorArray(this), l_index) jm_setBasicColorP_2__hOO(jv_t4, jv_t5, jv_t6) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_paintXY_3__hOII(jr_aget(TitleAnimation__uget_animationInterfaceArray(this), l_index), l_graphics, l_deltaX, l_deltaY)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

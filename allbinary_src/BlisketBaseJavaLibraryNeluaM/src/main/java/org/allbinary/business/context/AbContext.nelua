@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.business.context
+-- jclass AbContext extends Object
+-- jfield AbContext logUtil commonStrings propertiesHashMap pageContext
+global AbContext__sinit: int64 = 0
+function AbContext__clinit(): int64
+	if (AbContext__sinit ~= 0) then
+		return 0
+	end
+	AbContext__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AbContext__initFields(this: int64): int64
+	AbContext__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbContext__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbContext__init_2(this: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbContext__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = AbContext__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Properties HashMap: "), jm_toString_0(l_propertiesHashMap)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(AbContext__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	AbContext__uset_propertiesHashMap(this, l_propertiesHashMap)
+	AbContext__uset_pageContext(this, l_pageContext)
+	return 0
+end
+function AbContext__new_2(p_propertiesHashMap: int64, p_pageContext: int64): int64
+	AbContext__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbContext local jv_t1: int64 = jsize_AbContext in jnew(jv_t0, jv_t1) end)
+	AbContext__init_2(this, p_propertiesHashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbContext__m_getWeblisketSession_0(this: int64): int64
+	return (do local jv_t0: int64 = AbContext__uget_propertiesHashMap(this) local jv_t1: int64 = AbContext__uget_pageContext(this) in WeblisketSession__new_2(jv_t0, jv_t1) end)
+end
+function AbContext__m_getPageContext_0(this: int64): int64
+	return AbContext__uget_pageContext(this)
+end
+function AbContext__m_getPropertiesHashMap_0(this: int64): int64
+	return AbContext__uget_propertiesHashMap(this)
+end
+

@@ -1,0 +1,236 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass CellPositionsUtil extends Object
+-- jfield CellPositionsUtil reusableSingleThreadedSurroundingList surroundArray
+global CellPositionsUtil__sinit: int64 = 0
+global CellPositionsUtil__sv_instance: int64 = 0
+function CellPositionsUtil__sget_instance(): int64
+	CellPositionsUtil__clinit()
+	return CellPositionsUtil__sv_instance
+end
+function CellPositionsUtil__sset_instance(v: int64): int64
+	CellPositionsUtil__clinit()
+	CellPositionsUtil__sv_instance = v
+	return v
+end
+function CellPositionsUtil__clinit(): int64
+	if (CellPositionsUtil__sinit ~= 0) then
+		return 0
+	end
+	CellPositionsUtil__sinit = 1
+	Object__clinit()
+	CellPositionsUtil__sv_instance = CellPositionsUtil__new_0()
+	return 0
+end
+function CellPositionsUtil__initFields(this: int64): int64
+	CellPositionsUtil__uset_reusableSingleThreadedSurroundingList(this, BasicArrayListS__new_1(8))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t17: int64 = this local jv_t18: int64 = (do local jv_t8: int64 = (do local ja_t0: [2]int64 = {(-1), (-1)} in jr_arrayOfN((@*[0]int64)(&ja_t0), 2) end) local jv_t9: int64 = (do local ja_t1: [2]int64 = {0, (-1)} in jr_arrayOfN((@*[0]int64)(&ja_t1), 2) end) local jv_t10: int64 = (do local ja_t2: [2]int64 = {1, (-1)} in jr_arrayOfN((@*[0]int64)(&ja_t2), 2) end) local jv_t11: int64 = (do local ja_t3: [2]int64 = {(-1), 1} in jr_arrayOfN((@*[0]int64)(&ja_t3), 2) end) local jv_t12: int64 = (do local ja_t4: [2]int64 = {0, 1} in jr_arrayOfN((@*[0]int64)(&ja_t4), 2) end) local jv_t13: int64 = (do local ja_t5: [2]int64 = {1, 1} in jr_arrayOfN((@*[0]int64)(&ja_t5), 2) end) local jv_t14: int64 = (do local ja_t6: [2]int64 = {1, 0} in jr_arrayOfN((@*[0]int64)(&ja_t6), 2) end) local jv_t15: int64 = (do local ja_t7: [2]int64 = {(-1), 0} in jr_arrayOfN((@*[0]int64)(&ja_t7), 2) end) local ja_t16: [8]int64 = {jv_t8, jv_t9, jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, jv_t15} in jr_arrayOfN((@*[0]int64)(&ja_t16), 8) end) CellPositionsUtil__uset_surroundArray(jv_t17, jv_t18) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CellPositionsUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CellPositionsUtil__initFields(this)
+end
+function CellPositionsUtil__new_0(): int64
+	CellPositionsUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CellPositionsUtil local jv_t1: int64 = jsize_CellPositionsUtil in jnew(jv_t0, jv_t1) end)
+	CellPositionsUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CellPositionsUtil__s_getInstance_0(): int64
+	CellPositionsUtil__clinit()
+	return CellPositionsUtil__sget_instance()
+end
+function CellPositionsUtil__m_getAll_5__pOOIIO(this: int64, p_geographicMapInterface: int64, p_topRightGeographicMapCellPosition: int64, p_columns: int64, p_rows: int64, p_reusableList: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_topRightGeographicMapCellPosition: int64 = p_topRightGeographicMapCellPosition
+	local l_columns: int64 = p_columns
+	local l_rows: int64 = p_rows
+	local l_reusableList: int64 = p_reusableList
+	jm_clear_0(l_reusableList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPositionFactory: int64 = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_lastColumn: int64 = ji((jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columns))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_lastRow: int64 = ji((jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rows))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (((l_columns > 1) and (l_lastColumn > jm_getColumns_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)))) or ((l_rows > 1) and (l_lastRow > jm_getRows_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))))) then
+		return l_reusableList
+	end
+	do
+		local l_rowIndex: int64 = 0
+		local jfirst_N69417: boolean = true
+		while true do
+			if (not jfirst_N69417) then
+				l_rowIndex = ji((l_rowIndex + 1))
+			end
+			jfirst_N69417 = false
+			if (not (l_rowIndex < l_rows)) then
+				break
+			end
+			do
+				local l_columnIndex: int64 = 0
+				local jfirst_N69425: boolean = true
+				while true do
+					if (not jfirst_N69425) then
+						l_columnIndex = ji((l_columnIndex + 1))
+					end
+					jfirst_N69425 = false
+					if (not (l_columnIndex < l_columns)) then
+						break
+					end
+					local l_geographicMapCellPosition: int64 = (do local jv_t0: int64 = l_geographicMapCellPositionFactory local jv_t1: int64 = ji((jm_getColumn_0(l_topRightGeographicMapCellPosition) + l_columnIndex)) local jv_t2: int64 = ji((jm_getRow_0(l_topRightGeographicMapCellPosition) + l_rowIndex)) in jm_getAt_2__hII(jv_t0, jv_t1, jv_t2) end)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_add_1__hO(l_reusableList, l_geographicMapCellPosition)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_reusableList
+end
+function CellPositionsUtil__m_getAllSurrounding_3__pOOO(this: int64, p_geographicMapInterface: int64, p_occupyList: int64, p_reusableList: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_occupyList: int64 = p_occupyList
+	local l_reusableList: int64 = p_reusableList
+	jm_clear_0(l_reusableList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jm_size_0(l_occupyList) - 1))
+		local jfirst_N69957: boolean = true
+		while true do
+			if (not jfirst_N69957) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N69957 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			local l_layerGeographicMapCellPosition: int64 = jm_get_1__hI(l_occupyList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_surroundingGeographicMapCellPositionList: int64 = jm_getAllSurroundingAt_3__hOOO(this, l_geographicMapInterface, l_layerGeographicMapCellPosition, CellPositionsUtil__uget_reusableSingleThreadedSurroundingList(this))
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index2: int64 = ji((jm_size_0(l_surroundingGeographicMapCellPositionList) - 1))
+				local jfirst_N70113: boolean = true
+				while true do
+					if (not jfirst_N70113) then
+						l_index2 = ji((l_index2 - 1))
+					end
+					jfirst_N70113 = false
+					if (not (l_index2 >= 0)) then
+						break
+					end
+					local l_geographicMapCellPosition: int64 = jm_get_1__hI(l_surroundingGeographicMapCellPositionList, l_index2)
+					if (jexc ~= 0) then
+						break
+					end
+					if (jt(jnot(jm_contains_1__hO(l_reusableList, l_geographicMapCellPosition))) and jt(jnot(jm_contains_1__hO(l_occupyList, l_geographicMapCellPosition)))) then
+						jm_add_1__hO(l_reusableList, l_geographicMapCellPosition)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_reusableList
+end
+function CellPositionsUtil__m_getAllSurroundingAt_3__pOOO(this: int64, p_geographicMapInterface: int64, p_layerGeographicMapCellPosition: int64, p_reusableSurroundingList: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_layerGeographicMapCellPosition: int64 = p_layerGeographicMapCellPosition
+	local l_reusableSurroundingList: int64 = p_reusableSurroundingList
+	jm_clear_0(l_reusableSurroundingList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPositionFactory: int64 = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_tiledLayer: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_row: int64 = 0
+	local l_column: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N70967: boolean = true
+		while true do
+			if (not jfirst_N70967) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70967 = false
+			if (not (l_index < 8)) then
+				break
+			end
+			l_column = ji((do local jl_t0: int64 = jm_getColumn_0(l_layerGeographicMapCellPosition) in (jl_t0 + jr_aget(jr_aget(CellPositionsUtil__uget_surroundArray(this), l_index), 0)) end))
+			if (jexc ~= 0) then
+				break
+			end
+			l_row = ji((do local jl_t1: int64 = jm_getRow_0(l_layerGeographicMapCellPosition) in (jl_t1 + jr_aget(jr_aget(CellPositionsUtil__uget_surroundArray(this), l_index), 1)) end))
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isOnTileLayer_2__hII(l_tiledLayer, l_column, l_row)) then
+				local l_geographicMapCellPosition: int64 = jm_getAt_2__hII(l_geographicMapCellPositionFactory, l_column, l_row)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hO(l_reusableSurroundingList, l_geographicMapCellPosition)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_reusableSurroundingList
+end
+

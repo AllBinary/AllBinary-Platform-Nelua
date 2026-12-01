@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass StoreAppClientInformation extends AbeClientInformation implements LongArrayIdentifierInterface
+-- jfield StoreAppClientInformation longArrayIdentifier
+global StoreAppClientInformation__sinit: int64 = 0
+function StoreAppClientInformation__clinit(): int64
+	if (StoreAppClientInformation__sinit ~= 0) then
+		return 0
+	end
+	StoreAppClientInformation__sinit = 1
+	AbeClientInformation__clinit()
+	return 0
+end
+function StoreAppClientInformation__initFields(this: int64): int64
+	return 0
+end
+function StoreAppClientInformation__init_5(this: int64, p_name: int64, p_version: int64, p_specialName: int64, p_shortName: int64, p_longArrayIdentifier: int64): int64
+	local l_name: int64 = p_name
+	local l_version: int64 = p_version
+	local l_specialName: int64 = p_specialName
+	local l_shortName: int64 = p_shortName
+	local l_longArrayIdentifier: int64 = p_longArrayIdentifier
+	AbeClientInformation__init_4(this, l_name, l_version, l_specialName, l_shortName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreAppClientInformation__initFields(this)
+	StoreAppClientInformation__uset_longArrayIdentifier(this, l_longArrayIdentifier)
+	return 0
+end
+function StoreAppClientInformation__new_5(p_name: int64, p_version: int64, p_specialName: int64, p_shortName: int64, p_longArrayIdentifier: int64): int64
+	StoreAppClientInformation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreAppClientInformation local jv_t1: int64 = jsize_StoreAppClientInformation in jnew(jv_t0, jv_t1) end)
+	StoreAppClientInformation__init_5(this, p_name, p_version, p_specialName, p_shortName, p_longArrayIdentifier)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreAppClientInformation__m_getLongArrayIdentifier_0(this: int64): int64
+	return StoreAppClientInformation__uget_longArrayIdentifier(this)
+end
+

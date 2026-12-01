@@ -1,0 +1,85 @@
+-- jpackage org.allbinary.game.rts.technology
+-- jclass ReloadTechnology extends Object implements RTSInterface
+-- jfield ReloadTechnology level maxLevel
+global ReloadTechnology__sinit: int64 = 0
+function ReloadTechnology__clinit(): int64
+	if (ReloadTechnology__sinit ~= 0) then
+		return 0
+	end
+	ReloadTechnology__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ReloadTechnology__initFields(this: int64): int64
+	return 0
+end
+function ReloadTechnology__init_1(this: int64, p_maxLevel: int64): int64
+	local l_maxLevel: int64 = p_maxLevel
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ReloadTechnology__initFields(this)
+	ReloadTechnology__uset_maxLevel(this, l_maxLevel)
+	return 0
+end
+function ReloadTechnology__new_1(p_maxLevel: int64): int64
+	ReloadTechnology__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ReloadTechnology local jv_t1: int64 = jsize_ReloadTechnology in jnew(jv_t0, jv_t1) end)
+	ReloadTechnology__init_1(this, p_maxLevel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ReloadTechnology__m_isCompleted_0(this: int64): int64
+	return 0
+end
+function ReloadTechnology__m_getPercentComplete_0(this: int64): int64
+	return 0
+end
+function ReloadTechnology__m_getLevel_0(this: int64): int64
+	return ReloadTechnology__uget_level(this)
+end
+function ReloadTechnology__m_getMaxLevel_0(this: int64): int64
+	return ReloadTechnology__uget_maxLevel(this)
+end
+function ReloadTechnology__m_getCost_0(this: int64): int64
+	return 0
+end
+function ReloadTechnology__m_downgrade_0(this: int64): int64
+	return 0
+end
+function ReloadTechnology__m_getDowngradeCost_0(this: int64): int64
+	return 0
+end
+function ReloadTechnology__m_isDowngradeable_0(this: int64): int64
+	return 0
+end
+function ReloadTechnology__m_getUpgradeCost_0(this: int64): int64
+	return ji(((ji((do local jl_t0: int64 = jm_getLevel_0(this) in (jl_t0 * jm_getLevel_0(this)) end))) * 1000))
+end
+function ReloadTechnology__m_isUpgradeable_0(this: int64): int64
+	if (do local jl_t0: int64 = jm_getLevel_0(this) in (jl_t0 < jm_getMaxLevel_0(this)) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function ReloadTechnology__m_upgrade_0(this: int64): int64
+	ReloadTechnology__uset_level(this, ji((ReloadTechnology__uget_level(this) + 1)))
+	local l_unitTechnologySingletonFactory: int64 = UnitTechnologySingletonFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setReload_1__hI(l_unitTechnologySingletonFactory, ji((do local jl_t0: int64 = jm_getReload_0(l_unitTechnologySingletonFactory) in (jl_t0 + (ji((jm_getLevel_0(this) * 10)))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ReloadTechnology__m_isSelfUpgradeable_0(this: int64): int64
+	return 0
+end
+

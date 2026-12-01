@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonStartResource extends TouchButtonResource
+global TouchButtonStartResource__sinit: int64 = 0
+global TouchButtonStartResource__sv_instance: int64 = 0
+function TouchButtonStartResource__sget_instance(): int64
+	TouchButtonStartResource__clinit()
+	return TouchButtonStartResource__sv_instance
+end
+function TouchButtonStartResource__sset_instance(v: int64): int64
+	TouchButtonStartResource__clinit()
+	TouchButtonStartResource__sv_instance = v
+	return v
+end
+function TouchButtonStartResource__clinit(): int64
+	if (TouchButtonStartResource__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonStartResource__sinit = 1
+	TouchButtonResource__clinit()
+	TouchButtonStartResource__sv_instance = TouchButtonStartResource__new_0()
+	return 0
+end
+function TouchButtonStartResource__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonStartResource__s_getInstance_0(): int64
+	TouchButtonStartResource__clinit()
+	return TouchButtonStartResource__sget_instance()
+end
+function TouchButtonStartResource__init_0(this: int64): int64
+	TouchButtonResource__init_2(this, jr_str("/touch_button_start_64_by_64.png"), jr_str("/touch_button_start_hint_64_by_64.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonStartResource__initFields(this)
+	return 0
+end
+function TouchButtonStartResource__new_0(): int64
+	TouchButtonStartResource__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonStartResource local jv_t1: int64 = jsize_TouchButtonStartResource in jnew(jv_t0, jv_t1) end)
+	TouchButtonStartResource__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

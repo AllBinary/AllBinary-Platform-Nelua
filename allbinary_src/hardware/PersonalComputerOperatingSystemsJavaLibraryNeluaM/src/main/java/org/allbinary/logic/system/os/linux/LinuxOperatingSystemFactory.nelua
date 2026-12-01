@@ -1,0 +1,103 @@
+-- jpackage org.allbinary.logic.system.os.linux
+-- jclass LinuxOperatingSystemFactory extends Object
+-- jfield LinuxOperatingSystemFactory logUtil
+global LinuxOperatingSystemFactory__sinit: int64 = 0
+global LinuxOperatingSystemFactory__sv_instance: int64 = 0
+function LinuxOperatingSystemFactory__sget_instance(): int64
+	LinuxOperatingSystemFactory__clinit()
+	return LinuxOperatingSystemFactory__sv_instance
+end
+function LinuxOperatingSystemFactory__sset_instance(v: int64): int64
+	LinuxOperatingSystemFactory__clinit()
+	LinuxOperatingSystemFactory__sv_instance = v
+	return v
+end
+function LinuxOperatingSystemFactory__clinit(): int64
+	if (LinuxOperatingSystemFactory__sinit ~= 0) then
+		return 0
+	end
+	LinuxOperatingSystemFactory__sinit = 1
+	Object__clinit()
+	LinuxOperatingSystemFactory__sv_instance = LinuxOperatingSystemFactory__new_0()
+	return 0
+end
+function LinuxOperatingSystemFactory__initFields(this: int64): int64
+	LinuxOperatingSystemFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LinuxOperatingSystemFactory__s_getInstance_0(): int64
+	LinuxOperatingSystemFactory__clinit()
+	return LinuxOperatingSystemFactory__sget_instance()
+end
+function LinuxOperatingSystemFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxOperatingSystemFactory__initFields(this)
+	return 0
+end
+function LinuxOperatingSystemFactory__new_0(): int64
+	LinuxOperatingSystemFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LinuxOperatingSystemFactory local jv_t1: int64 = jsize_LinuxOperatingSystemFactory in jnew(jv_t0, jv_t1) end)
+	LinuxOperatingSystemFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0(this: int64): int64
+	while true do
+		local l_operatingSystems: int64 = OperatingSystems__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_osName: int64 = jm_getName_0(SystemProperties__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_operatingSystemInterface: int64 = 0
+		if (jm_compareTo_1__hS(l_osName, jgetf_LINUX(l_operatingSystems)) == 0) then
+			l_operatingSystemInterface = LinuxOS__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			if jt(jm_isUnknownSpecificOSAllowed_0(l_operatingSystems)) then
+				l_operatingSystemInterface = LinuxOS__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_concat(jr_str("Specific Linux OS Not Supported: "), l_osName)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return l_operatingSystemInterface
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = LinuxOperatingSystemFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return NoOperatingSystem__sget_NO_OPERATING_SYSTEM()
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

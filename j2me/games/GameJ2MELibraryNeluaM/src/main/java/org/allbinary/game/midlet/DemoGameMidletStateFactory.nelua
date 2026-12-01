@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.game.midlet
+-- jclass DemoGameMidletStateFactory extends Object
+-- jfield DemoGameMidletStateFactory NONE START_DEMO START_GAME START_INPUT_MAPPING
+global DemoGameMidletStateFactory__sinit: int64 = 0
+global DemoGameMidletStateFactory__sv_STATE: int64 = 0
+function DemoGameMidletStateFactory__sget_STATE(): int64
+	DemoGameMidletStateFactory__clinit()
+	return DemoGameMidletStateFactory__sv_STATE
+end
+function DemoGameMidletStateFactory__sset_STATE(v: int64): int64
+	DemoGameMidletStateFactory__clinit()
+	DemoGameMidletStateFactory__sv_STATE = v
+	return v
+end
+function DemoGameMidletStateFactory__clinit(): int64
+	if (DemoGameMidletStateFactory__sinit ~= 0) then
+		return 0
+	end
+	DemoGameMidletStateFactory__sinit = 1
+	Object__clinit()
+	DemoGameMidletStateFactory__sv_STATE = DemoGameMidletStateFactory__new_0()
+	return 0
+end
+function DemoGameMidletStateFactory__initFields(this: int64): int64
+	DemoGameMidletStateFactory__uset_NONE(this, DemoGameMidletState__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DemoGameMidletStateFactory__uset_START_DEMO(this, DemoGameMidletState__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DemoGameMidletStateFactory__uset_START_GAME(this, DemoGameMidletState__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DemoGameMidletStateFactory__uset_START_INPUT_MAPPING(this, DemoGameMidletState__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DemoGameMidletStateFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DemoGameMidletStateFactory__initFields(this)
+	return 0
+end
+function DemoGameMidletStateFactory__new_0(): int64
+	DemoGameMidletStateFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DemoGameMidletStateFactory local jv_t1: int64 = jsize_DemoGameMidletStateFactory in jnew(jv_t0, jv_t1) end)
+	DemoGameMidletStateFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DemoGameMidletStateFactory__s_getInstance_0(): int64
+	DemoGameMidletStateFactory__clinit()
+	return DemoGameMidletStateFactory__sget_STATE()
+end
+

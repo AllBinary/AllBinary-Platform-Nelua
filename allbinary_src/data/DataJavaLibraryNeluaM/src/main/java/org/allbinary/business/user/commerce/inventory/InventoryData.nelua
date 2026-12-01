@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.business.user.commerce.inventory
+-- jclass InventoryData extends Object
+global InventoryData__sinit: int64 = 0
+global InventoryData__sv_INVENTORY: int64 = 0
+function InventoryData__sget_INVENTORY(): int64
+	InventoryData__clinit()
+	return InventoryData__sv_INVENTORY
+end
+function InventoryData__sset_INVENTORY(v: int64): int64
+	InventoryData__clinit()
+	InventoryData__sv_INVENTORY = v
+	return v
+end
+function InventoryData__clinit(): int64
+	if (InventoryData__sinit ~= 0) then
+		return 0
+	end
+	InventoryData__sinit = 1
+	Object__clinit()
+	InventoryData__sv_INVENTORY = jr_str("INVENTORY")
+	return 0
+end
+function InventoryData__initFields(this: int64): int64
+	return 0
+end
+function InventoryData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InventoryData__initFields(this)
+end
+function InventoryData__new_0(): int64
+	InventoryData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryData local jv_t1: int64 = jsize_InventoryData in jnew(jv_t0, jv_t1) end)
+	InventoryData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

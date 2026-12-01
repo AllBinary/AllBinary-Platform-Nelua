@@ -1,0 +1,235 @@
+-- jpackage org.allbinary.game.input
+-- jclass PreGameSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface PlayerGameInputCompositeInterface
+-- jfield PreGameSelectionGameInputProcessor logUtil gameCanvas preGameSelectorPaintable inputTimeHelper nextGameState playerGameInput lockedIndex abRunnable
+global PreGameSelectionGameInputProcessor__sinit: int64 = 0
+function PreGameSelectionGameInputProcessor__clinit(): int64
+	if (PreGameSelectionGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	PreGameSelectionGameInputProcessor__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function PreGameSelectionGameInputProcessor__initFields(this: int64): int64
+	PreGameSelectionGameInputProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectionGameInputProcessor__uset_inputTimeHelper(this, TimeDelayHelper__new_1(650))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectionGameInputProcessor__uset_abRunnable(this, PreGameSelectionRunnable__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PreGameSelectionGameInputProcessor__init_4(this: int64, p_gameCanvas: int64, p_preGameSelectorPaintable: int64, p_nextGameState: int64, p_lockedIndex: int64): int64
+	local l_gameCanvas: int64 = p_gameCanvas
+	local l_preGameSelectorPaintable: int64 = p_preGameSelectorPaintable
+	local l_nextGameState: int64 = p_nextGameState
+	local l_lockedIndex: int64 = p_lockedIndex
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectionGameInputProcessor__initFields(this)
+	PreGameSelectionGameInputProcessor__uset_gameCanvas(this, l_gameCanvas)
+	PreGameSelectionGameInputProcessor__uset_preGameSelectorPaintable(this, l_preGameSelectorPaintable)
+	PreGameSelectionGameInputProcessor__uset_nextGameState(this, l_nextGameState)
+	PreGameSelectionGameInputProcessor__uset_playerGameInput(this, GameInputProcessorComposite__new_2(jr_str("Pre Game Selection"), this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectionGameInputProcessor__uset_lockedIndex(this, l_lockedIndex)
+	return 0
+end
+function PreGameSelectionGameInputProcessor__new_4(p_gameCanvas: int64, p_preGameSelectorPaintable: int64, p_nextGameState: int64, p_lockedIndex: int64): int64
+	PreGameSelectionGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreGameSelectionGameInputProcessor local jv_t1: int64 = jsize_PreGameSelectionGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	PreGameSelectionGameInputProcessor__init_4(this, p_gameCanvas, p_preGameSelectorPaintable, p_nextGameState, p_lockedIndex)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreGameSelectionGameInputProcessor__m_process_0(this: int64): int64
+	jm_update_0(jm_getPlayerGameInput_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PreGameSelectionGameInputProcessor__m_onInput_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N85179: boolean = true
+		while true do
+			if (not jfirst_N85179) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N85179 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_anyType: int64 = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_key: int64 = GameKeyEventUtil__s_getKey_1__hO(l_anyType)
+			if (jexc ~= 0) then
+				break
+			end
+			if ((((l_key == Canvas__sget_LEFT()) or (l_key == Canvas__sget_RIGHT())) or (l_key == Canvas__sget_UP())) or (l_key == Canvas__sget_DOWN())) then
+				if jt(jm_isTimeTNT_0(PreGameSelectionGameInputProcessor__uget_inputTimeHelper(this))) then
+					do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+					if (jexc ~= 0) then
+						break
+					end
+					jm_processInputKey_1__hI(jm_getPreGameSelectionForm_0(jm_getPreGameSelectorPaintable_0(this)), l_key)
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				end
+			elseif (l_key == Canvas__sget_KEY_NUM0()) then
+				local l_selectedIndex: int64 = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(PreGameSelectionGameInputProcessor__uget_preGameSelectorPaintable(this)))
+				if (jexc ~= 0) then
+					break
+				end
+				if ((l_selectedIndex < PreGameSelectionGameInputProcessor__uget_lockedIndex(this)) or jt(jnot(jm_isLocked_0(LockedUtil__s_getInstance_0())))) then
+					if jt(jnot(jm_isRunning_0(PreGameSelectionGameInputProcessor__uget_abRunnable(this)))) then
+						jm_setRunning_1__hZ(PreGameSelectionGameInputProcessor__uget_abRunnable(this), 1)
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t2: int64 = ThreadObjectUtil__s_getInstance_0() local jv_t3: int64 = PreGameSelectionGameInputProcessor__uget_abRunnable(this) jm_processThread_1__hO(jv_t2, jv_t3) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					break
+				else
+					jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0())
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PreGameSelectionGameInputProcessor__m_getPreGameSelectorPaintable_0(this: int64): int64
+	return PreGameSelectionGameInputProcessor__uget_preGameSelectorPaintable(this)
+end
+function PreGameSelectionGameInputProcessor__m_processInput_1__pO(this: int64, p_layerManager: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	return 0
+end
+function PreGameSelectionGameInputProcessor__m_initInputProcessors_0(this: int64): int64
+	return 0
+end
+function PreGameSelectionGameInputProcessor__m_getName_0(this: int64): int64
+	return jm_toString_0(this)
+end
+function PreGameSelectionGameInputProcessor__m_getPlayerGameInput_0(this: int64): int64
+	return PreGameSelectionGameInputProcessor__uget_playerGameInput(this)
+end
+-- jclass PreGameSelectionRunnable extends Processor
+-- jfield PreGameSelectionRunnable jouter inputProcessor
+-- jouter PreGameSelectionRunnable PreGameSelectionGameInputProcessor
+global PreGameSelectionRunnable__sinit: int64 = 0
+function PreGameSelectionRunnable__clinit(): int64
+	if (PreGameSelectionRunnable__sinit ~= 0) then
+		return 0
+	end
+	PreGameSelectionRunnable__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function PreGameSelectionRunnable__initFields(this: int64): int64
+	return 0
+end
+function PreGameSelectionGameInputProcessor__init_1(this: int64, p_inputProcessor: int64): int64
+	local l_inputProcessor: int64 = p_inputProcessor
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameSelectionGameInputProcessor__initFields(this)
+	PreGameSelectionGameInputProcessor__uset_inputProcessor(this, l_inputProcessor)
+	return 0
+end
+function PreGameSelectionGameInputProcessor__new_1(p_inputProcessor: int64): int64
+	PreGameSelectionGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreGameSelectionGameInputProcessor local jv_t1: int64 = jsize_PreGameSelectionGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	PreGameSelectionGameInputProcessor__init_1(this, p_inputProcessor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreGameSelectionGameInputProcessor__m_run_0(this: int64): int64
+	while true do
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = jgetf_gameCanvas(PreGameSelectionGameInputProcessor__uget_inputProcessor(this)) local jv_t3: int64 = jgetf_nextGameState(PreGameSelectionGameInputProcessor__uget_inputProcessor(this)) jm_setGameState_1__hU(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = GameKeyEventHandler__s_getInstance_0() local jv_t5: int64 = jm_getPlayerGameInput_0(PreGameSelectionGameInputProcessor__uget_inputProcessor(this)) jm_removeListener_1__hU(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_setRunning_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_logUtil: int64 = LogUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = l_logUtil local jv_t7: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(l_commonStrings) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

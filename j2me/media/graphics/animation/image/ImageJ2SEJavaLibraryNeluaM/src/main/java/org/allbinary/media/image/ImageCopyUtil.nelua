@@ -1,0 +1,122 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageCopyUtil extends Object
+-- jfield ImageCopyUtil logUtil imageUtil imageCreationUtil anchor
+global ImageCopyUtil__sinit: int64 = 0
+global ImageCopyUtil__sv_instance: int64 = 0
+function ImageCopyUtil__sget_instance(): int64
+	ImageCopyUtil__clinit()
+	return ImageCopyUtil__sv_instance
+end
+function ImageCopyUtil__sset_instance(v: int64): int64
+	ImageCopyUtil__clinit()
+	ImageCopyUtil__sv_instance = v
+	return v
+end
+function ImageCopyUtil__clinit(): int64
+	if (ImageCopyUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__sinit = 1
+	Object__clinit()
+	ImageCopyUtil__sv_instance = ImageCopyUtil__new_0()
+	return 0
+end
+function ImageCopyUtil__initFields(this: int64): int64
+	ImageCopyUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_imageUtil(this, ImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_imageCreationUtil(this, ImageCreationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCopyUtil__s_getInstance_0(): int64
+	ImageCopyUtil__clinit()
+	return ImageCopyUtil__sget_instance()
+end
+function ImageCopyUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCopyUtil__initFields(this)
+	return 0
+end
+function ImageCopyUtil__new_0(): int64
+	ImageCopyUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageCopyUtil local jv_t1: int64 = jsize_ImageCopyUtil in jnew(jv_t0, jv_t1) end)
+	ImageCopyUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageCopyUtil__m_createImageForRotation_1__pO(this: int64, p_originalImage: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	return jm_createImage_1__hO(this, l_originalImage)
+end
+function ImageCopyUtil__m_createImage_1__pO(this: int64, p_originalImage: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_image: int64 = (do local jv_t0: int64 = ImageCopyUtil__uget_imageCreationUtil(this) local jv_t1: int64 = jm_getWidth_0(l_originalImage) local jv_t2: int64 = jm_getHeight_0(l_originalImage) in jm_createImageWH_2__hII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isMutable_0(l_image)) then
+		do local jv_t3: int64 = jm_getGraphics_0(l_image) local jv_t4: int64 = l_originalImage local jv_t5: int64 = ImageCopyUtil__uget_anchor(this) jm_drawImage_4__hOIII(jv_t3, jv_t4, 0, 0, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image
+	else
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageCopyUtil__m_createImageScale_3__pODZ(this: int64, p_originalImage: int64, p_canvasScale: int64, p_resize: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_canvasScale: int64 = p_canvasScale
+	local l_resize: int64 = p_resize
+	local l_newWidth: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_canvasScale))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newHeight: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_canvasScale))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_resize) then
+		if (l_newWidth < l_newHeight) then
+			l_newWidth = l_newHeight
+		end
+		if (l_newHeight < l_newWidth) then
+			l_newHeight = l_newWidth
+		end
+	end
+	local l_originalBufferedImage: int64 = jm_getBufferedImage_1__hO(ImageCopyUtil__uget_imageUtil(this), l_originalImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImage: int64 = jm_createBufferedImageWithLargerCanvas_3__hOII(ImageCopyUtil__uget_imageUtil(this), l_originalBufferedImage, l_newWidth, l_newHeight)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_image: int64 = J2SEImmutableImage__new_1(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_image
+end
+

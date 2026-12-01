@@ -1,0 +1,94 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass ScrollOverXImmediateYStopAI extends BasicAI
+global ScrollOverXImmediateYStopAI__sinit: int64 = 0
+function ScrollOverXImmediateYStopAI__clinit(): int64
+	if (ScrollOverXImmediateYStopAI__sinit ~= 0) then
+		return 0
+	end
+	ScrollOverXImmediateYStopAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function ScrollOverXImmediateYStopAI__initFields(this: int64): int64
+	return 0
+end
+function ScrollOverXImmediateYStopAI__init_2(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollOverXImmediateYStopAI__initFields(this)
+	return 0
+end
+function ScrollOverXImmediateYStopAI__new_2(p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	ScrollOverXImmediateYStopAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScrollOverXImmediateYStopAI local jv_t1: int64 = jsize_ScrollOverXImmediateYStopAI in jnew(jv_t0, jv_t1) end)
+	ScrollOverXImmediateYStopAI__init_2(this, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScrollOverXImmediateYStopAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_ownerLayerInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_x: int64 = jm_getXP_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = jm_getYP_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_x2: int64 = jm_getX2_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y2: int64 = jm_getY2_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_width: int64 = jm_getWidth_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_height: int64 = jm_getHeight_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_x2 > jm_getLastWidth_0(l_displayInfo)) then
+		jm_setPosition_3__hIII(l_ownerLayerInterface, 0, l_y, jm_getZP_0(l_ownerLayerInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (l_y2 > jm_getLastHeight_0(l_displayInfo)) then
+		do local jv_t0: int64 = l_ownerLayerInterface local jv_t1: int64 = l_x local jv_t2: int64 = ji((jm_getLastHeight_0(l_displayInfo) - l_height)) local jv_t3: int64 = jm_getZP_0(l_ownerLayerInterface) jm_setPosition_3__hIII(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (l_x < 0) then
+		do local jv_t4: int64 = l_ownerLayerInterface local jv_t5: int64 = ji((jm_getLastWidth_0(l_displayInfo) - l_width)) local jv_t6: int64 = l_y local jv_t7: int64 = jm_getZP_0(l_ownerLayerInterface) jm_setPosition_3__hIII(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (l_y < 0) then
+		jm_setPosition_3__hIII(l_ownerLayerInterface, l_x, 0, jm_getZP_0(l_ownerLayerInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

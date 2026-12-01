@@ -1,0 +1,91 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellType extends Object
+-- jfield GeographicMapCellType logUtil type
+global GeographicMapCellType__sinit: int64 = 0
+global GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY: int64 = 0
+function GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(): int64
+	GeographicMapCellType__clinit()
+	return GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY
+end
+function GeographicMapCellType__sset_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(v: int64): int64
+	GeographicMapCellType__clinit()
+	GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = v
+	return v
+end
+global GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE: int64 = 0
+function GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE(): int64
+	GeographicMapCellType__clinit()
+	return GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE
+end
+function GeographicMapCellType__sset_NULL_GEOGRAPHIC_MAP_CELL_TYPE(v: int64): int64
+	GeographicMapCellType__clinit()
+	GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = v
+	return v
+end
+function GeographicMapCellType__clinit(): int64
+	if (GeographicMapCellType__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellType__sinit = 1
+	Object__clinit()
+	GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY = jr_newArray(0)
+	GeographicMapCellType__sv_NULL_GEOGRAPHIC_MAP_CELL_TYPE = GeographicMapCellType__new_2(Integer__sget_MIN_VALUE(), 0)
+	return 0
+end
+function GeographicMapCellType__initFields(this: int64): int64
+	GeographicMapCellType__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellType__init_2(this: int64, p_type: int64, p_reset: int64): int64
+	local l_type: int64 = p_type
+	local l_reset: int64 = p_reset
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellType__initFields(this)
+	GeographicMapCellType__uset_type(this, l_type)
+	if (l_type ~= Integer__sget_MIN_VALUE()) then
+		local l_geographicMapCellTypeFactory: int64 = GeographicMapCellTypeFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_geographicMapCellTypeArray: int64 = jm_getGeographicMapCellTypeArray_0(l_geographicMapCellTypeFactory)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if ((jr_aget(l_geographicMapCellTypeArray, l_type) == 0) or (l_reset == 1)) then
+			jr_aset(l_geographicMapCellTypeArray, l_type, this)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			if (l_reset ~= (-1)) then
+				jthrow(RuntimeException__new_0())
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+function GeographicMapCellType__new_2(p_type: int64, p_reset: int64): int64
+	GeographicMapCellType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellType local jv_t1: int64 = jsize_GeographicMapCellType in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellType__init_2(this, p_type, p_reset)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellType__m_getType_0(this: int64): int64
+	return GeographicMapCellType__uget_type(this)
+end
+function GeographicMapCellType__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t0: int64 = SmallIntegerSingletonFactory__s_getInstance_0() local jv_t1: int64 = GeographicMapCellType__uget_type(this) in jm_getAt_1__hI(jv_t0, jv_t1) end))
+end
+

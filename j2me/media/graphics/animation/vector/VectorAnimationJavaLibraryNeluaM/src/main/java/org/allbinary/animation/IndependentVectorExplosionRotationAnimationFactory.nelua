@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.animation
+-- jclass IndependentVectorExplosionRotationAnimationFactory extends Object implements ProceduralAnimationInterfaceFactoryInterface
+-- jfield IndependentVectorExplosionRotationAnimationFactory framePoints vectorInfo basicColor vectorAnimationFactoryInterface vectorExplosionGenerator
+global IndependentVectorExplosionRotationAnimationFactory__sinit: int64 = 0
+function IndependentVectorExplosionRotationAnimationFactory__clinit(): int64
+	if (IndependentVectorExplosionRotationAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	IndependentVectorExplosionRotationAnimationFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function IndependentVectorExplosionRotationAnimationFactory__initFields(this: int64): int64
+	IndependentVectorExplosionRotationAnimationFactory__uset_framePoints(this, jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	IndependentVectorExplosionRotationAnimationFactory__uset_vectorExplosionGenerator(this, VectorExplosionGenerator__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function IndependentVectorExplosionRotationAnimationFactory__init_3(this: int64, p_vectorInfo: int64, p_basicColor: int64, p_vectorAnimationFactoryInterface: int64): int64
+	local l_vectorInfo: int64 = p_vectorInfo
+	local l_basicColor: int64 = p_basicColor
+	local l_vectorAnimationFactoryInterface: int64 = p_vectorAnimationFactoryInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	IndependentVectorExplosionRotationAnimationFactory__initFields(this)
+	IndependentVectorExplosionRotationAnimationFactory__uset_vectorInfo(this, l_vectorInfo)
+	IndependentVectorExplosionRotationAnimationFactory__uset_basicColor(this, l_basicColor)
+	IndependentVectorExplosionRotationAnimationFactory__uset_vectorAnimationFactoryInterface(this, l_vectorAnimationFactoryInterface)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function IndependentVectorExplosionRotationAnimationFactory__new_3(p_vectorInfo: int64, p_basicColor: int64, p_vectorAnimationFactoryInterface: int64): int64
+	IndependentVectorExplosionRotationAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_IndependentVectorExplosionRotationAnimationFactory local jv_t1: int64 = jsize_IndependentVectorExplosionRotationAnimationFactory in jnew(jv_t0, jv_t1) end)
+	IndependentVectorExplosionRotationAnimationFactory__init_3(this, p_vectorInfo, p_basicColor, p_vectorAnimationFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function IndependentVectorExplosionRotationAnimationFactory__m_init_0(this: int64): int64
+	IndependentVectorExplosionRotationAnimationFactory__uset_framePoints(this, (do local jv_t0: int64 = VectorRotationGenerator__s_getInstance_0() local jv_t1: int64 = IndependentVectorExplosionRotationAnimationFactory__uget_vectorInfo(this) in jm_getInstance_1__hO(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function IndependentVectorExplosionRotationAnimationFactory__m_getInstanceAnimation_1__pO(this: int64, p_animationInterface: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	local l_frame: int64 = 0
+	if (l_animationInterface ~= 0) then
+		local l_rotationAnimationInterface: int64 = l_animationInterface
+		l_frame = jm_getFrame_0(l_rotationAnimationInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_points: int64 = (do local jv_t0: int64 = IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator(this) local jv_t1: int64 = jr_aget(IndependentVectorExplosionRotationAnimationFactory__uget_framePoints(this), l_frame) local jv_t2: int64 = jgetf_ROTATION(IndependentVectorExplosionRotationAnimationFactory__uget_vectorExplosionGenerator(this)) in jm_getInstance_3__hAIU(jv_t0, jv_t1, 6, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t3: int64 = IndependentVectorExplosionRotationAnimationFactory__uget_vectorAnimationFactoryInterface(this) local jv_t4: int64 = l_points local jv_t5: int64 = IndependentVectorExplosionRotationAnimationFactory__uget_basicColor(this) in jm_getInstance_2__hAO(jv_t3, jv_t4, jv_t5) end)
+end
+

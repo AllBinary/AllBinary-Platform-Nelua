@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.input.gyro
+-- jclass AccelerometerSensorUpdateProcessor extends Processor
+global AccelerometerSensorUpdateProcessor__sinit: int64 = 0
+function AccelerometerSensorUpdateProcessor__clinit(): int64
+	if (AccelerometerSensorUpdateProcessor__sinit ~= 0) then
+		return 0
+	end
+	AccelerometerSensorUpdateProcessor__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function AccelerometerSensorUpdateProcessor__initFields(this: int64): int64
+	return 0
+end
+function AccelerometerSensorUpdateProcessor__init_0(this: int64): int64
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AccelerometerSensorUpdateProcessor__initFields(this)
+end
+function AccelerometerSensorUpdateProcessor__new_0(): int64
+	AccelerometerSensorUpdateProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AccelerometerSensorUpdateProcessor local jv_t1: int64 = jsize_AccelerometerSensorUpdateProcessor in jnew(jv_t0, jv_t1) end)
+	AccelerometerSensorUpdateProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AccelerometerSensorUpdateProcessor__m_process_0(this: int64): int64
+	local l_sensorFeatureFactory: int64 = SensorFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = Features__s_getInstance_0() local jv_t1: int64 = jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory) in jm_isFeature_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = AccelerometerSensorFactory__s_getInstance_0() local jv_t3: int64 = SingleKeyPressGameKeyFromMotionGestureEventListener__new_0() jm_setCompleteMotionGestureInputEventListener_1__hO(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt((do local jv_t4: int64 = Features__s_getInstance_0() local jv_t5: int64 = jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory) in jm_isFeature_1__hU(jv_t4, jv_t5) end)) then
+		do local jv_t6: int64 = AccelerometerSensorFactory__s_getInstance_0() local jv_t7: int64 = SingleKeyPressGameKeyFromMotionGestureEventListener__new_0() jm_setCompleteMotionGestureInputEventListener_1__hO(jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt((do local jv_t8: int64 = Features__s_getInstance_0() local jv_t9: int64 = jgetf_NO_ORIENTATION(l_sensorFeatureFactory) in jm_isFeature_1__hU(jv_t8, jv_t9) end)) then
+		do local jv_t10: int64 = AccelerometerSensorFactory__s_getInstance_0() local jv_t11: int64 = NoCompleteMotionGestureInputEventListener__s_getInstance_0() jm_setCompleteMotionGestureInputEventListener_1__hU(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("Sensor Feature Not Set")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

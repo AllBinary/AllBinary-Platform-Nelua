@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.gateway
+-- jclass PaymentGatewaysData extends Object
+global PaymentGatewaysData__sinit: int64 = 0
+global PaymentGatewaysData__sv_NAME: int64 = 0
+function PaymentGatewaysData__sget_NAME(): int64
+	PaymentGatewaysData__clinit()
+	return PaymentGatewaysData__sv_NAME
+end
+function PaymentGatewaysData__sset_NAME(v: int64): int64
+	PaymentGatewaysData__clinit()
+	PaymentGatewaysData__sv_NAME = v
+	return v
+end
+function PaymentGatewaysData__clinit(): int64
+	if (PaymentGatewaysData__sinit ~= 0) then
+		return 0
+	end
+	PaymentGatewaysData__sinit = 1
+	Object__clinit()
+	PaymentGatewaysData__sv_NAME = jr_str("PAYMENTGATEWAYS_NAME")
+	return 0
+end
+function PaymentGatewaysData__initFields(this: int64): int64
+	return 0
+end
+function PaymentGatewaysData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGatewaysData__initFields(this)
+	return 0
+end
+function PaymentGatewaysData__new_0(): int64
+	PaymentGatewaysData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentGatewaysData local jv_t1: int64 = jsize_PaymentGatewaysData in jnew(jv_t0, jv_t1) end)
+	PaymentGatewaysData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

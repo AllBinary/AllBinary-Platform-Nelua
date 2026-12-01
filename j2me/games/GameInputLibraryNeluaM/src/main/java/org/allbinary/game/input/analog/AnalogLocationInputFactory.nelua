@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.game.input.analog
+-- jclass AnalogLocationInputFactory extends Object
+-- jfield AnalogLocationInputFactory list
+global AnalogLocationInputFactory__sinit: int64 = 0
+global AnalogLocationInputFactory__sv_instance: int64 = 0
+function AnalogLocationInputFactory__sget_instance(): int64
+	AnalogLocationInputFactory__clinit()
+	return AnalogLocationInputFactory__sv_instance
+end
+function AnalogLocationInputFactory__sset_instance(v: int64): int64
+	AnalogLocationInputFactory__clinit()
+	AnalogLocationInputFactory__sv_instance = v
+	return v
+end
+function AnalogLocationInputFactory__clinit(): int64
+	if (AnalogLocationInputFactory__sinit ~= 0) then
+		return 0
+	end
+	AnalogLocationInputFactory__sinit = 1
+	Object__clinit()
+	AnalogLocationInputFactory__sv_instance = AnalogLocationInputFactory__new_0()
+	return 0
+end
+function AnalogLocationInputFactory__initFields(this: int64): int64
+	AnalogLocationInputFactory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AnalogLocationInputFactory__s_getInstance_0(): int64
+	AnalogLocationInputFactory__clinit()
+	return AnalogLocationInputFactory__sget_instance()
+end
+function AnalogLocationInputFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnalogLocationInputFactory__initFields(this)
+	return 0
+end
+function AnalogLocationInputFactory__new_0(): int64
+	AnalogLocationInputFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AnalogLocationInputFactory local jv_t1: int64 = jsize_AnalogLocationInputFactory in jnew(jv_t0, jv_t1) end)
+	AnalogLocationInputFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AnalogLocationInputFactory__m_addPlayer_1__pI(this: int64, p_playerInputId: int64): int64
+	local l_playerInputId: int64 = p_playerInputId
+	local l_analogLocationInput: int64 = AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT()
+	if (l_playerInputId < jm_size_0(AnalogLocationInputFactory__uget_list(this))) then
+		l_analogLocationInput = jm_get_1__hI(AnalogLocationInputFactory__uget_list(this), l_playerInputId)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (l_analogLocationInput == AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT()) then
+		l_analogLocationInput = AnalogLocationInput__new_1(l_playerInputId)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hO(AnalogLocationInputFactory__uget_list(this), l_analogLocationInput)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AnalogLocationInputFactory__m_getInstanceForPlayer_1__pI(this: int64, p_playerInputId: int64): int64
+	local l_playerInputId: int64 = p_playerInputId
+	return jm_get_1__hI(AnalogLocationInputFactory__uget_list(this), l_playerInputId)
+end
+function AnalogLocationInputFactory__m_getList_0(this: int64): int64
+	return AnalogLocationInputFactory__uget_list(this)
+end
+

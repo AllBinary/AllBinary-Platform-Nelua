@@ -1,0 +1,471 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass KeyboardActionScriptInput extends BasicProfileActionScriptInput implements KeyboardActionScriptInputInterface
+-- jfield KeyboardActionScriptInput logUtil keyArray keyboardActionScriptInputJPanel press release delayBetweenKeys
+global KeyboardActionScriptInput__sinit: int64 = 0
+global KeyboardActionScriptInput__sv_NAME: int64 = 0
+function KeyboardActionScriptInput__sget_NAME(): int64
+	KeyboardActionScriptInput__clinit()
+	return KeyboardActionScriptInput__sv_NAME
+end
+function KeyboardActionScriptInput__sset_NAME(v: int64): int64
+	KeyboardActionScriptInput__clinit()
+	KeyboardActionScriptInput__sv_NAME = v
+	return v
+end
+function KeyboardActionScriptInput__clinit(): int64
+	if (KeyboardActionScriptInput__sinit ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInput__sinit = 1
+	BasicProfileActionScriptInput__clinit()
+	KeyboardActionScriptInput__sv_NAME = jr_str("Keyboard")
+	return 0
+end
+function KeyboardActionScriptInput__initFields(this: int64): int64
+	KeyboardActionScriptInput__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [1]int64 = {KeySingletonFactory__s_getInstance_1__hU(AwtKeyEvent__sget_VK_0())} in jr_arrayOfN((@*[0]int64)(&ja_t0), 1) end) KeyboardActionScriptInput__uset_keyArray(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	BasicProfileActionScriptInput__init_2(this, KeyboardActionScriptInput__uget_NAME(this), l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInput__initFields(this)
+	do local jv_t0: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t1: int64 = jgetf_START(KeyboardActionScriptInput__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(KeyboardActionScriptInput__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_actionNode: int64 = (do local jv_t4: int64 = KeyboardActionScriptInputData__sget_NAME() local jv_t5: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_actionNode ~= 0) then
+		local l_nodeList: int64 = jm_getChildNodes_0(l_actionNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_vector: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N71479: boolean = true
+			while true do
+				if (not jfirst_N71479) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71479 = false
+				if (not (l_index < jm_getLength_0(l_nodeList))) then
+					break
+				end
+				local l_childNode: int64 = jm_item_1__hI(l_nodeList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t6: int64 = jm_getNodeName_0(l_childNode) local jv_t7: int64 = KeyboardActionScriptInputData__sget_KEY() in jm_startsWith_1__hS(jv_t6, jv_t7) end)) then
+					local l_keyString: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_add_1__hU(l_vector, Integer__s_valueOfString_1(l_keyString))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t8: int64 = jm_getNodeName_0(l_childNode) local jv_t9: int64 = KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS() in jm_compareTo_1__hS(jv_t8, jv_t9) end) == 0) then
+					local l_time: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_setDelayBetweenKeys_1__hI(this, jm_intValue_0(Integer__s_valueOfString_1(l_time)))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t10: int64 = jm_getNodeName_0(l_childNode) local jv_t11: int64 = KeyboardActionScriptInputData__sget_PRESS() in jm_compareTo_1__hS(jv_t10, jv_t11) end) == 0) then
+					local l_value: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_setPress_1__hU(this, Boolean__s_valueOf_1__hS(l_value))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t12: int64 = jm_getNodeName_0(l_childNode) local jv_t13: int64 = KeyboardActionScriptInputData__sget_RELEASE() in jm_compareTo_1__hS(jv_t12, jv_t13) end) == 0) then
+					local l_value_d1: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_setRelease_1__hU(this, Boolean__s_valueOf_1__hS(l_value_d1))
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					jthrow(Exception__new_1(jr_str("Action Script Input Unknown Node")))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setKeyArray_1__hA(this, jm_toArrayType_1__hA(l_vector, jr_newArray(jm_size_0(l_vector))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("Action Script Input Node Null")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setAllowsChildren_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jnot(jm_isPress_0(this))) and jt(jnot(jm_isRelease_0(this)))) then
+		jm_setNormal_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	KeyboardActionScriptInput__uset_keyboardActionScriptInputJPanel(this, KeyboardActionScriptInputJPanel__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__new_1(p_node: int64): int64
+	KeyboardActionScriptInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInput local jv_t1: int64 = jsize_KeyboardActionScriptInput in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInput__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInput__init_0(this: int64): int64
+	BasicProfileActionScriptInput__init_1(this, KeyboardActionScriptInput__uget_NAME(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInput__initFields(this)
+	if (jt(jnot(jm_isPress_0(this))) and jt(jnot(jm_isRelease_0(this)))) then
+		jm_setNormal_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setAllowsChildren_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTime_1__hI(this, 120)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyboardActionScriptInput__uset_keyboardActionScriptInputJPanel(this, KeyboardActionScriptInputJPanel__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__new_0(): int64
+	KeyboardActionScriptInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyboardActionScriptInput local jv_t1: int64 = jsize_KeyboardActionScriptInput in jnew(jv_t0, jv_t1) end)
+	KeyboardActionScriptInput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyboardActionScriptInput__m_getDelayBetweenKeys_0(this: int64): int64
+	return KeyboardActionScriptInput__uget_delayBetweenKeys(this)
+end
+function KeyboardActionScriptInput__m_setDelayBetweenKeys_1__pI(this: int64, p_delayBetweenKeys: int64): int64
+	local l_delayBetweenKeys: int64 = p_delayBetweenKeys
+	KeyboardActionScriptInput__uset_delayBetweenKeys(this, l_delayBetweenKeys)
+	return 0
+end
+function KeyboardActionScriptInput__m_isPress_0(this: int64): int64
+	return KeyboardActionScriptInput__uget_press(this)
+end
+function KeyboardActionScriptInput__m_setPress_1__pZ(this: int64, p_press: int64): int64
+	local l_press: int64 = p_press
+	KeyboardActionScriptInput__uset_press(this, l_press)
+	return 0
+end
+function KeyboardActionScriptInput__m_isRelease_0(this: int64): int64
+	return KeyboardActionScriptInput__uget_release(this)
+end
+function KeyboardActionScriptInput__m_setRelease_1__pZ(this: int64, p_release: int64): int64
+	local l_release: int64 = p_release
+	KeyboardActionScriptInput__uset_release(this, l_release)
+	return 0
+end
+function KeyboardActionScriptInput__m_isNormal_0(this: int64): int64
+	return jb((jt(jm_isRelease_0(this)) and jt(jm_isPress_0(this))))
+end
+function KeyboardActionScriptInput__m_setNormal_0(this: int64): int64
+	jm_setPress_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRelease_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__m_getKeyArray_0(this: int64): int64
+	return KeyboardActionScriptInput__uget_keyArray(this)
+end
+function KeyboardActionScriptInput__m_setKeyArray_1__pA(this: int64, p_keyArray: int64): int64
+	local l_keyArray: int64 = p_keyArray
+	if (l_keyArray ~= 0) then
+		do local jv_t2: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = jgetf_START(CommonLabels__s_getInstance_0()) local jv_t1: int64 = jr_strOfLong(jr_alen(l_keyArray)) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setKeyArray") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	KeyboardActionScriptInput__uset_keyArray(this, l_keyArray)
+	return 0
+end
+function KeyboardActionScriptInput__m_showDialog_0(this: int64): int64
+	jm_setVisible_1__hZ(jm_getKeyActionJDialog_0(KeyboardActionScriptInput__uget_keyboardActionScriptInputJPanel(this)), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__m_getText_0(this: int64): int64
+	return jm_getText_1__hA(this, jm_getKeyArray_0(this))
+end
+function KeyboardActionScriptInput__m_setText_1__pS(this: int64, p_text: int64): int64
+	local l_text: int64 = p_text
+	do local jv_t0: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t1: int64 = jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_text) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setText") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_integerArray: int64 = jm_integerArrayValue_1__hS(this, l_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setKeyArray_1__hA(this, l_integerArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__s_getText_1__pA(p_integerArray: int64): int64
+	KeyboardActionScriptInput__clinit()
+	local l_integerArray: int64 = p_integerArray
+	local l_index: int64 = 0
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while (l_index < jr_alen(l_integerArray)) do
+		local l_nextInteger: int64 = jr_aget(l_integerArray, l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(KeyUtil__s_isNormallyDisplayed_1__hO(l_nextInteger)) then
+			jm_append_1__hU(l_stringBuffer, AwtKeyEvent__s_getKeyText_1__hO(l_nextInteger))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t2: int64 = l_stringBuffer local jv_t3: int64 = (do local jv_t0: int64 = jr_concat(jr_str("&#"), jr_strOf(l_nextInteger)) local jv_t1: int64 = jr_str(";") in jr_concat(jv_t0, jv_t1) end) jm_append_1__hS(jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		l_index = ji((l_index + 1))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function KeyboardActionScriptInput__m_integerArrayValue_1__pS(this: int64, p_text: int64): int64
+	local l_text: int64 = p_text
+	do local jv_t0: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t1: int64 = jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_text) local jv_t2: int64 = this local jv_t3: int64 = jr_str("integerArrayValue") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	while (l_index < jm_length_0(l_text)) do
+		local l_aChar: int64 = jm_charAt_1__hI(l_text, l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_aChar == 38) then
+			if (jm_charAt_1__hI(l_text, ji((l_index + 1))) == 35) then
+				local l_endIndex: int64 = String__m_indexOfChar_2(l_text, 59, ji((l_index + 1)))
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_endIndex ~= (-1)) then
+					local l_nextCharString: int64 = jm_substring_2__hII(l_text, ji((l_index + 2)), l_endIndex)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t4: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(" Char String: ")), l_nextCharString) local jv_t6: int64 = this local jv_t7: int64 = jr_str("integerArrayValue") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+					if (jexc ~= 0) then
+						break
+					end
+					jm_add_1__hU(l_vector, Integer__s_valueOfString_1(jm_substring_2__hII(l_nextCharString, l_index, jm_length_0(l_nextCharString))))
+					if (jexc ~= 0) then
+						break
+					end
+					l_index = ji((ji((l_index + jm_length_0(l_nextCharString))) + 3))
+					if (jexc ~= 0) then
+						break
+					end
+					continue
+				end
+			end
+		end
+		jm_add_1__hU(l_vector, (do local jv_t8: int64 = KeySingletonFactory__s_getHashtable_0() local jv_t9: int64 = jr_strOfChar(l_aChar) in jm_get_1__hS(jv_t8, jv_t9) end))
+		if (jexc ~= 0) then
+			break
+		end
+		l_index = ji((l_index + 1))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_integerArray: int64 = jm_toArrayType_1__hA(l_vector, jr_newArray(jm_size_0(l_vector)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_integerArray
+end
+function KeyboardActionScriptInput__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N75165: boolean = true
+		while true do
+			if (not jfirst_N75165) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75165 = false
+			if (not (l_index < jr_alen(jm_getKeyArray_0(this)))) then
+				break
+			end
+			do local jv_t2: int64 = l_hashMap local jv_t3: int64 = (do local jv_t0: int64 = KeyboardActionScriptInputData__sget_KEY() local jv_t1: int64 = jr_strOfLong(l_index) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = jr_strOfLong(jr_aget(jm_getKeyArray_0(this), l_index)) jm_put_2__hSS(jv_t2, jv_t3, jv_t4) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = l_hashMap local jv_t6: int64 = KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS() local jv_t7: int64 = jr_strOfLong(jm_getDelayBetweenKeys_0(this)) jm_put_2__hSS(jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = l_hashMap local jv_t9: int64 = KeyboardActionScriptInputData__sget_PRESS() local jv_t10: int64 = jr_strOfBool(jm_isPress_0(this)) jm_put_2__hSS(jv_t8, jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t11: int64 = l_hashMap local jv_t12: int64 = KeyboardActionScriptInputData__sget_RELEASE() local jv_t13: int64 = jr_strOfBool(jm_isRelease_0(this)) jm_put_2__hSS(jv_t11, jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t15: int64 = jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)) local jv_t16: int64 = this local jv_t17: int64 = jr_str("toHashMap()") jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function KeyboardActionScriptInput__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = BasicProfileActionScriptInput__m_toXmlNode_1__hO(this, l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hU(l_node, (do local jv_t0: int64 = l_document local jv_t1: int64 = KeyboardActionScriptInputData__sget_NAME() local jv_t2: int64 = jm_toHashMap_0(this) in ModDomHelper__s_createNodeWithValueNodes_3__hOSO(jv_t0, jv_t1, jv_t2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+function KeyboardActionScriptInput__m_process_1__pO(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	KeyboardInputAutomationProcessor__s_process_1__hO(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__m_log_0(this: int64): int64
+	do local jv_t0: int64 = KeyboardActionScriptInput__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(this) local jv_t2: int64 = this local jv_t3: int64 = jr_str("log") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyboardActionScriptInput__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, BasicProfileActionScriptInput__m_toString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Text: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getText_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" isPress: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isPress_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" isRelease: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isRelease_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Between Key Delay: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getDelayBetweenKeys_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

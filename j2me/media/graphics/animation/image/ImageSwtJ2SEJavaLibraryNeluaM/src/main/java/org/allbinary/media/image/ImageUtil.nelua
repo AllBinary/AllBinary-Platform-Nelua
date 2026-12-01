@@ -1,0 +1,417 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageUtil extends Object
+-- jfield ImageUtil logUtil commonStrings commonSeps IIOIMAGE_POOL_NAME CREATE_BUFFERED_IMAGE
+global ImageUtil__sinit: int64 = 0
+global ImageUtil__sv_instance: int64 = 0
+function ImageUtil__sget_instance(): int64
+	ImageUtil__clinit()
+	return ImageUtil__sv_instance
+end
+function ImageUtil__sset_instance(v: int64): int64
+	ImageUtil__clinit()
+	ImageUtil__sv_instance = v
+	return v
+end
+function ImageUtil__clinit(): int64
+	if (ImageUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageUtil__sinit = 1
+	Object__clinit()
+	ImageUtil__sv_instance = ImageUtil__new_0()
+	return 0
+end
+function ImageUtil__initFields(this: int64): int64
+	ImageUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUtil__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUtil__uset_IIOIMAGE_POOL_NAME(this, jr_str("IIOIMAGE_POOL_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUtil__uset_CREATE_BUFFERED_IMAGE(this, jr_str("createBufferedImage"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUtil__s_getInstance_0(): int64
+	ImageUtil__clinit()
+	return ImageUtil__sget_instance()
+end
+function ImageUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUtil__initFields(this)
+	while true do
+		do local jv_t0: int64 = ImageUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_START(ImageUtil__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(ImageUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = ImageUtil__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(ImageUtil__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_CONSTRUCTOR(ImageUtil__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUtil__new_0(): int64
+	ImageUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUtil local jv_t1: int64 = jsize_ImageUtil in jnew(jv_t0, jv_t1) end)
+	ImageUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUtil__m_create_2__pII(this: int64, p_width: int64, p_height: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_display: int64 = jm_getDisplay_0(BareMain__sget_shell())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Image__new_3(l_display, l_width, l_height)
+end
+function ImageUtil__m_createBufferedImage_3__pAIZ(this: int64, p_bufferedImageArray: int64, p_percent: int64, p_scale: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_percent: int64 = p_percent
+	local l_scale: int64 = p_scale
+	local l_size: int64 = jr_alen(l_bufferedImageArray)
+	local l_scaledBufferedImageArray: int64 = jr_newArray(l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImage: int64 = 0
+	local l_imageData: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N91094: boolean = true
+		while true do
+			if (not jfirst_N91094) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N91094 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_imageData = jm_getImageData_0(l_bufferedImage)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_newWidth: int64 = (jidiv(ji((jgetf_width(l_imageData) * l_percent)), 100))
+			local l_newHeight: int64 = (jidiv(ji((jgetf_height(l_imageData) * l_percent)), 100))
+			jr_aset(l_scaledBufferedImageArray, l_index, jm_createBufferedImage5_4__hOIIZ(this, l_bufferedImage, l_newWidth, l_newHeight, l_scale))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_scaledBufferedImageArray
+end
+function ImageUtil__m_createBufferedImage2_3__pADZ(this: int64, p_bufferedImageArray: int64, p_percent: int64, p_scale: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_percent: int64 = p_percent
+	local l_scale: int64 = p_scale
+	local l_size: int64 = jr_alen(l_bufferedImageArray)
+	local l_scaledBufferedImageArray: int64 = jr_newArray(l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImage: int64 = 0
+	local l_imageData: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N91769: boolean = true
+		while true do
+			if (not jfirst_N91769) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N91769 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_imageData = jm_getImageData_0(l_bufferedImage)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_newWidth: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_width(l_imageData)))) * jf(l_percent))))))
+			local l_newHeight: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jgetf_height(l_imageData)))) * jf(l_percent))))))
+			jr_aset(l_scaledBufferedImageArray, l_index, jm_createBufferedImage5_4__hOIIZ(this, l_bufferedImage, l_newWidth, l_newHeight, l_scale))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_scaledBufferedImageArray
+end
+function ImageUtil__m_createBufferedImage3_4__pAIIZ(this: int64, p_bufferedImageArray: int64, p_width: int64, p_height: int64, p_scale: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_scale: int64 = p_scale
+	local l_size: int64 = jr_alen(l_bufferedImageArray)
+	local l_scaledBufferedImageArray: int64 = jr_newArray(l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N92372: boolean = true
+		while true do
+			if (not jfirst_N92372) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N92372 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jr_aset(l_scaledBufferedImageArray, l_index, jm_createBufferedImage5_4__hOIIZ(this, jr_aget(l_bufferedImageArray, l_index), l_width, l_height, l_scale))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_scaledBufferedImageArray
+end
+function ImageUtil__m_createBufferedImage4_3__pOII(this: int64, p_bufferedImage: int64, p_newWidth: int64, p_newHeight: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_newWidth: int64 = p_newWidth
+	local l_newHeight: int64 = p_newHeight
+	return jm_createBufferedImage5_4__hOIIZ(this, l_bufferedImage, l_newWidth, l_newHeight, 1)
+end
+function ImageUtil__m_createBufferedImage5_4__pOIIZ(this: int64, p_bufferedImage: int64, p_newWidth: int64, p_newHeight: int64, p_scale: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_newWidth: int64 = p_newWidth
+	local l_newHeight: int64 = p_newHeight
+	local l_scale: int64 = p_scale
+	return jm_createBufferedImage6_5__hOIIZZ(this, l_bufferedImage, l_newWidth, l_newHeight, l_scale, 0)
+end
+function ImageUtil__m_createBufferedImage6_5__pOIIZZ(this: int64, p_bufferedImage: int64, p_newWidth: int64, p_newHeight: int64, p_scale: int64, p_allowTranslate: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_newWidth: int64 = p_newWidth
+	local l_newHeight: int64 = p_newHeight
+	local l_scale: int64 = p_scale
+	local l_allowTranslate: int64 = p_allowTranslate
+	local l_imageData: int64 = jm_getImageData_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_width: int64 = jd2f(jl2d(jgetf_width(l_imageData)))
+	local l_height: int64 = jd2f(jl2d(jgetf_height(l_imageData)))
+	local l_d_newWidth: int64 = jd2f(jl2d(l_newWidth))
+	local l_d_newHeight: int64 = jd2f(jl2d(l_newHeight))
+	local l_widthRatio: int64 = jd2f(jd((jf(l_d_newWidth) / jf(l_width))))
+	local l_heightRatio: int64 = jd2f(jd((jf(l_d_newHeight) / jf(l_height))))
+	local l_ratioX: int64 = jd(1.0)
+	local l_ratioY: int64 = jd(1.0)
+	if jt(l_scale) then
+		l_ratioX = l_widthRatio
+		l_ratioY = l_heightRatio
+	end
+	do local jv_t10: int64 = ImageUtil__uget_logUtil(this) local jv_t11: int64 = jm_toString_0(jm_appendfloat_1__hD((do local jv_t8: int64 = jm_appendfloat_1__hD((do local jv_t6: int64 = jm_appendint_1__hI((do local jv_t4: int64 = jm_appendint_1__hI((do local jv_t2: int64 = jm_appendfloat_1__hD((do local jv_t0: int64 = jm_appendfloat_1__hD(StringMaker__new_0(), l_width) local jv_t1: int64 = jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this)) in jm_append_1__hS(jv_t0, jv_t1) end), l_height) local jv_t3: int64 = jgetf_COLON(ImageUtil__uget_commonSeps(this)) in jm_append_1__hS(jv_t2, jv_t3) end), l_newWidth) local jv_t5: int64 = jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this)) in jm_append_1__hS(jv_t4, jv_t5) end), l_newHeight) local jv_t7: int64 = jgetf_COLON(ImageUtil__uget_commonSeps(this)) in jm_append_1__hS(jv_t6, jv_t7) end), l_widthRatio) local jv_t9: int64 = jgetf_FORWARD_SLASH(ImageUtil__uget_commonSeps(this)) in jm_append_1__hS(jv_t8, jv_t9) end), l_heightRatio)) local jv_t12: int64 = this local jv_t13: int64 = ImageUtil__uget_CREATE_BUFFERED_IMAGE(this) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dx: int64 = jd(0.0)
+	local l_dy: int64 = jd(0.0)
+	if (jt(jnot(l_scale)) and jt(l_allowTranslate)) then
+		l_dx = jd2f(jd((jf((jd2f(jd((jf(jd2f(jl2d(l_newWidth))) - jf(l_width)))))) / jf(jd(2.0)))))
+		l_dy = jd2f(jd((jf((jd2f(jd((jf(jd2f(jl2d(l_newHeight))) - jf(l_height)))))) / jf(jd(2.0)))))
+		do local jv_t14: int64 = ImageUtil__uget_logUtil(this) local jv_t15: int64 = jm_toString_0(jm_appendfloat_1__hD(jm_append_1__hS(jm_appendfloat_1__hD(jm_append_1__hS(StringMaker__new_0(), jr_str("Translate dx: ")), l_dx), jr_str(" dy: ")), l_dy)) local jv_t16: int64 = this local jv_t17: int64 = ImageUtil__uget_CREATE_BUFFERED_IMAGE(this) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_newBufferedImage: int64 = Image__new_3(jm_getDisplay_0(BareMain__sget_shell()), l_newWidth, l_newHeight)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gc: int64 = GC__new_1(l_newBufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_affineTransform: int64 = Transform__new_1(jm_getDevice_0(l_gc))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_scale_2__hDD(l_affineTransform, l_ratioX, l_ratioY)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_translate_2__hDD(l_affineTransform, l_dx, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTransform_1__hO(l_gc, l_affineTransform)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAntialias_1__hI(l_gc, SWT__sget_ON())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setInterpolation_1__hI(l_gc, SWT__sget_HIGH())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_gc local jv_t19: int64 = l_bufferedImage local jv_t20: int64 = jgetf_width(jm_getBounds_0(l_bufferedImage)) local jv_t21: int64 = jgetf_height(jm_getBounds_0(l_bufferedImage)) local jv_t22: int64 = l_newWidth local jv_t23: int64 = l_newHeight jm_drawImage_9__hOIIUIIIII(jv_t18, jv_t19, 0, 0, jv_t20, jv_t21, 0, 0, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_dispose_0(l_gc)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_newBufferedImage
+end
+function ImageUtil__m_drawTransformedImage_6__pOOIIII(this: int64, p_image: int64, p_parent: int64, p_dx: int64, p_dy: int64, p_width: int64, p_height: int64): int64
+	local l_image: int64 = p_image
+	local l_parent: int64 = p_parent
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_imageCanvas: int64 = Canvas__new_2(l_parent, SWT__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addPaintListener_1__hO(l_imageCanvas, ImageUtil_1__new_6(this, l_dx, l_dy, l_image, l_width, l_height))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_imageCanvas
+end
+function ImageUtil__m_toString_1__pO(this: int64, p_bufferedImage: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageData: int64 = jm_getImageData_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" org.eclipse.swt.graphics.Image: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(l_commonLabels))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jgetf_width(l_imageData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jgetf_height(l_imageData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Type: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jgetf_type(l_imageData))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+-- jclass ImageUtil_1 extends PaintListener
+-- jfield ImageUtil_1 jouter c_dx c_dy c_image c_width c_height
+-- jouter ImageUtil_1 ImageUtil
+function ImageUtil_1__clinit(): int64
+	return 0
+end
+function ImageUtil_1__initFields(this: int64): int64
+	return 0
+end
+function ImageUtil_1__new_6(p_jouter: int64, p_c_dx: int64, p_c_dy: int64, p_c_image: int64, p_c_width: int64, p_c_height: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUtil_1 local jv_t1: int64 = jsize_ImageUtil_1 in jnew(jv_t0, jv_t1) end)
+	ImageUtil_1__uset_jouter(this, p_jouter)
+	ImageUtil_1__uset_c_dx(this, p_c_dx)
+	ImageUtil_1__uset_c_dy(this, p_c_dy)
+	ImageUtil_1__uset_c_image(this, p_c_image)
+	ImageUtil_1__uset_c_width(this, p_c_width)
+	ImageUtil_1__uset_c_height(this, p_c_height)
+	PaintListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUtil_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUtil_1__m_paintControl_1__pO(this: int64, p_event: int64): int64
+	local l_event: int64 = p_event
+	local l_gc: int64 = jgetf_gc(l_event)
+	local l_affineTransform: int64 = Transform__new_1(jm_getDevice_0(l_gc))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_affineTransform local jv_t1: int64 = ImageUtil_1__uget_c_dx(this) local jv_t2: int64 = ImageUtil_1__uget_c_dy(this) jm_translate_2__hII(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAntialias_1__hI(l_gc, SWT__sget_ON())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setInterpolation_1__hI(l_gc, SWT__sget_HIGH())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_gc local jv_t4: int64 = ImageUtil_1__uget_c_image(this) local jv_t5: int64 = jgetf_width(jm_getBounds_0(ImageUtil_1__uget_c_image(this))) local jv_t6: int64 = jgetf_height(jm_getBounds_0(ImageUtil_1__uget_c_image(this))) local jv_t7: int64 = ImageUtil_1__uget_c_width(this) local jv_t8: int64 = ImageUtil_1__uget_c_height(this) jm_drawImage_9__hOIIUIIIII(jv_t3, jv_t4, 0, 0, jv_t5, jv_t6, 0, 0, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

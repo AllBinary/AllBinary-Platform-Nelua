@@ -1,0 +1,271 @@
+-- jpackage org.allbinary.media.image.comparison.motion
+-- jclass TestInputForMotionRectanglesResultsWorker extends Object implements MotionRectanglesResultsListener
+-- jfield TestInputForMotionRectanglesResultsWorker logUtil commonStrings index running motionRectanglesVector
+global TestInputForMotionRectanglesResultsWorker__sinit: int64 = 0
+function TestInputForMotionRectanglesResultsWorker__clinit(): int64
+	if (TestInputForMotionRectanglesResultsWorker__sinit ~= 0) then
+		return 0
+	end
+	TestInputForMotionRectanglesResultsWorker__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TestInputForMotionRectanglesResultsWorker__initFields(this: int64): int64
+	TestInputForMotionRectanglesResultsWorker__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TestInputForMotionRectanglesResultsWorker__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TestInputForMotionRectanglesResultsWorker__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TestInputForMotionRectanglesResultsWorker__initFields(this)
+	TestInputForMotionRectanglesResultsWorker__uset_motionRectanglesVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TestInputForMotionRectanglesResultsWorker__new_0(): int64
+	TestInputForMotionRectanglesResultsWorker__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TestInputForMotionRectanglesResultsWorker local jv_t1: int64 = jsize_TestInputForMotionRectanglesResultsWorker in jnew(jv_t0, jv_t1) end)
+	TestInputForMotionRectanglesResultsWorker__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TestInputForMotionRectanglesResultsWorker__m_getMotionRectanglesVector_0(this: int64): int64
+	return TestInputForMotionRectanglesResultsWorker__uget_motionRectanglesVector(this)
+end
+function TestInputForMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO(this: int64, p_motionRectanglesImageComparisonResultsEvent: int64): int64
+	local l_motionRectanglesImageComparisonResultsEvent: int64 = p_motionRectanglesImageComparisonResultsEvent
+	do local jv_t0: int64 = jm_getMotionRectanglesVector_0(this) local jv_t1: int64 = jm_getMotionRectangles_0(l_motionRectanglesImageComparisonResultsEvent) jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_run_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TestInputForMotionRectanglesResultsWorker__m_onEvent_1__pO(this: int64, p_allBinaryEventObject: int64): int64
+	local l_allBinaryEventObject: int64 = p_allBinaryEventObject
+	jm_onMotionRectanglesImageComparisonResultsEvent_1__hO(this, l_allBinaryEventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TestInputForMotionRectanglesResultsWorker__m_isRunning_0(this: int64): int64
+	return TestInputForMotionRectanglesResultsWorker__uget_running(this)
+end
+function TestInputForMotionRectanglesResultsWorker__m_setRunning_1__pZ(this: int64, p_running: int64): int64
+	local l_running: int64 = p_running
+	TestInputForMotionRectanglesResultsWorker__uset_running(this, l_running)
+	return 0
+end
+function TestInputForMotionRectanglesResultsWorker__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = TestInputForMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t1: int64 = jgetf_START(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_timeHelper: int64 = TimeDelayHelper__new_1(1000)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setStartTimeTNT_0(l_timeHelper)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_motionRectangles: int64 = jm_get_1__hI(jm_getMotionRectanglesVector_0(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_motionRectangleVector: int64 = jm_getVector_0(l_motionRectangles)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_size_0(l_motionRectangleVector) > 0) then
+			local l_rectangle: int64 = jm_get_1__hI(l_motionRectangleVector, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_robotHashtable: int64 = jm_get_0(InputRobotFactory__s_getInstance_0())
+			if (jexc ~= 0) then
+				break
+			end
+			local l_inputTypeNameArray: int64 = jm_toArray_0(jm_keySet_0(l_robotHashtable))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jr_alen(l_inputTypeNameArray)
+			do
+				local l_index: int64 = 0
+				local jfirst_N72789: boolean = true
+				while true do
+					if (not jfirst_N72789) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N72789 = false
+					if (not (l_index < l_size)) then
+						break
+					end
+					local l_inputTypeNameString: int64 = jr_aget(l_inputTypeNameArray, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_inputRobotInterface: int64 = jm_get_1__hS(l_robotHashtable, l_inputTypeNameString)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_mouseMoveToTarget_1__hO(l_inputRobotInterface, l_rectangle)
+					if (jexc ~= 0) then
+						break
+					end
+					if ((do local jv_t4: int64 = jm_getName_0(l_inputRobotInterface) local jv_t5: int64 = TempInputRobotNames__sget_DX_NAME() in jm_compareTo_1__hS(jv_t4, jv_t5) end) == 0) then
+						jm_mousePress_1__hU(l_inputRobotInterface, InputEvent__sget_BUTTON1_MASK())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_mouseRelease_1__hU(l_inputRobotInterface, InputEvent__sget_BUTTON1_MASK())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_mousePress_1__hU(l_inputRobotInterface, InputEvent__sget_BUTTON2_MASK())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_mouseRelease_1__hU(l_inputRobotInterface, InputEvent__sget_BUTTON2_MASK())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_mousePress_1__hU(l_inputRobotInterface, InputEvent__sget_BUTTON3_MASK())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_mouseRelease_1__hU(l_inputRobotInterface, InputEvent__sget_BUTTON3_MASK())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyPress_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_1())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyRelease_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_1())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyPress_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_2())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyRelease_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_2())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyPress_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_3())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyRelease_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_3())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyPress_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_4())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyRelease_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_4())
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyPress_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_F1())
+						if (jexc ~= 0) then
+							break
+						end
+						Thread__s_sleep_1__hI(300)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_keyRelease_1__hU(l_inputRobotInterface, AwtKeyEvent__sget_VK_F1())
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		TestInputForMotionRectanglesResultsWorker__uset_index(this, jladd(TestInputForMotionRectanglesResultsWorker__uget_index(this), 1))
+		jm_remove_1__hO(jm_getMotionRectanglesVector_0(this), l_motionRectangles)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t8: int64 = TestInputForMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t9: int64 = (do local jv_t6: int64 = jgetf_ELAPSED(CommonLabels__s_getInstance_0()) local jv_t7: int64 = jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)) in jr_concat(jv_t6, jv_t7) end) local jv_t10: int64 = this local jv_t11: int64 = jgetf_RUN(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t12: int64 = TestInputForMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t13: int64 = jgetf_END(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t14: int64 = this local jv_t15: int64 = jgetf_RUN(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t16: int64 = TestInputForMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t17: int64 = jgetf_EXCEPTION(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t18: int64 = this local jv_t19: int64 = jgetf_RUN(TestInputForMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t20: int64 = l_e jm_put_4__hSOSU(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

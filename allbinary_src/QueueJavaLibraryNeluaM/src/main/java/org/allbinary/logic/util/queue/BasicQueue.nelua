@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.logic.util.queue
+-- jclass BasicQueue extends Object
+-- jfield BasicQueue queueVector
+global BasicQueue__sinit: int64 = 0
+function BasicQueue__clinit(): int64
+	if (BasicQueue__sinit ~= 0) then
+		return 0
+	end
+	BasicQueue__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicQueue__initFields(this: int64): int64
+	BasicQueue__uset_queueVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicQueue__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicQueue__initFields(this)
+	return 0
+end
+function BasicQueue__new_0(): int64
+	BasicQueue__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicQueue local jv_t1: int64 = jsize_BasicQueue in jnew(jv_t0, jv_t1) end)
+	BasicQueue__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicQueue__m_offer_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	jm_add_1__hO(BasicQueue__uget_queueVector(this), l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function BasicQueue__m_remove_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	jm_remove_1__hO(BasicQueue__uget_queueVector(this), l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicQueue__m_removeLast_0(this: int64): int64
+	local l_anyType: int64 = (do local jv_t0: int64 = BasicQueue__uget_queueVector(this) local jv_t1: int64 = ji((jm_size_0(BasicQueue__uget_queueVector(this)) - 1)) in jm_get_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_remove_1__hO(BasicQueue__uget_queueVector(this), l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_anyType
+end
+

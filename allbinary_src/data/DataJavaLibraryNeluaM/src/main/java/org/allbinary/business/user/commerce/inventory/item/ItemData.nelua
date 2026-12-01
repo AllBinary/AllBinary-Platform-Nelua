@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.item
+-- jclass ItemData extends Object
+global ItemData__sinit: int64 = 0
+global ItemData__sv_ITEM: int64 = 0
+function ItemData__sget_ITEM(): int64
+	ItemData__clinit()
+	return ItemData__sv_ITEM
+end
+function ItemData__sset_ITEM(v: int64): int64
+	ItemData__clinit()
+	ItemData__sv_ITEM = v
+	return v
+end
+function ItemData__clinit(): int64
+	if (ItemData__sinit ~= 0) then
+		return 0
+	end
+	ItemData__sinit = 1
+	Object__clinit()
+	ItemData__sv_ITEM = jr_str("ITEM")
+	return 0
+end
+function ItemData__initFields(this: int64): int64
+	return 0
+end
+function ItemData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ItemData__initFields(this)
+end
+function ItemData__new_0(): int64
+	ItemData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ItemData local jv_t1: int64 = jsize_ItemData in jnew(jv_t0, jv_t1) end)
+	ItemData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

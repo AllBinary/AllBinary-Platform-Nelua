@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.animation
+-- jclass AnimationBehaviorFactory extends Object
+global AnimationBehaviorFactory__sinit: int64 = 0
+global AnimationBehaviorFactory__sv_instance: int64 = 0
+function AnimationBehaviorFactory__sget_instance(): int64
+	AnimationBehaviorFactory__clinit()
+	return AnimationBehaviorFactory__sv_instance
+end
+function AnimationBehaviorFactory__sset_instance(v: int64): int64
+	AnimationBehaviorFactory__clinit()
+	AnimationBehaviorFactory__sv_instance = v
+	return v
+end
+function AnimationBehaviorFactory__clinit(): int64
+	if (AnimationBehaviorFactory__sinit ~= 0) then
+		return 0
+	end
+	AnimationBehaviorFactory__sinit = 1
+	Object__clinit()
+	AnimationBehaviorFactory__sv_instance = AnimationBehaviorFactory__new_0()
+	return 0
+end
+function AnimationBehaviorFactory__initFields(this: int64): int64
+	return 0
+end
+function AnimationBehaviorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AnimationBehaviorFactory__initFields(this)
+end
+function AnimationBehaviorFactory__new_0(): int64
+	AnimationBehaviorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AnimationBehaviorFactory local jv_t1: int64 = jsize_AnimationBehaviorFactory in jnew(jv_t0, jv_t1) end)
+	AnimationBehaviorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AnimationBehaviorFactory__s_getInstance_0(): int64
+	AnimationBehaviorFactory__clinit()
+	return AnimationBehaviorFactory__sget_instance()
+end
+function AnimationBehaviorFactory__m_getOrCreateInstance_0(this: int64): int64
+	return AnimationBehavior__s_getInstance_0()
+end
+

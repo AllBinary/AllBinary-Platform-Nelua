@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.game.ag.layer.pickup.health
+-- jclass HealPickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFactory implements PickupProcessorInterface
+-- jfield HealPickedUpLayerInterfaceFactory pool
+global HealPickedUpLayerInterfaceFactory__sinit: int64 = 0
+global HealPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface: int64 = 0
+function HealPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface(): int64
+	HealPickedUpLayerInterfaceFactory__clinit()
+	return HealPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface
+end
+function HealPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(v: int64): int64
+	HealPickedUpLayerInterfaceFactory__clinit()
+	HealPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = v
+	return v
+end
+function HealPickedUpLayerInterfaceFactory__clinit(): int64
+	if (HealPickedUpLayerInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	HealPickedUpLayerInterfaceFactory__sinit = 1
+	PickedUpLayerInterfaceFactory__clinit()
+	HealPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+	return 0
+end
+function HealPickedUpLayerInterfaceFactory__initFields(this: int64): int64
+	HealPickedUpLayerInterfaceFactory__uset_pool(this, HealLayerCircularStaticPool__new_2(HealLayerFactory__new_0(), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealPickedUpLayerInterfaceFactory__s_init_0(): int64
+	HealPickedUpLayerInterfaceFactory__clinit()
+	HealPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(HealPickedUpLayerInterfaceFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealPickedUpLayerInterfaceFactory__init_0(this: int64): int64
+	do local jv_t4: int64 = this local jv_t5: int64 = jgetf_HEAL(PickedUpLayerTypeFactory__s_getInstance_0()) local jv_t6: int64 = IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI((do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_RESOURCE(HealthResources__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end), 0), 10, 10) local jv_t7: int64 = jm_getInstance_1__hI((do local jv_t2: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t3: int64 = jgetf_RESOURCE(HealthResources__s_getInstance_0()) in jm_get_1__hS(jv_t2, jv_t3) end), 0) PickedUpLayerInterfaceFactory__init_3(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealPickedUpLayerInterfaceFactory__initFields(this)
+	return 0
+end
+function HealPickedUpLayerInterfaceFactory__new_0(): int64
+	HealPickedUpLayerInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HealPickedUpLayerInterfaceFactory local jv_t1: int64 = jsize_HealPickedUpLayerInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	HealPickedUpLayerInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HealPickedUpLayerInterfaceFactory__m_getTotal_0(this: int64): int64
+	return 1
+end
+function HealPickedUpLayerInterfaceFactory__s_getInstance_0(): int64
+	HealPickedUpLayerInterfaceFactory__clinit()
+	return HealPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface()
+end
+function HealPickedUpLayerInterfaceFactory__m_process_1__pO(this: int64, p_sourceLayerInterface: int64): int64
+	local l_sourceLayerInterface: int64 = p_sourceLayerInterface
+	jm_visit_1__hO(HealPickedUpLayerInterfaceFactory__uget_pool(this), l_sourceLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

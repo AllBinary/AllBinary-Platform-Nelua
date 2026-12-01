@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.game.input.motion.action
+-- jclass GameKeyCompleteMotionGestureInputEvent extends CompleteMotionGestureInputEvent implements GameKeyEventSourceInterface
+-- jfield GameKeyCompleteMotionGestureInputEvent gameKey gameKeyEvent
+global GameKeyCompleteMotionGestureInputEvent__sinit: int64 = 0
+function GameKeyCompleteMotionGestureInputEvent__clinit(): int64
+	if (GameKeyCompleteMotionGestureInputEvent__sinit ~= 0) then
+		return 0
+	end
+	GameKeyCompleteMotionGestureInputEvent__sinit = 1
+	CompleteMotionGestureInputEvent__clinit()
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__initFields(this: int64): int64
+	GameKeyCompleteMotionGestureInputEvent__uset_gameKey(this, GameKey__sget_NULL_GAME_KEY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyCompleteMotionGestureInputEvent__uset_gameKeyEvent(this, GameKeyEvent__sget_NONE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__init_3(this: int64, p_name: int64, p_motionGestureInput: int64, p_inputToGameKeyMapping: int64): int64
+	local l_name: int64 = p_name
+	local l_motionGestureInput: int64 = p_motionGestureInput
+	local l_inputToGameKeyMapping: int64 = p_inputToGameKeyMapping
+	CompleteMotionGestureInputEvent__init_2(this, l_name, l_motionGestureInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyCompleteMotionGestureInputEvent__initFields(this)
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__new_3(p_name: int64, p_motionGestureInput: int64, p_inputToGameKeyMapping: int64): int64
+	GameKeyCompleteMotionGestureInputEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameKeyCompleteMotionGestureInputEvent local jv_t1: int64 = jsize_GameKeyCompleteMotionGestureInputEvent in jnew(jv_t0, jv_t1) end)
+	GameKeyCompleteMotionGestureInputEvent__init_3(this, p_name, p_motionGestureInput, p_inputToGameKeyMapping)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameKeyCompleteMotionGestureInputEvent__m_getSourceId_0(this: int64): int64
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__m_update_0(this: int64): int64
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__m_setGameKeyEvent_1__pO(this: int64, p_gameKeyEvent: int64): int64
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	GameKeyCompleteMotionGestureInputEvent__uset_gameKeyEvent(this, l_gameKeyEvent)
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__m_getGameKeyEvent_0(this: int64): int64
+	return GameKeyCompleteMotionGestureInputEvent__uget_gameKeyEvent(this)
+end
+function GameKeyCompleteMotionGestureInputEvent__m_setGameKey_1__pO(this: int64, p_gameKey: int64): int64
+	local l_gameKey: int64 = p_gameKey
+	GameKeyCompleteMotionGestureInputEvent__uset_gameKey(this, l_gameKey)
+	return 0
+end
+function GameKeyCompleteMotionGestureInputEvent__m_getGameKey_0(this: int64): int64
+	return GameKeyCompleteMotionGestureInputEvent__uget_gameKey(this)
+end
+

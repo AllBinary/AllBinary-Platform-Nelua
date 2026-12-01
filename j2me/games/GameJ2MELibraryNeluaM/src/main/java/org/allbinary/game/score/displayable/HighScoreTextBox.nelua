@@ -1,0 +1,191 @@
+-- jpackage org.allbinary.game.score.displayable
+-- jclass HighScoreTextBox extends CustomTextBox
+-- jfield HighScoreTextBox virtualKeyboardEventHandler highScoreUtil pleaseWait paintable submitted
+global HighScoreTextBox__sinit: int64 = 0
+function HighScoreTextBox__clinit(): int64
+	if (HighScoreTextBox__sinit ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__sinit = 1
+	CustomTextBox__clinit()
+	return 0
+end
+function HighScoreTextBox__initFields(this: int64): int64
+	HighScoreTextBox__uset_virtualKeyboardEventHandler(this, VirtualKeyboardEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__uset_pleaseWait(this, (do local jv_t0: int64 = jgetf_PLEASE_WAIT(HighScoreTextBox__uget_commonStrings(this)) local jv_t1: int64 = jgetf_WHITE(BasicColorFactory__s_getInstance_0()) in SimpleTextPaintable__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__uset_paintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__uset_submitted(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__init_9(this: int64, p_highScoresFactoryInterface: int64, p_highScoresHelper: int64, p_abeClientInformation: int64, p_gameInfo: int64, p_cmdListener: int64, p_name: int64, p_highScore: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_highScoresFactoryInterface: int64 = p_highScoresFactoryInterface
+	local l_highScoresHelper: int64 = p_highScoresHelper
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_gameInfo: int64 = p_gameInfo
+	local l_cmdListener: int64 = p_cmdListener
+	local l_name: int64 = p_name
+	local l_highScore: int64 = p_highScore
+	local l_backgrounBasicColor: int64 = p_backgrounBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	do local jv_t0: int64 = this local jv_t1: int64 = l_cmdListener local jv_t2: int64 = jr_str("New High Score Enter Name:") local jv_t3: int64 = l_name local jv_t4: int64 = TextField__sget_ANY() local jv_t5: int64 = Font__s_getDefaultFont_0() local jv_t6: int64 = l_backgrounBasicColor local jv_t7: int64 = l_foregroundBasicColor CustomTextBox__init_8(jv_t0, jv_t1, jv_t2, jv_t3, 12, jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__initFields(this)
+	HighScoreTextBox__uset_highScoreUtil(this, HighScoreUtil__new_7(l_highScoresFactoryInterface, l_highScoresHelper, l_abeClientInformation, l_gameInfo, l_cmdListener, l_name, l_highScore))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isOverScan_0(l_operatingSystemInterface)) then
+		local l_username: int64 = jm_getUserName_0(InApplicationPurchaseFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setString_1__hS(jm_getTextFieldItem_0(this), l_username)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function HighScoreTextBox__new_9(p_highScoresFactoryInterface: int64, p_highScoresHelper: int64, p_abeClientInformation: int64, p_gameInfo: int64, p_cmdListener: int64, p_name: int64, p_highScore: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	HighScoreTextBox__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoreTextBox local jv_t1: int64 = jsize_HighScoreTextBox in jnew(jv_t0, jv_t1) end)
+	HighScoreTextBox__init_9(this, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoreTextBox__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommands_1__hO(PostGameCommandFactory__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__m_open_0(this: int64): int64
+	jm_open_0(HighScoreTextBox__uget_virtualKeyboardEventHandler(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__uset_paintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomTextBox__m_open_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__m_close_0(this: int64): int64
+	jm_close_0(HighScoreTextBox__uget_virtualKeyboardEventHandler(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreTextBox__uset_paintable(this, HighScoreTextBox__uget_pleaseWait(this))
+	jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomTextBox__m_close_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeCommand_1__hU(this, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(HighScoreTextBox__uget_submitted(this)) then
+		jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	HighScoreTextBox__uset_paintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_onChangeRepaint_1__hO(HighScoreTextBox__uget_repaintBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__m_update_0(this: int64): int64
+	local l_name: int64 = jm_getString_0(jm_getTextFieldItem_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_1__hS(HighScoreTextBox__uget_highScoreUtil(this), l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomTextBox__m_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	CustomTextBox__m_paint_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(HighScoreTextBox__uget_paintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__m_saveHighScore_0(this: int64): int64
+	jm_saveHighScore_0(HighScoreTextBox__uget_highScoreUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreTextBox__m_submit_0(this: int64): int64
+	jm_submit_1__hO(HighScoreTextBox__uget_highScoreUtil(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

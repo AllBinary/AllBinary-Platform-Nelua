@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageProcessorInput extends Object
+-- jfield ImageProcessorInput bufferedImageArray files
+global ImageProcessorInput__sinit: int64 = 0
+function ImageProcessorInput__clinit(): int64
+	if (ImageProcessorInput__sinit ~= 0) then
+		return 0
+	end
+	ImageProcessorInput__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageProcessorInput__initFields(this: int64): int64
+	return 0
+end
+function ImageProcessorInput__init_2(this: int64, p_files: int64, p_bufferedImageArray: int64): int64
+	local l_files: int64 = p_files
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageProcessorInput__initFields(this)
+	ImageProcessorInput__uset_bufferedImageArray(this, l_bufferedImageArray)
+	ImageProcessorInput__uset_files(this, l_files)
+	return 0
+end
+function ImageProcessorInput__new_2(p_files: int64, p_bufferedImageArray: int64): int64
+	ImageProcessorInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageProcessorInput local jv_t1: int64 = jsize_ImageProcessorInput in jnew(jv_t0, jv_t1) end)
+	ImageProcessorInput__init_2(this, p_files, p_bufferedImageArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageProcessorInput__m_getBufferedImageArray_0(this: int64): int64
+	return ImageProcessorInput__uget_bufferedImageArray(this)
+end
+function ImageProcessorInput__m_getFiles_0(this: int64): int64
+	return ImageProcessorInput__uget_files(this)
+end
+

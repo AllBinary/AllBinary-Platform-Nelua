@@ -1,0 +1,101 @@
+-- jpackage org.allbinary.game.behavior.topview
+-- jclass NonPlayerTopViewCharacterBehavior extends TopViewCharacterBehavior
+-- jfield NonPlayerTopViewCharacterBehavior geographicMapBehavior CLIFF
+global NonPlayerTopViewCharacterBehavior__sinit: int64 = 0
+function NonPlayerTopViewCharacterBehavior__clinit(): int64
+	if (NonPlayerTopViewCharacterBehavior__sinit ~= 0) then
+		return 0
+	end
+	NonPlayerTopViewCharacterBehavior__sinit = 1
+	TopViewCharacterBehavior__clinit()
+	return 0
+end
+function NonPlayerTopViewCharacterBehavior__initFields(this: int64): int64
+	NonPlayerTopViewCharacterBehavior__uset_geographicMapBehavior(this, MultiGeographicMapBehavior__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	NonPlayerTopViewCharacterBehavior__uset_CLIFF(this, BasicTerrainInfo__new_1(jgetf_DOWN(AngleFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NonPlayerTopViewCharacterBehavior__init_0(this: int64): int64
+	TopViewCharacterBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NonPlayerTopViewCharacterBehavior__initFields(this)
+end
+function NonPlayerTopViewCharacterBehavior__new_0(): int64
+	NonPlayerTopViewCharacterBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NonPlayerTopViewCharacterBehavior local jv_t1: int64 = jsize_NonPlayerTopViewCharacterBehavior in jnew(jv_t0, jv_t1) end)
+	NonPlayerTopViewCharacterBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NonPlayerTopViewCharacterBehavior__m_terrainEvent_7__pOOIIAAO(this: int64, p_layer: int64, p_direction: int64, p_x: int64, p_y: int64, p_geographicMapInterfaceArray: int64, p_geographicMapCellTypeArray: int64, p_geographicMapCellPosition: int64): int64
+	local l_layer: int64 = p_layer
+	local l_direction: int64 = p_direction
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_geographicMapInterfaceArray: int64 = p_geographicMapInterfaceArray
+	local l_geographicMapCellTypeArray: int64 = p_geographicMapCellTypeArray
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_maxColumns: int64 = jm_getColumns_0(jm_getAllBinaryTiledLayer_0(jr_aget(l_geographicMapInterfaceArray, 0)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jm_getColumn_0(l_geographicMapCellPosition) > 0) and (jm_getColumn_0(l_geographicMapCellPosition) < l_maxColumns)) then
+		local l_nextTerrainGeographicMapCellPosition: int64 = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+		local l_geographicMapCellPositionFactory: int64 = jm_getGeographicMapCellPositionFactory_0(jr_aget(l_geographicMapInterfaceArray, 0))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_direction == jgetf_LEFT(DirectionFactory__s_getInstance_0())) then
+			l_nextTerrainGeographicMapCellPosition = (do local jv_t0: int64 = l_geographicMapCellPositionFactory local jv_t1: int64 = ji((jm_getColumn_0(l_geographicMapCellPosition) - 1)) local jv_t2: int64 = jm_getRow_0(l_geographicMapCellPosition) in jm_getAt_2__hII(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				return 0
+			end
+		elseif (l_direction == jgetf_RIGHT(DirectionFactory__s_getInstance_0())) then
+			l_nextTerrainGeographicMapCellPosition = (do local jv_t3: int64 = l_geographicMapCellPositionFactory local jv_t4: int64 = ji((jm_getColumn_0(l_geographicMapCellPosition) + 1)) local jv_t5: int64 = jm_getRow_0(l_geographicMapCellPosition) in jm_getAt_2__hII(jv_t3, jv_t4, jv_t5) end)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_getCellTypeAt_3__hAAO(NonPlayerTopViewCharacterBehavior__uget_geographicMapBehavior(this), l_geographicMapInterfaceArray, l_geographicMapCellTypeArray, l_nextTerrainGeographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_hasSolidBlock: int64 = jm_hasSolidBlock_2__hAA(this, l_geographicMapInterfaceArray, l_geographicMapCellTypeArray)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot(l_hasSolidBlock)) then
+			local l_terrainEvent: int64 = (do local jv_t6: int64 = TerrainEventCircularStaticPool__s_getInstance_0() local jv_t7: int64 = NonPlayerTopViewCharacterBehavior__uget_CLIFF(this) in jm_getNext_1__hO(jv_t6, jv_t7) end)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_fireEvent_1__hO(TerrainEventHandler__s_getInstance_1__hO(l_layer), l_terrainEvent)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function NonPlayerTopViewCharacterBehavior__m_terrainMove_4__pOAII(this: int64, p_layer: int64, p_geographicMapInterfaceArray: int64, p_x: int64, p_y: int64): int64
+	local l_layer: int64 = p_layer
+	local l_geographicMapInterfaceArray: int64 = p_geographicMapInterfaceArray
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_moveDXY_2__hII(l_layer, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

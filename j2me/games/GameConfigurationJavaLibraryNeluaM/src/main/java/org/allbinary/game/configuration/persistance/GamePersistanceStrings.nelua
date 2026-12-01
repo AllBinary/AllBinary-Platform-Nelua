@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.game.configuration.persistance
+-- jclass GamePersistanceStrings extends Object
+-- jfield GamePersistanceStrings SAVED_GAME_RECORD_ID SAVED_GAME_CONFIGURATION_RECORD_ID DEFAULT_INPUT_MAPPING_RECORD_ID SAVED_INPUT_CONFIGURATION_RECORD_ID
+global GamePersistanceStrings__sinit: int64 = 0
+global GamePersistanceStrings__sv_instance: int64 = 0
+function GamePersistanceStrings__sget_instance(): int64
+	GamePersistanceStrings__clinit()
+	return GamePersistanceStrings__sv_instance
+end
+function GamePersistanceStrings__sset_instance(v: int64): int64
+	GamePersistanceStrings__clinit()
+	GamePersistanceStrings__sv_instance = v
+	return v
+end
+function GamePersistanceStrings__clinit(): int64
+	if (GamePersistanceStrings__sinit ~= 0) then
+		return 0
+	end
+	GamePersistanceStrings__sinit = 1
+	Object__clinit()
+	GamePersistanceStrings__sv_instance = GamePersistanceStrings__new_0()
+	return 0
+end
+function GamePersistanceStrings__initFields(this: int64): int64
+	GamePersistanceStrings__uset_SAVED_GAME_RECORD_ID(this, jr_str("_SG"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePersistanceStrings__uset_SAVED_GAME_CONFIGURATION_RECORD_ID(this, jr_str("_SGC"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePersistanceStrings__uset_DEFAULT_INPUT_MAPPING_RECORD_ID(this, jr_str("_DIM"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePersistanceStrings__uset_SAVED_INPUT_CONFIGURATION_RECORD_ID(this, jr_str("_SIC"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GamePersistanceStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GamePersistanceStrings__initFields(this)
+end
+function GamePersistanceStrings__new_0(): int64
+	GamePersistanceStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GamePersistanceStrings local jv_t1: int64 = jsize_GamePersistanceStrings in jnew(jv_t0, jv_t1) end)
+	GamePersistanceStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GamePersistanceStrings__s_getInstance_0(): int64
+	GamePersistanceStrings__clinit()
+	return GamePersistanceStrings__sget_instance()
+end
+

@@ -1,0 +1,337 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FileListFetcher extends Object
+-- jfield FileListFetcher subDirectory
+global FileListFetcher__sinit: int64 = 0
+global FileListFetcher__sv_instance: int64 = 0
+function FileListFetcher__sget_instance(): int64
+	FileListFetcher__clinit()
+	return FileListFetcher__sv_instance
+end
+function FileListFetcher__sset_instance(v: int64): int64
+	FileListFetcher__clinit()
+	FileListFetcher__sv_instance = v
+	return v
+end
+function FileListFetcher__clinit(): int64
+	if (FileListFetcher__sinit ~= 0) then
+		return 0
+	end
+	FileListFetcher__sinit = 1
+	Object__clinit()
+	FileListFetcher__sv_instance = FileListFetcher__new_0()
+	return 0
+end
+function FileListFetcher__initFields(this: int64): int64
+	FileListFetcher__uset_subDirectory(this, SubDirectory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FileListFetcher__initFields(this)
+end
+function FileListFetcher__new_0(): int64
+	FileListFetcher__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileListFetcher local jv_t1: int64 = jsize_FileListFetcher in jnew(jv_t0, jv_t1) end)
+	FileListFetcher__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileListFetcher__s_getInstance_0(): int64
+	FileListFetcher__clinit()
+	return FileListFetcher__sget_instance()
+end
+function FileListFetcher__m_getFiles_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	while true do
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t3: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t2, jv_t3) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__m_getFiles_2__pSA(this: int64, p_path: int64, p_includeExtensions: int64): int64
+	local l_path: int64 = p_path
+	local l_includeExtensions: int64 = p_includeExtensions
+	while true do
+		local l_includeExtensionBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(l_includeExtensions)
+		do
+			local l_index: int64 = 0
+			local jfirst_N69323: boolean = true
+			while true do
+				if (not jfirst_N69323) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N69323 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_visitorFileFilter: int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = l_visitorFileFilter local jv_t2: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t4: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__m_getFiles_2__pSS(this: int64, p_path: int64, p_includeExtension: int64): int64
+	local l_path: int64 = p_path
+	local l_includeExtension: int64 = p_includeExtension
+	while true do
+		local l_includeExtensionBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_visitorFileFilter: int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = l_visitorFileFilter local jv_t2: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t4: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__m_getFiles_3__pSSS(this: int64, p_path: int64, p_pathIncludes: int64, p_includeExtension: int64): int64
+	local l_path: int64 = p_path
+	local l_pathIncludes: int64 = p_pathIncludes
+	local l_includeExtension: int64 = p_includeExtension
+	while true do
+		local l_includeExtensionBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_visitorFileFilter: int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2(l_includeExtensionBasicArrayList, l_pathIncludes))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = l_visitorFileFilter local jv_t2: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t4: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__m_getTrackedFiles_2__pSA(this: int64, p_path: int64, p_includeExtensions: int64): int64
+	local l_path: int64 = p_path
+	local l_includeExtensions: int64 = p_includeExtensions
+	while true do
+		local l_includeExtensionBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(l_includeExtensions)
+		do
+			local l_index: int64 = 0
+			local jfirst_N70932: boolean = true
+			while true do
+				if (not jfirst_N70932) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N70932 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				jm_add_1__hS(l_includeExtensionBasicArrayList, jr_aget(l_includeExtensions, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_visitorFileFilter: int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = l_visitorFileFilter local jv_t2: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t4: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__m_getTrackedFiles_2__pSS(this: int64, p_path: int64, p_includeExtension: int64): int64
+	local l_path: int64 = p_path
+	local l_includeExtension: int64 = p_includeExtension
+	while true do
+		local l_includeExtensionBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_includeExtensionBasicArrayList, l_includeExtension)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_visitorFileFilter: int64 = VisitorFileFilter__new_1(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1(l_includeExtensionBasicArrayList))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = l_visitorFileFilter local jv_t2: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t4: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileListFetcher__m_getDirectories_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	while true do
+		local l_visitorFileFilter: int64 = VisitorFileFilter__new_1(DirectoryBooleanFileVisitor__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = (do local jv_t0: int64 = FileListFetcher__uget_subDirectory(this) local jv_t1: int64 = l_visitorFileFilter local jv_t2: int64 = AbFile__s_createAbFile_1__hS(l_path) in jm_search_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_files
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_printStackTrace_0(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jr_println((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Error: "), jr_strOf(l_e)), jr_str("\x0aMsg: ")) local jv_t4: int64 = jm_getMessage_0(l_e) in jr_concat(jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

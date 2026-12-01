@@ -1,0 +1,261 @@
+-- jpackage org.allbinary.data.tables.user.commerce.money.payment.transaction
+-- jclass TransactionResultEntity extends AbSqlBean implements TransactionResultEntityInterface
+-- jfield TransactionResultEntity logUtil tableName
+global TransactionResultEntity__sinit: int64 = 0
+function TransactionResultEntity__clinit(): int64
+	if (TransactionResultEntity__sinit ~= 0) then
+		return 0
+	end
+	TransactionResultEntity__sinit = 1
+	AbSqlBean__clinit()
+	return 0
+end
+function TransactionResultEntity__initFields(this: int64): int64
+	TransactionResultEntity__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionResultEntity__uset_tableName(this, jr_str("vresults"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransactionResultEntity__init_0(this: int64): int64
+	AbSqlBean__init_1(this, UserDbInitInfo__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionResultEntity__initFields(this)
+	jm_setTableName_1__hS(this, TransactionResultEntity__uget_tableName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransactionResultEntity__new_0(): int64
+	TransactionResultEntity__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransactionResultEntity local jv_t1: int64 = jsize_TransactionResultEntity in jnew(jv_t0, jv_t1) end)
+	TransactionResultEntity__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransactionResultEntity__m_remove_2__pSS(this: int64, p_userName: int64, p_orderNumber: int64): int64
+	local l_userName: int64 = p_userName
+	local l_orderNumber: int64 = p_orderNumber
+	while true do
+		local l_whereHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_put_2__hSO(l_whereHashMap, OrderData__sget_ID(), l_orderNumber)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_put_2__hSS(l_whereHashMap, UserData__sget_USERNAME(), l_userName)
+		if (jexc ~= 0) then
+			break
+		end
+		AbSqlBean__m_deleteWhere_1__hO(this, l_whereHashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TransactionResultEntity__uget_logUtil(this) local jv_t3: int64 = jgetf_SUCCESS(TransactionResultEntity__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("remove") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = TransactionResultEntity__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(TransactionResultEntity__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("remove") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransactionResultEntity__m_add_3__pSSO(this: int64, p_userName: int64, p_orderNumber: int64, p_transactionResultInterface: int64): int64
+	local l_userName: int64 = p_userName
+	local l_orderNumber: int64 = p_orderNumber
+	local l_transactionResultInterface: int64 = p_transactionResultInterface
+	while true do
+		local l_values: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_orderNumber)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_userName)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_addAllList_1__hU(l_values, jm_getValues_0(l_transactionResultInterface))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_calendar: int64 = Calendar__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_time: int64 = jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar)))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_time)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_time)
+		if (jexc ~= 0) then
+			break
+		end
+		AbSqlBean__m_insert_1__hO(this, l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TransactionResultEntity__uget_logUtil(this) local jv_t3: int64 = jgetf_SUCCESS(TransactionResultEntity__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("add") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = TransactionResultEntity__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(TransactionResultEntity__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("add") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransactionResultEntity__m_getTransactionResultInterface_1__pS(this: int64, p_orderNumber: int64): int64
+	local l_orderNumber: int64 = p_orderNumber
+	while true do
+		local l_resultHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_updateKeyAndValue: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_put_2__hSS(l_updateKeyAndValue, OrderData__sget_ID(), l_orderNumber)
+		if (jexc ~= 0) then
+			break
+		end
+		l_resultHashMap = AbSqlBean__m_getRow_1__hO(this, l_updateKeyAndValue)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_resultHashMap ~= 0) then
+			local l_transactionResult: int64 = TransactionResult__new_1(l_resultHashMap)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+				do local jv_t2: int64 = TransactionResultEntity__uget_logUtil(this) local jv_t3: int64 = jgetf_SUCCESS(TransactionResultEntity__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getTransactionResultInterface") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return l_transactionResult
+		else
+			return 0
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = TransactionResultEntity__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(TransactionResultEntity__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("getTransactionResultInterface") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransactionResultEntity__m_createTableStatement_0(this: int64): int64
+	local l_paymentTransactionKeysFactory: int64 = PaymentTransactionKeysFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = (do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(TransactionResultEntity__uget_sqlStrings(this))) local jv_t1: int64 = TransactionResultEntity__uget_tableName(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_START(TransactionResultEntity__uget_sqlStrings(this)) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = OrderData__sget_ID() in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = UserData__sget_USERNAME() in jm_append_1__hS(jv_t8, jv_t9) end) local jv_t11: int64 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = (do local jv_t14: int64 = (do local jv_t12: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_RESULT(l_paymentTransactionKeysFactory))) local jv_t13: int64 = jgetf_MAX_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t12, jv_t13) end) local jv_t15: int64 = jm_toString_0(jgetf_PNREF(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t14, jv_t15) end) local jv_t17: int64 = jgetf_TWELVE_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = (do local jv_t24: int64 = (do local jv_t22: int64 = (do local jv_t20: int64 = (do local jv_t18: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_RESPMSG(l_paymentTransactionKeysFactory))) local jv_t19: int64 = jgetf_BLOB_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t18, jv_t19) end) local jv_t21: int64 = jm_toString_0(jgetf_AUTHCODE(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t20, jv_t21) end) local jv_t23: int64 = jgetf_SIX_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t22, jv_t23) end) local jv_t25: int64 = jm_toString_0(jgetf_AVSADDR(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t24, jv_t25) end) local jv_t27: int64 = jgetf_ONE_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = (do local jv_t34: int64 = (do local jv_t32: int64 = (do local jv_t30: int64 = (do local jv_t28: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_AVSZIP(l_paymentTransactionKeysFactory))) local jv_t29: int64 = jgetf_ONE_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t28, jv_t29) end) local jv_t31: int64 = jm_toString_0(jgetf_ORIGRESULT(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t30, jv_t31) end) local jv_t33: int64 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t32, jv_t33) end) local jv_t35: int64 = jm_toString_0(jgetf_STATUS(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t34, jv_t35) end) local jv_t37: int64 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t36, jv_t37) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t38: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_FRAUDCODE(l_paymentTransactionKeysFactory))) local jv_t39: int64 = jgetf_TWO_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t38, jv_t39) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t40: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_FRAUDMSG(l_paymentTransactionKeysFactory))) local jv_t41: int64 = jgetf_MAX_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t40, jv_t41) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t42: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_ERRCODE(l_paymentTransactionKeysFactory))) local jv_t43: int64 = jgetf_MAX_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t42, jv_t43) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t44: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_SCORE(l_paymentTransactionKeysFactory))) local jv_t45: int64 = jgetf_THREE_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) jm_append_1__hS(jv_t44, jv_t45) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t52: int64 = (do local jv_t50: int64 = (do local jv_t48: int64 = (do local jv_t46: int64 = jm_append_1__hS(l_stringBuffer, jm_toString_0(jgetf_REASON1(l_paymentTransactionKeysFactory))) local jv_t47: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t46, jv_t47) end) local jv_t49: int64 = jm_toString_0(jgetf_REASON2(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t48, jv_t49) end) local jv_t51: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t50, jv_t51) end) local jv_t53: int64 = jm_toString_0(jgetf_REASON3(l_paymentTransactionKeysFactory)) jm_append_1__hS(jv_t52, jv_t53) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t94: int64 = (do local jv_t92: int64 = (do local jv_t90: int64 = (do local jv_t88: int64 = (do local jv_t86: int64 = (do local jv_t84: int64 = (do local jv_t82: int64 = (do local jv_t80: int64 = (do local jv_t78: int64 = (do local jv_t76: int64 = (do local jv_t74: int64 = (do local jv_t72: int64 = (do local jv_t70: int64 = (do local jv_t68: int64 = (do local jv_t66: int64 = (do local jv_t64: int64 = (do local jv_t62: int64 = (do local jv_t60: int64 = (do local jv_t58: int64 = (do local jv_t56: int64 = (do local jv_t54: int64 = jm_append_1__hS(l_stringBuffer, jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this))) local jv_t55: int64 = jm_toString_0(jgetf_EXCEPTION1(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t54, jv_t55) end) local jv_t57: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t56, jv_t57) end) local jv_t59: int64 = jm_toString_0(jgetf_EXCEPTION2(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t58, jv_t59) end) local jv_t61: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t60, jv_t61) end) local jv_t63: int64 = jm_toString_0(jgetf_EXCEPTION3(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t62, jv_t63) end) local jv_t65: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t64, jv_t65) end) local jv_t67: int64 = jm_toString_0(jgetf_EXCEPTION4(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t66, jv_t67) end) local jv_t69: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t68, jv_t69) end) local jv_t71: int64 = jm_toString_0(jgetf_EXCEPTION5(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t70, jv_t71) end) local jv_t73: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t72, jv_t73) end) local jv_t75: int64 = jm_toString_0(jgetf_EXCEPTION6(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t74, jv_t75) end) local jv_t77: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t76, jv_t77) end) local jv_t79: int64 = jm_toString_0(jgetf_EXCEPTION7(l_paymentTransactionKeysFactory)) in jm_append_1__hS(jv_t78, jv_t79) end) local jv_t81: int64 = jgetf_FOUR_INT_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t80, jv_t81) end) local jv_t83: int64 = jgetf_LASTMODIFIED(EntryData__s_getInstance_0()) in jm_append_1__hS(jv_t82, jv_t83) end) local jv_t85: int64 = jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t84, jv_t85) end) local jv_t87: int64 = jgetf_TIMECREATED(EntryData__s_getInstance_0()) in jm_append_1__hS(jv_t86, jv_t87) end) local jv_t89: int64 = jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL(TransactionResultEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t88, jv_t89) end) local jv_t91: int64 = jgetf_PRIMARY_KEY(TransactionResultEntity__uget_sqlStrings(this)) in jm_append_1__hS(jv_t90, jv_t91) end) local jv_t93: int64 = OrderData__sget_ID() in jm_append_1__hS(jv_t92, jv_t93) end) local jv_t95: int64 = jgetf_END(TransactionResultEntity__uget_sqlStrings(this)) jm_append_1__hS(jv_t94, jv_t95) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function TransactionResultEntity__m_createTable_0(this: int64): int64
+	return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+end
+function TransactionResultEntity__m_dropTable_0(this: int64): int64
+	return AbSqlBean__m_dropTable_0(this)
+end
+

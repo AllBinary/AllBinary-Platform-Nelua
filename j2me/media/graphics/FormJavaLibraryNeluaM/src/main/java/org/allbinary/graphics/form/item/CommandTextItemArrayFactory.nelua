@@ -1,0 +1,132 @@
+-- jpackage org.allbinary.graphics.form.item
+-- jclass CommandTextItemArrayFactory extends Object
+-- jfield CommandTextItemArrayFactory list visitorInterface
+global CommandTextItemArrayFactory__sinit: int64 = 0
+function CommandTextItemArrayFactory__clinit(): int64
+	if (CommandTextItemArrayFactory__sinit ~= 0) then
+		return 0
+	end
+	CommandTextItemArrayFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CommandTextItemArrayFactory__initFields(this: int64): int64
+	CommandTextItemArrayFactory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandTextItemArrayFactory__init_1(this: int64, p_visitorInterface: int64): int64
+	local l_visitorInterface: int64 = p_visitorInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandTextItemArrayFactory__initFields(this)
+	CommandTextItemArrayFactory__uset_visitorInterface(this, l_visitorInterface)
+	return 0
+end
+function CommandTextItemArrayFactory__new_1(p_visitorInterface: int64): int64
+	CommandTextItemArrayFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommandTextItemArrayFactory local jv_t1: int64 = jsize_CommandTextItemArrayFactory in jnew(jv_t0, jv_t1) end)
+	CommandTextItemArrayFactory__init_1(this, p_visitorInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CommandTextItemArrayFactory__m_getInstance_3__pOOO(this: int64, p_vector: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_vector: int64 = p_vector
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	local l_vectorUtil: int64 = VectorUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_getSize_1__hO(l_vectorUtil, l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(CommandTextItemArrayFactory__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_textItem: int64 = 0
+	local l_priorityLimit: int64 = 7
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_isLargeEnoughDisplayForBigMenu: int64 = jb(((jt(jm_isPortrait_0(l_displayInfo)) and (do local jl_t0: int64 = jm_getLastHeight_0(l_displayInfo) in (jl_t0 >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())) end)) or (jt(jnot(jm_isPortrait_0(l_displayInfo))) and (do local jl_t1: int64 = jm_getLastWidth_0(l_displayInfo) in (jl_t1 >= jgetf_MEDIUM_WIDTH(ScreenInfo__s_getInstance_0())) end))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jnot(l_isLargeEnoughDisplayForBigMenu)) and (l_size > 3)) then
+		l_priorityLimit = 3
+	end
+	local l_command: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N73682: boolean = true
+		while true do
+			if (not jfirst_N73682) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73682 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_command = jm_elementAt_2__hOI(l_vectorUtil, l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_getPriority_0(l_command) < l_priorityLimit) then
+				local l_aBoolean: int64 = jm_visit_1__hO(CommandTextItemArrayFactory__uget_visitorInterface(this), l_command)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jm_booleanValue_0(l_aBoolean)) then
+					l_textItem = (do local jv_t2: int64 = l_command local jv_t3: int64 = LcduiImageItem__sget_LAYOUT_DEFAULT() local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = l_backgroundBasicColor local jv_t6: int64 = l_foregroundBasicColor in CommandTextItem__new_5(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_add_1__hO(CommandTextItemArrayFactory__uget_list(this), l_textItem)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_textItemArray: int64 = jr_newArray(jm_size_0(CommandTextItemArrayFactory__uget_list(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size2: int64 = jr_alen(l_textItemArray)
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N74217: boolean = true
+		while true do
+			if (not jfirst_N74217) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N74217 = false
+			if (not (l_index_d1 < l_size2)) then
+				break
+			end
+			jr_aset(l_textItemArray, l_index_d1, jr_aget(jgetf_objectArray(CommandTextItemArrayFactory__uget_list(this)), l_index_d1))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_textItemArray
+end
+

@@ -1,0 +1,475 @@
+-- jpackage org.allbinary.media.audio
+-- jclass AndroidMediaPlayerWrapperListener extends Object
+-- jfield AndroidMediaPlayerWrapperListener logUtil commonStrings androidMediaPlayerWrapper mOnBufferingUpdateListener mOnPreparedListener mOnErrorListener mOnCompletionListener
+global AndroidMediaPlayerWrapperListener__sinit: int64 = 0
+function AndroidMediaPlayerWrapperListener__clinit(): int64
+	if (AndroidMediaPlayerWrapperListener__sinit ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__initFields(this: int64): int64
+	AndroidMediaPlayerWrapperListener__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapper(this, AndroidMediaPlayerWrapper__sget_NULL_ANDROID_MEDIA_PLAYER_WRAPPER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__uset_mOnBufferingUpdateListener(this, AndroidMediaPlayerOnBufferingUpdateListener__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__uset_mOnPreparedListener(this, AndroidMediaPlayerOnPreparedListener__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__uset_mOnErrorListener(this, AndroidMediaPlayerOnErrorListener__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__uset_mOnCompletionListener(this, AndroidMediaPlayerOnCompletionListener__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__init_1(this: int64, p_androidMediaPlayerWrapper: int64): int64
+	local l_androidMediaPlayerWrapper: int64 = p_androidMediaPlayerWrapper
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__initFields(this)
+	while true do
+		do local jv_t0: int64 = AndroidMediaPlayerWrapperListener__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AndroidMediaPlayerWrapperListener__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapper(this, l_androidMediaPlayerWrapper)
+		local l_mediaPlayer: int64 = jm_getMediaPlayer_0(l_androidMediaPlayerWrapper)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setOnCompletionListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnCompletionListener(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setOnBufferingUpdateListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnBufferingUpdateListener(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setOnPreparedListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnPreparedListener(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setOnErrorListener_1__hO(l_mediaPlayer, AndroidMediaPlayerWrapperListener__uget_mOnErrorListener(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = AndroidMediaPlayerWrapperListener__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(AndroidMediaPlayerWrapperListener__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_CONSTRUCTOR(AndroidMediaPlayerWrapperListener__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapper: int64): int64
+	AndroidMediaPlayerWrapperListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidMediaPlayerWrapperListener local jv_t1: int64 = jsize_AndroidMediaPlayerWrapperListener in jnew(jv_t0, jv_t1) end)
+	AndroidMediaPlayerWrapperListener__init_1(this, p_androidMediaPlayerWrapper)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+-- jclass MediaPlayerOnBufferingUpdateListener extends Object implements OnBufferingUpdateListener
+-- jfield MediaPlayerOnBufferingUpdateListener jouter
+-- jouter MediaPlayerOnBufferingUpdateListener AndroidMediaPlayerWrapperListener
+global MediaPlayerOnBufferingUpdateListener__sinit: int64 = 0
+function MediaPlayerOnBufferingUpdateListener__clinit(): int64
+	if (MediaPlayerOnBufferingUpdateListener__sinit ~= 0) then
+		return 0
+	end
+	MediaPlayerOnBufferingUpdateListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MediaPlayerOnBufferingUpdateListener__initFields(this: int64): int64
+	return 0
+end
+function MediaPlayerOnBufferingUpdateListener__init_1(this: int64, p_jouter: int64): int64
+	MediaPlayerOnBufferingUpdateListener__uset_jouter(this, p_jouter)
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MediaPlayerOnBufferingUpdateListener__initFields(this)
+end
+function MediaPlayerOnBufferingUpdateListener__new_1(p_jouter: int64): int64
+	MediaPlayerOnBufferingUpdateListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaPlayerOnBufferingUpdateListener local jv_t1: int64 = jsize_MediaPlayerOnBufferingUpdateListener in jnew(jv_t0, jv_t1) end)
+	MediaPlayerOnBufferingUpdateListener__init_1(this, p_jouter)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI(this: int64, p_mediaPlayer: int64, p_i: int64): int64
+	local l_mediaPlayer: int64 = p_mediaPlayer
+	local l_i: int64 = p_i
+	return 0
+end
+-- jclass MediaPlayerOnPreparedListener extends Object implements OnPreparedListener
+-- jfield MediaPlayerOnPreparedListener jouter
+-- jouter MediaPlayerOnPreparedListener AndroidMediaPlayerWrapperListener
+global MediaPlayerOnPreparedListener__sinit: int64 = 0
+function MediaPlayerOnPreparedListener__clinit(): int64
+	if (MediaPlayerOnPreparedListener__sinit ~= 0) then
+		return 0
+	end
+	MediaPlayerOnPreparedListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MediaPlayerOnPreparedListener__initFields(this: int64): int64
+	return 0
+end
+function MediaPlayerOnPreparedListener__init_1(this: int64, p_jouter: int64): int64
+	MediaPlayerOnPreparedListener__uset_jouter(this, p_jouter)
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MediaPlayerOnPreparedListener__initFields(this)
+end
+function MediaPlayerOnPreparedListener__new_1(p_jouter: int64): int64
+	MediaPlayerOnPreparedListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaPlayerOnPreparedListener local jv_t1: int64 = jsize_MediaPlayerOnPreparedListener in jnew(jv_t0, jv_t1) end)
+	MediaPlayerOnPreparedListener__init_1(this, p_jouter)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO(this: int64, p_mp: int64): int64
+	local l_mp: int64 = p_mp
+	return 0
+end
+-- jclass MediaPlayerOnErrorListener extends Object implements OnErrorListener
+-- jfield MediaPlayerOnErrorListener jouter
+-- jouter MediaPlayerOnErrorListener AndroidMediaPlayerWrapperListener
+global MediaPlayerOnErrorListener__sinit: int64 = 0
+function MediaPlayerOnErrorListener__clinit(): int64
+	if (MediaPlayerOnErrorListener__sinit ~= 0) then
+		return 0
+	end
+	MediaPlayerOnErrorListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MediaPlayerOnErrorListener__initFields(this: int64): int64
+	return 0
+end
+function MediaPlayerOnErrorListener__init_1(this: int64, p_jouter: int64): int64
+	MediaPlayerOnErrorListener__uset_jouter(this, p_jouter)
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MediaPlayerOnErrorListener__initFields(this)
+end
+function MediaPlayerOnErrorListener__new_1(p_jouter: int64): int64
+	MediaPlayerOnErrorListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaPlayerOnErrorListener local jv_t1: int64 = jsize_MediaPlayerOnErrorListener in jnew(jv_t0, jv_t1) end)
+	MediaPlayerOnErrorListener__init_1(this, p_jouter)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onError_3__pOII(this: int64, p_mp: int64, p_what: int64, p_extra: int64): int64
+	local l_mp: int64 = p_mp
+	local l_what: int64 = p_what
+	local l_extra: int64 = p_extra
+	return 0
+end
+-- jclass MediaPlayerOnCompletionListener extends Object implements OnCompletionListener
+-- jfield MediaPlayerOnCompletionListener jouter
+-- jouter MediaPlayerOnCompletionListener AndroidMediaPlayerWrapperListener
+global MediaPlayerOnCompletionListener__sinit: int64 = 0
+function MediaPlayerOnCompletionListener__clinit(): int64
+	if (MediaPlayerOnCompletionListener__sinit ~= 0) then
+		return 0
+	end
+	MediaPlayerOnCompletionListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MediaPlayerOnCompletionListener__initFields(this: int64): int64
+	return 0
+end
+function MediaPlayerOnCompletionListener__init_1(this: int64, p_jouter: int64): int64
+	MediaPlayerOnCompletionListener__uset_jouter(this, p_jouter)
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MediaPlayerOnCompletionListener__initFields(this)
+end
+function MediaPlayerOnCompletionListener__new_1(p_jouter: int64): int64
+	MediaPlayerOnCompletionListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaPlayerOnCompletionListener local jv_t1: int64 = jsize_MediaPlayerOnCompletionListener in jnew(jv_t0, jv_t1) end)
+	MediaPlayerOnCompletionListener__init_1(this, p_jouter)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO(this: int64, p_mp: int64): int64
+	local l_mp: int64 = p_mp
+	return 0
+end
+-- jclass AndroidMediaPlayerOnBufferingUpdateListener extends Object
+-- jfield AndroidMediaPlayerOnBufferingUpdateListener jouter ON_BUFFERING_UPDATE androidMediaPlayerWrapperListener
+-- jouter AndroidMediaPlayerOnBufferingUpdateListener AndroidMediaPlayerWrapperListener
+global AndroidMediaPlayerOnBufferingUpdateListener__sinit: int64 = 0
+function AndroidMediaPlayerOnBufferingUpdateListener__clinit(): int64
+	if (AndroidMediaPlayerOnBufferingUpdateListener__sinit ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerOnBufferingUpdateListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AndroidMediaPlayerOnBufferingUpdateListener__initFields(this: int64): int64
+	AndroidMediaPlayerOnBufferingUpdateListener__uset_ON_BUFFERING_UPDATE(this, jr_str("onBufferingUpdate()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__init_1(this: int64, p_androidMediaPlayerWrapperListener: int64): int64
+	local l_androidMediaPlayerWrapperListener: int64 = p_androidMediaPlayerWrapperListener
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__initFields(this)
+	AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(this, l_androidMediaPlayerWrapperListener)
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: int64): int64
+	AndroidMediaPlayerWrapperListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidMediaPlayerWrapperListener local jv_t1: int64 = jsize_AndroidMediaPlayerWrapperListener in jnew(jv_t0, jv_t1) end)
+	AndroidMediaPlayerWrapperListener__init_1(this, p_androidMediaPlayerWrapperListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onBufferingUpdate_2__pOI(this: int64, p_mediaPlayer: int64, p_i: int64): int64
+	local l_mediaPlayer: int64 = p_mediaPlayer
+	local l_i: int64 = p_i
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Update buffer: ")), l_i), jr_str("%"))) local jv_t2: int64 = this local jv_t3: int64 = AndroidMediaPlayerWrapperListener__uget_ON_BUFFERING_UPDATE(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(this)) local jv_t5: int64 = PlayerListener__sget_DEVICE_UNAVAILABLE() jm_update_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass AndroidMediaPlayerOnPreparedListener extends Object
+-- jfield AndroidMediaPlayerOnPreparedListener jouter ON_PREPARE androidMediaPlayerWrapperListener
+-- jouter AndroidMediaPlayerOnPreparedListener AndroidMediaPlayerWrapperListener
+global AndroidMediaPlayerOnPreparedListener__sinit: int64 = 0
+function AndroidMediaPlayerOnPreparedListener__clinit(): int64
+	if (AndroidMediaPlayerOnPreparedListener__sinit ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerOnPreparedListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AndroidMediaPlayerOnPreparedListener__initFields(this: int64): int64
+	AndroidMediaPlayerOnPreparedListener__uset_ON_PREPARE(this, jr_str("onPrepare()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__init_1(this: int64, p_androidMediaPlayerWrapperListener: int64): int64
+	local l_androidMediaPlayerWrapperListener: int64 = p_androidMediaPlayerWrapperListener
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__initFields(this)
+	AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(this, l_androidMediaPlayerWrapperListener)
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: int64): int64
+	AndroidMediaPlayerWrapperListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidMediaPlayerWrapperListener local jv_t1: int64 = jsize_AndroidMediaPlayerWrapperListener in jnew(jv_t0, jv_t1) end)
+	AndroidMediaPlayerWrapperListener__init_1(this, p_androidMediaPlayerWrapperListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onPrepared_1__pO(this: int64, p_mp: int64): int64
+	local l_mp: int64 = p_mp
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_START(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = AndroidMediaPlayerWrapperListener__uget_ON_PREPARE(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(this)) local jv_t5: int64 = PlayerListener__sget_DEVICE_AVAILABLE() jm_update_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass AndroidMediaPlayerOnErrorListener extends Object
+-- jfield AndroidMediaPlayerOnErrorListener jouter ON_ERROR androidMediaPlayerWrapperListener
+-- jouter AndroidMediaPlayerOnErrorListener AndroidMediaPlayerWrapperListener
+global AndroidMediaPlayerOnErrorListener__sinit: int64 = 0
+function AndroidMediaPlayerOnErrorListener__clinit(): int64
+	if (AndroidMediaPlayerOnErrorListener__sinit ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerOnErrorListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AndroidMediaPlayerOnErrorListener__initFields(this: int64): int64
+	AndroidMediaPlayerOnErrorListener__uset_ON_ERROR(this, jr_str("onError()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__init_1(this: int64, p_androidMediaPlayerWrapperListener: int64): int64
+	local l_androidMediaPlayerWrapperListener: int64 = p_androidMediaPlayerWrapperListener
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__initFields(this)
+	AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(this, l_androidMediaPlayerWrapperListener)
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: int64): int64
+	AndroidMediaPlayerWrapperListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidMediaPlayerWrapperListener local jv_t1: int64 = jsize_AndroidMediaPlayerWrapperListener in jnew(jv_t0, jv_t1) end)
+	AndroidMediaPlayerWrapperListener__init_1(this, p_androidMediaPlayerWrapperListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onError_3__pOII(this: int64, p_mp: int64, p_what: int64, p_extra: int64): int64
+	local l_mp: int64 = p_mp
+	local l_what: int64 = p_what
+	local l_extra: int64 = p_extra
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = l_logUtil local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_LABEL(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str("What: ")), l_what), jr_str(" Extra: ")), l_extra)) local jv_t4: int64 = this local jv_t5: int64 = AndroidMediaPlayerWrapperListener__uget_ON_ERROR(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(this)) local jv_t7: int64 = PlayerListener__sget_ERROR() jm_update_1__hS(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+-- jclass AndroidMediaPlayerOnCompletionListener extends Object
+-- jfield AndroidMediaPlayerOnCompletionListener jouter ON_COMPLETE androidMediaPlayerWrapperListener
+-- jouter AndroidMediaPlayerOnCompletionListener AndroidMediaPlayerWrapperListener
+global AndroidMediaPlayerOnCompletionListener__sinit: int64 = 0
+function AndroidMediaPlayerOnCompletionListener__clinit(): int64
+	if (AndroidMediaPlayerOnCompletionListener__sinit ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerOnCompletionListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AndroidMediaPlayerOnCompletionListener__initFields(this: int64): int64
+	AndroidMediaPlayerOnCompletionListener__uset_ON_COMPLETE(this, jr_str("onComplete()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__init_1(this: int64, p_androidMediaPlayerWrapperListener: int64): int64
+	local l_androidMediaPlayerWrapperListener: int64 = p_androidMediaPlayerWrapperListener
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidMediaPlayerWrapperListener__initFields(this)
+	AndroidMediaPlayerWrapperListener__uset_androidMediaPlayerWrapperListener(this, l_androidMediaPlayerWrapperListener)
+	return 0
+end
+function AndroidMediaPlayerWrapperListener__new_1(p_androidMediaPlayerWrapperListener: int64): int64
+	AndroidMediaPlayerWrapperListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidMediaPlayerWrapperListener local jv_t1: int64 = jsize_AndroidMediaPlayerWrapperListener in jnew(jv_t0, jv_t1) end)
+	AndroidMediaPlayerWrapperListener__init_1(this, p_androidMediaPlayerWrapperListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidMediaPlayerWrapperListener__m_onCompletion_1__pO(this: int64, p_mp: int64): int64
+	local l_mp: int64 = p_mp
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_START(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = AndroidMediaPlayerWrapperListener__uget_ON_COMPLETE(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = jgetf_androidMediaPlayerWrapper(AndroidMediaPlayerWrapperListener__uget_androidMediaPlayerWrapperListener(this)) local jv_t5: int64 = PlayerListener__sget_END_OF_MEDIA() jm_update_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

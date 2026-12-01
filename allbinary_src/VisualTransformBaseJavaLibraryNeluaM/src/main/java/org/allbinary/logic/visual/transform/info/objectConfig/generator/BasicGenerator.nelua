@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.logic.visual.transform.info.objectConfig.generator
+-- jclass BasicGenerator extends TransformInfoObjectConfigGenerator
+-- jfield BasicGenerator logUtil
+global BasicGenerator__sinit: int64 = 0
+function BasicGenerator__clinit(): int64
+	if (BasicGenerator__sinit ~= 0) then
+		return 0
+	end
+	BasicGenerator__sinit = 1
+	TransformInfoObjectConfigGenerator__clinit()
+	return 0
+end
+function BasicGenerator__initFields(this: int64): int64
+	BasicGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGenerator__init_0(this: int64): int64
+	TransformInfoObjectConfigGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGenerator__initFields(this)
+	return 0
+end
+function BasicGenerator__new_0(): int64
+	BasicGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGenerator local jv_t1: int64 = jsize_BasicGenerator in jnew(jv_t0, jv_t1) end)
+	BasicGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGenerator__m_process_1__pS(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = BasicGenerator__uget_logUtil(this) local jv_t3: int64 = jr_str("Processing") local jv_t4: int64 = this local jv_t5: int64 = jgetf_PROCESS(BasicGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_input
+end
+

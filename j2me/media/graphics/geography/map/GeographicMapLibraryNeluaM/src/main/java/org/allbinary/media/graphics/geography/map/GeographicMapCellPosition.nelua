@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellPosition extends CellPosition
+-- jfield GeographicMapCellPosition point midPoint
+global GeographicMapCellPosition__sinit: int64 = 0
+function GeographicMapCellPosition__clinit(): int64
+	if (GeographicMapCellPosition__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellPosition__sinit = 1
+	CellPosition__clinit()
+	return 0
+end
+function GeographicMapCellPosition__initFields(this: int64): int64
+	return 0
+end
+function GeographicMapCellPosition__init_6(this: int64, p_column: int64, p_row: int64, p_columns: int64, p_rows: int64, p_width: int64, p_height: int64): int64
+	local l_column: int64 = p_column
+	local l_row: int64 = p_row
+	local l_columns: int64 = p_columns
+	local l_rows: int64 = p_rows
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	CellPosition__init_4(this, l_column, l_row, l_columns, l_rows)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPosition__initFields(this)
+	local l_x: int64 = ji((jm_getColumn_0(this) * l_width))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = ji((jm_getRow_0(this) * l_height))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPosition__uset_point(this, jm_createXY_2__hII(l_pointFactory, l_x, l_y))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPosition__uset_midPoint(this, jm_createXY_2__hII(l_pointFactory, ji((l_x + (jishr(l_width, 1)))), ji((l_y + (jishr(l_height, 1))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellPosition__new_6(p_column: int64, p_row: int64, p_columns: int64, p_rows: int64, p_width: int64, p_height: int64): int64
+	GeographicMapCellPosition__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellPosition local jv_t1: int64 = jsize_GeographicMapCellPosition in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellPosition__init_6(this, p_column, p_row, p_columns, p_rows, p_width, p_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellPosition__m_getPoint_0(this: int64): int64
+	return GeographicMapCellPosition__uget_point(this)
+end
+function GeographicMapCellPosition__m_getMidPoint_0(this: int64): int64
+	return GeographicMapCellPosition__uget_midPoint(this)
+end
+function GeographicMapCellPosition__m_setMidPoint_1__pO(this: int64, p_midPoint: int64): int64
+	local l_midPoint: int64 = p_midPoint
+	GeographicMapCellPosition__uset_midPoint(this, l_midPoint)
+	return 0
+end
+

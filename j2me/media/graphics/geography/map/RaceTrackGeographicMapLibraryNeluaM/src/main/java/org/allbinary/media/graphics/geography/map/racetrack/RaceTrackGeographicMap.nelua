@@ -1,0 +1,116 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass RaceTrackGeographicMap extends BaseRaceTrackGeographicMap
+-- jfield RaceTrackGeographicMap customMapGenerator
+global RaceTrackGeographicMap__sinit: int64 = 0
+function RaceTrackGeographicMap__clinit(): int64
+	if (RaceTrackGeographicMap__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackGeographicMap__sinit = 1
+	BaseRaceTrackGeographicMap__clinit()
+	return 0
+end
+function RaceTrackGeographicMap__initFields(this: int64): int64
+	return 0
+end
+function RaceTrackGeographicMap__init_7(this: int64, p_raceTrackInfo: int64, p_raceTrackData: int64, p_tiledLayerFactoryInterface: int64, p_geographicMapCellPositionFactoryInterface: int64, p_geographicMapCellPositionBaseFactory: int64, p_geographicMapCellTypeFactory: int64, p_customMapGeneratorBaseFactory: int64): int64
+	local l_raceTrackInfo: int64 = p_raceTrackInfo
+	local l_raceTrackData: int64 = p_raceTrackData
+	local l_tiledLayerFactoryInterface: int64 = p_tiledLayerFactoryInterface
+	local l_geographicMapCellPositionFactoryInterface: int64 = p_geographicMapCellPositionFactoryInterface
+	local l_geographicMapCellPositionBaseFactory: int64 = p_geographicMapCellPositionBaseFactory
+	local l_geographicMapCellTypeFactory: int64 = p_geographicMapCellTypeFactory
+	local l_customMapGeneratorBaseFactory: int64 = p_customMapGeneratorBaseFactory
+	do local jv_t0: int64 = this local jv_t1: int64 = l_raceTrackInfo local jv_t2: int64 = l_raceTrackData local jv_t3: int64 = jm_getInstance_2__hOO(l_tiledLayerFactoryInterface, l_raceTrackInfo, l_raceTrackData) local jv_t4: int64 = jm_getInstance_5__hOOOOO(BasicGeographicMapFactory__new_0(), l_raceTrackInfo, l_raceTrackData, l_tiledLayerFactoryInterface, l_geographicMapCellPositionFactoryInterface, l_geographicMapCellTypeFactory) local jv_t5: int64 = l_geographicMapCellPositionFactoryInterface local jv_t6: int64 = l_geographicMapCellPositionBaseFactory local jv_t7: int64 = l_geographicMapCellTypeFactory BaseRaceTrackGeographicMap__init_7(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackGeographicMap__initFields(this)
+	RaceTrackGeographicMap__uset_customMapGenerator(this, jm_create_1__hO(l_customMapGeneratorBaseFactory, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTrackGeographicMap__new_7(p_raceTrackInfo: int64, p_raceTrackData: int64, p_tiledLayerFactoryInterface: int64, p_geographicMapCellPositionFactoryInterface: int64, p_geographicMapCellPositionBaseFactory: int64, p_geographicMapCellTypeFactory: int64, p_customMapGeneratorBaseFactory: int64): int64
+	RaceTrackGeographicMap__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTrackGeographicMap local jv_t1: int64 = jsize_RaceTrackGeographicMap in jnew(jv_t0, jv_t1) end)
+	RaceTrackGeographicMap__init_7(this, p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory, p_customMapGeneratorBaseFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceTrackGeographicMap__m_getCustomMapGenerator_0(this: int64): int64
+	return RaceTrackGeographicMap__uget_customMapGenerator(this)
+end
+function RaceTrackGeographicMap__m_isValid_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_customMapArray: int64 = jm_getCustomMapArray_0(RaceTrackGeographicMap__uget_customMapGenerator(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_getColumn_0(l_geographicMapCellPosition) in (jl_t0 >= jr_alen(jr_aget(l_customMapArray, 0))) end) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Column: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, jm_getColumn_0(l_geographicMapCellPosition))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" not in: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, jr_alen(jr_aget(l_customMapArray, 0)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t1: int64 = RaceTrackGeographicMap__uget_logUtil(this) local jv_t2: int64 = jm_toString_0(l_stringBuffer) local jv_t3: int64 = this local jv_t4: int64 = jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (do local jl_t5: int64 = jm_getColumn_0(l_geographicMapCellPosition) in (jl_t5 == jr_alen(jr_aget(l_customMapArray, 0))) end) then
+			return 1
+		else
+			return 0
+		end
+	elseif (do local jl_t6: int64 = jm_getRow_0(l_geographicMapCellPosition) in (jl_t6 > jr_alen(l_customMapArray)) end) then
+		local l_stringBuffer_d1: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer_d1, jr_str("Row: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer_d1, jm_getRow_0(l_geographicMapCellPosition))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer_d1, jr_str(" not in: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer_d1, jr_alen(l_customMapArray))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t7: int64 = RaceTrackGeographicMap__uget_logUtil(this) local jv_t8: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t9: int64 = this local jv_t10: int64 = jgetf_IS_VALID(RaceTrackGeographicMap__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (do local jl_t11: int64 = jm_getRow_0(l_geographicMapCellPosition) in (jl_t11 == jr_alen(l_customMapArray)) end) then
+			return 1
+		else
+			return 0
+		end
+	end
+	return 1
+end
+

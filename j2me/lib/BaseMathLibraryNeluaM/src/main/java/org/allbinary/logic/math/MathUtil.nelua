@@ -1,0 +1,121 @@
+-- jpackage org.allbinary.logic.math
+-- jclass MathUtil extends Object
+-- jfield MathUtil ACCURACY
+global MathUtil__sinit: int64 = 0
+global MathUtil__sv_instance: int64 = 0
+function MathUtil__sget_instance(): int64
+	MathUtil__clinit()
+	return MathUtil__sv_instance
+end
+function MathUtil__sset_instance(v: int64): int64
+	MathUtil__clinit()
+	MathUtil__sv_instance = v
+	return v
+end
+function MathUtil__clinit(): int64
+	if (MathUtil__sinit ~= 0) then
+		return 0
+	end
+	MathUtil__sinit = 1
+	Object__clinit()
+	MathUtil__sv_instance = MathUtil__new_0()
+	return 0
+end
+function MathUtil__initFields(this: int64): int64
+	MathUtil__uset_ACCURACY(this, 100)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MathUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MathUtil__initFields(this)
+end
+function MathUtil__new_0(): int64
+	MathUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MathUtil local jv_t1: int64 = jsize_MathUtil in jnew(jv_t0, jv_t1) end)
+	MathUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MathUtil__s_getInstance_0(): int64
+	MathUtil__clinit()
+	return MathUtil__sget_instance()
+end
+function MathUtil__m_getTotalDigits_1__pI(this: int64, p_digits: int64): int64
+	local l_digits: int64 = p_digits
+	local l_total: int64 = 0
+	while (l_digits > 0) do
+		l_digits = jidiv(l_digits, 10)
+		l_total = ji((l_total + 1))
+	end
+	return l_total
+end
+function MathUtil__m_sqrt_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	if (l_value <= 1) then
+		return l_value
+	end
+	local l_accumulated: int64 = jishr(l_value, 1)
+	local l_result: int64 = jishr((ji((l_accumulated + (jidiv(l_value, l_accumulated))))), 1)
+	local jfirst_N66096: boolean = true
+	while true do
+		if ((not jfirst_N66096) and (not (l_accumulated > l_result))) then
+			break
+		end
+		jfirst_N66096 = false
+		l_accumulated = l_result
+		l_result = jishr((ji((l_accumulated + (jidiv(l_value, l_accumulated))))), 1)
+	end
+	return l_accumulated
+end
+function MathUtil__m_sqrtd_1__pI(this: int64, p_x: int64): int64
+	local l_x: int64 = p_x
+	if (l_x == 0) then
+		return jd(0.0)
+	end
+	if (l_x < 0) then
+		return jd((0.0 - jf(jd(1.0))))
+	end
+	local l_result: int64 = jl2d(l_x)
+	do
+		local l_index: int64 = 0
+		local jfirst_N66452: boolean = true
+		while true do
+			if (not jfirst_N66452) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66452 = false
+			if (not (l_index < MathUtil__uget_ACCURACY(this))) then
+				break
+			end
+			l_result = jd((jf((jd((jf(l_result) + jf((jd((jf(jl2d(l_x)) / jf(l_result))))))))) / jf(jd(2.0))))
+		end
+	end
+	return l_result
+end
+function MathUtil__m_abs_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return (do if (l_value < 0) then in ji((0 - l_value)) else in l_value end end)
+end
+function MathUtil__m_abslong_1__pL(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return (do if (l_value < 0) then in jlneg(l_value) else in l_value end end)
+end
+function MathUtil__m_min_2__pII(this: int64, p_value: int64, p_value2: int64): int64
+	local l_value: int64 = p_value
+	local l_value2: int64 = p_value2
+	return (do if (l_value <= l_value2) then in l_value else in l_value2 end end)
+end
+function MathUtil__m_max_2__pII(this: int64, p_value: int64, p_value2: int64): int64
+	local l_value: int64 = p_value
+	local l_value2: int64 = p_value2
+	return (do if (l_value >= l_value2) then in l_value else in l_value2 end end)
+end
+

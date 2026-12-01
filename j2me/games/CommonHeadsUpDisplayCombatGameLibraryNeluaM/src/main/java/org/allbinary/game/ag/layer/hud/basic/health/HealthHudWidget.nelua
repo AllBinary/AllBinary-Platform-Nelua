@@ -1,0 +1,173 @@
+-- jpackage org.allbinary.game.ag.layer.hud.basic.health
+-- jclass HealthHudWidget extends BasicHud implements PaintableInterface HealthListenerInterface
+-- jfield HealthHudWidget healthScale animationInterface healthInterface max xArray gameTickTimeDelayHelper timeDelayHelper slowBeatTimeDelayHelper mediumBeatTimeDelayHelper fastBeatTimeDelayHelper
+global HealthHudWidget__sinit: int64 = 0
+function HealthHudWidget__clinit(): int64
+	if (HealthHudWidget__sinit ~= 0) then
+		return 0
+	end
+	HealthHudWidget__sinit = 1
+	BasicHud__clinit()
+	return 0
+end
+function HealthHudWidget__initFields(this: int64): int64
+	HealthHudWidget__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_timeDelayHelper(this, NoTimeDelayHelper__sget_SINGLETON())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_slowBeatTimeDelayHelper(this, TimeDelayHelper__new_1(1280))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_mediumBeatTimeDelayHelper(this, TimeDelayHelper__new_1(640))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_fastBeatTimeDelayHelper(this, TimeDelayHelper__new_1(320))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthHudWidget__init_4(this: int64, p_animationInterface: int64, p_healthInterface: int64, p_location: int64, p_direction: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	local l_healthInterface: int64 = p_healthInterface
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	BasicHud__init_4(this, l_location, l_direction, 2, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__initFields(this)
+	HealthHudWidget__uset_animationInterface(this, l_animationInterface)
+	HealthHudWidget__uset_healthInterface(this, l_healthInterface)
+	jm_addListener_1__hO(HealthHudWidget__uget_healthInterface(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_healthScale(this, ji(((jidiv(jm_getMaxHealth_0(HealthHudWidget__uget_healthInterface(this)), 6)) + 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_onHealthChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_updateMaxWidth(this, ji((jm_getMaxHealth_0(l_healthInterface) * 16)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_updateMaxHeight(this, 16)
+	HealthHudWidget__uset_xArray(this, jr_newArray(30))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthHudWidget__new_4(p_animationInterface: int64, p_healthInterface: int64, p_location: int64, p_direction: int64): int64
+	HealthHudWidget__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HealthHudWidget local jv_t1: int64 = jsize_HealthHudWidget in jnew(jv_t0, jv_t1) end)
+	HealthHudWidget__init_4(this, p_animationInterface, p_healthInterface, p_location, p_direction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HealthHudWidget__m_update_0(this: int64): int64
+	if (HealthHudWidget__uget_xArray(this) ~= 0) then
+		do
+			local l_index: int64 = 0
+			local jfirst_N70183: boolean = true
+			while true do
+				if (not jfirst_N70183) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N70183 = false
+				if (not (l_index < jr_alen(HealthHudWidget__uget_xArray(this)))) then
+					break
+				end
+				do local jv_t0: int64 = HealthHudWidget__uget_xArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = ji((jm_getX_0(this) + (ji((l_index * 16))))) jr_aset(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function HealthHudWidget__m_setX_1__pI(this: int64, p_x: int64): int64
+	local l_x: int64 = p_x
+	BasicHud__m_setX_1__hI(this, l_x)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthHudWidget__m_onHealthChange_0(this: int64): int64
+	HealthHudWidget__uset_max(this, (do local jv_t0: int64 = jm_getHealth_0(HealthHudWidget__uget_healthInterface(this)) local jv_t1: int64 = HealthHudWidget__uget_healthScale(this) in jidiv(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthHudWidget__uset_timeDelayHelper(this, NoTimeDelayHelper__sget_SINGLETON())
+	if ((HealthHudWidget__uget_max(this) <= 1) and jt(jm_isAlive_0(HealthHudWidget__uget_healthInterface(this)))) then
+		HealthHudWidget__uset_max(this, 1)
+		if (do local jl_t3: int64 = ji((do local jl_t2: int64 = HealthHudWidget__uget_healthScale(this) in (jl_t2 - jm_getHealth_0(HealthHudWidget__uget_healthInterface(this))) end)) in (jl_t3 > jidiv((ji((HealthHudWidget__uget_healthScale(this) * 2))), 3)) end) then
+			HealthHudWidget__uset_timeDelayHelper(this, HealthHudWidget__uget_slowBeatTimeDelayHelper(this))
+		elseif (do local jl_t5: int64 = ji((do local jl_t4: int64 = HealthHudWidget__uget_healthScale(this) in (jl_t4 - jm_getHealth_0(HealthHudWidget__uget_healthInterface(this))) end)) in (jl_t5 > jidiv(HealthHudWidget__uget_healthScale(this), 3)) end) then
+			HealthHudWidget__uset_timeDelayHelper(this, HealthHudWidget__uget_mediumBeatTimeDelayHelper(this))
+		else
+			HealthHudWidget__uset_timeDelayHelper(this, HealthHudWidget__uget_fastBeatTimeDelayHelper(this))
+		end
+	end
+	return 0
+end
+function HealthHudWidget__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(HealthHudWidget__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N71174: boolean = true
+		while true do
+			if (not jfirst_N71174) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71174 = false
+			if (not (l_index < HealthHudWidget__uget_max(this))) then
+				break
+			end
+			if jt((do local jv_t0: int64 = HealthHudWidget__uget_timeDelayHelper(this) local jv_t1: int64 = jgetf_startTime(HealthHudWidget__uget_gameTickTimeDelayHelper(this)) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+				do local jv_t2: int64 = HealthHudWidget__uget_animationInterface(this) local jv_t3: int64 = l_graphics local jv_t4: int64 = jr_aget(HealthHudWidget__uget_xArray(this), l_index) local jv_t5: int64 = jm_getY_0(this) jm_paintXY_3__hOII(jv_t2, jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthHudWidget__m_paintThreed_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+

@@ -1,0 +1,117 @@
+-- jpackage org.allbinary.physics.movement
+-- jclass ConstantVelocityNotifyViewChangeMovement extends Movement
+-- jfield ConstantVelocityNotifyViewChangeMovement basicVelocityProperties speedBasicDecimal axisMathVectorUtil
+global ConstantVelocityNotifyViewChangeMovement__sinit: int64 = 0
+function ConstantVelocityNotifyViewChangeMovement__clinit(): int64
+	if (ConstantVelocityNotifyViewChangeMovement__sinit ~= 0) then
+		return 0
+	end
+	ConstantVelocityNotifyViewChangeMovement__sinit = 1
+	Movement__clinit()
+	return 0
+end
+function ConstantVelocityNotifyViewChangeMovement__initFields(this: int64): int64
+	ConstantVelocityNotifyViewChangeMovement__uset_axisMathVectorUtil(this, AxisMathVectorUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConstantVelocityNotifyViewChangeMovement__init_0(this: int64): int64
+	Movement__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ConstantVelocityNotifyViewChangeMovement__initFields(this)
+	ConstantVelocityNotifyViewChangeMovement__uset_speedBasicDecimal(this, BasicDecimal__sget_ZERO_BIGDECIMAL())
+	ConstantVelocityNotifyViewChangeMovement__uset_basicVelocityProperties(this, BasicVelocityProperties__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConstantVelocityNotifyViewChangeMovement__new_0(): int64
+	ConstantVelocityNotifyViewChangeMovement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ConstantVelocityNotifyViewChangeMovement local jv_t1: int64 = jsize_ConstantVelocityNotifyViewChangeMovement in jnew(jv_t0, jv_t1) end)
+	ConstantVelocityNotifyViewChangeMovement__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ConstantVelocityNotifyViewChangeMovement__m_init_3__pOII(this: int64, p_speedBasicDecimal: int64, p_angle: int64, p_otherAngle: int64): int64
+	local l_speedBasicDecimal: int64 = p_speedBasicDecimal
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	ConstantVelocityNotifyViewChangeMovement__uset_speedBasicDecimal(this, l_speedBasicDecimal)
+	local l_angleFactory: int64 = AngleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this) local jv_t1: int64 = l_speedBasicDecimal local jv_t2: int64 = jm_getAt_1__hI(l_angleFactory, l_angle) local jv_t3: int64 = jm_getAt_1__hI(l_angleFactory, l_otherAngle) jm_setVelocityWithBigDecimal_3__hOUU(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConstantVelocityNotifyViewChangeMovement__m_moveOutsideRadius_4__pOLII(this: int64, p_layer: int64, p_radius: int64, p_angle: int64, p_otherAngle: int64): int64
+	local l_layer: int64 = p_layer
+	local l_radius: int64 = p_radius
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	local l_scaleFactorValue: int64 = jm_getScaledFactorValue_0(ConstantVelocityNotifyViewChangeMovement__uget_speedBasicDecimal(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_xVector: int64 = ji((jldiv(jm_calculateX_2__hLI(ConstantVelocityNotifyViewChangeMovement__uget_axisMathVectorUtil(this), l_radius, l_angle), l_scaleFactorValue)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_yVector: int64 = ji((jldiv(jm_calculateY_2__hLI(ConstantVelocityNotifyViewChangeMovement__uget_axisMathVectorUtil(this), l_radius, l_angle), l_scaleFactorValue)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_zVector: int64 = ji((jldiv(jm_calculateZ_2__hLI(ConstantVelocityNotifyViewChangeMovement__uget_axisMathVectorUtil(this), l_radius, l_otherAngle), l_scaleFactorValue)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_moveDXYZ_3__hIII(l_layer, l_xVector, l_yVector, l_zVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConstantVelocityNotifyViewChangeMovement__m_process_1__pO(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	local l_x: int64 = jm_getScaled_0(jm_getVelocityXBasicDecimalP_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = jm_getScaled_0(jm_getVelocityYBasicDecimalP_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_z: int64 = jm_getScaled_0(jm_getVelocityZBasicDecimalP_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_moveDXYZ_3__hIII(l_layer, l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (((l_x ~= 0) or (l_y ~= 0)) or (l_z ~= 0)) then
+		jm_onViewPositionChangeEvent_0(l_layer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ConstantVelocityNotifyViewChangeMovement__m_stop_0(this: int64): int64
+	jm_zero_0(ConstantVelocityNotifyViewChangeMovement__uget_basicVelocityProperties(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

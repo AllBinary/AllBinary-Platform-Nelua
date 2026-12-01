@@ -1,0 +1,103 @@
+-- jpackage org.allbinary.logic.communication.smtp.info
+-- jclass BasicEmailInfo extends Object
+-- jfield BasicEmailInfo logUtil subject textBody emailServerConfigurationInterface
+global BasicEmailInfo__sinit: int64 = 0
+function BasicEmailInfo__clinit(): int64
+	if (BasicEmailInfo__sinit ~= 0) then
+		return 0
+	end
+	BasicEmailInfo__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicEmailInfo__initFields(this: int64): int64
+	BasicEmailInfo__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicEmailInfo__init_2(this: int64, p_subject: int64, p_textBody: int64): int64
+	local l_subject: int64 = p_subject
+	local l_textBody: int64 = p_textBody
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicEmailInfo__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = BasicEmailInfo__uget_logUtil(this) local jv_t3: int64 = jgetf_START(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	BasicEmailInfo__uset_subject(this, l_subject)
+	BasicEmailInfo__uset_textBody(this, l_textBody)
+	return 0
+end
+function BasicEmailInfo__new_2(p_subject: int64, p_textBody: int64): int64
+	BasicEmailInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicEmailInfo local jv_t1: int64 = jsize_BasicEmailInfo in jnew(jv_t0, jv_t1) end)
+	BasicEmailInfo__init_2(this, p_subject, p_textBody)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicEmailInfo__m_getSubject_0(this: int64): int64
+	return BasicEmailInfo__uget_subject(this)
+end
+function BasicEmailInfo__m_getTextBody_0(this: int64): int64
+	return BasicEmailInfo__uget_textBody(this)
+end
+function BasicEmailInfo__m_getEmailServerConfigurationInterface_0(this: int64): int64
+	return BasicEmailInfo__uget_emailServerConfigurationInterface(this)
+end
+function BasicEmailInfo__m_setEmailServerConfigurationInterface_1__pO(this: int64, p_emailServerConfigurationInterface: int64): int64
+	local l_emailServerConfigurationInterface: int64 = p_emailServerConfigurationInterface
+	BasicEmailInfo__uset_emailServerConfigurationInterface(this, l_emailServerConfigurationInterface)
+	return 0
+end
+function BasicEmailInfo__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getEmailServerConfigurationInterface_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Subject: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getSubject_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aText Body: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getTextBody_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function BasicEmailInfo__m_init_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

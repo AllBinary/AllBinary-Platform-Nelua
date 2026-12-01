@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.animation.image
+-- jclass AdjustedImageArrayAnimation extends ImageArrayAnimation
+-- jfield AdjustedImageArrayAnimation dx dy
+global AdjustedImageArrayAnimation__sinit: int64 = 0
+function AdjustedImageArrayAnimation__clinit(): int64
+	if (AdjustedImageArrayAnimation__sinit ~= 0) then
+		return 0
+	end
+	AdjustedImageArrayAnimation__sinit = 1
+	ImageArrayAnimation__clinit()
+	return 0
+end
+function AdjustedImageArrayAnimation__initFields(this: int64): int64
+	return 0
+end
+function AdjustedImageArrayAnimation__init_4(this: int64, p_imageArray: int64, p_dx: int64, p_dy: int64, p_animationBehavior: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_animationBehavior: int64 = p_animationBehavior
+	ImageArrayAnimation__init_2(this, l_imageArray, l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdjustedImageArrayAnimation__initFields(this)
+	jm_init_2__hII(this, l_dx, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdjustedImageArrayAnimation__new_4(p_imageArray: int64, p_dx: int64, p_dy: int64, p_animationBehavior: int64): int64
+	AdjustedImageArrayAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdjustedImageArrayAnimation local jv_t1: int64 = jsize_AdjustedImageArrayAnimation in jnew(jv_t0, jv_t1) end)
+	AdjustedImageArrayAnimation__init_4(this, p_imageArray, p_dx, p_dy, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdjustedImageArrayAnimation__m_init_2__pII(this: int64, p_dx: int64, p_dy: int64): int64
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	jm_setDx_1__hI(this, l_dx)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setDy_1__hI(this, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdjustedImageArrayAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do local jv_t0: int64 = this local jv_t1: int64 = l_graphics local jv_t2: int64 = ji((l_x + AdjustedImageArrayAnimation__uget_dx(this))) local jv_t3: int64 = ji((l_y + AdjustedImageArrayAnimation__uget_dy(this))) ImageArrayAnimation__m_paintXY_3__hOII(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdjustedImageArrayAnimation__m_setDx_1__pI(this: int64, p_dx: int64): int64
+	local l_dx: int64 = p_dx
+	AdjustedImageArrayAnimation__uset_dx(this, l_dx)
+	return 0
+end
+function AdjustedImageArrayAnimation__m_getDx_0(this: int64): int64
+	return AdjustedImageArrayAnimation__uget_dx(this)
+end
+function AdjustedImageArrayAnimation__m_setDy_1__pI(this: int64, p_dy: int64): int64
+	local l_dy: int64 = p_dy
+	AdjustedImageArrayAnimation__uset_dy(this, l_dy)
+	return 0
+end
+function AdjustedImageArrayAnimation__m_getDy_0(this: int64): int64
+	return AdjustedImageArrayAnimation__uget_dy(this)
+end
+

@@ -1,0 +1,80 @@
+-- jpackage views.business.context.modules.storefront.generator
+-- jclass GeneratorStoreFrontContextView extends HttpStoreComponentView
+-- jfield GeneratorStoreFrontContextView logUtil
+global GeneratorStoreFrontContextView__sinit: int64 = 0
+function GeneratorStoreFrontContextView__clinit(): int64
+	if (GeneratorStoreFrontContextView__sinit ~= 0) then
+		return 0
+	end
+	GeneratorStoreFrontContextView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function GeneratorStoreFrontContextView__initFields(this: int64): int64
+	GeneratorStoreFrontContextView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeneratorStoreFrontContextView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeneratorStoreFrontContextView__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = GeneratorStoreFrontContextView__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(GeneratorStoreFrontContextView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GeneratorStoreFrontContextView__new_1(p_transformInfoInterface: int64): int64
+	GeneratorStoreFrontContextView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeneratorStoreFrontContextView local jv_t1: int64 = jsize_GeneratorStoreFrontContextView in jnew(jv_t0, jv_t1) end)
+	GeneratorStoreFrontContextView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeneratorStoreFrontContextView__m_view_1__pS(this: int64, p_group: int64): int64
+	local l_group: int64 = p_group
+	local l_result: int64 = (do local jv_t0: int64 = TransformsGeneratorUtil__s_getInstance_0() local jv_t1: int64 = GeneratorStoreFrontContextView__uget_abeClientInformation(this) local jv_t2: int64 = jm_getTransformInfoInterface_0(this) local jv_t3: int64 = l_group in jm_generateComponentsFromObjectConfig_3__hUUS(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_JSPEXTRAOUTPUT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+		return l_result
+	else
+		return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	end
+	return 0
+end
+function GeneratorStoreFrontContextView__m_view_0(this: int64): int64
+	while true do
+		return jm_view_1__hS(this, jgetf_ALL(TransformInfosData__s_getInstance_0()))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = GeneratorStoreFrontContextView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(GeneratorStoreFrontContextView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

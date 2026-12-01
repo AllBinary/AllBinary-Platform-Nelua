@@ -1,0 +1,287 @@
+-- jpackage org.allbinary.business.init
+-- jclass LicenseInitInfoUtil extends Object
+-- jfield LicenseInitInfoUtil logUtil stringUtil INITFILENAME ABOUT PRIVACY_POLICY filePath
+global LicenseInitInfoUtil__sinit: int64 = 0
+global LicenseInitInfoUtil__sv_instance: int64 = 0
+function LicenseInitInfoUtil__sget_instance(): int64
+	LicenseInitInfoUtil__clinit()
+	return LicenseInitInfoUtil__sv_instance
+end
+function LicenseInitInfoUtil__sset_instance(v: int64): int64
+	LicenseInitInfoUtil__clinit()
+	LicenseInitInfoUtil__sv_instance = v
+	return v
+end
+function LicenseInitInfoUtil__clinit(): int64
+	if (LicenseInitInfoUtil__sinit ~= 0) then
+		return 0
+	end
+	LicenseInitInfoUtil__sinit = 1
+	Object__clinit()
+	LicenseInitInfoUtil__sv_instance = LicenseInitInfoUtil__new_0()
+	return 0
+end
+function LicenseInitInfoUtil__initFields(this: int64): int64
+	LicenseInitInfoUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfoUtil__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfoUtil__uset_INITFILENAME(this, jr_str("licenseinitdata.dat"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfoUtil__uset_ABOUT(this, jr_str("about"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfoUtil__uset_PRIVACY_POLICY(this, jr_str("privacy_policy"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseInitInfoUtil__uset_filePath(this, jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfoUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LicenseInitInfoUtil__initFields(this)
+end
+function LicenseInitInfoUtil__new_0(): int64
+	LicenseInitInfoUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LicenseInitInfoUtil local jv_t1: int64 = jsize_LicenseInitInfoUtil in jnew(jv_t0, jv_t1) end)
+	LicenseInitInfoUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LicenseInitInfoUtil__s_getInstance_0(): int64
+	LicenseInitInfoUtil__clinit()
+	return LicenseInitInfoUtil__sget_instance()
+end
+function LicenseInitInfoUtil__m_setFilePath_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	LicenseInitInfoUtil__uset_filePath(this, l_filePath)
+	return 0
+end
+function LicenseInitInfoUtil__m_write_1__pO(this: int64, p_initData: int64): int64
+	local l_initData: int64 = p_initData
+	if (do local jl_t0: int64 = LicenseInitInfoUtil__uget_filePath(this) in (jl_t0 == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this))) end) then
+		LicenseInitInfoUtil__uset_filePath(this, (do local jv_t1: int64 = URLGLOBALS__s_getMainPath_0() local jv_t2: int64 = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()) in jr_concat(jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	while true do
+		local l_tsUtil: int64 = TsUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_dataOutputStream: int64 = (do local jv_t3: int64 = DataOutputStreamFactory__s_getInstance_0() local jv_t4: int64 = LicenseInitInfoUtil__uget_filePath(this) local jv_t5: int64 = LicenseInitInfoUtil__uget_INITFILENAME(this) in jm_getInstance_2__hSS(jv_t3, jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_licenseIdCrypted: int64 = jm_getByteArray_1__hU(l_tsUtil, (do local jv_t6: int64 = WeakCrypt__new_1(1) local jv_t7: int64 = jm_getLicenseId_0(l_initData) in jm_encrypt_1__hS(jv_t6, jv_t7) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_licenseIdCrypted))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_numberOfLicenseServers: int64 = jm_getNumberOfServers_0(l_initData)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeInt_1__hI(l_dataOutputStream, l_numberOfLicenseServers)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_licenseServerCrypted: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N71528: boolean = true
+			while true do
+				if (not jfirst_N71528) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71528 = false
+				if (not (l_index < l_numberOfLicenseServers)) then
+					break
+				end
+				l_licenseServerCrypted = jm_getByteArray_1__hU(l_tsUtil, (do local jv_t8: int64 = WeakCrypt__new_1(3) local jv_t9: int64 = jm_getServer_1__hI(l_initData, l_index) in jm_encrypt_1__hS(jv_t8, jv_t9) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_licenseServerCrypted))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t10: int64 = LicenseInitInfoUtil__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("Command Failed: "), LicenseInitInfoUtil__uget_INITFILENAME(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("write") local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t15: int64 = FileStreamFactory__s_getInstance_0() local jv_t16: int64 = LicenseInitInfoUtil__uget_filePath(this) local jv_t17: int64 = LicenseInitInfoUtil__uget_INITFILENAME(this) jm_delete_2__hSS(jv_t15, jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfoUtil__m_read_0(this: int64): int64
+	return jm_readAgain_1__hI(this, 0)
+end
+function LicenseInitInfoUtil__m_readAgain_1__pI(this: int64, p_initializeCounter: int64): int64
+	local l_initializeCounter: int64 = p_initializeCounter
+	local l_METHOD_NAME: int64 = jr_str("readAgain")
+	if (do local jl_t0: int64 = LicenseInitInfoUtil__uget_filePath(this) in (jl_t0 == jgetf_EMPTY_STRING(LicenseInitInfoUtil__uget_stringUtil(this))) end) then
+		LicenseInitInfoUtil__uset_filePath(this, (do local jv_t1: int64 = URLGLOBALS__s_getMainPath_0() local jv_t2: int64 = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()) in jr_concat(jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	while true do
+		do local jv_t3: int64 = LicenseInitInfoUtil__uget_logUtil(this) local jv_t4: int64 = jr_concat(jr_str("LicenseInitInfo File: "), LicenseInitInfoUtil__uget_INITFILENAME(this)) local jv_t5: int64 = this local jv_t6: int64 = l_METHOD_NAME jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileStreamFactory: int64 = FileStreamFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_iFile: int64 = (do local jv_t7: int64 = l_fileStreamFactory local jv_t8: int64 = LicenseInitInfoUtil__uget_filePath(this) local jv_t9: int64 = LicenseInitInfoUtil__uget_INITFILENAME(this) in jm_getFileInputStreamInstance_2__hSS(jv_t7, jv_t8, jv_t9) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_iFile ~= 0) then
+			local l_iData: int64 = AbDataInputStream__new_1(l_iFile)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_initInfo: int64 = LicenseInitInfo__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_decodedByteArray: int64 = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_licenseIdDecoded: int64 = jr_newString1(l_decodedByteArray)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setLicenseId_1__hU(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_licenseIdDecoded))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_numberOfLicenseServers: int64 = jm_readInt_0(l_iData)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_NEXT_FILE: int64 = jm_toString_0(jm_append_1__hS((do local jv_t10: int64 = StringMaker__new_0() local jv_t11: int64 = jgetf_NEXT(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t10, jv_t11) end), jr_str(" License Server From File: ")))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_licenseServerDecoded: int64 = 0
+			do
+				local l_index: int64 = 0
+				local jfirst_N72911: boolean = true
+				while true do
+					if (not jfirst_N72911) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N72911 = false
+					if (not (l_index < l_numberOfLicenseServers)) then
+						break
+					end
+					l_decodedByteArray = DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData))
+					if (jexc ~= 0) then
+						break
+					end
+					l_licenseServerDecoded = jr_newString1(l_decodedByteArray)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_setServer_2__hUI(l_initInfo, jm_decrypt_1__hS(WeakCrypt__new_1(3), l_licenseServerDecoded), l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t12: int64 = LicenseInitInfoUtil__uget_logUtil(this) local jv_t13: int64 = jr_concat(l_NEXT_FILE, jm_getServer_1__hI(l_initInfo, l_index)) local jv_t14: int64 = this local jv_t15: int64 = l_METHOD_NAME jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			return l_initInfo
+		else
+			jthrow(Exception__new_1(jr_concat(jr_str("Could Not Load License InitInfo: "), LicenseInitInfoUtil__uget_INITFILENAME(this))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		while true do
+			do local jv_t16: int64 = LicenseInitInfoUtil__uget_logUtil(this) local jv_t17: int64 = jr_concat(jr_str("Command Failed: "), LicenseInitInfoUtil__uget_INITFILENAME(this)) local jv_t18: int64 = this local jv_t19: int64 = l_METHOD_NAME local jv_t20: int64 = l_e jm_put_4__hSOSU(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20) end
+			if (jexc ~= 0) then
+				break
+			end
+			break
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+			local l_e2: int64 = jexc
+			jexc = 0
+			do local jv_t21: int64 = LicenseInitInfoUtil__uget_logUtil(this) local jv_t22: int64 = jr_concat(jr_str("LicenseInitInfo Read Retry: "), LicenseInitInfoUtil__uget_INITFILENAME(this)) local jv_t23: int64 = this local jv_t24: int64 = jr_str("readAgain()") local jv_t25: int64 = l_e2 jm_put_4__hSOSU(jv_t21, jv_t22, jv_t23, jv_t24, jv_t25) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(Exception__new_1(jr_concat(jr_str("LicenseInitInfo Read Error: "), LicenseInitInfoUtil__uget_INITFILENAME(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseInitInfoUtil__m_getFilePath_0(this: int64): int64
+	return LicenseInitInfoUtil__uget_filePath(this)
+end
+

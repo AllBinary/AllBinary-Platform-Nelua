@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.logic.communication.smtp.configuration.user.event
+-- jclass UserEmailEventConfigurationData extends Object
+global UserEmailEventConfigurationData__sinit: int64 = 0
+global UserEmailEventConfigurationData__sv_NAME: int64 = 0
+function UserEmailEventConfigurationData__sget_NAME(): int64
+	UserEmailEventConfigurationData__clinit()
+	return UserEmailEventConfigurationData__sv_NAME
+end
+function UserEmailEventConfigurationData__sset_NAME(v: int64): int64
+	UserEmailEventConfigurationData__clinit()
+	UserEmailEventConfigurationData__sv_NAME = v
+	return v
+end
+global UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH: int64 = 0
+function UserEmailEventConfigurationData__sget_LISTENER_CLASSPATH(): int64
+	UserEmailEventConfigurationData__clinit()
+	return UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH
+end
+function UserEmailEventConfigurationData__sset_LISTENER_CLASSPATH(v: int64): int64
+	UserEmailEventConfigurationData__clinit()
+	UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = v
+	return v
+end
+function UserEmailEventConfigurationData__clinit(): int64
+	if (UserEmailEventConfigurationData__sinit ~= 0) then
+		return 0
+	end
+	UserEmailEventConfigurationData__sinit = 1
+	Object__clinit()
+	UserEmailEventConfigurationData__sv_NAME = jr_str("EMAIL_EVENT_CONFIGURATION_NAME")
+	UserEmailEventConfigurationData__sv_LISTENER_CLASSPATH = jr_str("EMAIL_EVENT_CONFIGURATION_LISTENER_CLASSPATH")
+	return 0
+end
+function UserEmailEventConfigurationData__initFields(this: int64): int64
+	return 0
+end
+function UserEmailEventConfigurationData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserEmailEventConfigurationData__initFields(this)
+	return 0
+end
+function UserEmailEventConfigurationData__new_0(): int64
+	UserEmailEventConfigurationData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserEmailEventConfigurationData local jv_t1: int64 = jsize_UserEmailEventConfigurationData in jnew(jv_t0, jv_t1) end)
+	UserEmailEventConfigurationData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

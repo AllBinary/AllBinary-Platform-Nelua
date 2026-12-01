@@ -1,0 +1,31 @@
+-- jpackage java.lang
+-- jclass Deprecated extends Object
+global Deprecated__sinit: int64 = 0
+function Deprecated__clinit(): int64
+	if (Deprecated__sinit ~= 0) then
+		return 0
+	end
+	Deprecated__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Deprecated__initFields(this: int64): int64
+	return 0
+end
+function Deprecated__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Deprecated__initFields(this)
+end
+function Deprecated__new_0(): int64
+	Deprecated__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Deprecated local jv_t1: int64 = jsize_Deprecated in jnew(jv_t0, jv_t1) end)
+	Deprecated__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,206 @@
+-- jpackage org.allbinary.game.layer.unit
+-- jclass UnitGameResources extends BasicGameResources
+-- jfield UnitGameResources NAME RESOURCE_ICON_ANIMATION RESOURCE_ICON_BUILD RESOURCE_ICON ICON_SIZE
+global UnitGameResources__sinit: int64 = 0
+global UnitGameResources__sv_ICON: int64 = 0
+function UnitGameResources__sget_ICON(): int64
+	UnitGameResources__clinit()
+	return UnitGameResources__sv_ICON
+end
+function UnitGameResources__sset_ICON(v: int64): int64
+	UnitGameResources__clinit()
+	UnitGameResources__sv_ICON = v
+	return v
+end
+global UnitGameResources__sv_BUILD: int64 = 0
+function UnitGameResources__sget_BUILD(): int64
+	UnitGameResources__clinit()
+	return UnitGameResources__sv_BUILD
+end
+function UnitGameResources__sset_BUILD(v: int64): int64
+	UnitGameResources__clinit()
+	UnitGameResources__sv_BUILD = v
+	return v
+end
+global UnitGameResources__sv_DESTROY: int64 = 0
+function UnitGameResources__sget_DESTROY(): int64
+	UnitGameResources__clinit()
+	return UnitGameResources__sv_DESTROY
+end
+function UnitGameResources__sset_DESTROY(v: int64): int64
+	UnitGameResources__clinit()
+	UnitGameResources__sv_DESTROY = v
+	return v
+end
+global UnitGameResources__sv_ICON_BUILD: int64 = 0
+function UnitGameResources__sget_ICON_BUILD(): int64
+	UnitGameResources__clinit()
+	return UnitGameResources__sv_ICON_BUILD
+end
+function UnitGameResources__sset_ICON_BUILD(v: int64): int64
+	UnitGameResources__clinit()
+	UnitGameResources__sv_ICON_BUILD = v
+	return v
+end
+function UnitGameResources__clinit(): int64
+	if (UnitGameResources__sinit ~= 0) then
+		return 0
+	end
+	UnitGameResources__sinit = 1
+	BasicGameResources__clinit()
+	UnitGameResources__sv_ICON = jr_str("_icon")
+	UnitGameResources__sv_BUILD = jr_str("_build")
+	UnitGameResources__sv_DESTROY = jr_str("_destroy")
+	UnitGameResources__sv_ICON_BUILD = jr_concat(jr_str("_icon"), UnitGameResources__sget_BUILD())
+	return 0
+end
+function UnitGameResources__initFields(this: int64): int64
+	UnitGameResources__uset_NAME(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_ICON_ANIMATION(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_ICON_BUILD(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_ICON(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_ICON_SIZE(this, jr_str("_64_by_64.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitGameResources__init_0(this: int64): int64
+	BasicGameResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__initFields(this)
+	return 0
+end
+function UnitGameResources__new_0(): int64
+	UnitGameResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UnitGameResources local jv_t1: int64 = jsize_UnitGameResources in jnew(jv_t0, jv_t1) end)
+	UnitGameResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UnitGameResources__m_append_2__pSS(this: int64, p_ROOT: int64, p_sizeString: int64): int64
+	local l_ROOT: int64 = p_ROOT
+	local l_sizeString: int64 = p_sizeString
+	BasicGameResources__m_append_2__hSS(this, l_ROOT, l_sizeString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_string: int64 = jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BasicGameResources__sget_stringBuffer() local jv_t1: int64 = jm_length_0(BasicGameResources__sget_stringBuffer()) jm_delete_2__hII(jv_t0, 0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = BasicGameResources__sget_stringBuffer() local jv_t3: int64 = UnitGameResources__sget_DESTROY() jm_append_1__hS(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_DESTROY(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = BasicGameResources__sget_stringBuffer() local jv_t5: int64 = jm_length_0(BasicGameResources__sget_stringBuffer()) jm_delete_2__hII(jv_t4, 0, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = BasicGameResources__sget_stringBuffer() local jv_t7: int64 = UnitGameResources__sget_ICON() jm_append_1__hS(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_ICON_ANIMATION(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = BasicGameResources__sget_stringBuffer() local jv_t9: int64 = jm_length_0(BasicGameResources__sget_stringBuffer()) jm_delete_2__hII(jv_t8, 0, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = BasicGameResources__sget_stringBuffer() local jv_t11: int64 = UnitGameResources__sget_ICON() jm_append_1__hS(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = BasicGameResources__sget_stringBuffer() local jv_t13: int64 = UnitGameResources__uget_ICON_SIZE(this) jm_append_1__hS(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_ICON(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = BasicGameResources__sget_stringBuffer() local jv_t15: int64 = jm_length_0(BasicGameResources__sget_stringBuffer()) jm_delete_2__hII(jv_t14, 0, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = BasicGameResources__sget_stringBuffer() local jv_t17: int64 = UnitGameResources__sget_ICON_BUILD() jm_append_1__hS(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = BasicGameResources__sget_stringBuffer() local jv_t19: int64 = UnitGameResources__uget_ICON_SIZE(this) jm_append_1__hS(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	UnitGameResources__uset_RESOURCE_ICON_BUILD(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UnitGameResources__m_getString_0(this: int64): int64
+	if jt(AndroidUtil__s_isAndroid_0()) then
+		return (do local jv_t0: int64 = GameGraphicsResourceUtil__s_getInstance_0() local jv_t1: int64 = jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(GraphicsFeatureFactory__s_getInstance_0()) in jm_getStringForFeature_1__hU(jv_t0, jv_t1) end)
+	else
+		return BasicGameResources__m_getString_0(this)
+	end
+	return 0
+end
+

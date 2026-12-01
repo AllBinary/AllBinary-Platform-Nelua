@@ -1,0 +1,117 @@
+-- jpackage org.allbinary.game.init
+-- jclass DefaultGameInitializationListener extends Object implements GameInitializedListenerInterface
+-- jfield DefaultGameInitializationListener logUtil swtJOGLProcessor firstTime
+global DefaultGameInitializationListener__sinit: int64 = 0
+function DefaultGameInitializationListener__clinit(): int64
+	if (DefaultGameInitializationListener__sinit ~= 0) then
+		return 0
+	end
+	DefaultGameInitializationListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function DefaultGameInitializationListener__initFields(this: int64): int64
+	DefaultGameInitializationListener__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DefaultGameInitializationListener__uset_swtJOGLProcessor(this, SWTJOGLProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DefaultGameInitializationListener__uset_firstTime(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DefaultGameInitializationListener__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DefaultGameInitializationListener__initFields(this)
+	local l_gameInitializedEventHandler: int64 = GameInitializedEventHandler__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllListeners_0(l_gameInitializedEventHandler)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerInterface_1__hO(l_gameInitializedEventHandler, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DefaultGameInitializationListener__new_0(): int64
+	DefaultGameInitializationListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DefaultGameInitializationListener local jv_t1: int64 = jsize_DefaultGameInitializationListener in jnew(jv_t0, jv_t1) end)
+	DefaultGameInitializationListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DefaultGameInitializationListener__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DefaultGameInitializationListener__m_onGameInitialized_1__pO(this: int64, p_gameInitializedEvent: int64): int64
+	local l_gameInitializedEvent: int64 = p_gameInitializedEvent
+	local l_ON_GAME_INITIALIZED: int64 = jr_str("onGameInitialized")
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		do local jv_t0: int64 = DefaultGameInitializationListener__uget_logUtil(this) local jv_t1: int64 = jgetf_START(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = l_ON_GAME_INITIALIZED jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		while jt(jnot(jm_isHolderCreated_0(DefaultGameInitializationListener__uget_swtJOGLProcessor(this)))) do
+			do local jv_t4: int64 = DefaultGameInitializationListener__uget_logUtil(this) local jv_t5: int64 = jgetf_UPDATE(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = l_ON_GAME_INITIALIZED jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+			Thread__s_sleep_1__hI(20)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t8: int64 = FeatureResourceInitializationUtil__s_getInstance_0() local jv_t9: int64 = jm_getLevel_0(l_gameInitializedEvent) jm_init_1__hI(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(DefaultGameInitializationListener__uget_firstTime(this)) then
+			DefaultGameInitializationListener__uset_firstTime(this, 0)
+		else
+			jm_onSurfaceChanged_0(DefaultGameInitializationListener__uget_swtJOGLProcessor(this))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t10: int64 = DefaultGameInitializationListener__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t12: int64 = this local jv_t13: int64 = l_ON_GAME_INITIALIZED local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

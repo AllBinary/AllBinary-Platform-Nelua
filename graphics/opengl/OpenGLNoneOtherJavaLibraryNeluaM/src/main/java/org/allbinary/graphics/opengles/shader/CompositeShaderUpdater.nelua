@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.graphics.opengles.shader
+-- jclass CompositeShaderUpdater extends ShaderUpdater
+-- jfield CompositeShaderUpdater commonSeps
+global CompositeShaderUpdater__sinit: int64 = 0
+global CompositeShaderUpdater__sv_instanceC: int64 = 0
+function CompositeShaderUpdater__sget_instanceC(): int64
+	CompositeShaderUpdater__clinit()
+	return CompositeShaderUpdater__sv_instanceC
+end
+function CompositeShaderUpdater__sset_instanceC(v: int64): int64
+	CompositeShaderUpdater__clinit()
+	CompositeShaderUpdater__sv_instanceC = v
+	return v
+end
+function CompositeShaderUpdater__clinit(): int64
+	if (CompositeShaderUpdater__sinit ~= 0) then
+		return 0
+	end
+	CompositeShaderUpdater__sinit = 1
+	ShaderUpdater__clinit()
+	CompositeShaderUpdater__sv_instanceC = (do local jv_t0: int64 = jm_getArrayInstance_0(StringUtil__s_getInstance_0()) local jv_t1: int64 = jm_getArrayInstance_0(StringUtil__s_getInstance_0()) local jv_t2: int64 = jm_getArrayInstance_0(StringUtil__s_getInstance_0()) local jv_t3: int64 = jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()) in CompositeShaderUpdater__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	return 0
+end
+function CompositeShaderUpdater__initFields(this: int64): int64
+	CompositeShaderUpdater__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeShaderUpdater__s_getInstance_0(): int64
+	CompositeShaderUpdater__clinit()
+	return CompositeShaderUpdater__sget_instanceC()
+end
+function CompositeShaderUpdater__init_4(this: int64, p_uniformBlockArray: int64, p_uniformArray: int64, p_attributeArray: int64, p_attributeHandleArray: int64): int64
+	local l_uniformBlockArray: int64 = p_uniformBlockArray
+	local l_uniformArray: int64 = p_uniformArray
+	local l_attributeArray: int64 = p_attributeArray
+	local l_attributeHandleArray: int64 = p_attributeHandleArray
+	ShaderUpdater__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompositeShaderUpdater__initFields(this)
+	return 0
+end
+function CompositeShaderUpdater__new_4(p_uniformBlockArray: int64, p_uniformArray: int64, p_attributeArray: int64, p_attributeHandleArray: int64): int64
+	CompositeShaderUpdater__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CompositeShaderUpdater local jv_t1: int64 = jsize_CompositeShaderUpdater in jnew(jv_t0, jv_t1) end)
+	CompositeShaderUpdater__init_4(this, p_uniformBlockArray, p_uniformArray, p_attributeArray, p_attributeHandleArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CompositeShaderUpdater__m_onSurfaceCreated_3__pOOI(this: int64, p_gl: int64, p_eglConfig: int64, p_programHandle: int64): int64
+	local l_gl: int64 = p_gl
+	local l_eglConfig: int64 = p_eglConfig
+	local l_programHandle: int64 = p_programHandle
+	return 0
+end
+function CompositeShaderUpdater__m_onSurfaceDestroyed_1__pO(this: int64, p_gl: int64): int64
+	local l_gl: int64 = p_gl
+	return 0
+end
+

@@ -1,0 +1,144 @@
+-- jpackage org.allbinary.game.layer
+-- jclass CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior
+-- jfield CollidableVehicleBehavior totalImpactVelocity halfImpactVelocityX halfImpactVelocityY
+global CollidableVehicleBehavior__sinit: int64 = 0
+function CollidableVehicleBehavior__clinit(): int64
+	if (CollidableVehicleBehavior__sinit ~= 0) then
+		return 0
+	end
+	CollidableVehicleBehavior__sinit = 1
+	CollidableDestroyableDamageableBehavior__clinit()
+	return 0
+end
+function CollidableVehicleBehavior__initFields(this: int64): int64
+	CollidableVehicleBehavior__uset_totalImpactVelocity(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CollidableVehicleBehavior__init_1(this: int64, p_collidable: int64): int64
+	local l_collidable: int64 = p_collidable
+	CollidableDestroyableDamageableBehavior__init_1(this, l_collidable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollidableVehicleBehavior__initFields(this)
+	return 0
+end
+function CollidableVehicleBehavior__new_1(p_collidable: int64): int64
+	CollidableVehicleBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollidableVehicleBehavior local jv_t1: int64 = jsize_CollidableVehicleBehavior in jnew(jv_t0, jv_t1) end)
+	CollidableVehicleBehavior__init_1(this, p_collidable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollidableVehicleBehavior__m_collide_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_collisionTypeFactory: int64 = CollisionTypeFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_collisionType: int64 = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) then
+		local l_collidableDestroyableDamageableLayer: int64 = (l_ownerLayer)
+		jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_collisionType == jgetf_COLLISION(l_collisionTypeFactory)) then
+		CollidableDestroyableDamageableBehavior__m_collide_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_collideVehicle_2__hOO(this, l_ownerLayer, l_collidableInterfaceCompositeInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CollidableVehicleBehavior__m_collideInterface_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	ForcedLogUtil__s_log_2__hSO(jr_str("Don't Use Interface Version It Is Slower"), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CollidableVehicleBehavior__m_collideVehicle_2__pOO(this: int64, p_ownerLayer: int64, p_vehiclePropertiesCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_vehiclePropertiesCompositeInterface: int64 = p_vehiclePropertiesCompositeInterface
+	local l_ownerVehicleLayerInterface: int64 = (l_ownerLayer)
+	local l_ownerVehicleProperties: int64 = jm_getVehicleProperties_0(l_ownerVehicleLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vehicleProperties: int64 = jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_impactVelocityX: int64 = (do local jv_t0: int64 = jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties))) local jv_t1: int64 = jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties))) in jlsub(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_impactVelocityY: int64 = (do local jv_t2: int64 = jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties))) local jv_t3: int64 = jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties))) in jlsub(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_impactVelocityX ~= 0) then
+		CollidableVehicleBehavior__uset_halfImpactVelocityX(this, (jlshr(l_impactVelocityX, 1)))
+		do local jv_t4: int64 = jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)) local jv_t5: int64 = CollidableVehicleBehavior__uget_halfImpactVelocityX(this) jm_addlong_1__hL(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)) local jv_t7: int64 = CollidableVehicleBehavior__uget_halfImpactVelocityX(this) jm_addlong_1__hL(jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	if (l_impactVelocityY ~= 0) then
+		CollidableVehicleBehavior__uset_halfImpactVelocityY(this, (jlshr(l_impactVelocityY, 1)))
+		do local jv_t8: int64 = jm_getVelocityYBasicDecimalP_0(jm_getVelocityProperties_0(l_ownerVehicleProperties)) local jv_t9: int64 = CollidableVehicleBehavior__uget_halfImpactVelocityY(this) jm_addlong_1__hL(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t10: int64 = jm_getVelocityXBasicDecimalP_0(jm_getVelocityProperties_0(l_vehicleProperties)) local jv_t11: int64 = CollidableVehicleBehavior__uget_halfImpactVelocityY(this) jm_addlong_1__hL(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	jm_collideFriction_1__hO(this, l_ownerVehicleLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_collideFriction_1__hO(this, l_vehiclePropertiesCompositeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollidableVehicleBehavior__uset_totalImpactVelocity(this, jladd(l_impactVelocityX, l_impactVelocityY))
+	return 0
+end
+function CollidableVehicleBehavior__m_collideFriction_1__pO(this: int64, p_vehiclePropertiesCompositeInterface: int64): int64
+	local l_vehiclePropertiesCompositeInterface: int64 = p_vehiclePropertiesCompositeInterface
+	local l_vehicleFrictionProperties: int64 = jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_getVehicleFrictionProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)) local jv_t1: int64 = jm_getVelocityProperties_0(jm_getVehicleProperties_0(l_vehiclePropertiesCompositeInterface)) local jv_t2: int64 = jm_getCrashFrictionNominator_0(l_vehicleFrictionProperties) jm_friction_2__hUI(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

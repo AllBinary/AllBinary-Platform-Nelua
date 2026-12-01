@@ -1,0 +1,159 @@
+-- jpackage org.allbinary.logic.string
+-- jclass StringValidationUtil extends Object
+-- jfield StringValidationUtil stringUtil tsUtil
+global StringValidationUtil__sinit: int64 = 0
+global StringValidationUtil__sv_instance: int64 = 0
+function StringValidationUtil__sget_instance(): int64
+	StringValidationUtil__clinit()
+	return StringValidationUtil__sv_instance
+end
+function StringValidationUtil__sset_instance(v: int64): int64
+	StringValidationUtil__clinit()
+	StringValidationUtil__sv_instance = v
+	return v
+end
+function StringValidationUtil__clinit(): int64
+	if (StringValidationUtil__sinit ~= 0) then
+		return 0
+	end
+	StringValidationUtil__sinit = 1
+	Object__clinit()
+	StringValidationUtil__sv_instance = StringValidationUtil__new_0()
+	return 0
+end
+function StringValidationUtil__initFields(this: int64): int64
+	StringValidationUtil__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StringValidationUtil__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StringValidationUtil__s_getInstance_0(): int64
+	StringValidationUtil__clinit()
+	return StringValidationUtil__sget_instance()
+end
+function StringValidationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StringValidationUtil__initFields(this)
+	return 0
+end
+function StringValidationUtil__new_0(): int64
+	StringValidationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StringValidationUtil local jv_t1: int64 = jsize_StringValidationUtil in jnew(jv_t0, jv_t1) end)
+	StringValidationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StringValidationUtil__m_containsSpaces_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	if (String__m_indexOfChar_1(l_value, 32) >= 0) then
+		return 1
+	end
+	return 0
+end
+function StringValidationUtil__m_isNumber_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	local l_numberOfDecimalPoints: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N66526: boolean = true
+		while true do
+			if (not jfirst_N66526) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66526 = false
+			if (not (l_index < jm_length_0(l_value))) then
+				break
+			end
+			local l_digit: int64 = jm_charAt_1__hI(l_value, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jt(jnot(jm_isNumberFromChar_1__hC(this, l_digit))) and (l_digit ~= 46)) then
+				return 0
+			end
+			if (l_digit == 46) then
+				l_numberOfDecimalPoints = ji((l_numberOfDecimalPoints + 1))
+				if (l_numberOfDecimalPoints > 1) then
+					return 0
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function StringValidationUtil__m_isNumberFromChar_1__pC(this: int64, p_digit: int64): int64
+	local l_digit: int64 = p_digit
+	if ((((((((((l_digit ~= 48) and (l_digit ~= 49)) and (l_digit ~= 50)) and (l_digit ~= 51)) and (l_digit ~= 52)) and (l_digit ~= 53)) and (l_digit ~= 54)) and (l_digit ~= 55)) and (l_digit ~= 56)) and (l_digit ~= 57)) then
+		return 0
+	end
+	return 1
+end
+function StringValidationUtil__m_isValidRequired_3__pSII(this: int64, p_value: int64, p_min: int64, p_max: int64): int64
+	local l_value: int64 = p_value
+	local l_min: int64 = p_min
+	local l_max: int64 = p_max
+	if ((jm_length_0(l_value) < l_min) or (jm_length_0(l_value) > l_max)) then
+		return 0
+	end
+	return 1
+end
+function StringValidationUtil__m_isValidRequiredNumber_3__pSII(this: int64, p_value: int64, p_min: int64, p_max: int64): int64
+	local l_value: int64 = p_value
+	local l_min: int64 = p_min
+	local l_max: int64 = p_max
+	if ((jt(jm_isEmpty_1__hS(this, l_value)) or (jm_length_0(l_value) < l_min)) or (jm_length_0(l_value) > l_max)) then
+		return 0
+	end
+	if jt(jnot(jm_isNumber_1__hS(this, l_value))) then
+		return 0
+	end
+	return 1
+end
+function StringValidationUtil__m_isValidNotRequired_3__pSII(this: int64, p_value: int64, p_min: int64, p_max: int64): int64
+	local l_value: int64 = p_value
+	local l_min: int64 = p_min
+	local l_max: int64 = p_max
+	if (jm_length_0(l_value) > 0) then
+		if ((jm_length_0(l_value) < l_min) or (jm_length_0(l_value) > l_max)) then
+			return 0
+		end
+	end
+	return 1
+end
+function StringValidationUtil__m_isValidNotRequiredNumber_3__pSII(this: int64, p_value: int64, p_min: int64, p_max: int64): int64
+	local l_value: int64 = p_value
+	local l_min: int64 = p_min
+	local l_max: int64 = p_max
+	if (jm_length_0(l_value) > 0) then
+		if ((((do local jv_t0: int64 = StringValidationUtil__uget_tsUtil(this) local jv_t1: int64 = l_value local jv_t2: int64 = jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this)) in jm_compareTo_2__hSS(jv_t0, jv_t1, jv_t2) end) == 0) or (jm_length_0(l_value) < l_min)) or (jm_length_0(l_value) > l_max)) then
+			return 0
+		end
+		if jt(jnot(jm_isNumber_1__hS(this, l_value))) then
+			return 0
+		end
+	end
+	return 1
+end
+function StringValidationUtil__m_isEmpty_1__pS(this: int64, p_string: int64): int64
+	local l_string: int64 = p_string
+	if (((do local jv_t0: int64 = StringValidationUtil__uget_tsUtil(this) local jv_t1: int64 = l_string local jv_t2: int64 = jgetf_NULL_STRING(StringValidationUtil__uget_stringUtil(this)) in jm_compareTo_2__hSS(jv_t0, jv_t1, jv_t2) end) ~= 0) and ((do local jv_t3: int64 = StringValidationUtil__uget_tsUtil(this) local jv_t4: int64 = l_string local jv_t5: int64 = jgetf_EMPTY_STRING(StringValidationUtil__uget_stringUtil(this)) in jm_compareTo_2__hSS(jv_t3, jv_t4, jv_t5) end) ~= 0)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+

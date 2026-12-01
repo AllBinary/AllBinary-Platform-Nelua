@@ -1,0 +1,234 @@
+-- jpackage org.allbinary.data.resource
+-- jclass ResourceUtil extends Object
+-- jfield ResourceUtil logUtil
+global ResourceUtil__sinit: int64 = 0
+global ResourceUtil__sv_instance: int64 = 0
+function ResourceUtil__sget_instance(): int64
+	ResourceUtil__clinit()
+	return ResourceUtil__sv_instance
+end
+function ResourceUtil__sset_instance(v: int64): int64
+	ResourceUtil__clinit()
+	ResourceUtil__sv_instance = v
+	return v
+end
+function ResourceUtil__clinit(): int64
+	if (ResourceUtil__sinit ~= 0) then
+		return 0
+	end
+	ResourceUtil__sinit = 1
+	Object__clinit()
+	ResourceUtil__sv_instance = ResourceUtil__new_0()
+	return 0
+end
+function ResourceUtil__initFields(this: int64): int64
+	ResourceUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResourceUtil__s_getInstance_0(): int64
+	ResourceUtil__clinit()
+	return ResourceUtil__sget_instance()
+end
+function ResourceUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResourceUtil__initFields(this)
+	return 0
+end
+function ResourceUtil__new_0(): int64
+	ResourceUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ResourceUtil local jv_t1: int64 = jsize_ResourceUtil in jnew(jv_t0, jv_t1) end)
+	ResourceUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResourceUtil__m_setLoadingPaths_2__pSS(this: int64, p_path: int64, p_ext: int64): int64
+	local l_path: int64 = p_path
+	local l_ext: int64 = p_ext
+	do local jv_t0: int64 = ResourceUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0()) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setLoadingPaths") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResourceUtil__m_getResourceAsStream_1__pS(this: int64, p_resource: int64): int64
+	local l_resource: int64 = p_resource
+	local l_inputStream: int64 = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resource)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputStream == 0) then
+		l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 2)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_inputStream == 0) then
+			l_inputStream = jm_getResourceAsStreamAtStart_2__hSI(this, l_resource, 1)
+			if (jexc ~= 0) then
+				return 0
+			end
+			if (l_inputStream == 0) then
+				local l_stringMaker: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					return 0
+				end
+				local l_index: int64 = String__m_lastIndexOfChar_1(l_resource, 47)
+				if (jexc ~= 0) then
+					return 0
+				end
+				local l_resourcePath: int64 = jm_substring_1__hI(l_resource, ji((l_index + 1)))
+				if (jexc ~= 0) then
+					return 0
+				end
+				l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+				if (jexc ~= 0) then
+					return 0
+				end
+				if (l_inputStream == 0) then
+					l_resourcePath = jm_substring_1__hI(l_resource, l_index)
+					if (jexc ~= 0) then
+						return 0
+					end
+					l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+					if (jexc ~= 0) then
+						return 0
+					end
+					if (l_inputStream == 0) then
+						local l_RES: int64 = jr_str("res")
+						l_resourcePath = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(l_stringMaker, l_RES) local jv_t1: int64 = jm_substring_1__hI(l_resource, l_index) in jm_append_1__hS(jv_t0, jv_t1) end))
+						if (jexc ~= 0) then
+							return 0
+						end
+						l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+						if (jexc ~= 0) then
+							return 0
+						end
+						if (l_inputStream == 0) then
+							jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+							if (jexc ~= 0) then
+								return 0
+							end
+							l_resourcePath = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str("/")), l_RES) local jv_t3: int64 = jm_substring_1__hI(l_resource, l_index) in jm_append_1__hS(jv_t2, jv_t3) end))
+							if (jexc ~= 0) then
+								return 0
+							end
+							l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+							if (jexc ~= 0) then
+								return 0
+							end
+							local l_COLON: int64 = jgetf_COLON(CommonSeps__s_getInstance_0())
+							if (jexc ~= 0) then
+								return 0
+							end
+							if (l_inputStream == 0) then
+								jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+								if (jexc ~= 0) then
+									return 0
+								end
+								l_resourcePath = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RES), l_COLON) local jv_t5: int64 = jm_substring_1__hI(l_resource, l_index) in jm_append_1__hS(jv_t4, jv_t5) end))
+								if (jexc ~= 0) then
+									return 0
+								end
+								l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+								if (jexc ~= 0) then
+									return 0
+								end
+								if (l_inputStream == 0) then
+									jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+									if (jexc ~= 0) then
+										return 0
+									end
+									l_resourcePath = jm_toString_0((do local jv_t6: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RES), l_COLON) local jv_t7: int64 = jm_substring_1__hI(l_resource, ji((l_index + 1))) in jm_append_1__hS(jv_t6, jv_t7) end))
+									if (jexc ~= 0) then
+										return 0
+									end
+									l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+									if (jexc ~= 0) then
+										return 0
+									end
+									if (l_inputStream == 0) then
+										local l_RESOURCE_STRING: int64 = jr_str("resource")
+										jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+										if (jexc ~= 0) then
+											return 0
+										end
+										l_resourcePath = jm_toString_0((do local jv_t8: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RESOURCE_STRING), l_COLON) local jv_t9: int64 = jm_substring_1__hI(l_resource, l_index) in jm_append_1__hS(jv_t8, jv_t9) end))
+										if (jexc ~= 0) then
+											return 0
+										end
+										l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+										if (jexc ~= 0) then
+											return 0
+										end
+										if (l_inputStream == 0) then
+											jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+											if (jexc ~= 0) then
+												return 0
+											end
+											l_resourcePath = jm_toString_0((do local jv_t10: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_RESOURCE_STRING), l_COLON) local jv_t11: int64 = jm_substring_1__hI(l_resource, ji((l_index + 1))) in jm_append_1__hS(jv_t10, jv_t11) end))
+											if (jexc ~= 0) then
+												return 0
+											end
+											l_inputStream = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+											if (jexc ~= 0) then
+												return 0
+											end
+											if (l_inputStream == 0) then
+												jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+												if (jexc ~= 0) then
+													return 0
+												end
+												jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jr_str("Unable to obtain: ")), l_resource))))
+												if (jexc ~= 0) then
+													return 0
+												end
+											end
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	return l_inputStream
+end
+function ResourceUtil__m_getResourceAsStreamAtStart_2__pSI(this: int64, p_resource: int64, p_startIndex: int64): int64
+	local l_resource: int64 = p_resource
+	local l_startIndex: int64 = p_startIndex
+	local l_stringMaker: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = jm_indexOf_1__hS(l_resource, jgetf_COLON(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_resourcePath: int64 = jm_substring_1__hI(l_resource, ji((l_index + l_startIndex)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputStream: int64 = jm_getResourceAsStream_1__hS(jr_classNameOf(l_resource), l_resourcePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_inputStream ~= 0) then
+		return l_inputStream
+	end
+	return l_inputStream
+end
+function ResourceUtil__m_addResource_2__pSO(this: int64, p_resource: int64, p_value: int64): int64
+	local l_resource: int64 = p_resource
+	local l_value: int64 = p_value
+	return 0
+end
+

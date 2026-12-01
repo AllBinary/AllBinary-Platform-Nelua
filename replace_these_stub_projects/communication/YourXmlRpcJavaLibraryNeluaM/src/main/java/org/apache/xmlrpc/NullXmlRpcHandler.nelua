@@ -1,0 +1,47 @@
+-- jpackage org.apache.xmlrpc
+-- jclass NullXmlRpcHandler extends Object implements XmlRpcHandler
+global NullXmlRpcHandler__sinit: int64 = 0
+global NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER: int64 = 0
+function NullXmlRpcHandler__sget_NULL_XML_RPC_HANDLER(): int64
+	NullXmlRpcHandler__clinit()
+	return NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER
+end
+function NullXmlRpcHandler__sset_NULL_XML_RPC_HANDLER(v: int64): int64
+	NullXmlRpcHandler__clinit()
+	NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER = v
+	return v
+end
+function NullXmlRpcHandler__clinit(): int64
+	if (NullXmlRpcHandler__sinit ~= 0) then
+		return 0
+	end
+	NullXmlRpcHandler__sinit = 1
+	Object__clinit()
+	NullXmlRpcHandler__sv_NULL_XML_RPC_HANDLER = NullXmlRpcHandler__new_0()
+	return 0
+end
+function NullXmlRpcHandler__initFields(this: int64): int64
+	return 0
+end
+function NullXmlRpcHandler__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullXmlRpcHandler__initFields(this)
+end
+function NullXmlRpcHandler__new_0(): int64
+	NullXmlRpcHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullXmlRpcHandler local jv_t1: int64 = jsize_NullXmlRpcHandler in jnew(jv_t0, jv_t1) end)
+	NullXmlRpcHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullXmlRpcHandler__m_execute_2__pSO(this: int64, p_method: int64, p_params: int64): int64
+	local l_method: int64 = p_method
+	local l_params: int64 = p_params
+	return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+end
+

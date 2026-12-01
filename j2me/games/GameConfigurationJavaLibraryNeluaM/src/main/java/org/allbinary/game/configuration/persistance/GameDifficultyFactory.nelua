@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.game.configuration.persistance
+-- jclass GameDifficultyFactory extends Object
+-- jfield GameDifficultyFactory level
+global GameDifficultyFactory__sinit: int64 = 0
+global GameDifficultyFactory__sv_instance: int64 = 0
+function GameDifficultyFactory__sget_instance(): int64
+	GameDifficultyFactory__clinit()
+	return GameDifficultyFactory__sv_instance
+end
+function GameDifficultyFactory__sset_instance(v: int64): int64
+	GameDifficultyFactory__clinit()
+	GameDifficultyFactory__sv_instance = v
+	return v
+end
+function GameDifficultyFactory__clinit(): int64
+	if (GameDifficultyFactory__sinit ~= 0) then
+		return 0
+	end
+	GameDifficultyFactory__sinit = 1
+	Object__clinit()
+	GameDifficultyFactory__sv_instance = GameDifficultyFactory__new_0()
+	return 0
+end
+function GameDifficultyFactory__initFields(this: int64): int64
+	GameDifficultyFactory__uset_level(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameDifficultyFactory__initFields(this)
+end
+function GameDifficultyFactory__new_0(): int64
+	GameDifficultyFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameDifficultyFactory local jv_t1: int64 = jsize_GameDifficultyFactory in jnew(jv_t0, jv_t1) end)
+	GameDifficultyFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameDifficultyFactory__s_getInstance_0(): int64
+	GameDifficultyFactory__clinit()
+	return GameDifficultyFactory__sget_instance()
+end
+function GameDifficultyFactory__m_setLevel_1__pI(this: int64, p_level: int64): int64
+	local l_level: int64 = p_level
+	GameDifficultyFactory__uset_level(this, l_level)
+	return 0
+end
+function GameDifficultyFactory__m_getLevel_0(this: int64): int64
+	return GameDifficultyFactory__uget_level(this)
+end
+

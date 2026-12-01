@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.logic.string
+-- jclass ServletStrings extends Object
+-- jfield ServletStrings DOPOST DOGET REQUEST_EXCEPTION
+global ServletStrings__sinit: int64 = 0
+global ServletStrings__sv_instance: int64 = 0
+function ServletStrings__sget_instance(): int64
+	ServletStrings__clinit()
+	return ServletStrings__sv_instance
+end
+function ServletStrings__sset_instance(v: int64): int64
+	ServletStrings__clinit()
+	ServletStrings__sv_instance = v
+	return v
+end
+function ServletStrings__clinit(): int64
+	if (ServletStrings__sinit ~= 0) then
+		return 0
+	end
+	ServletStrings__sinit = 1
+	Object__clinit()
+	ServletStrings__sv_instance = ServletStrings__new_0()
+	return 0
+end
+function ServletStrings__initFields(this: int64): int64
+	ServletStrings__uset_DOPOST(this, jr_str("doPost"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ServletStrings__uset_DOGET(this, jr_str("doGet"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ServletStrings__uset_REQUEST_EXCEPTION(this, jr_str("Request Failed"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ServletStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ServletStrings__initFields(this)
+end
+function ServletStrings__new_0(): int64
+	ServletStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ServletStrings local jv_t1: int64 = jsize_ServletStrings in jnew(jv_t0, jv_t1) end)
+	ServletStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ServletStrings__s_getInstance_0(): int64
+	ServletStrings__clinit()
+	return ServletStrings__sget_instance()
+end
+

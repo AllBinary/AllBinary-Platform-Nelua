@@ -1,0 +1,152 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass StoreUriResolver extends Object implements URIResolver
+-- jfield StoreUriResolver logUtil uriResolverStrings basicURIResolver parentTransformInfoInterface
+global StoreUriResolver__sinit: int64 = 0
+function StoreUriResolver__clinit(): int64
+	if (StoreUriResolver__sinit ~= 0) then
+		return 0
+	end
+	StoreUriResolver__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StoreUriResolver__initFields(this: int64): int64
+	StoreUriResolver__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreUriResolver__uset_uriResolverStrings(this, URIResolverStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreUriResolver__init_2(this: int64, p_parentTransformInfoInterface: int64, p_basicURIResolver: int64): int64
+	local l_parentTransformInfoInterface: int64 = p_parentTransformInfoInterface
+	local l_basicURIResolver: int64 = p_basicURIResolver
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreUriResolver__initFields(this)
+	StoreUriResolver__uset_parentTransformInfoInterface(this, l_parentTransformInfoInterface)
+	StoreUriResolver__uset_basicURIResolver(this, l_basicURIResolver)
+	return 0
+end
+function StoreUriResolver__new_2(p_parentTransformInfoInterface: int64, p_basicURIResolver: int64): int64
+	StoreUriResolver__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreUriResolver local jv_t1: int64 = jsize_StoreUriResolver in jnew(jv_t0, jv_t1) end)
+	StoreUriResolver__init_2(this, p_parentTransformInfoInterface, p_basicURIResolver)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreUriResolver__m_resolve_2__pSS(this: int64, p_href: int64, p_base: int64): int64
+	local l_href: int64 = p_href
+	local l_base: int64 = p_base
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_transformInfoHttpStoreInterface: int64 = StoreUriResolver__uget_parentTransformInfoInterface(this)
+		jm_append_1__hS((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0()) local jv_t1: int64 = jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getStoreName_0(l_transformInfoHttpStoreInterface) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jm_append_1__hS(jv_t4, jv_t5) end), l_href)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileAbPath: int64 = AbFilePath__new_1(jm_toString_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(StoreUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_href)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_BASE(StoreUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_base)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(StoreUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fileAbPath))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_NOTE(StoreUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(StoreUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(StoreUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getExtension_0(StoreUriResolver__uget_basicURIResolver(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t8: int64 = StoreUriResolver__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer) local jv_t10: int64 = this local jv_t11: int64 = jgetf_RESOLVE(StoreUriResolver__uget_uriResolverStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return StreamSource__new_1(jm_getInputStream_1__hO((do local jv_t12: int64 = jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()) local jv_t13: int64 = jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()) in CryptFileReader__new_2(jv_t12, jv_t13) end), l_fileAbPath))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_TransformerException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		jthrow(TransformerException__new_1(l_e_d1))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreUriResolver__m_toString_0(this: int64): int64
+	while true do
+		return jr_concat((do local jv_t0: int64 = URLGLOBALS__s_getMainPath_0() local jv_t1: int64 = jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end), jr_str("{Store Name if Any}/{import url}"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		return jr_str("StoreUriResolver - Does not work without webapp path should be changed")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

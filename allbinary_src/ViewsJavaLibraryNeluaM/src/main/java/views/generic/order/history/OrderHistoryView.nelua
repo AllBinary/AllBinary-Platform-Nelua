@@ -1,0 +1,198 @@
+-- jpackage views.generic.order.history
+-- jclass OrderHistoryView extends HttpStoreComponentView implements DomNodeInterface
+-- jfield OrderHistoryView logUtil request shipped partiallyShipped processing preprocessing cancelled
+global OrderHistoryView__sinit: int64 = 0
+function OrderHistoryView__clinit(): int64
+	if (OrderHistoryView__sinit ~= 0) then
+		return 0
+	end
+	OrderHistoryView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function OrderHistoryView__initFields(this: int64): int64
+	OrderHistoryView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryView__initFields(this)
+	OrderHistoryView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryView__uset_preprocessing(this, (do local jv_t0: int64 = OrderHistoryView__uget_request(this) local jv_t1: int64 = OrderHistoryData__sget_PREPROCESSINGNAME() in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryView__uset_shipped(this, (do local jv_t2: int64 = OrderHistoryView__uget_request(this) local jv_t3: int64 = OrderHistoryData__sget_SHIPPEDNAME() in jm_getParameter_1__hS(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryView__uset_partiallyShipped(this, (do local jv_t4: int64 = OrderHistoryView__uget_request(this) local jv_t5: int64 = OrderHistoryData__sget_PARTIALLYSHIPPEDNAME() in jm_getParameter_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryView__uset_processing(this, (do local jv_t6: int64 = OrderHistoryView__uget_request(this) local jv_t7: int64 = OrderHistoryData__sget_PROCESSINGNAME() in jm_getParameter_1__hS(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryView__uset_cancelled(this, (do local jv_t8: int64 = OrderHistoryView__uget_request(this) local jv_t9: int64 = OrderHistoryData__sget_CANCELLEDNAME() in jm_getParameter_1__hS(jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryView__new_1(p_transformInfoInterface: int64): int64
+	OrderHistoryView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OrderHistoryView local jv_t1: int64 = jsize_OrderHistoryView in jnew(jv_t0, jv_t1) end)
+	OrderHistoryView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OrderHistoryView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_node: int64 = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_orderHistoryEntity: int64 = OrderHistoryEntity__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_orderReviewVector: int64 = jm_getOrders_1__hS(l_orderHistoryEntity, jm_getUserName_0(jm_getWeblisketSession_0(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_orderReviewVector)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N76422: boolean = true
+			while true do
+				if (not jfirst_N76422) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N76422 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_orderHistory: int64 = jm_get_1__hI(l_orderReviewVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_orderHistoryNode: int64 = jm_toXmlNode_1__hO(l_orderHistory, l_document)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_orderNode: int64 = jm_createElement_1__hS(l_document, jm_getPaymentMethod_0(l_orderHistory))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(OrderHistoryView__uget_logUtil(this), jr_str("Attempt to View a users order history"), this, jr_str("view"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t2: int64 = l_document local jv_t3: int64 = OrderHistoryData__sget_PREPROCESSINGNAME() local jv_t4: int64 = OrderHistoryData__sget_PREPROCESSING() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t2, jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t5: int64 = l_document local jv_t6: int64 = OrderHistoryData__sget_PROCESSINGNAME() local jv_t7: int64 = OrderHistoryData__sget_PROCESSING() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t5, jv_t6, jv_t7) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t8: int64 = l_document local jv_t9: int64 = OrderHistoryData__sget_CANCELLEDNAME() local jv_t10: int64 = OrderHistoryData__sget_CANCELLED() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t8, jv_t9, jv_t10) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t11: int64 = l_document local jv_t12: int64 = OrderHistoryData__sget_PARTIALLYSHIPPEDNAME() local jv_t13: int64 = OrderHistoryData__sget_PARTIALLYSHIPPED() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t11, jv_t12, jv_t13) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t14: int64 = l_document local jv_t15: int64 = OrderHistoryData__sget_SHIPPEDNAME() local jv_t16: int64 = OrderHistoryData__sget_SHIPPED() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t14, jv_t15, jv_t16) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t17: int64 = l_document local jv_t18: int64 = GLOBALS2__sget_VIEWNAME() local jv_t19: int64 = GLOBALS2__sget_VIEW() in ModDomHelper__s_createNameValueNodes_3__hOSU(jv_t17, jv_t18, jv_t19) end))
+		if (jexc ~= 0) then
+			break
+		end
+		return l_node
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t20: int64 = LogConfigTypes__sget_LOGGING() local jv_t21: int64 = jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t20, jv_t21) end)) then
+			do local jv_t22: int64 = OrderHistoryView__uget_logUtil(this) local jv_t23: int64 = jgetf_FAILURE(OrderHistoryView__uget_commonStrings(this)) local jv_t24: int64 = this local jv_t25: int64 = jr_str("toXmlNode") local jv_t26: int64 = l_e jm_put_4__hSOSU(jv_t22, jv_t23, jv_t24, jv_t25, jv_t26) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = OrderHistoryView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(OrderHistoryView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

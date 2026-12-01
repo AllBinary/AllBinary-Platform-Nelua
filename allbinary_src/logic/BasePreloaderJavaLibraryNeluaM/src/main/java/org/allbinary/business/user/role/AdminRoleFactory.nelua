@@ -1,0 +1,269 @@
+-- jpackage org.allbinary.business.user.role
+-- jclass AdminRoleFactory extends Object
+-- jfield AdminRoleFactory adminRoles storeAdminRoles storeManagementRoles productManagementRoles reviewManagementRoles customerManagementRoles workflowManagementRoles orderManagementRoles adjusterManagementRoles shippingManagementRoles webManagementRoles
+global AdminRoleFactory__sinit: int64 = 0
+global AdminRoleFactory__sv_instance: int64 = 0
+function AdminRoleFactory__sget_instance(): int64
+	AdminRoleFactory__clinit()
+	return AdminRoleFactory__sv_instance
+end
+function AdminRoleFactory__sset_instance(v: int64): int64
+	AdminRoleFactory__clinit()
+	AdminRoleFactory__sv_instance = v
+	return v
+end
+function AdminRoleFactory__clinit(): int64
+	if (AdminRoleFactory__sinit ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__sinit = 1
+	Object__clinit()
+	AdminRoleFactory__sv_instance = AdminRoleFactory__new_0()
+	return 0
+end
+function AdminRoleFactory__initFields(this: int64): int64
+	AdminRoleFactory__uset_adminRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_storeAdminRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_storeManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_productManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_reviewManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_customerManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_workflowManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_orderManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_adjusterManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_shippingManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__uset_webManagementRoles(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminRoleFactory__s_getInstance_0(): int64
+	AdminRoleFactory__clinit()
+	return AdminRoleFactory__sget_instance()
+end
+function AdminRoleFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminRoleFactory__initFields(this)
+	local l_basicUserRoleFactory: int64 = BasicUserRoleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AdminRoleFactory__uget_adminRoles(this) local jv_t1: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AdminRoleFactory__uget_storeAdminRoles(this) local jv_t3: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = AdminRoleFactory__uget_storeAdminRoles(this) local jv_t5: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t7: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t9: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t11: int64 = jgetf_CUSTOMERMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t13: int64 = jgetf_ADJUSTER(l_basicUserRoleFactory) jm_add_1__hU(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t15: int64 = jgetf_PRODUCTMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t17: int64 = jgetf_REVIEWER(l_basicUserRoleFactory) jm_add_1__hU(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = AdminRoleFactory__uget_storeManagementRoles(this) local jv_t19: int64 = jgetf_SHIPPING(l_basicUserRoleFactory) jm_add_1__hU(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t20: int64 = AdminRoleFactory__uget_productManagementRoles(this) local jv_t21: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t20, jv_t21) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t22: int64 = AdminRoleFactory__uget_productManagementRoles(this) local jv_t23: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = AdminRoleFactory__uget_productManagementRoles(this) local jv_t25: int64 = jgetf_PRODUCTMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t24, jv_t25) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = AdminRoleFactory__uget_reviewManagementRoles(this) local jv_t27: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t28: int64 = AdminRoleFactory__uget_reviewManagementRoles(this) local jv_t29: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = AdminRoleFactory__uget_reviewManagementRoles(this) local jv_t31: int64 = jgetf_REVIEWER(l_basicUserRoleFactory) jm_add_1__hU(jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t32: int64 = AdminRoleFactory__uget_customerManagementRoles(this) local jv_t33: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t32, jv_t33) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t34: int64 = AdminRoleFactory__uget_customerManagementRoles(this) local jv_t35: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = AdminRoleFactory__uget_customerManagementRoles(this) local jv_t37: int64 = jgetf_CUSTOMERMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t36, jv_t37) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t38: int64 = AdminRoleFactory__uget_workflowManagementRoles(this) local jv_t39: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t38, jv_t39) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t40: int64 = AdminRoleFactory__uget_workflowManagementRoles(this) local jv_t41: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t40, jv_t41) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t42: int64 = AdminRoleFactory__uget_workflowManagementRoles(this) local jv_t43: int64 = jgetf_WORKFLOWEDITOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t42, jv_t43) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t44: int64 = AdminRoleFactory__uget_orderManagementRoles(this) local jv_t45: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t44, jv_t45) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t46: int64 = AdminRoleFactory__uget_orderManagementRoles(this) local jv_t47: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t46, jv_t47) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t48: int64 = AdminRoleFactory__uget_adjusterManagementRoles(this) local jv_t49: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t48, jv_t49) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t50: int64 = AdminRoleFactory__uget_adjusterManagementRoles(this) local jv_t51: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t50, jv_t51) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t52: int64 = AdminRoleFactory__uget_adjusterManagementRoles(this) local jv_t53: int64 = jgetf_ADJUSTER(l_basicUserRoleFactory) jm_add_1__hU(jv_t52, jv_t53) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t54: int64 = AdminRoleFactory__uget_shippingManagementRoles(this) local jv_t55: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t54, jv_t55) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t56: int64 = AdminRoleFactory__uget_shippingManagementRoles(this) local jv_t57: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t56, jv_t57) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t58: int64 = AdminRoleFactory__uget_shippingManagementRoles(this) local jv_t59: int64 = jgetf_SHIPPING(l_basicUserRoleFactory) jm_add_1__hU(jv_t58, jv_t59) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t60: int64 = AdminRoleFactory__uget_webManagementRoles(this) local jv_t61: int64 = jgetf_ADMINISTRATOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t60, jv_t61) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t62: int64 = AdminRoleFactory__uget_webManagementRoles(this) local jv_t63: int64 = jgetf_STOREMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t62, jv_t63) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t64: int64 = AdminRoleFactory__uget_webManagementRoles(this) local jv_t65: int64 = jgetf_WEBMANAGER(l_basicUserRoleFactory) jm_add_1__hU(jv_t64, jv_t65) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t66: int64 = AdminRoleFactory__uget_webManagementRoles(this) local jv_t67: int64 = jgetf_WORKFLOWEDITOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t66, jv_t67) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t68: int64 = AdminRoleFactory__uget_webManagementRoles(this) local jv_t69: int64 = jgetf_VIEWEDITOR(l_basicUserRoleFactory) jm_add_1__hU(jv_t68, jv_t69) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminRoleFactory__new_0(): int64
+	AdminRoleFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdminRoleFactory local jv_t1: int64 = jsize_AdminRoleFactory in jnew(jv_t0, jv_t1) end)
+	AdminRoleFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdminRoleFactory__m_getProductManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_productManagementRoles(this)
+end
+function AdminRoleFactory__m_getAdminRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_adminRoles(this)
+end
+function AdminRoleFactory__m_getStoreAdminRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_storeAdminRoles(this)
+end
+function AdminRoleFactory__m_getStoreManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_storeManagementRoles(this)
+end
+function AdminRoleFactory__m_getReviewManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_reviewManagementRoles(this)
+end
+function AdminRoleFactory__m_getCustomerManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_customerManagementRoles(this)
+end
+function AdminRoleFactory__m_getWorkflowManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_workflowManagementRoles(this)
+end
+function AdminRoleFactory__m_getWebManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_webManagementRoles(this)
+end
+function AdminRoleFactory__m_getShippingManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_shippingManagementRoles(this)
+end
+function AdminRoleFactory__m_getAdjusterManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_adjusterManagementRoles(this)
+end
+function AdminRoleFactory__m_getOrderManagementRoles_0(this: int64): int64
+	return AdminRoleFactory__uget_orderManagementRoles(this)
+end
+

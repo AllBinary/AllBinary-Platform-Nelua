@@ -1,0 +1,41 @@
+-- jpackage org.allbinary.graphics.canvas.transition.progress
+-- jclass ProgressRunnable extends ARunnable
+-- jfield ProgressRunnable midletActivity progressCanvas
+global ProgressRunnable__sinit: int64 = 0
+function ProgressRunnable__clinit(): int64
+	if (ProgressRunnable__sinit ~= 0) then
+		return 0
+	end
+	ProgressRunnable__sinit = 1
+	ARunnable__clinit()
+	return 0
+end
+function ProgressRunnable__initFields(this: int64): int64
+	return 0
+end
+function ProgressRunnable__init_2(this: int64, p_midletActivity: int64, p_progressCanvas: int64): int64
+	local l_midletActivity: int64 = p_midletActivity
+	local l_progressCanvas: int64 = p_progressCanvas
+	ARunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ProgressRunnable__initFields(this)
+	local l_midletActivity2: int64 = l_midletActivity
+	ProgressRunnable__uset_midletActivity(this, l_midletActivity2)
+	ProgressRunnable__uset_progressCanvas(this, l_progressCanvas)
+	return 0
+end
+function ProgressRunnable__new_2(p_midletActivity: int64, p_progressCanvas: int64): int64
+	ProgressRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ProgressRunnable local jv_t1: int64 = jsize_ProgressRunnable in jnew(jv_t0, jv_t1) end)
+	ProgressRunnable__init_2(this, p_midletActivity, p_progressCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ProgressRunnable__m_run_0(this: int64): int64
+	return 0
+end
+

@@ -1,0 +1,37 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.types
+-- jclass CheckType extends Object
+-- jfield CheckType types
+global CheckType__sinit: int64 = 0
+function CheckType__clinit(): int64
+	if (CheckType__sinit ~= 0) then
+		return 0
+	end
+	CheckType__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CheckType__initFields(this: int64): int64
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [3]int64 = {jr_str("Check"), jr_str("Money Order"), jr_str("Cashiers Check")} in jr_arrayOfN((@*[0]int64)(&ja_t0), 3) end) CheckType__uset_types(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CheckType__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CheckType__initFields(this)
+	return 0
+end
+function CheckType__new_0(): int64
+	CheckType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CheckType local jv_t1: int64 = jsize_CheckType in jnew(jv_t0, jv_t1) end)
+	CheckType__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

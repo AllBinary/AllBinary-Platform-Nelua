@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.image.opengles
+-- jclass ModifierOpenGLESImageProcessor extends OpenGLESImageProcessor
+global ModifierOpenGLESImageProcessor__sinit: int64 = 0
+global ModifierOpenGLESImageProcessor__sv_instanceC: int64 = 0
+function ModifierOpenGLESImageProcessor__sget_instanceC(): int64
+	ModifierOpenGLESImageProcessor__clinit()
+	return ModifierOpenGLESImageProcessor__sv_instanceC
+end
+function ModifierOpenGLESImageProcessor__sset_instanceC(v: int64): int64
+	ModifierOpenGLESImageProcessor__clinit()
+	ModifierOpenGLESImageProcessor__sv_instanceC = v
+	return v
+end
+function ModifierOpenGLESImageProcessor__clinit(): int64
+	if (ModifierOpenGLESImageProcessor__sinit ~= 0) then
+		return 0
+	end
+	ModifierOpenGLESImageProcessor__sinit = 1
+	OpenGLESImageProcessor__clinit()
+	ModifierOpenGLESImageProcessor__sv_instanceC = ModifierOpenGLESImageProcessor__new_0()
+	return 0
+end
+function ModifierOpenGLESImageProcessor__initFields(this: int64): int64
+	return 0
+end
+function ModifierOpenGLESImageProcessor__init_0(this: int64): int64
+	OpenGLESImageProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ModifierOpenGLESImageProcessor__initFields(this)
+end
+function ModifierOpenGLESImageProcessor__new_0(): int64
+	ModifierOpenGLESImageProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ModifierOpenGLESImageProcessor local jv_t1: int64 = jsize_ModifierOpenGLESImageProcessor in jnew(jv_t0, jv_t1) end)
+	ModifierOpenGLESImageProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ModifierOpenGLESImageProcessor__s_getInstance_0(): int64
+	ModifierOpenGLESImageProcessor__clinit()
+	return ModifierOpenGLESImageProcessor__sget_instanceC()
+end
+function ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD(this: int64, p_gl: int64, p_red: int64, p_green: int64, p_blue: int64, p_alpha: int64): int64
+	local l_gl: int64 = p_gl
+	local l_red: int64 = p_red
+	local l_green: int64 = p_green
+	local l_blue: int64 = p_blue
+	local l_alpha: int64 = p_alpha
+	jm_glColor4f_4__hDDDD(l_gl, l_red, l_green, l_blue, l_alpha)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

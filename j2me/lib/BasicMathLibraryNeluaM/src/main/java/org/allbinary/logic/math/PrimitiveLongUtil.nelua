@@ -1,0 +1,129 @@
+-- jpackage org.allbinary.logic.math
+-- jclass PrimitiveLongUtil extends Object
+-- jfield PrimitiveLongUtil logUtil powerOfTen maxValue maxDigits charArray currentTotalDigits primitiveLongSingleton
+global PrimitiveLongUtil__sinit: int64 = 0
+function PrimitiveLongUtil__clinit(): int64
+	if (PrimitiveLongUtil__sinit ~= 0) then
+		return 0
+	end
+	PrimitiveLongUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function PrimitiveLongUtil__initFields(this: int64): int64
+	PrimitiveLongUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PrimitiveLongUtil__uset_primitiveLongSingleton(this, PrimitiveLongSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PrimitiveLongUtil__s_createPowerOfTen_1__pI(p_powerOfTen: int64): int64
+	PrimitiveLongUtil__clinit()
+	local l_powerOfTen: int64 = p_powerOfTen
+	local l_primitiveLongUtil: int64 = PrimitiveLongUtil__new_2(l_powerOfTen, jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jirem(l_powerOfTen, 10) ~= 0) then
+		local l_logUtil: int64 = LogUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = l_primitiveLongUtil local jv_t3: int64 = jgetf_CONSTRUCTOR(l_commonStrings) local jv_t4: int64 = Exception__new_1(jr_str("Max must be power of 10")) jm_put_4__hSOSO(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_primitiveLongUtil
+end
+function PrimitiveLongUtil__init_2(this: int64, p_powerOfTen: int64, p_unused: int64): int64
+	local l_powerOfTen: int64 = p_powerOfTen
+	local l_unused: int64 = p_unused
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PrimitiveLongUtil__initFields(this)
+	PrimitiveLongUtil__uset_maxDigits(this, jm_getTotalDigits_1__hI(MathUtil__s_getInstance_0(), l_powerOfTen))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PrimitiveLongUtil__uset_powerOfTen(this, l_powerOfTen)
+	PrimitiveLongUtil__uset_maxValue(this, ji(((ji((l_powerOfTen * 10))) - 1)))
+	PrimitiveLongUtil__uset_charArray(this, jr_newArray(PrimitiveLongUtil__uget_maxDigits(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PrimitiveLongUtil__new_2(p_powerOfTen: int64, p_unused: int64): int64
+	PrimitiveLongUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PrimitiveLongUtil local jv_t1: int64 = jsize_PrimitiveLongUtil in jnew(jv_t0, jv_t1) end)
+	PrimitiveLongUtil__init_2(this, p_powerOfTen, p_unused)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PrimitiveLongUtil__m_getCharArray_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	if (l_value < 10) then
+		jm_setCurrentTotalDigits_1__hI(this, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jr_aget(jgetf_NUMBER_CHAR_ARRAYS(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_value)
+	end
+	if (l_value > PrimitiveLongUtil__uget_maxValue(this)) then
+		jm_setCurrentTotalDigits_1__hI(this, 3)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jgetf_UNK(PrimitiveLongUtil__uget_primitiveLongSingleton(this))
+	end
+	local l_index: int64 = 0
+	local l_div: int64 = PrimitiveLongUtil__uget_powerOfTen(this)
+	local l_lastValue: int64 = 0
+	while (l_div >= 1) do
+		local l_digit: int64 = jidiv((ji((l_value - l_lastValue))), l_div)
+		if ((l_digit >= 0) and (l_digit < 10)) then
+			if ((l_digit == 0) and (l_index == 0)) then
+			else
+				do local jv_t0: int64 = PrimitiveLongUtil__uget_charArray(this) local jv_t1: int64 = jr_postinc(&l_index) local jv_t2: int64 = jr_aget(jgetf_NUMBER_CHAR_ARRAY(PrimitiveLongUtil__uget_primitiveLongSingleton(this)), l_digit) jr_aset(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			l_lastValue = ji((l_lastValue + ji((l_digit * l_div))))
+		end
+		l_div = jidiv(l_div, 10)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCurrentTotalDigits_1__hI(this, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PrimitiveLongUtil__uget_charArray(this)
+end
+function PrimitiveLongUtil__m_setCurrentTotalDigits_1__pI(this: int64, p_currentTotalDigits: int64): int64
+	local l_currentTotalDigits: int64 = p_currentTotalDigits
+	PrimitiveLongUtil__uset_currentTotalDigits(this, l_currentTotalDigits)
+	return 0
+end
+function PrimitiveLongUtil__m_getCurrentTotalDigits_0(this: int64): int64
+	return PrimitiveLongUtil__uget_currentTotalDigits(this)
+end
+function PrimitiveLongUtil__m_getMaxDigits_0(this: int64): int64
+	return PrimitiveLongUtil__uget_maxDigits(this)
+end
+

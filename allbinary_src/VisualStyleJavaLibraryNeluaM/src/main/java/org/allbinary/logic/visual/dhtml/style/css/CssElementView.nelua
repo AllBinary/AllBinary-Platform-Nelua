@@ -1,0 +1,261 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.css
+-- jclass CssElementView extends Object implements DomNodeInterface
+-- jfield CssElementView logUtil commonStrings TITLE DESCRIPTION value title description cssElementVector cssPropertyVector
+global CssElementView__sinit: int64 = 0
+function CssElementView__clinit(): int64
+	if (CssElementView__sinit ~= 0) then
+		return 0
+	end
+	CssElementView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CssElementView__initFields(this: int64): int64
+	CssElementView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementView__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementView__uset_TITLE(this, jr_str("title"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementView__uset_DESCRIPTION(this, jr_str("description"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssElementView__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementView__initFields(this)
+	CssElementView__uset_cssPropertyVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementView__uset_title(this, jgetf_EMPTY_STRING(l_stringUtil))
+	CssElementView__uset_description(this, jgetf_EMPTY_STRING(l_stringUtil))
+	CssElementView__uset_value(this, jgetf_EMPTY_STRING(l_stringUtil))
+	return 0
+end
+function CssElementView__new_0(): int64
+	CssElementView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssElementView local jv_t1: int64 = jsize_CssElementView in jnew(jv_t0, jv_t1) end)
+	CssElementView__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CssElementView__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementView__initFields(this)
+	while true do
+		local l_valueNode: int64 = (do local jv_t0: int64 = DomData__sget_VALUE() local jv_t1: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		CssElementView__uset_value(this, DomNodeHelper__s_getTextNodeValue_1__hO(l_valueNode))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_titleValueNode: int64 = (do local jv_t2: int64 = CssElementView__uget_TITLE(this) local jv_t3: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNodeNoThrow_2__hSU(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_titleValueNode ~= 0) then
+			CssElementView__uset_title(this, DomNodeHelper__s_getTextNodeValue_1__hO(l_titleValueNode))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			CssElementView__uset_title(this, jgetf_EMPTY_STRING(l_stringUtil))
+		end
+		local l_descriptionValueNode: int64 = (do local jv_t4: int64 = CssElementView__uget_DESCRIPTION(this) local jv_t5: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNodeNoThrow_2__hSU(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_descriptionValueNode ~= 0) then
+			CssElementView__uset_description(this, DomNodeHelper__s_getTextNodeValue_1__hO(l_descriptionValueNode))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			CssElementView__uset_description(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t14: int64 = CssElementView__uget_logUtil(this) local jv_t15: int64 = jm_toString_0((do local jv_t12: int64 = jm_append_1__hS((do local jv_t10: int64 = jm_append_1__hS((do local jv_t8: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Value: ")) local jv_t9: int64 = CssElementView__uget_value(this) in jm_append_1__hS(jv_t8, jv_t9) end), jr_str("\x0aTitle: ")) local jv_t11: int64 = CssElementView__uget_title(this) in jm_append_1__hS(jv_t10, jv_t11) end), jr_str("\x0aDescription: ")) local jv_t13: int64 = CssElementView__uget_description(this) in jm_append_1__hS(jv_t12, jv_t13) end)) local jv_t16: int64 = this local jv_t17: int64 = jgetf_CONSTRUCTOR(CssElementView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_cssElementStyleNodeVector: int64 = (do local jv_t18: int64 = jgetf_NAME(CssElementData__s_getInstance_0()) local jv_t19: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getAllNodes_2__hSU(jv_t18, jv_t19) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t20: int64 = LogConfigTypes__sget_LOGGING() local jv_t21: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t20, jv_t21) end)) then
+			do local jv_t22: int64 = CssElementView__uget_logUtil(this) local jv_t23: int64 = jr_concat(jr_str("Child Css Elements: "), jr_strOfLong(jm_size_0(l_cssElementStyleNodeVector))) local jv_t24: int64 = this local jv_t25: int64 = jr_str("CssElementView()") jm_putF_3__hSOS(jv_t22, jv_t23, jv_t24, jv_t25) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		CssElementView__uset_cssElementVector(this, CssElementsValidationFactory__s_getInstance_1__hO(l_cssElementStyleNodeVector))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nodeList: int64 = jm_getChildNodes_0(l_node)
+		if (jexc ~= 0) then
+			break
+		end
+		CssElementView__uset_cssPropertyVector(this, CssPropertiesValidationFactory__s_getInstance_1__hO(l_nodeList))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t26: int64 = LogConfigTypes__sget_LOGGING() local jv_t27: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t26, jv_t27) end)) then
+			do local jv_t34: int64 = CssElementView__uget_logUtil(this) local jv_t35: int64 = jm_toString_0((do local jv_t32: int64 = jm_append_1__hS((do local jv_t30: int64 = jm_append_1__hS((do local jv_t28: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Value: ")) local jv_t29: int64 = CssElementView__uget_value(this) in jm_append_1__hS(jv_t28, jv_t29) end), jr_str("\x0aTitle: ")) local jv_t31: int64 = CssElementView__uget_title(this) in jm_append_1__hS(jv_t30, jv_t31) end), jr_str("\x0aDescription: ")) local jv_t33: int64 = CssElementView__uget_description(this) in jm_append_1__hS(jv_t32, jv_t33) end)) local jv_t36: int64 = this local jv_t37: int64 = jgetf_CONSTRUCTOR(CssElementView__uget_commonStrings(this)) local jv_t38: int64 = l_e jm_put_4__hSOSU(jv_t34, jv_t35, jv_t36, jv_t37, jv_t38) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(Exception__new_1(jr_str("CssElementView")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssElementView__new_1(p_node: int64): int64
+	CssElementView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssElementView local jv_t1: int64 = jsize_CssElementView in jnew(jv_t0, jv_t1) end)
+	CssElementView__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CssElementView__m_getValue_0(this: int64): int64
+	return CssElementView__uget_value(this)
+end
+function CssElementView__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = DomData__sget_VALUE() local jv_t2: int64 = CssElementView__uget_value(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = CssElementView__uget_TITLE(this) local jv_t5: int64 = CssElementView__uget_title(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = CssElementView__uget_DESCRIPTION(this) local jv_t8: int64 = CssElementView__uget_description(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function CssElementView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_hashMap: int64 = jm_toHashMap_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = CssElementView__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("CssView HashMap: "), jm_toString_0(l_hashMap)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("toXmlNode") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_node: int64 = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jgetf_NAME(CssElementData__s_getInstance_0()), l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(CssElementView__uget_cssPropertyVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N73196: boolean = true
+		while true do
+			if (not jfirst_N73196) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73196 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_cssPropertyDomNodeInterface: int64 = jm_get_1__hI(CssElementView__uget_cssPropertyVector(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_cssPropertyDomNodeInterface, l_document))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size2: int64 = jm_size_0(CssElementView__uget_cssElementVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N73438: boolean = true
+		while true do
+			if (not jfirst_N73438) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N73438 = false
+			if (not (l_index_d1 < l_size2)) then
+				break
+			end
+			local l_cssElementDomNodeInterface: int64 = jm_get_1__hI(CssElementView__uget_cssElementVector(this), l_index_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_cssElementDomNodeInterface, l_document))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

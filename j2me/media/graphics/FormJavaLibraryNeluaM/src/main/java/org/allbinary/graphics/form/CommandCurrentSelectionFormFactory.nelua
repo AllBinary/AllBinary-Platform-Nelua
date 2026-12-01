@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass CommandCurrentSelectionFormFactory extends Object
+global CommandCurrentSelectionFormFactory__sinit: int64 = 0
+function CommandCurrentSelectionFormFactory__clinit(): int64
+	if (CommandCurrentSelectionFormFactory__sinit ~= 0) then
+		return 0
+	end
+	CommandCurrentSelectionFormFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CommandCurrentSelectionFormFactory__initFields(this: int64): int64
+	return 0
+end
+function CommandCurrentSelectionFormFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CommandCurrentSelectionFormFactory__initFields(this)
+end
+function CommandCurrentSelectionFormFactory__new_0(): int64
+	CommandCurrentSelectionFormFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommandCurrentSelectionFormFactory local jv_t1: int64 = jsize_CommandCurrentSelectionFormFactory in jnew(jv_t0, jv_t1) end)
+	CommandCurrentSelectionFormFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CommandCurrentSelectionFormFactory__s_getInstance_8__pSAOOIZOO(p_title: int64, p_items: int64, p_rectangle: int64, p_formType: int64, p_border: int64, p_moveForSmallScreen: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	CommandCurrentSelectionFormFactory__clinit()
+	local l_title: int64 = p_title
+	local l_items: int64 = p_items
+	local l_rectangle: int64 = p_rectangle
+	local l_formType: int64 = p_formType
+	local l_border: int64 = p_border
+	local l_moveForSmallScreen: int64 = p_moveForSmallScreen
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	if jt((do local jv_t0: int64 = Features__s_getInstance_0() local jv_t1: int64 = jgetf_TOUCH_ENABLED(TouchFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_t0, jv_t1) end)) then
+		local l_scrollSelectionForm: int64 = CommandCurrentSelectionForm__new_6(l_title, l_items, l_border, l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_init_2__hOO(l_scrollSelectionForm, l_rectangle, l_formType)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_scrollSelectionForm
+	else
+		return ScrollSelectionFormNoneFactory__s_getInstance_0()
+	end
+	return 0
+end
+

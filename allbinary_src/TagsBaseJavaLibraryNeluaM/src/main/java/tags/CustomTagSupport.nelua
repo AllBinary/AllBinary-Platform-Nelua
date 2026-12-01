@@ -1,0 +1,40 @@
+-- jpackage tags
+-- jclass CustomTagSupport extends TagSupport
+-- jfield CustomTagSupport commonStrings tagStrings
+global CustomTagSupport__sinit: int64 = 0
+function CustomTagSupport__clinit(): int64
+	if (CustomTagSupport__sinit ~= 0) then
+		return 0
+	end
+	CustomTagSupport__sinit = 1
+	TagSupport__clinit()
+	return 0
+end
+function CustomTagSupport__initFields(this: int64): int64
+	CustomTagSupport__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomTagSupport__uset_tagStrings(this, TagStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomTagSupport__init_0(this: int64): int64
+	TagSupport__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CustomTagSupport__initFields(this)
+end
+function CustomTagSupport__new_0(): int64
+	CustomTagSupport__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomTagSupport local jv_t1: int64 = jsize_CustomTagSupport in jnew(jv_t0, jv_t1) end)
+	CustomTagSupport__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,36 @@
+-- jpackage org.allbinary.logic.system.os.windows
+-- jclass WindowsOS extends GenericOperatingSystem
+global WindowsOS__sinit: int64 = 0
+function WindowsOS__clinit(): int64
+	if (WindowsOS__sinit ~= 0) then
+		return 0
+	end
+	WindowsOS__sinit = 1
+	GenericOperatingSystem__clinit()
+	return 0
+end
+function WindowsOS__initFields(this: int64): int64
+	return 0
+end
+function WindowsOS__init_0(this: int64): int64
+	GenericOperatingSystem__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WindowsOS__initFields(this)
+	WindowsOS__uset_scalable(this, 1)
+	return 0
+end
+function WindowsOS__new_0(): int64
+	WindowsOS__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WindowsOS local jv_t1: int64 = jsize_WindowsOS in jnew(jv_t0, jv_t1) end)
+	WindowsOS__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WindowsOS__m_isAutoHide_0(this: int64): int64
+	return 1
+end
+

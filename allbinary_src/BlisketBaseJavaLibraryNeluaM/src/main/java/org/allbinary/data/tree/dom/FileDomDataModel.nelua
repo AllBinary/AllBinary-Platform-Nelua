@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass FileDomDataModel extends Object implements DomNodeInterface
+-- jfield FileDomDataModel file
+global FileDomDataModel__sinit: int64 = 0
+function FileDomDataModel__clinit(): int64
+	if (FileDomDataModel__sinit ~= 0) then
+		return 0
+	end
+	FileDomDataModel__sinit = 1
+	Object__clinit()
+	return 0
+end
+function FileDomDataModel__initFields(this: int64): int64
+	return 0
+end
+function FileDomDataModel__init_1(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileDomDataModel__initFields(this)
+	FileDomDataModel__uset_file(this, l_file)
+	return 0
+end
+function FileDomDataModel__new_1(p_file: int64): int64
+	FileDomDataModel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileDomDataModel local jv_t1: int64 = jsize_FileDomDataModel in jnew(jv_t0, jv_t1) end)
+	FileDomDataModel__init_1(this, p_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileDomDataModel__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_tableMappingInterface: int64 = FileTableMapping__new_1(FileDomDataModel__uget_file(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_toHashMap_0(l_tableMappingInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jr_str("file"), l_hashMap)
+end
+

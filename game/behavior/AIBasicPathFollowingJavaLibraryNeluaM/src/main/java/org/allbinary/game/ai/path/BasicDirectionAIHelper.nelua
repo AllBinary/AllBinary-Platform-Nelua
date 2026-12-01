@@ -1,0 +1,120 @@
+-- jpackage org.allbinary.game.ai.path
+-- jclass BasicDirectionAIHelper extends Object
+-- jfield BasicDirectionAIHelper name angleInfo
+global BasicDirectionAIHelper__sinit: int64 = 0
+function BasicDirectionAIHelper__clinit(): int64
+	if (BasicDirectionAIHelper__sinit ~= 0) then
+		return 0
+	end
+	BasicDirectionAIHelper__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicDirectionAIHelper__initFields(this: int64): int64
+	return 0
+end
+function BasicDirectionAIHelper__init_2(this: int64, p_name: int64, p_angleInfo: int64): int64
+	local l_name: int64 = p_name
+	local l_angleInfo: int64 = p_angleInfo
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicDirectionAIHelper__initFields(this)
+	BasicDirectionAIHelper__uset_name(this, l_name)
+	BasicDirectionAIHelper__uset_angleInfo(this, l_angleInfo)
+	return 0
+end
+function BasicDirectionAIHelper__new_2(p_name: int64, p_angleInfo: int64): int64
+	BasicDirectionAIHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicDirectionAIHelper local jv_t1: int64 = jsize_BasicDirectionAIHelper in jnew(jv_t0, jv_t1) end)
+	BasicDirectionAIHelper__init_2(this, p_name, p_angleInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicDirectionAIHelper__m_turnAI_1__pI(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	local l_keyDirection: int64 = (-1)
+	local l_directionAngle: int64 = jm_getFrameAngle_1__hI(jm_getAngleIncrementInfo_0(BasicDirectionAIHelper__uget_angleInfo(this)), l_frame)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_angle: int64 = jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_degrees: int64 = jr_iabs(ji((l_directionAngle - l_angle)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_degrees < 180) then
+		if (l_angle > l_directionAngle) then
+			l_keyDirection = Canvas__sget_LEFT()
+		elseif (l_angle < l_directionAngle) then
+			l_keyDirection = Canvas__sget_RIGHT()
+		end
+	else
+		if (l_angle > l_directionAngle) then
+			l_keyDirection = Canvas__sget_RIGHT()
+		elseif (l_angle < l_directionAngle) then
+			l_keyDirection = Canvas__sget_LEFT()
+		end
+	end
+	return l_keyDirection
+end
+function BasicDirectionAIHelper__m_getAIKeyPressed_1__pO(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	local l_angle: int64 = jr_i16((do local jv_t0: int64 = jm_getAngleIncrementInfo_0(BasicDirectionAIHelper__uget_angleInfo(this)) local jv_t1: int64 = jm_intValue_0(l_frame) in jm_getFrameAngle_1__hI(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getAngle_0(BasicDirectionAIHelper__uget_angleInfo(this)) ~= l_angle) then
+		return jm_turnAI_1__hI(this, jm_intValue_0(l_frame))
+	else
+		return Canvas__sget_UP()
+	end
+	return 0
+end
+function BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO(this: int64, p_geographicMapDirectionData: int64): int64
+	local l_geographicMapDirectionData: int64 = p_geographicMapDirectionData
+	local l_keyDirection: int64 = (-1)
+	local l_angleIncrementInfo: int64 = jm_getAngleIncrementInfo_0(BasicDirectionAIHelper__uget_angleInfo(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_directionFactory: int64 = DirectionFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_geographicMapDirectionData == jgetf_DOWN(l_directionFactory)) then
+		l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_DOWN_FRAME(l_angleIncrementInfo))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_geographicMapDirectionData == jgetf_UP(l_directionFactory)) then
+		l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_UP_FRAME(l_angleIncrementInfo))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_geographicMapDirectionData == jgetf_LEFT(l_directionFactory)) then
+		l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_LEFT_FRAME(l_angleIncrementInfo))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_geographicMapDirectionData == jgetf_RIGHT(l_directionFactory)) then
+		l_keyDirection = jm_getAIKeyPressed_1__hU(this, jgetf_RIGHT_FRAME(l_angleIncrementInfo))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_keyDirection
+end
+function BasicDirectionAIHelper__m_getAngleInfoP_0(this: int64): int64
+	return BasicDirectionAIHelper__uget_angleInfo(this)
+end
+function BasicDirectionAIHelper__m_getName_0(this: int64): int64
+	return BasicDirectionAIHelper__uget_name(this)
+end
+

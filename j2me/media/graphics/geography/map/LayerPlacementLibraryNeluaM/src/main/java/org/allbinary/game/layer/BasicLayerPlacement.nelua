@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.game.layer
+-- jclass BasicLayerPlacement extends Object
+-- jfield BasicLayerPlacement layerType width height
+global BasicLayerPlacement__sinit: int64 = 0
+function BasicLayerPlacement__clinit(): int64
+	if (BasicLayerPlacement__sinit ~= 0) then
+		return 0
+	end
+	BasicLayerPlacement__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicLayerPlacement__initFields(this: int64): int64
+	return 0
+end
+function BasicLayerPlacement__init_3(this: int64, p_layerType: int64, p_width: int64, p_height: int64): int64
+	local l_layerType: int64 = p_layerType
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicLayerPlacement__initFields(this)
+	BasicLayerPlacement__uset_layerType(this, l_layerType)
+	BasicLayerPlacement__uset_width(this, l_width)
+	BasicLayerPlacement__uset_height(this, l_height)
+	return 0
+end
+function BasicLayerPlacement__new_3(p_layerType: int64, p_width: int64, p_height: int64): int64
+	BasicLayerPlacement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicLayerPlacement local jv_t1: int64 = jsize_BasicLayerPlacement in jnew(jv_t0, jv_t1) end)
+	BasicLayerPlacement__init_3(this, p_layerType, p_width, p_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicLayerPlacement__m_getWidth_0(this: int64): int64
+	return BasicLayerPlacement__uget_width(this)
+end
+function BasicLayerPlacement__m_getHeight_0(this: int64): int64
+	return BasicLayerPlacement__uget_height(this)
+end
+function BasicLayerPlacement__m_getLayerType_0(this: int64): int64
+	return BasicLayerPlacement__uget_layerType(this)
+end
+function BasicLayerPlacement__m_setLayerType_1__pO(this: int64, p_layerType: int64): int64
+	local l_layerType: int64 = p_layerType
+	BasicLayerPlacement__uset_layerType(this, l_layerType)
+	return 0
+end
+

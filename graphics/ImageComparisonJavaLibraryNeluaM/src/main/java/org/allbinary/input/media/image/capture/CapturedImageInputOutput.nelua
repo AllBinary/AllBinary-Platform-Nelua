@@ -1,0 +1,101 @@
+-- jpackage org.allbinary.input.media.image.capture
+-- jclass CapturedImageInputOutput extends Object implements ImageIOInterface
+-- jfield CapturedImageInputOutput logUtil
+global CapturedImageInputOutput__sinit: int64 = 0
+function CapturedImageInputOutput__clinit(): int64
+	if (CapturedImageInputOutput__sinit ~= 0) then
+		return 0
+	end
+	CapturedImageInputOutput__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CapturedImageInputOutput__initFields(this: int64): int64
+	CapturedImageInputOutput__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CapturedImageInputOutput__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CapturedImageInputOutput__initFields(this)
+end
+function CapturedImageInputOutput__new_0(): int64
+	CapturedImageInputOutput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CapturedImageInputOutput local jv_t1: int64 = jsize_CapturedImageInputOutput in jnew(jv_t0, jv_t1) end)
+	CapturedImageInputOutput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CapturedImageInputOutput__m_save_1__pO(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_capturedBufferedImageCacheable: int64 = (jm_get_1__hO((CapturedBufferedImagesCacheSingleton__s_getInstance_0()), l_frame))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = CapturedImageInputOutput__uget_logUtil(this) local jv_t1: int64 = (jr_concat(jr_str("Saving: "), jm_toString_0(l_capturedBufferedImageCacheable))) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_save_2__hUO(this, jm_getBufferedImage_0(l_capturedBufferedImageCacheable), l_frame)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CapturedImageInputOutput__m_save_2__pOO(this: int64, p_bufferedImage: int64, p_frame: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_frame: int64 = p_frame
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageUtil: int64 = ImageUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePath: int64 = jm_toString_0(l_filePathStringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = CapturedImageInputOutput__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = jr_concat(jr_str("Image File Path: "), l_filePath) local jv_t1: int64 = jm_toString_1__hO(l_imageUtil, l_bufferedImage) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imagePersistanceUtil: int64 = ImagePersistanceUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_saveWithImageIO_2__hSO(l_imagePersistanceUtil, l_filePath, l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,345 @@
+-- jpackage org.allbinary.data.tree.category
+-- jclass CategoryLoader extends CategoryModifierTree implements CategoryLoaderInterface
+-- jfield CategoryLoader logUtil
+global CategoryLoader__sinit: int64 = 0
+function CategoryLoader__clinit(): int64
+	if (CategoryLoader__sinit ~= 0) then
+		return 0
+	end
+	CategoryLoader__sinit = 1
+	CategoryModifierTree__clinit()
+	return 0
+end
+function CategoryLoader__initFields(this: int64): int64
+	CategoryLoader__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__init_1(this: int64, p_categoryFactoryInterface: int64): int64
+	local l_categoryFactoryInterface: int64 = p_categoryFactoryInterface
+	CategoryModifierTree__init_1(this, l_categoryFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CategoryLoader__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = CategoryLoader__uget_logUtil(this) local jv_t3: int64 = jgetf_START(CategoryLoader__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CategoryLoader__new_1(p_categoryFactoryInterface: int64): int64
+	CategoryLoader__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CategoryLoader local jv_t1: int64 = jsize_CategoryLoader in jnew(jv_t0, jv_t1) end)
+	CategoryLoader__init_1(this, p_categoryFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CategoryLoader__m_getDoc_1__pO(this: int64, p_categoryInterface: int64): int64
+	local l_categoryInterface: int64 = p_categoryInterface
+	while true do
+		if ((do local jv_t0: int64 = jm_getProperties_0(l_categoryInterface) local jv_t1: int64 = jm_getHierarchy_0(l_categoryInterface) in jm_getPath_1__hU(jv_t0, jv_t1) end) ~= 0) then
+			if (jm_getLevel_0(jm_getHierarchy_0(l_categoryInterface)) == 1) then
+				local l_rootAbFile: int64 = AbFile__s_createAbFileFromAbPath_1__hU(jm_getRootFilePath_0(l_categoryInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jnot(jm_isDirectory_0(l_rootAbFile))) then
+					jm_mkdirs_0(l_rootAbFile)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt(jnot(jm_isDirectory_0(l_rootAbFile))) then
+						jthrow(Exception__new_1(jr_str("Could Not Create Directory")))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					jm_save_1__hO(this, l_categoryInterface)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			local l_fileAbPath: int64 = jm_getFilePath_0(l_categoryInterface)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_cryptFileReader: int64 = (do local jv_t2: int64 = jgetf_UNCRYPTED_EXTENSION(CategoryData__s_getInstance_0()) local jv_t3: int64 = jgetf_ENCRYPTED_EXTENSION(CategoryData__s_getInstance_0()) in CryptFileReader__new_2(jv_t2, jv_t3) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_document: int64 = DomDocumentHelper__s_create_1__hU(jm_get_1__hO(l_cryptFileReader, l_fileAbPath))
+			if (jexc ~= 0) then
+				break
+			end
+			return l_document
+		else
+			jthrow(Exception__new_1(jr_str("Null Category")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			while true do
+				jm_log_0(l_categoryInterface)
+				if (jexc ~= 0) then
+					break
+				end
+				break
+			end
+			if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+				local l_e2: int64 = jexc
+				jexc = 0
+				jm_put_4__hSOSU(CategoryLoader__uget_logUtil(this), jr_str("Could Not Log Category"), this, jr_str("getDoc"), l_e)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t6: int64 = CategoryLoader__uget_logUtil(this) local jv_t7: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("getDoc") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__m_get_1__pO(this: int64, p_categoryInterface: int64): int64
+	local l_categoryInterface: int64 = p_categoryInterface
+	while true do
+		local l_document: int64 = jm_getDoc_1__hO(this, l_categoryInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_categoryNode: int64 = (do local jv_t0: int64 = jgetf_NAME(CategoryData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_document) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_addProperties_2__hOU(this, l_categoryInterface, jm_getChildNodes_0(l_categoryNode))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = CategoryLoader__uget_logUtil(this) local jv_t5: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET(CategoryLoader__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__m_get_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_categoryNode: int64 = (do local jv_t0: int64 = jgetf_NAME(CategoryData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_document) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_loadedCategoryInterface: int64 = jm_getRootInstanceFromNode_1__hO(CategoryLoader__uget_categoryFactoryInterface(this), l_categoryNode)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_addProperties_2__hOU(this, l_loadedCategoryInterface, jm_getChildNodes_0(l_categoryNode))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = CategoryLoader__uget_logUtil(this) local jv_t5: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET(CategoryLoader__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__m_getAll_1__pO(this: int64, p_categoryInterface: int64): int64
+	local l_categoryInterface: int64 = p_categoryInterface
+	while true do
+		local l_document: int64 = jm_getDoc_1__hO(this, l_categoryInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_getAll_1__hO(this, l_document)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = CategoryLoader__uget_logUtil(this) local jv_t3: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET(CategoryLoader__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__m_getAll_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_categoryNode: int64 = (do local jv_t0: int64 = jgetf_NAME(CategoryData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_document) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_loadedCategoryInterface: int64 = jm_getRootInstanceFromNode_1__hO(CategoryLoader__uget_categoryFactoryInterface(this), l_categoryNode)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_addProperties_2__hOU(this, l_loadedCategoryInterface, jm_getChildNodes_0(l_categoryNode))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = CategoryLoader__uget_logUtil(this) local jv_t5: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET(CategoryLoader__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__m_getAll_2__pOO(this: int64, p_parentCategoryInterface: int64, p_categoryNodeList: int64): int64
+	local l_parentCategoryInterface: int64 = p_parentCategoryInterface
+	local l_categoryNodeList: int64 = p_categoryNodeList
+	while true do
+		if (l_categoryNodeList ~= 0) then
+			do
+				local l_index: int64 = 0
+				local jfirst_N74337: boolean = true
+				while true do
+					if (not jfirst_N74337) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N74337 = false
+					if (not (l_index < jm_getLength_0(l_categoryNodeList))) then
+						break
+					end
+					local l_categoryNode: int64 = jm_item_1__hI(l_categoryNodeList, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					if ((l_categoryNode ~= 0) and ((do local jv_t0: int64 = jm_getNodeName_0(l_categoryNode) local jv_t1: int64 = jgetf_NAME(CategoryData__s_getInstance_0()) in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0)) then
+						local l_categoryInterface: int64 = (do local jv_t2: int64 = CategoryLoader__uget_categoryFactoryInterface(this) local jv_t3: int64 = jm_getRoot_0(jm_getHierarchy_0(l_parentCategoryInterface)) local jv_t4: int64 = l_parentCategoryInterface local jv_t5: int64 = l_categoryNode in jm_getInstance_3__hUOO(jv_t2, jv_t3, jv_t4, jv_t5) end)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_addChild_1__hO(l_parentCategoryInterface, l_categoryInterface)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_parentCategoryInterface
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = CategoryLoader__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_GET(CategoryLoader__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryLoader__m_addProperties_2__pOO(this: int64, p_loadedCategoryInterface: int64, p_categoryNodeList: int64): int64
+	local l_loadedCategoryInterface: int64 = p_loadedCategoryInterface
+	local l_categoryNodeList: int64 = p_categoryNodeList
+	while true do
+		if (l_categoryNodeList ~= 0) then
+			do
+				local l_index: int64 = 0
+				local jfirst_N74993: boolean = true
+				while true do
+					if (not jfirst_N74993) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N74993 = false
+					if (not (l_index < jm_getLength_0(l_categoryNodeList))) then
+						break
+					end
+					local l_categoryNode: int64 = jm_item_1__hI(l_categoryNodeList, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					if ((l_categoryNode ~= 0) and ((do local jv_t0: int64 = jm_getNodeName_0(l_categoryNode) local jv_t1: int64 = jgetf_NAME(CategoryData__s_getInstance_0()) in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0)) then
+						local l_categoryPropertiesInterface: int64 = CategoryProperties__new_1(l_categoryNode)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_addChildProperty_1__hO(l_loadedCategoryInterface, l_categoryPropertiesInterface)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_loadedCategoryInterface
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = CategoryLoader__uget_logUtil(this) local jv_t5: int64 = jgetf_FAILURE(CategoryLoader__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET(CategoryLoader__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

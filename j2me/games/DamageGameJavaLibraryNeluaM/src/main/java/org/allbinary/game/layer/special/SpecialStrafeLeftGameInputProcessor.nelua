@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.game.layer.special
+-- jclass SpecialStrafeLeftGameInputProcessor extends SpecialGameInputProcessor
+global SpecialStrafeLeftGameInputProcessor__sinit: int64 = 0
+function SpecialStrafeLeftGameInputProcessor__clinit(): int64
+	if (SpecialStrafeLeftGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	SpecialStrafeLeftGameInputProcessor__sinit = 1
+	SpecialGameInputProcessor__clinit()
+	return 0
+end
+function SpecialStrafeLeftGameInputProcessor__initFields(this: int64): int64
+	return 0
+end
+function SpecialStrafeLeftGameInputProcessor__init_1(this: int64, p_collidableDestroyableDamageableLayer: int64): int64
+	local l_collidableDestroyableDamageableLayer: int64 = p_collidableDestroyableDamageableLayer
+	SpecialGameInputProcessor__init_1(this, l_collidableDestroyableDamageableLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SpecialStrafeLeftGameInputProcessor__initFields(this)
+	return 0
+end
+function SpecialStrafeLeftGameInputProcessor__new_1(p_collidableDestroyableDamageableLayer: int64): int64
+	SpecialStrafeLeftGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SpecialStrafeLeftGameInputProcessor local jv_t1: int64 = jsize_SpecialStrafeLeftGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	SpecialStrafeLeftGameInputProcessor__init_1(this, p_collidableDestroyableDamageableLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SpecialStrafeLeftGameInputProcessor__m_processEvent_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_gameKeyEvent: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	jm_strafeLeft_0(SpecialStrafeLeftGameInputProcessor__uget_collidableDestroyableDamageableLayer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,254 @@
+-- jpackage org.allbinary.logic.system.loader
+-- jclass AbeFactory extends Object
+-- jfield AbeFactory logUtil useCustomLoader
+global AbeFactory__sinit: int64 = 0
+global AbeFactory__sv_instance: int64 = 0
+function AbeFactory__sget_instance(): int64
+	AbeFactory__clinit()
+	return AbeFactory__sv_instance
+end
+function AbeFactory__sset_instance(v: int64): int64
+	AbeFactory__clinit()
+	AbeFactory__sv_instance = v
+	return v
+end
+function AbeFactory__clinit(): int64
+	if (AbeFactory__sinit ~= 0) then
+		return 0
+	end
+	AbeFactory__sinit = 1
+	Object__clinit()
+	AbeFactory__sv_instance = AbeFactory__new_0()
+	return 0
+end
+function AbeFactory__initFields(this: int64): int64
+	AbeFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeFactory__uset_useCustomLoader(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeFactory__s_getInstance_0(): int64
+	AbeFactory__clinit()
+	return AbeFactory__sget_instance()
+end
+function AbeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeFactory__initFields(this)
+	return 0
+end
+function AbeFactory__new_0(): int64
+	AbeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeFactory local jv_t1: int64 = jsize_AbeFactory in jnew(jv_t0, jv_t1) end)
+	AbeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeFactory__m_getInstance_2__pOS(this: int64, p_abeClientInformation: int64, p_className: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_className: int64 = p_className
+	while true do
+		return jm_newInstance_0(jm_getClass_2__hOS(this, l_abeClientInformation, l_className))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = AbeFactory__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Failure for: "), l_className) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getInstance(classname)") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = AbeFactory__uget_logUtil(this) local jv_t10: int64 = jr_concat(jr_str("Failure for: "), l_className) local jv_t11: int64 = this local jv_t12: int64 = jr_str("getInstance(classname)") local jv_t13: int64 = l_e_d1 jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeFactory__m_getInstance_4__pOSAA(this: int64, p_abeClientInformation: int64, p_className: int64, p_classes: int64, p_params: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_className: int64 = p_className
+	local l_classes: int64 = p_classes
+	local l_params: int64 = p_params
+	local l_constructor: int64 = 0
+	while true do
+		local l_parent: int64 = WebappClassLoaderInfo__s_getLoader_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(AbeFactory__uget_useCustomLoader(this)) then
+			local l_loader: int64 = AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_myClass: int64 = jm_loadClass_1__hS(l_loader, l_className)
+			if (jexc ~= 0) then
+				break
+			end
+			l_constructor = jm_getConstructor_1__hA(l_myClass, l_classes)
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_newInstance_1__hA(l_constructor, l_params)
+		else
+			local l_myClass_d1: int64 = jm_loadClass_1__hS(l_parent, l_className)
+			if (jexc ~= 0) then
+				break
+			end
+			l_constructor = jm_getConstructor_1__hA(l_myClass_d1, l_classes)
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_newInstance_1__hA(l_constructor, l_params)
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Failure for: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, l_className)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, ConstructorUtil__s_view_2__hOS(l_constructor, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = AbeFactory__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getInstance(className,params)") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			local l_stringBuffer_d1: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("Failure for: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, l_className)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, ConstructorUtil__s_view_2__hOS(l_constructor, jgetf_NEW_LINE(CommonSeps__s_getInstance_0())))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t9: int64 = AbeFactory__uget_logUtil(this) local jv_t10: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t11: int64 = this local jv_t12: int64 = jr_str("getInstance(className,params)") local jv_t13: int64 = l_e_d1 jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeFactory__m_getClass_2__pOS(this: int64, p_abeClientInformation: int64, p_className: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_className: int64 = p_className
+	while true do
+		local l_parent: int64 = WebappClassLoaderInfo__s_getLoader_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(AbeFactory__uget_useCustomLoader(this)) then
+			local l_loader: int64 = AbeClassLoader__new_2(l_parent, jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_className))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_c: int64 = jm_loadClass_1__hS(l_loader, l_className)
+			if (jexc ~= 0) then
+				break
+			end
+			return l_c
+		else
+			local l_c_d1: int64 = jm_loadClass_1__hS(l_parent, l_className)
+			if (jexc ~= 0) then
+				break
+			end
+			return l_c_d1
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = AbeFactory__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Failure for: "), l_className) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getClass(className)") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_LOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = AbeFactory__uget_logUtil(this) local jv_t10: int64 = jr_concat(jr_str("Failure for: "), l_className) local jv_t11: int64 = this local jv_t12: int64 = jr_str("getClass(className)") local jv_t13: int64 = l_e_d1 jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

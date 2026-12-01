@@ -1,0 +1,167 @@
+-- jpackage org.allbinary.logic.system.security.licensing.client
+-- jclass XmlRpcAbeLicenseRetrievalClient extends XmlRpcAbeClient
+-- jfield XmlRpcAbeLicenseRetrievalClient logUtil
+global XmlRpcAbeLicenseRetrievalClient__sinit: int64 = 0
+function XmlRpcAbeLicenseRetrievalClient__clinit(): int64
+	if (XmlRpcAbeLicenseRetrievalClient__sinit ~= 0) then
+		return 0
+	end
+	XmlRpcAbeLicenseRetrievalClient__sinit = 1
+	XmlRpcAbeClient__clinit()
+	return 0
+end
+function XmlRpcAbeLicenseRetrievalClient__initFields(this: int64): int64
+	XmlRpcAbeLicenseRetrievalClient__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function XmlRpcAbeLicenseRetrievalClient__init_1(this: int64, p_clientInfo: int64): int64
+	local l_clientInfo: int64 = p_clientInfo
+	XmlRpcAbeClient__init_2(this, l_clientInfo, jr_str("LicServ.getLicense"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	XmlRpcAbeLicenseRetrievalClient__initFields(this)
+	return 0
+end
+function XmlRpcAbeLicenseRetrievalClient__new_1(p_clientInfo: int64): int64
+	XmlRpcAbeLicenseRetrievalClient__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_XmlRpcAbeLicenseRetrievalClient local jv_t1: int64 = jsize_XmlRpcAbeLicenseRetrievalClient in jnew(jv_t0, jv_t1) end)
+	XmlRpcAbeLicenseRetrievalClient__init_1(this, p_clientInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function XmlRpcAbeLicenseRetrievalClient__m_get_2__pOO(this: int64, p_anyType: int64, p_cryptInterface: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_cryptInterface: int64 = p_cryptInterface
+	while true do
+		local l_server: int64 = (do local jv_t0: int64 = XmlRpcAbeLicenseRetrievalClient__u_getClientInfo_0(this) local jv_t1: int64 = jm_getServer_0(this) in jm_getLicenseServer_1__hI(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hU(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_TRYING(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendint_1__hI(l_stringBuffer, jm_getServer_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hU(l_stringBuffer, XmlRpcAbeLicenseRetrievalClient__uget_SEP(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_server)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t5: int64 = (do local jv_t2: int64 = jgetf_START_LABEL(CommonLabels__s_getInstance_0()) local jv_t3: int64 = jm_toString_0(l_stringBuffer) in jr_concat(jv_t2, jv_t3) end) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_param: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_xmlRpcClient: int64 = XmlRpcClient__new_1(l_server)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setClient_1__hO(this, l_xmlRpcClient)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t8: int64 = l_xmlRpcClient local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t10: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_setBasicAuthentication_2__hSS(jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_hashtable: int64 = jm_toHashtable_0(jm_getClientInfo_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t13: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t14: int64 = (do local jv_t11: int64 = jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_CLIENT_INFO(this)) local jv_t12: int64 = jm_toString_0(l_hashtable) in jr_concat(jv_t11, jv_t12) end) local jv_t15: int64 = this local jv_t16: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(l_param, l_hashtable)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t19: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t20: int64 = (do local jv_t17: int64 = jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_RESULT(this)) local jv_t18: int64 = jm_toString_0(l_result) in jr_concat(jv_t17, jv_t18) end) local jv_t21: int64 = this local jv_t22: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t19, jv_t20, jv_t21, jv_t22) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_resultHashtable: int64 = l_result
+		if jt(jnot(AbeClientLicense__s_hasRequiredKeys_1__hO(l_resultHashtable))) then
+			do local jv_t23: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t24: int64 = XmlRpcAbeLicenseRetrievalClient__uget_INVALID(this) local jv_t25: int64 = this local jv_t26: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) jm_putF_3__hUOS(jv_t23, jv_t24, jv_t25, jv_t26) end
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_tryAnother_1__hO(this, l_anyType)
+		end
+		local l_abeLicenseInterface: int64 = AbeClientLicense__new_1(l_resultHashtable)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t29: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t30: int64 = (do local jv_t27: int64 = jgetf_END(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) local jv_t28: int64 = jm_toString_0(l_stringBuffer) in jr_concat(jv_t27, jv_t28) end) local jv_t31: int64 = this local jv_t32: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t29, jv_t30, jv_t31, jv_t32) end
+		if (jexc ~= 0) then
+			break
+		end
+		XmlRpcAbeLicenseRetrievalClient__uset_isOnline(this, 1)
+		return l_abeLicenseInterface
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_IOException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t33: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t34: int64 = XmlRpcAbeLicenseRetrievalClient__uget_EXCEPTION_IN_CLIENT(this) local jv_t35: int64 = this local jv_t36: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) local jv_t37: int64 = l_e jm_put_4__hUOSU(jv_t33, jv_t34, jv_t35, jv_t36, jv_t37) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t40: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t41: int64 = (do local jv_t38: int64 = jr_strOf(XmlRpcAbeLicenseRetrievalClient__uget_TRYING_OTHER_SERVERS(this)) local jv_t39: int64 = jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e) in jr_concat(jv_t38, jv_t39) end) local jv_t42: int64 = this local jv_t43: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t40, jv_t41, jv_t42, jv_t43) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot((do local jv_t44: int64 = jm_getMessage_0(l_e) local jv_t45: int64 = XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED(this) in jm_startsWith_1__hU(jv_t44, jv_t45) end))) then
+			return jm_tryAnother_1__hO(this, l_anyType)
+		else
+			XmlRpcAbeLicenseRetrievalClient__uset_isOnline(this, 0)
+			jthrow(Exception__new_1(XmlRpcAbeLicenseRetrievalClient__uget_HOST_NOT_RESOLVED_MSG(this)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_XmlRpcException))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		do local jv_t46: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t47: int64 = XmlRpcAbeLicenseRetrievalClient__uget_SERVER_REPORTED_ERROR(this) local jv_t48: int64 = this local jv_t49: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) local jv_t50: int64 = l_e_d1 jm_put_4__hUOSU(jv_t46, jv_t47, jv_t48, jv_t49, jv_t50) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_tryAnother_1__hO(this, l_anyType)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d2: int64 = jexc
+		jexc = 0
+		do local jv_t51: int64 = XmlRpcAbeLicenseRetrievalClient__uget_logUtil(this) local jv_t52: int64 = XmlRpcAbeLicenseRetrievalClient__uget_UNKNOWN_ERROR(this) local jv_t53: int64 = this local jv_t54: int64 = jgetf_GET(XmlRpcAbeLicenseRetrievalClient__uget_commonStrings(this)) local jv_t55: int64 = l_e_d2 jm_put_4__hUOSU(jv_t51, jv_t52, jv_t53, jv_t54, jv_t55) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_tryAnother_1__hO(this, l_anyType)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

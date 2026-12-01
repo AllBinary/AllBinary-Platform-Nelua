@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.business.user.commerce.shipping.modules
+-- jclass BasicWeightShippingModule extends Object implements ShippingInterface
+-- jfield BasicWeightShippingModule commonStrings name description
+global BasicWeightShippingModule__sinit: int64 = 0
+function BasicWeightShippingModule__clinit(): int64
+	if (BasicWeightShippingModule__sinit ~= 0) then
+		return 0
+	end
+	BasicWeightShippingModule__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicWeightShippingModule__initFields(this: int64): int64
+	BasicWeightShippingModule__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWeightShippingModule__uset_name(this, jr_str("Basic Shipping (5 to 7 working days)"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWeightShippingModule__uset_description(this, jr_str("We will soon provide a variety of shipping methods."))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicWeightShippingModule__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicWeightShippingModule__initFields(this)
+	return 0
+end
+function BasicWeightShippingModule__new_0(): int64
+	BasicWeightShippingModule__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicWeightShippingModule local jv_t1: int64 = jsize_BasicWeightShippingModule in jnew(jv_t0, jv_t1) end)
+	BasicWeightShippingModule__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicWeightShippingModule__m_getCost_1__pO(this: int64, p_order: int64): int64
+	local l_order: int64 = p_order
+	local l_basket: int64 = jm_getBasket_0(l_order)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_money: int64 = Money__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_money, jm_getTotalWeight_0(l_basket))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_multiply_1__hI(l_money, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_money, jr_str("3.50"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_money
+end
+function BasicWeightShippingModule__m_getDescription_0(this: int64): int64
+	return BasicWeightShippingModule__uget_description(this)
+end
+function BasicWeightShippingModule__m_getName_0(this: int64): int64
+	return BasicWeightShippingModule__uget_name(this)
+end
+

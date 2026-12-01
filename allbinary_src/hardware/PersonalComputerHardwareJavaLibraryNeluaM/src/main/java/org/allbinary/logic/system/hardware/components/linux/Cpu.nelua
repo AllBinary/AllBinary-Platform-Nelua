@@ -1,0 +1,343 @@
+-- jpackage org.allbinary.logic.system.hardware.components.linux
+-- jclass Cpu extends Object implements CpuInterface HardwareComponentInterface
+-- jfield Cpu logUtil commonStrings CPUFILE cpuHashMap
+global Cpu__sinit: int64 = 0
+function Cpu__clinit(): int64
+	if (Cpu__sinit ~= 0) then
+		return 0
+	end
+	Cpu__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Cpu__initFields(this: int64): int64
+	Cpu__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	Cpu__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	Cpu__uset_CPUFILE(this, jr_str("/proc/cpuinfo"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Cpu__init_1(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Cpu__initFields(this)
+	jm_init_1__hS(this, l_filePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Cpu__new_1(p_filePath: int64): int64
+	Cpu__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Cpu local jv_t1: int64 = jsize_Cpu in jnew(jv_t0, jv_t1) end)
+	Cpu__init_1(this, p_filePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Cpu__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Cpu__initFields(this)
+	jm_init_1__hS(this, Cpu__uget_CPUFILE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Cpu__new_0(): int64
+	Cpu__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Cpu local jv_t1: int64 = jsize_Cpu in jnew(jv_t0, jv_t1) end)
+	Cpu__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Cpu__m_init_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	local l_lineNumberReader: int64 = 0
+	while true do
+		jm_init_2__hOS(this, l_lineNumberReader, l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t4: int64 = Cpu__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Cpu Data: ")) local jv_t3: int64 = jm_toString_0(this) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_CONSTRUCTOR(Cpu__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Cpu__m_init_2__pOS(this: int64, p_lineNumberReader: int64, p_filePath: int64): int64
+	local l_lineNumberReader: int64 = p_lineNumberReader
+	local l_filePath: int64 = p_filePath
+	while true do
+		local l_fileReader: int64 = FileReader__new_1(l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		l_lineNumberReader = LineNumberReader__new_1(l_fileReader)
+		if (jexc ~= 0) then
+			break
+		end
+		Cpu__uset_cpuHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_lineNumberReader == 0) then
+			local l_fileVector: int64 = (do local jv_t0: int64 = SubDirectory__s_getInstance_0() local jv_t1: int64 = l_filePath local jv_t2: int64 = AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0())) in jm_search_2__hSU(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+				do local jv_t7: int64 = Cpu__uget_logUtil(this) local jv_t8: int64 = jm_toString_0((do local jv_t5: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Cpu File BasicArrayList Size: ")) local jv_t6: int64 = jm_size_0(l_fileVector) in jm_appendint_1__hI(jv_t5, jv_t6) end)) local jv_t9: int64 = this local jv_t10: int64 = jgetf_CONSTRUCTOR(Cpu__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t7, jv_t8, jv_t9, jv_t10) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if jt(jnot(jm_isEmpty_0(l_fileVector))) then
+				local l_file: int64 = jm_get_1__hI(l_fileVector, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0(l_file)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (l_lineNumberReader ~= 0) then
+			local l_nextLine: int64 = jm_readLine_0(l_lineNumberReader)
+			if (jexc ~= 0) then
+				break
+			end
+			while (l_nextLine ~= 0) do
+				local l_index: int64 = String__m_indexOfChar_1(l_nextLine, 58)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_index >= 0) then
+					local l_key: int64 = jm_substring_2__hII(l_nextLine, 0, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_valueIndex: int64 = ji((l_index + 1))
+					local l_value: int64 = jm_substring_2__hII(l_nextLine, l_valueIndex, jm_length_0(l_nextLine))
+					if (jexc ~= 0) then
+						break
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_PROCESSOR())) >= 0) then
+						do local jv_t11: int64 = Cpu__uget_cpuHashMap(this) local jv_t12: int64 = CpuInfo__sget_PROCESSOR() local jv_t13: int64 = l_value jm_put_2__hUS(jv_t11, jv_t12, jv_t13) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_VENDORID())) >= 0) then
+						do local jv_t14: int64 = Cpu__uget_cpuHashMap(this) local jv_t15: int64 = CpuInfo__sget_VENDORID() local jv_t16: int64 = l_value jm_put_2__hUS(jv_t14, jv_t15, jv_t16) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_CPUFAMILY())) >= 0) then
+						do local jv_t17: int64 = Cpu__uget_cpuHashMap(this) local jv_t18: int64 = CpuInfo__sget_CPUFAMILY() local jv_t19: int64 = l_value jm_put_2__hUS(jv_t17, jv_t18, jv_t19) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_MODEL())) >= 0) then
+						do local jv_t20: int64 = Cpu__uget_cpuHashMap(this) local jv_t21: int64 = CpuInfo__sget_MODEL() local jv_t22: int64 = l_value jm_put_2__hUS(jv_t20, jv_t21, jv_t22) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_MODELNAME())) >= 0) then
+						do local jv_t23: int64 = Cpu__uget_cpuHashMap(this) local jv_t24: int64 = CpuInfo__sget_MODELNAME() local jv_t25: int64 = l_value jm_put_2__hUS(jv_t23, jv_t24, jv_t25) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_STEPPING())) >= 0) then
+						do local jv_t26: int64 = Cpu__uget_cpuHashMap(this) local jv_t27: int64 = CpuInfo__sget_STEPPING() local jv_t28: int64 = l_value jm_put_2__hUS(jv_t26, jv_t27, jv_t28) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_CPUMHZ())) >= 0) then
+						do local jv_t29: int64 = Cpu__uget_cpuHashMap(this) local jv_t30: int64 = CpuInfo__sget_CPUMHZ() local jv_t31: int64 = l_value jm_put_2__hUS(jv_t29, jv_t30, jv_t31) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if (jm_indexOf_1__hS(l_key, jm_toString_0(CpuInfo__sget_CACHESIZE())) >= 0) then
+						do local jv_t32: int64 = Cpu__uget_cpuHashMap(this) local jv_t33: int64 = CpuInfo__sget_CACHESIZE() local jv_t34: int64 = l_value jm_put_2__hUS(jv_t32, jv_t33, jv_t34) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+				l_nextLine = jm_readLine_0(l_lineNumberReader)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	do
+		local jsave_N89439: int64 = jexc
+		jexc = 0
+		if (l_lineNumberReader ~= 0) then
+			jm_close_0(l_lineNumberReader)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N89439
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Cpu__m_getProcessor_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_PROCESSOR() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getVendorId_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_VENDORID() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getCpuFamily_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_CPUFAMILY() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getModel_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_MODEL() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getModelName_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_MODELNAME() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getStepping_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_STEPPING() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getCpuSpeed_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_CPUMHZ() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_getCacheSize_0(this: int64): int64
+	return (do local jv_t0: int64 = Cpu__uget_cpuHashMap(this) local jv_t1: int64 = CpuInfo__sget_CACHESIZE() in jm_get_1__hU(jv_t0, jv_t1) end)
+end
+function Cpu__m_compareTo_1__pO(this: int64, p_cpuInterface: int64): int64
+	local l_cpuInterface: int64 = p_cpuInterface
+	return 1
+end
+function Cpu__m_compareTo_1__pO(this: int64, p_componentInterface: int64): int64
+	local l_componentInterface: int64 = p_componentInterface
+	return 1
+end
+function Cpu__m_toString_0(this: int64): int64
+	local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringMaker: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = (do local jv_t0: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_PROCESSOR())) local jv_t1: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jr_strOf(jm_getProcessor_0(this)) jm_append_1(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = (do local jv_t4: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_VENDORID())) local jv_t5: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jr_strOf(jm_getVendorId_0(this)) jm_append_1(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = (do local jv_t8: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CPUFAMILY())) local jv_t9: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t8, jv_t9) end) local jv_t11: int64 = jr_strOf(jm_getCpuFamily_0(this)) jm_append_1(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = (do local jv_t12: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_MODEL())) local jv_t13: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t12, jv_t13) end) local jv_t15: int64 = jr_strOf(jm_getModel_0(this)) jm_append_1(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = (do local jv_t16: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_MODELNAME())) local jv_t17: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t16, jv_t17) end) local jv_t19: int64 = jr_strOf(jm_getModelName_0(this)) jm_append_1(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t22: int64 = (do local jv_t20: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_STEPPING())) local jv_t21: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t20, jv_t21) end) local jv_t23: int64 = jr_strOf(jm_getStepping_0(this)) jm_append_1(jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = (do local jv_t24: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CPUMHZ())) local jv_t25: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t24, jv_t25) end) local jv_t27: int64 = jr_strOf(jm_getCpuSpeed_0(this)) jm_append_1(jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringMaker, jgetf_NEW_LINE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = (do local jv_t28: int64 = jm_append_1__hS(l_stringMaker, jm_toString_0(CpuInfo__sget_CACHESIZE())) local jv_t29: int64 = jgetf_COLON_SEP(l_commonLabels) in jm_append_1__hS(jv_t28, jv_t29) end) local jv_t31: int64 = jr_strOf(jm_getCacheSize_0(this)) jm_append_1(jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringMaker)
+end
+

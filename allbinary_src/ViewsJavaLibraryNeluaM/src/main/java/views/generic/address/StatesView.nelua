@@ -1,0 +1,87 @@
+-- jpackage views.generic.address
+-- jclass StatesView extends Object implements DomNodeInterface
+-- jfield StatesView logUtil commonStrings
+global StatesView__sinit: int64 = 0
+function StatesView__clinit(): int64
+	if (StatesView__sinit ~= 0) then
+		return 0
+	end
+	StatesView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StatesView__initFields(this: int64): int64
+	StatesView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StatesView__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StatesView__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StatesView__initFields(this)
+	return 0
+end
+function StatesView__new_0(): int64
+	StatesView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StatesView local jv_t1: int64 = jsize_StatesView in jnew(jv_t0, jv_t1) end)
+	StatesView__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StatesView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_node: int64 = jm_createElement_1__hS(l_document, StreetAddressData__sget_STATES())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_statesFile: int64 = jr_concat((do local jv_t0: int64 = URLGLOBALS__s_getMainPath_0() local jv_t1: int64 = jgetf_LINEDATAPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end), jr_str("states.txt"))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_lineReader: int64 = LineReader__new_1(l_statesFile)
+		if (jexc ~= 0) then
+			break
+		end
+		while jt(jm_hasNext_0(l_lineReader)) do
+			local l_option: int64 = jm_next_0(l_lineReader)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hU(l_node, ModDomHelper__s_createNameValueNodes_3__hOSS(l_document, StreetAddressData__sget_STATE(), l_option))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_node
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = StatesView__uget_logUtil(this) local jv_t5: int64 = jgetf_FAILURE(StatesView__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("toXmlNode") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

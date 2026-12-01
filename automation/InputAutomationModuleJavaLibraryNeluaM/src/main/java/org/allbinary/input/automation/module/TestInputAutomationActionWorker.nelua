@@ -1,0 +1,103 @@
+-- jpackage org.allbinary.input.automation.module
+-- jclass TestInputAutomationActionWorker extends AbstractInputAutomationWorker
+-- jfield TestInputAutomationActionWorker logUtil sleep
+global TestInputAutomationActionWorker__sinit: int64 = 0
+function TestInputAutomationActionWorker__clinit(): int64
+	if (TestInputAutomationActionWorker__sinit ~= 0) then
+		return 0
+	end
+	TestInputAutomationActionWorker__sinit = 1
+	AbstractInputAutomationWorker__clinit()
+	return 0
+end
+function TestInputAutomationActionWorker__initFields(this: int64): int64
+	TestInputAutomationActionWorker__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TestInputAutomationActionWorker__init_4(this: int64, p_sleep: int64, p_inputAutomationActionInterface: int64, p_imageComparatorConstraintsInterface: int64, p_motionRectangleConstraintsInterface: int64): int64
+	local l_sleep: int64 = p_sleep
+	local l_inputAutomationActionInterface: int64 = p_inputAutomationActionInterface
+	local l_imageComparatorConstraintsInterface: int64 = p_imageComparatorConstraintsInterface
+	local l_motionRectangleConstraintsInterface: int64 = p_motionRectangleConstraintsInterface
+	AbstractInputAutomationWorker__init_1(this, l_inputAutomationActionInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TestInputAutomationActionWorker__initFields(this)
+	do local jv_t0: int64 = TestInputAutomationActionWorker__uget_logUtil(this) local jv_t1: int64 = jr_str("BasicTestAttackWorder") local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(TestInputAutomationActionWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	TestInputAutomationActionWorker__uset_sleep(this, l_sleep)
+	return 0
+end
+function TestInputAutomationActionWorker__new_4(p_sleep: int64, p_inputAutomationActionInterface: int64, p_imageComparatorConstraintsInterface: int64, p_motionRectangleConstraintsInterface: int64): int64
+	TestInputAutomationActionWorker__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TestInputAutomationActionWorker local jv_t1: int64 = jsize_TestInputAutomationActionWorker in jnew(jv_t0, jv_t1) end)
+	TestInputAutomationActionWorker__init_4(this, p_sleep, p_inputAutomationActionInterface, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TestInputAutomationActionWorker__m_processBetweenWorkers_0(this: int64): int64
+	Thread__s_sleep_1__hI(2000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TestInputAutomationActionWorker__m_process_0(this: int64): int64
+	do local jv_t0: int64 = TestInputAutomationActionWorker__uget_logUtil(this) local jv_t1: int64 = jgetf_START(TestInputAutomationActionWorker__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS(TestInputAutomationActionWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashtable: int64 = jm_get_0(InputRobotFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_set: int64 = jm_keySet_0(l_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputTypeNameArray: int64 = jm_toArray_0(l_set)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_inputTypeNameArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N71549: boolean = true
+		while true do
+			if (not jfirst_N71549) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71549 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_inputTypeNameString: int64 = jr_aget(l_inputTypeNameArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_robot: int64 = jm_get_1__hS(l_hashtable, l_inputTypeNameString)
+			if (jexc ~= 0) then
+				break
+			end
+			if (TestInputAutomationActionWorker__uget_sleep(this) > 0) then
+				Thread__s_sleep_1__hI(TestInputAutomationActionWorker__uget_sleep(this))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.media.audio
+-- jclass GameBeginSound extends CompositeSound
+global GameBeginSound__sinit: int64 = 0
+global GameBeginSound__sv_soundInterface: int64 = 0
+function GameBeginSound__sget_soundInterface(): int64
+	GameBeginSound__clinit()
+	return GameBeginSound__sv_soundInterface
+end
+function GameBeginSound__sset_soundInterface(v: int64): int64
+	GameBeginSound__clinit()
+	GameBeginSound__sv_soundInterface = v
+	return v
+end
+function GameBeginSound__clinit(): int64
+	if (GameBeginSound__sinit ~= 0) then
+		return 0
+	end
+	GameBeginSound__sinit = 1
+	CompositeSound__clinit()
+	GameBeginSound__sv_soundInterface = GameBeginSound__new_0()
+	return 0
+end
+function GameBeginSound__initFields(this: int64): int64
+	return 0
+end
+function GameBeginSound__init_0(this: int64): int64
+	CompositeSound__init_1(this, jr_str("resource:/wav/begin.wav"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameBeginSound__initFields(this)
+	return 0
+end
+function GameBeginSound__new_0(): int64
+	GameBeginSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameBeginSound local jv_t1: int64 = jsize_GameBeginSound in jnew(jv_t0, jv_t1) end)
+	GameBeginSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameBeginSound__s_getInstance_0(): int64
+	GameBeginSound__clinit()
+	return GameBeginSound__sget_soundInterface()
+end
+

@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.android
+-- jclass NullAndroidCanvas extends Object
+global NullAndroidCanvas__sinit: int64 = 0
+global NullAndroidCanvas__sv_NULL_CANVAS: int64 = 0
+function NullAndroidCanvas__sget_NULL_CANVAS(): int64
+	NullAndroidCanvas__clinit()
+	return NullAndroidCanvas__sv_NULL_CANVAS
+end
+function NullAndroidCanvas__sset_NULL_CANVAS(v: int64): int64
+	NullAndroidCanvas__clinit()
+	NullAndroidCanvas__sv_NULL_CANVAS = v
+	return v
+end
+global NullAndroidCanvas__sv_NULL_MEDIA_PLAYER: int64 = 0
+function NullAndroidCanvas__sget_NULL_MEDIA_PLAYER(): int64
+	NullAndroidCanvas__clinit()
+	return NullAndroidCanvas__sv_NULL_MEDIA_PLAYER
+end
+function NullAndroidCanvas__sset_NULL_MEDIA_PLAYER(v: int64): int64
+	NullAndroidCanvas__clinit()
+	NullAndroidCanvas__sv_NULL_MEDIA_PLAYER = v
+	return v
+end
+function NullAndroidCanvas__clinit(): int64
+	if (NullAndroidCanvas__sinit ~= 0) then
+		return 0
+	end
+	NullAndroidCanvas__sinit = 1
+	Object__clinit()
+	NullAndroidCanvas__sv_NULL_CANVAS = Canvas__new_0()
+	NullAndroidCanvas__sv_NULL_MEDIA_PLAYER = MediaPlayer__new_0()
+	return 0
+end
+function NullAndroidCanvas__initFields(this: int64): int64
+	return 0
+end
+function NullAndroidCanvas__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullAndroidCanvas__initFields(this)
+end
+function NullAndroidCanvas__new_0(): int64
+	NullAndroidCanvas__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullAndroidCanvas local jv_t1: int64 = jsize_NullAndroidCanvas in jnew(jv_t0, jv_t1) end)
+	NullAndroidCanvas__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

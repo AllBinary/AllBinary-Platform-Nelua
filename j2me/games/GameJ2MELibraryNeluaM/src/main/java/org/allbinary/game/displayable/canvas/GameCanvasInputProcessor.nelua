@@ -1,0 +1,180 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GameCanvasInputProcessor extends InputProcessor
+-- jfield GameCanvasInputProcessor logUtil allBinaryGameCanvas downGameKeyEventHandler upGameKeyEventHandler downKeyEventHandler smallIntegerSingletonFactory inputToGameKeyMapping NONE gameKeyEventFactory
+global GameCanvasInputProcessor__sinit: int64 = 0
+function GameCanvasInputProcessor__clinit(): int64
+	if (GameCanvasInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__sinit = 1
+	InputProcessor__clinit()
+	return 0
+end
+function GameCanvasInputProcessor__initFields(this: int64): int64
+	GameCanvasInputProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_downGameKeyEventHandler(this, DownGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_upGameKeyEventHandler(this, UpGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_downKeyEventHandler(this, DownKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_smallIntegerSingletonFactory(this, SmallIntegerSingletonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_inputToGameKeyMapping(this, jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_NONE(this, jgetf_NONE(GameKeyFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__uset_gameKeyEventFactory(this, GameKeyEventFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCanvasInputProcessor__init_1(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	InputProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasInputProcessor__initFields(this)
+	GameCanvasInputProcessor__uset_allBinaryGameCanvas(this, l_allBinaryGameCanvas)
+	do local jv_t0: int64 = GameCanvasInputProcessor__uget_inputToGameKeyMapping(this) local jv_t1: int64 = GameCanvasInputProcessor__uget_allBinaryGameCanvas(this) jm_init_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCanvasInputProcessor__new_1(p_allBinaryGameCanvas: int64): int64
+	GameCanvasInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameCanvasInputProcessor local jv_t1: int64 = jsize_GameCanvasInputProcessor in jnew(jv_t0, jv_t1) end)
+	GameCanvasInputProcessor__init_1(this, p_allBinaryGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameCanvasInputProcessor__m_keyPressedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	while true do
+		local l_gameKey: int64 = (do local jv_t0: int64 = GameCanvasInputProcessor__uget_inputToGameKeyMapping(this) local jv_t1: int64 = GameCanvasInputProcessor__uget_allBinaryGameCanvas(this) local jv_t2: int64 = l_keyCode in jm_getInstanceForCanvas_2__hOI(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_gameKey ~= GameCanvasInputProcessor__uget_NONE(this)) then
+			local l_gameKeyEvent: int64 = (do local jv_t3: int64 = GameCanvasInputProcessor__uget_gameKeyEventFactory(this) local jv_t4: int64 = GameCanvasInputProcessor__uget_allBinaryGameCanvas(this) local jv_t5: int64 = l_gameKey in jm_getInstanceForInput_2__hOO(jv_t3, jv_t4, jv_t5) end)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(GameCanvasInputProcessor__uget_downGameKeyEventHandler(this), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCanvasInputProcessor__uget_downGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t8: int64 = GameCanvasInputProcessor__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t6: int64 = StringMaker__new_0() local jv_t7: int64 = jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(this)) in jm_append_1__hS(jv_t6, jv_t7) end), l_keyCode)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_keyCodeAsInteger: int64 = jm_getAtNoThrow_1__hI(GameCanvasInputProcessor__uget_smallIntegerSingletonFactory(this), l_keyCode)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_fireEventI_1__hO(GameCanvasInputProcessor__uget_downKeyEventHandler(this), l_keyCodeAsInteger)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_fireEventI_1__hO(jm_getInstanceForDevice_1__hI(GameCanvasInputProcessor__uget_downKeyEventHandler(this), l_deviceId), l_keyCodeAsInteger)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t12: int64 = GameCanvasInputProcessor__uget_logUtil(this) local jv_t13: int64 = jr_str("Key Event Error") local jv_t14: int64 = this local jv_t15: int64 = jgetf_ADD_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)) local jv_t16: int64 = l_e jm_put_4__hSOSU(jv_t12, jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCanvasInputProcessor__m_keyReleasedByDevice_3__pOII(this: int64, p_canvas: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_canvas: int64 = p_canvas
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	jm_removeGameKeyEvent_4__hOIIZ(this, l_canvas, l_keyCode, l_deviceId, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCanvasInputProcessor__m_removeGameKeyEvent_4__pOIIZ(this: int64, p_canvas: int64, p_keyCode: int64, p_deviceId: int64, p_repeated: int64): int64
+	local l_canvas: int64 = p_canvas
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	local l_repeated: int64 = p_repeated
+	while true do
+		local l_gameKey: int64 = jm_getInstanceForCanvas_2__hOI(GameCanvasInputProcessor__uget_inputToGameKeyMapping(this), l_canvas, l_keyCode)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_gameKey ~= GameCanvasInputProcessor__uget_NONE(this)) then
+			local l_gameKeyEventSourceInterface: int64 = l_canvas
+			local l_gameKeyEvent: int64 = jm_getInstanceForInput_2__hOO(GameCanvasInputProcessor__uget_gameKeyEventFactory(this), l_gameKeyEventSourceInterface, l_gameKey)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(GameCanvasInputProcessor__uget_upGameKeyEventHandler(this), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCanvasInputProcessor__uget_upGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t2: int64 = GameCanvasInputProcessor__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_NO_KEY(GameCanvasInputProcessor__uget_gameInputStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end), l_keyCode)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = GameCanvasInputProcessor__uget_logUtil(this) local jv_t7: int64 = jr_str("Key Event Error") local jv_t8: int64 = this local jv_t9: int64 = jgetf_REMOVE_KEY_EVENT(GameCanvasInputProcessor__uget_gameInputStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

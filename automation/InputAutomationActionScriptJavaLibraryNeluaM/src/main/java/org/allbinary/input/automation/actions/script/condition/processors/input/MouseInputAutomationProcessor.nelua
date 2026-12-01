@@ -1,0 +1,81 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass MouseInputAutomationProcessor extends Object
+global MouseInputAutomationProcessor__sinit: int64 = 0
+function MouseInputAutomationProcessor__clinit(): int64
+	if (MouseInputAutomationProcessor__sinit ~= 0) then
+		return 0
+	end
+	MouseInputAutomationProcessor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MouseInputAutomationProcessor__initFields(this: int64): int64
+	return 0
+end
+function MouseInputAutomationProcessor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseInputAutomationProcessor__initFields(this)
+	return 0
+end
+function MouseInputAutomationProcessor__new_0(): int64
+	MouseInputAutomationProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseInputAutomationProcessor local jv_t1: int64 = jsize_MouseInputAutomationProcessor in jnew(jv_t0, jv_t1) end)
+	MouseInputAutomationProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseInputAutomationProcessor__s_process_1__pO(p_mouseActionScriptInputInterface: int64): int64
+	MouseInputAutomationProcessor__clinit()
+	local l_mouseActionScriptInputInterface: int64 = p_mouseActionScriptInputInterface
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Start - Processing Mouse Input at: ")) local jv_t1: int64 = jm_toString_0(jm_getPoint_0(l_mouseActionScriptInputInterface)) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" clicks: ")) local jv_t3: int64 = jm_getButtonClicks_0(l_mouseActionScriptInputInterface) in jm_appendint_1__hI(jv_t2, jv_t3) end)) local jv_t6: int64 = jr_str("MouseInputAutomationProcessor") local jv_t7: int64 = jgetf_PROCESS(l_commonStrings) jm_putF_3__hSSS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputRobotInterface: int64 = jm_getInputRobotInterface_0(l_mouseActionScriptInputInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jgetf_x(jm_getPoint_0(l_mouseActionScriptInputInterface)) ~= (-1)) and (jgetf_y(jm_getPoint_0(l_mouseActionScriptInputInterface)) ~= (-1))) then
+		jm_mouseMove_1__hU(l_inputRobotInterface, jm_getPoint_0(l_mouseActionScriptInputInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	Thread__s_sleep_1__hU(jm_getTime_0(l_mouseActionScriptInputInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getButtonClicks_0(l_mouseActionScriptInputInterface) ~= 0) then
+		jm_mousePress_1__hI(l_inputRobotInterface, jm_getButtonClicks_0(l_mouseActionScriptInputInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		Thread__s_sleep_1__hU(jm_getTime_0(l_mouseActionScriptInputInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_mouseRelease_1__hI(l_inputRobotInterface, jm_getButtonClicks_0(l_mouseActionScriptInputInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	Thread__s_sleep_1__hU(jm_getTime_0(l_mouseActionScriptInputInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

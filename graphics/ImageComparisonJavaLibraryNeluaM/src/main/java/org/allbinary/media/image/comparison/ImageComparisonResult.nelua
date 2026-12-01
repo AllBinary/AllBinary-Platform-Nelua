@@ -1,0 +1,161 @@
+-- jpackage org.allbinary.media.image.comparison
+-- jclass ImageComparisonResult extends Object
+-- jfield ImageComparisonResult logUtil commonStrings bufferedImages name isSameHeight isSameWidth imageHeight imageWidth nonMatchingPixelVector frameOne frameTwo pixelsThatMatch pixelsIgnored tolerance matchingPercent
+global ImageComparisonResult__sinit: int64 = 0
+function ImageComparisonResult__clinit(): int64
+	if (ImageComparisonResult__sinit ~= 0) then
+		return 0
+	end
+	ImageComparisonResult__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageComparisonResult__initFields(this: int64): int64
+	ImageComparisonResult__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonResult__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonResult__uset_bufferedImages(this, jr_newArray(2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonResult__uset_matchingPercent(this, jd2f(jl2d((-1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageComparisonResult__init_6(this: int64, p_name: int64, p_bufferedImage: int64, p_bufferedImage2: int64, p_frameOne: int64, p_frameTwo: int64, p_tolerance: int64): int64
+	local l_name: int64 = p_name
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_bufferedImage2: int64 = p_bufferedImage2
+	local l_frameOne: int64 = p_frameOne
+	local l_frameTwo: int64 = p_frameTwo
+	local l_tolerance: int64 = p_tolerance
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonResult__initFields(this)
+	ImageComparisonResult__uset_name(this, l_name)
+	ImageComparisonResult__uset_nonMatchingPixelVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(ImageComparisonResult__uget_bufferedImages(this), 0, l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(ImageComparisonResult__uget_bufferedImages(this), 1, l_bufferedImage2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonResult__uset_frameOne(this, l_frameOne)
+	ImageComparisonResult__uset_frameTwo(this, l_frameTwo)
+	jm_setTolerance_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageHeight: int64 = jm_getHeight_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageWidth: int64 = jm_getWidth_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_getHeight_0(l_bufferedImage) in (jl_t0 ~= jm_getHeight_0(l_bufferedImage2)) end) then
+		ImageComparisonResult__uset_isSameHeight(this, 0)
+		if (l_imageHeight > jm_getHeight_0(l_bufferedImage2)) then
+			l_imageHeight = jm_getHeight_0(l_bufferedImage2)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		ImageComparisonResult__uset_isSameHeight(this, 1)
+	end
+	if (do local jl_t1: int64 = jm_getWidth_0(l_bufferedImage) in (jl_t1 ~= jm_getWidth_0(l_bufferedImage2)) end) then
+		ImageComparisonResult__uset_isSameWidth(this, 0)
+		if (l_imageWidth > jm_getWidth_0(l_bufferedImage2)) then
+			l_imageWidth = jm_getWidth_0(l_bufferedImage2)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		ImageComparisonResult__uset_isSameWidth(this, 1)
+	end
+	ImageComparisonResult__uset_imageWidth(this, l_imageWidth)
+	ImageComparisonResult__uset_imageHeight(this, l_imageHeight)
+	if (jt(jnot(ImageComparisonResult__uget_isSameWidth(this))) or jt(jnot(ImageComparisonResult__uget_isSameHeight(this)))) then
+		local l_imageUtil: int64 = ImageUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = ImageComparisonResult__uget_logUtil(this) local jv_t3: int64 = jr_str("Images were not the same size? Most likely a resolution change.") local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = ImageComparisonResult__uget_logUtil(this) local jv_t7: int64 = jr_concat(jr_str("1: "), jm_toString_1__hO(l_imageUtil, l_bufferedImage)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t10: int64 = ImageComparisonResult__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("2: "), jm_toString_1__hO(l_imageUtil, l_bufferedImage2)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_CONSTRUCTOR(ImageComparisonResult__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageComparisonResult__new_6(p_name: int64, p_bufferedImage: int64, p_bufferedImage2: int64, p_frameOne: int64, p_frameTwo: int64, p_tolerance: int64): int64
+	ImageComparisonResult__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageComparisonResult local jv_t1: int64 = jsize_ImageComparisonResult in jnew(jv_t0, jv_t1) end)
+	ImageComparisonResult__init_6(this, p_name, p_bufferedImage, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageComparisonResult__m_getMatchingPercent_0(this: int64): int64
+	if (jf(ImageComparisonResult__uget_matchingPercent(this)) == jf(jd2f(jl2d((-1))))) then
+		ImageComparisonResult__uset_matchingPercent(this, jd2f(jd((do local jl_t1: float64 = jf(jd2f(jl2d(ImageComparisonResult__uget_pixelsThatMatch(this)))) in (jl_t1 / jf(jd2f(jl2d((ji((do local jl_t0: int64 = ImageComparisonResult__uget_imageWidth(this) in (jl_t0 * ImageComparisonResult__uget_imageHeight(this)) end))))))) end))))
+	end
+	return ImageComparisonResult__uget_matchingPercent(this)
+end
+function ImageComparisonResult__m_add_1__pO(this: int64, p_pixel: int64): int64
+	local l_pixel: int64 = p_pixel
+	jm_add_1__hO(ImageComparisonResult__uget_nonMatchingPixelVector(this), l_pixel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageComparisonResult__m_getNonMatchingPixelVector_0(this: int64): int64
+	return ImageComparisonResult__uget_nonMatchingPixelVector(this)
+end
+function ImageComparisonResult__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t8: int64 = jm_append_1__hS((do local jv_t6: int64 = jm_append_1__hS((do local jv_t4: int64 = jm_append_1__hS((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("ImageComparisonInfo: ")) local jv_t1: int64 = ImageComparisonResult__uget_name(this) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" Number Of Matching Pixels: ")) local jv_t3: int64 = ImageComparisonResult__uget_pixelsThatMatch(this) in jm_appendint_1__hI(jv_t2, jv_t3) end), jr_str("\x0aNumber Of Non-Matching Pixels: ")) local jv_t5: int64 = jm_size_0(jm_getNonMatchingPixelVector_0(this)) in jm_appendint_1__hI(jv_t4, jv_t5) end), jr_str("\x0aNumber Of Pixels Ignored: ")) local jv_t7: int64 = ImageComparisonResult__uget_pixelsIgnored(this) in jm_appendint_1__hI(jv_t6, jv_t7) end), jr_str("\x0aMatching Percentage: ")) local jv_t9: int64 = jm_getMatchingPercent_0(this) in jm_appendfloat_1__hD(jv_t8, jv_t9) end))
+end
+function ImageComparisonResult__m_getBufferedImages_0(this: int64): int64
+	return ImageComparisonResult__uget_bufferedImages(this)
+end
+function ImageComparisonResult__m_getTolerance_0(this: int64): int64
+	return ImageComparisonResult__uget_tolerance(this)
+end
+function ImageComparisonResult__m_setTolerance_1__pI(this: int64, p_tolerance: int64): int64
+	local l_tolerance: int64 = p_tolerance
+	ImageComparisonResult__uset_tolerance(this, l_tolerance)
+	return 0
+end
+function ImageComparisonResult__m_getFrameOne_0(this: int64): int64
+	return ImageComparisonResult__uget_frameOne(this)
+end
+function ImageComparisonResult__m_getFrameTwo_0(this: int64): int64
+	return ImageComparisonResult__uget_frameTwo(this)
+end
+

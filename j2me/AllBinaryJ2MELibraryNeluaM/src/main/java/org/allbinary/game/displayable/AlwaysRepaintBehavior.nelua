@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.game.displayable
+-- jclass AlwaysRepaintBehavior extends RepaintBehavior
+-- jfield AlwaysRepaintBehavior NAME
+global AlwaysRepaintBehavior__sinit: int64 = 0
+global AlwaysRepaintBehavior__sv_instanceC: int64 = 0
+function AlwaysRepaintBehavior__sget_instanceC(): int64
+	AlwaysRepaintBehavior__clinit()
+	return AlwaysRepaintBehavior__sv_instanceC
+end
+function AlwaysRepaintBehavior__sset_instanceC(v: int64): int64
+	AlwaysRepaintBehavior__clinit()
+	AlwaysRepaintBehavior__sv_instanceC = v
+	return v
+end
+function AlwaysRepaintBehavior__clinit(): int64
+	if (AlwaysRepaintBehavior__sinit ~= 0) then
+		return 0
+	end
+	AlwaysRepaintBehavior__sinit = 1
+	RepaintBehavior__clinit()
+	AlwaysRepaintBehavior__sv_instanceC = AlwaysRepaintBehavior__new_0()
+	return 0
+end
+function AlwaysRepaintBehavior__initFields(this: int64): int64
+	AlwaysRepaintBehavior__uset_NAME(this, jr_str("AlwaysRepaintBehavior"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AlwaysRepaintBehavior__init_0(this: int64): int64
+	RepaintBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AlwaysRepaintBehavior__initFields(this)
+end
+function AlwaysRepaintBehavior__new_0(): int64
+	AlwaysRepaintBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AlwaysRepaintBehavior local jv_t1: int64 = jsize_AlwaysRepaintBehavior in jnew(jv_t0, jv_t1) end)
+	AlwaysRepaintBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AlwaysRepaintBehavior__s_getInstance_0(): int64
+	AlwaysRepaintBehavior__clinit()
+	return AlwaysRepaintBehavior__sget_instanceC()
+end
+function AlwaysRepaintBehavior__m_repaint_1__pO(this: int64, p_canvas: int64): int64
+	local l_canvas: int64 = p_canvas
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_openGLFeatureFactory: int64 = OpenGLFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory))) then
+		jm_process_0(DisplayInfoSingleton__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_thread: int64 = (do local jv_t0: int64 = RepaintRunnable__new_1(l_canvas) local jv_t1: int64 = AlwaysRepaintBehavior__uget_NAME(this) in Thread__new_2(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_start_0(l_thread)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AlwaysRepaintBehavior__m_onChangeRepaint_1__pO(this: int64, p_canvas: int64): int64
+	local l_canvas: int64 = p_canvas
+	return 0
+end
+

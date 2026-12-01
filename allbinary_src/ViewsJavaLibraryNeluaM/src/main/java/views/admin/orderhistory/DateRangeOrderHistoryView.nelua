@@ -1,0 +1,642 @@
+-- jpackage views.admin.orderhistory
+-- jclass DateRangeOrderHistoryView extends HttpStoreComponentView implements ValidationComponentInterface DomNodeInterface
+-- jfield DateRangeOrderHistoryView logUtil VIEWALLORDERS VIEWORDERSINLASTHOUR VIEWORDERSINLASTDAY VIEWORDERSINLASTWEEK VIEWORDERSINLAST30DAYS request shipped partiallyShipped processing preprocessing cancelled dateType toDate fromDate fromYear fromMonth fromDay fromHour toYear toMonth toDay toHour command ON MAXLEN
+global DateRangeOrderHistoryView__sinit: int64 = 0
+function DateRangeOrderHistoryView__clinit(): int64
+	if (DateRangeOrderHistoryView__sinit ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function DateRangeOrderHistoryView__initFields(this: int64): int64
+	DateRangeOrderHistoryView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_VIEWALLORDERS(this, jr_str("View All"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_VIEWORDERSINLASTHOUR(this, jr_str("Last Hour"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_VIEWORDERSINLASTDAY(this, jr_str("Last Day"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_VIEWORDERSINLASTWEEK(this, jr_str("Last Week"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_VIEWORDERSINLAST30DAYS(this, jr_str("30 Days"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_ON(this, jr_str("on"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_MAXLEN(this, 15)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__initFields(this)
+	DateRangeOrderHistoryView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__new_1(p_transformInfoInterface: int64): int64
+	DateRangeOrderHistoryView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DateRangeOrderHistoryView local jv_t1: int64 = jsize_DateRangeOrderHistoryView in jnew(jv_t0, jv_t1) end)
+	DateRangeOrderHistoryView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DateRangeOrderHistoryView__m_getFormData_0(this: int64): int64
+	DateRangeOrderHistoryView__uset_dateType(this, (do local jv_t0: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t1: int64 = OrderHistoryData__sget_DATETYPE() in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_preprocessing(this, (do local jv_t2: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t3: int64 = OrderHistoryData__sget_PREPROCESSINGNAME() in jm_getParameter_1__hS(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_shipped(this, (do local jv_t4: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t5: int64 = OrderHistoryData__sget_SHIPPEDNAME() in jm_getParameter_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_partiallyShipped(this, (do local jv_t6: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t7: int64 = OrderHistoryData__sget_PARTIALLYSHIPPEDNAME() in jm_getParameter_1__hS(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_processing(this, (do local jv_t8: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t9: int64 = OrderHistoryData__sget_PROCESSINGNAME() in jm_getParameter_1__hS(jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_cancelled(this, (do local jv_t10: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t11: int64 = OrderHistoryData__sget_CANCELLEDNAME() in jm_getParameter_1__hS(jv_t10, jv_t11) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_fromYear(this, (do local jv_t12: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t13: int64 = OrderHistoryData__sget_FROMYEAR() in jm_getParameter_1__hS(jv_t12, jv_t13) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_fromMonth(this, (do local jv_t14: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t15: int64 = OrderHistoryData__sget_FROMMONTH() in jm_getParameter_1__hS(jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_fromDay(this, (do local jv_t16: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t17: int64 = OrderHistoryData__sget_FROMDAY() in jm_getParameter_1__hS(jv_t16, jv_t17) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_fromHour(this, (do local jv_t18: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t19: int64 = OrderHistoryData__sget_FROMHOUR() in jm_getParameter_1__hS(jv_t18, jv_t19) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_toYear(this, (do local jv_t20: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t21: int64 = OrderHistoryData__sget_TOYEAR() in jm_getParameter_1__hS(jv_t20, jv_t21) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_toMonth(this, (do local jv_t22: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t23: int64 = OrderHistoryData__sget_TOMONTH() in jm_getParameter_1__hS(jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_toDay(this, (do local jv_t24: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t25: int64 = OrderHistoryData__sget_TODAY() in jm_getParameter_1__hS(jv_t24, jv_t25) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_toHour(this, (do local jv_t26: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t27: int64 = OrderHistoryData__sget_TOHOUR() in jm_getParameter_1__hS(jv_t26, jv_t27) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DateRangeOrderHistoryView__uset_command(this, (do local jv_t28: int64 = DateRangeOrderHistoryView__uget_request(this) local jv_t29: int64 = GLOBALS2__sget_ADMINCOMMAND() in jm_getParameter_1__hS(jv_t28, jv_t29) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = DateRangeOrderHistoryView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(DateRangeOrderHistoryView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Attempt to View orders in (fromDate="))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(",toDate="))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(") and status"))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = DateRangeOrderHistoryView__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_node: int64 = jm_createElement_1__hS(l_document, OrderData__sget_ORDERS())
+		if (jexc ~= 0) then
+			break
+		end
+		if ((DateRangeOrderHistoryView__uget_preprocessing(this) ~= 0) and ((do local jv_t6: int64 = DateRangeOrderHistoryView__uget_preprocessing(this) local jv_t7: int64 = DateRangeOrderHistoryView__uget_ON(this) in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0)) then
+			if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+				jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this), jr_str("Adding Preprocessing Orders"), this, jr_str("toXmlNode"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_orderHistoryVector: int64 = (do local jv_t10: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t11: int64 = OrderHistoryData__sget_PREPROCESSING() local jv_t12: int64 = DateRangeOrderHistoryView__uget_fromDate(this) local jv_t13: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_getOrders_3__hSSS(jv_t10, jv_t11, jv_t12, jv_t13) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jm_size_0(l_orderHistoryVector)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index: int64 = 0
+				local jfirst_N77399: boolean = true
+				while true do
+					if (not jfirst_N77399) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N77399 = false
+					if (not (l_index < l_size)) then
+						break
+					end
+					local l_orderHistory: int64 = jm_get_1__hI(l_orderHistoryVector, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory, l_document))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((DateRangeOrderHistoryView__uget_shipped(this) ~= 0) and ((do local jv_t14: int64 = DateRangeOrderHistoryView__uget_shipped(this) local jv_t15: int64 = DateRangeOrderHistoryView__uget_ON(this) in jm_compareTo_1__hS(jv_t14, jv_t15) end) == 0)) then
+			if jt((do local jv_t16: int64 = LogConfigTypes__sget_LOGGING() local jv_t17: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t16, jv_t17) end)) then
+				jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this), jr_str("Adding Shipped Orders"), this, jr_str("toXmlNode"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_orderHistoryVector_d1: int64 = (do local jv_t18: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t19: int64 = OrderHistoryData__sget_SHIPPED() local jv_t20: int64 = DateRangeOrderHistoryView__uget_fromDate(this) local jv_t21: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_getOrders_3__hSSS(jv_t18, jv_t19, jv_t20, jv_t21) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d1: int64 = jm_size_0(l_orderHistoryVector_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index_d1: int64 = 0
+				local jfirst_N77901: boolean = true
+				while true do
+					if (not jfirst_N77901) then
+						l_index_d1 = ji((l_index_d1 + 1))
+					end
+					jfirst_N77901 = false
+					if (not (l_index_d1 < l_size_d1)) then
+						break
+					end
+					local l_orderHistory_d1: int64 = jm_get_1__hI(l_orderHistoryVector_d1, l_index_d1)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d1, l_document))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((DateRangeOrderHistoryView__uget_partiallyShipped(this) ~= 0) and ((do local jv_t22: int64 = DateRangeOrderHistoryView__uget_partiallyShipped(this) local jv_t23: int64 = DateRangeOrderHistoryView__uget_ON(this) in jm_compareTo_1__hS(jv_t22, jv_t23) end) == 0)) then
+			if jt((do local jv_t24: int64 = LogConfigTypes__sget_LOGGING() local jv_t25: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t24, jv_t25) end)) then
+				jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this), jr_str("Adding Partially Shipped Orders"), this, jr_str("toDomNode"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_orderHistoryVector_d2: int64 = (do local jv_t26: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t27: int64 = OrderHistoryData__sget_PARTIALLYSHIPPED() local jv_t28: int64 = DateRangeOrderHistoryView__uget_fromDate(this) local jv_t29: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_getOrders_3__hSSS(jv_t26, jv_t27, jv_t28, jv_t29) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d2: int64 = jm_size_0(l_orderHistoryVector_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index_d2: int64 = 0
+				local jfirst_N78399: boolean = true
+				while true do
+					if (not jfirst_N78399) then
+						l_index_d2 = ji((l_index_d2 + 1))
+					end
+					jfirst_N78399 = false
+					if (not (l_index_d2 < l_size_d2)) then
+						break
+					end
+					local l_orderHistory_d2: int64 = jm_get_1__hI(l_orderHistoryVector_d2, l_index_d2)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d2, l_document))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((DateRangeOrderHistoryView__uget_processing(this) ~= 0) and ((do local jv_t30: int64 = DateRangeOrderHistoryView__uget_processing(this) local jv_t31: int64 = DateRangeOrderHistoryView__uget_ON(this) in jm_compareTo_1__hS(jv_t30, jv_t31) end) == 0)) then
+			if jt((do local jv_t32: int64 = LogConfigTypes__sget_LOGGING() local jv_t33: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t32, jv_t33) end)) then
+				jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this), jr_str("Adding Processing Orders"), this, jr_str("toXmlNode"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_orderHistoryVector_d3: int64 = (do local jv_t34: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t35: int64 = OrderHistoryData__sget_PROCESSING() local jv_t36: int64 = DateRangeOrderHistoryView__uget_fromDate(this) local jv_t37: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_getOrders_3__hSSS(jv_t34, jv_t35, jv_t36, jv_t37) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d3: int64 = jm_size_0(l_orderHistoryVector_d3)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index_d3: int64 = 0
+				local jfirst_N78897: boolean = true
+				while true do
+					if (not jfirst_N78897) then
+						l_index_d3 = ji((l_index_d3 + 1))
+					end
+					jfirst_N78897 = false
+					if (not (l_index_d3 < l_size_d3)) then
+						break
+					end
+					local l_orderHistory_d3: int64 = jm_get_1__hI(l_orderHistoryVector_d3, l_index_d3)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d3, l_document))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((DateRangeOrderHistoryView__uget_cancelled(this) ~= 0) and ((do local jv_t38: int64 = DateRangeOrderHistoryView__uget_cancelled(this) local jv_t39: int64 = DateRangeOrderHistoryView__uget_ON(this) in jm_compareTo_1__hS(jv_t38, jv_t39) end) == 0)) then
+			if jt((do local jv_t40: int64 = LogConfigTypes__sget_LOGGING() local jv_t41: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t40, jv_t41) end)) then
+				jm_putF_3__hSOS(DateRangeOrderHistoryView__uget_logUtil(this), jr_str("Adding Cancelled Orders"), this, jr_str("view"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_orderHistoryVector_d4: int64 = (do local jv_t42: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t43: int64 = OrderHistoryData__sget_CANCELLED() local jv_t44: int64 = DateRangeOrderHistoryView__uget_fromDate(this) local jv_t45: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_getOrders_3__hSSS(jv_t42, jv_t43, jv_t44, jv_t45) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d4: int64 = jm_size_0(l_orderHistoryVector_d4)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index_d4: int64 = 0
+				local jfirst_N79395: boolean = true
+				while true do
+					if (not jfirst_N79395) then
+						l_index_d4 = ji((l_index_d4 + 1))
+					end
+					jfirst_N79395 = false
+					if (not (l_index_d4 < l_size_d4)) then
+						break
+					end
+					local l_orderHistory_d4: int64 = jm_get_1__hI(l_orderHistoryVector_d4, l_index_d4)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_orderHistory_d4, l_document))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t46: int64 = l_document local jv_t47: int64 = OrderHistoryData__sget_PREPROCESSINGNAME() local jv_t48: int64 = OrderHistoryData__sget_PREPROCESSING() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t46, jv_t47, jv_t48) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t49: int64 = l_document local jv_t50: int64 = OrderHistoryData__sget_PROCESSINGNAME() local jv_t51: int64 = OrderHistoryData__sget_PROCESSING() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t49, jv_t50, jv_t51) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t52: int64 = l_document local jv_t53: int64 = OrderHistoryData__sget_CANCELLEDNAME() local jv_t54: int64 = OrderHistoryData__sget_CANCELLED() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t52, jv_t53, jv_t54) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t55: int64 = l_document local jv_t56: int64 = OrderHistoryData__sget_PARTIALLYSHIPPEDNAME() local jv_t57: int64 = OrderHistoryData__sget_PARTIALLYSHIPPED() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t55, jv_t56, jv_t57) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t58: int64 = l_document local jv_t59: int64 = OrderHistoryData__sget_SHIPPEDNAME() local jv_t60: int64 = OrderHistoryData__sget_SHIPPED() in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t58, jv_t59, jv_t60) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_node, (do local jv_t61: int64 = l_document local jv_t62: int64 = GLOBALS2__sget_VIEWNAME() local jv_t63: int64 = GLOBALS2__sget_VIEW() in ModDomHelper__s_createNameValueNodes_3__hOSU(jv_t61, jv_t62, jv_t63) end))
+		if (jexc ~= 0) then
+			break
+		end
+		return l_node
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t64: int64 = LogConfigTypes__sget_LOGGING() local jv_t65: int64 = jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t64, jv_t65) end)) then
+			do local jv_t66: int64 = DateRangeOrderHistoryView__uget_logUtil(this) local jv_t67: int64 = jgetf_FAILURE(DateRangeOrderHistoryView__uget_commonStrings(this)) local jv_t68: int64 = this local jv_t69: int64 = jr_str("toXmlNode") local jv_t70: int64 = l_e jm_put_4__hSOSU(jv_t66, jv_t67, jv_t68, jv_t69, jv_t70) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__m_isValid_0(this: int64): int64
+	while true do
+		local l_isValid: int64 = 1
+		if ((DateRangeOrderHistoryView__uget_dateType(this) == 0) or (((do local jv_t0: int64 = DateRangeOrderHistoryView__uget_dateType(this) local jv_t1: int64 = OrderHistoryData__sget_TYPELONG() in jm_compareTo_1__hS(jv_t0, jv_t1) end) ~= 0) and ((do local jv_t2: int64 = DateRangeOrderHistoryView__uget_dateType(this) local jv_t3: int64 = OrderHistoryData__sget_TYPECAESAR() in jm_compareTo_1__hS(jv_t2, jv_t3) end) ~= 0))) then
+			l_isValid = 0
+		end
+		if (DateRangeOrderHistoryView__uget_dateType(this) ~= 0) then
+			if ((do local jv_t4: int64 = DateRangeOrderHistoryView__uget_dateType(this) local jv_t5: int64 = OrderHistoryData__sget_TYPELONG() in jm_compareTo_1__hS(jv_t4, jv_t5) end) == 0) then
+				local l_calendar: int64 = Calendar__s_getInstance_0()
+				if (jexc ~= 0) then
+					break
+				end
+				local l_currentTime: int64 = jm_getTimeInMillis_0(l_calendar)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_rangeDate: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+				if (jexc ~= 0) then
+					break
+				end
+				if ((do local jv_t6: int64 = DateRangeOrderHistoryView__uget_command(this) local jv_t7: int64 = DateRangeOrderHistoryView__uget_VIEWORDERSINLASTHOUR(this) in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+					local l_oneHour: int64 = jlmul(jlmul(60, 60), 1000)
+					l_rangeDate = jm_toString_0(Long__new_1(l_oneHour))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t8: int64 = DateRangeOrderHistoryView__uget_command(this) local jv_t9: int64 = DateRangeOrderHistoryView__uget_VIEWORDERSINLASTDAY(this) in jm_compareTo_1__hS(jv_t8, jv_t9) end) == 0) then
+					local l_oneDay: int64 = jlmul(jlmul(jlmul(24, 60), 60), 1000)
+					l_rangeDate = jm_toString_0(Long__new_1(l_oneDay))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t10: int64 = DateRangeOrderHistoryView__uget_command(this) local jv_t11: int64 = DateRangeOrderHistoryView__uget_VIEWORDERSINLASTWEEK(this) in jm_compareTo_1__hS(jv_t10, jv_t11) end) == 0) then
+					local l_oneWeek: int64 = jlmul(jlmul(jlmul(jlmul(7, 24), 60), 60), 1000)
+					l_rangeDate = jm_toString_0(Long__new_1(l_oneWeek))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t12: int64 = DateRangeOrderHistoryView__uget_command(this) local jv_t13: int64 = DateRangeOrderHistoryView__uget_VIEWORDERSINLAST30DAYS(this) in jm_compareTo_1__hS(jv_t12, jv_t13) end) == 0) then
+					local l_thirtyDays: int64 = jlmul(jlmul(jlmul(jlmul(30, 24), 60), 60), 1000)
+					l_rangeDate = jm_toString_0(Long__new_1(l_thirtyDays))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t14: int64 = DateRangeOrderHistoryView__uget_command(this) local jv_t15: int64 = DateRangeOrderHistoryView__uget_VIEWALLORDERS(this) in jm_compareTo_1__hS(jv_t14, jv_t15) end) == 0) then
+					l_rangeDate = jm_toString_0(Long__new_1(l_currentTime))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				local l_rangeDateLong: int64 = jm_longValue_0(Long__new_1(l_rangeDate))
+				if (jexc ~= 0) then
+					break
+				end
+				DateRangeOrderHistoryView__uset_fromDate(this, jm_toString_0(Long__new_1(jlsub(l_currentTime, l_rangeDateLong))))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(l_currentTime)))
+				if (jexc ~= 0) then
+					break
+				end
+				DateRangeOrderHistoryView__uset_toDate(this, l_time)
+			elseif ((do local jv_t16: int64 = DateRangeOrderHistoryView__uget_dateType(this) local jv_t17: int64 = OrderHistoryData__sget_TYPECAESAR() in jm_compareTo_1__hS(jv_t16, jv_t17) end) == 0) then
+				local l_calendar_d1: int64 = Calendar__s_getInstance_0()
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t18: int64 = TimeUtil__s_getInstance_0() local jv_t19: int64 = l_calendar_d1 local jv_t20: int64 = DateRangeOrderHistoryView__uget_fromYear(this) local jv_t21: int64 = DateRangeOrderHistoryView__uget_fromMonth(this) local jv_t22: int64 = DateRangeOrderHistoryView__uget_fromDay(this) local jv_t23: int64 = DateRangeOrderHistoryView__uget_fromHour(this) jm_setCalendar_5__hOSSSS(jv_t18, jv_t19, jv_t20, jv_t21, jv_t22, jv_t23) end
+				if (jexc ~= 0) then
+					break
+				end
+				DateRangeOrderHistoryView__uset_fromDate(this, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar_d1))))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t24: int64 = TimeUtil__s_getInstance_0() local jv_t25: int64 = l_calendar_d1 local jv_t26: int64 = DateRangeOrderHistoryView__uget_toYear(this) local jv_t27: int64 = DateRangeOrderHistoryView__uget_toMonth(this) local jv_t28: int64 = DateRangeOrderHistoryView__uget_toDay(this) local jv_t29: int64 = DateRangeOrderHistoryView__uget_toHour(this) jm_setCalendar_5__hOSSSS(jv_t24, jv_t25, jv_t26, jv_t27, jv_t28, jv_t29) end
+				if (jexc ~= 0) then
+					break
+				end
+				DateRangeOrderHistoryView__uset_toDate(this, jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar_d1))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jt((do local jv_t30: int64 = StringValidationUtil__s_getInstance_0() local jv_t31: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_isEmpty_1__hS(jv_t30, jv_t31) end)) or (do local jl_t32: int64 = jm_length_0(DateRangeOrderHistoryView__uget_toDate(this)) in (jl_t32 > DateRangeOrderHistoryView__uget_MAXLEN(this)) end)) then
+				l_isValid = 0
+			end
+			if (jt((do local jv_t33: int64 = StringValidationUtil__s_getInstance_0() local jv_t34: int64 = DateRangeOrderHistoryView__uget_fromDate(this) in jm_isEmpty_1__hS(jv_t33, jv_t34) end)) or (do local jl_t35: int64 = jm_length_0(DateRangeOrderHistoryView__uget_fromDate(this)) in (jl_t35 > DateRangeOrderHistoryView__uget_MAXLEN(this)) end)) then
+				l_isValid = 0
+			end
+		end
+		if jt((do local jv_t36: int64 = LogConfigTypes__sget_LOGGING() local jv_t37: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t36, jv_t37) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Attempt to View orders in (fromDate="))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_fromDate(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(",toDate="))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, DateRangeOrderHistoryView__uget_toDate(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(")"))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t38: int64 = DateRangeOrderHistoryView__uget_logUtil(this) local jv_t39: int64 = jm_toString_0(l_stringBuffer) local jv_t40: int64 = this local jv_t41: int64 = jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t38, jv_t39, jv_t40, jv_t41) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_isValid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t42: int64 = LogConfigTypes__sget_LOGGING() local jv_t43: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t42, jv_t43) end)) then
+			do local jv_t44: int64 = DateRangeOrderHistoryView__uget_logUtil(this) local jv_t45: int64 = jr_str("Exception in validation") local jv_t46: int64 = this local jv_t47: int64 = jgetf_IS_VALID(DateRangeOrderHistoryView__uget_commonStrings(this)) local jv_t48: int64 = l_e jm_put_4__hSOSU(jv_t44, jv_t45, jv_t46, jv_t47, jv_t48) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function DateRangeOrderHistoryView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function DateRangeOrderHistoryView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_result: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if ((DateRangeOrderHistoryView__uget_dateType(this) == 0) or (((do local jv_t0: int64 = DateRangeOrderHistoryView__uget_dateType(this) local jv_t1: int64 = OrderHistoryData__sget_TYPELONG() in jm_compareTo_1__hS(jv_t0, jv_t1) end) ~= 0) and ((do local jv_t2: int64 = DateRangeOrderHistoryView__uget_dateType(this) local jv_t3: int64 = OrderHistoryData__sget_TYPECAESAR() in jm_compareTo_1__hS(jv_t2, jv_t3) end) ~= 0))) then
+			jm_append_1__hS(l_result, jr_str("DATETYPE not recognized"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jt((do local jv_t4: int64 = StringValidationUtil__s_getInstance_0() local jv_t5: int64 = DateRangeOrderHistoryView__uget_toDate(this) in jm_isEmpty_1__hS(jv_t4, jv_t5) end)) or (do local jl_t6: int64 = jm_length_0(DateRangeOrderHistoryView__uget_toDate(this)) in (jl_t6 > DateRangeOrderHistoryView__uget_MAXLEN(this)) end)) then
+			jm_append_1__hS(l_result, jr_str("Invalid To Date"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jt((do local jv_t7: int64 = StringValidationUtil__s_getInstance_0() local jv_t8: int64 = DateRangeOrderHistoryView__uget_fromDate(this) in jm_isEmpty_1__hS(jv_t7, jv_t8) end)) or (do local jl_t9: int64 = jm_length_0(DateRangeOrderHistoryView__uget_fromDate(this)) in (jl_t9 > DateRangeOrderHistoryView__uget_MAXLEN(this)) end)) then
+			jm_append_1__hS(l_result, jr_str("Invalid From Date"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_result)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			jm_put_4__hSOSU(DateRangeOrderHistoryView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DateRangeOrderHistoryView__m_getTransformInfoInterface_0(this: int64): int64
+	return HttpStoreComponentView__m_getTransformInfoInterface_0(this)
+end
+

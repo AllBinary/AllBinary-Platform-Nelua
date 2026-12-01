@@ -1,0 +1,177 @@
+-- jpackage org.allbinary.animation.image.sprite
+-- jclass SpriteIndexedAnimation extends IndexedAnimation implements ColorCompositeInterface
+-- jfield SpriteIndexedAnimation sprite image basicColorArray
+global SpriteIndexedAnimation__sinit: int64 = 0
+function SpriteIndexedAnimation__clinit(): int64
+	if (SpriteIndexedAnimation__sinit ~= 0) then
+		return 0
+	end
+	SpriteIndexedAnimation__sinit = 1
+	IndexedAnimation__clinit()
+	return 0
+end
+function SpriteIndexedAnimation__initFields(this: int64): int64
+	return 0
+end
+function SpriteIndexedAnimation__init_4(this: int64, p_sprite: int64, p_image: int64, p_basicColorArray: int64, p_animationBehavior: int64): int64
+	local l_sprite: int64 = p_sprite
+	local l_image: int64 = p_image
+	local l_basicColorArray: int64 = p_basicColorArray
+	local l_animationBehavior: int64 = p_animationBehavior
+	IndexedAnimation__init_1(this, l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SpriteIndexedAnimation__initFields(this)
+	SpriteIndexedAnimation__uset_sprite(this, l_sprite)
+	SpriteIndexedAnimation__uset_image(this, l_image)
+	SpriteIndexedAnimation__uset_basicColorArray(this, l_basicColorArray)
+	if ((jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) ~= 0) and (do local jl_t0: int64 = jm_getSize_0(this) in (jl_t0 ~= jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this))) end)) then
+		jthrow(Exception__new_1(jm_toString_0((do local jv_t5: int64 = jm_append_1__hS((do local jv_t3: int64 = (do local jv_t1: int64 = StringMaker__new_0() local jv_t2: int64 = jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t1, jv_t2) end) local jv_t4: int64 = jm_getSize_0(this) in jm_appendint_1__hI(jv_t3, jv_t4) end), jr_str("!=")) local jv_t6: int64 = jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) in jm_appendint_1__hI(jv_t5, jv_t6) end))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function SpriteIndexedAnimation__new_4(p_sprite: int64, p_image: int64, p_basicColorArray: int64, p_animationBehavior: int64): int64
+	SpriteIndexedAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SpriteIndexedAnimation local jv_t1: int64 = jsize_SpriteIndexedAnimation in jnew(jv_t0, jv_t1) end)
+	SpriteIndexedAnimation__init_4(this, p_sprite, p_image, p_basicColorArray, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SpriteIndexedAnimation__m_getAnimationSize_0(this: int64): int64
+	return jm_getSize_0(this)
+end
+function SpriteIndexedAnimation__m_setBasicColorP_1__pO(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	do
+		local l_index: int64 = 0
+		local jfirst_N73762: boolean = true
+		while true do
+			if (not jfirst_N73762) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73762 = false
+			if (not (l_index < jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)))) then
+				break
+			end
+			if (l_basicColor == jr_aget(SpriteIndexedAnimation__uget_basicColorArray(this), l_index)) then
+				jm_setFrame_1__hI(this, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_getBasicColorP_0(this: int64): int64
+	if (do local jl_t0: int64 = jr_alen(SpriteIndexedAnimation__uget_basicColorArray(this)) in (jl_t0 < jm_getFrame_0(this)) end) then
+		return (do local jv_t1: int64 = SpriteIndexedAnimation__uget_basicColorArray(this) local jv_t2: int64 = jm_getFrame_0(this) in jr_aget(jv_t1, jv_t2) end)
+	else
+		return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_paintFrame_4__pOIII(this: int64, p_graphics: int64, p_frame: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_frame: int64 = p_frame
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_setFrame_1__hI(this, l_frame)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPosition_2__hII(SpriteIndexedAnimation__uget_sprite(this), l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(SpriteIndexedAnimation__uget_sprite(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_setPosition_2__hII(SpriteIndexedAnimation__uget_sprite(this), l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(SpriteIndexedAnimation__uget_sprite(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(SpriteIndexedAnimation__uget_sprite(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_nextFrame_0(this: int64): int64
+	jm_nextFrame_0(SpriteIndexedAnimation__uget_sprite(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_previousFrame_0(this: int64): int64
+	jm_prevFrame_0(SpriteIndexedAnimation__uget_sprite(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_getSize_0(this: int64): int64
+	return jm_getRawFrameCount_0(SpriteIndexedAnimation__uget_sprite(this))
+end
+function SpriteIndexedAnimation__m_setFrame_1__pI(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	jm_setFrame_1__hI(SpriteIndexedAnimation__uget_sprite(this), l_frame)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_getFrame_0(this: int64): int64
+	return jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this))
+end
+function SpriteIndexedAnimation__m_isLastFrame_0(this: int64): int64
+	if (do local jl_t0: int64 = jm_getFrame_0(SpriteIndexedAnimation__uget_sprite(this)) in (jl_t0 == ji((jm_getSize_0(this) - 1))) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function SpriteIndexedAnimation__m_getLastFrame_0(this: int64): int64
+	return jm_getSize_0(this)
+end
+function SpriteIndexedAnimation__m_setSequence_1__pA(this: int64, p_sequence: int64): int64
+	local l_sequence: int64 = p_sequence
+	return 0
+end
+function SpriteIndexedAnimation__m_getSequence_0(this: int64): int64
+	return PrimitiveIntUtil__s_getArrayInstance_0()
+end
+function SpriteIndexedAnimation__m_close_0(this: int64): int64
+	return 0
+end
+function SpriteIndexedAnimation__m_finalize_0(this: int64): int64
+	return 0
+end
+

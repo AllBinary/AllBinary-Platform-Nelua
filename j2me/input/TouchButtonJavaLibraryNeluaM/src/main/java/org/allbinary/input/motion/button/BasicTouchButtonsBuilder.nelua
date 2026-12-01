@@ -1,0 +1,106 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass BasicTouchButtonsBuilder extends BaseTouchInput
+-- jfield BasicTouchButtonsBuilder logUtil
+global BasicTouchButtonsBuilder__sinit: int64 = 0
+function BasicTouchButtonsBuilder__clinit(): int64
+	if (BasicTouchButtonsBuilder__sinit ~= 0) then
+		return 0
+	end
+	BasicTouchButtonsBuilder__sinit = 1
+	BaseTouchInput__clinit()
+	return 0
+end
+function BasicTouchButtonsBuilder__initFields(this: int64): int64
+	BasicTouchButtonsBuilder__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchButtonsBuilder__init_0(this: int64): int64
+	BaseTouchInput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicTouchButtonsBuilder__initFields(this)
+end
+function BasicTouchButtonsBuilder__new_0(): int64
+	BasicTouchButtonsBuilder__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTouchButtonsBuilder local jv_t1: int64 = jsize_BasicTouchButtonsBuilder in jnew(jv_t0, jv_t1) end)
+	BasicTouchButtonsBuilder__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTouchButtonsBuilder__m_getList_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = BasicTouchButtonsBuilder__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BasicTouchButtonsBuilder__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(BasicTouchButtonsBuilder__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_commonButtons: int64 = CommonButtons__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_touchButtonLocationHelper: int64 = TouchButtonLocationHelper__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_basicTouchButtonCellPositionFactory: int64 = BasicTouchButtonCellPositionFactory__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_UP: int64 = (do local jv_t4: int64 = jgetf_UP(BasicTouchInputFactory__s_getInstance_0()) local jv_t5: int64 = TouchButtonUpResource__s_getInstance_0() local jv_t6: int64 = jgetf_NORMAL_BUTTON(l_commonButtons) local jv_t7: int64 = jgetf_SECOND_FROM_BOTTOM_LEFT(l_basicTouchButtonCellPositionFactory) local jv_t8: int64 = jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper) local jv_t9: int64 = jm_getRowsRemainderHalf_0(l_touchButtonLocationHelper) in TouchButton__s_createButton_6__hUUUUII(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_DOWN: int64 = (do local jv_t10: int64 = jgetf_DOWN(BasicTouchInputFactory__s_getInstance_0()) local jv_t11: int64 = TouchButtonDownResource__s_getInstance_0() local jv_t12: int64 = jgetf_NORMAL_BUTTON(l_commonButtons) local jv_t13: int64 = jgetf_BOTTOM_LEFT(l_basicTouchButtonCellPositionFactory) local jv_t14: int64 = jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper) local jv_t15: int64 = jm_getRowsRemainderHalf_0(l_touchButtonLocationHelper) in TouchButton__s_createButton_6__hUUUUII(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_LEFT: int64 = (do local jv_t16: int64 = jgetf_SPECIAL_BUTTON_FOUR(BasicTouchInputFactory__s_getInstance_0()) local jv_t17: int64 = TouchButtonTurnLeftResource__s_getInstance_0() local jv_t18: int64 = jgetf_NORMAL_BUTTON(l_commonButtons) local jv_t19: int64 = jgetf_BOTTOM_SECOND_FROM_RIGHT(l_basicTouchButtonCellPositionFactory) local jv_t20: int64 = jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper) local jv_t21: int64 = jm_getRowsRemainderHalf_0(l_touchButtonLocationHelper) in TouchButton__s_createButton_6__hUUUUII(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20, jv_t21) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_RIGHT: int64 = (do local jv_t22: int64 = jgetf_SPECIAL_BUTTON_THREE(BasicTouchInputFactory__s_getInstance_0()) local jv_t23: int64 = TouchButtonTurnRightResource__s_getInstance_0() local jv_t24: int64 = jgetf_NORMAL_BUTTON(l_commonButtons) local jv_t25: int64 = jgetf_BOTTOM_RIGHT(l_basicTouchButtonCellPositionFactory) local jv_t26: int64 = jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper) local jv_t27: int64 = jm_getRowsRemainderHalf_0(l_touchButtonLocationHelper) in TouchButton__s_createButton_6__hUUUUII(jv_t22, jv_t23, jv_t24, jv_t25, jv_t26, jv_t27) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(l_list, l_UP)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(l_list, l_LEFT)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(l_list, l_RIGHT)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(l_list, l_DOWN)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_list
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t28: int64 = BasicTouchButtonsBuilder__uget_logUtil(this) local jv_t29: int64 = jgetf_EXCEPTION(BasicTouchButtonsBuilder__uget_commonStrings(this)) local jv_t30: int64 = this local jv_t31: int64 = jgetf_GET_LIST(BasicTouchButtonsBuilder__uget_commonStrings(this)) local jv_t32: int64 = l_e jm_put_4__hSOSU(jv_t28, jv_t29, jv_t30, jv_t31, jv_t32) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

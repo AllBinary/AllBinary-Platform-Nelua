@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass NullDisplayable extends Canvas
+-- jfield NullDisplayable baseGameStatistics
+global NullDisplayable__sinit: int64 = 0
+global NullDisplayable__sv_SINGLETON: int64 = 0
+function NullDisplayable__sget_SINGLETON(): int64
+	NullDisplayable__clinit()
+	return NullDisplayable__sv_SINGLETON
+end
+function NullDisplayable__sset_SINGLETON(v: int64): int64
+	NullDisplayable__clinit()
+	NullDisplayable__sv_SINGLETON = v
+	return v
+end
+function NullDisplayable__clinit(): int64
+	if (NullDisplayable__sinit ~= 0) then
+		return 0
+	end
+	NullDisplayable__sinit = 1
+	Canvas__clinit()
+	NullDisplayable__sv_SINGLETON = NullDisplayable__new_0()
+	return 0
+end
+function NullDisplayable__initFields(this: int64): int64
+	NullDisplayable__uset_baseGameStatistics(this, GameStatisticsFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NullDisplayable__s_getInstance_0(): int64
+	NullDisplayable__clinit()
+	return NullDisplayable__sget_SINGLETON()
+end
+function NullDisplayable__init_0(this: int64): int64
+	Canvas__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NullDisplayable__initFields(this)
+	return 0
+end
+function NullDisplayable__new_0(): int64
+	NullDisplayable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullDisplayable local jv_t1: int64 = jsize_NullDisplayable in jnew(jv_t0, jv_t1) end)
+	NullDisplayable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullDisplayable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_nextRefresh_0(NullDisplayable__uget_baseGameStatistics(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.logic.visual.transform.info
+-- jclass CustomizerTransformInfoData extends Object
+global CustomizerTransformInfoData__sinit: int64 = 0
+global CustomizerTransformInfoData__sv_NAME: int64 = 0
+function CustomizerTransformInfoData__sget_NAME(): int64
+	CustomizerTransformInfoData__clinit()
+	return CustomizerTransformInfoData__sv_NAME
+end
+function CustomizerTransformInfoData__sset_NAME(v: int64): int64
+	CustomizerTransformInfoData__clinit()
+	CustomizerTransformInfoData__sv_NAME = v
+	return v
+end
+function CustomizerTransformInfoData__clinit(): int64
+	if (CustomizerTransformInfoData__sinit ~= 0) then
+		return 0
+	end
+	CustomizerTransformInfoData__sinit = 1
+	Object__clinit()
+	CustomizerTransformInfoData__sv_NAME = jr_str("CUSTOMIZER_TRANSFORM_INFO_NAME")
+	return 0
+end
+function CustomizerTransformInfoData__initFields(this: int64): int64
+	return 0
+end
+function CustomizerTransformInfoData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomizerTransformInfoData__initFields(this)
+	return 0
+end
+function CustomizerTransformInfoData__new_0(): int64
+	CustomizerTransformInfoData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomizerTransformInfoData local jv_t1: int64 = jsize_CustomizerTransformInfoData in jnew(jv_t0, jv_t1) end)
+	CustomizerTransformInfoData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

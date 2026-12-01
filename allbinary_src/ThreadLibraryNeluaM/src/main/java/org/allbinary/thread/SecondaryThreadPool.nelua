@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.thread
+-- jclass SecondaryThreadPool extends ThreadPool
+global SecondaryThreadPool__sinit: int64 = 0
+global SecondaryThreadPool__sv_instance: int64 = 0
+function SecondaryThreadPool__sget_instance(): int64
+	SecondaryThreadPool__clinit()
+	return SecondaryThreadPool__sv_instance
+end
+function SecondaryThreadPool__sset_instance(v: int64): int64
+	SecondaryThreadPool__clinit()
+	SecondaryThreadPool__sv_instance = v
+	return v
+end
+function SecondaryThreadPool__clinit(): int64
+	if (SecondaryThreadPool__sinit ~= 0) then
+		return 0
+	end
+	SecondaryThreadPool__sinit = 1
+	ThreadPool__clinit()
+	SecondaryThreadPool__sv_instance = SecondaryThreadPool__new_3(jr_str("Secondary"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+	return 0
+end
+function SecondaryThreadPool__initFields(this: int64): int64
+	return 0
+end
+function SecondaryThreadPool__s_getInstance_0(): int64
+	SecondaryThreadPool__clinit()
+	return SecondaryThreadPool__sget_instance()
+end
+function SecondaryThreadPool__init_3(this: int64, p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
+	local l_poolName: int64 = p_poolName
+	local l_numThreads: int64 = p_numThreads
+	local l_priority: int64 = p_priority
+	ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SecondaryThreadPool__initFields(this)
+	return 0
+end
+function SecondaryThreadPool__new_3(p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
+	SecondaryThreadPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SecondaryThreadPool local jv_t1: int64 = jsize_SecondaryThreadPool in jnew(jv_t0, jv_t1) end)
+	SecondaryThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SecondaryThreadPool__m_runTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	do local jv_t4: int64 = SecondaryThreadPool__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ADD_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThreadPool__m_runTask_1__hO(this, l_task)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SecondaryThreadPool__m_startTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	do local jv_t6: int64 = SecondaryThreadPool__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SecondaryThreadPool__m_completedTask_1__pO(this: int64, p_task: int64): int64
+	local l_task: int64 = p_task
+	do local jv_t6: int64 = SecondaryThreadPool__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_COMPLETE_TASK(SecondaryThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(SecondaryThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

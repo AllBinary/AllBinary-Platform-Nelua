@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.game.ag.layer.hud.basic.score
+-- jclass ScoreHudWidget extends NumberStringHud
+global ScoreHudWidget__sinit: int64 = 0
+function ScoreHudWidget__clinit(): int64
+	if (ScoreHudWidget__sinit ~= 0) then
+		return 0
+	end
+	ScoreHudWidget__sinit = 1
+	NumberStringHud__clinit()
+	return 0
+end
+function ScoreHudWidget__initFields(this: int64): int64
+	return 0
+end
+function ScoreHudWidget__s_getInstance_3__pIII(p_maxscore: int64, p_location: int64, p_direction: int64): int64
+	ScoreHudWidget__clinit()
+	local l_maxscore: int64 = p_maxscore
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	return ScoreHudWidget__new_5(l_maxscore, l_location, l_direction, 2, jgetf_GREY(BasicColorFactory__s_getInstance_0()))
+end
+function ScoreHudWidget__init_5(this: int64, p_maxscore: int64, p_location: int64, p_direction: int64, p_bufferZone: int64, p_basicColor: int64): int64
+	local l_maxscore: int64 = p_maxscore
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	local l_bufferZone: int64 = p_bufferZone
+	local l_basicColor: int64 = p_basicColor
+	NumberStringHud__init_6(this, jr_str("Pts "), l_maxscore, l_location, l_direction, l_bufferZone, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScoreHudWidget__initFields(this)
+	ScoreHudWidget__uset_updateMaxHeight(this, 14)
+	return 0
+end
+function ScoreHudWidget__new_5(p_maxscore: int64, p_location: int64, p_direction: int64, p_bufferZone: int64, p_basicColor: int64): int64
+	ScoreHudWidget__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScoreHudWidget local jv_t1: int64 = jsize_ScoreHudWidget in jnew(jv_t0, jv_t1) end)
+	ScoreHudWidget__init_5(this, p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScoreHudWidget__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScoreHudWidget__uset_updateMaxWidth(this, ji((jm_getSize_0(l_font) * 5)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	NumberStringHud__m_updateMeasurement_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

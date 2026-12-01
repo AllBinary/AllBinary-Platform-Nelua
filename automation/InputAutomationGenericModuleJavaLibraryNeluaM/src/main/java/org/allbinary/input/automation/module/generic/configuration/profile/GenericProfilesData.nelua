@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.input.automation.module.generic.configuration.profile
+-- jclass GenericProfilesData extends Object
+global GenericProfilesData__sinit: int64 = 0
+global GenericProfilesData__sv_NAME: int64 = 0
+function GenericProfilesData__sget_NAME(): int64
+	GenericProfilesData__clinit()
+	return GenericProfilesData__sv_NAME
+end
+function GenericProfilesData__sset_NAME(v: int64): int64
+	GenericProfilesData__clinit()
+	GenericProfilesData__sv_NAME = v
+	return v
+end
+function GenericProfilesData__clinit(): int64
+	if (GenericProfilesData__sinit ~= 0) then
+		return 0
+	end
+	GenericProfilesData__sinit = 1
+	Object__clinit()
+	GenericProfilesData__sv_NAME = jr_str("GENERIC_PROFILES_NAME")
+	return 0
+end
+function GenericProfilesData__initFields(this: int64): int64
+	return 0
+end
+function GenericProfilesData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfilesData__initFields(this)
+	return 0
+end
+function GenericProfilesData__new_0(): int64
+	GenericProfilesData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfilesData local jv_t1: int64 = jsize_GenericProfilesData in jnew(jv_t0, jv_t1) end)
+	GenericProfilesData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

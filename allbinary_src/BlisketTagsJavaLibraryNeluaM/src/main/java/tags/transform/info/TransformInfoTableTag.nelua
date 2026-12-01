@@ -1,0 +1,36 @@
+-- jpackage tags.transform.info
+-- jclass TransformInfoTableTag extends TableTag
+global TransformInfoTableTag__sinit: int64 = 0
+function TransformInfoTableTag__clinit(): int64
+	if (TransformInfoTableTag__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoTableTag__sinit = 1
+	TableTag__clinit()
+	return 0
+end
+function TransformInfoTableTag__initFields(this: int64): int64
+	return 0
+end
+function TransformInfoTableTag__init_0(this: int64): int64
+	TableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoTableTag__initFields(this)
+	jm_setTagHelperFactory_1__hO(this, TransformInfoHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoTableTag__new_0(): int64
+	TransformInfoTableTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoTableTag local jv_t1: int64 = jsize_TransformInfoTableTag in jnew(jv_t0, jv_t1) end)
+	TransformInfoTableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

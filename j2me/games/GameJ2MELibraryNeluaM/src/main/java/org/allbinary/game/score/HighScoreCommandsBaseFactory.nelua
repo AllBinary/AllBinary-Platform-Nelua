@@ -1,0 +1,89 @@
+-- jpackage org.allbinary.game.score
+-- jclass HighScoreCommandsBaseFactory extends Object
+-- jfield HighScoreCommandsBaseFactory logUtil HIGH_SCORE_COMMANDS
+global HighScoreCommandsBaseFactory__sinit: int64 = 0
+function HighScoreCommandsBaseFactory__clinit(): int64
+	if (HighScoreCommandsBaseFactory__sinit ~= 0) then
+		return 0
+	end
+	HighScoreCommandsBaseFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function HighScoreCommandsBaseFactory__initFields(this: int64): int64
+	HighScoreCommandsBaseFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreCommandsBaseFactory__init_1(this: int64, p_HIGH_SCORE_COMMANDS: int64): int64
+	local l_HIGH_SCORE_COMMANDS: int64 = p_HIGH_SCORE_COMMANDS
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreCommandsBaseFactory__initFields(this)
+	HighScoreCommandsBaseFactory__uset_HIGH_SCORE_COMMANDS(this, l_HIGH_SCORE_COMMANDS)
+	return 0
+end
+function HighScoreCommandsBaseFactory__new_1(p_HIGH_SCORE_COMMANDS: int64): int64
+	HighScoreCommandsBaseFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoreCommandsBaseFactory local jv_t1: int64 = jsize_HighScoreCommandsBaseFactory in jnew(jv_t0, jv_t1) end)
+	HighScoreCommandsBaseFactory__init_1(this, p_HIGH_SCORE_COMMANDS)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoreCommandsBaseFactory__m_isHighScoreCommand_1__pO(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	do
+		local l_index: int64 = ji((jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this)) - 1))
+		local jfirst_N69092: boolean = true
+		while true do
+			if (not jfirst_N69092) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N69092 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			if (l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this), l_index)) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreCommandsBaseFactory__m_getIndex_1__pO(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	do
+		local l_index: int64 = ji((jr_alen(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this)) - 1))
+		local jfirst_N69295: boolean = true
+		while true do
+			if (not jfirst_N69295) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N69295 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			if (l_command == jr_aget(HighScoreCommandsBaseFactory__uget_HIGH_SCORE_COMMANDS(this), l_index)) then
+				return l_index
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jthrow(Exception__new_1(jr_str("No Such Command")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

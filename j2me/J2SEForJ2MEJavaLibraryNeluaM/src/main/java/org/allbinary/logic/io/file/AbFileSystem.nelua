@@ -1,0 +1,173 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass AbFileSystem extends Object
+-- jfield AbFileSystem logUtil commonStrings
+global AbFileSystem__sinit: int64 = 0
+global AbFileSystem__sv_instance: int64 = 0
+function AbFileSystem__sget_instance(): int64
+	AbFileSystem__clinit()
+	return AbFileSystem__sv_instance
+end
+function AbFileSystem__sset_instance(v: int64): int64
+	AbFileSystem__clinit()
+	AbFileSystem__sv_instance = v
+	return v
+end
+function AbFileSystem__clinit(): int64
+	if (AbFileSystem__sinit ~= 0) then
+		return 0
+	end
+	AbFileSystem__sinit = 1
+	Object__clinit()
+	AbFileSystem__sv_instance = AbFileSystem__new_0()
+	return 0
+end
+function AbFileSystem__initFields(this: int64): int64
+	AbFileSystem__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbFileSystem__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileSystem__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AbFileSystem__initFields(this)
+end
+function AbFileSystem__new_0(): int64
+	AbFileSystem__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbFileSystem local jv_t1: int64 = jsize_AbFileSystem in jnew(jv_t0, jv_t1) end)
+	AbFileSystem__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbFileSystem__s_getInstance_0(): int64
+	AbFileSystem__clinit()
+	return AbFileSystem__sget_instance()
+end
+function AbFileSystem__m_isDirectoryOrFile_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	local l_file: int64 = File__new_1(l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jb((jt(jm_isDirectory_0(l_file)) or jt(jm_isFile_0(l_file))))
+end
+function AbFileSystem__m_isDirectory_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	return jm_isDirectory_0(File__new_1(l_path))
+end
+function AbFileSystem__m_getFilesAsStringArrayForPath_1__pS(this: int64, p_currentDirPath: int64): int64
+	local l_currentDirPath: int64 = p_currentDirPath
+	local l_file: int64 = File__new_1(l_currentDirPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_exists_0(l_file)) then
+		return jm_list_0(l_file)
+	else
+		return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+	end
+	return 0
+end
+function AbFileSystem__m_readAsString_1__pS(this: int64, p_fileName: int64): int64
+	local l_fileName: int64 = p_fileName
+	local l_bytes: int64 = jr_newArray(1000000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_readAsString_2__hSA(this, l_fileName, l_bytes)
+end
+function AbFileSystem__m_readAsString_2__pSA(this: int64, p_fileName: int64, p_bytes: int64): int64
+	local l_fileName: int64 = p_fileName
+	local l_bytes: int64 = p_bytes
+	local l_closeable: int64 = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_idFile: int64 = FileInputStream__new_1(l_fileName)
+		if (jexc ~= 0) then
+			break
+		end
+		l_closeable = l_idFile
+		local l_size: int64 = jm_read_1__hA(l_idFile, l_bytes)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_size > 0) then
+			return jr_newString3(l_bytes, 0, l_size)
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = AbFileSystem__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("readAsString") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N70581: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(this, l_closeable)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N70581
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+end
+function AbFileSystem__m_close_1__pO(this: int64, p_closeable: int64): int64
+	local l_closeable: int64 = p_closeable
+	while true do
+		if (l_closeable ~= 0) then
+			local l_inputStream: int64 = (l_closeable)
+			jm_close_0(l_inputStream)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = AbFileSystem__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(AbFileSystem__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CLOSE(AbFileSystem__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbFileSystem__s_main_1__pA(p_args: int64): int64
+	AbFileSystem__clinit()
+	local l_args: int64 = p_args
+	local l_isDirectory: int64 = jm_isDirectory_1__hS(AbFileSystem__s_getInstance_0(), jr_str("c:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_println(jr_concat(jr_str("isDirectory: "), jr_strOfBool(l_isDirectory)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

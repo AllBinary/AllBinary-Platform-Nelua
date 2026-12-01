@@ -1,0 +1,452 @@
+-- jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions
+-- jclass GenericProfileActions extends Object implements DomNodeInterface DomDocumentMappingInterface
+-- jfield GenericProfileActions logUtil commonFileStrings name genericProfileActionsJPanel actionsDefaultListModelHelper hashMap
+global GenericProfileActions__sinit: int64 = 0
+global GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH: int64 = 0
+function GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH(): int64
+	GenericProfileActions__clinit()
+	return GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH
+end
+function GenericProfileActions__sset_DEFAULT_PROFILE_ACTIONS_PATH(v: int64): int64
+	GenericProfileActions__clinit()
+	GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = v
+	return v
+end
+function GenericProfileActions__clinit(): int64
+	if (GenericProfileActions__sinit ~= 0) then
+		return 0
+	end
+	GenericProfileActions__sinit = 1
+	Object__clinit()
+	GenericProfileActions__sv_DEFAULT_PROFILE_ACTIONS_PATH = jr_concat(GenericProfiles__sget_DEFAULT_PROFILES_PATH(), jr_str("actions/"))
+	return 0
+end
+function GenericProfileActions__initFields(this: int64): int64
+	GenericProfileActions__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActions__uset_commonFileStrings(this, CommonDataFileStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__init_2(this: int64, p_genericProfileActionsJPanel: int64, p_name: int64): int64
+	local l_genericProfileActionsJPanel: int64 = p_genericProfileActionsJPanel
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActions__initFields(this)
+	jm_setName_1__hS(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_1__hO(this, l_genericProfileActionsJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_load_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__new_2(p_genericProfileActionsJPanel: int64, p_name: int64): int64
+	GenericProfileActions__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActions local jv_t1: int64 = jsize_GenericProfileActions in jnew(jv_t0, jv_t1) end)
+	GenericProfileActions__init_2(this, p_genericProfileActionsJPanel, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActions__init_3(this: int64, p_genericProfileActionsJPanel: int64, p_abPath: int64, p_name: int64): int64
+	local l_genericProfileActionsJPanel: int64 = p_genericProfileActionsJPanel
+	local l_abPath: int64 = p_abPath
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActions__initFields(this)
+	jm_setName_1__hS(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_1__hO(this, l_genericProfileActionsJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_load_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__new_3(p_genericProfileActionsJPanel: int64, p_abPath: int64, p_name: int64): int64
+	GenericProfileActions__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActions local jv_t1: int64 = jsize_GenericProfileActions in jnew(jv_t0, jv_t1) end)
+	GenericProfileActions__init_3(this, p_genericProfileActionsJPanel, p_abPath, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActions__init_b_3(this: int64, p_genericProfileActionsJPanel: int64, p_fileInputStream: int64, p_name: int64): int64
+	local l_genericProfileActionsJPanel: int64 = p_genericProfileActionsJPanel
+	local l_fileInputStream: int64 = p_fileInputStream
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActions__initFields(this)
+	jm_setName_1__hS(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_1__hO(this, l_genericProfileActionsJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_fileInit_1__hO(this, l_fileInputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__new_b_3(p_genericProfileActionsJPanel: int64, p_fileInputStream: int64, p_name: int64): int64
+	GenericProfileActions__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActions local jv_t1: int64 = jsize_GenericProfileActions in jnew(jv_t0, jv_t1) end)
+	GenericProfileActions__init_b_3(this, p_genericProfileActionsJPanel, p_fileInputStream, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActions__m_init_1__pO(this: int64, p_genericProfileActionsJPanel: int64): int64
+	local l_genericProfileActionsJPanel: int64 = p_genericProfileActionsJPanel
+	jm_setGenericProfileActionsJPanel_1__hO(this, l_genericProfileActionsJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActions__uset_actionsDefaultListModelHelper(this, DefaultListModelHelper__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHashMap_1__hO(this, HashMap__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__m_save_0(this: int64): int64
+	local l_idFile: int64 = FileOutputStream__new_1((do local jv_t2: int64 = (do local jv_t0: int64 = GenericProfileActions__sget_DEFAULT_PROFILE_ACTIONS_PATH() local jv_t1: int64 = GenericProfileActions__u_getName_0(this) in jr_concat(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf__XML(GenericProfileActions__uget_commonFileStrings(this)) in jr_concat(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_idOutData: int64 = DataOutputStream__new_1(l_idFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_writeBytes_1__hS(l_idOutData, XmlDocumentHelper__s_toString_1__hO(jm_toXmlDoc_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__m_getFile_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	local l_fileName: int64 = (do local jv_t0: int64 = jr_concat(GenericProfileActions__uget_DEFAULT_PROFILE_ACTIONS_PATH(this), l_name) local jv_t1: int64 = jgetf__XML(GenericProfileActions__uget_commonFileStrings(this)) in jr_concat(jv_t0, jv_t1) end)
+	return File__new_1(l_fileName)
+end
+function GenericProfileActions__m_load_0(this: int64): int64
+	local l_file: int64 = jm_getFile_1__hS(this, GenericProfileActions__u_getName_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFile_0(l_file)) then
+		local l_idFile: int64 = FileInputStream__new_1(l_file)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_fileInit_1__hO(this, l_idFile)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t0: int64 = GenericProfileActions__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("No Profile: "), jr_strOf(jm_getAbsolutePath_0(l_file))) local jv_t2: int64 = this local jv_t3: int64 = jr_str("Contructor") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GenericProfileActions__m_fileInit_1__pO(this: int64, p_fileInputStream: int64): int64
+	local l_fileInputStream: int64 = p_fileInputStream
+	local l_bytes: int64 = jr_newArray(100000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_length: int64 = jm_read_1__hA(l_fileInputStream, l_bytes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_data: int64 = jr_newString1(l_bytes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_endIndex: int64 = String__m_lastIndexOfChar_1(l_data, 62)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_document: int64 = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji((l_endIndex + 1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nameNodeList: int64 = jm_getElementsByTagName_1__hS(l_document, GenericProfileActionsData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GenericProfileActions__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Number Of Profiles Specified: "), jr_strOf(jm_getLength_0(l_nameNodeList))) local jv_t2: int64 = this local jv_t3: int64 = jr_str("Contructor") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N74138: boolean = true
+		while true do
+			if (not jfirst_N74138) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74138 = false
+			if (not (l_index < jm_getLength_0(l_nameNodeList))) then
+				break
+			end
+			local l_node: int64 = jm_item_1__hI(l_nameNodeList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_nodeList: int64 = jm_getChildNodes_0(l_node)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_nodeList ~= 0) then
+				jm_initActions_1__hO(this, l_nodeList)
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME(), jr_str(" Name Node Node Children"))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = GenericProfileActions__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_concat(jr_str("Loaded: "), jr_strOfLong(jm_size_0(jm_getHashMap_0(this)))), jr_str(" Configuration Profile Action(s)")) local jv_t6: int64 = this local jv_t7: int64 = jr_str("Contructor") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__m_initActions_1__pO(this: int64, p_nodeList: int64): int64
+	local l_nodeList: int64 = p_nodeList
+	do
+		local l_index: int64 = 0
+		local jfirst_N74570: boolean = true
+		while true do
+			if (not jfirst_N74570) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74570 = false
+			if (not (l_index < jm_getLength_0(l_nodeList))) then
+				break
+			end
+			local l_actionNode: int64 = jm_item_1__hI(l_nodeList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_actionNode ~= 0) then
+				local l_genericConfigurationProfileAction: int64 = GenericProfileAction__new_2(jm_getGenericProfileActionJPanel_0(jm_getGenericProfileActionsJPanel_0(this)), l_actionNode)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t0: int64 = jm_getHashMap_0(this) local jv_t1: int64 = jm_getName_0(l_genericConfigurationProfileAction) local jv_t2: int64 = l_genericConfigurationProfileAction jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t3: int64 = jm_getDefaultListModelHelper_0(this) local jv_t4: int64 = jm_getName_0(l_genericConfigurationProfileAction) jm_add_1__hS(jv_t3, jv_t4) end
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_concat(GenericProfileActionData__sget_NAME(), jr_str(" Node Null"))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__m_getDefaultListModelHelper_0(this: int64): int64
+	return GenericProfileActions__uget_actionsDefaultListModelHelper(this)
+end
+function GenericProfileActions__m_getAction_1__pS(this: int64, p_string: int64): int64
+	local l_string: int64 = p_string
+	return jm_get_1__hS(jm_getHashMap_0(this), l_string)
+end
+function GenericProfileActions__m_add_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	local l_genericProfileAction: int64 = GenericProfileAction__new_1(l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_getHashMap_0(this) local jv_t1: int64 = jm_getName_0(l_genericProfileAction) local jv_t2: int64 = l_genericProfileAction jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = jm_getDefaultListModelHelper_0(this) local jv_t4: int64 = jm_getName_0(l_genericProfileAction) jm_add_1__hS(jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_save_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__m_remove_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	jm_remove_1__hS(jm_getHashMap_0(this), l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_remove_1__hS(jm_getDefaultListModelHelper_0(this), l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initDefaultModelList_0(jm_getDefaultListModelHelper_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_save_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActions__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GenericProfileActions__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("toHashMap()") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function GenericProfileActions__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = jm_createElement_1__hS(l_document, GenericProfileActionsData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_set: int64 = jm_keySet_0(jm_getHashMap_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_actionNameArray: int64 = jm_toArray_0(l_set)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_actionNameArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N75904: boolean = true
+		while true do
+			if (not jfirst_N75904) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75904 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_nextActionName: int64 = jr_aget(l_actionNameArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_nextGenericProfileAction: int64 = jm_getAction_1__hS(this, l_nextActionName)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(l_nextGenericProfileAction, l_document))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+function GenericProfileActions__m_toXmlDoc_0(this: int64): int64
+	local l_document: int64 = DomDocumentHelper__s_create_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_node: int64 = jm_toXmlNode_1__hO(this, l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_document, l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_document
+end
+function GenericProfileActions__m_getGenericProfileActionsJPanel_0(this: int64): int64
+	return GenericProfileActions__uget_genericProfileActionsJPanel(this)
+end
+function GenericProfileActions__m_setGenericProfileActionsJPanel_1__pO(this: int64, p_genericProfileActionsJPanel: int64): int64
+	local l_genericProfileActionsJPanel: int64 = p_genericProfileActionsJPanel
+	GenericProfileActions__uset_genericProfileActionsJPanel(this, l_genericProfileActionsJPanel)
+	return 0
+end
+function GenericProfileActions__m_getHashMap_0(this: int64): int64
+	return GenericProfileActions__uget_hashMap(this)
+end
+function GenericProfileActions__m_setHashMap_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	GenericProfileActions__uset_hashMap(this, l_hashMap)
+	return 0
+end
+function GenericProfileActions__m_getName_0(this: int64): int64
+	return GenericProfileActions__uget_name(this)
+end
+function GenericProfileActions__m_setName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	GenericProfileActions__uset_name(this, l_name)
+	return 0
+end
+

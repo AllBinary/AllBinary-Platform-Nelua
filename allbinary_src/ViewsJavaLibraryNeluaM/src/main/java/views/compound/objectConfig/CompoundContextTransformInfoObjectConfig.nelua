@@ -1,0 +1,260 @@
+-- jpackage views.compound.objectConfig
+-- jclass CompoundContextTransformInfoObjectConfig extends GenericStoreTransformInfoObjectConfig
+-- jfield CompoundContextTransformInfoObjectConfig logUtil
+global CompoundContextTransformInfoObjectConfig__sinit: int64 = 0
+function CompoundContextTransformInfoObjectConfig__clinit(): int64
+	if (CompoundContextTransformInfoObjectConfig__sinit ~= 0) then
+		return 0
+	end
+	CompoundContextTransformInfoObjectConfig__sinit = 1
+	GenericStoreTransformInfoObjectConfig__clinit()
+	return 0
+end
+function CompoundContextTransformInfoObjectConfig__initFields(this: int64): int64
+	CompoundContextTransformInfoObjectConfig__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompoundContextTransformInfoObjectConfig__init_2(this: int64, p_abeClientInformation: int64, p_transformInfoInterface: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	GenericStoreTransformInfoObjectConfig__init_2(this, l_abeClientInformation, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompoundContextTransformInfoObjectConfig__initFields(this)
+	return 0
+end
+function CompoundContextTransformInfoObjectConfig__new_2(p_abeClientInformation: int64, p_transformInfoInterface: int64): int64
+	CompoundContextTransformInfoObjectConfig__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CompoundContextTransformInfoObjectConfig local jv_t1: int64 = jsize_CompoundContextTransformInfoObjectConfig in jnew(jv_t0, jv_t1) end)
+	CompoundContextTransformInfoObjectConfig__init_2(this, p_abeClientInformation, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CompoundContextTransformInfoObjectConfig__init_3(this: int64, p_abeClientInformation: int64, p_transformInfoInterface: int64, p_document: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_document: int64 = p_document
+	GenericStoreTransformInfoObjectConfig__init_3(this, l_abeClientInformation, l_transformInfoInterface, l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompoundContextTransformInfoObjectConfig__initFields(this)
+	jm_setDocument_1__hU(this, jm_generate_1__hU(this, jm_toXmlDoc_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompoundContextTransformInfoObjectConfig__new_3(p_abeClientInformation: int64, p_transformInfoInterface: int64, p_document: int64): int64
+	CompoundContextTransformInfoObjectConfig__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CompoundContextTransformInfoObjectConfig local jv_t1: int64 = jsize_CompoundContextTransformInfoObjectConfig in jnew(jv_t0, jv_t1) end)
+	CompoundContextTransformInfoObjectConfig__init_3(this, p_abeClientInformation, p_transformInfoInterface, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CompoundContextTransformInfoObjectConfig__init_4(this: int64, p_abeClientInformation: int64, p_transformInfoInterface: int64, p_name: int64, p_type: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_name: int64 = p_name
+	local l_type: int64 = p_type
+	GenericStoreTransformInfoObjectConfig__init_4(this, l_abeClientInformation, l_transformInfoInterface, l_name, l_type)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompoundContextTransformInfoObjectConfig__initFields(this)
+	jm_setDocument_1__hU(this, jm_generate_1__hU(this, jm_toXmlDoc_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompoundContextTransformInfoObjectConfig__new_4(p_abeClientInformation: int64, p_transformInfoInterface: int64, p_name: int64, p_type: int64): int64
+	CompoundContextTransformInfoObjectConfig__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CompoundContextTransformInfoObjectConfig local jv_t1: int64 = jsize_CompoundContextTransformInfoObjectConfig in jnew(jv_t0, jv_t1) end)
+	CompoundContextTransformInfoObjectConfig__init_4(this, p_abeClientInformation, p_transformInfoInterface, p_name, p_type)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CompoundContextTransformInfoObjectConfig__m_get_0(this: int64): int64
+	local l_storeName: int64 = jm_getStoreName_0(jm_getTransformInfoInterface_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_httpTransformInfoInterface: int64 = jm_getTransformInfoInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_templateNameOverride: int64 = (do local jv_t2: int64 = StringUtil__s_getInstance_0() local jv_t3: int64 = (do local jv_t0: int64 = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface) local jv_t1: int64 = jgetf_PARTIAL(TransformInfoData__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end) in jm_getNonNull_1__hO(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_storeName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_templateNameOverride)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, RootTransformInfoData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rootComponentInterface: int64 = (do local jv_t4: int64 = TransformFactory__s_getInstance_0() local jv_t5: int64 = CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this) local jv_t6: int64 = jm_toString_0(l_stringBuffer) local jv_t7: int64 = jm_getTransformInfoInterface_0(this) in jm_getInstance_3__hUSU(jv_t4, jv_t5, jv_t6, jv_t7) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_viewVector: int64 = jm_getTransformDomNodes_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+		do local jv_t10: int64 = CompoundContextTransformInfoObjectConfig__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("Root View Called with: "), jr_strOfLong(jm_size_0(l_viewVector))) local jv_t12: int64 = this local jv_t13: int64 = jr_str("get(transformInfoInterface)") jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_rootView: int64 = jm_view_0(l_rootComponentInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_startXMLHeader: int64 = jr_str("<xsl:text disable-output-escaping=\"yes\" ><![CDATA[")
+	local l_endXMLHeader: int64 = jr_str("]]></xsl:text>")
+	local l_size: int64 = jm_size_0(l_viewVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N73973: boolean = true
+		while true do
+			if (not jfirst_N73973) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73973 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_objectConfigTransformInfoDomNode: int64 = jm_get_1__hI(l_viewVector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_templateKey: int64 = jm_getReplaceKey_0(l_objectConfigTransformInfoDomNode)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_componentInterface: int64 = (do local jv_t14: int64 = TransformFactory__s_getInstance_0() local jv_t15: int64 = CompoundContextTransformInfoObjectConfig__uget_abeClientInformation(this) local jv_t16: int64 = jm_getName_0(jm_getTransformInfoInterface_0(l_objectConfigTransformInfoDomNode)) local jv_t17: int64 = jm_getTransformInfoInterface_0(this) in jm_getInstance_3__hUSU(jv_t14, jv_t15, jv_t16, jv_t17) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_replacementViewString: int64 = jm_view_0(l_componentInterface)
+			if (jexc ~= 0) then
+				break
+			end
+			l_replacementViewString = DocumentToNode__s_convertDocumentToNodeString_1__hS(l_replacementViewString)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_startXMLHeader)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_replacementViewString)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_endXMLHeader)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_templateValue: int64 = jm_toString_0(l_stringBuffer)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Replacing: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_templateKey)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" with "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_templateValue)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t20: int64 = CompoundContextTransformInfoObjectConfig__uget_logUtil(this) local jv_t21: int64 = jm_toString_0(l_stringBuffer) local jv_t22: int64 = this local jv_t23: int64 = jr_str("get()") jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_replace: int64 = Replace__new_2(l_templateKey, l_templateValue)
+			if (jexc ~= 0) then
+				break
+			end
+			l_rootView = jm_all_1__hS(l_replace, l_rootView)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t24: int64 = LogConfigTypes__sget_LOGGING() local jv_t25: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t24, jv_t25) end)) then
+		do local jv_t26: int64 = CompoundContextTransformInfoObjectConfig__uget_logUtil(this) local jv_t27: int64 = jr_concat(jr_str("End: Result of a compound view: "), l_rootView) local jv_t28: int64 = this local jv_t29: int64 = jr_str("get()") jm_putF_3__hSOS(jv_t26, jv_t27, jv_t28, jv_t29) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_rootView
+end
+function CompoundContextTransformInfoObjectConfig__m_createInputStream_0(this: int64): int64
+	local l_completeTemplateViewBytes: int64 = jm_getBytes_0(jm_get_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bais: int64 = ByteArrayInputStream__new_1(l_completeTemplateViewBytes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = CompoundContextTransformInfoObjectConfig__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Template: "), jm_toString_0(jr_newString1(l_completeTemplateViewBytes))) local jv_t4: int64 = this local jv_t5: int64 = jr_str("createInputStream()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_bais
+end
+

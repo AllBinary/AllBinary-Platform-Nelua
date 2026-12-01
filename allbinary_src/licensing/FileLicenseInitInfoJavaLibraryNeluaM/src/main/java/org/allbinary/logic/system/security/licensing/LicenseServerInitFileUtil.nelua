@@ -1,0 +1,160 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass LicenseServerInitFileUtil extends Object
+-- jfield LicenseServerInitFileUtil logUtil commonStrings NULL_OUTPUT_STREAM
+global LicenseServerInitFileUtil__sinit: int64 = 0
+function LicenseServerInitFileUtil__clinit(): int64
+	if (LicenseServerInitFileUtil__sinit ~= 0) then
+		return 0
+	end
+	LicenseServerInitFileUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LicenseServerInitFileUtil__initFields(this: int64): int64
+	LicenseServerInitFileUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseServerInitFileUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseServerInitFileUtil__uset_NULL_OUTPUT_STREAM(this, SimpleFileUtil__s_nullOutputStream_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseServerInitFileUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LicenseServerInitFileUtil__initFields(this)
+end
+function LicenseServerInitFileUtil__new_0(): int64
+	LicenseServerInitFileUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LicenseServerInitFileUtil local jv_t1: int64 = jsize_LicenseServerInitFileUtil in jnew(jv_t0, jv_t1) end)
+	LicenseServerInitFileUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LicenseServerInitFileUtil__m_init_0(this: int64): int64
+	while true do
+		local l_filePath: int64 = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = LicenseInitInfoUtil__s_getInstance_0() local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_setFilePath_1__hS(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isFile_1__hS(FileFactory__s_getInstance_0(), l_filePath)) then
+			do local jv_t2: int64 = LicenseServerInitFileUtil__uget_logUtil(this) local jv_t3: int64 = jr_str("Using Existing License File") local jv_t4: int64 = this local jv_t5: int64 = jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_write_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = LicenseServerInitFileUtil__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseServerInitFileUtil__m_write_0(this: int64): int64
+	local l_fileOutputStream: int64 = LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM(this)
+	while true do
+		local l_resourceUtil: int64 = ResourceUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_filePath: int64 = jgetf_INITFILENAME(LicenseInitInfoUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_inputStream: int64 = jm_getResourceAsStream_1__hS(l_resourceUtil, l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = LicenseServerInitFileUtil__uget_logUtil(this) local jv_t1: int64 = jr_str("Writing Default License File") local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileStreamFactory: int64 = FileStreamFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		l_fileOutputStream = jm_getFileOutputStreamInstance_2__hSS(l_fileStreamFactory, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_b: int64 = 0
+		local l_index: int64 = 0
+		while jt(1) do
+			l_b = jm_read_0(l_inputStream)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_b == (-1)) then
+				break
+			end
+			jm_write_1__hI(l_fileOutputStream, l_b)
+			if (jexc ~= 0) then
+				break
+			end
+			l_index = ji((l_index + 1))
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = LicenseServerInitFileUtil__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Wrote Bytes: "), jr_strOfLong(l_index)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_flush_0(l_fileOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = LicenseServerInitFileUtil__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(LicenseServerInitFileUtil__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_INIT(LicenseServerInitFileUtil__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N71670: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N71670
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

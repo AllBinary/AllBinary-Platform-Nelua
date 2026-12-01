@@ -1,0 +1,143 @@
+-- jpackage org.allbinary.game.input.event
+-- jclass GameKeyEventHandler extends Object
+-- jfield GameKeyEventHandler logUtil commonStrings pressGameKeyEventHandler upGameKeyEventHandler downGameKeyEventHandler
+global GameKeyEventHandler__sinit: int64 = 0
+global GameKeyEventHandler__sv_instance: int64 = 0
+function GameKeyEventHandler__sget_instance(): int64
+	GameKeyEventHandler__clinit()
+	return GameKeyEventHandler__sv_instance
+end
+function GameKeyEventHandler__sset_instance(v: int64): int64
+	GameKeyEventHandler__clinit()
+	GameKeyEventHandler__sv_instance = v
+	return v
+end
+function GameKeyEventHandler__clinit(): int64
+	if (GameKeyEventHandler__sinit ~= 0) then
+		return 0
+	end
+	GameKeyEventHandler__sinit = 1
+	Object__clinit()
+	GameKeyEventHandler__sv_instance = GameKeyEventHandler__new_0()
+	return 0
+end
+function GameKeyEventHandler__initFields(this: int64): int64
+	GameKeyEventHandler__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyEventHandler__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyEventHandler__uset_pressGameKeyEventHandler(this, PressGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyEventHandler__uset_upGameKeyEventHandler(this, UpGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyEventHandler__uset_downGameKeyEventHandler(this, DownGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyEventHandler__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameKeyEventHandler__initFields(this)
+end
+function GameKeyEventHandler__new_0(): int64
+	GameKeyEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameKeyEventHandler local jv_t1: int64 = jsize_GameKeyEventHandler in jnew(jv_t0, jv_t1) end)
+	GameKeyEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameKeyEventHandler__s_getInstance_0(): int64
+	GameKeyEventHandler__clinit()
+	return GameKeyEventHandler__sget_instance()
+end
+function GameKeyEventHandler__m_removeAllListeners_0(this: int64): int64
+	jm_removeAllListeners_0(GameKeyEventHandler__uget_pressGameKeyEventHandler(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllListeners_0(GameKeyEventHandler__uget_upGameKeyEventHandler(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllListeners_0(GameKeyEventHandler__uget_downGameKeyEventHandler(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyEventHandler__m_addListenerForPlayer_2__pOI(this: int64, p_eventListenerInterface: int64, p_playerInputId: int64): int64
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_playerInputId: int64 = p_playerInputId
+	do local jv_t0: int64 = GameKeyEventHandler__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_eventListenerInterface) local jv_t2: int64 = this local jv_t3: int64 = jgetf_ADD_LISTENER(GameKeyEventHandler__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_pressGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerSingleThreaded_1__hO(jm_getInstanceForPlayer_1__hI(GameKeyEventHandler__uget_upGameKeyEventHandler(this), l_playerInputId), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerSingleThreaded_1__hO(jm_getInstanceForPlayer_1__hI(GameKeyEventHandler__uget_downGameKeyEventHandler(this), l_playerInputId), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyEventHandler__m_addListener_1__pO(this: int64, p_eventListenerInterface: int64): int64
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	do local jv_t0: int64 = GameKeyEventHandler__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_eventListenerInterface) local jv_t2: int64 = this local jv_t3: int64 = jgetf_ADD_LISTENER(GameKeyEventHandler__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_pressGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_upGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_downGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyEventHandler__m_removeListener_1__pO(this: int64, p_eventListenerInterface: int64): int64
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	do local jv_t0: int64 = GameKeyEventHandler__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_eventListenerInterface) local jv_t2: int64 = this local jv_t3: int64 = jgetf_REMOVE_LISTENER(GameKeyEventHandler__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_pressGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_upGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeListenerSingleThreaded_1__hO(GameKeyEventHandler__uget_downGameKeyEventHandler(this), l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,105 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageCompleteUtil extends Object
+-- jfield ImageCompleteUtil ISREADY COMPLETE
+global ImageCompleteUtil__sinit: int64 = 0
+global ImageCompleteUtil__sv_instance: int64 = 0
+function ImageCompleteUtil__sget_instance(): int64
+	ImageCompleteUtil__clinit()
+	return ImageCompleteUtil__sv_instance
+end
+function ImageCompleteUtil__sset_instance(v: int64): int64
+	ImageCompleteUtil__clinit()
+	ImageCompleteUtil__sv_instance = v
+	return v
+end
+function ImageCompleteUtil__clinit(): int64
+	if (ImageCompleteUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageCompleteUtil__sinit = 1
+	Object__clinit()
+	ImageCompleteUtil__sv_instance = ImageCompleteUtil__new_0()
+	return 0
+end
+function ImageCompleteUtil__initFields(this: int64): int64
+	ImageCompleteUtil__uset_ISREADY(this, jr_str("isReady"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCompleteUtil__uset_COMPLETE(this, jr_str("Image loading complete for: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCompleteUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ImageCompleteUtil__initFields(this)
+end
+function ImageCompleteUtil__new_0(): int64
+	ImageCompleteUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageCompleteUtil local jv_t1: int64 = jsize_ImageCompleteUtil in jnew(jv_t0, jv_t1) end)
+	ImageCompleteUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageCompleteUtil__s_getInstance_0(): int64
+	ImageCompleteUtil__clinit()
+	return ImageCompleteUtil__sget_instance()
+end
+function ImageCompleteUtil__m_waitForImage_2__pOS(this: int64, p_image: int64, p_name: int64): int64
+	local l_image: int64 = p_image
+	local l_name: int64 = p_name
+	return 0
+end
+function ImageCompleteUtil__m_isReady_3__pOSO(this: int64, p_image: int64, p_name: int64, p_timeDelayHelper: int64): int64
+	local l_image: int64 = p_image
+	local l_name: int64 = p_name
+	local l_timeDelayHelper: int64 = p_timeDelayHelper
+	local l_playnImage: int64 = l_image
+	local l_playnCoreImage: int64 = jm_getImage_0(l_playnImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jnot(jm_isReady_0(l_playnCoreImage))) or ((do local jv_t0: int64 = jm_width_0(l_playnCoreImage) local jv_t1: int64 = jm_height_0(l_playnCoreImage) in jladd(jv_t0, jv_t1) end) <= 0)) then
+		jm_handleTimeout_1__hS(this, l_name)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if jt(jnot(jm_isReady_0(l_image))) then
+		jm_init_1__hU(l_image, jm_getImage_0(l_image))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot(jm_isReady_0(l_image))) then
+			do local jv_t2: int64 = jr_concat(jr_str("Waiting for Not Ready Image: "), jm_getName_0(l_image)) local jv_t3: int64 = this local jv_t4: int64 = ImageCompleteUtil__uget_ISREADY(this) PreLogUtil__s_put_3__hSOS(jv_t2, jv_t3, jv_t4) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = (do local jv_t5: int64 = ImageCompleteUtil__uget_COMPLETE(this) local jv_t6: int64 = jm_getName_0(l_image) in jr_concat(jv_t5, jv_t6) end) local jv_t8: int64 = this local jv_t9: int64 = jgetf_SUCCESS(l_commonStrings) PreLogUtil__s_put_3__hSOS(jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function ImageCompleteUtil__m_handleTimeout_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	return 0
+end
+function ImageCompleteUtil__m_waitForAll_0(this: int64): int64
+	return 0
+end
+

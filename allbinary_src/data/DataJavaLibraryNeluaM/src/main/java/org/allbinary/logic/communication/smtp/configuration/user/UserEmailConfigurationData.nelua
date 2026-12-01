@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.logic.communication.smtp.configuration.user
+-- jclass UserEmailConfigurationData extends Object
+global UserEmailConfigurationData__sinit: int64 = 0
+global UserEmailConfigurationData__sv_NAME: int64 = 0
+function UserEmailConfigurationData__sget_NAME(): int64
+	UserEmailConfigurationData__clinit()
+	return UserEmailConfigurationData__sv_NAME
+end
+function UserEmailConfigurationData__sset_NAME(v: int64): int64
+	UserEmailConfigurationData__clinit()
+	UserEmailConfigurationData__sv_NAME = v
+	return v
+end
+function UserEmailConfigurationData__clinit(): int64
+	if (UserEmailConfigurationData__sinit ~= 0) then
+		return 0
+	end
+	UserEmailConfigurationData__sinit = 1
+	Object__clinit()
+	UserEmailConfigurationData__sv_NAME = jr_str("USER_EMAIL_CONFIGURATION_NAME")
+	return 0
+end
+function UserEmailConfigurationData__initFields(this: int64): int64
+	return 0
+end
+function UserEmailConfigurationData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserEmailConfigurationData__initFields(this)
+	return 0
+end
+function UserEmailConfigurationData__new_0(): int64
+	UserEmailConfigurationData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserEmailConfigurationData local jv_t1: int64 = jsize_UserEmailConfigurationData in jnew(jv_t0, jv_t1) end)
+	UserEmailConfigurationData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

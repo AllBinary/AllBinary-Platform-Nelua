@@ -1,0 +1,149 @@
+-- jpackage org.allbinary.game.input
+-- jclass GameKeyFactory extends Object
+-- jfield GameKeyFactory NONE UP DOWN LEFT RIGHT KEY_POUND KEY_STAR KEY_NUM0 KEY_NUM1 KEY_NUM2 KEY_NUM3 KEY_NUM4 KEY_NUM5 KEY_NUM6 KEY_NUM7 KEY_NUM8 KEY_NUM9 GAME_A GAME_B GAME_C GAME_D FIRE LEVEL_DOWN LEVEL_UP
+global GameKeyFactory__sinit: int64 = 0
+global GameKeyFactory__sv_instance: int64 = 0
+function GameKeyFactory__sget_instance(): int64
+	GameKeyFactory__clinit()
+	return GameKeyFactory__sv_instance
+end
+function GameKeyFactory__sset_instance(v: int64): int64
+	GameKeyFactory__clinit()
+	GameKeyFactory__sv_instance = v
+	return v
+end
+function GameKeyFactory__clinit(): int64
+	if (GameKeyFactory__sinit ~= 0) then
+		return 0
+	end
+	GameKeyFactory__sinit = 1
+	Object__clinit()
+	GameKeyFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function GameKeyFactory__initFields(this: int64): int64
+	GameKeyFactory__uset_NONE(this, GameKey__new_2(ji((jgetf_MAX(InputFactory__s_getInstance_0()) - 1)), jr_str("None")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_UP(this, (do local jv_t0: int64 = Canvas__sget_UP() local jv_t1: int64 = jgetf_UP(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_DOWN(this, (do local jv_t2: int64 = Canvas__sget_DOWN() local jv_t3: int64 = jgetf_DOWN(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_LEFT(this, (do local jv_t4: int64 = Canvas__sget_LEFT() local jv_t5: int64 = jgetf_LEFT(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_RIGHT(this, (do local jv_t6: int64 = Canvas__sget_RIGHT() local jv_t7: int64 = jgetf_RIGHT(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_POUND(this, GameKey__new_2(Canvas__sget_KEY_POUND(), jr_str("POUND")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_STAR(this, GameKey__new_2(Canvas__sget_KEY_STAR(), jr_str("STAR")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM0(this, (do local jv_t8: int64 = Canvas__sget_KEY_NUM0() local jv_t9: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM1(this, (do local jv_t10: int64 = Canvas__sget_KEY_NUM1() local jv_t11: int64 = jgetf_ONE(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t10, jv_t11) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM2(this, (do local jv_t12: int64 = Canvas__sget_KEY_NUM2() local jv_t13: int64 = jgetf_TWO(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t12, jv_t13) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM3(this, (do local jv_t14: int64 = Canvas__sget_KEY_NUM3() local jv_t15: int64 = jgetf_THREE(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM4(this, (do local jv_t16: int64 = Canvas__sget_KEY_NUM4() local jv_t17: int64 = jgetf_FOUR(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t16, jv_t17) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM5(this, (do local jv_t18: int64 = Canvas__sget_KEY_NUM5() local jv_t19: int64 = jgetf_FIVE(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t18, jv_t19) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM6(this, (do local jv_t20: int64 = Canvas__sget_KEY_NUM6() local jv_t21: int64 = jgetf_SIX(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t20, jv_t21) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM7(this, (do local jv_t22: int64 = Canvas__sget_KEY_NUM7() local jv_t23: int64 = jgetf_SEVEN(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM8(this, (do local jv_t24: int64 = Canvas__sget_KEY_NUM8() local jv_t25: int64 = jgetf_EIGHT(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t24, jv_t25) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_KEY_NUM9(this, (do local jv_t26: int64 = Canvas__sget_KEY_NUM9() local jv_t27: int64 = jgetf_NINE(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t26, jv_t27) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_GAME_A(this, GameKey__new_2(Canvas__sget_GAME_A(), jr_str("Game A")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_GAME_B(this, GameKey__new_2(Canvas__sget_GAME_B(), jr_str("Game B")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_GAME_C(this, GameKey__new_2(Canvas__sget_GAME_C(), jr_str("Game C")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_GAME_D(this, GameKey__new_2(Canvas__sget_GAME_D(), jr_str("Game D")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_FIRE(this, (do local jv_t28: int64 = Canvas__sget_FIRE() local jv_t29: int64 = jgetf_FIRE(CommonPhoneStrings__s_getInstance_0()) in GameKey__new_2(jv_t28, jv_t29) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_LEVEL_DOWN(this, GameKey__new_2(ji((Canvas__sget_KEY_NUM9() + 1)), jr_str("Cheat Level Up")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyFactory__uset_LEVEL_UP(this, GameKey__new_2(ji((Canvas__sget_KEY_NUM9() + 2)), jr_str("Cheat Level Down")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameKeyFactory__initFields(this)
+end
+function GameKeyFactory__new_0(): int64
+	GameKeyFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameKeyFactory local jv_t1: int64 = jsize_GameKeyFactory in jnew(jv_t0, jv_t1) end)
+	GameKeyFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameKeyFactory__s_getInstance_0(): int64
+	GameKeyFactory__clinit()
+	if (do local jl_t0: int64 = GameKeyFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		GameKeyFactory__sset_instance(GameKeyFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GameKeyFactory__sget_instance()
+end
+

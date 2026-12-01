@@ -1,0 +1,1666 @@
+-- jpackage org.allbinary.business.context.modules.storefront
+-- jclass StoreFront extends Object implements StoreFrontInterface
+-- jfield StoreFront logUtil commonStrings directory stringUtil abPathUtil name basketName homeHostName homeHostNamePath hostName hostNamePath testHomeHostName testHomeHostNamePath testHostName testHostNamePath imagePath staticPath categoryPath inventoryControl contextConfigurationInterface subStores tagLocation packageLocation ftp ftpPath ftpUserName ftpPassword testFtp testFtpPath testFtpUserName testFtpPassword timeCreated lastModified MINCHAR MINSTORENAMELENGTH MAXCHAR EMPTY_STRING ONE_EMPTY_STRING_ARRAY
+global StoreFront__sinit: int64 = 0
+global StoreFront__sv_RESOURCES: int64 = 0
+function StoreFront__sget_RESOURCES(): int64
+	StoreFront__clinit()
+	return StoreFront__sv_RESOURCES
+end
+function StoreFront__sset_RESOURCES(v: int64): int64
+	StoreFront__clinit()
+	StoreFront__sv_RESOURCES = v
+	return v
+end
+function StoreFront__clinit(): int64
+	if (StoreFront__sinit ~= 0) then
+		return 0
+	end
+	StoreFront__sinit = 1
+	Object__clinit()
+	StoreFront__sv_RESOURCES = jr_concat(jr_str(" Resources"), jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	return 0
+end
+function StoreFront__initFields(this: int64): int64
+	StoreFront__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_directory(this, Directory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_abPathUtil(this, AbPathUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_name(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_basketName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_homeHostName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_homeHostNamePath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_hostName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_hostNamePath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHomeHostName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHomeHostNamePath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHostName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHostNamePath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_imagePath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_staticPath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_categoryPath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_inventoryControl(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_subStores(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_tagLocation(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_packageLocation(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftp(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftpPath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftpUserName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftpPassword(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtp(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtpPath(this, jgetf_NO_ABPATH(StoreFront__uget_abPathUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtpUserName(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtpPassword(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_timeCreated(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_lastModified(this, jgetf_EMPTY_STRING(StoreFront__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_MINCHAR(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_MINSTORENAMELENGTH(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_MAXCHAR(this, 255)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_EMPTY_STRING(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ONE_EMPTY_STRING_ARRAY(this, jgetf_ONE_EMPTY_STRING_ARRAY(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__initFields(this)
+	StoreFront__uset_contextConfigurationInterface(this, ContextConfiguration__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__new_0(): int64
+	StoreFront__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFront local jv_t1: int64 = jsize_StoreFront in jnew(jv_t0, jv_t1) end)
+	StoreFront__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFront__init_1(this: int64, p_request: int64): int64
+	local l_request: int64 = p_request
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__initFields(this)
+	jm_getFormData_1__hU(this, jm_toHashMap_0(RequestParams__new_1(l_request)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		jm_putF_3__hSOS(StoreFront__uget_logUtil(this), jr_str("TWB- needs update for adding and updating context configuration - currently defaults to admin context config"), this, jr_str("StoreFront"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setContextConfigurationInterface_1__hU(this, jm_getInstance_1__hS(ContextConfigurationInterfaceFactory__s_getInstance_0(), jr_str("Admin")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__new_1(p_request: int64): int64
+	StoreFront__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFront local jv_t1: int64 = jsize_StoreFront in jnew(jv_t0, jv_t1) end)
+	StoreFront__init_1(this, p_request)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFront__init_b_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__initFields(this)
+	jm_getFormData_1__hO(this, l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_domDocumentString: int64 = jm_get_1__hS(l_hashMap, jgetf_CONFIGURATION(StoreFrontData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_domDocumentString == 0) then
+		local l_document: int64 = DomDocumentHelper__s_create_1__hS(l_domDocumentString)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setContextConfigurationInterface_1__hU(this, jm_getInstance_1__hO(ContextConfigurationInterfaceFactory__s_getInstance_0(), l_document))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function StoreFront__new_b_1(p_hashMap: int64): int64
+	StoreFront__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFront local jv_t1: int64 = jsize_StoreFront in jnew(jv_t0, jv_t1) end)
+	StoreFront__init_b_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFront__m_isColumn_1__pS(this: int64, p_columnName: int64): int64
+	local l_columnName: int64 = p_columnName
+	if ((jm_compareTo_1__hS(l_columnName, jgetf_NAME(StoreFrontData__s_getInstance_0())) == 0) or (jm_compareTo_1__hS(l_columnName, UserData__sget_MAINEMAIL()) == 0)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_createPath_2__pSO(this: int64, p_key: int64, p_hashMap: int64): int64
+	local l_key: int64 = p_key
+	local l_hashMap: int64 = p_hashMap
+	return (do local jv_t0: int64 = jm_create_3__hSSO(this, StoreFront__uget_EMPTY_STRING(this), l_key, l_hashMap) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+end
+function StoreFront__m_createPath_3__pSSO(this: int64, p_append: int64, p_key: int64, p_hashMap: int64): int64
+	local l_append: int64 = p_append
+	local l_key: int64 = p_key
+	local l_hashMap: int64 = p_hashMap
+	return (do local jv_t0: int64 = jm_create_3__hSSO(this, l_append, l_key, l_hashMap) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+end
+function StoreFront__m_get_2__pSO(this: int64, p_key: int64, p_hashMap: int64): int64
+	local l_key: int64 = p_key
+	local l_hashMap: int64 = p_hashMap
+	return jm_create_3__hSSO(this, StoreFront__uget_EMPTY_STRING(this), l_key, l_hashMap)
+end
+function StoreFront__m_create_3__pSSO(this: int64, p_append: int64, p_key: int64, p_hashMap: int64): int64
+	local l_append: int64 = p_append
+	local l_key: int64 = p_key
+	local l_hashMap: int64 = p_hashMap
+	local l_path: int64 = jm_get_1__hS(l_hashMap, l_key)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_path)) then
+		return StoreFront__uget_EMPTY_STRING(this)
+	else
+		if jt(jm_isColumn_1__hS(this, l_path)) then
+			return jr_concat(jr_strOf(jm_get_1__hS(l_hashMap, l_path)), l_append)
+		else
+			return l_path
+		end
+	end
+	return 0
+end
+function StoreFront__m_getFormData_1__pO(this: int64, p_storeHashMap: int64): int64
+	local l_storeHashMap: int64 = p_storeHashMap
+	local l_storeFrontData: int64 = StoreFrontData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_name(this, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_basketName(this, jm_get_1__hS(l_storeHashMap, jgetf_NAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_homeHostName(this, jm_get_1__hS(l_storeHashMap, jgetf_HOMEHOSTNAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_homeHostNamePath(this, jm_createPath_2__hSO(this, jgetf_HOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_hostName(this, jm_get_1__hS(l_storeHashMap, jgetf_HOSTNAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_hostNamePath(this, jm_createPath_2__hSO(this, jgetf_HOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHomeHostName(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOMEHOSTNAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHomeHostNamePath(this, jm_createPath_2__hSO(this, jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHostName(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTHOSTNAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testHostNamePath(this, jm_createPath_2__hSO(this, jgetf_TESTHOSTNAMEPATH(l_storeFrontData), l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_imagePath(this, (do local jv_t0: int64 = this local jv_t1: int64 = StoreFront__sget_RESOURCES() local jv_t2: int64 = jgetf_IMAGEPATH(l_storeFrontData) local jv_t3: int64 = l_storeHashMap in jm_createPath_3__hSSO(jv_t0, jv_t1, jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_staticPath(this, (do local jv_t4: int64 = this local jv_t5: int64 = jr_concat(jr_str(" Products"), jgetf_SEPARATOR(AbPathData__s_getInstance_0())) local jv_t6: int64 = jgetf_STATICPATH(l_storeFrontData) local jv_t7: int64 = l_storeHashMap in jm_createPath_3__hSSO(jv_t4, jv_t5, jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_categoryPath(this, (do local jv_t8: int64 = this local jv_t9: int64 = StoreFront__sget_RESOURCES() local jv_t10: int64 = jgetf_CATEGORYPATH(l_storeFrontData) local jv_t11: int64 = l_storeHashMap in jm_createPath_3__hSSO(jv_t8, jv_t9, jv_t10, jv_t11) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_inventoryControl(this, jm_get_1__hS(l_storeHashMap, jgetf_INVENTORYCONTROL(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_subStores(this, jm_get_1__hS(l_storeHashMap, jgetf_SUBSTORES(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_tagLocation(this, jm_get_1__hS(l_storeHashMap, jgetf_TAGLOCATION(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_packageLocation(this, jm_get_1__hS(l_storeHashMap, jgetf_PACKAGELOCATION(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftp(this, jm_get_1__hS(l_storeHashMap, jgetf_FTP(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftpPath(this, jm_createPath_2__hSO(this, jgetf_FTPPATH(l_storeFrontData), l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftpUserName(this, jm_get_1__hS(l_storeHashMap, jgetf_FTPUSERNAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_ftpPassword(this, jm_get_1__hS(l_storeHashMap, jgetf_FTPPASSWORD(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtp(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTP(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtpPath(this, jm_createPath_2__hSO(this, jgetf_TESTFTPPATH(l_storeFrontData), l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtpUserName(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPUSERNAME(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_testFtpPassword(this, jm_get_1__hS(l_storeHashMap, jgetf_TESTFTPPASSWORD(l_storeFrontData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_timeCreated(this, jm_get_1__hS(l_storeHashMap, jgetf_TIMECREATED(EntryData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFront__uset_lastModified(this, jm_get_1__hS(l_storeHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_isNameValid_0(this: int64): int64
+	if jt(jnot((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = StoreFront__uget_name(this) local jv_t2: int64 = StoreFront__uget_MINSTORENAMELENGTH(this) local jv_t3: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+		return 0
+	else
+		local l_isEscapedCharactersContained: int64 = 0
+		local l_storeNameEscaped: int64 = StringEscapeUtils__s_escapeHtml3_1__hS(StoreFront__uget_name(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jm_compareTo_1__hS(StoreFront__uget_name(this), l_storeNameEscaped) ~= 0) then
+			l_isEscapedCharactersContained = 1
+		end
+		local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_isSpacesContained: int64 = 0
+		if jt(jm_containsSpaces_1__hS(l_stringValidationUtil, StoreFront__uget_name(this))) then
+			l_isSpacesContained = 1
+		end
+		if (jt(l_isSpacesContained) or jt(l_isEscapedCharactersContained)) then
+			local l_hashMap: int64 = SpecialCharacterUtil__s_getHashMap_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t5: int64 = l_hashMap local jv_t6: int64 = (do local ja_t4: [1]int64 = {jgetf_SPACE(CommonSeps__s_getInstance_0())} in jr_arrayOfN((@*[0]int64)(&ja_t4), 1) end) local jv_t7: int64 = StoreFront__uget_ONE_EMPTY_STRING_ARRAY(this) jm_put_2__hAA(jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			StoreFront__uset_name(this, (do local jv_t8: int64 = Replace__new_1(l_hashMap) local jv_t9: int64 = StoreFront__uget_name(this) in jm_all_1__hS(jv_t8, jv_t9) end))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 1
+end
+function StoreFront__m_isValid_0(this: int64): int64
+	local l_valid: int64 = 1
+	l_valid = jm_isNameValid_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot((do local jv_t0: int64 = l_stringValidationUtil local jv_t1: int64 = StoreFront__uget_basketName(this) local jv_t2: int64 = StoreFront__uget_MINCHAR(this) local jv_t3: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t4: int64 = l_stringValidationUtil local jv_t5: int64 = StoreFront__uget_homeHostName(this) local jv_t6: int64 = StoreFront__uget_MINCHAR(this) local jv_t7: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t4, jv_t5, jv_t6, jv_t7) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t8: int64 = l_stringValidationUtil local jv_t9: int64 = jm_toString_0(StoreFront__uget_homeHostNamePath(this)) local jv_t10: int64 = StoreFront__uget_MINCHAR(this) local jv_t11: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t8, jv_t9, jv_t10, jv_t11) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t12: int64 = l_stringValidationUtil local jv_t13: int64 = StoreFront__uget_hostName(this) local jv_t14: int64 = StoreFront__uget_MINCHAR(this) local jv_t15: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t12, jv_t13, jv_t14, jv_t15) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t16: int64 = l_stringValidationUtil local jv_t17: int64 = jm_toString_0(StoreFront__uget_hostNamePath(this)) local jv_t18: int64 = StoreFront__uget_MINCHAR(this) local jv_t19: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t16, jv_t17, jv_t18, jv_t19) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t20: int64 = l_stringValidationUtil local jv_t21: int64 = StoreFront__uget_testHomeHostName(this) local jv_t22: int64 = StoreFront__uget_MINCHAR(this) local jv_t23: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t20, jv_t21, jv_t22, jv_t23) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t24: int64 = l_stringValidationUtil local jv_t25: int64 = jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)) local jv_t26: int64 = StoreFront__uget_MINCHAR(this) local jv_t27: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t24, jv_t25, jv_t26, jv_t27) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t28: int64 = l_stringValidationUtil local jv_t29: int64 = StoreFront__uget_testHostName(this) local jv_t30: int64 = StoreFront__uget_MINCHAR(this) local jv_t31: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t28, jv_t29, jv_t30, jv_t31) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t32: int64 = l_stringValidationUtil local jv_t33: int64 = jm_toString_0(StoreFront__uget_testHostNamePath(this)) local jv_t34: int64 = StoreFront__uget_MINCHAR(this) local jv_t35: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t32, jv_t33, jv_t34, jv_t35) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t36: int64 = l_stringValidationUtil local jv_t37: int64 = jm_toString_0(StoreFront__uget_imagePath(this)) local jv_t38: int64 = StoreFront__uget_MINCHAR(this) local jv_t39: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t36, jv_t37, jv_t38, jv_t39) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t40: int64 = l_stringValidationUtil local jv_t41: int64 = jm_toString_0(StoreFront__uget_staticPath(this)) local jv_t42: int64 = StoreFront__uget_MINCHAR(this) local jv_t43: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t40, jv_t41, jv_t42, jv_t43) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t44: int64 = l_stringValidationUtil local jv_t45: int64 = jm_toString_0(StoreFront__uget_categoryPath(this)) local jv_t46: int64 = StoreFront__uget_MINCHAR(this) local jv_t47: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t44, jv_t45, jv_t46, jv_t47) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t48: int64 = l_stringValidationUtil local jv_t49: int64 = StoreFront__uget_inventoryControl(this) local jv_t50: int64 = StoreFront__uget_MINCHAR(this) local jv_t51: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t48, jv_t49, jv_t50, jv_t51) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t52: int64 = l_stringValidationUtil local jv_t53: int64 = StoreFront__uget_subStores(this) local jv_t54: int64 = StoreFront__uget_MINCHAR(this) local jv_t55: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t52, jv_t53, jv_t54, jv_t55) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t56: int64 = l_stringValidationUtil local jv_t57: int64 = StoreFront__uget_tagLocation(this) local jv_t58: int64 = StoreFront__uget_MINCHAR(this) local jv_t59: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t56, jv_t57, jv_t58, jv_t59) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t60: int64 = l_stringValidationUtil local jv_t61: int64 = StoreFront__uget_packageLocation(this) local jv_t62: int64 = StoreFront__uget_MINCHAR(this) local jv_t63: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t60, jv_t61, jv_t62, jv_t63) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t64: int64 = l_stringValidationUtil local jv_t65: int64 = StoreFront__uget_ftp(this) local jv_t66: int64 = StoreFront__uget_MINCHAR(this) local jv_t67: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t64, jv_t65, jv_t66, jv_t67) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t68: int64 = l_stringValidationUtil local jv_t69: int64 = jm_toString_0(StoreFront__uget_ftpPath(this)) local jv_t70: int64 = StoreFront__uget_MINCHAR(this) local jv_t71: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t68, jv_t69, jv_t70, jv_t71) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t72: int64 = l_stringValidationUtil local jv_t73: int64 = StoreFront__uget_ftpUserName(this) local jv_t74: int64 = StoreFront__uget_MINCHAR(this) local jv_t75: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t72, jv_t73, jv_t74, jv_t75) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t76: int64 = l_stringValidationUtil local jv_t77: int64 = StoreFront__uget_ftpPassword(this) local jv_t78: int64 = StoreFront__uget_MINCHAR(this) local jv_t79: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t76, jv_t77, jv_t78, jv_t79) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t80: int64 = l_stringValidationUtil local jv_t81: int64 = StoreFront__uget_testFtp(this) local jv_t82: int64 = StoreFront__uget_MINCHAR(this) local jv_t83: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t80, jv_t81, jv_t82, jv_t83) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t84: int64 = l_stringValidationUtil local jv_t85: int64 = jm_toString_0(StoreFront__uget_testFtpPath(this)) local jv_t86: int64 = StoreFront__uget_MINCHAR(this) local jv_t87: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t84, jv_t85, jv_t86, jv_t87) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t88: int64 = l_stringValidationUtil local jv_t89: int64 = StoreFront__uget_testFtpUserName(this) local jv_t90: int64 = StoreFront__uget_MINCHAR(this) local jv_t91: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t88, jv_t89, jv_t90, jv_t91) end))) then
+		l_valid = 0
+	end
+	if jt(jnot((do local jv_t92: int64 = l_stringValidationUtil local jv_t93: int64 = StoreFront__uget_testFtpPassword(this) local jv_t94: int64 = StoreFront__uget_MINCHAR(this) local jv_t95: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t92, jv_t93, jv_t94, jv_t95) end))) then
+		l_valid = 0
+	end
+	if (jm_booleanValue_0(l_valid) == 1) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_nameValidationInfo_0(this: int64): int64
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot((do local jv_t0: int64 = l_stringValidationUtil local jv_t1: int64 = StoreFront__uget_name(this) local jv_t2: int64 = StoreFront__uget_MINCHAR(this) local jv_t3: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Name is invalid. Must be < "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	return StoreFront__uget_EMPTY_STRING(this)
+end
+function StoreFront__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1(l_stringBuffer, jr_strOf(jm_nameValidationInfo_0(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot((do local jv_t0: int64 = l_stringValidationUtil local jv_t1: int64 = StoreFront__uget_basketName(this) local jv_t2: int64 = StoreFront__uget_MINCHAR(this) local jv_t3: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Basket name is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t4: int64 = l_stringValidationUtil local jv_t5: int64 = StoreFront__uget_homeHostName(this) local jv_t6: int64 = StoreFront__uget_MINCHAR(this) local jv_t7: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t4, jv_t5, jv_t6, jv_t7) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Home host name is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t8: int64 = l_stringValidationUtil local jv_t9: int64 = jm_toString_0(StoreFront__uget_homeHostNamePath(this)) local jv_t10: int64 = StoreFront__uget_MINCHAR(this) local jv_t11: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t8, jv_t9, jv_t10, jv_t11) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Home host name path is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t12: int64 = l_stringValidationUtil local jv_t13: int64 = StoreFront__uget_hostName(this) local jv_t14: int64 = StoreFront__uget_MINCHAR(this) local jv_t15: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t12, jv_t13, jv_t14, jv_t15) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Host name is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t16: int64 = l_stringValidationUtil local jv_t17: int64 = jm_toString_0(StoreFront__uget_hostNamePath(this)) local jv_t18: int64 = StoreFront__uget_MINCHAR(this) local jv_t19: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t16, jv_t17, jv_t18, jv_t19) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Host name path is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, StoreFront__uget_MAXCHAR(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters.<br>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t20: int64 = l_stringValidationUtil local jv_t21: int64 = StoreFront__uget_testHomeHostName(this) local jv_t22: int64 = StoreFront__uget_MINCHAR(this) local jv_t23: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t20, jv_t21, jv_t22, jv_t23) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test home host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t24: int64 = l_stringValidationUtil local jv_t25: int64 = jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)) local jv_t26: int64 = StoreFront__uget_MINCHAR(this) local jv_t27: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t24, jv_t25, jv_t26, jv_t27) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test home host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t28: int64 = l_stringValidationUtil local jv_t29: int64 = StoreFront__uget_testHostName(this) local jv_t30: int64 = StoreFront__uget_MINCHAR(this) local jv_t31: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t28, jv_t29, jv_t30, jv_t31) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test host name is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t32: int64 = l_stringValidationUtil local jv_t33: int64 = jm_toString_0(StoreFront__uget_testHostNamePath(this)) local jv_t34: int64 = StoreFront__uget_MINCHAR(this) local jv_t35: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t32, jv_t33, jv_t34, jv_t35) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test host name path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t36: int64 = l_stringValidationUtil local jv_t37: int64 = jm_toString_0(StoreFront__uget_imagePath(this)) local jv_t38: int64 = StoreFront__uget_MINCHAR(this) local jv_t39: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t36, jv_t37, jv_t38, jv_t39) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Image path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t40: int64 = l_stringValidationUtil local jv_t41: int64 = jm_toString_0(StoreFront__uget_staticPath(this)) local jv_t42: int64 = StoreFront__uget_MINCHAR(this) local jv_t43: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t40, jv_t41, jv_t42, jv_t43) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Static path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t44: int64 = l_stringValidationUtil local jv_t45: int64 = jm_toString_0(StoreFront__uget_categoryPath(this)) local jv_t46: int64 = StoreFront__uget_MINCHAR(this) local jv_t47: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t44, jv_t45, jv_t46, jv_t47) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Category path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t48: int64 = l_stringValidationUtil local jv_t49: int64 = StoreFront__uget_inventoryControl(this) local jv_t50: int64 = StoreFront__uget_MINCHAR(this) local jv_t51: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t48, jv_t49, jv_t50, jv_t51) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Inventory control is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t52: int64 = l_stringValidationUtil local jv_t53: int64 = StoreFront__uget_subStores(this) local jv_t54: int64 = StoreFront__uget_MINCHAR(this) local jv_t55: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t52, jv_t53, jv_t54, jv_t55) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Sub stores is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t56: int64 = l_stringValidationUtil local jv_t57: int64 = StoreFront__uget_tagLocation(this) local jv_t58: int64 = StoreFront__uget_MINCHAR(this) local jv_t59: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t56, jv_t57, jv_t58, jv_t59) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Tag location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t60: int64 = l_stringValidationUtil local jv_t61: int64 = StoreFront__uget_packageLocation(this) local jv_t62: int64 = StoreFront__uget_MINCHAR(this) local jv_t63: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidRequired_3__hSII(jv_t60, jv_t61, jv_t62, jv_t63) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Package location is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t64: int64 = l_stringValidationUtil local jv_t65: int64 = StoreFront__uget_ftp(this) local jv_t66: int64 = StoreFront__uget_MINCHAR(this) local jv_t67: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t64, jv_t65, jv_t66, jv_t67) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t68: int64 = l_stringValidationUtil local jv_t69: int64 = jm_toString_0(StoreFront__uget_ftpPath(this)) local jv_t70: int64 = StoreFront__uget_MINCHAR(this) local jv_t71: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t68, jv_t69, jv_t70, jv_t71) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t72: int64 = l_stringValidationUtil local jv_t73: int64 = StoreFront__uget_ftpUserName(this) local jv_t74: int64 = StoreFront__uget_MINCHAR(this) local jv_t75: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t72, jv_t73, jv_t74, jv_t75) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t76: int64 = l_stringValidationUtil local jv_t77: int64 = StoreFront__uget_ftpPassword(this) local jv_t78: int64 = StoreFront__uget_MINCHAR(this) local jv_t79: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t76, jv_t77, jv_t78, jv_t79) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t80: int64 = l_stringValidationUtil local jv_t81: int64 = StoreFront__uget_testFtp(this) local jv_t82: int64 = StoreFront__uget_MINCHAR(this) local jv_t83: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t80, jv_t81, jv_t82, jv_t83) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t84: int64 = l_stringValidationUtil local jv_t85: int64 = jm_toString_0(StoreFront__uget_testFtpPath(this)) local jv_t86: int64 = StoreFront__uget_MINCHAR(this) local jv_t87: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t84, jv_t85, jv_t86, jv_t87) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp Path is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t88: int64 = l_stringValidationUtil local jv_t89: int64 = StoreFront__uget_testFtpUserName(this) local jv_t90: int64 = StoreFront__uget_MINCHAR(this) local jv_t91: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t88, jv_t89, jv_t90, jv_t91) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp username is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t92: int64 = l_stringValidationUtil local jv_t93: int64 = StoreFront__uget_testFtpPassword(this) local jv_t94: int64 = StoreFront__uget_MINCHAR(this) local jv_t95: int64 = StoreFront__uget_MAXCHAR(this) in jm_isValidNotRequired_3__hSII(jv_t92, jv_t93, jv_t94, jv_t95) end))) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Test ftp password is invalid. Must be < "), jr_strOfLong(StoreFront__uget_MAXCHAR(this))), jr_str(" and > 0 characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t96: int64 = LogConfigTypes__sget_LOGGING() local jv_t97: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t96, jv_t97) end)) then
+			jm_put_4__hSOSU(StoreFront__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_getTestHtmlPath_0(this: int64): int64
+	return (do local jv_t0: int64 = URLGLOBALS__s_getTestHtmlPath_0() local jv_t1: int64 = jm_getCurrentHostNamePath_0(this) in jladd(jv_t0, jv_t1) end)
+end
+function StoreFront__m_getCurrentHostName_0(this: int64): int64
+	local l_location: int64 = StoreFront__uget_EMPTY_STRING(this)
+	if jt(URLGLOBALS__s_isTestingMode_0()) then
+		l_location = jm_getTestHostName_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_location = jm_getHostName_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_location
+end
+function StoreFront__m_getCurrentHostNamePath_0(this: int64): int64
+	local l_location: int64 = StoreFront__uget_EMPTY_STRING(this)
+	if jt(URLGLOBALS__s_isTestingMode_0()) then
+		l_location = jm_getTestHostNamePath_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_location = jm_getHostNamePath_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_location
+end
+function StoreFront__m_getCurrentHomeHostName_0(this: int64): int64
+	local l_location: int64 = StoreFront__uget_EMPTY_STRING(this)
+	if jt(URLGLOBALS__s_isTestingMode_0()) then
+		l_location = jm_getTestHomeHostName_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_location = jm_getHomeHostName_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_location
+end
+function StoreFront__m_getCurrentHomeHostNamePath_0(this: int64): int64
+	local l_location: int64 = StoreFront__uget_EMPTY_STRING(this)
+	if jt(URLGLOBALS__s_isTestingMode_0()) then
+		l_location = jm_getTestHomeHostNamePath_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_location = jm_getHomeHostNamePath_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_location
+end
+function StoreFront__m_getName_0(this: int64): int64
+	return StoreFront__uget_name(this)
+end
+function StoreFront__m_getBasketName_0(this: int64): int64
+	return StoreFront__uget_basketName(this)
+end
+function StoreFront__m_getHomeHostName_0(this: int64): int64
+	return StoreFront__uget_homeHostName(this)
+end
+function StoreFront__m_getHomeHostNamePath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_homeHostNamePath(this))
+end
+function StoreFront__m_getHostName_0(this: int64): int64
+	return StoreFront__uget_hostName(this)
+end
+function StoreFront__m_getHostNamePath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_hostNamePath(this))
+end
+function StoreFront__m_getTestHomeHostName_0(this: int64): int64
+	return StoreFront__uget_testHomeHostName(this)
+end
+function StoreFront__m_getTestHomeHostNamePath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_testHomeHostNamePath(this))
+end
+function StoreFront__m_getTestHostName_0(this: int64): int64
+	return StoreFront__uget_testHostName(this)
+end
+function StoreFront__m_getTestHostNamePath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_testHostNamePath(this))
+end
+function StoreFront__m_getStaticPath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_staticPath(this))
+end
+function StoreFront__m_getCategoryPath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_categoryPath(this))
+end
+function StoreFront__m_getInventoryControl_0(this: int64): int64
+	return StoreFront__uget_inventoryControl(this)
+end
+function StoreFront__m_getSubStores_0(this: int64): int64
+	while true do
+		local l_tokenizer: int64 = Tokenizer__new_1(jgetf_SEMICOLON(CommonSeps__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_subStoreVector: int64 = (do local jv_t0: int64 = l_tokenizer local jv_t1: int64 = StoreFront__uget_subStores(this) local jv_t2: int64 = BasicArrayListD__new_0() in jm_getTokensFromString_2__hSO(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_subStoreVector
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_getTagLocation_0(this: int64): int64
+	return StoreFront__uget_tagLocation(this)
+end
+function StoreFront__m_getPackageLocation_0(this: int64): int64
+	return StoreFront__uget_packageLocation(this)
+end
+function StoreFront__m_getFtp_0(this: int64): int64
+	return StoreFront__uget_ftp(this)
+end
+function StoreFront__m_getFtpUserName_0(this: int64): int64
+	return StoreFront__uget_ftpUserName(this)
+end
+function StoreFront__m_getFtpPassword_0(this: int64): int64
+	return StoreFront__uget_ftpPassword(this)
+end
+function StoreFront__m_getTestFtp_0(this: int64): int64
+	return StoreFront__uget_testFtp(this)
+end
+function StoreFront__m_getTestFtpUserName_0(this: int64): int64
+	return StoreFront__uget_testFtpUserName(this)
+end
+function StoreFront__m_getTestFtpPassword_0(this: int64): int64
+	return StoreFront__uget_testFtpPassword(this)
+end
+function StoreFront__m_getFtpPath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_ftpPath(this))
+end
+function StoreFront__m_getTestFtpPath_0(this: int64): int64
+	return jm_toString_0(StoreFront__uget_testFtpPath(this))
+end
+function StoreFront__m_getTimeCreated_0(this: int64): int64
+	return StoreFront__uget_timeCreated(this)
+end
+function StoreFront__m_getLastModified_0(this: int64): int64
+	return StoreFront__uget_lastModified(this)
+end
+function StoreFront__m_setName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_name(this, l_value)
+	return 0
+end
+function StoreFront__m_setBasketName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_basketName(this, l_value)
+	return 0
+end
+function StoreFront__m_setHomeHostName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_homeHostName(this, l_value)
+	return 0
+end
+function StoreFront__m_setHomeHostNamePath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_homeHostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setHostName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_hostName(this, l_value)
+	return 0
+end
+function StoreFront__m_setHostNamePath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_hostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setTestHomeHostName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testHomeHostName(this, l_value)
+	return 0
+end
+function StoreFront__m_setTestHomeHostNamePath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testHomeHostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setTestHostName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testHostName(this, l_value)
+	return 0
+end
+function StoreFront__m_setTestHostNamePath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testHostNamePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setImagePath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_imagePath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setStaticPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_staticPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setCategoryPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_categoryPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setSubStores_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_subStores(this, l_value)
+	return 0
+end
+function StoreFront__m_setTagLocation_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_tagLocation(this, l_value)
+	return 0
+end
+function StoreFront__m_setPackageLocation_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_packageLocation(this, l_value)
+	return 0
+end
+function StoreFront__m_setInventoryControl_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_inventoryControl(this, l_value)
+	return 0
+end
+function StoreFront__m_getPackageLocation_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_packageLocation(this, l_value)
+	return 0
+end
+function StoreFront__m_setFtp_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_ftp(this, l_value)
+	return 0
+end
+function StoreFront__m_setFtpUserName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_ftpUserName(this, l_value)
+	return 0
+end
+function StoreFront__m_setFtpPassword_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_ftpPassword(this, l_value)
+	return 0
+end
+function StoreFront__m_setTestFtp_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testFtp(this, l_value)
+	return 0
+end
+function StoreFront__m_setTestFtpUserName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testFtpUserName(this, l_value)
+	return 0
+end
+function StoreFront__m_setTestFtpPassword_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testFtpPassword(this, l_value)
+	return 0
+end
+function StoreFront__m_setTimeCreated_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_timeCreated(this, l_value)
+	return 0
+end
+function StoreFront__m_setLastModified_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_lastModified(this, l_value)
+	return 0
+end
+function StoreFront__m_setFtpPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_ftpPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_setTestFtpPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	StoreFront__uset_testFtpPath(this, AbPath__new_2(l_value, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_createDirectories_0(this: int64): int64
+	local l_storeAbPath: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = URLGLOBALS__s_getWebappPath_0() local jv_t1: int64 = jr_strOf(jm_getCurrentHomeHostNamePath_0(this)) in jr_concat(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_create_1__hO(StoreFront__uget_directory(this), l_storeAbPath))) then
+		return 0
+	end
+	if jt(jnot((do local jv_t6: int64 = StoreFront__uget_directory(this) local jv_t7: int64 = (do local jv_t4: int64 = jladd(l_storeAbPath, jm_getCategoryPath_0(this)) local jv_t5: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t4, jv_t5) end) in jm_create_1__hO(jv_t6, jv_t7) end))) then
+		return 0
+	end
+	if jt(jnot((do local jv_t10: int64 = StoreFront__uget_directory(this) local jv_t11: int64 = (do local jv_t8: int64 = jladd(l_storeAbPath, jm_getStaticPath_0(this)) local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t8, jv_t9) end) in jm_create_1__hO(jv_t10, jv_t11) end))) then
+		return 0
+	end
+	return 1
+end
+function StoreFront__m_install_2__pII(this: int64, p_current: int64, p_total: int64): int64
+	local l_current: int64 = p_current
+	local l_total: int64 = p_total
+	while true do
+		if jt(jnot(jm_createDirectories_0(this))) then
+			jthrow(Exception__new_1(jr_str("Unable to create store directories")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_viewPath: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_viewPath)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_INSTALLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fromDirectoryAbPath: int64 = (do local jv_t0: int64 = jm_toString_0(l_stringBuffer) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_viewPath)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("special"))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fromSpecialDirectoryAbPath: int64 = (do local jv_t2: int64 = jm_toString_0(l_stringBuffer) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_viewPath)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_toDirectoryAbPath: int64 = (do local jv_t4: int64 = jm_toString_0(l_stringBuffer) local jv_t5: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_current == 0) then
+			if jt(jnot(jm_create_1__hO(StoreFront__uget_directory(this), l_toDirectoryAbPath))) then
+				jthrow(Exception__new_1(jr_concat(jr_str("Unable to create store view directory: "), jm_toString_0(l_toDirectoryAbPath))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		local l_viewTotal: int64 = jidiv((ji((l_total * 85))), 100)
+		local l_installTotal: int64 = jidiv((ji((l_total * 93))), 100)
+		if (l_current < l_viewTotal) then
+			local l_file: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_fromSpecialDirectoryAbPath)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isDirectory_0(l_file)) then
+				local l_halfViewTotal: int64 = jidiv(l_viewTotal, 2)
+				if (l_current < l_halfViewTotal) then
+					jm_installViews_4__hOOII(this, l_fromSpecialDirectoryAbPath, l_toDirectoryAbPath, l_current, l_halfViewTotal)
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (l_current < l_viewTotal) then
+					jm_installViews_4__hOOII(this, l_fromDirectoryAbPath, l_toDirectoryAbPath, ji((l_current - l_halfViewTotal)), ji((l_viewTotal - l_halfViewTotal)))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			else
+				jm_installViews_4__hOOII(this, l_fromDirectoryAbPath, l_toDirectoryAbPath, l_current, l_viewTotal)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_current < l_installTotal) then
+			jm_installResources_3__hOII(this, l_fromDirectoryAbPath, ji((l_current - l_viewTotal)), ji((l_installTotal - l_viewTotal)))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_installMedia_3__hOII(this, l_fromDirectoryAbPath, ji((l_current - l_installTotal)), ji((l_total - l_installTotal)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = StoreFront__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(StoreFront__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("install()") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_installViews_4__pOOII(this: int64, p_fromDirectoryAbPath: int64, p_toDirectoryAbPath: int64, p_current: int64, p_total: int64): int64
+	local l_fromDirectoryAbPath: int64 = p_fromDirectoryAbPath
+	local l_toDirectoryAbPath: int64 = p_toDirectoryAbPath
+	local l_current: int64 = p_current
+	local l_total: int64 = p_total
+	jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0(), l_fromDirectoryAbPath, l_toDirectoryAbPath, 1, 0, l_current, l_total)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_installResources_3__pOII(this: int64, p_fromDirectoryAbPath: int64, p_current: int64, p_total: int64): int64
+	local l_fromDirectoryAbPath: int64 = p_fromDirectoryAbPath
+	local l_current: int64 = p_current
+	local l_total: int64 = p_total
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromDirectoryAbPath))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Resources"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_installCategoryAbPath: int64 = (do local jv_t0: int64 = jm_toString_0(l_stringBuffer) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getCurrentHomeHostNamePath_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getCategoryPath_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_categoryAbPath: int64 = (do local jv_t2: int64 = jm_toString_0(l_stringBuffer) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0(), l_installCategoryAbPath, l_categoryAbPath, 1, 0, l_current, l_total)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_installMedia_3__pOII(this: int64, p_fromDirectoryAbPath: int64, p_current: int64, p_total: int64): int64
+	local l_fromDirectoryAbPath: int64 = p_fromDirectoryAbPath
+	local l_current: int64 = p_current
+	local l_total: int64 = p_total
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(l_fromDirectoryAbPath))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_TEMPLATEPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("images"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_viewStoreImagesDirectoryAbPath: int64 = (do local jv_t0: int64 = jm_toString_0(l_stringBuffer) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeAbPath: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = URLGLOBALS__s_getWebappPath_0() local jv_t3: int64 = jr_strOf(jm_getCurrentHomeHostNamePath_0(this)) in jr_concat(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_copyDirectoryPortion_6__hOOZZII(FileUtil__s_getInstance_0(), l_viewStoreImagesDirectoryAbPath, l_storeAbPath, 1, 0, l_current, l_total)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFront__m_toVector_0(this: int64): int64
+	local l_dataVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_name(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_homeHostName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_homeHostNamePath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_hostName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_hostNamePath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_testHomeHostName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_testHostName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testHostNamePath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_imagePath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_staticPath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_categoryPath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_inventoryControl(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_contextConfigurationDomDocumentMapping: int64 = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toDomDocumentString_0(l_contextConfigurationDomDocumentMapping))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_subStores(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_tagLocation(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_packageLocation(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_ftp(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_ftpPath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_ftpUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_ftpPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_testFtp(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, jm_toString_0(StoreFront__uget_testFtpPath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_testFtpUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, StoreFront__uget_testFtpPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_dataVector, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_dataVector
+end
+function StoreFront__m_toHashMap_0(this: int64): int64
+	local l_storeFrontData: int64 = StoreFrontData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dataHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_dataHashMap local jv_t1: int64 = jgetf_NAME(l_storeFrontData) local jv_t2: int64 = StoreFront__uget_name(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_dataHashMap local jv_t4: int64 = jgetf_HOMEHOSTNAME(l_storeFrontData) local jv_t5: int64 = StoreFront__uget_homeHostName(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_dataHashMap local jv_t7: int64 = jgetf_HOMEHOSTNAMEPATH(l_storeFrontData) local jv_t8: int64 = jm_toString_0(StoreFront__uget_homeHostNamePath(this)) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_dataHashMap local jv_t10: int64 = jgetf_HOSTNAME(l_storeFrontData) local jv_t11: int64 = StoreFront__uget_hostName(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_dataHashMap local jv_t13: int64 = jgetf_HOSTNAMEPATH(l_storeFrontData) local jv_t14: int64 = jm_toString_0(StoreFront__uget_hostNamePath(this)) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_dataHashMap local jv_t16: int64 = jgetf_TESTHOMEHOSTNAME(l_storeFrontData) local jv_t17: int64 = StoreFront__uget_testHomeHostName(this) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_dataHashMap local jv_t19: int64 = jgetf_TESTHOMEHOSTNAMEPATH(l_storeFrontData) local jv_t20: int64 = jm_toString_0(StoreFront__uget_testHomeHostNamePath(this)) jm_put_2__hSS(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_dataHashMap local jv_t22: int64 = jgetf_TESTHOSTNAME(l_storeFrontData) local jv_t23: int64 = StoreFront__uget_testHostName(this) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_dataHashMap local jv_t25: int64 = jgetf_TESTHOSTNAMEPATH(l_storeFrontData) local jv_t26: int64 = jm_toString_0(StoreFront__uget_testHostNamePath(this)) jm_put_2__hSS(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t27: int64 = l_dataHashMap local jv_t28: int64 = jgetf_IMAGEPATH(l_storeFrontData) local jv_t29: int64 = jm_toString_0(StoreFront__uget_imagePath(this)) jm_put_2__hSS(jv_t27, jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = l_dataHashMap local jv_t31: int64 = jgetf_STATICPATH(l_storeFrontData) local jv_t32: int64 = jm_toString_0(StoreFront__uget_staticPath(this)) jm_put_2__hSS(jv_t30, jv_t31, jv_t32) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t33: int64 = l_dataHashMap local jv_t34: int64 = jgetf_CATEGORYPATH(l_storeFrontData) local jv_t35: int64 = jm_toString_0(StoreFront__uget_categoryPath(this)) jm_put_2__hSS(jv_t33, jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = l_dataHashMap local jv_t37: int64 = jgetf_INVENTORYCONTROL(l_storeFrontData) local jv_t38: int64 = StoreFront__uget_inventoryControl(this) jm_put_2__hSS(jv_t36, jv_t37, jv_t38) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_contextConfigurationDomDocumentMapping: int64 = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t39: int64 = l_dataHashMap local jv_t40: int64 = jgetf_CONFIGURATION(l_storeFrontData) local jv_t41: int64 = jm_toDomDocumentString_0(l_contextConfigurationDomDocumentMapping) jm_put_2__hSS(jv_t39, jv_t40, jv_t41) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t42: int64 = l_dataHashMap local jv_t43: int64 = jgetf_SUBSTORES(l_storeFrontData) local jv_t44: int64 = StoreFront__uget_subStores(this) jm_put_2__hSS(jv_t42, jv_t43, jv_t44) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t45: int64 = l_dataHashMap local jv_t46: int64 = jgetf_TAGLOCATION(l_storeFrontData) local jv_t47: int64 = StoreFront__uget_tagLocation(this) jm_put_2__hSS(jv_t45, jv_t46, jv_t47) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t48: int64 = l_dataHashMap local jv_t49: int64 = jgetf_PACKAGELOCATION(l_storeFrontData) local jv_t50: int64 = StoreFront__uget_packageLocation(this) jm_put_2__hSS(jv_t48, jv_t49, jv_t50) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t51: int64 = l_dataHashMap local jv_t52: int64 = jgetf_FTP(l_storeFrontData) local jv_t53: int64 = StoreFront__uget_ftp(this) jm_put_2__hSS(jv_t51, jv_t52, jv_t53) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t54: int64 = l_dataHashMap local jv_t55: int64 = jgetf_FTPPATH(l_storeFrontData) local jv_t56: int64 = jm_toString_0(StoreFront__uget_ftpPath(this)) jm_put_2__hSS(jv_t54, jv_t55, jv_t56) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t57: int64 = l_dataHashMap local jv_t58: int64 = jgetf_FTPUSERNAME(l_storeFrontData) local jv_t59: int64 = StoreFront__uget_ftpUserName(this) jm_put_2__hSS(jv_t57, jv_t58, jv_t59) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t60: int64 = l_dataHashMap local jv_t61: int64 = jgetf_FTPPASSWORD(l_storeFrontData) local jv_t62: int64 = StoreFront__uget_ftpPassword(this) jm_put_2__hSS(jv_t60, jv_t61, jv_t62) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t63: int64 = l_dataHashMap local jv_t64: int64 = jgetf_TESTFTP(l_storeFrontData) local jv_t65: int64 = StoreFront__uget_testFtp(this) jm_put_2__hSS(jv_t63, jv_t64, jv_t65) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t66: int64 = l_dataHashMap local jv_t67: int64 = jgetf_TESTFTPPATH(l_storeFrontData) local jv_t68: int64 = jm_toString_0(StoreFront__uget_testFtpPath(this)) jm_put_2__hSS(jv_t66, jv_t67, jv_t68) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t69: int64 = l_dataHashMap local jv_t70: int64 = jgetf_TESTFTPUSERNAME(l_storeFrontData) local jv_t71: int64 = StoreFront__uget_testFtpUserName(this) jm_put_2__hSS(jv_t69, jv_t70, jv_t71) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t72: int64 = l_dataHashMap local jv_t73: int64 = jgetf_TESTFTPPASSWORD(l_storeFrontData) local jv_t74: int64 = StoreFront__uget_testFtpPassword(this) jm_put_2__hSS(jv_t72, jv_t73, jv_t74) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_dataHashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_dataHashMap
+end
+function StoreFront__m_getKey_0(this: int64): int64
+	return jm_getName_0(this)
+end
+function StoreFront__m_getContextConfigurationInterface_0(this: int64): int64
+	return StoreFront__uget_contextConfigurationInterface(this)
+end
+function StoreFront__m_setContextConfigurationInterface_1__pO(this: int64, p_contextConfigurationInterface: int64): int64
+	local l_contextConfigurationInterface: int64 = p_contextConfigurationInterface
+	StoreFront__uset_contextConfigurationInterface(this, l_contextConfigurationInterface)
+	return 0
+end
+

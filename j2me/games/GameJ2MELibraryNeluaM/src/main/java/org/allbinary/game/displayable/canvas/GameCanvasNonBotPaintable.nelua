@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GameCanvasNonBotPaintable extends Paintable
+-- jfield GameCanvasNonBotPaintable gameCanvas
+global GameCanvasNonBotPaintable__sinit: int64 = 0
+function GameCanvasNonBotPaintable__clinit(): int64
+	if (GameCanvasNonBotPaintable__sinit ~= 0) then
+		return 0
+	end
+	GameCanvasNonBotPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function GameCanvasNonBotPaintable__initFields(this: int64): int64
+	return 0
+end
+function GameCanvasNonBotPaintable__init_1(this: int64, p_gameCanvas: int64): int64
+	local l_gameCanvas: int64 = p_gameCanvas
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCanvasNonBotPaintable__initFields(this)
+	GameCanvasNonBotPaintable__uset_gameCanvas(this, l_gameCanvas)
+	return 0
+end
+function GameCanvasNonBotPaintable__new_1(p_gameCanvas: int64): int64
+	GameCanvasNonBotPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameCanvasNonBotPaintable local jv_t1: int64 = jsize_GameCanvasNonBotPaintable in jnew(jv_t0, jv_t1) end)
+	GameCanvasNonBotPaintable__init_1(this, p_gameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameCanvasNonBotPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_nonBotPaint_1__hO(GameCanvasNonBotPaintable__uget_gameCanvas(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

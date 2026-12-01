@@ -1,0 +1,213 @@
+-- jpackage org.allbinary.game.configuration.feature
+-- jclass GameFeatureFormUtil extends Object
+-- jfield GameFeatureFormUtil logUtil meUtil
+global GameFeatureFormUtil__sinit: int64 = 0
+global GameFeatureFormUtil__sv_instance: int64 = 0
+function GameFeatureFormUtil__sget_instance(): int64
+	GameFeatureFormUtil__clinit()
+	return GameFeatureFormUtil__sv_instance
+end
+function GameFeatureFormUtil__sset_instance(v: int64): int64
+	GameFeatureFormUtil__clinit()
+	GameFeatureFormUtil__sv_instance = v
+	return v
+end
+function GameFeatureFormUtil__clinit(): int64
+	if (GameFeatureFormUtil__sinit ~= 0) then
+		return 0
+	end
+	GameFeatureFormUtil__sinit = 1
+	Object__clinit()
+	GameFeatureFormUtil__sv_instance = GameFeatureFormUtil__new_0()
+	return 0
+end
+function GameFeatureFormUtil__initFields(this: int64): int64
+	GameFeatureFormUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameFeatureFormUtil__uset_meUtil(this, MIDPUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameFeatureFormUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameFeatureFormUtil__initFields(this)
+end
+function GameFeatureFormUtil__new_0(): int64
+	GameFeatureFormUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameFeatureFormUtil local jv_t1: int64 = jsize_GameFeatureFormUtil in jnew(jv_t0, jv_t1) end)
+	GameFeatureFormUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameFeatureFormUtil__s_getInstance_0(): int64
+	GameFeatureFormUtil__clinit()
+	return GameFeatureFormUtil__sget_instance()
+end
+function GameFeatureFormUtil__m_getChoiceGroup_3__pOSI(this: int64, p_hashtable: int64, p_name: int64, p_option: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_name: int64 = p_name
+	local l_option: int64 = p_option
+	local l_stringMaker: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_choiceGroup: int64 = (do local jv_t0: int64 = l_name local jv_t1: int64 = l_option local jv_t2: int64 = jm_getArrayInstance_0(StringUtil__s_getInstance_0()) local jv_t3: int64 = NullImage__sget_NULL_IMAGE_ARRAY() in ChoiceGroup__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = jm_get_1__hO(l_hashtable, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_ADD_CHOICE: int64 = jr_str(": Adding Choice: ")
+	local l_GET_CHOICE_GROUP: int64 = jr_str("getChoiceGroup")
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N80676: boolean = true
+		while true do
+			if (not jfirst_N80676) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N80676 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_gameFeature: int64 = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t6: int64 = GameFeatureFormUtil__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_name), l_ADD_CHOICE) local jv_t5: int64 = jm_toString_0(l_gameFeature) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = l_GET_CHOICE_GROUP jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t10: int64 = l_choiceGroup local jv_t11: int64 = jm_toString_0(l_gameFeature) local jv_t12: int64 = NullImage__sget_NULL_IMAGE() jm_append_2__hSU(jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) then
+				jm_setSelectedIndex_2__hIZ(l_choiceGroup, l_index, 1)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_choiceGroup
+end
+function GameFeatureFormUtil__m_addChoiceGroup_3__pOOI(this: int64, p_form: int64, p_hashtable: int64, p_option: int64): int64
+	local l_form: int64 = p_form
+	local l_hashtable: int64 = p_hashtable
+	local l_option: int64 = p_option
+	local l_stringMaker: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_ADDING_CHOICE_GROUP: int64 = jr_str("Adding Choice Group: ")
+	local l_ADD_CHOICE_GROUP: int64 = jr_str("addChoiceGroup")
+	local l_size: int64 = jm_size_0(l_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_objectArray: int64 = jm_getKeysAsArray_1__hO(HashtableUtil__s_getInstance_0(), l_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_name: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N81493: boolean = true
+		while true do
+			if (not jfirst_N81493) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N81493 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_name = jr_aget(l_objectArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = GameFeatureFormUtil__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, l_ADDING_CHOICE_GROUP), l_name)) local jv_t2: int64 = this local jv_t3: int64 = l_ADD_CHOICE_GROUP jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t4: int64 = GameFeatureFormUtil__uget_meUtil(this) local jv_t5: int64 = l_form local jv_t6: int64 = jm_getChoiceGroup_3__hOSI(this, l_hashtable, l_name, l_option) jm_appendItem_2__hOO(jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameFeatureFormUtil__m_setDefault_1__pO(this: int64, p_form: int64): int64
+	local l_form: int64 = p_form
+	local l_size: int64 = jm_size_0(l_form)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N81983: boolean = true
+		while true do
+			if (not jfirst_N81983) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N81983 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jm_get_1__hI(l_form, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jv_t0: int64 = jclass(l_item) local jv_t1: int64 = jcid_GameConfigurationGauge in jisa(jv_t0, jv_t1) end) then
+				jm_setDefault_1__hO(GameConfigurationUtil__s_getInstance_0(), l_item)
+				if (jexc ~= 0) then
+					break
+				end
+			elseif (do local jv_t2: int64 = jclass(l_item) local jv_t3: int64 = jcid_ChoiceGroup in jisa(jv_t2, jv_t3) end) then
+				jm_setDefault_1__hO(GameFeatureUtil__s_getInstance_0(), l_item)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

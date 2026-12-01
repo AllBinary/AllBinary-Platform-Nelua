@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.game.ag.layer.pickup.life
+-- jclass LifeResources extends Object
+-- jfield LifeResources RESOURCE
+global LifeResources__sinit: int64 = 0
+global LifeResources__sv_SINGLETON: int64 = 0
+function LifeResources__sget_SINGLETON(): int64
+	LifeResources__clinit()
+	return LifeResources__sv_SINGLETON
+end
+function LifeResources__sset_SINGLETON(v: int64): int64
+	LifeResources__clinit()
+	LifeResources__sv_SINGLETON = v
+	return v
+end
+function LifeResources__clinit(): int64
+	if (LifeResources__sinit ~= 0) then
+		return 0
+	end
+	LifeResources__sinit = 1
+	Object__clinit()
+	LifeResources__sv_SINGLETON = LifeResources__new_0()
+	return 0
+end
+function LifeResources__initFields(this: int64): int64
+	LifeResources__uset_RESOURCE(this, jr_str("life_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LifeResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LifeResources__initFields(this)
+	return 0
+end
+function LifeResources__new_0(): int64
+	LifeResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LifeResources local jv_t1: int64 = jsize_LifeResources in jnew(jv_t0, jv_t1) end)
+	LifeResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LifeResources__s_getInstance_0(): int64
+	LifeResources__clinit()
+	return LifeResources__sget_SINGLETON()
+end
+

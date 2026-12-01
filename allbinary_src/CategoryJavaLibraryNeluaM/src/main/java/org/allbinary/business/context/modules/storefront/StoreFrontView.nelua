@@ -1,0 +1,85 @@
+-- jpackage org.allbinary.business.context.modules.storefront
+-- jclass StoreFrontView extends Object implements DomNodeInterface
+-- jfield StoreFrontView logUtil storeFrontInterface
+global StoreFrontView__sinit: int64 = 0
+function StoreFrontView__clinit(): int64
+	if (StoreFrontView__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StoreFrontView__initFields(this: int64): int64
+	StoreFrontView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontView__init_1(this: int64, p_storeFrontInterface: int64): int64
+	local l_storeFrontInterface: int64 = p_storeFrontInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontView__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = StoreFrontView__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Constructing: StoreFrontView for: "), jm_getName_0(l_storeFrontInterface)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	StoreFrontView__uset_storeFrontInterface(this, l_storeFrontInterface)
+	return 0
+end
+function StoreFrontView__new_1(p_storeFrontInterface: int64): int64
+	StoreFrontView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontView local jv_t1: int64 = jsize_StoreFrontView in jnew(jv_t0, jv_t1) end)
+	StoreFrontView__init_1(this, p_storeFrontInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_hashMap: int64 = jm_toHashMap_0(StoreFrontView__uget_storeFrontInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeFrontData: int64 = StoreFrontData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jgetf_CURRENTHOMEHOSTNAME(l_storeFrontData) local jv_t2: int64 = jm_getCurrentHomeHostName_0(StoreFrontView__uget_storeFrontInterface(this)) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jgetf_CURRENTHOMEHOSTNAMEPATH(l_storeFrontData) local jv_t5: int64 = jm_getCurrentHomeHostNamePath_0(StoreFrontView__uget_storeFrontInterface(this)) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = jgetf_CURRENTHOSTNAME(l_storeFrontData) local jv_t8: int64 = jm_getCurrentHostName_0(StoreFrontView__uget_storeFrontInterface(this)) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = jgetf_CURRENTHOSTNAMEPATH(l_storeFrontData) local jv_t11: int64 = jm_getCurrentHostNamePath_0(StoreFrontView__uget_storeFrontInterface(this)) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_hashMap local jv_t13: int64 = BasketData__sget_NAME() local jv_t14: int64 = jm_getBasketName_0(StoreFrontView__uget_storeFrontInterface(this)) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_node: int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(l_storeFrontData), l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

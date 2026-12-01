@@ -1,0 +1,368 @@
+-- jpackage org.allbinary.game.score
+-- jclass HighScoreNamePersistanceSingleton extends Object
+-- jfield HighScoreNamePersistanceSingleton logUtil tsUtil commonStrings platformRecordIdUtil RECORD_ID name nameBasicArrayList
+global HighScoreNamePersistanceSingleton__sinit: int64 = 0
+global HighScoreNamePersistanceSingleton__sv_SINGLETON: int64 = 0
+function HighScoreNamePersistanceSingleton__sget_SINGLETON(): int64
+	HighScoreNamePersistanceSingleton__clinit()
+	return HighScoreNamePersistanceSingleton__sv_SINGLETON
+end
+function HighScoreNamePersistanceSingleton__sset_SINGLETON(v: int64): int64
+	HighScoreNamePersistanceSingleton__clinit()
+	HighScoreNamePersistanceSingleton__sv_SINGLETON = v
+	return v
+end
+function HighScoreNamePersistanceSingleton__clinit(): int64
+	if (HighScoreNamePersistanceSingleton__sinit ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__sinit = 1
+	Object__clinit()
+	HighScoreNamePersistanceSingleton__sv_SINGLETON = HighScoreNamePersistanceSingleton__new_0()
+	return 0
+end
+function HighScoreNamePersistanceSingleton__initFields(this: int64): int64
+	HighScoreNamePersistanceSingleton__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__uset_platformRecordIdUtil(this, PlatformRecordIdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__uset_RECORD_ID(this, jr_str("_SN"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreNamePersistanceSingleton__uset_nameBasicArrayList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreNamePersistanceSingleton__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HighScoreNamePersistanceSingleton__initFields(this)
+end
+function HighScoreNamePersistanceSingleton__new_0(): int64
+	HighScoreNamePersistanceSingleton__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoreNamePersistanceSingleton local jv_t1: int64 = jsize_HighScoreNamePersistanceSingleton in jnew(jv_t0, jv_t1) end)
+	HighScoreNamePersistanceSingleton__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoreNamePersistanceSingleton__s_getInstance_0(): int64
+	HighScoreNamePersistanceSingleton__clinit()
+	return HighScoreNamePersistanceSingleton__sget_SINGLETON()
+end
+function HighScoreNamePersistanceSingleton__m_clear_0(this: int64): int64
+	HighScoreNamePersistanceSingleton__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO(this: int64, p_abeClientInformation: int64, p_gameInfo: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_gameInfo: int64 = p_gameInfo
+	local l_size: int64 = jm_size_0(HighScoreNamePersistanceSingleton__uget_nameBasicArrayList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N72793: boolean = true
+		while true do
+			if (not jfirst_N72793) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72793 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_integer: int64 = jr_aget(jgetf_objectArray(HighScoreNamePersistanceSingleton__uget_nameBasicArrayList(this)), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_3__hOOI(this, l_abeClientInformation, l_gameInfo, jm_intValue_0(l_integer))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreNamePersistanceSingleton__m_getRecordId_1__pO(this: int64, p_abeClientInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	return (do local jv_t0: int64 = HighScoreNamePersistanceSingleton__uget_platformRecordIdUtil(this) local jv_t1: int64 = l_abeClientInformation local jv_t2: int64 = HighScoreNamePersistanceSingleton__uget_RECORD_ID(this) in jm_getRecordId_2__hOS(jv_t0, jv_t1, jv_t2) end)
+end
+function HighScoreNamePersistanceSingleton__m_delete_3__pOOI(this: int64, p_abeClientInformation: int64, p_gameInfo: int64, p_deleteId: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_gameInfo: int64 = p_gameInfo
+	local l_deleteId: int64 = p_deleteId
+	local l_recordStore: int64 = NullRecordStore__sget_NULL_RECORD_STORE()
+	while true do
+		do local jv_t0: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Deleting: ")), l_deleteId)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_delete(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_deleteRecord_1__hI(l_recordStore, l_deleteId)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N73241: int64 = jexc
+		jexc = 0
+		if (l_recordStore ~= 0) then
+			PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_delete(HighScoreNamePersistanceSingleton__uget_commonStrings(this)))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_closeRecordStore_0(l_recordStore)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73241
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreNamePersistanceSingleton__m_getIds_0(this: int64): int64
+	return HighScoreNamePersistanceSingleton__uget_nameBasicArrayList(this)
+end
+function HighScoreNamePersistanceSingleton__m_load_2__pOO(this: int64, p_abeClientInformation: int64, p_gameInfo: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_gameInfo: int64 = p_gameInfo
+	local l_recordStore: int64 = NullRecordStore__sget_NULL_RECORD_STORE()
+	while true do
+		if (do local jl_t0: int64 = HighScoreNamePersistanceSingleton__uget_name(this) in (jl_t0 == jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())) end) then
+			local l_LOADING_ID: int64 = jr_str("Loading id: ")
+			l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_recordEnum: int64 = (do local jv_t1: int64 = l_recordStore local jv_t2: int64 = NullRecordFilter__sget_NULL_RECORD_FILTER() local jv_t3: int64 = NullRecordComparator__sget_NULL_RECORD_COMPARATOR() in jm_enumerateRecords_3__hUUZ(jv_t1, jv_t2, jv_t3, 1) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_smallIntegerSingletonFactory: int64 = SmallIntegerSingletonFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_recordAsBytes: int64 = 0
+			local l_byteArrayInputStream: int64 = 0
+			local l_inputStream: int64 = 0
+			while jt(jm_hasNextElement_0(l_recordEnum)) do
+				local l_id: int64 = jm_nextRecordId_0(l_recordEnum)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t4: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t5: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), l_LOADING_ID), l_id)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+				if (jexc ~= 0) then
+					break
+				end
+				l_recordAsBytes = jm_getRecord_2__hOI(HighScoreNamePersistanceSingleton__uget_tsUtil(this), l_recordStore, l_id)
+				if (jexc ~= 0) then
+					break
+				end
+				l_byteArrayInputStream = ByteArrayInputStream__new_1(l_recordAsBytes)
+				if (jexc ~= 0) then
+					break
+				end
+				l_inputStream = DataInputStream__new_1(l_byteArrayInputStream)
+				if (jexc ~= 0) then
+					break
+				end
+				while (jm_available_0(l_inputStream) > 0) do
+					HighScoreNamePersistanceSingleton__uset_name(this, jm_readUTF_0(l_inputStream))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t8: int64 = HighScoreNamePersistanceSingleton__uget_nameBasicArrayList(this) local jv_t9: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, l_id) jm_add_1__hU(jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_save_3__hOOS(this, l_abeClientInformation, l_gameInfo, HighScoreNamePersistanceSingleton__uget_name(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t14: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t15: int64 = jm_toString_0((do local jv_t12: int64 = (do local jv_t10: int64 = StringMaker__new_0() local jv_t11: int64 = jgetf_EXCEPTION_LABEL(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) in jm_append_1__hS(jv_t10, jv_t11) end) local jv_t13: int64 = jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e) in jm_append_1__hS(jv_t12, jv_t13) end)) local jv_t16: int64 = this local jv_t17: int64 = jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N73788: int64 = jexc
+		jexc = 0
+		while true do
+			if (l_recordStore ~= 0) then
+				PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings(this)))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_closeRecordStore_0(l_recordStore)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			break
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
+			local l_e_d1: int64 = jexc
+			jexc = 0
+			do local jv_t18: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t19: int64 = jgetf_EXCEPTION(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) local jv_t20: int64 = this local jv_t21: int64 = jgetf_LOAD(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) local jv_t22: int64 = l_e_d1 jm_put_4__hSOSU(jv_t18, jv_t19, jv_t20, jv_t21, jv_t22) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73788
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HighScoreNamePersistanceSingleton__uget_name(this)
+end
+function HighScoreNamePersistanceSingleton__m_save_3__pOOS(this: int64, p_abeClientInformation: int64, p_gameInfo: int64, p_name: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_gameInfo: int64 = p_gameInfo
+	local l_name: int64 = p_name
+	local l_recordStore: int64 = NullRecordStore__sget_NULL_RECORD_STORE()
+	while true do
+		do local jv_t0: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Saving: ")), l_name)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		l_recordStore = RecordStore__s_openRecordStore_2__hOZ(jm_getRecordId_1__hO(this, l_abeClientInformation), 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_byteArrayOutputStream: int64 = ByteArrayOutputStream__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_outputStream: int64 = DataOutputStream__new_1(l_byteArrayOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeUTF_1__hS(l_outputStream, l_name)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_savedGameBytes: int64 = jm_toByteArray_0(l_byteArrayOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_addRecord_3__hAII(l_recordStore, l_savedGameBytes, 0, jr_alen(l_savedGameBytes))
+		if (jexc ~= 0) then
+			break
+		end
+		HighScoreNamePersistanceSingleton__uset_name(this, l_name)
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N75197: int64 = jexc
+		jexc = 0
+		while true do
+			if (l_recordStore ~= 0) then
+				PreLogUtil__s_put_3__hSOS(jr_str("Closing RecordStore"), this, jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings(this)))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_closeRecordStore_0(l_recordStore)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			break
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
+			local l_e_d1: int64 = jexc
+			jexc = 0
+			do local jv_t9: int64 = HighScoreNamePersistanceSingleton__uget_logUtil(this) local jv_t10: int64 = jgetf_EXCEPTION(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) local jv_t11: int64 = this local jv_t12: int64 = jgetf_SAVE(HighScoreNamePersistanceSingleton__uget_commonStrings(this)) local jv_t13: int64 = l_e_d1 jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N75197
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

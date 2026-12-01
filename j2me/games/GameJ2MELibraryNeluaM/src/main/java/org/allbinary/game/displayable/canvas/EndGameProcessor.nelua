@@ -1,0 +1,84 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass EndGameProcessor extends Processor
+-- jfield EndGameProcessor gameStateFactory gameCanvas WAIT
+global EndGameProcessor__sinit: int64 = 0
+function EndGameProcessor__clinit(): int64
+	if (EndGameProcessor__sinit ~= 0) then
+		return 0
+	end
+	EndGameProcessor__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function EndGameProcessor__initFields(this: int64): int64
+	EndGameProcessor__uset_gameStateFactory(this, GameStateFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	EndGameProcessor__uset_WAIT(this, 5000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function EndGameProcessor__init_1(this: int64, p_gameCanvas: int64): int64
+	local l_gameCanvas: int64 = p_gameCanvas
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	EndGameProcessor__initFields(this)
+	EndGameProcessor__uset_gameCanvas(this, l_gameCanvas)
+	return 0
+end
+function EndGameProcessor__new_1(p_gameCanvas: int64): int64
+	EndGameProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_EndGameProcessor local jv_t1: int64 = jsize_EndGameProcessor in jnew(jv_t0, jv_t1) end)
+	EndGameProcessor__init_1(this, p_gameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function EndGameProcessor__m_process_0(this: int64): int64
+	if jt(jm_isHighScoreSubmitted_0(EndGameProcessor__uget_gameCanvas(this))) then
+		if jt((do local jv_t0: int64 = jm_getGameStateTimeHelper_0(EndGameProcessor__uget_gameCanvas(this)) local jv_t1: int64 = EndGameProcessor__uget_WAIT(this) in jm_isElapsedTNT_1__hL(jv_t0, jv_t1) end)) then
+			if (do local jl_t2: int64 = jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this)) in (jl_t2 == jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this))) end) then
+				local l_highScoresBase: int64 = jgetf_highScoresHelper(EndGameProcessor__uget_gameCanvas(this))
+				local l_highScores: int64 = jm_getSelectedHighScores_0(l_highScoresBase)
+				if (jexc ~= 0) then
+					return 0
+				end
+				if (l_highScores ~= NullHighScoresSingletonFactory__s_getInstance_0()) then
+					jm_selectHighScores_0(l_highScoresBase)
+					if (jexc ~= 0) then
+						return 0
+					end
+					jm_setHighScores_1__hO(jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)), l_highScores)
+					if (jexc ~= 0) then
+						return 0
+					end
+					do local jv_t3: int64 = EndGameProcessor__uget_gameCanvas(this) local jv_t4: int64 = jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)) jm_setGameState_1__hU(jv_t3, jv_t4) end
+					if (jexc ~= 0) then
+						return 0
+					end
+					do local jv_t5: int64 = EndGameProcessor__uget_gameCanvas(this) local jv_t6: int64 = jm_getRealHighScoresPaintable_0(EndGameProcessor__uget_gameCanvas(this)) jm_setHighScoresPaintable_1__hU(jv_t5, jv_t6) end
+					if (jexc ~= 0) then
+						return 0
+					end
+				end
+			elseif (do local jl_t7: int64 = jm_getGameState_0(EndGameProcessor__uget_gameCanvas(this)) in (jl_t7 == jgetf_SHOW_HIGH_SCORE_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this))) end) then
+				do local jv_t8: int64 = EndGameProcessor__uget_gameCanvas(this) local jv_t9: int64 = jgetf_SHOW_END_RESULT_GAME_STATE(EndGameProcessor__uget_gameStateFactory(this)) jm_setGameState_1__hU(jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t10: int64 = EndGameProcessor__uget_gameCanvas(this) local jv_t11: int64 = NullPaintable__s_getInstance_0() jm_setHighScoresPaintable_1__hU(jv_t10, jv_t11) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+

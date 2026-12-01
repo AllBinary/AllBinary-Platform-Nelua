@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.business.context.modules.storefront.statistics.inventory
+-- jclass StoreFrontInventoryStatisticsView extends Object implements DomNodeInterface
+-- jfield StoreFrontInventoryStatisticsView storeFrontInventoryStatisticsInterface
+global StoreFrontInventoryStatisticsView__sinit: int64 = 0
+function StoreFrontInventoryStatisticsView__clinit(): int64
+	if (StoreFrontInventoryStatisticsView__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontInventoryStatisticsView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StoreFrontInventoryStatisticsView__initFields(this: int64): int64
+	return 0
+end
+function StoreFrontInventoryStatisticsView__init_1(this: int64, p_storeFrontInventoryStatisticsInterface: int64): int64
+	local l_storeFrontInventoryStatisticsInterface: int64 = p_storeFrontInventoryStatisticsInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontInventoryStatisticsView__initFields(this)
+	StoreFrontInventoryStatisticsView__uset_storeFrontInventoryStatisticsInterface(this, l_storeFrontInventoryStatisticsInterface)
+	return 0
+end
+function StoreFrontInventoryStatisticsView__new_1(p_storeFrontInventoryStatisticsInterface: int64): int64
+	StoreFrontInventoryStatisticsView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontInventoryStatisticsView local jv_t1: int64 = jsize_StoreFrontInventoryStatisticsView in jnew(jv_t0, jv_t1) end)
+	StoreFrontInventoryStatisticsView__init_1(this, p_storeFrontInventoryStatisticsInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontInventoryStatisticsView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_hashMap: int64 = jm_toHashMap_0(StoreFrontInventoryStatisticsView__uget_storeFrontInventoryStatisticsInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_node: int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(StoreFrontInventoryStatisticsData__s_getInstance_0()), l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

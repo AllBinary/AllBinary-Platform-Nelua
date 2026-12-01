@@ -1,0 +1,39 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass BasicGeographicMapFactory extends Object
+global BasicGeographicMapFactory__sinit: int64 = 0
+function BasicGeographicMapFactory__clinit(): int64
+	if (BasicGeographicMapFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicGeographicMapFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicGeographicMapFactory__initFields(this: int64): int64
+	return 0
+end
+function BasicGeographicMapFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicGeographicMapFactory__initFields(this)
+end
+function BasicGeographicMapFactory__new_0(): int64
+	BasicGeographicMapFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGeographicMapFactory local jv_t1: int64 = jsize_BasicGeographicMapFactory in jnew(jv_t0, jv_t1) end)
+	BasicGeographicMapFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGeographicMapFactory__m_getInstance_5__pOOOOO(this: int64, p_raceTrackInfo: int64, p_raceTrackData: int64, p_tiledLayerFactoryInterface: int64, p_geographicMapCellPositionFactoryInterface: int64, p_geographicMapCellTypeFactory: int64): int64
+	local l_raceTrackInfo: int64 = p_raceTrackInfo
+	local l_raceTrackData: int64 = p_raceTrackData
+	local l_tiledLayerFactoryInterface: int64 = p_tiledLayerFactoryInterface
+	local l_geographicMapCellPositionFactoryInterface: int64 = p_geographicMapCellPositionFactoryInterface
+	local l_geographicMapCellTypeFactory: int64 = p_geographicMapCellTypeFactory
+	return (do local jv_t2: int64 = (do local jv_t0: int64 = SmallIntegerSingletonFactory__s_getInstance_0() local jv_t1: int64 = ji((ji((jm_intValue_0(jm_getId_0(l_raceTrackInfo)) + 100)) + 1)) in jm_getAt_1__hI(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getName_0(l_raceTrackInfo) local jv_t4: int64 = jm_getCellTypeIdToGeographicMapCellTypeArray_0(l_raceTrackData) local jv_t5: int64 = jm_getMiniInstance_1__hO(l_tiledLayerFactoryInterface, l_raceTrackData) local jv_t6: int64 = jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0()) local jv_t7: int64 = jgetf_CLEAR_COLOR(BasicColorFactory__s_getInstance_0()) local jv_t8: int64 = l_geographicMapCellPositionFactoryInterface local jv_t9: int64 = GeographicMapCellPositionBaseFactory__new_0() local jv_t10: int64 = l_geographicMapCellTypeFactory in BasicGeographicMap__new_9(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)
+end
+

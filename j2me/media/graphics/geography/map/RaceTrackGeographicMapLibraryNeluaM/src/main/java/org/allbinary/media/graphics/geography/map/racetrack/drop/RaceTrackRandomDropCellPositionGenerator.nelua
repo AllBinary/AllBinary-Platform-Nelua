@@ -1,0 +1,142 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack.drop
+-- jclass RaceTrackRandomDropCellPositionGenerator extends RaceTrackDropCellPositionGenerator
+-- jfield RaceTrackRandomDropCellPositionGenerator myRandomFactory cellsPerRowOrColumn totalCells rowArray columnArray cellWidth cellHeight
+global RaceTrackRandomDropCellPositionGenerator__sinit: int64 = 0
+global RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON: int64 = 0
+function RaceTrackRandomDropCellPositionGenerator__sget_SINGLETON(): int64
+	RaceTrackRandomDropCellPositionGenerator__clinit()
+	return RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON
+end
+function RaceTrackRandomDropCellPositionGenerator__sset_SINGLETON(v: int64): int64
+	RaceTrackRandomDropCellPositionGenerator__clinit()
+	RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON = v
+	return v
+end
+function RaceTrackRandomDropCellPositionGenerator__clinit(): int64
+	if (RaceTrackRandomDropCellPositionGenerator__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackRandomDropCellPositionGenerator__sinit = 1
+	RaceTrackDropCellPositionGenerator__clinit()
+	RaceTrackRandomDropCellPositionGenerator__sv_SINGLETON = RaceTrackRandomDropCellPositionGenerator__new_0()
+	return 0
+end
+function RaceTrackRandomDropCellPositionGenerator__initFields(this: int64): int64
+	RaceTrackRandomDropCellPositionGenerator__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackRandomDropCellPositionGenerator__uset_cellsPerRowOrColumn(this, 3)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackRandomDropCellPositionGenerator__uset_totalCells(this, ji((do local jl_t0: int64 = RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(this) in (jl_t0 * RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(this)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = this local jv_t3: int64 = (do local ja_t1: [9]int64 = {0, 1, 2, 0, 1, 2, 0, 1, 2} in jr_arrayOfN((@*[0]int64)(&ja_t1), 9) end) RaceTrackRandomDropCellPositionGenerator__uset_rowArray(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = this local jv_t6: int64 = (do local ja_t4: [9]int64 = {0, 0, 0, 1, 1, 1, 2, 2, 2} in jr_arrayOfN((@*[0]int64)(&ja_t4), 9) end) RaceTrackRandomDropCellPositionGenerator__uset_columnArray(jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTrackRandomDropCellPositionGenerator__s_getInstance_0(): int64
+	RaceTrackRandomDropCellPositionGenerator__clinit()
+	return RaceTrackRandomDropCellPositionGenerator__sget_SINGLETON()
+end
+function RaceTrackRandomDropCellPositionGenerator__init_0(this: int64): int64
+	RaceTrackDropCellPositionGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackRandomDropCellPositionGenerator__initFields(this)
+	return 0
+end
+function RaceTrackRandomDropCellPositionGenerator__new_0(): int64
+	RaceTrackRandomDropCellPositionGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTrackRandomDropCellPositionGenerator local jv_t1: int64 = jsize_RaceTrackRandomDropCellPositionGenerator in jnew(jv_t0, jv_t1) end)
+	RaceTrackRandomDropCellPositionGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceTrackRandomDropCellPositionGenerator__m_update_2__pOO(this: int64, p_allBinaryGameLayerManager: int64, p_geographicMapInterface: int64): int64
+	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	RaceTrackDropCellPositionGenerator__m_update_2__hOO(this, l_allBinaryGameLayerManager, l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_tiledLayer: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackRandomDropCellPositionGenerator__uset_cellWidth(this, (do local jv_t0: int64 = jm_getCellWidth_0(l_tiledLayer) local jv_t1: int64 = RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(this) in jidiv(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackRandomDropCellPositionGenerator__uset_cellHeight(this, (do local jv_t2: int64 = jm_getCellHeight_0(l_tiledLayer) local jv_t3: int64 = RaceTrackRandomDropCellPositionGenerator__uget_cellsPerRowOrColumn(this) in jidiv(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTrackRandomDropCellPositionGenerator__m_drop_2__pOI(this: int64, p_allBinaryLayerManager: int64, p_index: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_index: int64 = p_index
+	local l_geographicMapCellPosition: int64 = jm_get_1__hI(RaceTrackRandomDropCellPositionGenerator__uget_list(this), l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_point: int64 = jm_getPoint_0(l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_randomCell: int64 = (do local jv_t0: int64 = RaceTrackRandomDropCellPositionGenerator__uget_myRandomFactory(this) local jv_t1: int64 = RaceTrackRandomDropCellPositionGenerator__uget_totalCells(this) in jm_getAbsoluteNextInt_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_row: int64 = jr_aget(RaceTrackRandomDropCellPositionGenerator__uget_rowArray(this), l_randomCell)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_column: int64 = jr_aget(RaceTrackRandomDropCellPositionGenerator__uget_columnArray(this), l_randomCell)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_x: int64 = ji((do local jl_t2: int64 = jm_getX_0(l_point) in (jl_t2 + (ji((l_row * RaceTrackRandomDropCellPositionGenerator__uget_cellWidth(this))))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = ji((do local jl_t3: int64 = jm_getY_0(l_point) in (jl_t3 + (ji((l_column * RaceTrackRandomDropCellPositionGenerator__uget_cellHeight(this))))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pickedUpLayerInterfaceFactory: int64 = jm_getRandomInstance_0(DropLayerFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_tiledLayer: int64 = jm_getAllBinaryTiledLayer_0(RaceTrackRandomDropCellPositionGenerator__uget_raceTrackGeographicMap(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pickupLayer: int64 = (do local jv_t4: int64 = PickupLayerCircularStaticPool__s_getInstance_0() local jv_t5: int64 = l_pickedUpLayerInterfaceFactory local jv_t6: int64 = l_x local jv_t7: int64 = l_y local jv_t8: int64 = ji((jm_getZP_0(l_tiledLayer) + 3)) in jm_getInstanceXYZ_4__hOIII(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTiledLayer_1__hO(l_pickupLayer, l_tiledLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_allBinaryLayerManager, jr_strOf(l_pickupLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

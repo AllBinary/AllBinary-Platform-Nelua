@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.input.motion.gesture.observer
+-- jclass MotionEventCircularPool extends Object
+-- jfield MotionEventCircularPool MIN eventPool
+global MotionEventCircularPool__sinit: int64 = 0
+function MotionEventCircularPool__clinit(): int64
+	if (MotionEventCircularPool__sinit ~= 0) then
+		return 0
+	end
+	MotionEventCircularPool__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MotionEventCircularPool__initFields(this: int64): int64
+	MotionEventCircularPool__uset_MIN(this, jm_getId_0(jgetf_LAST_MOTION(TouchMotionGestureFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionEventCircularPool__uset_eventPool(this, AllBinaryEventCircularPool__new_1(ji((do local jl_t0: int64 = (ji((jgetf_MAX(InputFactory__s_getInstance_0()) - 1))) in (jl_t0 - MotionEventCircularPool__uget_MIN(this)) end))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionEventCircularPool__s_createPool_1__pI(p_id: int64): int64
+	MotionEventCircularPool__clinit()
+	local l_id: int64 = p_id
+	return MotionEventCircularPool__new_1(l_id)
+end
+function MotionEventCircularPool__init_1(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionEventCircularPool__initFields(this)
+	do local jv_t0: int64 = MotionEventCircularPool__uget_eventPool(this) local jv_t1: int64 = MotionEventFactory__new_2(MotionEventCircularPool__uget_eventPool(this), l_id) jm_initAllBinaryEventCircularPool_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionEventCircularPool__new_1(p_id: int64): int64
+	MotionEventCircularPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionEventCircularPool local jv_t1: int64 = jsize_MotionEventCircularPool in jnew(jv_t0, jv_t1) end)
+	MotionEventCircularPool__init_1(this, p_id)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MotionEventCircularPool__m_getInstance_1__pO(this: int64, p_motionGestureInput: int64): int64
+	local l_motionGestureInput: int64 = p_motionGestureInput
+	return (do local jv_t1: int64 = MotionEventCircularPool__uget_eventPool(this) local jv_t2: int64 = ji((do local jl_t0: int64 = jm_getId_0(l_motionGestureInput) in (jl_t0 - MotionEventCircularPool__uget_MIN(this)) end)) in jm_getInstance_1__hI(jv_t1, jv_t2) end)
+end
+

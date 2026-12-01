@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.graphics
+-- jclass GPointCircularPool extends BaseCircularPool
+global GPointCircularPool__sinit: int64 = 0
+function GPointCircularPool__clinit(): int64
+	if (GPointCircularPool__sinit ~= 0) then
+		return 0
+	end
+	GPointCircularPool__sinit = 1
+	BaseCircularPool__clinit()
+	return 0
+end
+function GPointCircularPool__initFields(this: int64): int64
+	return 0
+end
+function GPointCircularPool__init_1(this: int64, p_size: int64): int64
+	local l_size: int64 = p_size
+	BaseCircularPool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GPointCircularPool__initFields(this)
+	GPointCircularPool__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(l_size))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GPointCircularPool__uset_OBJECT_ARRAY(this, jr_newArray(l_size))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_size - 1))
+		local jfirst_N66444: boolean = true
+		while true do
+			if (not jfirst_N66444) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N66444 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			do local jv_t0: int64 = GPointCircularPool__uget_OBJECT_ARRAY(this) local jv_t1: int64 = l_index local jv_t2: int64 = CustomGPoint__s_getInstance3_2__hII(0, 0) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GPointCircularPool__new_1(p_size: int64): int64
+	GPointCircularPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GPointCircularPool local jv_t1: int64 = jsize_GPointCircularPool in jnew(jv_t0, jv_t1) end)
+	GPointCircularPool__init_1(this, p_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

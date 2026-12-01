@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.business.init
+-- jclass InitInfo2 extends Object
+-- jfield InitInfo2 directory
+global InitInfo2__sinit: int64 = 0
+global InitInfo2__sv_instance: int64 = 0
+function InitInfo2__sget_instance(): int64
+	InitInfo2__clinit()
+	return InitInfo2__sv_instance
+end
+function InitInfo2__sset_instance(v: int64): int64
+	InitInfo2__clinit()
+	InitInfo2__sv_instance = v
+	return v
+end
+function InitInfo2__clinit(): int64
+	if (InitInfo2__sinit ~= 0) then
+		return 0
+	end
+	InitInfo2__sinit = 1
+	Object__clinit()
+	InitInfo2__sv_instance = InitInfo2__new_0()
+	return 0
+end
+function InitInfo2__initFields(this: int64): int64
+	InitInfo2__uset_directory(this, Directory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo2__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InitInfo2__initFields(this)
+end
+function InitInfo2__new_0(): int64
+	InitInfo2__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InitInfo2 local jv_t1: int64 = jsize_InitInfo2 in jnew(jv_t0, jv_t1) end)
+	InitInfo2__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InitInfo2__s_getInstance_0(): int64
+	InitInfo2__clinit()
+	return InitInfo2__sget_instance()
+end
+function InitInfo2__m_isTestHtmlPathValid_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return jm_create_1__hO(InitInfo2__uget_directory(this), l_value)
+end
+function InitInfo2__m_isMainPathValid_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return jm_create_1__hO(InitInfo2__uget_directory(this), l_value)
+end
+

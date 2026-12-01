@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.game
+-- jclass BasicHighScoresGameInfoFactory extends Object
+-- jfield BasicHighScoresGameInfoFactory MULTI_PLAYER_SERVER SINGLE_PLAYER_SERVER
+global BasicHighScoresGameInfoFactory__sinit: int64 = 0
+global BasicHighScoresGameInfoFactory__sv_SINGLETON: int64 = 0
+function BasicHighScoresGameInfoFactory__sget_SINGLETON(): int64
+	BasicHighScoresGameInfoFactory__clinit()
+	return BasicHighScoresGameInfoFactory__sv_SINGLETON
+end
+function BasicHighScoresGameInfoFactory__sset_SINGLETON(v: int64): int64
+	BasicHighScoresGameInfoFactory__clinit()
+	BasicHighScoresGameInfoFactory__sv_SINGLETON = v
+	return v
+end
+function BasicHighScoresGameInfoFactory__clinit(): int64
+	if (BasicHighScoresGameInfoFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicHighScoresGameInfoFactory__sinit = 1
+	Object__clinit()
+	BasicHighScoresGameInfoFactory__sv_SINGLETON = BasicHighScoresGameInfoFactory__new_0()
+	return 0
+end
+function BasicHighScoresGameInfoFactory__initFields(this: int64): int64
+	BasicHighScoresGameInfoFactory__uset_MULTI_PLAYER_SERVER(this, (do local jv_t0: int64 = jgetf_MULTI_PLAYER(GameTypeFactory__s_getInstance_0()) local jv_t1: int64 = GameMode__sget_SERVER() local jv_t2: int64 = jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()) in GameInfo__new_5(jv_t0, jv_t1, jv_t2, 0, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHighScoresGameInfoFactory__uset_SINGLE_PLAYER_SERVER(this, (do local jv_t3: int64 = jgetf_SINGLE_PLAYER(GameTypeFactory__s_getInstance_0()) local jv_t4: int64 = GameMode__sget_SERVER() local jv_t5: int64 = jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()) in GameInfo__new_5(jv_t3, jv_t4, jv_t5, 0, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicHighScoresGameInfoFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicHighScoresGameInfoFactory__initFields(this)
+end
+function BasicHighScoresGameInfoFactory__new_0(): int64
+	BasicHighScoresGameInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicHighScoresGameInfoFactory local jv_t1: int64 = jsize_BasicHighScoresGameInfoFactory in jnew(jv_t0, jv_t1) end)
+	BasicHighScoresGameInfoFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicHighScoresGameInfoFactory__s_getInstance_0(): int64
+	BasicHighScoresGameInfoFactory__clinit()
+	return BasicHighScoresGameInfoFactory__sget_SINGLETON()
+end
+

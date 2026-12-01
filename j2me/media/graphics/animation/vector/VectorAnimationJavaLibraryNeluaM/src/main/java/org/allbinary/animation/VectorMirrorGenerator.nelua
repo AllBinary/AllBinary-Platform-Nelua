@@ -1,0 +1,182 @@
+-- jpackage org.allbinary.animation
+-- jclass VectorMirrorGenerator extends Object
+-- jfield VectorMirrorGenerator logUtil vectorAnimationUtil
+global VectorMirrorGenerator__sinit: int64 = 0
+global VectorMirrorGenerator__sv_instance: int64 = 0
+function VectorMirrorGenerator__sget_instance(): int64
+	VectorMirrorGenerator__clinit()
+	return VectorMirrorGenerator__sv_instance
+end
+function VectorMirrorGenerator__sset_instance(v: int64): int64
+	VectorMirrorGenerator__clinit()
+	VectorMirrorGenerator__sv_instance = v
+	return v
+end
+function VectorMirrorGenerator__clinit(): int64
+	if (VectorMirrorGenerator__sinit ~= 0) then
+		return 0
+	end
+	VectorMirrorGenerator__sinit = 1
+	Object__clinit()
+	VectorMirrorGenerator__sv_instance = VectorMirrorGenerator__new_0()
+	return 0
+end
+function VectorMirrorGenerator__initFields(this: int64): int64
+	VectorMirrorGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorMirrorGenerator__uset_vectorAnimationUtil(this, VectorAnimationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorMirrorGenerator__s_getInstance_0(): int64
+	VectorMirrorGenerator__clinit()
+	return VectorMirrorGenerator__sget_instance()
+end
+function VectorMirrorGenerator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorMirrorGenerator__initFields(this)
+	return 0
+end
+function VectorMirrorGenerator__new_0(): int64
+	VectorMirrorGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VectorMirrorGenerator local jv_t1: int64 = jsize_VectorMirrorGenerator in jnew(jv_t0, jv_t1) end)
+	VectorMirrorGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VectorMirrorGenerator__m_getInstance_2__pAI(this: int64, p_points: int64, p_width: int64): int64
+	local l_points: int64 = p_points
+	local l_width: int64 = p_width
+	while true do
+		local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_pointBasicArrayList: int64 = 0
+		local l_nextPoints: int64 = 0
+		local l_size2: int64 = 0
+		local l_size: int64 = jr_alen(l_points)
+		local l_pointsBasicArrayList: int64 = BasicArrayListS__new_1(l_size)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_frame: int64 = 0
+			local jfirst_N68710: boolean = true
+			while true do
+				if (not jfirst_N68710) then
+					l_frame = ji((l_frame + 1))
+				end
+				jfirst_N68710 = false
+				if (not (l_frame < l_size)) then
+					break
+				end
+				l_nextPoints = jr_aget(l_points, l_frame)
+				if (jexc ~= 0) then
+					break
+				end
+				l_size2 = jr_alen(l_nextPoints)
+				l_pointBasicArrayList = BasicArrayListS__new_1(l_size2)
+				if (jexc ~= 0) then
+					break
+				end
+				do
+					local l_index: int64 = 0
+					local jfirst_N68828: boolean = true
+					while true do
+						if (not jfirst_N68828) then
+							l_index = ji((l_index + 1))
+						end
+						jfirst_N68828 = false
+						if (not (l_index < l_size2)) then
+							break
+						end
+						jm_add_1__hU(l_pointBasicArrayList, (do local jv_t0: int64 = l_pointFactory local jv_t1: int64 = jr_aget(jr_aget(l_nextPoints, l_index), 0) local jv_t2: int64 = jr_aget(jr_aget(l_nextPoints, l_index), 1) in jm_createXY_2__hUU(jv_t0, jv_t1, jv_t2) end))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hO(l_pointsBasicArrayList, l_pointBasicArrayList)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index_d1: int64 = 0
+			local jfirst_N69097: boolean = true
+			while true do
+				if (not jfirst_N69097) then
+					l_index_d1 = ji((l_index_d1 + 1))
+				end
+				jfirst_N69097 = false
+				if (not (l_index_d1 < jr_alen(l_points))) then
+					break
+				end
+				jm_add_1__hU(l_pointsBasicArrayList, jm_getInstance_2__hOI(this, jr_aget(jgetf_objectArray(l_pointsBasicArrayList), l_index_d1), l_width))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_newPoints: int64 = jm_toAnimationArrayFromListOfPointList_1__hO(VectorMirrorGenerator__uget_vectorAnimationUtil(this), l_pointsBasicArrayList)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_newPoints
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = VectorMirrorGenerator__uget_logUtil(this) local jv_t4: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t5: int64 = this local jv_t6: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t7: int64 = l_e jm_put_4__hSOSU(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorMirrorGenerator__m_getInstance_2__pOI(this: int64, p_pointBasicArrayList: int64, p_width: int64): int64
+	local l_pointBasicArrayList: int64 = p_pointBasicArrayList
+	local l_width: int64 = p_width
+	local l_graphicsPipe: int64 = BasicGraphicsPipeline__new_1(l_pointBasicArrayList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_createMatrix_0(l_graphicsPipe)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_mirror_1__hI(l_graphicsPipe, l_width)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getMatrix_0(l_graphicsPipe)
+end
+

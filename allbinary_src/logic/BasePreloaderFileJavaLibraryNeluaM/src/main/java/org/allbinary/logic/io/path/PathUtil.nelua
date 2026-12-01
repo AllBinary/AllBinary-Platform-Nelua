@@ -1,0 +1,178 @@
+-- jpackage org.allbinary.logic.io.path
+-- jclass PathUtil extends Object
+-- jfield PathUtil abPathData filePathData
+global PathUtil__sinit: int64 = 0
+global PathUtil__sv_instance: int64 = 0
+function PathUtil__sget_instance(): int64
+	PathUtil__clinit()
+	return PathUtil__sv_instance
+end
+function PathUtil__sset_instance(v: int64): int64
+	PathUtil__clinit()
+	PathUtil__sv_instance = v
+	return v
+end
+function PathUtil__clinit(): int64
+	if (PathUtil__sinit ~= 0) then
+		return 0
+	end
+	PathUtil__sinit = 1
+	Object__clinit()
+	PathUtil__sv_instance = PathUtil__new_0()
+	return 0
+end
+function PathUtil__initFields(this: int64): int64
+	PathUtil__uset_abPathData(this, AbPathData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathUtil__uset_filePathData(this, FilePathData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PathUtil__s_getInstance_0(): int64
+	PathUtil__clinit()
+	return PathUtil__sget_instance()
+end
+function PathUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathUtil__initFields(this)
+	return 0
+end
+function PathUtil__new_0(): int64
+	PathUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathUtil local jv_t1: int64 = jsize_PathUtil in jnew(jv_t0, jv_t1) end)
+	PathUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PathUtil__m_getExtensionWithAbFilePath_1__pO(this: int64, p_abFilePath: int64): int64
+	local l_abFilePath: int64 = p_abFilePath
+	return (do local jv_t0: int64 = PathUtil__uget_abPathData(this) local jv_t1: int64 = jm_toString_0(l_abFilePath) in jm_getExtension_1__hS(jv_t0, jv_t1) end)
+end
+function PathUtil__m_getExtensionWithAbPath_1__pO(this: int64, p_abPath: int64): int64
+	local l_abPath: int64 = p_abPath
+	return (do local jv_t0: int64 = PathUtil__uget_abPathData(this) local jv_t1: int64 = jm_toString_0(l_abPath) in jm_getExtension_1__hS(jv_t0, jv_t1) end)
+end
+function PathUtil__m_getWithoutExtensionWithAbFilePath_1__pO(this: int64, p_abFilePath: int64): int64
+	local l_abFilePath: int64 = p_abFilePath
+	return jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abFilePath))
+end
+function PathUtil__m_getWithoutExtensionWithAbPath_1__pO(this: int64, p_abPath: int64): int64
+	local l_abPath: int64 = p_abPath
+	return jm_getWithoutExtension_1__hS(this, jm_toString_0(l_abPath))
+end
+function PathUtil__m_getWithoutExtension_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	local l_indexOfFileExtensionDelmiter: int64 = jm_getExtensionIndex_1__hS(PathUtil__uget_abPathData(this), l_filePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pathWithoutExtension: int64 = l_filePath
+	if (l_indexOfFileExtensionDelmiter >= 0) then
+		l_pathWithoutExtension = jm_substring_2__hII(l_filePath, 0, l_indexOfFileExtensionDelmiter)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_pathWithoutExtension
+end
+function PathUtil__m_isValid_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	if jt(jm_isValidStart_1__hS(this, l_path)) then
+		if jt(jm_isValidEnd_1__hS(this, l_path)) then
+			return 1
+		end
+	end
+	return 0
+end
+function PathUtil__m_isValidStart_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	if ((do local jl_t0: int64 = jm_charAt_1__hI(l_path, 0) in (jl_t0 == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this))) end) or (jm_charAt_1__hI(l_path, 0) == 46)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function PathUtil__m_isValidEnd_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_path)) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_charAt_1__hI(l_path, ji((jm_length_0(l_path) - 1))) in (jl_t0 == jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this))) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function PathUtil__m_adjustStart_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	if jt(jnot(jm_isValidStart_1__hS(this, l_path))) then
+		l_path = jr_concat(jgetf_SEPARATOR(PathUtil__uget_abPathData(this)), l_path)
+	end
+	return l_path
+end
+function PathUtil__m_adjustEnd_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	if jt(jnot(jm_isValidEnd_1__hS(this, l_path))) then
+		l_path = jr_concat(l_path, jgetf_SEPARATOR(PathUtil__uget_abPathData(this)))
+	end
+	return l_path
+end
+function PathUtil__m_adjust_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_path)) then
+		return jgetf_SEPARATOR(PathUtil__uget_abPathData(this))
+	end
+	if (jm_indexOf_1__hS(l_path, jr_str("\\")) >= 0) then
+		l_path = String__m_replaceChar_2(l_path, 92, jgetf_SEPARATORCHAR(PathUtil__uget_abPathData(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_path
+end
+function PathUtil__m_removeNameFromPath_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	local l_endIndex: int64 = jm_lastIndexOf_1__hS(l_path, jgetf_SEPARATOR(PathUtil__uget_abPathData(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_endIndex < 0) then
+		l_endIndex = String__m_lastIndexOfChar_1(l_path, jgetf_SEPARATORCHAR(PathUtil__uget_filePathData(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (l_endIndex < 0) then
+		return AbPath__s_createAbPath_0()
+	end
+	if (jm_length_0(l_path) == ji((l_endIndex + 1))) then
+		return jm_removeNameFromPath_1__hS(this, jm_substring_2__hII(l_path, 0, ji((l_endIndex - 1))))
+	else
+		local l_pathWithoutName: int64 = jm_substring_2__hII(l_path, 0, l_endIndex)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return AbPath__new_2(l_pathWithoutName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	end
+	return 0
+end
+

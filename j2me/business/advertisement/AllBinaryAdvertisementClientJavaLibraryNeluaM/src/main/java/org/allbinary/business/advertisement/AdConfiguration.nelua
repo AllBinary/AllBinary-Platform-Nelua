@@ -1,0 +1,67 @@
+-- jpackage org.allbinary.business.advertisement
+-- jclass AdConfiguration extends Object
+-- jfield AdConfiguration INNERACTIVE LEADBOLT ADMOB
+global AdConfiguration__sinit: int64 = 0
+function AdConfiguration__clinit(): int64
+	if (AdConfiguration__sinit ~= 0) then
+		return 0
+	end
+	AdConfiguration__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AdConfiguration__initFields(this: int64): int64
+	return 0
+end
+function AdConfiguration__init_1(this: int64, p_advertIdArray: int64): int64
+	local l_advertIdArray: int64 = p_advertIdArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdConfiguration__initFields(this)
+	AdConfiguration__uset_INNERACTIVE(this, jr_aget(l_advertIdArray, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdConfiguration__uset_ADMOB(this, jr_aget(l_advertIdArray, 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdConfiguration__uset_LEADBOLT(this, jr_aget(l_advertIdArray, 2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdConfiguration__new_1(p_advertIdArray: int64): int64
+	AdConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdConfiguration local jv_t1: int64 = jsize_AdConfiguration in jnew(jv_t0, jv_t1) end)
+	AdConfiguration__init_1(this, p_advertIdArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdConfiguration__m_getValidAdSpots_0(this: int64): int64
+	return jr_newArray(0)
+end
+function AdConfiguration__m_process_1__pO(this: int64, p_gameState: int64): int64
+	local l_gameState: int64 = p_gameState
+	return 0
+end
+function AdConfiguration__m_processDemo_1__pI(this: int64, p_state: int64): int64
+	local l_state: int64 = p_state
+	return 0
+end
+function AdConfiguration__m_setShowAds_0(this: int64): int64
+	return 0
+end
+function AdConfiguration__m_setToggleAds_1__pZ(this: int64, p_showAds: int64): int64
+	local l_showAds: int64 = p_showAds
+	return 0
+end
+function AdConfiguration__m_isShowAds_0(this: int64): int64
+	return 1
+end
+

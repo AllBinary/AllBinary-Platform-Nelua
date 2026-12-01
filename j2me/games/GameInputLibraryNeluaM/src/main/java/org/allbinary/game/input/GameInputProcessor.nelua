@@ -1,0 +1,73 @@
+-- jpackage org.allbinary.game.input
+-- jclass GameInputProcessor extends Object
+global GameInputProcessor__sinit: int64 = 0
+global GameInputProcessor__sv_instance: int64 = 0
+function GameInputProcessor__sget_instance(): int64
+	GameInputProcessor__clinit()
+	return GameInputProcessor__sv_instance
+end
+function GameInputProcessor__sset_instance(v: int64): int64
+	GameInputProcessor__clinit()
+	GameInputProcessor__sv_instance = v
+	return v
+end
+function GameInputProcessor__clinit(): int64
+	if (GameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	GameInputProcessor__sinit = 1
+	Object__clinit()
+	GameInputProcessor__sv_instance = GameInputProcessor__new_0()
+	return 0
+end
+function GameInputProcessor__initFields(this: int64): int64
+	return 0
+end
+function GameInputProcessor__s_getInstance_0(): int64
+	GameInputProcessor__clinit()
+	return GameInputProcessor__sget_instance()
+end
+function GameInputProcessor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputProcessor__initFields(this)
+	return 0
+end
+function GameInputProcessor__new_0(): int64
+	GameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputProcessor local jv_t1: int64 = jsize_GameInputProcessor in jnew(jv_t0, jv_t1) end)
+	GameInputProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameInputProcessor__m_processEvent_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_gameKeyEvent: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	return 0
+end
+function GameInputProcessor__m_processReleasedEvent_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_gameKeyEvent: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	return 0
+end
+function GameInputProcessor__m_processAnalog_3__pOOI(this: int64, p_allbinaryLayerManager: int64, p_gameKeyEvent: int64, p_analogValue: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	local l_analogValue: int64 = p_analogValue
+	return 0
+end
+function GameInputProcessor__m_process_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_keyAsInteger: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_keyAsInteger: int64 = p_keyAsInteger
+	return 0
+end
+function GameInputProcessor__m_processReleased_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_keyAsInteger: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_keyAsInteger: int64 = p_keyAsInteger
+	return 0
+end
+

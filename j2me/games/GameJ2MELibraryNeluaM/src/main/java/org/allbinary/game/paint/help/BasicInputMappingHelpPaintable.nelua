@@ -1,0 +1,172 @@
+-- jpackage org.allbinary.game.paint.help
+-- jclass BasicInputMappingHelpPaintable extends HelpPaintable
+-- jfield BasicInputMappingHelpPaintable gameInputMappingArray NONE
+global BasicInputMappingHelpPaintable__sinit: int64 = 0
+function BasicInputMappingHelpPaintable__clinit(): int64
+	if (BasicInputMappingHelpPaintable__sinit ~= 0) then
+		return 0
+	end
+	BasicInputMappingHelpPaintable__sinit = 1
+	HelpPaintable__clinit()
+	return 0
+end
+function BasicInputMappingHelpPaintable__initFields(this: int64): int64
+	BasicInputMappingHelpPaintable__uset_NONE(this, jgetf_NONE(GameKeyFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicInputMappingHelpPaintable__init_2(this: int64, p_gameInputMappingArray: int64, p_basicColor: int64): int64
+	local l_gameInputMappingArray: int64 = p_gameInputMappingArray
+	local l_basicColor: int64 = p_basicColor
+	HelpPaintable__init_3(this, jr_str("Help Screen"), jgetf_BLACK(BasicColorFactory__s_getInstance_0()), l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicInputMappingHelpPaintable__initFields(this)
+	BasicInputMappingHelpPaintable__uset_gameInputMappingArray(this, l_gameInputMappingArray)
+	do local jv_t0: int64 = this local jv_t1: int64 = BasicInputMappingHelpPaintable__uget_NONE(this) local jv_t2: int64 = BasicInputMappingHelpPaintable__uget_NONE(this) jm_update_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicInputMappingHelpPaintable__new_2(p_gameInputMappingArray: int64, p_basicColor: int64): int64
+	BasicInputMappingHelpPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicInputMappingHelpPaintable local jv_t1: int64 = jsize_BasicInputMappingHelpPaintable in jnew(jv_t0, jv_t1) end)
+	BasicInputMappingHelpPaintable__init_2(this, p_gameInputMappingArray, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicInputMappingHelpPaintable__m_update_2__pOO(this: int64, p_selectedGameKey: int64, p_selectedInput: int64): int64
+	local l_selectedGameKey: int64 = p_selectedGameKey
+	local l_selectedInput: int64 = p_selectedInput
+	local l_gameKeyMapping: int64 = jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_EQUAL: int64 = jr_str(" = ")
+	local l_stringMaker: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this))
+	local l_keyInfo: int64 = jr_newArray(l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameInputMapping: int64 = 0
+	local l_gameKey: int64 = 0
+	local l_list: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N69665: boolean = true
+		while true do
+			if (not jfirst_N69665) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69665 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_gameInputMapping = jr_aget(BasicInputMappingHelpPaintable__uget_gameInputMappingArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_gameKey = jm_getGameKey_0(l_gameInputMapping)
+			if (jexc ~= 0) then
+				break
+			end
+			l_list = jm_getMappedInput_1__hO(jm_getInputMapping_0(l_gameKeyMapping), l_gameKey)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_keyInfo, l_index, jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, jm_getName_0(l_gameInputMapping)), l_EQUAL) local jv_t1: int64 = jr_strOf(jm_get_1__hO(this, l_list)) in jm_append_1(jv_t0, jv_t1) end)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	HelpPaintable__m_setInputInfoP_1__hA(this, l_keyInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicInputMappingHelpPaintable__m_get_1__pO(this: int64, p_keyList: int64): int64
+	local l_keyList: int64 = p_keyList
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_AND: int64 = jr_str("and ")
+	local l_key: int64 = 0
+	local l_size: int64 = jm_size_0(l_keyList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70340: boolean = true
+		while true do
+			if (not jfirst_N70340) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70340 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_key = jr_aget(jgetf_objectArray(l_keyList), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getName_0(l_key))
+			if (jexc ~= 0) then
+				break
+			end
+			if (ji((l_index + 1)) < jm_size_0(l_keyList)) then
+				if (jm_size_0(l_keyList) == 2) then
+					jm_append_1__hS(jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps)), l_AND)
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					if (ji((l_index + 2)) == jm_size_0(l_keyList)) then
+						jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer, l_AND)
+						if (jexc ~= 0) then
+							break
+						end
+					else
+						jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonSeps))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

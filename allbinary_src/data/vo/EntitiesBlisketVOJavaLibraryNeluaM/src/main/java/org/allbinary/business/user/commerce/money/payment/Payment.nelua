@@ -1,0 +1,447 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment
+-- jclass Payment extends Object implements PaymentInterface DomNodeInterface
+-- jfield Payment name expiration encryption number id type tenderType transactionType aba account accountType authorizationCode checkNumber checkType driversLicense magneticInkCheckReader isDefault
+global Payment__sinit: int64 = 0
+function Payment__clinit(): int64
+	if (Payment__sinit ~= 0) then
+		return 0
+	end
+	Payment__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Payment__initFields(this: int64): int64
+	Payment__uset_isDefault(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Payment__init_1(this: int64, p_payment: int64): int64
+	local l_payment: int64 = p_payment
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__initFields(this)
+	Payment__uset_name(this, jm_get_1__hS(l_payment, PaymentData__sget_NAME()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_type(this, jm_get_1__hS(l_payment, PaymentData__sget_TYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_expiration(this, jm_get_1__hS(l_payment, PaymentData__sget_EXPIRATION()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_encryption(this, jm_get_1__hS(l_payment, jgetf_ENCRYPTION(EntryData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_number(this, (do local jv_t0: int64 = SuperCrypt__new_1(jm_intValue_0(Integer__new_1(Payment__uget_encryption(this)))) local jv_t1: int64 = jm_get_1__hS(l_payment, PaymentData__sget_NUMBER()) in jm_decrypt_1__hO(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_id(this, jm_get_1__hS(l_payment, PaymentData__sget_ID()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_def: int64 = jm_get_1__hS(l_payment, jgetf_DEFAULT(EntryData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((l_def ~= 0) and (jm_compareTo_1__hS(l_def, jgetf_DEFAULT(EntryData__s_getInstance_0())) == 0)) then
+		Payment__uset_isDefault(this, 1)
+	else
+		Payment__uset_isDefault(this, 0)
+	end
+	Payment__uset_tenderType(this, jm_get_1__hS(l_payment, PaymentData__sget_TENDERTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_transactionType(this, jm_get_1__hS(l_payment, PaymentData__sget_TRANSACTIONTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_aba(this, jm_get_1__hS(l_payment, PaymentData__sget_ABA()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_account(this, jm_get_1__hS(l_payment, PaymentData__sget_ACCOUNT()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_accountType(this, jm_get_1__hS(l_payment, PaymentData__sget_ACCOUNTTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_authorizationCode(this, jm_get_1__hS(l_payment, PaymentData__sget_AUTHORIZATIONCODE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_checkNumber(this, jm_get_1__hS(l_payment, PaymentData__sget_CHECKNUMBER()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_checkType(this, jm_get_1__hS(l_payment, PaymentData__sget_CHECKTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_driversLicense(this, jm_get_1__hS(l_payment, PaymentData__sget_DRIVERSLICENSE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_magneticInkCheckReader(this, jm_get_1__hS(l_payment, PaymentData__sget_MAGNETICINKCHECKREADER()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Payment__new_1(p_payment: int64): int64
+	Payment__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Payment local jv_t1: int64 = jsize_Payment in jnew(jv_t0, jv_t1) end)
+	Payment__init_1(this, p_payment)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Payment__init_b_1(this: int64, p_request: int64): int64
+	local l_request: int64 = p_request
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__initFields(this)
+	Payment__uset_name(this, jm_getParameter_1__hS(l_request, PaymentData__sget_NAME()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_type(this, jm_getParameter_1__hS(l_request, PaymentData__sget_TYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_expiration(this, jm_getParameter_1__hS(l_request, PaymentData__sget_EXPIRATION()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_number(this, jm_getParameter_1__hS(l_request, PaymentData__sget_NUMBER()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_tenderType(this, jm_getParameter_1__hS(l_request, PaymentData__sget_TENDERTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_transactionType(this, jm_getParameter_1__hS(l_request, PaymentData__sget_TRANSACTIONTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_aba(this, jm_getParameter_1__hS(l_request, PaymentData__sget_ABA()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_account(this, jm_getParameter_1__hS(l_request, PaymentData__sget_ACCOUNT()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_accountType(this, jm_getParameter_1__hS(l_request, PaymentData__sget_ACCOUNTTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_authorizationCode(this, jm_getParameter_1__hS(l_request, PaymentData__sget_AUTHORIZATIONCODE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_checkNumber(this, jm_getParameter_1__hS(l_request, PaymentData__sget_CHECKNUMBER()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_checkType(this, jm_getParameter_1__hS(l_request, PaymentData__sget_CHECKTYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_driversLicense(this, jm_getParameter_1__hS(l_request, PaymentData__sget_DRIVERSLICENSE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__uset_magneticInkCheckReader(this, jm_getParameter_1__hS(l_request, PaymentData__sget_MAGNETICINKCHECKREADER()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Payment__new_b_1(p_request: int64): int64
+	Payment__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Payment local jv_t1: int64 = jsize_Payment in jnew(jv_t0, jv_t1) end)
+	Payment__init_b_1(this, p_request)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Payment__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Payment__initFields(this)
+	return 0
+end
+function Payment__new_0(): int64
+	Payment__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Payment local jv_t1: int64 = jsize_Payment in jnew(jv_t0, jv_t1) end)
+	Payment__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Payment__m_isValid_0(this: int64): int64
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_aFalse: int64 = 0
+	if ((Payment__uget_name(this) == 0) or ((do local jv_t0: int64 = Payment__uget_name(this) local jv_t1: int64 = jgetf_EMPTY_STRING(l_stringUtil) in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0)) then
+		return l_aFalse
+	end
+	if ((Payment__uget_type(this) == 0) or ((do local jv_t2: int64 = Payment__uget_type(this) local jv_t3: int64 = jgetf_EMPTY_STRING(l_stringUtil) in jm_compareTo_1__hS(jv_t2, jv_t3) end) == 0)) then
+		return l_aFalse
+	end
+	if ((Payment__uget_expiration(this) == 0) or ((do local jv_t4: int64 = Payment__uget_expiration(this) local jv_t5: int64 = jgetf_EMPTY_STRING(l_stringUtil) in jm_compareTo_1__hS(jv_t4, jv_t5) end) == 0)) then
+		return l_aFalse
+	end
+	if ((Payment__uget_number(this) == 0) or ((do local jv_t6: int64 = Payment__uget_number(this) local jv_t7: int64 = jgetf_EMPTY_STRING(l_stringUtil) in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0)) then
+		return l_aFalse
+	end
+	if (do local jl_t8: int64 = jm_length_0(Payment__uget_number(this)) in (jl_t8 > CreditCardType__sget_MAXLEN()) end) then
+		return l_aFalse
+	end
+	return 1
+end
+function Payment__m_setTenderType_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_tenderType(this, l_value)
+	return 0
+end
+function Payment__m_setTransactionType_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_transactionType(this, l_value)
+	return 0
+end
+function Payment__m_setAuthorizationCode_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_authorizationCode(this, l_value)
+	return 0
+end
+function Payment__m_setCheckType_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_checkType(this, l_value)
+	return 0
+end
+function Payment__m_setCheckNumber_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_checkNumber(this, l_value)
+	return 0
+end
+function Payment__m_setDriversLicense_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_driversLicense(this, l_value)
+	return 0
+end
+function Payment__m_setMagneticInkCheckReader_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_magneticInkCheckReader(this, l_value)
+	return 0
+end
+function Payment__m_setAba_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_aba(this, l_value)
+	return 0
+end
+function Payment__m_setAccountType_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_accountType(this, l_value)
+	return 0
+end
+function Payment__m_setName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_name(this, l_value)
+	return 0
+end
+function Payment__m_setType_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_type(this, l_value)
+	return 0
+end
+function Payment__m_setExpiration_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_expiration(this, l_value)
+	return 0
+end
+function Payment__m_setNumber_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	Payment__uset_number(this, l_value)
+	return 0
+end
+function Payment__m_getId_0(this: int64): int64
+	return Payment__uget_id(this)
+end
+function Payment__m_getName_0(this: int64): int64
+	return Payment__uget_name(this)
+end
+function Payment__m_getType_0(this: int64): int64
+	return Payment__uget_type(this)
+end
+function Payment__m_getExpiration_0(this: int64): int64
+	return Payment__uget_expiration(this)
+end
+function Payment__m_getEncryption_0(this: int64): int64
+	return Payment__uget_encryption(this)
+end
+function Payment__m_getNumber_0(this: int64): int64
+	return Payment__uget_number(this)
+end
+function Payment__m_getTenderType_0(this: int64): int64
+	return Payment__uget_tenderType(this)
+end
+function Payment__m_getTransactionType_0(this: int64): int64
+	return Payment__uget_transactionType(this)
+end
+function Payment__m_getAba_0(this: int64): int64
+	return Payment__uget_aba(this)
+end
+function Payment__m_getAccount_0(this: int64): int64
+	return Payment__uget_account(this)
+end
+function Payment__m_getAccountType_0(this: int64): int64
+	return Payment__uget_accountType(this)
+end
+function Payment__m_getAuthorizationCode_0(this: int64): int64
+	return Payment__uget_authorizationCode(this)
+end
+function Payment__m_getCheckNumber_0(this: int64): int64
+	return Payment__uget_checkNumber(this)
+end
+function Payment__m_getCheckType_0(this: int64): int64
+	return Payment__uget_checkType(this)
+end
+function Payment__m_getDriversLicense_0(this: int64): int64
+	return Payment__uget_driversLicense(this)
+end
+function Payment__m_getMagneticInkCheckReader_0(this: int64): int64
+	return Payment__uget_magneticInkCheckReader(this)
+end
+function Payment__m_getLastFour_0(this: int64): int64
+	if ((do local jl_t0: int64 = jm_length_0(Payment__uget_number(this)) in (jl_t0 > PaymentData__sget_MIN()) end) and (do local jl_t1: int64 = jm_length_0(Payment__uget_number(this)) in (jl_t1 <= PaymentData__sget_MAX()) end)) then
+		return (do local jv_t2: int64 = Payment__uget_number(this) local jv_t3: int64 = ji((jm_length_0(Payment__uget_number(this)) - 4)) in jm_substring_1__hI(jv_t2, jv_t3) end)
+	else
+		return jr_str("Invalid #")
+	end
+	return 0
+end
+function Payment__m_isDefault_0(this: int64): int64
+	return Payment__uget_isDefault(this)
+end
+function Payment__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = PaymentData__sget_NAME() local jv_t2: int64 = Payment__uget_name(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = PaymentData__sget_TYPE() local jv_t5: int64 = Payment__uget_type(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = PaymentData__sget_EXPIRATION() local jv_t8: int64 = Payment__uget_expiration(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = PaymentData__sget_NUMBER() local jv_t11: int64 = jm_getLastFour_0(this) jm_put_2__hSO(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_hashMap local jv_t13: int64 = PaymentData__sget_TENDERTYPE() local jv_t14: int64 = Payment__uget_tenderType(this) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_hashMap local jv_t16: int64 = PaymentData__sget_TRANSACTIONTYPE() local jv_t17: int64 = Payment__uget_transactionType(this) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_hashMap local jv_t19: int64 = PaymentData__sget_ABA() local jv_t20: int64 = Payment__uget_aba(this) jm_put_2__hSS(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_hashMap local jv_t22: int64 = PaymentData__sget_ACCOUNT() local jv_t23: int64 = Payment__uget_account(this) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_hashMap local jv_t25: int64 = PaymentData__sget_ACCOUNTTYPE() local jv_t26: int64 = Payment__uget_accountType(this) jm_put_2__hSS(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t27: int64 = l_hashMap local jv_t28: int64 = PaymentData__sget_AUTHORIZATIONCODE() local jv_t29: int64 = Payment__uget_authorizationCode(this) jm_put_2__hSS(jv_t27, jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = l_hashMap local jv_t31: int64 = PaymentData__sget_CHECKNUMBER() local jv_t32: int64 = Payment__uget_checkNumber(this) jm_put_2__hSS(jv_t30, jv_t31, jv_t32) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t33: int64 = l_hashMap local jv_t34: int64 = PaymentData__sget_DRIVERSLICENSE() local jv_t35: int64 = Payment__uget_driversLicense(this) jm_put_2__hSS(jv_t33, jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = l_hashMap local jv_t37: int64 = PaymentData__sget_MAGNETICINKCHECKREADER() local jv_t38: int64 = Payment__uget_magneticInkCheckReader(this) jm_put_2__hSS(jv_t36, jv_t37, jv_t38) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(Payment__uget_isDefault(this)) then
+		do local jv_t39: int64 = l_hashMap local jv_t40: int64 = jgetf_DEFAULT(EntryData__s_getInstance_0()) local jv_t41: int64 = jgetf_DEFAULT(EntryData__s_getInstance_0()) jm_put_2__hSS(jv_t39, jv_t40, jv_t41) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t42: int64 = l_hashMap local jv_t43: int64 = jgetf_DEFAULT(EntryData__s_getInstance_0()) local jv_t44: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_put_2__hSS(jv_t42, jv_t43, jv_t44) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_hashMap
+end
+function Payment__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_hashMap: int64 = jm_toHashMap_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_node: int64 = ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, PaymentData__sget_PAYMENT(), l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+function Payment__m_toXmlDoc_0(this: int64): int64
+	return 0
+end
+function Payment__m_view_0(this: int64): int64
+	return 0
+end
+function Payment__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function Payment__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function Payment__m_validationInfo_0(this: int64): int64
+	return 0
+end
+

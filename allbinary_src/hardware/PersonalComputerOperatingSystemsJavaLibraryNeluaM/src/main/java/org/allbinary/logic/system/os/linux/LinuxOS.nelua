@@ -1,0 +1,36 @@
+-- jpackage org.allbinary.logic.system.os.linux
+-- jclass LinuxOS extends GenericOperatingSystem
+global LinuxOS__sinit: int64 = 0
+function LinuxOS__clinit(): int64
+	if (LinuxOS__sinit ~= 0) then
+		return 0
+	end
+	LinuxOS__sinit = 1
+	GenericOperatingSystem__clinit()
+	return 0
+end
+function LinuxOS__initFields(this: int64): int64
+	return 0
+end
+function LinuxOS__init_0(this: int64): int64
+	GenericOperatingSystem__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxOS__initFields(this)
+	LinuxOS__uset_scalable(this, 1)
+	return 0
+end
+function LinuxOS__new_0(): int64
+	LinuxOS__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LinuxOS local jv_t1: int64 = jsize_LinuxOS in jnew(jv_t0, jv_t1) end)
+	LinuxOS__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LinuxOS__m_isAutoHide_0(this: int64): int64
+	return 1
+end
+

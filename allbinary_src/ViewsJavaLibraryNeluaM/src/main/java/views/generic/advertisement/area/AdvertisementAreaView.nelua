@@ -1,0 +1,108 @@
+-- jpackage views.generic.advertisement.area
+-- jclass AdvertisementAreaView extends HttpStoreComponentView implements DomNodeInterface
+-- jfield AdvertisementAreaView logUtil advertisementAreaName
+global AdvertisementAreaView__sinit: int64 = 0
+function AdvertisementAreaView__clinit(): int64
+	if (AdvertisementAreaView__sinit ~= 0) then
+		return 0
+	end
+	AdvertisementAreaView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function AdvertisementAreaView__initFields(this: int64): int64
+	AdvertisementAreaView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdvertisementAreaView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementAreaView__initFields(this)
+	AdvertisementAreaView__uset_advertisementAreaName(this, (do local jv_t0: int64 = jm_getPropertiesHashMap_0(this) local jv_t1: int64 = jgetf_NAME(AdvertisementAreaData__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdvertisementAreaView__new_1(p_transformInfoInterface: int64): int64
+	AdvertisementAreaView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdvertisementAreaView local jv_t1: int64 = jsize_AdvertisementAreaView in jnew(jv_t0, jv_t1) end)
+	AdvertisementAreaView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdvertisementAreaView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_advertisementAreasEntityInterface: int64 = AdvertisementAreasEntityFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_advertisementAreaInterface: int64 = (do local jv_t0: int64 = l_advertisementAreasEntityInterface local jv_t1: int64 = jm_getStoreName_0(jm_getTransformInfoInterface_0(this)) local jv_t2: int64 = AdvertisementAreaView__uget_advertisementAreaName(this) in jm_get_2__hSS(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return 0
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = AdvertisementAreaView__uget_logUtil(this) local jv_t6: int64 = jgetf_FAILURE(AdvertisementAreaView__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("toXmlNode") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdvertisementAreaView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdvertisementAreaView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = AdvertisementAreaView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(AdvertisementAreaView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

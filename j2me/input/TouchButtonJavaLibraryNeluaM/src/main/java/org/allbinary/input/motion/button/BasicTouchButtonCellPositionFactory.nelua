@@ -1,0 +1,161 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass BasicTouchButtonCellPositionFactory extends Object
+-- jfield BasicTouchButtonCellPositionFactory logUtil commonStrings TOP_RIGHT TOP_LEFT SECOND_FROM_TOP_LEFT SECOND_FROM_TOP_RIGHT TOP_SECOND_FROM_LEFT TOP_SECOND_FROM_RIGHT BOTTOM_RIGHT BOTTOM_SECOND_FROM_RIGHT SECOND_FROM_BOTTOM_RIGHT THIRD_FROM_BOTTOM_RIGHT FOURTH_FROM_BOTTOM_RIGHT SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT BOTTOM_THIRD_FROM_RIGHT BOTTOM_FOURTH_FROM_RIGHT BOTTOM_SECOND_FROM_LEFT SECOND_FROM_BOTTOM_LEFT THIRD_FROM_BOTTOM_LEFT BOTTOM_LEFT SECOND_FROM_BOTTOM_SECOND_FROM_LEFT
+global BasicTouchButtonCellPositionFactory__sinit: int64 = 0
+function BasicTouchButtonCellPositionFactory__clinit(): int64
+	if (BasicTouchButtonCellPositionFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicTouchButtonCellPositionFactory__initFields(this: int64): int64
+	BasicTouchButtonCellPositionFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTouchButtonCellPositionFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__initFields(this)
+	do local jv_t0: int64 = BasicTouchButtonCellPositionFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BasicTouchButtonCellPositionFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(BasicTouchButtonCellPositionFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchButtonLocationHelper: int64 = TouchButtonLocationHelper__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cellPositionFactory: int64 = CellPositionFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_cellPositionFactory local jv_t5: int64 = jm_getTotalColumns_0(l_touchButtonLocationHelper) local jv_t6: int64 = jm_getTotalRows_0(l_touchButtonLocationHelper) jm_init_2__hII(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_TOP_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_TOP_RIGHT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 1)), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_BOTTOM_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 0, ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_BOTTOM_RIGHT(this, (do local jv_t7: int64 = l_cellPositionFactory local jv_t8: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 1)) local jv_t9: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 1)) in jm_getInstanceColRow_2__hII(jv_t7, jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_BOTTOM_SECOND_FROM_RIGHT(this, (do local jv_t10: int64 = l_cellPositionFactory local jv_t11: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 2)) local jv_t12: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 1)) in jm_getInstanceColRow_2__hII(jv_t10, jv_t11, jv_t12) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_RIGHT(this, (do local jv_t13: int64 = l_cellPositionFactory local jv_t14: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 1)) local jv_t15: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 2)) in jm_getInstanceColRow_2__hII(jv_t13, jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT(this, (do local jv_t16: int64 = l_cellPositionFactory local jv_t17: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 2)) local jv_t18: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 2)) in jm_getInstanceColRow_2__hII(jv_t16, jv_t17, jv_t18) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_BOTTOM_SECOND_FROM_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 1, ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 0, ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 2))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_SECOND_FROM_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 1, ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 2))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getTotalRows_0(l_touchButtonLocationHelper) > 2) then
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 0, 1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_RIGHT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 1)), 1))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_LEFT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_TOP_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+	end
+	if (jm_getTotalRows_0(l_touchButtonLocationHelper) >= 4) then
+		BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_RIGHT(this, (do local jv_t19: int64 = l_cellPositionFactory local jv_t20: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 1)) local jv_t21: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 3)) in jm_getInstanceColRow_2__hII(jv_t19, jv_t20, jv_t21) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_FOURTH_FROM_BOTTOM_RIGHT(this, (do local jv_t22: int64 = l_cellPositionFactory local jv_t23: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 1)) local jv_t24: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 4)) in jm_getInstanceColRow_2__hII(jv_t22, jv_t23, jv_t24) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 0, ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 3))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_FOURTH_FROM_BOTTOM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_THIRD_FROM_BOTTOM_LEFT(this, jgetf_NONE(l_cellPositionFactory))
+	end
+	if (jm_getTotalColumns_0(l_touchButtonLocationHelper) >= 4) then
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT(this, (do local jv_t25: int64 = l_cellPositionFactory local jv_t26: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 3)) local jv_t27: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 2)) in jm_getInstanceColRow_2__hII(jv_t25, jv_t26, jv_t27) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT(this, (do local jv_t28: int64 = l_cellPositionFactory local jv_t29: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 4)) local jv_t30: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 2)) in jm_getInstanceColRow_2__hII(jv_t28, jv_t29, jv_t30) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_BOTTOM_THIRD_FROM_RIGHT(this, (do local jv_t31: int64 = l_cellPositionFactory local jv_t32: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 3)) local jv_t33: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 1)) in jm_getInstanceColRow_2__hII(jv_t31, jv_t32, jv_t33) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_BOTTOM_FOURTH_FROM_RIGHT(this, (do local jv_t34: int64 = l_cellPositionFactory local jv_t35: int64 = ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 4)) local jv_t36: int64 = ji((jm_getTotalRows_0(l_touchButtonLocationHelper) - 1)) in jm_getInstanceColRow_2__hII(jv_t34, jv_t35, jv_t36) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_TOP_SECOND_FROM_LEFT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, 1, 0))
+		if (jexc ~= 0) then
+			return 0
+		end
+		BasicTouchButtonCellPositionFactory__uset_TOP_SECOND_FROM_RIGHT(this, jm_getInstanceColRow_2__hII(l_cellPositionFactory, ji((jm_getTotalColumns_0(l_touchButtonLocationHelper) - 2)), 0))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_BOTTOM_THIRD_FROM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_BOTTOM_FOURTH_FROM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_TOP_SECOND_FROM_LEFT(this, jgetf_NONE(l_cellPositionFactory))
+		BasicTouchButtonCellPositionFactory__uset_TOP_SECOND_FROM_RIGHT(this, jgetf_NONE(l_cellPositionFactory))
+	end
+	return 0
+end
+function BasicTouchButtonCellPositionFactory__new_0(): int64
+	BasicTouchButtonCellPositionFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTouchButtonCellPositionFactory local jv_t1: int64 = jsize_BasicTouchButtonCellPositionFactory in jnew(jv_t0, jv_t1) end)
+	BasicTouchButtonCellPositionFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,183 @@
+-- jpackage org.allbinary.media.image.comparison
+-- jclass ComparisonImageInputOutput extends Object implements ImageIOInterface
+-- jfield ComparisonImageInputOutput logUtil
+global ComparisonImageInputOutput__sinit: int64 = 0
+global ComparisonImageInputOutput__sv_ROOT_NAME: int64 = 0
+function ComparisonImageInputOutput__sget_ROOT_NAME(): int64
+	ComparisonImageInputOutput__clinit()
+	return ComparisonImageInputOutput__sv_ROOT_NAME
+end
+function ComparisonImageInputOutput__sset_ROOT_NAME(v: int64): int64
+	ComparisonImageInputOutput__clinit()
+	ComparisonImageInputOutput__sv_ROOT_NAME = v
+	return v
+end
+function ComparisonImageInputOutput__clinit(): int64
+	if (ComparisonImageInputOutput__sinit ~= 0) then
+		return 0
+	end
+	ComparisonImageInputOutput__sinit = 1
+	Object__clinit()
+	ComparisonImageInputOutput__sv_ROOT_NAME = jr_str("_Changed_")
+	return 0
+end
+function ComparisonImageInputOutput__initFields(this: int64): int64
+	ComparisonImageInputOutput__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ComparisonImageInputOutput__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ComparisonImageInputOutput__initFields(this)
+	return 0
+end
+function ComparisonImageInputOutput__new_0(): int64
+	ComparisonImageInputOutput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ComparisonImageInputOutput local jv_t1: int64 = jsize_ComparisonImageInputOutput in jnew(jv_t0, jv_t1) end)
+	ComparisonImageInputOutput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ComparisonImageInputOutput__m_save_1__pO(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_frame > 0) then
+		local l_imageComparisonResultFrameCacheable: int64 = jm_get_1__hO((ImageComparisonResultCacheSingleton__s_getInstance_0()), l_frame)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_imageComparisonResultFrameCacheable ~= 0) then
+			local l_imageComparisonResult: int64 = jm_getImageComparisonResult_0(l_imageComparisonResultFrameCacheable)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_save_2__hOU(this, l_imageComparisonResult, jm_getFrame_0(l_imageComparisonResultFrameCacheable))
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			do local jv_t0: int64 = ComparisonImageInputOutput__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Comparison Results Not Available for Output: "), jr_strOf(l_frame)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		do local jv_t4: int64 = ComparisonImageInputOutput__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("No Comparison Results: for first frame: "), jr_strOf(l_frame)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ComparisonImageInputOutput__m_save_2__pOO(this: int64, p_imageComparisonResult: int64, p_frame: int64): int64
+	local l_imageComparisonResult: int64 = p_imageComparisonResult
+	local l_frame: int64 = p_frame
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, ComparisonImageInputOutput__sget_ROOT_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer1: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer1, jm_toString_0(l_filePathStringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer1, jr_str("_1"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer1, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePath1: int64 = jm_toString_0(l_filePathStringBuffer1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer2: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer2, jm_toString_0(l_filePathStringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer2, jr_str("_2"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer2, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePath2: int64 = jm_toString_0(l_filePathStringBuffer2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImageCacheables: int64 = ChangedPixelsUtil__s_generateBufferedImageChacheables_1__hO(l_imageComparisonResult)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ComparisonImageInputOutput__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Comparison Image File Path 1: "), l_filePath1) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = ComparisonImageInputOutput__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Comparison Image File Path 2: "), l_filePath2) local jv_t6: int64 = this local jv_t7: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImageArray: int64 = jr_newArray(2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_bufferedImageArray, 0, jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_bufferedImageArray, 1, jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imagePersistanceUtil: int64 = ImagePersistanceUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_saveWithImageIO_2__hSO(l_imagePersistanceUtil, l_filePath1, jr_aget(l_bufferedImageArray, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_saveWithImageIO_2__hSO(l_imagePersistanceUtil, l_filePath2, jr_aget(l_bufferedImageArray, 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

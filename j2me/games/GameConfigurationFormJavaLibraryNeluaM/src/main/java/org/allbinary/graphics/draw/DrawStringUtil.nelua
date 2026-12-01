@@ -1,0 +1,162 @@
+-- jpackage org.allbinary.graphics.draw
+-- jclass DrawStringUtil extends Object
+-- jfield DrawStringUtil EMPTY_STRING anchor
+global DrawStringUtil__sinit: int64 = 0
+global DrawStringUtil__sv_instance: int64 = 0
+function DrawStringUtil__sget_instance(): int64
+	DrawStringUtil__clinit()
+	return DrawStringUtil__sv_instance
+end
+function DrawStringUtil__sset_instance(v: int64): int64
+	DrawStringUtil__clinit()
+	DrawStringUtil__sv_instance = v
+	return v
+end
+function DrawStringUtil__clinit(): int64
+	if (DrawStringUtil__sinit ~= 0) then
+		return 0
+	end
+	DrawStringUtil__sinit = 1
+	Object__clinit()
+	DrawStringUtil__sv_instance = DrawStringUtil__new_0()
+	return 0
+end
+function DrawStringUtil__initFields(this: int64): int64
+	DrawStringUtil__uset_EMPTY_STRING(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	DrawStringUtil__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DrawStringUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DrawStringUtil__initFields(this)
+end
+function DrawStringUtil__new_0(): int64
+	DrawStringUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DrawStringUtil local jv_t1: int64 = jsize_DrawStringUtil in jnew(jv_t0, jv_t1) end)
+	DrawStringUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DrawStringUtil__s_getInstance_0(): int64
+	DrawStringUtil__clinit()
+	return DrawStringUtil__sget_instance()
+end
+function DrawStringUtil__m_drawCenterString_6__pOSIIII(this: int64, p_graphics: int64, p_string: int64, p_offset: int64, p_length: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_string: int64 = p_string
+	local l_offset: int64 = p_offset
+	local l_length: int64 = p_length
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_width: int64 = (jishr(jm_substringWidth_3__hSII(jm_getFont_0(l_graphics), l_string, l_offset, l_length), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		jm_drawSubstring_6__hSIIIII(l_graphics, l_string, l_offset, l_length, ji((l_x - l_width)), l_y, DrawStringUtil__uget_anchor(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Exception: stringLength: ")) local jv_t1: int64 = jm_length_0(l_string) in jm_appendint_1__hI(jv_t0, jv_t1) end), jr_str(" offset: ")), l_offset), jr_str(" currentLength: ")), l_length)), this, jr_str("drawCenterString"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DrawStringUtil__m_drawCenterStrings_6__pOAIIII(this: int64, p_graphics: int64, p_stringArray: int64, p_maxWidth: int64, p_charHeight: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_stringArray: int64 = p_stringArray
+	local l_maxWidth: int64 = p_maxWidth
+	local l_charHeight: int64 = p_charHeight
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_extraLines: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N69122: boolean = true
+		while true do
+			if (not jfirst_N69122) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69122 = false
+			if (not (l_index < jr_alen(l_stringArray))) then
+				break
+			end
+			local l_string: int64 = jr_aget(l_stringArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_string ~= DrawStringUtil__uget_EMPTY_STRING(this)) then
+				local l_width: int64 = jm_stringWidth_1__hS(jm_getFont_0(l_graphics), l_string)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_minTotalLines: int64 = 1
+				if (l_width > l_maxWidth) then
+					l_minTotalLines = ji(((jidiv(l_width, l_maxWidth)) + 1))
+				end
+				local l_linePortion: int64 = jidiv(jm_length_0(l_string), l_minTotalLines)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_offset: int64 = 0
+				local l_currentLength: int64 = l_linePortion
+				local l_size: int64 = jm_length_0(l_string)
+				if (jexc ~= 0) then
+					break
+				end
+				while (l_offset < l_size) do
+					if (ji((l_offset + l_currentLength)) > l_size) then
+						l_currentLength = ji((l_size - l_offset))
+					end
+					if (ji((l_offset + l_currentLength)) ~= l_size) then
+						while ((l_currentLength > 0) and (jm_charAt_1__hI(jr_aget(l_stringArray, l_index), ji((l_offset + l_currentLength))) ~= 32)) do
+							l_currentLength = ji((l_currentLength - 1))
+						end
+						if (jexc ~= 0) then
+							break
+						end
+						if (l_currentLength <= 4) then
+							l_currentLength = l_linePortion
+						end
+					end
+					do local jv_t2: int64 = this local jv_t3: int64 = l_graphics local jv_t4: int64 = l_string local jv_t5: int64 = l_offset local jv_t6: int64 = l_currentLength local jv_t7: int64 = l_x local jv_t8: int64 = ji((do local jl_t1: int64 = l_y in (jl_t1 + (ji(((ji((do local jl_t0: int64 = l_index in (jl_t0 + jr_postinc(&l_extraLines)) end))) * l_charHeight)))) end)) jm_drawCenterString_6__hOSIIII(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+					if (jexc ~= 0) then
+						break
+					end
+					l_offset = ji((l_offset + l_currentLength))
+					l_currentLength = l_linePortion
+				end
+				if (jexc ~= 0) then
+					break
+				end
+				l_extraLines = ji((l_extraLines - 1))
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

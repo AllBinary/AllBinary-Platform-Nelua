@@ -1,0 +1,91 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellTypeFactory extends Object
+-- jfield GeographicMapCellTypeFactory logUtil geographicMapCellTypeArray
+global GeographicMapCellTypeFactory__sinit: int64 = 0
+global GeographicMapCellTypeFactory__sv_instance: int64 = 0
+function GeographicMapCellTypeFactory__sget_instance(): int64
+	GeographicMapCellTypeFactory__clinit()
+	return GeographicMapCellTypeFactory__sv_instance
+end
+function GeographicMapCellTypeFactory__sset_instance(v: int64): int64
+	GeographicMapCellTypeFactory__clinit()
+	GeographicMapCellTypeFactory__sv_instance = v
+	return v
+end
+function GeographicMapCellTypeFactory__clinit(): int64
+	if (GeographicMapCellTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellTypeFactory__sinit = 1
+	Object__clinit()
+	GeographicMapCellTypeFactory__sv_instance = GeographicMapCellTypeFactory__new_0()
+	return 0
+end
+function GeographicMapCellTypeFactory__initFields(this: int64): int64
+	GeographicMapCellTypeFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellTypeFactory__uset_geographicMapCellTypeArray(this, jr_newArray(512))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GeographicMapCellTypeFactory__initFields(this)
+end
+function GeographicMapCellTypeFactory__new_0(): int64
+	GeographicMapCellTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellTypeFactory local jv_t1: int64 = jsize_GeographicMapCellTypeFactory in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellTypeFactory__s_getInstance_0(): int64
+	GeographicMapCellTypeFactory__clinit()
+	return GeographicMapCellTypeFactory__sget_instance()
+end
+function GeographicMapCellTypeFactory__m_get_1__pI(this: int64, p_type: int64): int64
+	local l_type: int64 = p_type
+	return jr_aget(GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this), l_type)
+end
+function GeographicMapCellTypeFactory__m_getGeographicMapCellTypeArray_0(this: int64): int64
+	return GeographicMapCellTypeFactory__uget_geographicMapCellTypeArray(this)
+end
+function GeographicMapCellTypeFactory__m_getStartType_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellTypeFactory__m_getEndType_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellTypeFactory__m_getEmptyType_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellTypeFactory__m_isPath_1__pO(this: int64, p_cellType: int64): int64
+	local l_cellType: int64 = p_cellType
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

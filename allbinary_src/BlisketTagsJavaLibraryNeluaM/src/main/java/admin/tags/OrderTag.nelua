@@ -1,0 +1,181 @@
+-- jpackage admin.tags
+-- jclass OrderTag extends CustomTagSupport
+-- jfield OrderTag logUtil command storeName propertiesHashMap
+global OrderTag__sinit: int64 = 0
+function OrderTag__clinit(): int64
+	if (OrderTag__sinit ~= 0) then
+		return 0
+	end
+	OrderTag__sinit = 1
+	CustomTagSupport__clinit()
+	return 0
+end
+function OrderTag__initFields(this: int64): int64
+	OrderTag__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderTag__init_0(this: int64): int64
+	CustomTagSupport__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderTag__initFields(this)
+	return 0
+end
+function OrderTag__new_0(): int64
+	OrderTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OrderTag local jv_t1: int64 = jsize_OrderTag in jnew(jv_t0, jv_t1) end)
+	OrderTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OrderTag__m_setCommand_1__pS(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	OrderTag__uset_command(this, l_command)
+	return 0
+end
+function OrderTag__m_setStoreName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	OrderTag__uset_storeName(this, l_value)
+	return 0
+end
+function OrderTag__m_process_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = OrderHelperFactory__new_0() local jv_t1: int64 = OrderTag__uget_propertiesHashMap(this) local jv_t2: int64 = OrderTag__uget_pageContext(this) in jm_getInstance_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_helperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_helperClass, jgetf_PROCESS(OrderTag__uget_commonStrings(this)), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, l_anyType, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to Process Order: ")
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = OrderTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(OrderTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_PROCESS(OrderTag__uget_commonStrings(this)) local jv_t9: int64 = l_e_d1 jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderTag__m_setPaymentGateway_0(this: int64): int64
+	while true do
+		local l_anyType: int64 = (do local jv_t0: int64 = OrderHelperFactory__new_0() local jv_t1: int64 = OrderTag__uget_propertiesHashMap(this) local jv_t2: int64 = OrderTag__uget_pageContext(this) in jm_getInstance_2__hOU(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_addressHelperClass: int64 = jr_classNameOf(l_anyType)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_method: int64 = jm_getMethod_2__hSN(l_addressHelperClass, jr_str("setPaymentGateway"), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_invoke_2__hON(l_method, l_anyType, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to setPaymentGateway for Order")
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = OrderTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(OrderTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("setPaymentGateway()") local jv_t9: int64 = l_e_d1 jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderTag__m_doStartTag_0(this: int64): int64
+	while true do
+		if (OrderTag__uget_command(this) ~= 0) then
+			OrderTag__uset_propertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = OrderTag__uget_propertiesHashMap(this) local jv_t1: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) local jv_t2: int64 = OrderTag__uget_storeName(this) jm_put_2__hUS(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+			if ((do local jv_t3: int64 = OrderTag__uget_command(this) local jv_t4: int64 = GLOBALS2__sget_PROCESS() in jm_compareTo_1__hS(jv_t3, jv_t4) end) == 0) then
+				jm_process_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t5: int64 = OrderTag__uget_command(this) local jv_t6: int64 = jm_toString_0(PaymentGatewayData__sget_NAME()) in jm_compareTo_1__hS(jv_t5, jv_t6) end) == 0) then
+				if (jm_setPaymentGateway_0(this) == 1) then
+					return TagSupport__sget_EVAL_BODY_INCLUDE()
+				end
+			end
+		end
+		return TagSupport__sget_SKIP_BODY()
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(OrderTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return OrderTag__uget_SKIP_BODY(this)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(OrderTag__uget_pageContext(this), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return OrderTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

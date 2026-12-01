@@ -1,0 +1,150 @@
+-- jpackage org.allbinary.data.tree.dom.document
+-- jclass DocumentToNode extends Object
+global DocumentToNode__sinit: int64 = 0
+global DocumentToNode__sv_XMLROOT: int64 = 0
+function DocumentToNode__sget_XMLROOT(): int64
+	DocumentToNode__clinit()
+	return DocumentToNode__sv_XMLROOT
+end
+function DocumentToNode__sset_XMLROOT(v: int64): int64
+	DocumentToNode__clinit()
+	DocumentToNode__sv_XMLROOT = v
+	return v
+end
+global DocumentToNode__sv_XMLROOTSTART: int64 = 0
+function DocumentToNode__sget_XMLROOTSTART(): int64
+	DocumentToNode__clinit()
+	return DocumentToNode__sv_XMLROOTSTART
+end
+function DocumentToNode__sset_XMLROOTSTART(v: int64): int64
+	DocumentToNode__clinit()
+	DocumentToNode__sv_XMLROOTSTART = v
+	return v
+end
+global DocumentToNode__sv_XMLROOTEND: int64 = 0
+function DocumentToNode__sget_XMLROOTEND(): int64
+	DocumentToNode__clinit()
+	return DocumentToNode__sv_XMLROOTEND
+end
+function DocumentToNode__sset_XMLROOTEND(v: int64): int64
+	DocumentToNode__clinit()
+	DocumentToNode__sv_XMLROOTEND = v
+	return v
+end
+global DocumentToNode__sv_XMLJSPROOTSTART: int64 = 0
+function DocumentToNode__sget_XMLJSPROOTSTART(): int64
+	DocumentToNode__clinit()
+	return DocumentToNode__sv_XMLJSPROOTSTART
+end
+function DocumentToNode__sset_XMLJSPROOTSTART(v: int64): int64
+	DocumentToNode__clinit()
+	DocumentToNode__sv_XMLJSPROOTSTART = v
+	return v
+end
+global DocumentToNode__sv_XMLEND: int64 = 0
+function DocumentToNode__sget_XMLEND(): int64
+	DocumentToNode__clinit()
+	return DocumentToNode__sv_XMLEND
+end
+function DocumentToNode__sset_XMLEND(v: int64): int64
+	DocumentToNode__clinit()
+	DocumentToNode__sv_XMLEND = v
+	return v
+end
+global DocumentToNode__sv_XMLJSPROOTENDSTART: int64 = 0
+function DocumentToNode__sget_XMLJSPROOTENDSTART(): int64
+	DocumentToNode__clinit()
+	return DocumentToNode__sv_XMLJSPROOTENDSTART
+end
+function DocumentToNode__sset_XMLJSPROOTENDSTART(v: int64): int64
+	DocumentToNode__clinit()
+	DocumentToNode__sv_XMLJSPROOTENDSTART = v
+	return v
+end
+function DocumentToNode__clinit(): int64
+	if (DocumentToNode__sinit ~= 0) then
+		return 0
+	end
+	DocumentToNode__sinit = 1
+	Object__clinit()
+	DocumentToNode__sv_XMLROOT = jr_str("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
+	DocumentToNode__sv_XMLROOTSTART = jr_str("<?xml")
+	DocumentToNode__sv_XMLROOTEND = jr_str("?>")
+	DocumentToNode__sv_XMLJSPROOTSTART = jr_str("<jsp:root")
+	DocumentToNode__sv_XMLEND = jr_str(">")
+	DocumentToNode__sv_XMLJSPROOTENDSTART = jr_str("</jsp:root")
+	return 0
+end
+function DocumentToNode__initFields(this: int64): int64
+	return 0
+end
+function DocumentToNode__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DocumentToNode__initFields(this)
+	return 0
+end
+function DocumentToNode__new_0(): int64
+	DocumentToNode__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DocumentToNode local jv_t1: int64 = jsize_DocumentToNode in jnew(jv_t0, jv_t1) end)
+	DocumentToNode__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DocumentToNode__s_convertDocumentToNodeString_1__pS(p_documentString: int64): int64
+	DocumentToNode__clinit()
+	local l_documentString: int64 = p_documentString
+	l_documentString = (do local jv_t0: int64 = l_documentString local jv_t1: int64 = DocumentToNode__sget_XMLJSPROOTSTART() local jv_t2: int64 = DocumentToNode__sget_XMLEND() in DocumentToNode__s_remove_3__hSSS(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_documentString = (do local jv_t3: int64 = l_documentString local jv_t4: int64 = DocumentToNode__sget_XMLJSPROOTENDSTART() local jv_t5: int64 = DocumentToNode__sget_XMLEND() in DocumentToNode__s_remove_3__hSSS(jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_replaceXmlRoot: int64 = (do local jv_t6: int64 = DocumentToNode__uget_XMLROOT(0) local jv_t7: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in Replace__new_2(jv_t6, jv_t7) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_all_1__hS(l_replaceXmlRoot, l_documentString)
+end
+function DocumentToNode__s_removeXmlDefinitionFromDocumentString_1__pS(p_documentString: int64): int64
+	DocumentToNode__clinit()
+	local l_documentString: int64 = p_documentString
+	return (do local jv_t0: int64 = l_documentString local jv_t1: int64 = DocumentToNode__uget_XMLROOTSTART(0) local jv_t2: int64 = DocumentToNode__uget_XMLROOTEND(0) in DocumentToNode__s_remove_3__hSSS(jv_t0, jv_t1, jv_t2) end)
+end
+function DocumentToNode__s_remove_3__pSSS(p_documentString: int64, p_start: int64, p_end: int64): int64
+	DocumentToNode__clinit()
+	local l_documentString: int64 = p_documentString
+	local l_start: int64 = p_start
+	local l_end: int64 = p_end
+	local l_startIndex: int64 = 0
+	while ((jasg(&l_startIndex, jm_indexOf_1__hS(l_documentString, l_start))) ~= (-1)) do
+		if (l_startIndex >= 0) then
+			local l_endIndex: int64 = jm_indexOf_2__hSI(l_documentString, l_end, l_startIndex)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_endIndex >= 0) then
+				local l_startString: int64 = jm_substring_2__hII(l_documentString, 0, l_startIndex)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_resultString: int64 = jm_substring_1__hI(l_documentString, ji((l_endIndex + 1)))
+				if (jexc ~= 0) then
+					break
+				end
+				return jr_concat(l_startString, l_resultString)
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_documentString
+end
+

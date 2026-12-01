@@ -1,0 +1,44 @@
+-- jpackage org.allbinary.game.ag.layer.pickup.life
+-- jclass LifeLayer extends AllBinaryLayer implements LifeVisitorInterface
+global LifeLayer__sinit: int64 = 0
+function LifeLayer__clinit(): int64
+	if (LifeLayer__sinit ~= 0) then
+		return 0
+	end
+	LifeLayer__sinit = 1
+	AllBinaryLayer__clinit()
+	return 0
+end
+function LifeLayer__initFields(this: int64): int64
+	return 0
+end
+function LifeLayer__init_0(this: int64): int64
+	do local jv_t0: int64 = this local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0) local jv_t3: int64 = ViewPosition__s_getInstanceD_0() AllBinaryLayer__init_3(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	LifeLayer__initFields(this)
+	return 0
+end
+function LifeLayer__new_0(): int64
+	LifeLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LifeLayer local jv_t1: int64 = jsize_LifeLayer in jnew(jv_t0, jv_t1) end)
+	LifeLayer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LifeLayer__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+function LifeLayer__m_visit_1__pO(this: int64, p_lifeInterface: int64): int64
+	local l_lifeInterface: int64 = p_lifeInterface
+	jm_add_1__hI(l_lifeInterface, jr_i16(1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

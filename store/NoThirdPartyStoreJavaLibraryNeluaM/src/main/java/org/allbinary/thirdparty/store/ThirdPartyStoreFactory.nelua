@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.thirdparty.store
+-- jclass ThirdPartyStoreFactory extends Object
+global ThirdPartyStoreFactory__sinit: int64 = 0
+global ThirdPartyStoreFactory__sv_instance: int64 = 0
+function ThirdPartyStoreFactory__sget_instance(): int64
+	ThirdPartyStoreFactory__clinit()
+	return ThirdPartyStoreFactory__sv_instance
+end
+function ThirdPartyStoreFactory__sset_instance(v: int64): int64
+	ThirdPartyStoreFactory__clinit()
+	ThirdPartyStoreFactory__sv_instance = v
+	return v
+end
+function ThirdPartyStoreFactory__clinit(): int64
+	if (ThirdPartyStoreFactory__sinit ~= 0) then
+		return 0
+	end
+	ThirdPartyStoreFactory__sinit = 1
+	Object__clinit()
+	ThirdPartyStoreFactory__sv_instance = NoThirdPartyStore__new_0()
+	return 0
+end
+function ThirdPartyStoreFactory__initFields(this: int64): int64
+	return 0
+end
+function ThirdPartyStoreFactory__s_getInstance_0(): int64
+	ThirdPartyStoreFactory__clinit()
+	return ThirdPartyStoreFactory__sget_instance()
+end
+function ThirdPartyStoreFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThirdPartyStoreFactory__initFields(this)
+	return 0
+end
+function ThirdPartyStoreFactory__new_0(): int64
+	ThirdPartyStoreFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ThirdPartyStoreFactory local jv_t1: int64 = jsize_ThirdPartyStoreFactory in jnew(jv_t0, jv_t1) end)
+	ThirdPartyStoreFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

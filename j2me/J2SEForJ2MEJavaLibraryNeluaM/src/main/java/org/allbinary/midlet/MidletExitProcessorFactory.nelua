@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.midlet
+-- jclass MidletExitProcessorFactory extends Object
+global MidletExitProcessorFactory__sinit: int64 = 0
+global MidletExitProcessorFactory__sv_instance: int64 = 0
+function MidletExitProcessorFactory__sget_instance(): int64
+	MidletExitProcessorFactory__clinit()
+	return MidletExitProcessorFactory__sv_instance
+end
+function MidletExitProcessorFactory__sset_instance(v: int64): int64
+	MidletExitProcessorFactory__clinit()
+	MidletExitProcessorFactory__sv_instance = v
+	return v
+end
+function MidletExitProcessorFactory__clinit(): int64
+	if (MidletExitProcessorFactory__sinit ~= 0) then
+		return 0
+	end
+	MidletExitProcessorFactory__sinit = 1
+	Object__clinit()
+	MidletExitProcessorFactory__sv_instance = MidletExitProcessorFactory__new_0()
+	return 0
+end
+function MidletExitProcessorFactory__initFields(this: int64): int64
+	return 0
+end
+function MidletExitProcessorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MidletExitProcessorFactory__initFields(this)
+end
+function MidletExitProcessorFactory__new_0(): int64
+	MidletExitProcessorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MidletExitProcessorFactory local jv_t1: int64 = jsize_MidletExitProcessorFactory in jnew(jv_t0, jv_t1) end)
+	MidletExitProcessorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MidletExitProcessorFactory__s_getInstance_0(): int64
+	MidletExitProcessorFactory__clinit()
+	return MidletExitProcessorFactory__sget_instance()
+end
+function MidletExitProcessorFactory__m_getExitInstance_1__pO(this: int64, p_midlet: int64): int64
+	local l_midlet: int64 = p_midlet
+	if (jt(AppletUtil__s_isAppletLoader_1__hO(l_midlet)) or jt(J2MEUtil__s_isJ2ME_0())) then
+		return Processor__s_getInstance_0()
+	else
+		return MidletExitProcessor__new_1(l_midlet)
+	end
+	return 0
+end
+

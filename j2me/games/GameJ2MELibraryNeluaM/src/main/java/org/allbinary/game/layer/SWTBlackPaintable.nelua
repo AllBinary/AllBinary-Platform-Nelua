@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.game.layer
+-- jclass SWTBlackPaintable extends Paintable
+-- jfield SWTBlackPaintable basicSetColorUtil BLACK
+global SWTBlackPaintable__sinit: int64 = 0
+function SWTBlackPaintable__clinit(): int64
+	if (SWTBlackPaintable__sinit ~= 0) then
+		return 0
+	end
+	SWTBlackPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function SWTBlackPaintable__initFields(this: int64): int64
+	SWTBlackPaintable__uset_basicSetColorUtil(this, BasicColorSetUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	SWTBlackPaintable__uset_BLACK(this, jgetf_BLACK(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SWTBlackPaintable__init_0(this: int64): int64
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SWTBlackPaintable__initFields(this)
+end
+function SWTBlackPaintable__new_0(): int64
+	SWTBlackPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SWTBlackPaintable local jv_t1: int64 = jsize_SWTBlackPaintable in jnew(jv_t0, jv_t1) end)
+	SWTBlackPaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SWTBlackPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	do local jv_t0: int64 = SWTBlackPaintable__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = SWTBlackPaintable__uget_BLACK(this) jm_setBasicColorP_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

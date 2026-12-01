@@ -1,0 +1,97 @@
+-- jpackage views.admin.storefront.statistics
+-- jclass ValidationStoreFrontStatisticsView extends StoreFrontStatisticsComponent implements ValidationComponentInterface
+-- jfield ValidationStoreFrontStatisticsView logUtil newStoreFrontInterface
+global ValidationStoreFrontStatisticsView__sinit: int64 = 0
+function ValidationStoreFrontStatisticsView__clinit(): int64
+	if (ValidationStoreFrontStatisticsView__sinit ~= 0) then
+		return 0
+	end
+	ValidationStoreFrontStatisticsView__sinit = 1
+	StoreFrontStatisticsComponent__clinit()
+	return 0
+end
+function ValidationStoreFrontStatisticsView__initFields(this: int64): int64
+	ValidationStoreFrontStatisticsView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ValidationStoreFrontStatisticsView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	StoreFrontStatisticsComponent__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ValidationStoreFrontStatisticsView__initFields(this)
+	return 0
+end
+function ValidationStoreFrontStatisticsView__new_1(p_transformInfoInterface: int64): int64
+	ValidationStoreFrontStatisticsView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ValidationStoreFrontStatisticsView local jv_t1: int64 = jsize_ValidationStoreFrontStatisticsView in jnew(jv_t0, jv_t1) end)
+	ValidationStoreFrontStatisticsView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ValidationStoreFrontStatisticsView__m_isValid_0(this: int64): int64
+	while true do
+		local l_valid: int64 = 1
+		return l_valid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = ValidationStoreFrontStatisticsView__uget_logUtil(this) local jv_t3: int64 = jr_str("Failed to validate form") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(ValidationStoreFrontStatisticsView__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ValidationStoreFrontStatisticsView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Never"))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(ValidationStoreFrontStatisticsView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ValidationStoreFrontStatisticsView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function ValidationStoreFrontStatisticsView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function ValidationStoreFrontStatisticsView__m_getTransformInfoInterface_0(this: int64): int64
+	return StoreFrontStatisticsComponent__m_getTransformInfoInterface_0(this)
+end
+

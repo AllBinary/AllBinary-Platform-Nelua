@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.logic.control.crypt.jcehelper
+-- jclass KeySpecFactory extends Object
+global KeySpecFactory__sinit: int64 = 0
+global KeySpecFactory__sv_DES: int64 = 0
+function KeySpecFactory__sget_DES(): int64
+	KeySpecFactory__clinit()
+	return KeySpecFactory__sv_DES
+end
+function KeySpecFactory__sset_DES(v: int64): int64
+	KeySpecFactory__clinit()
+	KeySpecFactory__sv_DES = v
+	return v
+end
+global KeySpecFactory__sv_DESEDE: int64 = 0
+function KeySpecFactory__sget_DESEDE(): int64
+	KeySpecFactory__clinit()
+	return KeySpecFactory__sv_DESEDE
+end
+function KeySpecFactory__sset_DESEDE(v: int64): int64
+	KeySpecFactory__clinit()
+	KeySpecFactory__sv_DESEDE = v
+	return v
+end
+function KeySpecFactory__clinit(): int64
+	if (KeySpecFactory__sinit ~= 0) then
+		return 0
+	end
+	KeySpecFactory__sinit = 1
+	Object__clinit()
+	KeySpecFactory__sv_DES = jr_str("DES")
+	KeySpecFactory__sv_DESEDE = jr_str("DESede")
+	return 0
+end
+function KeySpecFactory__initFields(this: int64): int64
+	return 0
+end
+function KeySpecFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeySpecFactory__initFields(this)
+	return 0
+end
+function KeySpecFactory__new_0(): int64
+	KeySpecFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeySpecFactory local jv_t1: int64 = jsize_KeySpecFactory in jnew(jv_t0, jv_t1) end)
+	KeySpecFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeySpecFactory__s_getInstance_2__pSA(p_algorithm: int64, p_keyData: int64): int64
+	KeySpecFactory__clinit()
+	local l_algorithm: int64 = p_algorithm
+	local l_keyData: int64 = p_keyData
+	return 0
+end
+

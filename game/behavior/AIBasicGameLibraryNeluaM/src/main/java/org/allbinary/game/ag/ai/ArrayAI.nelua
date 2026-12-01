@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass ArrayAI extends BasicAI
+-- jfield ArrayAI artificialIntelligenceInterfaceArray
+global ArrayAI__sinit: int64 = 0
+function ArrayAI__clinit(): int64
+	if (ArrayAI__sinit ~= 0) then
+		return 0
+	end
+	ArrayAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function ArrayAI__initFields(this: int64): int64
+	return 0
+end
+function ArrayAI__init_3(this: int64, p_artificialIntelligenceInterface: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_artificialIntelligenceInterface: int64 = p_artificialIntelligenceInterface
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ArrayAI__initFields(this)
+	ArrayAI__uset_artificialIntelligenceInterfaceArray(this, l_artificialIntelligenceInterface)
+	return 0
+end
+function ArrayAI__new_3(p_artificialIntelligenceInterface: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	ArrayAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ArrayAI local jv_t1: int64 = jsize_ArrayAI in jnew(jv_t0, jv_t1) end)
+	ArrayAI__init_3(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ArrayAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_size: int64 = jr_alen(ArrayAI__uget_artificialIntelligenceInterfaceArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N70194: boolean = true
+		while true do
+			if (not jfirst_N70194) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70194 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jm_processAI_1__hO(jr_aget(ArrayAI__uget_artificialIntelligenceInterfaceArray(this), l_index), l_allBinaryLayerManager)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ArrayAI__m_getArtificialIntelligenceInterface_0(this: int64): int64
+	return ArrayAI__uget_artificialIntelligenceInterfaceArray(this)
+end
+

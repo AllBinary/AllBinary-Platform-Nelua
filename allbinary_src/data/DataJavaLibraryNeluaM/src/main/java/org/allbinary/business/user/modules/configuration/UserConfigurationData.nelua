@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.business.user.modules.configuration
+-- jclass UserConfigurationData extends Object
+global UserConfigurationData__sinit: int64 = 0
+global UserConfigurationData__sv_NAME: int64 = 0
+function UserConfigurationData__sget_NAME(): int64
+	UserConfigurationData__clinit()
+	return UserConfigurationData__sv_NAME
+end
+function UserConfigurationData__sset_NAME(v: int64): int64
+	UserConfigurationData__clinit()
+	UserConfigurationData__sv_NAME = v
+	return v
+end
+global UserConfigurationData__sv_UNCRYPTED_EXTENSION: int64 = 0
+function UserConfigurationData__sget_UNCRYPTED_EXTENSION(): int64
+	UserConfigurationData__clinit()
+	return UserConfigurationData__sv_UNCRYPTED_EXTENSION
+end
+function UserConfigurationData__sset_UNCRYPTED_EXTENSION(v: int64): int64
+	UserConfigurationData__clinit()
+	UserConfigurationData__sv_UNCRYPTED_EXTENSION = v
+	return v
+end
+global UserConfigurationData__sv_ENCRYPTED_EXTENSION: int64 = 0
+function UserConfigurationData__sget_ENCRYPTED_EXTENSION(): int64
+	UserConfigurationData__clinit()
+	return UserConfigurationData__sv_ENCRYPTED_EXTENSION
+end
+function UserConfigurationData__sset_ENCRYPTED_EXTENSION(v: int64): int64
+	UserConfigurationData__clinit()
+	UserConfigurationData__sv_ENCRYPTED_EXTENSION = v
+	return v
+end
+function UserConfigurationData__clinit(): int64
+	if (UserConfigurationData__sinit ~= 0) then
+		return 0
+	end
+	UserConfigurationData__sinit = 1
+	Object__clinit()
+	UserConfigurationData__sv_NAME = jr_str("USER_CONFIGURATION_NAME")
+	UserConfigurationData__sv_UNCRYPTED_EXTENSION = jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+	UserConfigurationData__sv_ENCRYPTED_EXTENSION = jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0())
+	return 0
+end
+function UserConfigurationData__initFields(this: int64): int64
+	return 0
+end
+function UserConfigurationData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserConfigurationData__initFields(this)
+	return 0
+end
+function UserConfigurationData__new_0(): int64
+	UserConfigurationData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserConfigurationData local jv_t1: int64 = jsize_UserConfigurationData in jnew(jv_t0, jv_t1) end)
+	UserConfigurationData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

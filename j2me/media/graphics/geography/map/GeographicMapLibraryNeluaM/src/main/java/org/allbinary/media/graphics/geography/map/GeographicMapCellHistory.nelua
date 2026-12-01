@@ -1,0 +1,503 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellHistory extends Object implements UpdateMyFontInterface
+-- jfield GeographicMapCellHistory logUtil booleanFactory list visitedList MISSED_INFO animation myFontProcessor totalVisited halfWidth fontHeight RED
+global GeographicMapCellHistory__sinit: int64 = 0
+global GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY: int64 = 0
+function GeographicMapCellHistory__sget_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(): int64
+	GeographicMapCellHistory__clinit()
+	return GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY
+end
+function GeographicMapCellHistory__sset_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY(v: int64): int64
+	GeographicMapCellHistory__clinit()
+	GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = v
+	return v
+end
+function GeographicMapCellHistory__clinit(): int64
+	if (GeographicMapCellHistory__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__sinit = 1
+	Object__clinit()
+	GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY = jr_newArray(0)
+	return 0
+end
+function GeographicMapCellHistory__initFields(this: int64): int64
+	GeographicMapCellHistory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_booleanFactory(this, BooleanFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_MISSED_INFO(this, jr_str("Missed"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_animation(this, (do local jv_t0: int64 = GeographicMapCellHistory__uget_MISSED_INFO(this) local jv_t1: int64 = AnimationBehavior__s_getInstance_0() in TextAnimation__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_halfWidth(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_fontHeight(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_RED(this, jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__initFields(this)
+	GeographicMapCellHistory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_visitedList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__new_0(): int64
+	GeographicMapCellHistory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellHistory local jv_t1: int64 = jsize_GeographicMapCellHistory in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellHistory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellHistory__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_fontHeight(this, jm_getHeight_0(l_font))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_getTotalVisited_0(this: int64): int64
+	return GeographicMapCellHistory__uget_totalVisited(this)
+end
+function GeographicMapCellHistory__m_getTotalNotVisited_0(this: int64): int64
+	return ji((do local jl_t0: int64 = jm_getSize_0(this) in (jl_t0 - GeographicMapCellHistory__uget_totalVisited(this)) end))
+end
+function GeographicMapCellHistory__m_getSize_0(this: int64): int64
+	return jm_size_0(GeographicMapCellHistory__uget_list(this))
+end
+function GeographicMapCellHistory__m_trackAll_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_ensureCapacity_1__hI(GeographicMapCellHistory__uget_list(this), l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_ensureCapacity_1__hI(GeographicMapCellHistory__uget_visitedList(this), l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPosition: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N74055: boolean = true
+		while true do
+			if (not jfirst_N74055) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74055 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_track_1__hO(this, l_geographicMapCellPosition)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_track_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	if jt(jnot(jm_contains_1__hO(GeographicMapCellHistory__uget_list(this), l_geographicMapCellPosition))) then
+		jm_add_1__hO(GeographicMapCellHistory__uget_list(this), l_geographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = GeographicMapCellHistory__uget_visitedList(this) local jv_t1: int64 = jgetf_FALSE(GeographicMapCellHistory__uget_booleanFactory(this)) jm_add_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_getTracked_0(this: int64): int64
+	return GeographicMapCellHistory__uget_list(this)
+end
+function GeographicMapCellHistory__m_getVisited_0(this: int64): int64
+	return GeographicMapCellHistory__uget_visitedList(this)
+end
+function GeographicMapCellHistory__m_getAfterIfNotLast_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_localList: int64 = GeographicMapCellHistory__uget_list(this)
+	local l_index: int64 = jm_indexOf_1__hO(l_localList, l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(l_localList) > ji((l_index + 1))) then
+		return jm_get_1__hI(l_localList, ji((l_index + 1)))
+	end
+	return l_geographicMapCellPosition
+end
+function GeographicMapCellHistory__m_getFirstUnvisited_0(this: int64): int64
+	local l_localList: int64 = GeographicMapCellHistory__uget_list(this)
+	local l_localVisitedList: int64 = GeographicMapCellHistory__uget_visitedList(this)
+	local l_size: int64 = jm_size_0(l_localVisitedList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_value: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N74966: boolean = true
+		while true do
+			if (not jfirst_N74966) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74966 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_value = jm_get_1__hI(GeographicMapCellHistory__uget_visitedList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_value == jgetf_FALSE(GeographicMapCellHistory__uget_booleanFactory(this))) then
+				return jm_get_1__hI(l_localList, l_index)
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_get_1__hI(l_localList, 0)
+end
+function GeographicMapCellHistory__m_getFirstUnvisitedIndex_0(this: int64): int64
+	local l_localVisitedList: int64 = GeographicMapCellHistory__uget_visitedList(this)
+	local l_size: int64 = jm_size_0(l_localVisitedList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_value: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N75358: boolean = true
+		while true do
+			if (not jfirst_N75358) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75358 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_value = jm_get_1__hI(GeographicMapCellHistory__uget_visitedList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_value == jgetf_FALSE(GeographicMapCellHistory__uget_booleanFactory(this))) then
+				return l_index
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_getInPathButNotTracked_1__pO(this: int64, p_pathList: int64): int64
+	local l_pathList: int64 = p_pathList
+	local l_inPathButNotTrackedList: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_localList: int64 = GeographicMapCellHistory__uget_list(this)
+	local l_size: int64 = jm_size_0(l_pathList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPosition: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N75744: boolean = true
+		while true do
+			if (not jfirst_N75744) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75744 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_geographicMapCellPosition = jm_get_1__hI(l_pathList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jnot(jm_contains_1__hO(l_localList, l_geographicMapCellPosition))) then
+				jm_add_1__hO(l_inPathButNotTrackedList, l_geographicMapCellPosition)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_inPathButNotTrackedList
+end
+function GeographicMapCellHistory__m_isVisited_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_index: int64 = jm_indexOf_1__hO(GeographicMapCellHistory__uget_list(this), l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_index ~= (-1)) then
+		local l_value: int64 = jm_get_1__hI(GeographicMapCellHistory__uget_visitedList(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_value == jgetf_TRUE(GeographicMapCellHistory__uget_booleanFactory(this))) then
+			return 1
+		end
+	else
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_visit_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_index: int64 = jm_indexOf_1__hO(GeographicMapCellHistory__uget_list(this), l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_value: int64 = 0
+	if (l_index ~= (-1)) then
+		l_value = jm_get_1__hI(GeographicMapCellHistory__uget_visitedList(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_TRUE: int64 = jgetf_TRUE(GeographicMapCellHistory__uget_booleanFactory(this))
+		if (l_value ~= l_TRUE) then
+			jm_set_2__hIO(GeographicMapCellHistory__uget_visitedList(this), l_index, l_TRUE)
+			if (jexc ~= 0) then
+				return 0
+			end
+			GeographicMapCellHistory__uset_totalVisited(this, ji((GeographicMapCellHistory__uget_totalVisited(this) + 1)))
+			return 1
+		end
+	else
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_isAllVisited_0(this: int64): int64
+	if (do local jl_t0: int64 = GeographicMapCellHistory__uget_totalVisited(this) in (jl_t0 == ji((jm_getSize_0(this) - 1))) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_isAllVisited2_0(this: int64): int64
+	if (do local jl_t0: int64 = GeographicMapCellHistory__uget_totalVisited(this) in (jl_t0 == jm_getSize_0(this)) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_isPortionVisited_1__pO(this: int64, p_basicDecimal: int64): int64
+	local l_basicDecimal: int64 = p_basicDecimal
+	local l_size: int64 = jm_getSize_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_numberRequired: int64 = (do local jv_t0: int64 = (jishl(l_size, jm_getScaledFactor_0(l_basicDecimal))) local jv_t1: int64 = ji(jm_getUnscaled_0(l_basicDecimal)) in jidiv(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_numberNotVisited: int64 = ji((do local jl_t2: int64 = ji((jm_getSize_0(this) - 1)) in (jl_t2 - GeographicMapCellHistory__uget_totalVisited(this)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (ji((l_size - l_numberNotVisited)) > l_numberRequired) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_reset_0(this: int64): int64
+	local l_localVisitedList: int64 = GeographicMapCellHistory__uget_visitedList(this)
+	local l_localFalseBoolean: int64 = jgetf_FALSE(GeographicMapCellHistory__uget_booleanFactory(this))
+	local l_size: int64 = jm_size_0(l_localVisitedList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_size - 1))
+		local jfirst_N77356: boolean = true
+		while true do
+			if (not jfirst_N77356) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N77356 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_set_2__hIO(l_localVisitedList, l_index, l_localFalseBoolean)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_totalVisited(this, 0)
+	return 0
+end
+function GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO(this: int64, p_graphics: int64, p_tiledLayer: int64, p_point: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_tiledLayer: int64 = p_tiledLayer
+	local l_point: int64 = p_point
+	local l_x: int64 = ji((do local jl_t0: int64 = jm_getX_0(l_point) in (jl_t0 - jm_getXP_0(l_tiledLayer)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = ji((do local jl_t1: int64 = jm_getY_0(l_point) in (jl_t1 - jm_getYP_0(l_tiledLayer)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (GeographicMapCellHistory__uget_halfWidth(this) == 0) then
+		GeographicMapCellHistory__uset_halfWidth(this, (jishr((do local jv_t2: int64 = jm_getFont_0(l_graphics) local jv_t3: int64 = GeographicMapCellHistory__uget_MISSED_INFO(this) in jm_stringWidth_1__hS(jv_t2, jv_t3) end), 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_height: int64 = ji((2 * GeographicMapCellHistory__uget_fontHeight(this)))
+	do local jv_t4: int64 = GeographicMapCellHistory__uget_animation(this) local jv_t5: int64 = l_graphics local jv_t6: int64 = ji((l_x + GeographicMapCellHistory__uget_halfWidth(this))) local jv_t7: int64 = ji((l_y + (l_height))) jm_paintXY_3__hOII(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_paintNotVisited_2__pOO(this: int64, p_graphics: int64, p_geographicMapInterface: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	while true do
+		jm_process_1__hO(GeographicMapCellHistory__uget_myFontProcessor(this), l_graphics)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setColor_1__hI(l_graphics, GeographicMapCellHistory__uget_RED(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_localVisitedList: int64 = GeographicMapCellHistory__uget_visitedList(this)
+		local l_size: int64 = jm_size_0(l_localVisitedList)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_geographicMapCellPosition: int64 = 0
+		local l_isCellVisitedBoolean: int64 = 0
+		do
+			local l_index: int64 = l_size
+			local jfirst_N78302: boolean = true
+			while true do
+				jfirst_N78302 = false
+				if (not (jr_predec(&l_index) >= 0)) then
+					break
+				end
+				l_geographicMapCellPosition = jm_get_1__hI(GeographicMapCellHistory__uget_list(this), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				l_isCellVisitedBoolean = jm_get_1__hI(l_localVisitedList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jnot(jm_booleanValue_0(l_isCellVisitedBoolean))) then
+					do local jv_t0: int64 = this local jv_t1: int64 = l_graphics local jv_t2: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface) local jv_t3: int64 = jm_getPoint_0(l_geographicMapCellPosition) jm_paintNotVisitedRelativeToPoint_3__hOUU(jv_t0, jv_t1, jv_t2, jv_t3) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = GeographicMapCellHistory__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jr_str("paintNotVisited") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistory__m_init_0(this: int64): int64
+	jm_clear_0(GeographicMapCellHistory__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(GeographicMapCellHistory__uget_visitedList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistory__uset_totalVisited(this, 0)
+	return 0
+end
+

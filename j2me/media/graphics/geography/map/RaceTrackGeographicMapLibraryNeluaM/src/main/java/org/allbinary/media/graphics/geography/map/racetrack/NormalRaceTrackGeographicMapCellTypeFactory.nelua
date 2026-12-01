@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass NormalRaceTrackGeographicMapCellTypeFactory extends RaceTrackGeographicMapCellTypeFactory
+global NormalRaceTrackGeographicMapCellTypeFactory__sinit: int64 = 0
+global NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC: int64 = 0
+function NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC(): int64
+	NormalRaceTrackGeographicMapCellTypeFactory__clinit()
+	return NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC
+end
+function NormalRaceTrackGeographicMapCellTypeFactory__sset_instanceC(v: int64): int64
+	NormalRaceTrackGeographicMapCellTypeFactory__clinit()
+	NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC = v
+	return v
+end
+function NormalRaceTrackGeographicMapCellTypeFactory__clinit(): int64
+	if (NormalRaceTrackGeographicMapCellTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	NormalRaceTrackGeographicMapCellTypeFactory__sinit = 1
+	RaceTrackGeographicMapCellTypeFactory__clinit()
+	NormalRaceTrackGeographicMapCellTypeFactory__sv_instanceC = NormalRaceTrackGeographicMapCellTypeFactory__new_0()
+	return 0
+end
+function NormalRaceTrackGeographicMapCellTypeFactory__initFields(this: int64): int64
+	return 0
+end
+function NormalRaceTrackGeographicMapCellTypeFactory__s_getInstance_0(): int64
+	NormalRaceTrackGeographicMapCellTypeFactory__clinit()
+	return NormalRaceTrackGeographicMapCellTypeFactory__sget_instanceC()
+end
+function NormalRaceTrackGeographicMapCellTypeFactory__init_0(this: int64): int64
+	RaceTrackGeographicMapCellTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NormalRaceTrackGeographicMapCellTypeFactory__initFields(this)
+	NormalRaceTrackGeographicMapCellTypeFactory__uset_EMPTY_CELL_TYPE(this, jgetf_EMPTY_CELL_TYPE(EmptyRaceRaceTrackGeographicMapCellTypeFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	NormalRaceTrackGeographicMapCellTypeFactory__uset_EASY_CELL_TYPE(this, NormalRaceTrackGeographicMapCellTypeFactory__uget_EMPTY_CELL_TYPE(this))
+	NormalRaceTrackGeographicMapCellTypeFactory__uset_FINISH_LINE_ROAD_CELL_TYPE(this, NormalRaceTrackGeographicMapCellTypeFactory__uget_DEFAULT_FINISH_LINE_ROAD_CELL_TYPE(this))
+	return 0
+end
+function NormalRaceTrackGeographicMapCellTypeFactory__new_0(): int64
+	NormalRaceTrackGeographicMapCellTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NormalRaceTrackGeographicMapCellTypeFactory local jv_t1: int64 = jsize_NormalRaceTrackGeographicMapCellTypeFactory in jnew(jv_t0, jv_t1) end)
+	NormalRaceTrackGeographicMapCellTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

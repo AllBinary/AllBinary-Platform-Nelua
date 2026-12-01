@@ -1,0 +1,125 @@
+-- jpackage org.allbinary.logic.visual.transform.generator
+-- jclass TransformGeneratorUtil extends Object
+-- jfield TransformGeneratorUtil logUtil
+global TransformGeneratorUtil__sinit: int64 = 0
+global TransformGeneratorUtil__sv_instance: int64 = 0
+function TransformGeneratorUtil__sget_instance(): int64
+	TransformGeneratorUtil__clinit()
+	return TransformGeneratorUtil__sv_instance
+end
+function TransformGeneratorUtil__sset_instance(v: int64): int64
+	TransformGeneratorUtil__clinit()
+	TransformGeneratorUtil__sv_instance = v
+	return v
+end
+function TransformGeneratorUtil__clinit(): int64
+	if (TransformGeneratorUtil__sinit ~= 0) then
+		return 0
+	end
+	TransformGeneratorUtil__sinit = 1
+	Object__clinit()
+	TransformGeneratorUtil__sv_instance = TransformGeneratorUtil__new_0()
+	return 0
+end
+function TransformGeneratorUtil__initFields(this: int64): int64
+	TransformGeneratorUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformGeneratorUtil__s_getInstance_0(): int64
+	TransformGeneratorUtil__clinit()
+	return TransformGeneratorUtil__sget_instance()
+end
+function TransformGeneratorUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformGeneratorUtil__initFields(this)
+	return 0
+end
+function TransformGeneratorUtil__new_0(): int64
+	TransformGeneratorUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformGeneratorUtil local jv_t1: int64 = jsize_TransformGeneratorUtil in jnew(jv_t0, jv_t1) end)
+	TransformGeneratorUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformGeneratorUtil__m_generate_3__pOOO(this: int64, p_abeClientInformation: int64, p_transformInfoInterface: int64, p_ownerTransformInfoInterface: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_ownerTransformInfoInterface: int64 = p_ownerTransformInfoInterface
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = TransformGeneratorUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Generating View: "), jm_getName_0(l_transformInfoInterface)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("generate()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_componentInterface: int64 = (do local jv_t6: int64 = TransformFactory__s_getInstance_0() local jv_t7: int64 = l_abeClientInformation local jv_t8: int64 = jm_getName_0(l_transformInfoInterface) local jv_t9: int64 = l_ownerTransformInfoInterface in jm_getInstance_3__hOSO(jv_t6, jv_t7, jv_t8, jv_t9) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_view_0(l_componentInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_httpTransformInfoInterface: int64 = jm_getTransformInfoInterface_0(l_componentInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_inputOutputTypeData: int64 = InputOutputTypeData__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_indexOf_1__hS(l_result, jr_str("<HTML>")) >= 0) then
+			do local jv_t10: int64 = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface) local jv_t11: int64 = jgetf_NAME(l_inputOutputTypeData) local jv_t12: int64 = jgetf_DEFAULT(l_inputOutputTypeData) jm_put_2__hSS(jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t13: int64 = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface) local jv_t14: int64 = jgetf_NAME(l_inputOutputTypeData) local jv_t15: int64 = jgetf_DEFAULT_FRAGMENT(l_inputOutputTypeData) jm_put_2__hSS(jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_process_1__hS(StoreFileGenerator__new_1(jm_getTransformInfoInterface_0(l_componentInterface)), l_result)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t16: int64 = LogConfigTypes__sget_LOGGING() local jv_t17: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t16, jv_t17) end)) then
+			jm_put_4__hSOSU(TransformGeneratorUtil__uget_logUtil(this), jr_str("Failed to generate a view"), this, jr_str("generate()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformGeneratorUtil__m_generate_3__pOOO(this: int64, p_abeClientInformation: int64, p_transformInfoDomNode: int64, p_ownerTransformInfoInterface: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_transformInfoDomNode: int64 = p_transformInfoDomNode
+	local l_ownerTransformInfoInterface: int64 = p_ownerTransformInfoInterface
+	jm_generate_3__hOUO(this, l_abeClientInformation, jm_getTransformInfoInterface_0(l_transformInfoDomNode), l_ownerTransformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

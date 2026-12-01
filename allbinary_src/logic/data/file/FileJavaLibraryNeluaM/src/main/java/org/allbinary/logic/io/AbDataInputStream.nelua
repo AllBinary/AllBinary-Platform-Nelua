@@ -1,0 +1,33 @@
+-- jpackage org.allbinary.logic.io
+-- jclass AbDataInputStream extends DataInputStream
+global AbDataInputStream__sinit: int64 = 0
+function AbDataInputStream__clinit(): int64
+	if (AbDataInputStream__sinit ~= 0) then
+		return 0
+	end
+	AbDataInputStream__sinit = 1
+	DataInputStream__clinit()
+	return 0
+end
+function AbDataInputStream__initFields(this: int64): int64
+	return 0
+end
+function AbDataInputStream__init_1(this: int64, p_out: int64): int64
+	local l_out: int64 = p_out
+	DataInputStream__init_1(this, l_out)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbDataInputStream__initFields(this)
+	return 0
+end
+function AbDataInputStream__new_1(p_out: int64): int64
+	AbDataInputStream__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbDataInputStream local jv_t1: int64 = jsize_AbDataInputStream in jnew(jv_t0, jv_t1) end)
+	AbDataInputStream__init_1(this, p_out)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

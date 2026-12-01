@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.graphics.pipeline
+-- jclass GraphicsPipeline extends BasicGraphicsPipeline
+global GraphicsPipeline__sinit: int64 = 0
+function GraphicsPipeline__clinit(): int64
+	if (GraphicsPipeline__sinit ~= 0) then
+		return 0
+	end
+	GraphicsPipeline__sinit = 1
+	BasicGraphicsPipeline__clinit()
+	return 0
+end
+function GraphicsPipeline__initFields(this: int64): int64
+	return 0
+end
+function GraphicsPipeline__init_1(this: int64, p_points: int64): int64
+	local l_points: int64 = p_points
+	BasicGraphicsPipeline__init_1(this, l_points)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsPipeline__initFields(this)
+	return 0
+end
+function GraphicsPipeline__new_1(p_points: int64): int64
+	GraphicsPipeline__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GraphicsPipeline local jv_t1: int64 = jsize_GraphicsPipeline in jnew(jv_t0, jv_t1) end)
+	GraphicsPipeline__init_1(this, p_points)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GraphicsPipeline__m_rotateTheta_1__pD(this: int64, p_aTheta: int64): int64
+	local l_aTheta: int64 = p_aTheta
+	local l_newVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(GraphicsPipeline__uget_pointBasicArrayList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N67010: boolean = true
+		while true do
+			if (not jfirst_N67010) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67010 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_secondPoint: int64 = jm_get_1__hI(GraphicsPipeline__uget_pointBasicArrayList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_secondX: int64 = jd((do local jl_t2: float64 = jf((jd((do local jl_t0: float64 = jf(jl2d(jm_getX_0(l_secondPoint))) in (jl_t0 * jf(Math__s_cos_1(l_aTheta))) end)))) in (jl_t2 - jf((jd((do local jl_t1: float64 = jf(jl2d(jm_getY_0(l_secondPoint))) in (jl_t1 * jf(Math__s_sin_1(l_aTheta))) end))))) end))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_secondY: int64 = jd((do local jl_t5: float64 = jf((jd((do local jl_t3: float64 = jf(jl2d(jm_getX_0(l_secondPoint))) in (jl_t3 * jf(Math__s_sin_1(l_aTheta))) end)))) in (jl_t5 + jf((jd((do local jl_t4: float64 = jf(jl2d(jm_getY_0(l_secondPoint))) in (jl_t4 * jf(Math__s_cos_1(l_aTheta))) end))))) end))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_point: int64 = jm_createXY_2__hII(PointFactory__s_getInstance_0(), (jr_d2i(l_secondX)), (jr_d2i(l_secondY)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(l_newVector, l_point)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GraphicsPipeline__uset_pointBasicArrayList(this, l_newVector)
+	return 0
+end
+

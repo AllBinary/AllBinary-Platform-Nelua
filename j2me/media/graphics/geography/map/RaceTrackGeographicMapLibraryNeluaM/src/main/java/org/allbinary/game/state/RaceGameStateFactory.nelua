@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.game.state
+-- jclass RaceGameStateFactory extends Object
+-- jfield RaceGameStateFactory START_GAME_STATE YELLOW_LIGHT_GAME_STATE RED_LIGHT_GAME_STATE
+global RaceGameStateFactory__sinit: int64 = 0
+global RaceGameStateFactory__sv_instance: int64 = 0
+function RaceGameStateFactory__sget_instance(): int64
+	RaceGameStateFactory__clinit()
+	return RaceGameStateFactory__sv_instance
+end
+function RaceGameStateFactory__sset_instance(v: int64): int64
+	RaceGameStateFactory__clinit()
+	RaceGameStateFactory__sv_instance = v
+	return v
+end
+function RaceGameStateFactory__clinit(): int64
+	if (RaceGameStateFactory__sinit ~= 0) then
+		return 0
+	end
+	RaceGameStateFactory__sinit = 1
+	Object__clinit()
+	RaceGameStateFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function RaceGameStateFactory__initFields(this: int64): int64
+	RaceGameStateFactory__uset_START_GAME_STATE(this, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str("START_GAME_STATE")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceGameStateFactory__uset_YELLOW_LIGHT_GAME_STATE(this, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str("YELLOW_LIGHT_GAME_STATE")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceGameStateFactory__uset_RED_LIGHT_GAME_STATE(this, jm_createGameState_1__hS(GameStateFactory__s_getInstance_0(), jr_str("RED_LIGHT_GAME_STATE")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceGameStateFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RaceGameStateFactory__initFields(this)
+end
+function RaceGameStateFactory__new_0(): int64
+	RaceGameStateFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceGameStateFactory local jv_t1: int64 = jsize_RaceGameStateFactory in jnew(jv_t0, jv_t1) end)
+	RaceGameStateFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceGameStateFactory__s_getInstance_0(): int64
+	RaceGameStateFactory__clinit()
+	if (do local jl_t0: int64 = RaceGameStateFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		RaceGameStateFactory__sset_instance(RaceGameStateFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return RaceGameStateFactory__sget_instance()
+end
+

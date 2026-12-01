@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.animation.image
+-- jclass ImageArrayRotationAnimation extends ImageArrayBaseRotationAnimation
+-- jfield ImageArrayRotationAnimation expectedTotalFrames
+global ImageArrayRotationAnimation__sinit: int64 = 0
+function ImageArrayRotationAnimation__clinit(): int64
+	if (ImageArrayRotationAnimation__sinit ~= 0) then
+		return 0
+	end
+	ImageArrayRotationAnimation__sinit = 1
+	ImageArrayBaseRotationAnimation__clinit()
+	return 0
+end
+function ImageArrayRotationAnimation__initFields(this: int64): int64
+	return 0
+end
+function ImageArrayRotationAnimation__s_createAnimation_2__pOO(p_anyType: int64, p_animationBehavior: int64): int64
+	ImageArrayRotationAnimation__clinit()
+	local l_anyType: int64 = p_anyType
+	local l_animationBehavior: int64 = p_animationBehavior
+	local l_imageRotationAnimationInfo: int64 = l_anyType
+	return (do local jv_t0: int64 = jm_getImageArray_0(l_imageRotationAnimationInfo) local jv_t1: int64 = jm_getAngleInfoP_0(l_imageRotationAnimationInfo) local jv_t2: int64 = jm_getTotalAngle_0(l_imageRotationAnimationInfo) local jv_t3: int64 = l_animationBehavior in ImageArrayRotationAnimation__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+function ImageArrayRotationAnimation__init_4(this: int64, p_imageArray: int64, p_angleInfo: int64, p_totalAngle: int64, p_animationBehavior: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	local l_angleInfo: int64 = p_angleInfo
+	local l_totalAngle: int64 = p_totalAngle
+	local l_animationBehavior: int64 = p_animationBehavior
+	ImageArrayBaseRotationAnimation__init_3(this, l_imageArray, l_angleInfo, l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArrayRotationAnimation__initFields(this)
+	jm_initImageArray_3__hAOI(this, l_imageArray, l_angleInfo, l_totalAngle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageArrayRotationAnimation__new_4(p_imageArray: int64, p_angleInfo: int64, p_totalAngle: int64, p_animationBehavior: int64): int64
+	ImageArrayRotationAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageArrayRotationAnimation local jv_t1: int64 = jsize_ImageArrayRotationAnimation in jnew(jv_t0, jv_t1) end)
+	ImageArrayRotationAnimation__init_4(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageArrayRotationAnimation__m_initImageArray_3__pAOI(this: int64, p_imageArray: int64, p_angleInfo: int64, p_totalAngle: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	local l_angleInfo: int64 = p_angleInfo
+	local l_totalAngle: int64 = p_totalAngle
+	ImageArrayRotationAnimation__uset_expectedTotalFrames(this, jidiv(l_totalAngle, jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(ImageArrayRotationAnimation__uget_angleInfo(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = ImageArrayRotationAnimation__uget_expectedTotalFrames(this) in (jl_t0 ~= jm_getSize_0(this)) end) then
+		jthrow(Exception__new_1(jr_str("Wrong Number of Frames")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageArrayRotationAnimation__m_setImageArray_1__pA(this: int64, p_imageArray: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	ImageArrayBaseRotationAnimation__m_setImageArray_1__hA(this, l_imageArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_adjustAngle_1__hI(ImageArrayRotationAnimation__uget_angleInfo(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

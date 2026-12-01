@@ -1,0 +1,423 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface
+-- jfield CommandCurrentSelectionForm selectedAnimationArray unSelectedAnimationArray
+global CommandCurrentSelectionForm__sinit: int64 = 0
+function CommandCurrentSelectionForm__clinit(): int64
+	if (CommandCurrentSelectionForm__sinit ~= 0) then
+		return 0
+	end
+	CommandCurrentSelectionForm__sinit = 1
+	ScrollCurrentSelectionForm__clinit()
+	return 0
+end
+function CommandCurrentSelectionForm__initFields(this: int64): int64
+	CommandCurrentSelectionForm__uset_selectedAnimationArray(this, jr_newArray(16))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandCurrentSelectionForm__uset_unSelectedAnimationArray(this, jr_newArray(16))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__init_6(this: int64, p_title: int64, p_items: int64, p_border: int64, p_moveForSmallScreen: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_title: int64 = p_title
+	local l_items: int64 = p_items
+	local l_border: int64 = p_border
+	local l_moveForSmallScreen: int64 = p_moveForSmallScreen
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	ScrollCurrentSelectionForm__init_8(this, l_title, l_items, ItemPaintableFactory__s_getInstance_0(), l_border, (-3), l_moveForSmallScreen, l_backgroundBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandCurrentSelectionForm__initFields(this)
+	jm_initAnimations_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addAll_1__hA(this, l_items)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__new_6(p_title: int64, p_items: int64, p_border: int64, p_moveForSmallScreen: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	CommandCurrentSelectionForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommandCurrentSelectionForm local jv_t1: int64 = jsize_CommandCurrentSelectionForm in jnew(jv_t0, jv_t1) end)
+	CommandCurrentSelectionForm__init_6(this, p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CommandCurrentSelectionForm__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_updateAll_2__hOU(this, l_graphics, jm_getAllitems_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__m_updateMeasurement_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_initAnimations_0(this: int64): int64
+	local l_nullAnimation: int64 = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = jr_alen(CommandCurrentSelectionForm__uget_selectedAnimationArray(this))
+		local jfirst_N75324: boolean = true
+		while true do
+			jfirst_N75324 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			jr_aset(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index, l_nullAnimation)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = jr_alen(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this))
+		local jfirst_N75438: boolean = true
+		while true do
+			jfirst_N75438 = false
+			if (not (jr_predec(&l_index_d1) >= 0)) then
+				break
+			end
+			jr_aset(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index_d1, l_nullAnimation)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_addAll_1__pA(this: int64, p_items: int64): int64
+	local l_items: int64 = p_items
+	do
+		local l_index: int64 = jr_alen(l_items)
+		local jfirst_N75577: boolean = true
+		while true do
+			jfirst_N75577 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			jm_addAt_2__hIO(this, l_index, jr_aget(l_items, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_addAt_2__pIO(this: int64, p_index: int64, p_item: int64): int64
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_basicColorFactory: int64 = BasicColorFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_buttonColor: int64 = jgetf_TRANSPARENT_GREY(l_basicColorFactory)
+	local l_selectedButtonColor: int64 = jgetf_TRANSPARENT_RED(l_basicColorFactory)
+	local l_width: int64 = jm_getMinimumWidth_0(l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_height: int64 = jm_getMinimumHeight_0(l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adjustedBorder: int64 = 3
+	local l_offset: int64 = ji((0 - (ji((CommandCurrentSelectionForm__uget_halfBorder(this) + l_adjustedBorder)))))
+	local l_rectWidth: int64 = ji((ji((l_width + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
+	local l_rectHeight: int64 = ji((ji((l_height + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
+	if (jt(J2MEUtil__s_isJ2ME_0()) or jt(J2MEUtil__s_isHTML_0())) then
+		do local jv_t0: int64 = CommandCurrentSelectionForm__uget_selectedAnimationArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor) jr_aset(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t3: int64 = CommandCurrentSelectionForm__uget_selectedAnimationArray(this) local jv_t4: int64 = l_index local jv_t5: int64 = RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor) jr_aset(jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	l_adjustedBorder = 4
+	if (jt(J2MEUtil__s_isJ2ME_0()) or jt(J2MEUtil__s_isHTML_0())) then
+		do local jv_t6: int64 = CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this) local jv_t7: int64 = l_index local jv_t8: int64 = RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor) jr_aset(jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t9: int64 = CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this) local jv_t10: int64 = l_index local jv_t11: int64 = RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor) jr_aset(jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_updateAll_2__pOA(this: int64, p_graphics: int64, p_items: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_items: int64 = p_items
+	do
+		local l_index: int64 = jr_alen(l_items)
+		local jfirst_N76762: boolean = true
+		while true do
+			jfirst_N76762 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			jm_preMeasurement_1__hO(jr_aget(l_items, l_index), l_graphics)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_updateAt_2__hIO(this, l_index, jr_aget(l_items, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_updateAt_2__pIO(this: int64, p_index: int64, p_item: int64): int64
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_basicColorFactory: int64 = BasicColorFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_buttonColor: int64 = jgetf_TRANSPARENT_GREY(l_basicColorFactory)
+	local l_selectedButtonColor: int64 = jgetf_TRANSPARENT_RED(l_basicColorFactory)
+	local l_width: int64 = jm_getMinimumWidth_0(l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_height: int64 = jm_getMinimumHeight_0(l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adjustedBorder: int64 = 3
+	local l_offset: int64 = ji((0 - (ji((CommandCurrentSelectionForm__uget_halfBorder(this) + l_adjustedBorder)))))
+	local l_rectWidth: int64 = ji((ji((l_width + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
+	local l_rectHeight: int64 = ji((ji((l_height + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
+	if (jt(J2MEUtil__s_isJ2ME_0()) or jt(J2MEUtil__s_isHTML_0())) then
+		local l_rectangleAdjustedAnimation: int64 = jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setWidth_1__hI(l_rectangleAdjustedAnimation, l_rectWidth)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setHeight_1__hI(l_rectangleAdjustedAnimation, l_rectHeight)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetX_1__hI(l_rectangleAdjustedAnimation, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetY_1__hI(l_rectangleAdjustedAnimation, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setBasicColorP_1__hO(l_rectangleAdjustedAnimation, l_selectedButtonColor)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_rectangleAdjustedAnimation_d1: int64 = jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setWidth_1__hI(l_rectangleAdjustedAnimation_d1, l_rectWidth)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setHeight_1__hI(l_rectangleAdjustedAnimation_d1, l_rectHeight)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetX_1__hI(l_rectangleAdjustedAnimation_d1, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetY_1__hI(l_rectangleAdjustedAnimation_d1, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setBasicColorP_1__hO(l_rectangleAdjustedAnimation_d1, l_selectedButtonColor)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	l_adjustedBorder = 4
+	if (jt(J2MEUtil__s_isJ2ME_0()) or jt(J2MEUtil__s_isHTML_0())) then
+		local l_rectangleAdjustedAnimation_d2: int64 = jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setWidth_1__hI(l_rectangleAdjustedAnimation_d2, l_rectWidth)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setHeight_1__hI(l_rectangleAdjustedAnimation_d2, l_rectHeight)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetX_1__hI(l_rectangleAdjustedAnimation_d2, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetY_1__hI(l_rectangleAdjustedAnimation_d2, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setBasicColorP_1__hO(l_rectangleAdjustedAnimation_d2, l_buttonColor)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_rectangleAdjustedAnimation_d3: int64 = jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setWidth_1__hI(l_rectangleAdjustedAnimation_d3, l_rectWidth)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setHeight_1__hI(l_rectangleAdjustedAnimation_d3, l_rectHeight)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetX_1__hI(l_rectangleAdjustedAnimation_d3, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setOffsetY_1__hI(l_rectangleAdjustedAnimation_d3, l_offset)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setBasicColorP_1__hO(l_rectangleAdjustedAnimation_d3, l_buttonColor)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_getSelectedCommand_0(this: int64): int64
+	local l_index: int64 = ScrollCurrentSelectionForm__m_getSelectedIndex_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commandTextItem: int64 = jm_get_1__hI(this, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getCommand_0(l_commandTextItem)
+end
+function CommandCurrentSelectionForm__m_append_1__pO(this: int64, p_item: int64): int64
+	local l_item: int64 = p_item
+	local l_result: int64 = ScrollCurrentSelectionForm__m_append_1__hO(this, l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addAt_2__hIO(this, l_result, l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_result
+end
+function CommandCurrentSelectionForm__m_delete_1__pI(this: int64, p_itemNum: int64): int64
+	local l_itemNum: int64 = p_itemNum
+	ScrollCurrentSelectionForm__m_delete_1__hI(this, l_itemNum)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_deleteAll_0(this: int64): int64
+	jm_initAnimations_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__m_deleteAll_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_insert_2__pIO(this: int64, p_itemNum: int64, p_item: int64): int64
+	local l_itemNum: int64 = p_itemNum
+	local l_item: int64 = p_item
+	ScrollCurrentSelectionForm__m_insert_2__hIO(this, l_itemNum, l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_set_2__pIO(this: int64, p_itemNum: int64, p_item: int64): int64
+	local l_itemNum: int64 = p_itemNum
+	local l_item: int64 = p_item
+	ScrollCurrentSelectionForm__m_set_2__hIO(this, l_itemNum, l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(CommandCurrentSelectionForm__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__m_paint_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandCurrentSelectionForm__m_paintItem_5__pOIOII(this: int64, p_graphics: int64, p_index: int64, p_item: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_paintXY_3__hOII(jr_aget(CommandCurrentSelectionForm__uget_selectedAnimationArray(this), l_index), l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScrollCurrentSelectionForm__m_paintItem_5__hOIOII(this, l_graphics, l_index, l_item, l_x, l_y)
+end
+function CommandCurrentSelectionForm__m_paintUnselectedItem_5__pOIOII(this: int64, p_graphics: int64, p_index: int64, p_item: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_paintXY_3__hOII(jr_aget(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this), l_index), l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScrollCurrentSelectionForm__m_paintUnselectedItem_5__hOIOII(this, l_graphics, l_index, l_item, l_x, l_y)
+end
+

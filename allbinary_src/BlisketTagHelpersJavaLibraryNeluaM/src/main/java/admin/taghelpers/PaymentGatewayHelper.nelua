@@ -1,0 +1,374 @@
+-- jpackage admin.taghelpers
+-- jclass PaymentGatewayHelper extends BasicTable
+-- jfield PaymentGatewayHelper logUtil weblisketSession httpServletRequest portion
+global PaymentGatewayHelper__sinit: int64 = 0
+function PaymentGatewayHelper__clinit(): int64
+	if (PaymentGatewayHelper__sinit ~= 0) then
+		return 0
+	end
+	PaymentGatewayHelper__sinit = 1
+	BasicTable__clinit()
+	return 0
+end
+function PaymentGatewayHelper__initFields(this: int64): int64
+	PaymentGatewayHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	BasicTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGatewayHelper__initFields(this)
+	while true do
+		PaymentGatewayHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_pageContext))
+		if (jexc ~= 0) then
+			break
+		end
+		PaymentGatewayHelper__uset_httpServletRequest(this, jm_getRequest_0(l_pageContext))
+		if (jexc ~= 0) then
+			break
+		end
+		PaymentGatewayHelper__uset_portion(this, Portion__new_1(l_hashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	PaymentGatewayHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentGatewayHelper local jv_t1: int64 = jsize_PaymentGatewayHelper in jnew(jv_t0, jv_t1) end)
+	PaymentGatewayHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentGatewayHelper__m_insert_0(this: int64): int64
+	while true do
+		local l_paymentGatewayInterface: int64 = (do local jv_t0: int64 = PaymentGatewayInterfaceFactory__new_0() local jv_t1: int64 = PaymentGatewayHelper__uget_httpServletRequest(this) in jm_getInstance_1__hO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(PaymentGatewayEntityFactory__s_getInstance_0(), l_paymentGatewayInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_str("Successfully Added New Payment Gateway")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jr_concat(l_success, jr_str("<br/>"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to add")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("add()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_concat((do local jv_t11: int64 = jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")) local jv_t12: int64 = jr_strOf(l_e) in jr_concat(jv_t11, jv_t12) end), jr_str("<br>"))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__m_update_0(this: int64): int64
+	while true do
+		local l_paymentGatewayInterface: int64 = (do local jv_t0: int64 = PaymentGatewayInterfaceFactory__new_0() local jv_t1: int64 = PaymentGatewayHelper__uget_httpServletRequest(this) in jm_getInstance_1__hO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Gateway Name: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getName_0(l_paymentGatewayInterface))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" HashMap="))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_toHashMap_1__hZ(l_paymentGatewayInterface, 1)))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t4: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t5: int64 = jm_toString_0(l_stringBuffer) local jv_t6: int64 = this local jv_t7: int64 = jr_str("update()") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_update_1__hO(PaymentGatewayEntityFactory__s_getInstance_0(), l_paymentGatewayInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_str("Successfully Updated Payment Gateway information")
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jr_concat(l_success, jr_str("<br/>"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to update payment gateway information")
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			do local jv_t12: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t13: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t14: int64 = this local jv_t15: int64 = jr_str("update()") local jv_t16: int64 = l_e jm_put_4__hSOSU(jv_t12, jv_t13, jv_t14, jv_t15, jv_t16) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_concat((do local jv_t17: int64 = jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")) local jv_t18: int64 = jr_strOf(l_e) in jr_concat(jv_t17, jv_t18) end), jr_str("<br/>"))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__m_delete_0(this: int64): int64
+	while true do
+		local l_paymentGatewayInterface: int64 = (do local jv_t0: int64 = PaymentGatewayInterfaceFactory__new_0() local jv_t1: int64 = PaymentGatewayHelper__uget_httpServletRequest(this) in jm_getInstance_1__hO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setStoreName_1__hS(l_paymentGatewayInterface, jm_getStoreName_0(PaymentGatewayHelper__uget_weblisketSession(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeName: int64 = jm_getStoreName_0(l_paymentGatewayInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_gatewayName: int64 = jm_getName_0(l_paymentGatewayInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = PaymentGatewayEntityFactory__s_getInstance_0() local jv_t3: int64 = l_storeName local jv_t4: int64 = jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), l_gatewayName) jm_remove_2__hSU(jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Successfully Removed payment gateway where store name="))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_storeName)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" and gateway name="))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_gatewayName)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jr_concat(l_success, jr_str("<br/>"))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to remove payment gateway from table")
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t10: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t11: int64 = this local jv_t12: int64 = jr_str("remove()") local jv_t13: int64 = l_e jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_concat((do local jv_t14: int64 = jr_concat(jr_concat(l_error, jr_str("<br/>")), jr_str("Exception: ")) local jv_t15: int64 = jr_strOf(l_e) in jr_concat(jv_t14, jv_t15) end), jr_str("<br>"))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__m_drop_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_dropTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t3: int64 = l_success local jv_t4: int64 = this local jv_t5: int64 = jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop payment transaction result table")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_DROP(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__m_create_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_createTable_0(PaymentGatewayEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create payment transaction result table")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("create()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__m_restore_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = PaymentGatewayEntityFactory__s_getInstance_0() local jv_t2: int64 = PaymentGatewayHelper__uget_portion(this) in jm_restoreTable_2__hUO(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("restore()") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayHelper__m_backup_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = PaymentGatewayEntityFactory__s_getInstance_0() in jm_backupTable_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(PaymentGatewayHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = PaymentGatewayHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(PaymentGatewayHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("backup()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

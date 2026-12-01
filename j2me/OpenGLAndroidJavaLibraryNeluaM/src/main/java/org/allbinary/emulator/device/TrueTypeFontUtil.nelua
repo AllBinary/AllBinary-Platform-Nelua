@@ -1,0 +1,387 @@
+-- jpackage org.allbinary.emulator.device
+-- jclass TrueTypeFontUtil extends TrueTypeFontUtilBase
+-- jfield TrueTypeFontUtil logUtil preResourceImageUtil realFontSize fontImage
+global TrueTypeFontUtil__sinit: int64 = 0
+global TrueTypeFontUtil__sv_instance: int64 = 0
+function TrueTypeFontUtil__sget_instance(): int64
+	TrueTypeFontUtil__clinit()
+	return TrueTypeFontUtil__sv_instance
+end
+function TrueTypeFontUtil__sset_instance(v: int64): int64
+	TrueTypeFontUtil__clinit()
+	TrueTypeFontUtil__sv_instance = v
+	return v
+end
+function TrueTypeFontUtil__clinit(): int64
+	if (TrueTypeFontUtil__sinit ~= 0) then
+		return 0
+	end
+	TrueTypeFontUtil__sinit = 1
+	TrueTypeFontUtilBase__clinit()
+	TrueTypeFontUtil__sv_instance = TrueTypeFontUtil__new_0()
+	return 0
+end
+function TrueTypeFontUtil__initFields(this: int64): int64
+	TrueTypeFontUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrueTypeFontUtil__uset_preResourceImageUtil(this, PreResourceImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrueTypeFontUtil__uset_realFontSize(this, 18)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrueTypeFontUtil__uset_fontImage(this, OpenGLESImage__sget_NULL_OPENGL_IMAGE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrueTypeFontUtil__s_getInstance_0(): int64
+	TrueTypeFontUtil__clinit()
+	return TrueTypeFontUtil__sget_instance()
+end
+function TrueTypeFontUtil__init_0(this: int64): int64
+	TrueTypeFontUtilBase__init_1(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrueTypeFontUtil__initFields(this)
+	return 0
+end
+function TrueTypeFontUtil__new_0(): int64
+	TrueTypeFontUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TrueTypeFontUtil local jv_t1: int64 = jsize_TrueTypeFontUtil in jnew(jv_t0, jv_t1) end)
+	TrueTypeFontUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TrueTypeFontUtil__m_saveFontAtlasAsFile_0(this: int64): int64
+	while true do
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_file: int64 = jm_getFilesDir_0(jm_getContext_0(ResourceUtil__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_path: int64 = (do local jv_t0: int64 = jr_strOf(jm_getAbsolutePath_0(l_file)) local jv_t1: int64 = jgetf_FONT_ATLAS(CanvasStrings__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = TrueTypeFontUtil__uget_logUtil(this) local jv_t3: int64 = l_path local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fos: int64 = FileOutputStream__new_1(l_path)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bitmap: int64 = jm_getBitmap_0((jm_getImage_0(jgetf_openGLBitmap(TrueTypeFontUtil__uget_fontImage(this)))))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_compress_3__hUIO(l_bitmap, jgetf_PNG(Bitmap__sget_CompressFormat()), 100, l_fos)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_t7: int64 = this local jv_t8: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_t9: int64 = l_e PreLogUtil__s_putOE_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO(this: int64, p_gl: int64, p_filename: int64, p_cellSize: int64, p_basicColor: int64): int64
+	local l_gl: int64 = p_gl
+	local l_filename: int64 = p_filename
+	local l_cellSize: int64 = p_cellSize
+	local l_basicColor: int64 = p_basicColor
+	if (do local jl_t0: int64 = TrueTypeFontUtil__uget_fontImage(this) in (jl_t0 == OpenGLESImage__sget_NULL_OPENGL_IMAGE()) end) then
+		local l_cellsPerRow2: int64 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 2))
+		local l_cellsPerRow3: int64 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 3))
+		local l_cellsPerRow4: int64 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 4))
+		local l_cellsPerRow5: int64 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 5))
+		local l_cellsPerRow6: int64 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 6))
+		local l_cellsPerRow7: int64 = ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * 7))
+		local l_typeface: int64 = Typeface__sget_DEFAULT()
+		local l_textureSize: int64 = jm_getAsTextureSize_1__hU(this, ji((TrueTypeFontUtil__uget_CELLS_PER_ROW(this) * l_cellSize)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_bitmap: int64 = Bitmap__s_createBitmap_3__hIIU(l_textureSize, l_textureSize, jgetf_ARGB_8888(Bitmap__sget_Config()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_canvas: int64 = Canvas__new_1(l_bitmap)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_paint: int64 = Paint__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setTypeface_1__hO(l_paint, l_typeface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setTextSize_1__hD(l_paint, jd2f(jl2d(TrueTypeFontUtil__uget_realFontSize(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setAlpha_1__hI(l_paint, jgetf_alpha(l_basicColor))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setColor_1__hI(l_paint, jm_intValue_0(l_basicColor))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_biggestHeight: int64 = 0
+		local l_bounds: int64 = Rect__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_x: int64 = 0
+		local l_y: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N84472: boolean = true
+			while true do
+				if (not jfirst_N84472) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N84472 = false
+				if (not (l_index < TrueTypeFontUtil__uget_size(this))) then
+					break
+				end
+				do local jv_t1: int64 = TrueTypeFontUtil__uget_characterArray(this) local jv_t2: int64 = jm_charAt_1__hI(TrueTypeFontUtil__uget_pattern(this), l_index) jr_aset(jv_t1, 0, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_getTextBounds_4__hUIIO(l_paint, TrueTypeFontUtil__uget_characterArray(this), 0, 1, l_bounds)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t3: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t4: int64 = l_index local jv_t5: int64 = jgetf_right(l_bounds) jr_aset(jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					break
+				end
+				if ((do local jv_t6: int64 = jgetf_bottom(l_bounds) local jv_t7: int64 = jgetf_top(l_bounds) in jlsub(jv_t6, jv_t7) end) > l_biggestHeight) then
+					l_biggestHeight = (do local jv_t8: int64 = jgetf_bottom(l_bounds) local jv_t9: int64 = jgetf_top(l_bounds) in jlsub(jv_t8, jv_t9) end)
+				end
+				l_x = ji(((jirem(l_index, TrueTypeFontUtil__uget_CELLS_PER_ROW(this))) * l_cellSize))
+				l_x = ji((l_x + (jishr(l_cellSize, 1))))
+				l_x = ji((l_x - (jishr(jr_aget(TrueTypeFontUtil__uget__characterWidth(this), l_index), 1))))
+				if (jexc ~= 0) then
+					break
+				end
+				l_y = 0
+				if (l_index >= TrueTypeFontUtil__uget_CELLS_PER_ROW(this)) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				if (l_index >= l_cellsPerRow2) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				if (l_index >= l_cellsPerRow3) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				if (l_index >= l_cellsPerRow4) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				if (l_index >= l_cellsPerRow5) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				if (l_index >= l_cellsPerRow6) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				if (l_index >= l_cellsPerRow7) then
+					l_y = ji((l_y + l_cellSize))
+				end
+				l_y = ji((l_y + l_cellSize))
+				l_y = ji((l_y - (jishr(l_cellSize, 2))))
+				jm_drawText_6__hUIIDDO(l_canvas, TrueTypeFontUtil__uget_characterArray(this), 0, 1, jd2f(jd((jf(jd2f(jl2d(l_x))) - jf(jd(3.0))))), jd2f(jd((jf(jd2f(jl2d(l_y))) - jf(jd(6.0))))), l_paint)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_save_0(l_canvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_image: int64 = AndroidImmutableImage__s_create_1__hO(l_bitmap)
+		if (jexc ~= 0) then
+			return 0
+		end
+		TrueTypeFontUtil__uset_fontImage(this, jm_encapsulate_1__hO(TrueTypeFontUtil__uget_preResourceImageUtil(this), l_image))
+		if (jexc ~= 0) then
+			return 0
+		end
+		return TrueTypeFontUtil__uget_fontImage(this)
+	else
+		return TrueTypeFontUtil__uget_fontImage(this)
+	end
+	return 0
+end
+function TrueTypeFontUtil__m_getFontWidths_2__pSI(this: int64, p_filename: int64, p_fontSize: int64): int64
+	local l_filename: int64 = p_filename
+	local l_fontSize: int64 = p_fontSize
+	local l_typeface: int64 = Typeface__sget_DEFAULT()
+	local l_paint: int64 = Paint__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTypeface_1__hO(l_paint, l_typeface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTextSize_1__hD(l_paint, jd2f(jl2d(l_fontSize)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setARGB_4__hIIII(l_paint, 255, 255, 255, 255)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bounds: int64 = Rect__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N86100: boolean = true
+		while true do
+			if (not jfirst_N86100) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N86100 = false
+			if (not (l_index < TrueTypeFontUtil__uget_size(this))) then
+				break
+			end
+			do local jv_t0: int64 = TrueTypeFontUtil__uget_characterArray(this) local jv_t1: int64 = jm_charAt_1__hI(TrueTypeFontUtil__uget_pattern(this), l_index) jr_aset(jv_t0, 0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_getTextBounds_4__hUIIO(l_paint, TrueTypeFontUtil__uget_characterArray(this), 0, 1, l_bounds)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_index < TrueTypeFontUtil__uget_lastCapIndex(this)) then
+				if (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 49) then
+					do local jv_t2: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t3: int64 = l_index local jv_t4: int64 = ji((jgetf_right(l_bounds) + 3)) jr_aset(jv_t2, jv_t3, jv_t4) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (((((((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 74) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 86)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 50)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 57)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 73)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 78)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 85)) then
+					do local jv_t5: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t6: int64 = l_index local jv_t7: int64 = ji((jgetf_right(l_bounds) + 1)) jr_aset(jv_t5, jv_t6, jv_t7) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 52) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 67)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 69)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 79)) then
+					do local jv_t8: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t9: int64 = l_index local jv_t10: int64 = ji((jgetf_right(l_bounds) - 2)) jr_aset(jv_t8, jv_t9, jv_t10) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((((((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 66) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 68)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 71)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 72)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 84)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 87)) then
+					do local jv_t11: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t12: int64 = l_index local jv_t13: int64 = ji((jgetf_right(l_bounds) - 3)) jr_aset(jv_t11, jv_t12, jv_t13) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 65) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 81)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 82)) then
+					do local jv_t14: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t15: int64 = l_index local jv_t16: int64 = ji((jgetf_right(l_bounds) - 5)) jr_aset(jv_t14, jv_t15, jv_t16) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 77) then
+					do local jv_t17: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t18: int64 = l_index local jv_t19: int64 = ji((jgetf_right(l_bounds) - 6)) jr_aset(jv_t17, jv_t18, jv_t19) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 109) then
+					do local jv_t20: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t21: int64 = l_index local jv_t22: int64 = ji((jgetf_right(l_bounds) - 8)) jr_aset(jv_t20, jv_t21, jv_t22) end
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					do local jv_t23: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t24: int64 = l_index local jv_t25: int64 = jgetf_right(l_bounds) jr_aset(jv_t23, jv_t24, jv_t25) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			else
+				if (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 32) then
+					do local jv_t26: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t27: int64 = l_index local jv_t28: int64 = ji((jgetf_right(l_bounds) + 10)) jr_aset(jv_t26, jv_t27, jv_t28) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((((((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 108) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 105)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 106)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 46)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 33)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 124)) then
+					do local jv_t29: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t30: int64 = l_index local jv_t31: int64 = ji((jgetf_right(l_bounds) + 6)) jr_aset(jv_t29, jv_t30, jv_t31) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 102) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 116)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 117)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 118)) then
+					do local jv_t32: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t33: int64 = l_index local jv_t34: int64 = ji((jgetf_right(l_bounds) + 1)) jr_aset(jv_t32, jv_t33, jv_t34) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 114) then
+					do local jv_t35: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t36: int64 = l_index local jv_t37: int64 = ji((jgetf_right(l_bounds) + 2)) jr_aset(jv_t35, jv_t36, jv_t37) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 97) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 98)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 103)) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 117)) then
+					do local jv_t38: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t39: int64 = l_index local jv_t40: int64 = ji((jgetf_right(l_bounds) - 1)) jr_aset(jv_t38, jv_t39, jv_t40) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 111) or (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 101)) then
+					do local jv_t41: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t42: int64 = l_index local jv_t43: int64 = ji((jgetf_right(l_bounds) - 2)) jr_aset(jv_t41, jv_t42, jv_t43) end
+					if (jexc ~= 0) then
+						break
+					end
+				elseif (jr_aget(TrueTypeFontUtil__uget_characterArray(this), 0) == 109) then
+					do local jv_t44: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t45: int64 = l_index local jv_t46: int64 = ji((jgetf_right(l_bounds) - 7)) jr_aset(jv_t44, jv_t45, jv_t46) end
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					do local jv_t47: int64 = TrueTypeFontUtil__uget__characterWidth(this) local jv_t48: int64 = l_index local jv_t49: int64 = jgetf_right(l_bounds) jr_aset(jv_t47, jv_t48, jv_t49) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(TrueTypeFontUtil__uget__characterWidth(this), 0, ji(((jishr(l_fontSize, 1)) - 2)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TrueTypeFontUtil__uget__characterWidth(this)
+end
+

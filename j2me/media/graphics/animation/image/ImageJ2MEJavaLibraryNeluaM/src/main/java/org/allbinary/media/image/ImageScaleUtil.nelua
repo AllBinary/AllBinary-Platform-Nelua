@@ -1,0 +1,68 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageScaleUtil extends Object
+global ImageScaleUtil__sinit: int64 = 0
+global ImageScaleUtil__sv_instance: int64 = 0
+function ImageScaleUtil__sget_instance(): int64
+	ImageScaleUtil__clinit()
+	return ImageScaleUtil__sv_instance
+end
+function ImageScaleUtil__sset_instance(v: int64): int64
+	ImageScaleUtil__clinit()
+	ImageScaleUtil__sv_instance = v
+	return v
+end
+function ImageScaleUtil__clinit(): int64
+	if (ImageScaleUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageScaleUtil__sinit = 1
+	Object__clinit()
+	ImageScaleUtil__sv_instance = ImageScaleUtil__new_0()
+	return 0
+end
+function ImageScaleUtil__initFields(this: int64): int64
+	return 0
+end
+function ImageScaleUtil__s_getInstance_0(): int64
+	ImageScaleUtil__clinit()
+	return ImageScaleUtil__sget_instance()
+end
+function ImageScaleUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageScaleUtil__initFields(this)
+	return 0
+end
+function ImageScaleUtil__new_0(): int64
+	ImageScaleUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageScaleUtil local jv_t1: int64 = jsize_ImageScaleUtil in jnew(jv_t0, jv_t1) end)
+	ImageScaleUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageScaleUtil__m_createImage2_7__pOODDDDZ(this: int64, p_imageCache: int64, p_originalImage: int64, p_scaleNominatorX: int64, p_scaleDenominatorX: int64, p_scaleNominatorY: int64, p_scaleDenominatorY: int64, p_cached: int64): int64
+	local l_imageCache: int64 = p_imageCache
+	local l_originalImage: int64 = p_originalImage
+	local l_scaleNominatorX: int64 = p_scaleNominatorX
+	local l_scaleDenominatorX: int64 = p_scaleDenominatorX
+	local l_scaleNominatorY: int64 = p_scaleNominatorY
+	local l_scaleDenominatorY: int64 = p_scaleDenominatorY
+	local l_cached: int64 = p_cached
+	return jm_createImage3_8__hOODDDDZZ(this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
+end
+function ImageScaleUtil__m_createImage3_8__pOODDDDZZ(this: int64, p_imageCache: int64, p_originalImage: int64, p_scaleNominatorX: int64, p_scaleDenominatorX: int64, p_scaleNominatorY: int64, p_scaleDenominatorY: int64, p_cached: int64, p_mutable: int64): int64
+	local l_imageCache: int64 = p_imageCache
+	local l_originalImage: int64 = p_originalImage
+	local l_scaleNominatorX: int64 = p_scaleNominatorX
+	local l_scaleDenominatorX: int64 = p_scaleDenominatorX
+	local l_scaleNominatorY: int64 = p_scaleNominatorY
+	local l_scaleDenominatorY: int64 = p_scaleDenominatorY
+	local l_cached: int64 = p_cached
+	local l_mutable: int64 = p_mutable
+	return l_originalImage
+end
+

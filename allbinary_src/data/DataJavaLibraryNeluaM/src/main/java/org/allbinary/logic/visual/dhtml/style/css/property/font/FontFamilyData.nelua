@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.css.property.font
+-- jclass FontFamilyData extends Object
+-- jfield FontFamilyData NAME VALUE
+global FontFamilyData__sinit: int64 = 0
+global FontFamilyData__sv_instance: int64 = 0
+function FontFamilyData__sget_instance(): int64
+	FontFamilyData__clinit()
+	return FontFamilyData__sv_instance
+end
+function FontFamilyData__sset_instance(v: int64): int64
+	FontFamilyData__clinit()
+	FontFamilyData__sv_instance = v
+	return v
+end
+function FontFamilyData__clinit(): int64
+	if (FontFamilyData__sinit ~= 0) then
+		return 0
+	end
+	FontFamilyData__sinit = 1
+	Object__clinit()
+	FontFamilyData__sv_instance = FontFamilyData__new_0()
+	return 0
+end
+function FontFamilyData__initFields(this: int64): int64
+	FontFamilyData__uset_NAME(this, jr_str("FONT_FAMILY_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FontFamilyData__uset_VALUE(this, jr_str("font-family"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FontFamilyData__s_getInstance_0(): int64
+	FontFamilyData__clinit()
+	return FontFamilyData__sget_instance()
+end
+function FontFamilyData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FontFamilyData__initFields(this)
+	return 0
+end
+function FontFamilyData__new_0(): int64
+	FontFamilyData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FontFamilyData local jv_t1: int64 = jsize_FontFamilyData in jnew(jv_t0, jv_t1) end)
+	FontFamilyData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

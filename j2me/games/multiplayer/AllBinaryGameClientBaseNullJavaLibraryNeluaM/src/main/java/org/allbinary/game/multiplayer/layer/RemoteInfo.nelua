@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.game.multiplayer.layer
+-- jclass RemoteInfo extends Object
+global RemoteInfo__sinit: int64 = 0
+global RemoteInfo__sv_NEW_PLAYER_ID: int64 = 0
+function RemoteInfo__sget_NEW_PLAYER_ID(): int64
+	RemoteInfo__clinit()
+	return RemoteInfo__sv_NEW_PLAYER_ID
+end
+function RemoteInfo__sset_NEW_PLAYER_ID(v: int64): int64
+	RemoteInfo__clinit()
+	RemoteInfo__sv_NEW_PLAYER_ID = v
+	return v
+end
+global RemoteInfo__sv_REMOTE_INFO: int64 = 0
+function RemoteInfo__sget_REMOTE_INFO(): int64
+	RemoteInfo__clinit()
+	return RemoteInfo__sv_REMOTE_INFO
+end
+function RemoteInfo__sset_REMOTE_INFO(v: int64): int64
+	RemoteInfo__clinit()
+	RemoteInfo__sv_REMOTE_INFO = v
+	return v
+end
+function RemoteInfo__clinit(): int64
+	if (RemoteInfo__sinit ~= 0) then
+		return 0
+	end
+	RemoteInfo__sinit = 1
+	Object__clinit()
+	RemoteInfo__sv_NEW_PLAYER_ID = 0
+	RemoteInfo__sv_REMOTE_INFO = (do local jv_t0: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t1: int64 = RemoteInfo__sget_NEW_PLAYER_ID() in RemoteInfo__new_4(jv_t0, (-1), (-1), jv_t1) end)
+	return 0
+end
+function RemoteInfo__initFields(this: int64): int64
+	return 0
+end
+function RemoteInfo__init_4(this: int64, p_username: int64, p_actorSessionId: int64, p_playerInputId: int64, p_id: int64): int64
+	local l_username: int64 = p_username
+	local l_actorSessionId: int64 = p_actorSessionId
+	local l_playerInputId: int64 = p_playerInputId
+	local l_id: int64 = p_id
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RemoteInfo__initFields(this)
+	return 0
+end
+function RemoteInfo__new_4(p_username: int64, p_actorSessionId: int64, p_playerInputId: int64, p_id: int64): int64
+	RemoteInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RemoteInfo local jv_t1: int64 = jsize_RemoteInfo in jnew(jv_t0, jv_t1) end)
+	RemoteInfo__init_4(this, p_username, p_actorSessionId, p_playerInputId, p_id)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

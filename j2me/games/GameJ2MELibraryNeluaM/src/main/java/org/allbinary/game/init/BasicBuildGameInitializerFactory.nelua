@@ -1,0 +1,45 @@
+-- jpackage org.allbinary.game.init
+-- jclass BasicBuildGameInitializerFactory extends Object implements GameInitializationInterfaceFactoryInterface
+global BasicBuildGameInitializerFactory__sinit: int64 = 0
+global BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY: int64 = 0
+function BasicBuildGameInitializerFactory__sget_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(): int64
+	BasicBuildGameInitializerFactory__clinit()
+	return BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
+end
+function BasicBuildGameInitializerFactory__sset_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY(v: int64): int64
+	BasicBuildGameInitializerFactory__clinit()
+	BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = v
+	return v
+end
+function BasicBuildGameInitializerFactory__clinit(): int64
+	if (BasicBuildGameInitializerFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicBuildGameInitializerFactory__sinit = 1
+	Object__clinit()
+	BasicBuildGameInitializerFactory__sv_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY = BasicBuildGameInitializerFactory__new_0()
+	return 0
+end
+function BasicBuildGameInitializerFactory__initFields(this: int64): int64
+	return 0
+end
+function BasicBuildGameInitializerFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicBuildGameInitializerFactory__initFields(this)
+end
+function BasicBuildGameInitializerFactory__new_0(): int64
+	BasicBuildGameInitializerFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicBuildGameInitializerFactory local jv_t1: int64 = jsize_BasicBuildGameInitializerFactory in jnew(jv_t0, jv_t1) end)
+	BasicBuildGameInitializerFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicBuildGameInitializerFactory__m_getInstance_0(this: int64): int64
+	return BaseGameInitialization__sget_NULL_BASE_GAME_INITIALIZATION()
+end
+

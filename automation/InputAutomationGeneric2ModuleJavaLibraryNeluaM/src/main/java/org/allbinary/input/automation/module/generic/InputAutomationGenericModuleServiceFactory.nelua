@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.input.automation.module.generic
+-- jclass InputAutomationGenericModuleServiceFactory extends InputAutomationModuleServiceFactory
+-- jfield InputAutomationGenericModuleServiceFactory logUtil
+global InputAutomationGenericModuleServiceFactory__sinit: int64 = 0
+global InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory: int64 = 0
+function InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory(): int64
+	InputAutomationGenericModuleServiceFactory__clinit()
+	return InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory
+end
+function InputAutomationGenericModuleServiceFactory__sset_inputAutomationGenericModuleServiceFactory(v: int64): int64
+	InputAutomationGenericModuleServiceFactory__clinit()
+	InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = v
+	return v
+end
+function InputAutomationGenericModuleServiceFactory__clinit(): int64
+	if (InputAutomationGenericModuleServiceFactory__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationGenericModuleServiceFactory__sinit = 1
+	InputAutomationModuleServiceFactory__clinit()
+	InputAutomationGenericModuleServiceFactory__sv_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory__new_0()
+	return 0
+end
+function InputAutomationGenericModuleServiceFactory__initFields(this: int64): int64
+	InputAutomationGenericModuleServiceFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationGenericModuleServiceFactory__init_0(this: int64): int64
+	InputAutomationModuleServiceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationGenericModuleServiceFactory__initFields(this)
+	while true do
+		local l_inputAutomationModuleInterfaceArray: int64 = jr_newArray(1)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_inputAutomationModuleInterfaceArray, 0, GenericModuleFactory__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setInputAutomationModuleInterfaceArray_1__hA(this, l_inputAutomationModuleInterfaceArray)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = InputAutomationGenericModuleServiceFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(InputAutomationGenericModuleServiceFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(InputAutomationGenericModuleServiceFactory__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationGenericModuleServiceFactory__new_0(): int64
+	InputAutomationGenericModuleServiceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationGenericModuleServiceFactory local jv_t1: int64 = jsize_InputAutomationGenericModuleServiceFactory in jnew(jv_t0, jv_t1) end)
+	InputAutomationGenericModuleServiceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationGenericModuleServiceFactory__s_getInstance_0(): int64
+	InputAutomationGenericModuleServiceFactory__clinit()
+	return InputAutomationGenericModuleServiceFactory__sget_inputAutomationGenericModuleServiceFactory()
+end
+

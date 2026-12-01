@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.game.ai
+-- jclass ArtificialIntelligenceInterfaceFactoryInterfaceFactory extends Object
+-- jfield ArtificialIntelligenceInterfaceFactoryInterfaceFactory list
+global ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sinit: int64 = 0
+global ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON: int64 = 0
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sget_SINGLETON(): int64
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
+	return ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sset_SINGLETON(v: int64): int64
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON = v
+	return v
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit(): int64
+	if (ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sinit = 1
+	Object__clinit()
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sv_SINGLETON = ArtificialIntelligenceInterfaceFactoryInterfaceFactory__new_0()
+	return 0
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__initFields(this: int64): int64
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uset_list(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ArtificialIntelligenceInterfaceFactoryInterfaceFactory__initFields(this)
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__new_0(): int64
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ArtificialIntelligenceInterfaceFactoryInterfaceFactory local jv_t1: int64 = jsize_ArtificialIntelligenceInterfaceFactoryInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_clear_0(this: int64): int64
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__s_getInstance_0(): int64
+	ArtificialIntelligenceInterfaceFactoryInterfaceFactory__clinit()
+	return ArtificialIntelligenceInterfaceFactoryInterfaceFactory__sget_SINGLETON()
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_getInstanceFromCollection_1__pO(this: int64, p_hashtable: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_typeInteger: int64 = jm_get_1__hO(l_hashtable, BasicAI__sget_ID())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_type: int64 = jm_intValue_0(l_typeInteger)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_artificialIntelligenceInterfaceFactoryInterface: int64 = jr_aget(jgetf_objectArray(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list(this)), ji((l_type - 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_artificialIntelligenceInterfaceFactoryInterface
+end
+function ArtificialIntelligenceInterfaceFactoryInterfaceFactory__m_add_1__pO(this: int64, p_artificialIntelligenceInterfaceFactoryInterface: int64): int64
+	local l_artificialIntelligenceInterfaceFactoryInterface: int64 = p_artificialIntelligenceInterfaceFactoryInterface
+	jm_add_1__hO(ArtificialIntelligenceInterfaceFactoryInterfaceFactory__uget_list(this), l_artificialIntelligenceInterfaceFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

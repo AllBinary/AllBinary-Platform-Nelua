@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.thread
+-- jclass SoundThreadPool extends Object
+global SoundThreadPool__sinit: int64 = 0
+global SoundThreadPool__sv_instance: int64 = 0
+function SoundThreadPool__sget_instance(): int64
+	SoundThreadPool__clinit()
+	return SoundThreadPool__sv_instance
+end
+function SoundThreadPool__sset_instance(v: int64): int64
+	SoundThreadPool__clinit()
+	SoundThreadPool__sv_instance = v
+	return v
+end
+function SoundThreadPool__clinit(): int64
+	if (SoundThreadPool__sinit ~= 0) then
+		return 0
+	end
+	SoundThreadPool__sinit = 1
+	Object__clinit()
+	SoundThreadPool__sv_instance = ThreadPool__new_3(jr_str("Sound"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+	return 0
+end
+function SoundThreadPool__initFields(this: int64): int64
+	return 0
+end
+function SoundThreadPool__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SoundThreadPool__initFields(this)
+end
+function SoundThreadPool__new_0(): int64
+	SoundThreadPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SoundThreadPool local jv_t1: int64 = jsize_SoundThreadPool in jnew(jv_t0, jv_t1) end)
+	SoundThreadPool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SoundThreadPool__s_getInstance_0(): int64
+	SoundThreadPool__clinit()
+	return SoundThreadPool__sget_instance()
+end
+

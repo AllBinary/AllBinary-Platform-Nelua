@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.image.opengles
+-- jclass OpenGLStrings extends Object
+-- jfield OpenGLStrings GL_ERROR_LABEL SET
+global OpenGLStrings__sinit: int64 = 0
+global OpenGLStrings__sv_instance: int64 = 0
+function OpenGLStrings__sget_instance(): int64
+	OpenGLStrings__clinit()
+	return OpenGLStrings__sv_instance
+end
+function OpenGLStrings__sset_instance(v: int64): int64
+	OpenGLStrings__clinit()
+	OpenGLStrings__sv_instance = v
+	return v
+end
+function OpenGLStrings__clinit(): int64
+	if (OpenGLStrings__sinit ~= 0) then
+		return 0
+	end
+	OpenGLStrings__sinit = 1
+	Object__clinit()
+	OpenGLStrings__sv_instance = OpenGLStrings__new_0()
+	return 0
+end
+function OpenGLStrings__initFields(this: int64): int64
+	OpenGLStrings__uset_GL_ERROR_LABEL(this, jr_str("GLError: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLStrings__uset_SET(this, jr_str("set(GL10)"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return OpenGLStrings__initFields(this)
+end
+function OpenGLStrings__new_0(): int64
+	OpenGLStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLStrings local jv_t1: int64 = jsize_OpenGLStrings in jnew(jv_t0, jv_t1) end)
+	OpenGLStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OpenGLStrings__s_getInstance_0(): int64
+	OpenGLStrings__clinit()
+	return OpenGLStrings__sget_instance()
+end
+

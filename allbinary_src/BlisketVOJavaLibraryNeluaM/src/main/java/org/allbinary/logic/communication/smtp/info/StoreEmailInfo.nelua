@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.logic.communication.smtp.info
+-- jclass StoreEmailInfo extends BasicEmailInfo
+-- jfield StoreEmailInfo logUtil storeFrontInterface
+global StoreEmailInfo__sinit: int64 = 0
+function StoreEmailInfo__clinit(): int64
+	if (StoreEmailInfo__sinit ~= 0) then
+		return 0
+	end
+	StoreEmailInfo__sinit = 1
+	BasicEmailInfo__clinit()
+	return 0
+end
+function StoreEmailInfo__initFields(this: int64): int64
+	StoreEmailInfo__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreEmailInfo__init_3(this: int64, p_storeFrontInterface: int64, p_subject: int64, p_textBody: int64): int64
+	local l_storeFrontInterface: int64 = p_storeFrontInterface
+	local l_subject: int64 = p_subject
+	local l_textBody: int64 = p_textBody
+	BasicEmailInfo__init_2(this, l_subject, l_textBody)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreEmailInfo__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = StoreEmailInfo__uget_logUtil(this) local jv_t3: int64 = jgetf_START(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	StoreEmailInfo__uset_storeFrontInterface(this, l_storeFrontInterface)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreEmailInfo__new_3(p_storeFrontInterface: int64, p_subject: int64, p_textBody: int64): int64
+	StoreEmailInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreEmailInfo local jv_t1: int64 = jsize_StoreEmailInfo in jnew(jv_t0, jv_t1) end)
+	StoreEmailInfo__init_3(this, p_storeFrontInterface, p_subject, p_textBody)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreEmailInfo__m_init_0(this: int64): int64
+	local l_contextConfigurationInterface: int64 = jm_getContextConfigurationInterface_0(StoreEmailInfo__uget_storeFrontInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_emailServerConfigurationInterface: int64 = jm_getEmailServerConfigurationInterface_0(l_contextConfigurationInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEmailServerConfigurationInterface_1__hO(this, l_emailServerConfigurationInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

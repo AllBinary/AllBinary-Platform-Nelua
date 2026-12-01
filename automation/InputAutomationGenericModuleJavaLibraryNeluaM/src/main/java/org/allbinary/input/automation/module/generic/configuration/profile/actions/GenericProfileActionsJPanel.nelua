@@ -1,0 +1,611 @@
+-- jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions
+-- jclass GenericProfileActionsJPanel extends JPanel
+-- jfield GenericProfileActionsJPanel logUtil commonStrings genericProfileActions genericProfileActionJPanel blankGenericProfileActionJPanel deleteActionJButton genericProfileActionsJList genericProfileActionsJPanel genericProfileActionsJScrollPane newActionJButton newProfileActionJDialog newProfileActionJLabel newProfileActionJTextField okNewProfileActionJButton saveJButton
+global GenericProfileActionsJPanel__sinit: int64 = 0
+function GenericProfileActionsJPanel__clinit(): int64
+	if (GenericProfileActionsJPanel__sinit ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function GenericProfileActionsJPanel__initFields(this: int64): int64
+	GenericProfileActionsJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__init_0(this: int64): int64
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__new_0(): int64
+	GenericProfileActionsJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionsJPanel local jv_t1: int64 = jsize_GenericProfileActionsJPanel in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionsJPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionsJPanel__m_initComponents_0(this: int64): int64
+	GenericProfileActionsJPanel__uset_newProfileActionJDialog(this, JDialog__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_newProfileActionJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_okNewProfileActionJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_newProfileActionJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_genericProfileActionsJPanel(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_genericProfileActionsJScrollPane(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_genericProfileActionsJList(this, JList__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_newActionJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_deleteActionJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_saveJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel__uset_blankGenericProfileActionJPanel(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GenericProfileActionsJPanel__uget_newProfileActionJDialog(this) local jv_t1: int64 = Dimension__new_2(250, 150) jm_setMinimumSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setResizable_1__hZ(GenericProfileActionsJPanel__uget_newProfileActionJDialog(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionsJPanel__uget_newProfileActionJLabel(this), jr_str("New Action Name"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionsJPanel__uget_okNewProfileActionJButton(this), jr_str("Ok"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = GenericProfileActionsJPanel__uget_okNewProfileActionJButton(this) local jv_t3: int64 = GenericProfileActionsJPanel_1__new_1(this) jm_addActionListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newProfileActionJDialogLayout: int64 = GroupLayout__new_1(jm_getContentPane_0(GenericProfileActionsJPanel__uget_newProfileActionJDialog(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(jm_getContentPane_0(GenericProfileActionsJPanel__uget_newProfileActionJDialog(this)), l_newProfileActionJDialogLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_newProfileActionJDialogLayout, (do local jv_t22: int64 = jm_createParallelGroup_1__hU(l_newProfileActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t23: int64 = (do local jv_t20: int64 = (do local jv_t18: int64 = jm_createSequentialGroup_0(l_newProfileActionJDialogLayout) local jv_t19: int64 = (do local jv_t16: int64 = (do local jv_t10: int64 = (do local jv_t6: int64 = jm_createParallelGroup_1__hU(l_newProfileActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t7: int64 = (do local jv_t4: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_newProfileActionJDialogLayout), 93, 93, 93) local jv_t5: int64 = GenericProfileActionsJPanel__uget_okNewProfileActionJButton(this) in jm_addComponent_1__hO(jv_t4, jv_t5) end) in jm_addGroup_1__hU(jv_t6, jv_t7) end) local jv_t11: int64 = (do local jv_t8: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_newProfileActionJDialogLayout), 75, 75, 75) local jv_t9: int64 = GenericProfileActionsJPanel__uget_newProfileActionJLabel(this) in jm_addComponent_1__hO(jv_t8, jv_t9) end) in jm_addGroup_1__hU(jv_t10, jv_t11) end) local jv_t17: int64 = (do local jv_t12: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_newProfileActionJDialogLayout), 29, 29, 29) local jv_t13: int64 = GenericProfileActionsJPanel__uget_newProfileActionJTextField(this) local jv_t14: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t15: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t12, jv_t13, jv_t14, 178, jv_t15) end) in jm_addGroup_1__hU(jv_t16, jv_t17) end) in jm_addGroup_1__hU(jv_t18, jv_t19) end) local jv_t21: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hII(jv_t20, 34, jv_t21) end) in jm_addGroup_1__hU(jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_newProfileActionJDialogLayout, (do local jv_t36: int64 = jm_createParallelGroup_1__hU(l_newProfileActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t37: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t38: int64 = jm_addContainerGap_0((do local jv_t34: int64 = (do local jv_t31: int64 = (do local jv_t26: int64 = jm_addGap_3__hIII((do local jv_t24: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_newProfileActionJDialogLayout)) local jv_t25: int64 = GenericProfileActionsJPanel__uget_newProfileActionJLabel(this) in jm_addComponent_1__hO(jv_t24, jv_t25) end), 21, 21, 21) local jv_t27: int64 = GenericProfileActionsJPanel__uget_newProfileActionJTextField(this) local jv_t28: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t29: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t30: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t26, jv_t27, jv_t28, jv_t29, jv_t30) end) local jv_t32: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t33: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUII(jv_t31, jv_t32, 20, jv_t33) end) local jv_t35: int64 = GenericProfileActionsJPanel__uget_okNewProfileActionJButton(this) in jm_addComponent_1__hO(jv_t34, jv_t35) end)) in jm_addGroup_2__hUU(jv_t36, jv_t37, jv_t38) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t39: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJPanel(this) local jv_t40: int64 = Dimension__new_2(10000, 10000) jm_setPreferredSize_1__hO(jv_t39, jv_t40) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t41: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJList(this) local jv_t42: int64 = GenericProfileActionsJPanel_2__new_1(this) jm_addListSelectionListener_1__hO(jv_t41, jv_t42) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t43: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJScrollPane(this) local jv_t44: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJList(this) jm_setViewportView_1__hO(jv_t43, jv_t44) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionsJPanel__uget_newActionJButton(this), jr_str("New"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t45: int64 = GenericProfileActionsJPanel__uget_newActionJButton(this) local jv_t46: int64 = GenericProfileActionsJPanel_3__new_1(this) jm_addActionListener_1__hO(jv_t45, jv_t46) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionsJPanel__uget_deleteActionJButton(this), jr_str("Delete"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t47: int64 = GenericProfileActionsJPanel__uget_deleteActionJButton(this) local jv_t48: int64 = GenericProfileActionsJPanel_4__new_1(this) jm_addActionListener_1__hO(jv_t47, jv_t48) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionsJPanel__uget_saveJButton(this), jr_str("Save"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t49: int64 = GenericProfileActionsJPanel__uget_saveJButton(this) local jv_t50: int64 = GenericProfileActionsJPanel_5__new_1(this) jm_addActionListener_1__hO(jv_t49, jv_t50) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t51: int64 = GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this) local jv_t52: int64 = Dimension__new_2(500, 300) jm_setMinimumSize_1__hO(jv_t51, jv_t52) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_blankGenericProfileActionJPanelLayout: int64 = GroupLayout__new_1(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this), l_blankGenericProfileActionJPanelLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_blankGenericProfileActionJPanelLayout, (do local jv_t53: int64 = jm_createParallelGroup_1__hU(l_blankGenericProfileActionJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t54: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t53, 0, 500, jv_t54) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_blankGenericProfileActionJPanelLayout, (do local jv_t55: int64 = jm_createParallelGroup_1__hU(l_blankGenericProfileActionJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t56: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t55, 0, 296, jv_t56) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_genericProfileActionsJPanelLayout: int64 = GroupLayout__new_1(GenericProfileActionsJPanel__uget_genericProfileActionsJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(GenericProfileActionsJPanel__uget_genericProfileActionsJPanel(this), l_genericProfileActionsJPanelLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_genericProfileActionsJPanelLayout, (do local jv_t80: int64 = (do local jv_t68: int64 = jm_createParallelGroup_1__hU(l_genericProfileActionsJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t69: int64 = (do local jv_t63: int64 = (do local jv_t61: int64 = (do local jv_t57: int64 = jm_createSequentialGroup_0(l_genericProfileActionsJPanelLayout) local jv_t58: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJScrollPane(this) local jv_t59: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t60: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t57, jv_t58, jv_t59, 95, jv_t60) end) local jv_t62: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t61, jv_t62) end) local jv_t64: int64 = GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this) local jv_t65: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t66: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t67: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUUI(jv_t63, jv_t64, jv_t65, jv_t66, jv_t67) end) in jm_addGroup_1__hU(jv_t68, jv_t69) end) local jv_t81: int64 = jm_addContainerGap_0((do local jv_t78: int64 = (do local jv_t76: int64 = (do local jv_t74: int64 = (do local jv_t72: int64 = (do local jv_t70: int64 = jm_createSequentialGroup_0(l_genericProfileActionsJPanelLayout) local jv_t71: int64 = GenericProfileActionsJPanel__uget_newActionJButton(this) in jm_addComponent_1__hO(jv_t70, jv_t71) end) local jv_t73: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t72, jv_t73) end) local jv_t75: int64 = GenericProfileActionsJPanel__uget_deleteActionJButton(this) in jm_addComponent_1__hO(jv_t74, jv_t75) end) local jv_t77: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t76, jv_t77) end) local jv_t79: int64 = GenericProfileActionsJPanel__uget_saveJButton(this) in jm_addComponent_1__hO(jv_t78, jv_t79) end)) in jm_addGroup_1__hU(jv_t80, jv_t81) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_genericProfileActionsJPanelLayout, (do local jv_t104: int64 = jm_createParallelGroup_1__hU(l_genericProfileActionsJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t105: int64 = (do local jv_t101: int64 = (do local jv_t99: int64 = (do local jv_t90: int64 = (do local jv_t88: int64 = jm_createSequentialGroup_0(l_genericProfileActionsJPanelLayout) local jv_t89: int64 = (do local jv_t86: int64 = (do local jv_t84: int64 = (do local jv_t82: int64 = jm_createParallelGroup_1__hU(l_genericProfileActionsJPanelLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t83: int64 = GenericProfileActionsJPanel__uget_newActionJButton(this) in jm_addComponent_1__hO(jv_t82, jv_t83) end) local jv_t85: int64 = GenericProfileActionsJPanel__uget_deleteActionJButton(this) in jm_addComponent_1__hO(jv_t84, jv_t85) end) local jv_t87: int64 = GenericProfileActionsJPanel__uget_saveJButton(this) in jm_addComponent_1__hO(jv_t86, jv_t87) end) in jm_addGroup_1__hU(jv_t88, jv_t89) end) local jv_t91: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t90, jv_t91) end) local jv_t100: int64 = (do local jv_t95: int64 = (do local jv_t92: int64 = jm_createParallelGroup_2__hUZ(l_genericProfileActionsJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0) local jv_t93: int64 = GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this) local jv_t94: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOIII(jv_t92, jv_t93, 0, 296, jv_t94) end) local jv_t96: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJScrollPane(this) local jv_t97: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t98: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t95, jv_t96, jv_t97, 296, jv_t98) end) in jm_addGroup_1__hU(jv_t99, jv_t100) end) local jv_t102: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t103: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hUI(jv_t101, jv_t102, jv_t103) end) in jm_addGroup_1__hU(jv_t104, jv_t105) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t113: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t114: int64 = (do local jv_t110: int64 = (do local jv_t106: int64 = jm_createSequentialGroup_0(l_layout) local jv_t107: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJPanel(this) local jv_t108: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t109: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t106, jv_t107, jv_t108, 596, jv_t109) end) local jv_t111: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t112: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hUI(jv_t110, jv_t111, jv_t112) end) in jm_addGroup_1__hU(jv_t113, jv_t114) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t115: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t116: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJPanel(this) local jv_t117: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t118: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t115, jv_t116, jv_t117, 336, jv_t118) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_setModel_0(this: int64): int64
+	local l_defaultListModelHelper: int64 = jm_getDefaultListModelHelper_0(jm_getGenericProfileActions_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getSize_0(jm_getListModel_0(l_defaultListModelHelper)) > 0) then
+		do local jv_t0: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJList(this) local jv_t1: int64 = jm_getListModel_0(l_defaultListModelHelper) jm_setModel_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_saveJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		jm_save_0(jm_getGenericProfileActions_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = GenericProfileActionsJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(GenericProfileActionsJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("saveJButtonActionPerformed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_updateProfileActionUI_1__pS(this: int64, p_profileActionNameString: int64): int64
+	local l_profileActionNameString: int64 = p_profileActionNameString
+	jm_removeAll_0(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_profileActionNameString ~= 0) then
+		local l_genericProfileAction: int64 = jm_getAction_1__hS(jm_getGenericProfileActions_0(this), l_profileActionNameString)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setGenericProfileActionJPanel_1__hO(this, GenericProfileActionJPanel__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setGenericProfileAction_1__hO(jm_getGenericProfileActionJPanel_0(this), l_genericProfileAction)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateProfileActionUI_0(jm_getGenericProfileActionJPanel_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_layout: int64 = jm_getLayout_0(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t2: int64 = (do local jv_t0: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t1: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t0, 0, 395, jv_t1) end) local jv_t3: int64 = jm_getGenericProfileActionJPanel_0(this) local jv_t4: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t5: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t6: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setVerticalGroup_1__hU(l_layout, (do local jv_t9: int64 = (do local jv_t7: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t8: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t7, 0, 256, jv_t8) end) local jv_t10: int64 = jm_getGenericProfileActionJPanel_0(this) local jv_t11: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t12: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t13: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_putF_3__hSOS(GenericProfileActionsJPanel__uget_logUtil(this), jr_str("Setting Configuration Profile Actions JPanel"), this, jr_str("genericProfileActionsJListValueChanged"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_genericProfileActionsJListValueChanged_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_profileActionNameString: int64 = jm_getSelectedValue_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateProfileActionUI_1__hS(this, l_profileActionNameString)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = GenericProfileActionsJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(GenericProfileActionsJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("genericProfileActionsJListValueChanged") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_okNewProfileActionJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_newActionName: int64 = jm_getText_0(GenericProfileActionsJPanel__uget_newProfileActionJTextField(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(jm_getGenericProfileActions_0(this), l_newActionName)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setModel_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setSelectedValue_2__hSZ(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this), l_newActionName, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setVisible_1__hZ(GenericProfileActionsJPanel__uget_newProfileActionJDialog(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateProfileActionUI_1__hS(this, l_newActionName)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = GenericProfileActionsJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(GenericProfileActionsJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("okNewProfileActionJButtonActionPerformed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_deleteActionJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_anyType: int64 = jm_getSelectedValues_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N75673: boolean = true
+			while true do
+				if (not jfirst_N75673) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N75673 = false
+				if (not (l_index < jr_alen(l_anyType))) then
+					break
+				end
+				local l_nextSelectedValueString: int64 = jr_aget(l_anyType, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_remove_1__hS(jm_getGenericProfileActions_0(this), l_nextSelectedValueString)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_selectFirstElement_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = GenericProfileActionsJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(GenericProfileActionsJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("deleteActionJButtonActionPerformed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_selectFirstElement_0(this: int64): int64
+	jm_setModel_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getSize_0(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this))) > 0) then
+		do local jv_t0: int64 = GenericProfileActionsJPanel__uget_genericProfileActionsJList(this) local jv_t1: int64 = jm_getElementAt_1__hI(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this)), 0) jm_setSelectedValue_2__hUZ(jv_t0, jv_t1, 1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateProfileActionUI_1__hO(this, jm_getElementAt_1__hI(jm_getModel_0(GenericProfileActionsJPanel__uget_genericProfileActionsJList(this)), 0))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_removeAll_0(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_repaint_0(GenericProfileActionsJPanel__uget_blankGenericProfileActionJPanel(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GenericProfileActionsJPanel__m_getGenericProfileActionJPanel_0(this: int64): int64
+	return GenericProfileActionsJPanel__uget_genericProfileActionJPanel(this)
+end
+function GenericProfileActionsJPanel__m_setGenericProfileActionJPanel_1__pO(this: int64, p_genericProfileActionJPanel: int64): int64
+	local l_genericProfileActionJPanel: int64 = p_genericProfileActionJPanel
+	GenericProfileActionsJPanel__uset_genericProfileActionJPanel(this, l_genericProfileActionJPanel)
+	return 0
+end
+function GenericProfileActionsJPanel__m_getGenericProfileActions_0(this: int64): int64
+	return GenericProfileActionsJPanel__uget_genericProfileActions(this)
+end
+function GenericProfileActionsJPanel__m_setGenericProfileActions_1__pO(this: int64, p_genericProfileActions: int64): int64
+	local l_genericProfileActions: int64 = p_genericProfileActions
+	GenericProfileActionsJPanel__uset_genericProfileActions(this, l_genericProfileActions)
+	return 0
+end
+function GenericProfileActionsJPanel__m_newActionJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_setVisible_1__hZ(GenericProfileActionsJPanel__uget_newProfileActionJDialog(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionsJPanel_1 extends ActionListener
+-- jfield GenericProfileActionsJPanel_1 jouter
+-- jouter GenericProfileActionsJPanel_1 GenericProfileActionsJPanel
+function GenericProfileActionsJPanel_1__clinit(): int64
+	return 0
+end
+function GenericProfileActionsJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionsJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionsJPanel_1 local jv_t1: int64 = jsize_GenericProfileActionsJPanel_1 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionsJPanel_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionsJPanel_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionsJPanel_1__u_okNewProfileActionJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionsJPanel_2 extends ListSelectionListener
+-- jfield GenericProfileActionsJPanel_2 jouter
+-- jouter GenericProfileActionsJPanel_2 GenericProfileActionsJPanel
+function GenericProfileActionsJPanel_2__clinit(): int64
+	return 0
+end
+function GenericProfileActionsJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionsJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionsJPanel_2 local jv_t1: int64 = jsize_GenericProfileActionsJPanel_2 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionsJPanel_2__uset_jouter(this, p_jouter)
+	ListSelectionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionsJPanel_2__m_valueChanged_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionsJPanel_2__u_genericProfileActionsJListValueChanged_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionsJPanel_3 extends ActionListener
+-- jfield GenericProfileActionsJPanel_3 jouter
+-- jouter GenericProfileActionsJPanel_3 GenericProfileActionsJPanel
+function GenericProfileActionsJPanel_3__clinit(): int64
+	return 0
+end
+function GenericProfileActionsJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionsJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionsJPanel_3 local jv_t1: int64 = jsize_GenericProfileActionsJPanel_3 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionsJPanel_3__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionsJPanel_3__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionsJPanel_3__u_newActionJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionsJPanel_4 extends ActionListener
+-- jfield GenericProfileActionsJPanel_4 jouter
+-- jouter GenericProfileActionsJPanel_4 GenericProfileActionsJPanel
+function GenericProfileActionsJPanel_4__clinit(): int64
+	return 0
+end
+function GenericProfileActionsJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionsJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionsJPanel_4 local jv_t1: int64 = jsize_GenericProfileActionsJPanel_4 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionsJPanel_4__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionsJPanel_4__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionsJPanel_4__u_deleteActionJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionsJPanel_5 extends ActionListener
+-- jfield GenericProfileActionsJPanel_5 jouter
+-- jouter GenericProfileActionsJPanel_5 GenericProfileActionsJPanel
+function GenericProfileActionsJPanel_5__clinit(): int64
+	return 0
+end
+function GenericProfileActionsJPanel_5__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionsJPanel_5__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionsJPanel_5 local jv_t1: int64 = jsize_GenericProfileActionsJPanel_5 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionsJPanel_5__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionsJPanel_5__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionsJPanel_5__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionsJPanel_5__u_saveJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,128 @@
+-- jpackage org.allbinary.logic.visual.transform.template.customizer.includes.globals
+-- jclass GlobalsValidation extends Validation implements DomNodeInterface
+-- jfield GlobalsValidation logUtil storeFrontInterface
+global GlobalsValidation__sinit: int64 = 0
+function GlobalsValidation__clinit(): int64
+	if (GlobalsValidation__sinit ~= 0) then
+		return 0
+	end
+	GlobalsValidation__sinit = 1
+	Validation__clinit()
+	return 0
+end
+function GlobalsValidation__initFields(this: int64): int64
+	GlobalsValidation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GlobalsValidation__init_1(this: int64, p_storeName: int64): int64
+	local l_storeName: int64 = p_storeName
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GlobalsValidation__initFields(this)
+	GlobalsValidation__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GlobalsValidation__new_1(p_storeName: int64): int64
+	GlobalsValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GlobalsValidation local jv_t1: int64 = jsize_GlobalsValidation in jnew(jv_t0, jv_t1) end)
+	GlobalsValidation__init_1(this, p_storeName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GlobalsValidation__init_b_1(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GlobalsValidation__initFields(this)
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GlobalsValidation__new_b_1(p_document: int64): int64
+	GlobalsValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GlobalsValidation local jv_t1: int64 = jsize_GlobalsValidation in jnew(jv_t0, jv_t1) end)
+	GlobalsValidation__init_b_1(this, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GlobalsValidation__m_isValid_0(this: int64): int64
+	while true do
+		local l_valid: int64 = 1
+		return l_valid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = GlobalsValidation__uget_logUtil(this) local jv_t3: int64 = jr_str("Failed to validate form") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(GlobalsValidation__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GlobalsValidation__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(GlobalsValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GlobalsValidation__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function GlobalsValidation__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function GlobalsValidation__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = jm_createElement_1__hS(l_document, GlobalsData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(StoreFrontView__new_1(GlobalsValidation__uget_storeFrontInterface(this)), l_document))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

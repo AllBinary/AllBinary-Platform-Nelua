@@ -1,0 +1,853 @@
+-- jpackage org.allbinary.business.installer
+-- jclass Initializer extends Object
+-- jfield Initializer logUtil userJdbcDriver userName userUserName userPassword userSchema userServer userPort historyJdbcDriver historyName historyUserName historyPassword historySchema historyServer historyPort logJdbcDriver logName logUserName logPassword logSchema logServer logPort inventoryJdbcDriver inventoryName inventoryUserName inventoryPassword inventorySchema inventoryServer inventoryPort staticPagesJdbcDriver staticPagesName staticPagesUserName staticPagesPassword staticPagesSchema staticPagesServer staticPagesPort
+global Initializer__sinit: int64 = 0
+global Initializer__sv_MAXDB: int64 = 0
+function Initializer__sget_MAXDB(): int64
+	Initializer__clinit()
+	return Initializer__sv_MAXDB
+end
+function Initializer__sset_MAXDB(v: int64): int64
+	Initializer__clinit()
+	Initializer__sv_MAXDB = v
+	return v
+end
+global Initializer__sv_MAX: int64 = 0
+function Initializer__sget_MAX(): int64
+	Initializer__clinit()
+	return Initializer__sv_MAX
+end
+function Initializer__sset_MAX(v: int64): int64
+	Initializer__clinit()
+	Initializer__sv_MAX = v
+	return v
+end
+global Initializer__sv_MIN: int64 = 0
+function Initializer__sget_MIN(): int64
+	Initializer__clinit()
+	return Initializer__sv_MIN
+end
+function Initializer__sset_MIN(v: int64): int64
+	Initializer__clinit()
+	Initializer__sv_MIN = v
+	return v
+end
+global Initializer__sv_MINPASSWORD: int64 = 0
+function Initializer__sget_MINPASSWORD(): int64
+	Initializer__clinit()
+	return Initializer__sv_MINPASSWORD
+end
+function Initializer__sset_MINPASSWORD(v: int64): int64
+	Initializer__clinit()
+	Initializer__sv_MINPASSWORD = v
+	return v
+end
+function Initializer__clinit(): int64
+	if (Initializer__sinit ~= 0) then
+		return 0
+	end
+	Initializer__sinit = 1
+	Object__clinit()
+	Initializer__sv_MAXDB = 30
+	Initializer__sv_MAX = 16
+	Initializer__sv_MIN = 4
+	Initializer__sv_MINPASSWORD = 0
+	return 0
+end
+function Initializer__initFields(this: int64): int64
+	Initializer__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Initializer__init_1(this: int64, p_map: int64): int64
+	local l_map: int64 = p_map
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Initializer__initFields(this)
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keys: int64 = jm_keySet_0(l_map)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keyArray: int64 = jm_toArray_0(l_keys)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_keyArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N72888: boolean = true
+		while true do
+			if (not jfirst_N72888) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72888 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_key: int64 = jr_aget(l_keyArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_values: int64 = jm_get_1__hS(l_map, l_key)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jr_newString1(l_key) local jv_t2: int64 = jr_newString1(jr_aget(l_values, 0)) jm_put_2__hOO(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("key: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_key)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" Value: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_aget(l_values, 0))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t3: int64 = Initializer__uget_logUtil(this) local jv_t4: int64 = jm_toString_0(l_stringBuffer) local jv_t5: int64 = this local jv_t6: int64 = jr_str("getFormData()") jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_1__hO(this, l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Initializer__new_1(p_map: int64): int64
+	Initializer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Initializer local jv_t1: int64 = jsize_Initializer in jnew(jv_t0, jv_t1) end)
+	Initializer__init_1(this, p_map)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Initializer__init_b_1(this: int64, p_initHashMap: int64): int64
+	local l_initHashMap: int64 = p_initHashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Initializer__initFields(this)
+	jm_getFormData_1__hO(this, l_initHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Initializer__new_b_1(p_initHashMap: int64): int64
+	Initializer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Initializer local jv_t1: int64 = jsize_Initializer in jnew(jv_t0, jv_t1) end)
+	Initializer__init_b_1(this, p_initHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Initializer__m_getFormData_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	while true do
+		local l_initializerData: int64 = InitializerData__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userJdbcDriver(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERJDBCDRIVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userName(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userUserName(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERUSERNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userPassword(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERPASSWORD(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userSchema(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERSCHEMA(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userServer(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERSERVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_userPort(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMERPORT(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historyJdbcDriver(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYJDBCDRIVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historyName(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historyUserName(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYUSERNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historyPassword(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYPASSWORD(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historySchema(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYSCHEMA(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historyServer(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYSERVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_historyPort(this, jm_get_1__hS(l_hashMap, jgetf_HISTORYPORT(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logJdbcDriver(this, jm_get_1__hS(l_hashMap, jgetf_LOGJDBCDRIVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logName(this, jm_get_1__hS(l_hashMap, jgetf_LOGNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logUserName(this, jm_get_1__hS(l_hashMap, jgetf_LOGUSERNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logPassword(this, jm_get_1__hS(l_hashMap, jgetf_LOGPASSWORD(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logSchema(this, jm_get_1__hS(l_hashMap, jgetf_LOGSCHEMA(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logServer(this, jm_get_1__hS(l_hashMap, jgetf_LOGSERVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_logPort(this, jm_get_1__hS(l_hashMap, jgetf_LOGPORT(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventoryJdbcDriver(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYJDBCDRIVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventoryName(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventoryUserName(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYUSERNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventoryPassword(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYPASSWORD(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventorySchema(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYSCHEMA(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventoryServer(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYSERVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_inventoryPort(this, jm_get_1__hS(l_hashMap, jgetf_INVENTORYPORT(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesJdbcDriver(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESJDBCDRIVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesName(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesUserName(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESUSERNAME(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesPassword(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESPASSWORD(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesSchema(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESSCHEMA(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesServer(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESSERVER(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		Initializer__uset_staticPagesPort(this, jm_get_1__hS(l_hashMap, jgetf_STATICPAGESPORT(l_initializerData)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_put_4__hSOSU(Initializer__uget_logUtil(this), jr_str("Unable to get form data"), this, jr_str("getFormData()"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Initializer__m_isJdbcDriverValid_1__pS(this: int64, p_jdbcDriverClassPathString: int64): int64
+	local l_jdbcDriverClassPathString: int64 = p_jdbcDriverClassPathString
+	while true do
+		jm_newInstance_0(Class__s_forName_1__hS(l_jdbcDriverClassPathString))
+		if (jexc ~= 0) then
+			break
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = Initializer__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Initializer__m_isValid_0(this: int64): int64
+	local l_isValid: int64 = 1
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_userJdbcDriver(this)))) then
+		l_isValid = 0
+	end
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot((do local jv_t0: int64 = l_stringValidationUtil local jv_t1: int64 = Initializer__uget_userName(this) local jv_t2: int64 = Initializer__sget_MIN() local jv_t3: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t4: int64 = l_stringValidationUtil local jv_t5: int64 = Initializer__uget_userUserName(this) local jv_t6: int64 = Initializer__sget_MIN() local jv_t7: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t4, jv_t5, jv_t6, jv_t7) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t8: int64 = l_stringValidationUtil local jv_t9: int64 = Initializer__uget_userPassword(this) local jv_t10: int64 = Initializer__sget_MINPASSWORD() local jv_t11: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t8, jv_t9, jv_t10, jv_t11) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_historyJdbcDriver(this)))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t12: int64 = l_stringValidationUtil local jv_t13: int64 = Initializer__uget_historyName(this) local jv_t14: int64 = Initializer__sget_MIN() local jv_t15: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t12, jv_t13, jv_t14, jv_t15) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t16: int64 = l_stringValidationUtil local jv_t17: int64 = Initializer__uget_historyUserName(this) local jv_t18: int64 = Initializer__sget_MIN() local jv_t19: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t16, jv_t17, jv_t18, jv_t19) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t20: int64 = l_stringValidationUtil local jv_t21: int64 = Initializer__uget_historyPassword(this) local jv_t22: int64 = Initializer__sget_MINPASSWORD() local jv_t23: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t20, jv_t21, jv_t22, jv_t23) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_logJdbcDriver(this)))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t24: int64 = l_stringValidationUtil local jv_t25: int64 = Initializer__uget_logName(this) local jv_t26: int64 = Initializer__sget_MIN() local jv_t27: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t24, jv_t25, jv_t26, jv_t27) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t28: int64 = l_stringValidationUtil local jv_t29: int64 = Initializer__uget_logUserName(this) local jv_t30: int64 = Initializer__sget_MIN() local jv_t31: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t28, jv_t29, jv_t30, jv_t31) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t32: int64 = l_stringValidationUtil local jv_t33: int64 = Initializer__uget_logPassword(this) local jv_t34: int64 = Initializer__sget_MINPASSWORD() local jv_t35: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t32, jv_t33, jv_t34, jv_t35) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_inventoryJdbcDriver(this)))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t36: int64 = l_stringValidationUtil local jv_t37: int64 = Initializer__uget_inventoryName(this) local jv_t38: int64 = Initializer__sget_MIN() local jv_t39: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t36, jv_t37, jv_t38, jv_t39) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t40: int64 = l_stringValidationUtil local jv_t41: int64 = Initializer__uget_inventoryUserName(this) local jv_t42: int64 = Initializer__sget_MIN() local jv_t43: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t40, jv_t41, jv_t42, jv_t43) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t44: int64 = l_stringValidationUtil local jv_t45: int64 = Initializer__uget_inventoryPassword(this) local jv_t46: int64 = Initializer__sget_MINPASSWORD() local jv_t47: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t44, jv_t45, jv_t46, jv_t47) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_staticPagesJdbcDriver(this)))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t48: int64 = l_stringValidationUtil local jv_t49: int64 = Initializer__uget_staticPagesName(this) local jv_t50: int64 = Initializer__sget_MIN() local jv_t51: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t48, jv_t49, jv_t50, jv_t51) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t52: int64 = l_stringValidationUtil local jv_t53: int64 = Initializer__uget_staticPagesUserName(this) local jv_t54: int64 = Initializer__sget_MIN() local jv_t55: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t52, jv_t53, jv_t54, jv_t55) end))) then
+		l_isValid = 0
+	end
+	if jt(jnot((do local jv_t56: int64 = l_stringValidationUtil local jv_t57: int64 = Initializer__uget_staticPagesPassword(this) local jv_t58: int64 = Initializer__sget_MINPASSWORD() local jv_t59: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t56, jv_t57, jv_t58, jv_t59) end))) then
+		l_isValid = 0
+	end
+	return l_isValid
+end
+function Initializer__m_getJdbcDriverValidationInfo_1__pS(this: int64, p_jdbcDriver: int64): int64
+	local l_jdbcDriver: int64 = p_jdbcDriver
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("The JDBC driver ("))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_jdbcDriver)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(") you have provided is not valid.<br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function Initializer__m_getJdbcDriverSolutionInfo_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("1. A JDBC driver you specified is not in your classpath.<br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("2. The JDBC driver you specified does not exit.<br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Solution: Get a JDBC driver. <br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("3. The JDBC driver you specified is not valid.<br/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Solution: Use a valid JDBC driver.<p/>"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function Initializer__m_getInvalidInfo_0(this: int64): int64
+	local l_isJdbcDriversValid: int64 = 1
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_userJdbcDriver(this)))) then
+		l_isJdbcDriversValid = 0
+		jm_append_1(l_stringBuffer, jr_strOf(jm_getJdbcDriverValidationInfo_1__hS(this, Initializer__uget_userJdbcDriver(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot((do local jv_t0: int64 = l_stringValidationUtil local jv_t1: int64 = Initializer__uget_userName(this) local jv_t2: int64 = Initializer__sget_MIN() local jv_t3: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t4: int64 = jr_concat(jr_concat(jr_str("User db name should be < "), jr_strOfLong(Initializer__sget_MAXDB())), jr_str(" and > ")) local jv_t5: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t4, jv_t5) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t6: int64 = l_stringValidationUtil local jv_t7: int64 = Initializer__uget_userUserName(this) local jv_t8: int64 = Initializer__sget_MIN() local jv_t9: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t6, jv_t7, jv_t8, jv_t9) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t10: int64 = jr_concat(jr_concat(jr_str("User db username should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t11: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t10, jv_t11) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t12: int64 = l_stringValidationUtil local jv_t13: int64 = Initializer__uget_userPassword(this) local jv_t14: int64 = Initializer__sget_MINPASSWORD() local jv_t15: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t12, jv_t13, jv_t14, jv_t15) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t16: int64 = jr_concat(jr_concat(jr_str("User DB password should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t17: int64 = jr_strOfLong(Initializer__sget_MINPASSWORD()) in jr_concat(jv_t16, jv_t17) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_historyJdbcDriver(this)))) then
+		l_isJdbcDriversValid = 0
+		jm_append_1(l_stringBuffer, jr_strOf(jm_getJdbcDriverValidationInfo_1__hS(this, Initializer__uget_historyJdbcDriver(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t18: int64 = l_stringValidationUtil local jv_t19: int64 = Initializer__uget_historyName(this) local jv_t20: int64 = Initializer__sget_MIN() local jv_t21: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t18, jv_t19, jv_t20, jv_t21) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t22: int64 = jr_concat(jr_concat(jr_str("History db should be < "), jr_strOfLong(Initializer__sget_MAXDB())), jr_str(" and > ")) local jv_t23: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t22, jv_t23) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t24: int64 = l_stringValidationUtil local jv_t25: int64 = Initializer__uget_historyUserName(this) local jv_t26: int64 = Initializer__sget_MIN() local jv_t27: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t24, jv_t25, jv_t26, jv_t27) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t28: int64 = jr_concat(jr_concat(jr_str("History db username should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t29: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t28, jv_t29) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t30: int64 = l_stringValidationUtil local jv_t31: int64 = Initializer__uget_historyPassword(this) local jv_t32: int64 = Initializer__sget_MINPASSWORD() local jv_t33: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t30, jv_t31, jv_t32, jv_t33) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t34: int64 = jr_concat(jr_concat(jr_str("History db password should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t35: int64 = jr_strOfLong(Initializer__sget_MINPASSWORD()) in jr_concat(jv_t34, jv_t35) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_logJdbcDriver(this)))) then
+		l_isJdbcDriversValid = 0
+		jm_append_1(l_stringBuffer, jr_strOf(jm_getJdbcDriverValidationInfo_1__hS(this, Initializer__uget_logJdbcDriver(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t36: int64 = l_stringValidationUtil local jv_t37: int64 = Initializer__uget_logName(this) local jv_t38: int64 = Initializer__sget_MIN() local jv_t39: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t36, jv_t37, jv_t38, jv_t39) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t40: int64 = jr_concat(jr_concat(jr_str("Log db should be < "), jr_strOfLong(Initializer__sget_MAXDB())), jr_str(" and > ")) local jv_t41: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t40, jv_t41) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t42: int64 = l_stringValidationUtil local jv_t43: int64 = Initializer__uget_logUserName(this) local jv_t44: int64 = Initializer__sget_MIN() local jv_t45: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t42, jv_t43, jv_t44, jv_t45) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t46: int64 = jr_concat(jr_concat(jr_str("Log db username should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t47: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t46, jv_t47) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t48: int64 = l_stringValidationUtil local jv_t49: int64 = Initializer__uget_logPassword(this) local jv_t50: int64 = Initializer__sget_MINPASSWORD() local jv_t51: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t48, jv_t49, jv_t50, jv_t51) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t52: int64 = jr_concat(jr_concat(jr_str("Log db password should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t53: int64 = jr_strOfLong(Initializer__sget_MINPASSWORD()) in jr_concat(jv_t52, jv_t53) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_inventoryJdbcDriver(this)))) then
+		l_isJdbcDriversValid = 0
+		jm_append_1(l_stringBuffer, jr_strOf(jm_getJdbcDriverValidationInfo_1__hS(this, Initializer__uget_inventoryJdbcDriver(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t54: int64 = l_stringValidationUtil local jv_t55: int64 = Initializer__uget_inventoryName(this) local jv_t56: int64 = Initializer__sget_MIN() local jv_t57: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t54, jv_t55, jv_t56, jv_t57) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t58: int64 = jr_concat(jr_concat(jr_str("Inventory db should be < "), jr_strOfLong(Initializer__sget_MAXDB())), jr_str(" and > ")) local jv_t59: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t58, jv_t59) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t60: int64 = l_stringValidationUtil local jv_t61: int64 = Initializer__uget_inventoryUserName(this) local jv_t62: int64 = Initializer__sget_MIN() local jv_t63: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t60, jv_t61, jv_t62, jv_t63) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t64: int64 = jr_concat(jr_concat(jr_str("Inventory db username should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t65: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t64, jv_t65) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t66: int64 = l_stringValidationUtil local jv_t67: int64 = Initializer__uget_inventoryPassword(this) local jv_t68: int64 = Initializer__sget_MINPASSWORD() local jv_t69: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t66, jv_t67, jv_t68, jv_t69) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t70: int64 = jr_concat(jr_concat(jr_str("Inventory DB password should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t71: int64 = jr_strOfLong(Initializer__sget_MINPASSWORD()) in jr_concat(jv_t70, jv_t71) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(jm_isJdbcDriverValid_1__hS(this, Initializer__uget_staticPagesJdbcDriver(this)))) then
+		l_isJdbcDriversValid = 0
+		jm_append_1(l_stringBuffer, jr_strOf(jm_getJdbcDriverValidationInfo_1__hS(this, Initializer__uget_staticPagesJdbcDriver(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t72: int64 = l_stringValidationUtil local jv_t73: int64 = Initializer__uget_staticPagesName(this) local jv_t74: int64 = Initializer__sget_MIN() local jv_t75: int64 = Initializer__sget_MAXDB() in jm_isValidRequired_3__hSII(jv_t72, jv_t73, jv_t74, jv_t75) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t76: int64 = jr_concat(jr_concat(jr_str("Static Pages db should be < "), jr_strOfLong(Initializer__sget_MAXDB())), jr_str(" and > ")) local jv_t77: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t76, jv_t77) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t78: int64 = l_stringValidationUtil local jv_t79: int64 = Initializer__uget_staticPagesUserName(this) local jv_t80: int64 = Initializer__sget_MIN() local jv_t81: int64 = Initializer__sget_MAX() in jm_isValidRequired_3__hSII(jv_t78, jv_t79, jv_t80, jv_t81) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t82: int64 = jr_concat(jr_concat(jr_str("Static Pages db username should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t83: int64 = jr_strOfLong(Initializer__sget_MIN()) in jr_concat(jv_t82, jv_t83) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot((do local jv_t84: int64 = l_stringValidationUtil local jv_t85: int64 = Initializer__uget_staticPagesPassword(this) local jv_t86: int64 = Initializer__sget_MINPASSWORD() local jv_t87: int64 = Initializer__sget_MAX() in jm_isValidNotRequired_3__hSII(jv_t84, jv_t85, jv_t86, jv_t87) end))) then
+		jm_append_1__hS(l_stringBuffer, jr_concat((do local jv_t88: int64 = jr_concat(jr_concat(jr_str("Static Pages DB password should be < "), jr_strOfLong(Initializer__sget_MAX())), jr_str(" and > ")) local jv_t89: int64 = jr_strOfLong(Initializer__sget_MINPASSWORD()) in jr_concat(jv_t88, jv_t89) end), jr_str(" characters in length.<br />")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(l_isJdbcDriversValid)) then
+		jm_append_1(l_stringBuffer, jr_strOf(Initializer__u_getJdbcDriverSolutionInfo_0(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function Initializer__m_set_0(this: int64): int64
+	jm_putF_3__hSOS(Initializer__uget_logUtil(this), jr_str("Creating DB connection files"), this, jr_str("set()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_userDbInitInfo: int64 = UserDbInitInfo__new_1(0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setJdbcDriver_1__hS(l_userDbInitInfo, Initializer__uget_userJdbcDriver(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setName_1__hS(l_userDbInitInfo, Initializer__uget_userName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(l_userDbInitInfo, Initializer__uget_userUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPassword_1__hS(l_userDbInitInfo, Initializer__uget_userPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSchema_1__hS(l_userDbInitInfo, Initializer__uget_userSchema(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setServer_1__hS(l_userDbInitInfo, Initializer__uget_userServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPort_1__hS(l_userDbInitInfo, Initializer__uget_userPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHasRead_1__hZ(l_userDbInitInfo, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_0(l_userDbInitInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_historyDbInitInfo: int64 = HistoryDbInitInfo__new_1(0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setJdbcDriver_1__hS(l_historyDbInitInfo, Initializer__uget_historyJdbcDriver(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setName_1__hS(l_historyDbInitInfo, Initializer__uget_historyName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(l_historyDbInitInfo, Initializer__uget_historyUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPassword_1__hS(l_historyDbInitInfo, Initializer__uget_historyPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSchema_1__hS(l_historyDbInitInfo, Initializer__uget_historySchema(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setServer_1__hS(l_historyDbInitInfo, Initializer__uget_historyServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPort_1__hS(l_historyDbInitInfo, Initializer__uget_historyPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHasRead_1__hZ(l_historyDbInitInfo, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_0(l_historyDbInitInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_logDbInitInfo: int64 = LogDbInitInfo__new_1(0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setJdbcDriver_1__hS(l_logDbInitInfo, Initializer__uget_logJdbcDriver(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setName_1__hS(l_logDbInitInfo, Initializer__uget_logName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(l_logDbInitInfo, Initializer__uget_logUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPassword_1__hS(l_logDbInitInfo, Initializer__uget_logPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSchema_1__hS(l_logDbInitInfo, Initializer__uget_logSchema(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setServer_1__hS(l_logDbInitInfo, Initializer__uget_logServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPort_1__hS(l_logDbInitInfo, Initializer__uget_logPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHasRead_1__hZ(l_logDbInitInfo, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_0(l_logDbInitInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_staticPagesDbInitInfo: int64 = StaticPagesDbInitInfo__new_1(0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setJdbcDriver_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesJdbcDriver(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setName_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPassword_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSchema_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesSchema(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setServer_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPort_1__hS(l_staticPagesDbInitInfo, Initializer__uget_staticPagesPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHasRead_1__hZ(l_staticPagesDbInitInfo, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_0(l_staticPagesDbInitInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inventoryDbInitInfo: int64 = InventoryDbInitInfo__new_1(0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setJdbcDriver_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventoryJdbcDriver(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setName_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventoryName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventoryUserName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPassword_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventoryPassword(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSchema_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventorySchema(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setServer_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventoryServer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPort_1__hS(l_inventoryDbInitInfo, Initializer__uget_inventoryPort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHasRead_1__hZ(l_inventoryDbInitInfo, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_0(l_inventoryDbInitInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(Initializer__uget_logUtil(this), jr_str("Created DB connection files"), this, jr_str("set()"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

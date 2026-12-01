@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.game.ag.layer.pickup.points
+-- jclass PointsResources extends Object
+-- jfield PointsResources RESOURCE RESOURCE_2 RESOURCE_3 RESOURCE_4
+global PointsResources__sinit: int64 = 0
+global PointsResources__sv_SINGLETON: int64 = 0
+function PointsResources__sget_SINGLETON(): int64
+	PointsResources__clinit()
+	return PointsResources__sv_SINGLETON
+end
+function PointsResources__sset_SINGLETON(v: int64): int64
+	PointsResources__clinit()
+	PointsResources__sv_SINGLETON = v
+	return v
+end
+function PointsResources__clinit(): int64
+	if (PointsResources__sinit ~= 0) then
+		return 0
+	end
+	PointsResources__sinit = 1
+	Object__clinit()
+	PointsResources__sv_SINGLETON = PointsResources__new_0()
+	return 0
+end
+function PointsResources__initFields(this: int64): int64
+	PointsResources__uset_RESOURCE(this, jr_str("points_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PointsResources__uset_RESOURCE_2(this, jr_str("points_2_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PointsResources__uset_RESOURCE_3(this, jr_str("points_3_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PointsResources__uset_RESOURCE_4(this, jr_str("points_4_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PointsResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PointsResources__initFields(this)
+	return 0
+end
+function PointsResources__new_0(): int64
+	PointsResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PointsResources local jv_t1: int64 = jsize_PointsResources in jnew(jv_t0, jv_t1) end)
+	PointsResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PointsResources__s_getInstance_0(): int64
+	PointsResources__clinit()
+	return PointsResources__sget_SINGLETON()
+end
+

@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.game.ag.ai.scroller
+-- jclass RandomPatrolFlockingFiringAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+global RandomPatrolFlockingFiringAIFactory__sinit: int64 = 0
+function RandomPatrolFlockingFiringAIFactory__clinit(): int64
+	if (RandomPatrolFlockingFiringAIFactory__sinit ~= 0) then
+		return 0
+	end
+	RandomPatrolFlockingFiringAIFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RandomPatrolFlockingFiringAIFactory__initFields(this: int64): int64
+	return 0
+end
+function RandomPatrolFlockingFiringAIFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RandomPatrolFlockingFiringAIFactory__initFields(this)
+end
+function RandomPatrolFlockingFiringAIFactory__new_0(): int64
+	RandomPatrolFlockingFiringAIFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RandomPatrolFlockingFiringAIFactory local jv_t1: int64 = jsize_RandomPatrolFlockingFiringAIFactory in jnew(jv_t0, jv_t1) end)
+	RandomPatrolFlockingFiringAIFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RandomPatrolFlockingFiringAIFactory__m_getInstance_3__pOOO(this: int64, p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	local l_artificialIntelligenceInterface: int64 = jr_newArray(2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_artificialIntelligenceInterface, 0, RandomPatrolAI__new_3(l_hashtable, l_ownerLayerInterface, l_gameInput))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_artificialIntelligenceInterface, 1, TimedFireAI__new_3(1800, l_ownerLayerInterface, l_gameInput))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ArrayAI__new_3(l_artificialIntelligenceInterface, l_ownerLayerInterface, l_gameInput)
+end
+

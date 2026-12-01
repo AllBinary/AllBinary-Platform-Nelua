@@ -1,0 +1,165 @@
+-- jpackage org.allbinary.android
+-- jclass ViewSwapper extends Object
+-- jfield ViewSwapper rootViewId activity currentMainViewId mainViewArray topViewArray
+global ViewSwapper__sinit: int64 = 0
+global ViewSwapper__sv_NULL_VIEW_ARRAY: int64 = 0
+function ViewSwapper__sget_NULL_VIEW_ARRAY(): int64
+	ViewSwapper__clinit()
+	return ViewSwapper__sv_NULL_VIEW_ARRAY
+end
+function ViewSwapper__sset_NULL_VIEW_ARRAY(v: int64): int64
+	ViewSwapper__clinit()
+	ViewSwapper__sv_NULL_VIEW_ARRAY = v
+	return v
+end
+function ViewSwapper__clinit(): int64
+	if (ViewSwapper__sinit ~= 0) then
+		return 0
+	end
+	ViewSwapper__sinit = 1
+	Object__clinit()
+	ViewSwapper__sv_NULL_VIEW_ARRAY = jr_newArray(0)
+	return 0
+end
+function ViewSwapper__initFields(this: int64): int64
+	ViewSwapper__uset_currentMainViewId(this, (-1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ViewSwapper__uset_mainViewArray(this, ViewSwapper__sget_NULL_VIEW_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ViewSwapper__uset_topViewArray(this, ViewSwapper__sget_NULL_VIEW_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ViewSwapper__init_2(this: int64, p_activity: int64, p_rootViewId: int64): int64
+	local l_activity: int64 = p_activity
+	local l_rootViewId: int64 = p_rootViewId
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ViewSwapper__initFields(this)
+	ViewSwapper__uset_activity(this, l_activity)
+	ViewSwapper__uset_rootViewId(this, l_rootViewId)
+	return 0
+end
+function ViewSwapper__new_2(p_activity: int64, p_rootViewId: int64): int64
+	ViewSwapper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ViewSwapper local jv_t1: int64 = jsize_ViewSwapper in jnew(jv_t0, jv_t1) end)
+	ViewSwapper__init_2(this, p_activity, p_rootViewId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ViewSwapper__m_setMainViews_1__pA(this: int64, p_viewArray: int64): int64
+	local l_viewArray: int64 = p_viewArray
+	ViewSwapper__uset_mainViewArray(this, l_viewArray)
+	return 0
+end
+function ViewSwapper__m_setTopViewArray_1__pA(this: int64, p_topViewArray: int64): int64
+	local l_topViewArray: int64 = p_topViewArray
+	ViewSwapper__uset_topViewArray(this, l_topViewArray)
+	return 0
+end
+function ViewSwapper__m_setMainView_1__pI(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	local l_viewGroup: int64 = (do local jv_t0: int64 = ViewSwapper__uget_activity(this) local jv_t1: int64 = ViewSwapper__uget_rootViewId(this) in jm_findViewById_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_id ~= ViewSwapper__uget_currentMainViewId(this)) then
+		do
+			local l_index: int64 = 0
+			local jfirst_N66398: boolean = true
+			while true do
+				if (not jfirst_N66398) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N66398 = false
+				if (not (l_index < jr_alen(ViewSwapper__uget_topViewArray(this)))) then
+					break
+				end
+				jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(this), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index_d1: int64 = 0
+			local jfirst_N66529: boolean = true
+			while true do
+				if (not jfirst_N66529) then
+					l_index_d1 = ji((l_index_d1 + 1))
+				end
+				jfirst_N66529 = false
+				if (not (l_index_d1 < jr_alen(ViewSwapper__uget_mainViewArray(this)))) then
+					break
+				end
+				if (l_id ~= jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this), l_index_d1))) then
+					jm_removeView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(this), l_index_d1))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index_d2: int64 = 0
+			local jfirst_N66715: boolean = true
+			while true do
+				if (not jfirst_N66715) then
+					l_index_d2 = ji((l_index_d2 + 1))
+				end
+				jfirst_N66715 = false
+				if (not (l_index_d2 < jr_alen(ViewSwapper__uget_mainViewArray(this)))) then
+					break
+				end
+				if (l_id == jm_getId_0(jr_aget(ViewSwapper__uget_mainViewArray(this), l_index_d2))) then
+					jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_mainViewArray(this), l_index_d2))
+					if (jexc ~= 0) then
+						break
+					end
+					ViewSwapper__uset_currentMainViewId(this, l_id)
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index_d3: int64 = 0
+			local jfirst_N66929: boolean = true
+			while true do
+				if (not jfirst_N66929) then
+					l_index_d3 = ji((l_index_d3 + 1))
+				end
+				jfirst_N66929 = false
+				if (not (l_index_d3 < jr_alen(ViewSwapper__uget_topViewArray(this)))) then
+					break
+				end
+				jm_addView_1__hO(l_viewGroup, jr_aget(ViewSwapper__uget_topViewArray(this), l_index_d3))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

@@ -1,0 +1,62 @@
+-- jpackage org.allbinary.business.advertisement.area
+-- jclass AdvertisementAreaConstraints extends Object implements AdvertisementAreaConstraintsInterface
+-- jfield AdvertisementAreaConstraints displayInBrowserContraintsInterface twoDimensionConstraintsInterface
+global AdvertisementAreaConstraints__sinit: int64 = 0
+function AdvertisementAreaConstraints__clinit(): int64
+	if (AdvertisementAreaConstraints__sinit ~= 0) then
+		return 0
+	end
+	AdvertisementAreaConstraints__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AdvertisementAreaConstraints__initFields(this: int64): int64
+	return 0
+end
+function AdvertisementAreaConstraints__init_1(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementAreaConstraints__initFields(this)
+	local l_node: int64 = (do local jv_t0: int64 = jgetf_NAME(AdvertisementAreaData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_document) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface(this, DisplayInBrowserContraints__new_1(l_node))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface(this, TwoDimensionalConstraint__new_1(l_node))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdvertisementAreaConstraints__new_1(p_document: int64): int64
+	AdvertisementAreaConstraints__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdvertisementAreaConstraints local jv_t1: int64 = jsize_AdvertisementAreaConstraints in jnew(jv_t0, jv_t1) end)
+	AdvertisementAreaConstraints__init_1(this, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdvertisementAreaConstraints__m_setDisplayInBrowserContraints_1__pO(this: int64, p_displayInBrowserContraintsInterface: int64): int64
+	local l_displayInBrowserContraintsInterface: int64 = p_displayInBrowserContraintsInterface
+	AdvertisementAreaConstraints__uset_displayInBrowserContraintsInterface(this, l_displayInBrowserContraintsInterface)
+	return 0
+end
+function AdvertisementAreaConstraints__m_getTwoDimensionContraints_1__pO(this: int64, p_twoDimensionConstraintsInterface: int64): int64
+	local l_twoDimensionConstraintsInterface: int64 = p_twoDimensionConstraintsInterface
+	AdvertisementAreaConstraints__uset_twoDimensionConstraintsInterface(this, l_twoDimensionConstraintsInterface)
+	return 0
+end
+function AdvertisementAreaConstraints__m_getDisplayInBrowserContraints_0(this: int64): int64
+	return AdvertisementAreaConstraints__uget_displayInBrowserContraintsInterface(this)
+end
+function AdvertisementAreaConstraints__m_getTwoDimensionContraints_0(this: int64): int64
+	return AdvertisementAreaConstraints__uget_twoDimensionConstraintsInterface(this)
+end
+

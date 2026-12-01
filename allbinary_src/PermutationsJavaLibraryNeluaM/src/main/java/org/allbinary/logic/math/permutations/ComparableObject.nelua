@@ -1,0 +1,40 @@
+-- jpackage org.allbinary.logic.math.permutations
+-- jclass ComparableObject extends Object implements Comparable
+global ComparableObject__sinit: int64 = 0
+function ComparableObject__clinit(): int64
+	if (ComparableObject__sinit ~= 0) then
+		return 0
+	end
+	ComparableObject__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ComparableObject__initFields(this: int64): int64
+	return 0
+end
+function ComparableObject__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ComparableObject__initFields(this)
+end
+function ComparableObject__new_0(): int64
+	ComparableObject__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ComparableObject local jv_t1: int64 = jsize_ComparableObject in jnew(jv_t0, jv_t1) end)
+	ComparableObject__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ComparableObject__m_compareTo_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	if (do local jl_t0: int64 = jm_hashCode_1__hO(TsUtil__s_getInstance_0(), this) in (jl_t0 < jm_hashCode_1__hO(TsUtil__s_getInstance_0(), l_anyType)) end) then
+		return (-1)
+	elseif (do local jl_t1: int64 = jm_hashCode_1__hO(TsUtil__s_getInstance_0(), this) in (jl_t1 > jm_hashCode_1__hO(TsUtil__s_getInstance_0(), l_anyType)) end) then
+		return 1
+	end
+	return 0
+end
+

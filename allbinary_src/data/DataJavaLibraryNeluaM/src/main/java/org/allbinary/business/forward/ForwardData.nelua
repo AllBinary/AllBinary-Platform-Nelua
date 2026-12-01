@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.business.forward
+-- jclass ForwardData extends Object
+-- jfield ForwardData PAGE NAME VALUE
+global ForwardData__sinit: int64 = 0
+global ForwardData__sv_instance: int64 = 0
+function ForwardData__sget_instance(): int64
+	ForwardData__clinit()
+	return ForwardData__sv_instance
+end
+function ForwardData__sset_instance(v: int64): int64
+	ForwardData__clinit()
+	ForwardData__sv_instance = v
+	return v
+end
+function ForwardData__clinit(): int64
+	if (ForwardData__sinit ~= 0) then
+		return 0
+	end
+	ForwardData__sinit = 1
+	Object__clinit()
+	ForwardData__sv_instance = ForwardData__new_0()
+	return 0
+end
+function ForwardData__initFields(this: int64): int64
+	ForwardData__uset_PAGE(this, jr_str("FORWARD_PAGE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ForwardData__uset_NAME(this, jr_str("FORWARD_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ForwardData__uset_VALUE(this, jr_str("FORWARD_VALUE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ForwardData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ForwardData__initFields(this)
+	return 0
+end
+function ForwardData__new_0(): int64
+	ForwardData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ForwardData local jv_t1: int64 = jsize_ForwardData in jnew(jv_t0, jv_t1) end)
+	ForwardData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ForwardData__s_getInstance_0(): int64
+	ForwardData__clinit()
+	return ForwardData__sget_instance()
+end
+

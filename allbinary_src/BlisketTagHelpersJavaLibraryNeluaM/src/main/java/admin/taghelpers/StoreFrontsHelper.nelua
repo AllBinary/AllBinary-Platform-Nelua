@@ -1,0 +1,267 @@
+-- jpackage admin.taghelpers
+-- jclass StoreFrontsHelper extends BasicTable
+-- jfield StoreFrontsHelper logUtil portion commonPhoneStrings
+global StoreFrontsHelper__sinit: int64 = 0
+global StoreFrontsHelper__sv_CLASS: int64 = 0
+function StoreFrontsHelper__sget_CLASS(): int64
+	StoreFrontsHelper__clinit()
+	return StoreFrontsHelper__sv_CLASS
+end
+function StoreFrontsHelper__sset_CLASS(v: int64): int64
+	StoreFrontsHelper__clinit()
+	StoreFrontsHelper__sv_CLASS = v
+	return v
+end
+global StoreFrontsHelper__sv_TEXT: int64 = 0
+function StoreFrontsHelper__sget_TEXT(): int64
+	StoreFrontsHelper__clinit()
+	return StoreFrontsHelper__sv_TEXT
+end
+function StoreFrontsHelper__sset_TEXT(v: int64): int64
+	StoreFrontsHelper__clinit()
+	StoreFrontsHelper__sv_TEXT = v
+	return v
+end
+function StoreFrontsHelper__clinit(): int64
+	if (StoreFrontsHelper__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontsHelper__sinit = 1
+	BasicTable__clinit()
+	StoreFrontsHelper__sv_CLASS = jr_str("class")
+	StoreFrontsHelper__sv_TEXT = jr_str("text")
+	return 0
+end
+function StoreFrontsHelper__initFields(this: int64): int64
+	StoreFrontsHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsHelper__uset_commonPhoneStrings(this, CommonPhoneStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	BasicTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontsHelper__initFields(this)
+	StoreFrontsHelper__uset_portion(this, Portion__new_1(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	StoreFrontsHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontsHelper local jv_t1: int64 = jsize_StoreFrontsHelper in jnew(jv_t0, jv_t1) end)
+	StoreFrontsHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontsHelper__m_drop_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_dropTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = StoreFrontsHelper__uget_logUtil(this) local jv_t3: int64 = l_success local jv_t4: int64 = this local jv_t5: int64 = jgetf_DROP(StoreFrontsHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop storefronts table")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = StoreFrontsHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_DROP(StoreFrontsHelper__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsHelper__m_create_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_createTable_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create new storefronts table")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = StoreFrontsHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("create()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsHelper__m_restore_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()) local jv_t2: int64 = StoreFrontsHelper__uget_portion(this) in jm_restoreTable_2__hUO(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = StoreFrontsHelper__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("restore()") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsHelper__m_backup_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()) in jm_backupTable_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = StoreFrontsHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("backup()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontsHelper__m_generateSelect_0(this: int64): int64
+	while true do
+		local l_success: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeNamesVector: int64 = jm_getStoreFrontNames_0(jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeSelect: int64 = (do local jv_t0: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t1: int64 = jgetf_ONE(StoreFrontsHelper__uget_commonPhoneStrings(this)) local jv_t2: int64 = jgetf_SELECTSTORENAME(StoreFrontData__s_getInstance_0()) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in HtmlSelect__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = l_storeSelect local jv_t5: int64 = StoreFrontsHelper__sget_CLASS() local jv_t6: int64 = StoreFrontsHelper__sget_TEXT() jm_addAttribute_2__hSS(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_storeNamesVector)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N73050: boolean = true
+			while true do
+				if (not jfirst_N73050) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73050 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_storeName: int64 = jm_get_1__hI(l_storeNamesVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_addOption_1__hS(l_storeSelect, l_storeName)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		l_success = jr_concat(l_success, jr_strOf(l_storeSelect))
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			jm_putF_3__hSOS(StoreFrontsHelper__uget_logUtil(this), l_success, this, jr_str("generateSelect()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to generate storefronts select")
+		if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+			do local jv_t11: int64 = StoreFrontsHelper__uget_logUtil(this) local jv_t12: int64 = jgetf_EXCEPTION(StoreFrontsHelper__uget_commonStrings(this)) local jv_t13: int64 = this local jv_t14: int64 = jr_str("generateSelect()") local jv_t15: int64 = l_e jm_put_4__hSOSU(jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

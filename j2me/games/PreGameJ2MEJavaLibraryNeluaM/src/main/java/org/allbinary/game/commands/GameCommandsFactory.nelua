@@ -1,0 +1,162 @@
+-- jpackage org.allbinary.game.commands
+-- jclass GameCommandsFactory extends Object
+-- jfield GameCommandsFactory TOGGLE_FULLSCREEN TOGGLE_KEYBOARD SET_MENU_DISPLAYABLE APPLICATION_UPDATE DISPLAY_ABOUT OPEN_WEB_URL CLOSE_OPTIONS DISPLAY_OPTIONS START_TRACE STOP_TRACE DEFAULT_OPTIONS SHOW_GAME_CANVAS CLOSE_AND_SHOW_GAME_CANVAS QUIT_COMMAND RESTART_COMMAND DISPLAY_SAVE_FORM SAVE DISPLAY_LOAD_FORM LOAD_FILE DELETE_FILE EXIT_COMMAND EXIT_WITHOUT_PROGRESS_COMMAND START_COMMAND CONTINUE_COMMAND SELECT_COMMAND FEATURE_UPDATE BUY_COMMAND
+global GameCommandsFactory__sinit: int64 = 0
+global GameCommandsFactory__sv_instance: int64 = 0
+function GameCommandsFactory__sget_instance(): int64
+	GameCommandsFactory__clinit()
+	return GameCommandsFactory__sv_instance
+end
+function GameCommandsFactory__sset_instance(v: int64): int64
+	GameCommandsFactory__clinit()
+	GameCommandsFactory__sv_instance = v
+	return v
+end
+function GameCommandsFactory__clinit(): int64
+	if (GameCommandsFactory__sinit ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__sinit = 1
+	Object__clinit()
+	GameCommandsFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function GameCommandsFactory__initFields(this: int64): int64
+	GameCommandsFactory__uset_TOGGLE_FULLSCREEN(this, (do local jv_t0: int64 = jr_str("Toggle FullScreen") local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = Command__sget_SCREEN() in Command__new_4(jv_t0, jv_t1, jv_t2, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_TOGGLE_KEYBOARD(this, (do local jv_t3: int64 = jr_str("Keyboard") local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = Command__sget_SCREEN() in Command__new_4(jv_t3, jv_t4, jv_t5, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_SET_MENU_DISPLAYABLE(this, (do local jv_t6: int64 = jr_str("Set Menu Displayable") local jv_t7: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t8: int64 = Command__sget_SCREEN() in Command__new_4(jv_t6, jv_t7, jv_t8, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_APPLICATION_UPDATE(this, (do local jv_t9: int64 = jgetf_UPDATE(CommonStrings__s_getInstance_0()) local jv_t10: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t11: int64 = Command__sget_SCREEN() in Command__new_4(jv_t9, jv_t10, jv_t11, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_DISPLAY_ABOUT(this, (do local jv_t12: int64 = jgetf_ABOUT(CanvasStrings__s_getInstance_0()) local jv_t13: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t14: int64 = Command__sget_SCREEN() in Command__new_4(jv_t12, jv_t13, jv_t14, 2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_OPEN_WEB_URL(this, (do local jv_t15: int64 = jr_str("Open Web URL") local jv_t16: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t17: int64 = Command__sget_SCREEN() in Command__new_4(jv_t15, jv_t16, jv_t17, 2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_CLOSE_OPTIONS(this, (do local jv_t18: int64 = jr_str("Back") local jv_t19: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t20: int64 = Command__sget_SCREEN() in Command__new_4(jv_t18, jv_t19, jv_t20, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_DISPLAY_OPTIONS(this, (do local jv_t21: int64 = jgetf_OPTIONS(CanvasStrings__s_getInstance_0()) local jv_t22: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t23: int64 = Command__sget_SCREEN() in Command__new_4(jv_t21, jv_t22, jv_t23, 2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_START_TRACE(this, (do local jv_t24: int64 = jr_str("Start Trace") local jv_t25: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t26: int64 = Command__sget_SCREEN() in Command__new_4(jv_t24, jv_t25, jv_t26, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_STOP_TRACE(this, (do local jv_t27: int64 = jr_str("Stop Trace") local jv_t28: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t29: int64 = Command__sget_SCREEN() in Command__new_4(jv_t27, jv_t28, jv_t29, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_DEFAULT_OPTIONS(this, (do local jv_t30: int64 = jr_str("Default") local jv_t31: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t32: int64 = Command__sget_SCREEN() in Command__new_4(jv_t30, jv_t31, jv_t32, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_SHOW_GAME_CANVAS(this, (do local jv_t33: int64 = jr_str("Back to Game") local jv_t34: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t35: int64 = Command__sget_SCREEN() in Command__new_4(jv_t33, jv_t34, jv_t35, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_CLOSE_AND_SHOW_GAME_CANVAS(this, (do local jv_t36: int64 = jr_str("Back") local jv_t37: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t38: int64 = Command__sget_SCREEN() in Command__new_4(jv_t36, jv_t37, jv_t38, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_QUIT_COMMAND(this, (do local jv_t39: int64 = jr_str("Quit") local jv_t40: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t41: int64 = Command__sget_STOP() in Command__new_4(jv_t39, jv_t40, jv_t41, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_RESTART_COMMAND(this, (do local jv_t42: int64 = jr_str("Restart") local jv_t43: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t44: int64 = Command__sget_SCREEN() in Command__new_4(jv_t42, jv_t43, jv_t44, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_DISPLAY_SAVE_FORM(this, (do local jv_t45: int64 = jr_str("Save To") local jv_t46: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t47: int64 = Command__sget_SCREEN() in Command__new_4(jv_t45, jv_t46, jv_t47, 3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_SAVE(this, (do local jv_t48: int64 = jr_str("Save") local jv_t49: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t50: int64 = Command__sget_SCREEN() in Command__new_4(jv_t48, jv_t49, jv_t50, 3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_DISPLAY_LOAD_FORM(this, (do local jv_t51: int64 = jr_str("Load") local jv_t52: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t53: int64 = Command__sget_SCREEN() in Command__new_4(jv_t51, jv_t52, jv_t53, 3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_LOAD_FILE(this, (do local jv_t54: int64 = jr_str("Load File") local jv_t55: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t56: int64 = Command__sget_SCREEN() in Command__new_4(jv_t54, jv_t55, jv_t56, 3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_DELETE_FILE(this, (do local jv_t57: int64 = jr_str("Delete File") local jv_t58: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t59: int64 = Command__sget_SCREEN() in Command__new_4(jv_t57, jv_t58, jv_t59, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_EXIT_COMMAND(this, (do local jv_t60: int64 = jr_str("Exit") local jv_t61: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t62: int64 = Command__sget_EXIT() in Command__new_4(jv_t60, jv_t61, jv_t62, 2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_EXIT_WITHOUT_PROGRESS_COMMAND(this, (do local jv_t63: int64 = jr_str("Exit Without Progress") local jv_t64: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t65: int64 = Command__sget_EXIT() in Command__new_4(jv_t63, jv_t64, jv_t65, 2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_START_COMMAND(this, (do local jv_t66: int64 = jgetf_START(CommonStrings__s_getInstance_0()) local jv_t67: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t68: int64 = Command__sget_SCREEN() in Command__new_4(jv_t66, jv_t67, jv_t68, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_CONTINUE_COMMAND(this, (do local jv_t69: int64 = jr_str("Continue") local jv_t70: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t71: int64 = Command__sget_SCREEN() in Command__new_4(jv_t69, jv_t70, jv_t71, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_SELECT_COMMAND(this, (do local jv_t72: int64 = jr_str("Select") local jv_t73: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t74: int64 = Command__sget_SCREEN() in Command__new_4(jv_t72, jv_t73, jv_t74, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_FEATURE_UPDATE(this, (do local jv_t75: int64 = jr_str("Feature Update") local jv_t76: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t77: int64 = Command__sget_SCREEN() in Command__new_4(jv_t75, jv_t76, jv_t77, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__uset_BUY_COMMAND(this, (do local jv_t78: int64 = jr_str("BUY") local jv_t79: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t80: int64 = Command__sget_SCREEN() in Command__new_4(jv_t78, jv_t79, jv_t80, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandsFactory__s_getInstance_0(): int64
+	GameCommandsFactory__clinit()
+	if (do local jl_t0: int64 = GameCommandsFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		GameCommandsFactory__sset_instance(GameCommandsFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GameCommandsFactory__sget_instance()
+end
+function GameCommandsFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandsFactory__initFields(this)
+	return 0
+end
+function GameCommandsFactory__new_0(): int64
+	GameCommandsFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameCommandsFactory local jv_t1: int64 = jsize_GameCommandsFactory in jnew(jv_t0, jv_t1) end)
+	GameCommandsFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

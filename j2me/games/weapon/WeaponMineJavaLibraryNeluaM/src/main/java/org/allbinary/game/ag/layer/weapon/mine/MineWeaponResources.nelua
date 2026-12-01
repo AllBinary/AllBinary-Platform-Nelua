@@ -1,0 +1,77 @@
+-- jpackage org.allbinary.game.ag.layer.weapon.mine
+-- jclass MineWeaponResources extends BasicGameResources
+-- jfield MineWeaponResources DROP_TEXT_RESOURCE DROP_RESOURCE DROP_ICON_RESOURCE
+global MineWeaponResources__sinit: int64 = 0
+global MineWeaponResources__sv_instance: int64 = 0
+function MineWeaponResources__sget_instance(): int64
+	MineWeaponResources__clinit()
+	return MineWeaponResources__sv_instance
+end
+function MineWeaponResources__sset_instance(v: int64): int64
+	MineWeaponResources__clinit()
+	MineWeaponResources__sv_instance = v
+	return v
+end
+function MineWeaponResources__clinit(): int64
+	if (MineWeaponResources__sinit ~= 0) then
+		return 0
+	end
+	MineWeaponResources__sinit = 1
+	BasicGameResources__clinit()
+	MineWeaponResources__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function MineWeaponResources__initFields(this: int64): int64
+	MineWeaponResources__uset_DROP_TEXT_RESOURCE(this, jr_str("/mine_drop_text_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineWeaponResources__uset_DROP_RESOURCE(this, jr_str("/mine_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineWeaponResources__uset_DROP_ICON_RESOURCE(this, jr_str("/mine_drop_icon_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineWeaponResources__s_getInstance_0(): int64
+	MineWeaponResources__clinit()
+	if (do local jl_t0: int64 = MineWeaponResources__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		MineWeaponResources__sset_instance(MineWeaponResources__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return MineWeaponResources__sget_instance()
+end
+function MineWeaponResources__init_0(this: int64): int64
+	BasicGameResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineWeaponResources__initFields(this)
+	local l_ROOT: int64 = jr_str("/mine")
+	local l_SMALL: int64 = jr_str("_20_by_20.png")
+	local l_MEDIUM: int64 = l_SMALL
+	local l_SIZE_FOUR: int64 = l_SMALL
+	local l_SIZE_FIVE: int64 = l_SMALL
+	local l_SIZE_SIX: int64 = l_SMALL
+	local l_SIZE: int64 = (do local ja_t0: [5]int64 = {l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE, l_SIZE_SIX} in jr_arrayOfN((@*[0]int64)(&ja_t0), 5) end)
+	BasicGameResources__m_init_2__hSA(this, l_ROOT, l_SIZE)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineWeaponResources__new_0(): int64
+	MineWeaponResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MineWeaponResources local jv_t1: int64 = jsize_MineWeaponResources in jnew(jv_t0, jv_t1) end)
+	MineWeaponResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,146 @@
+-- jpackage org.allbinary.logic.util.cache
+-- jclass KeylessBasicArrayListCache extends IndexedBasicArrayListCache
+-- jfield KeylessBasicArrayListCache logUtil basicArrayListUtil
+global KeylessBasicArrayListCache__sinit: int64 = 0
+function KeylessBasicArrayListCache__clinit(): int64
+	if (KeylessBasicArrayListCache__sinit ~= 0) then
+		return 0
+	end
+	KeylessBasicArrayListCache__sinit = 1
+	IndexedBasicArrayListCache__clinit()
+	return 0
+end
+function KeylessBasicArrayListCache__initFields(this: int64): int64
+	KeylessBasicArrayListCache__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeylessBasicArrayListCache__uset_basicArrayListUtil(this, BasicArrayListUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeylessBasicArrayListCache__init_0(this: int64): int64
+	IndexedBasicArrayListCache__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeylessBasicArrayListCache__initFields(this)
+	return 0
+end
+function KeylessBasicArrayListCache__new_0(): int64
+	KeylessBasicArrayListCache__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeylessBasicArrayListCache local jv_t1: int64 = jsize_KeylessBasicArrayListCache in jnew(jv_t0, jv_t1) end)
+	KeylessBasicArrayListCache__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeylessBasicArrayListCache__m_get_0(this: int64): int64
+	while true do
+		if (do local jl_t0: int64 = KeylessBasicArrayListCache__uget_index(this) in (jl_t0 >= jm_size_0(KeylessBasicArrayListCache__uget_list(this))) end) then
+			jm_addDefault_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_list: int64 = jm_getAt_1__hU(this, ji((KeylessBasicArrayListCache__uset_index(this, ji((KeylessBasicArrayListCache__uget_index(this) + 1))) - 1)))
+		if (jexc ~= 0) then
+			break
+		end
+		return l_list
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t1: int64 = KeylessBasicArrayListCache__uget_logUtil(this) local jv_t2: int64 = jgetf_EXCEPTION(KeylessBasicArrayListCache__uget_commonStrings(this)) local jv_t3: int64 = this local jv_t4: int64 = jgetf_GET(KeylessBasicArrayListCache__uget_commonStrings(this)) local jv_t5: int64 = l_e jm_put_4__hSOSU(jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_getImmutableInstance_0(KeylessBasicArrayListCache__uget_basicArrayListUtil(this))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeylessBasicArrayListCache__m_clear_0(this: int64): int64
+	IndexedBasicArrayListCache__m_clear_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_basicArrayList: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(KeylessBasicArrayListCache__uget_list(this)) - 1))
+		local jfirst_N68422: boolean = true
+		while true do
+			if (not jfirst_N68422) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N68422 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_basicArrayList = (jr_aget(jgetf_objectArray(KeylessBasicArrayListCache__uget_list(this)), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_clear_0(l_basicArrayList)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeylessBasicArrayListCache__m_log_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("S: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_size_0(KeylessBasicArrayListCache__uget_list(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_S_LABEL: int64 = jr_str(" s: ")
+	local l_basicArrayList: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(KeylessBasicArrayListCache__uget_list(this)) - 1))
+		local jfirst_N68816: boolean = true
+		while true do
+			if (not jfirst_N68816) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N68816 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_S_LABEL)
+			if (jexc ~= 0) then
+				break
+			end
+			l_basicArrayList = (jr_aget(jgetf_objectArray(KeylessBasicArrayListCache__uget_list(this)), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_basicArrayList))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

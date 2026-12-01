@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.layer.building.event
+-- jclass BuildingEventHandler extends BasicEventHandler
+global BuildingEventHandler__sinit: int64 = 0
+global BuildingEventHandler__sv_eventHandler: int64 = 0
+function BuildingEventHandler__sget_eventHandler(): int64
+	BuildingEventHandler__clinit()
+	return BuildingEventHandler__sv_eventHandler
+end
+function BuildingEventHandler__sset_eventHandler(v: int64): int64
+	BuildingEventHandler__clinit()
+	BuildingEventHandler__sv_eventHandler = v
+	return v
+end
+function BuildingEventHandler__clinit(): int64
+	if (BuildingEventHandler__sinit ~= 0) then
+		return 0
+	end
+	BuildingEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	BuildingEventHandler__sv_eventHandler = BuildingEventHandler__new_0()
+	return 0
+end
+function BuildingEventHandler__initFields(this: int64): int64
+	return 0
+end
+function BuildingEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingEventHandler__initFields(this)
+	return 0
+end
+function BuildingEventHandler__new_0(): int64
+	BuildingEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BuildingEventHandler local jv_t1: int64 = jsize_BuildingEventHandler in jnew(jv_t0, jv_t1) end)
+	BuildingEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BuildingEventHandler__s_getInstance_0(): int64
+	BuildingEventHandler__clinit()
+	return BuildingEventHandler__sget_eventHandler()
+end
+function BuildingEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_buildingEventListenerInterface: int64 = (l_eventListenerInterface)
+	jm_onBuildingEvent_1__hO(l_buildingEventListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

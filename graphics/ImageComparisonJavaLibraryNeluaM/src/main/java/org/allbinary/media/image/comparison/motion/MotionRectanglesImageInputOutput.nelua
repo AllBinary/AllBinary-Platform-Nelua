@@ -1,0 +1,328 @@
+-- jpackage org.allbinary.media.image.comparison.motion
+-- jclass MotionRectanglesImageInputOutput extends Object implements ImageIOInterface
+-- jfield MotionRectanglesImageInputOutput logUtil NUMBER_OF_IMAGES
+global MotionRectanglesImageInputOutput__sinit: int64 = 0
+function MotionRectanglesImageInputOutput__clinit(): int64
+	if (MotionRectanglesImageInputOutput__sinit ~= 0) then
+		return 0
+	end
+	MotionRectanglesImageInputOutput__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MotionRectanglesImageInputOutput__initFields(this: int64): int64
+	MotionRectanglesImageInputOutput__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionRectanglesImageInputOutput__uset_NUMBER_OF_IMAGES(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionRectanglesImageInputOutput__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionRectanglesImageInputOutput__initFields(this)
+	return 0
+end
+function MotionRectanglesImageInputOutput__new_0(): int64
+	MotionRectanglesImageInputOutput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionRectanglesImageInputOutput local jv_t1: int64 = jsize_MotionRectanglesImageInputOutput in jnew(jv_t0, jv_t1) end)
+	MotionRectanglesImageInputOutput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MotionRectanglesImageInputOutput__m_save_1__pO(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_motionRectanglesResultsFrameCacheable: int64 = jm_get_1__hO((AllMotionRectanglesResultsCacheSingleton__s_getInstance_0()), l_frame)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_motionRectanglesResultsFrameCacheable ~= 0) then
+		local l_motionRectangles: int64 = jm_getMotionRectangles_0(l_motionRectanglesResultsFrameCacheable)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_save_2__hOO(this, l_motionRectangles, l_frame)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_motionRectanglesResultsFrameCacheable = jm_get_1__hO((ConsolidatedMotionRectanglesResultsCacheSingleton__s_getInstance_0()), l_frame)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_motionRectangles = jm_getMotionRectangles_0(l_motionRectanglesResultsFrameCacheable)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_save_2__hOO(this, l_motionRectangles, l_frame)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_motionRectanglesResultsFrameCacheable = jm_get_1__hO((ConstrainedMotionRectanglesResultsCacheSingleton__s_getInstance_0()), l_frame)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_motionRectangles = jm_getMotionRectangles_0(l_motionRectanglesResultsFrameCacheable)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_save_2__hOO(this, l_motionRectangles, l_frame)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t0: int64 = MotionRectanglesImageInputOutput__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("No Motion Rectangle Results for Frame: "), jr_strOf(l_frame)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function MotionRectanglesImageInputOutput__m_save_2__pOO(this: int64, p_motionRectangles: int64, p_frame: int64): int64
+	local l_motionRectangles: int64 = p_motionRectangles
+	local l_frame: int64 = p_frame
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, ImageOutputData__sget_SAVE_PATH())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, jr_str("_"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer, jm_getName_0(l_motionRectangles))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer1: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer1, jm_toString_0(l_filePathStringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer1, jr_str("_1"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer1, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer2: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer2, jm_toString_0(l_filePathStringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer2, jr_str("_2"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer2, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_filePathStringBuffer3: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer3, jm_toString_0(l_filePathStringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_filePathStringBuffer3, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = MotionRectanglesImageInputOutput__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Motion Image File Path 1: "), jm_toString_0(l_filePathStringBuffer1)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = MotionRectanglesImageInputOutput__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Motion Image File Path 2: "), jm_toString_0(l_filePathStringBuffer2)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = MotionRectanglesImageInputOutput__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("Motion Image File Path 2: "), jm_toString_0(l_filePathStringBuffer3)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_SAVE(l_commonStrings) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImageCacheables: int64 = jr_newArray(MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageComparisonInfo: int64 = jm_getImageComparisonResult_0(l_motionRectangles)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_originalBufferedImage: int64 = jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImageInfo: int64 = (do local jv_t12: int64 = jgetf_imageWidth(l_imageComparisonInfo) local jv_t13: int64 = jgetf_imageHeight(l_imageComparisonInfo) local jv_t14: int64 = jm_getType_0(l_originalBufferedImage) in BufferedImageInfoFactory__s_getInstance_3__hIIU(jv_t12, jv_t13, jv_t14) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_poolInterface: int64 = BufferedImagePoolSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N72815: boolean = true
+		while true do
+			if (not jfirst_N72815) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72815 = false
+			if (not (l_index < MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this))) then
+				break
+			end
+			jr_aset(l_bufferedImageCacheables, l_index, jm_remove_1__hO(l_poolInterface, l_bufferedImageInfo))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)) local jv_t16: int64 = jm_getData_0(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 1)) jm_setData_1__hU(jv_t15, jv_t16) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this) > 1) then
+		do local jv_t17: int64 = jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)) local jv_t18: int64 = jm_getData_0(jr_aget(jm_getBufferedImages_0(l_imageComparisonInfo), 1)) jm_setData_1__hU(jv_t17, jv_t18) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_bufferedImageGraphicsArray: int64 = 0
+	l_bufferedImageGraphicsArray = jr_newArray(MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N73216: boolean = true
+		while true do
+			if (not jfirst_N73216) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N73216 = false
+			if (not (l_index_d1 < MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this))) then
+				break
+			end
+			jr_aset(l_bufferedImageGraphicsArray, l_index_d1, jm_getGraphics_0(jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, l_index_d1))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangelList: int64 = jm_getVector_0(l_motionRectangles)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_rectangelList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index2: int64 = 0
+		local jfirst_N73454: boolean = true
+		while true do
+			if (not jfirst_N73454) then
+				l_index2 = ji((l_index2 + 1))
+			end
+			jfirst_N73454 = false
+			if (not (l_index2 < l_size)) then
+				break
+			end
+			local l_motionRectangle: int64 = jm_get_1__hI(l_rectangelList, l_index2)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_rectangle: int64 = jm_getRectangle_0(l_motionRectangle)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index_d2: int64 = 0
+				local jfirst_N73571: boolean = true
+				while true do
+					if (not jfirst_N73571) then
+						l_index_d2 = ji((l_index_d2 + 1))
+					end
+					jfirst_N73571 = false
+					if (not (l_index_d2 < MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this))) then
+						break
+					end
+					do local jv_t19: int64 = jr_aget(l_bufferedImageGraphicsArray, l_index_d2) local jv_t20: int64 = Color__sget_ORANGE() jm_setColor_1__hU(jv_t19, jv_t20) end
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t21: int64 = jr_aget(l_bufferedImageGraphicsArray, l_index_d2) local jv_t22: int64 = jgetf_x(l_rectangle) local jv_t23: int64 = jgetf_y(l_rectangle) local jv_t24: int64 = jgetf_width(l_rectangle) local jv_t25: int64 = jgetf_height(l_rectangle) jm_drawRect_4__hIIII(jv_t21, jv_t22, jv_t23, jv_t24, jv_t25) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imagePersistanceUtil: int64 = ImagePersistanceUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this) > 1) then
+		do local jv_t26: int64 = l_imagePersistanceUtil local jv_t27: int64 = jm_toString_0(l_filePathStringBuffer1) local jv_t28: int64 = jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 1)) jm_saveWithImageIO_2__hSU(jv_t26, jv_t27, jv_t28) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t29: int64 = l_imagePersistanceUtil local jv_t30: int64 = jm_toString_0(l_filePathStringBuffer2) local jv_t31: int64 = jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 0)) jm_saveWithImageIO_2__hSU(jv_t29, jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (MotionRectanglesImageInputOutput__uget_NUMBER_OF_IMAGES(this) > 2) then
+		do local jv_t32: int64 = l_imagePersistanceUtil local jv_t33: int64 = jm_toString_0(l_filePathStringBuffer3) local jv_t34: int64 = jm_getBufferedImage_0(jr_aget(l_bufferedImageCacheables, 2)) jm_saveWithImageIO_2__hSU(jv_t32, jv_t33, jv_t34) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

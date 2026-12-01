@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.animation.image
+-- jclass AllBinaryScreenRelationalImageAnimationInterfaceFactory extends BaseImageAnimationFactory
+-- jfield AllBinaryScreenRelationalImageAnimationInterfaceFactory lastImage
+global AllBinaryScreenRelationalImageAnimationInterfaceFactory__sinit: int64 = 0
+function AllBinaryScreenRelationalImageAnimationInterfaceFactory__clinit(): int64
+	if (AllBinaryScreenRelationalImageAnimationInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryScreenRelationalImageAnimationInterfaceFactory__sinit = 1
+	BaseImageAnimationFactory__clinit()
+	return 0
+end
+function AllBinaryScreenRelationalImageAnimationInterfaceFactory__initFields(this: int64): int64
+	AllBinaryScreenRelationalImageAnimationInterfaceFactory__uset_lastImage(this, NullImage__sget_NULL_IMAGE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2(this: int64, p_image: int64, p_animationBehaviorFactory: int64): int64
+	local l_image: int64 = p_image
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	BaseImageAnimationFactory__init_7(this, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), 0, 0, 0, 0, l_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryScreenRelationalImageAnimationInterfaceFactory__initFields(this)
+	if (do local jl_t0: int64 = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage(this) in (jl_t0 ~= NullImage__sget_NULL_IMAGE()) end) then
+		local l_androidImageInterface: int64 = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage(this)
+		jm_recycle_0(jm_getBitmap_0(l_androidImageInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_scale: int64 = jm_getScaleImage_1__hO(ScreenRelationalUtil__s_getInstance_0(), l_image)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryScreenRelationalImageAnimationInterfaceFactory__uset_lastImage(this, (do local jv_t1: int64 = ImageScaleUtil__s_getInstance_0() local jv_t2: int64 = GameFeatureImageCacheFactory__s_getInstance_0() local jv_t3: int64 = jm_getImage_0(this) local jv_t4: int64 = l_scale local jv_t5: int64 = l_scale in jm_createImage_5__hUUDDZ(jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryScreenRelationalImageAnimationInterfaceFactory__new_2(p_image: int64, p_animationBehaviorFactory: int64): int64
+	AllBinaryScreenRelationalImageAnimationInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryScreenRelationalImageAnimationInterfaceFactory local jv_t1: int64 = jsize_AllBinaryScreenRelationalImageAnimationInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	AllBinaryScreenRelationalImageAnimationInterfaceFactory__init_2(this, p_image, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryScreenRelationalImageAnimationInterfaceFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	return (do local jv_t0: int64 = AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_lastImage(this) local jv_t1: int64 = jm_getOrCreateInstance_0(AllBinaryScreenRelationalImageAnimationInterfaceFactory__uget_animationBehaviorFactory(this)) in ImageAnimation__new_2(jv_t0, jv_t1) end)
+end
+

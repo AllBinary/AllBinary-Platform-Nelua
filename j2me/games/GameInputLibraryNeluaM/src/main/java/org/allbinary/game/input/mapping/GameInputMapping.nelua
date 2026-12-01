@@ -1,0 +1,67 @@
+-- jpackage org.allbinary.game.input.mapping
+-- jclass GameInputMapping extends Object
+-- jfield GameInputMapping name gameKey
+global GameInputMapping__sinit: int64 = 0
+function GameInputMapping__clinit(): int64
+	if (GameInputMapping__sinit ~= 0) then
+		return 0
+	end
+	GameInputMapping__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GameInputMapping__initFields(this: int64): int64
+	GameInputMapping__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMapping__uset_gameKey(this, GameKey__sget_NULL_GAME_KEY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMapping__init_2(this: int64, p_name: int64, p_gameKey: int64): int64
+	local l_name: int64 = p_name
+	local l_gameKey: int64 = p_gameKey
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMapping__initFields(this)
+	jm_setName_1__hS(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hO(this, l_gameKey)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMapping__new_2(p_name: int64, p_gameKey: int64): int64
+	GameInputMapping__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputMapping local jv_t1: int64 = jsize_GameInputMapping in jnew(jv_t0, jv_t1) end)
+	GameInputMapping__init_2(this, p_name, p_gameKey)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameInputMapping__m_setGameKey_1__pO(this: int64, p_gameKey: int64): int64
+	local l_gameKey: int64 = p_gameKey
+	GameInputMapping__uset_gameKey(this, l_gameKey)
+	return 0
+end
+function GameInputMapping__m_getGameKey_0(this: int64): int64
+	return GameInputMapping__uget_gameKey(this)
+end
+function GameInputMapping__m_setName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	GameInputMapping__uset_name(this, l_name)
+	return 0
+end
+function GameInputMapping__m_getName_0(this: int64): int64
+	return GameInputMapping__uget_name(this)
+end
+

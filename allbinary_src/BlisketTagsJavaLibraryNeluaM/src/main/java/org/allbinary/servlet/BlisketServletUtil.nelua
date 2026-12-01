@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.servlet
+-- jclass BlisketServletUtil extends Object
+global BlisketServletUtil__sinit: int64 = 0
+global BlisketServletUtil__sv_instance: int64 = 0
+function BlisketServletUtil__sget_instance(): int64
+	BlisketServletUtil__clinit()
+	return BlisketServletUtil__sv_instance
+end
+function BlisketServletUtil__sset_instance(v: int64): int64
+	BlisketServletUtil__clinit()
+	BlisketServletUtil__sv_instance = v
+	return v
+end
+function BlisketServletUtil__clinit(): int64
+	if (BlisketServletUtil__sinit ~= 0) then
+		return 0
+	end
+	BlisketServletUtil__sinit = 1
+	Object__clinit()
+	BlisketServletUtil__sv_instance = BlisketServletUtil__new_0()
+	return 0
+end
+function BlisketServletUtil__initFields(this: int64): int64
+	return 0
+end
+function BlisketServletUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BlisketServletUtil__initFields(this)
+end
+function BlisketServletUtil__new_0(): int64
+	BlisketServletUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BlisketServletUtil local jv_t1: int64 = jsize_BlisketServletUtil in jnew(jv_t0, jv_t1) end)
+	BlisketServletUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BlisketServletUtil__s_getInstance_0(): int64
+	BlisketServletUtil__clinit()
+	return BlisketServletUtil__sget_instance()
+end
+function BlisketServletUtil__m_init_1__pO(this: int64, p_request: int64): int64
+	local l_request: int64 = p_request
+	local l_urlGlobals: int64 = AppUrlGlobals__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setWebappPath_1__hU(l_urlGlobals, (do local jv_t0: int64 = jm_getServletContext_0(l_request) local jv_t1: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jm_getRealPath_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	URLGLOBALS__s_init_1__hO(l_urlGlobals)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WebappClassLoaderInfo__s_setLoader_1__hU(jm_getClassLoader_0(BlisketServletUtil__u_getClass_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

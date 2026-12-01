@@ -1,0 +1,256 @@
+-- jpackage org.allbinary.input.automation.module.configuration
+-- jclass InputAutomationModuleConfigurations extends Object
+-- jfield InputAutomationModuleConfigurations logUtil hashMap
+global InputAutomationModuleConfigurations__sinit: int64 = 0
+function InputAutomationModuleConfigurations__clinit(): int64
+	if (InputAutomationModuleConfigurations__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationModuleConfigurations__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputAutomationModuleConfigurations__initFields(this: int64): int64
+	InputAutomationModuleConfigurations__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__init_2(this: int64, p_abeClientInformation: int64, p_file: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_file: int64 = p_file
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleConfigurations__initFields(this)
+	jm_setHashMap_1__hO(this, HashMap__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bytes: int64 = jr_newArray(100000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_idFile: int64 = FileInputStream__new_1(l_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_length: int64 = jm_read_1__hA(l_idFile, l_bytes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_data: int64 = jr_newString1(l_bytes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_endIndex: int64 = String__m_lastIndexOfChar_1(l_data, 62)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_document: int64 = DomDocumentHelper__s_create_1__hS(jm_substring_2__hII(l_data, 0, ji((l_endIndex + 1))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nodeList: int64 = jm_getElementsByTagName_1__hS(l_document, NewInputAutomationModulesData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getLength_0(l_nodeList) > 0) then
+		local l_nameNodeList: int64 = jm_getElementsByTagName_1__hS(l_document, InputAutomationModuleData__sget_NAME())
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = InputAutomationModuleConfigurations__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOf(jm_getLength_0(l_nameNodeList))) local jv_t2: int64 = this local jv_t3: int64 = jr_str("Contructor") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N78286: boolean = true
+			while true do
+				if (not jfirst_N78286) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N78286 = false
+				if (not (l_index < jm_getLength_0(l_nameNodeList))) then
+					break
+				end
+				local l_node: int64 = jm_item_1__hI(l_nameNodeList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hO(this, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__new_2(p_abeClientInformation: int64, p_file: int64): int64
+	InputAutomationModuleConfigurations__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationModuleConfigurations local jv_t1: int64 = jsize_InputAutomationModuleConfigurations in jnew(jv_t0, jv_t1) end)
+	InputAutomationModuleConfigurations__init_2(this, p_abeClientInformation, p_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationModuleConfigurations__init_b_2(this: int64, p_abeClientInformation: int64, p_document: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_document: int64 = p_document
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleConfigurations__initFields(this)
+	jm_setHashMap_1__hO(this, HashMap__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nameNodeList: int64 = jm_getElementsByTagName_1__hS(l_document, InputAutomationModuleData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = InputAutomationModuleConfigurations__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Number Of Module(s) Specified: "), jr_strOf(jm_getLength_0(l_nameNodeList))) local jv_t2: int64 = this local jv_t3: int64 = jr_str("Contructor") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N78722: boolean = true
+		while true do
+			if (not jfirst_N78722) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N78722 = false
+			if (not (l_index < jm_getLength_0(l_nameNodeList))) then
+				break
+			end
+			local l_node: int64 = jm_item_1__hI(l_nameNodeList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(this, InputAutomationModuleConfiguration__new_2(l_abeClientInformation, l_node))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__new_b_2(p_abeClientInformation: int64, p_document: int64): int64
+	InputAutomationModuleConfigurations__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationModuleConfigurations local jv_t1: int64 = jsize_InputAutomationModuleConfigurations in jnew(jv_t0, jv_t1) end)
+	InputAutomationModuleConfigurations__init_b_2(this, p_abeClientInformation, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationModuleConfigurations__init_1(this: int64, p_inputAutomationModuleConfigurationList: int64): int64
+	local l_inputAutomationModuleConfigurationList: int64 = p_inputAutomationModuleConfigurationList
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleConfigurations__initFields(this)
+	jm_setHashMap_1__hO(this, HashMap__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_inputAutomationModuleConfigurationList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputAutomationModuleConfiguration: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N79094: boolean = true
+		while true do
+			if (not jfirst_N79094) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N79094 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_inputAutomationModuleConfiguration = jm_get_1__hI(l_inputAutomationModuleConfigurationList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(this, l_inputAutomationModuleConfiguration)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__new_1(p_inputAutomationModuleConfigurationList: int64): int64
+	InputAutomationModuleConfigurations__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationModuleConfigurations local jv_t1: int64 = jsize_InputAutomationModuleConfigurations in jnew(jv_t0, jv_t1) end)
+	InputAutomationModuleConfigurations__init_1(this, p_inputAutomationModuleConfigurationList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationModuleConfigurations__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleConfigurations__initFields(this)
+	jm_setHashMap_1__hO(this, HashMap__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__new_0(): int64
+	InputAutomationModuleConfigurations__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationModuleConfigurations local jv_t1: int64 = jsize_InputAutomationModuleConfigurations in jnew(jv_t0, jv_t1) end)
+	InputAutomationModuleConfigurations__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationModuleConfigurations__m_add_1__pO(this: int64, p_inputAutomationModuleConfiguration: int64): int64
+	local l_inputAutomationModuleConfiguration: int64 = p_inputAutomationModuleConfiguration
+	do local jv_t0: int64 = jm_getHashMap_0(this) local jv_t1: int64 = jm_getClassName_0(l_inputAutomationModuleConfiguration) local jv_t2: int64 = l_inputAutomationModuleConfiguration jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__m_remove_1__pO(this: int64, p_inputAutomationModuleConfiguration: int64): int64
+	local l_inputAutomationModuleConfiguration: int64 = p_inputAutomationModuleConfiguration
+	do local jv_t0: int64 = jm_getHashMap_0(this) local jv_t1: int64 = jm_getClassName_0(l_inputAutomationModuleConfiguration) jm_remove_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleConfigurations__m_getHashMap_0(this: int64): int64
+	return InputAutomationModuleConfigurations__uget_hashMap(this)
+end
+function InputAutomationModuleConfigurations__m_setHashMap_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	InputAutomationModuleConfigurations__uset_hashMap(this, l_hashMap)
+	return 0
+end
+

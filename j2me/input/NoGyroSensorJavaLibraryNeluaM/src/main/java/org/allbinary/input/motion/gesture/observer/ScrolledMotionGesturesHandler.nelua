@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.input.motion.gesture.observer
+-- jclass ScrolledMotionGesturesHandler extends BasicEventHandler
+global ScrolledMotionGesturesHandler__sinit: int64 = 0
+global ScrolledMotionGesturesHandler__sv_SINGLETON: int64 = 0
+function ScrolledMotionGesturesHandler__sget_SINGLETON(): int64
+	ScrolledMotionGesturesHandler__clinit()
+	return ScrolledMotionGesturesHandler__sv_SINGLETON
+end
+function ScrolledMotionGesturesHandler__sset_SINGLETON(v: int64): int64
+	ScrolledMotionGesturesHandler__clinit()
+	ScrolledMotionGesturesHandler__sv_SINGLETON = v
+	return v
+end
+function ScrolledMotionGesturesHandler__clinit(): int64
+	if (ScrolledMotionGesturesHandler__sinit ~= 0) then
+		return 0
+	end
+	ScrolledMotionGesturesHandler__sinit = 1
+	BasicEventHandler__clinit()
+	ScrolledMotionGesturesHandler__sv_SINGLETON = ScrolledMotionGesturesHandler__new_0()
+	return 0
+end
+function ScrolledMotionGesturesHandler__initFields(this: int64): int64
+	return 0
+end
+function ScrolledMotionGesturesHandler__s_getInstance_0(): int64
+	ScrolledMotionGesturesHandler__clinit()
+	return ScrolledMotionGesturesHandler__sget_SINGLETON()
+end
+function ScrolledMotionGesturesHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrolledMotionGesturesHandler__initFields(this)
+	return 0
+end
+function ScrolledMotionGesturesHandler__new_0(): int64
+	ScrolledMotionGesturesHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScrolledMotionGesturesHandler local jv_t1: int64 = jsize_ScrolledMotionGesturesHandler in jnew(jv_t0, jv_t1) end)
+	ScrolledMotionGesturesHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScrolledMotionGesturesHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_baseMotionGestureEventListener: int64 = l_eventListenerInterface
+	jm_onScrolledMotionGestureEvent_1__hO(l_baseMotionGestureEventListener, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

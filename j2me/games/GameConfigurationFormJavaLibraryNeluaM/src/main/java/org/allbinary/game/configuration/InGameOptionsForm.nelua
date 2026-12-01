@@ -1,0 +1,109 @@
+-- jpackage org.allbinary.game.configuration
+-- jclass InGameOptionsForm extends CommandForm
+global InGameOptionsForm__sinit: int64 = 0
+global InGameOptionsForm__sv_DISPLAY: int64 = 0
+function InGameOptionsForm__sget_DISPLAY(): int64
+	InGameOptionsForm__clinit()
+	return InGameOptionsForm__sv_DISPLAY
+end
+function InGameOptionsForm__sset_DISPLAY(v: int64): int64
+	InGameOptionsForm__clinit()
+	InGameOptionsForm__sv_DISPLAY = v
+	return v
+end
+global InGameOptionsForm__sv_SAVE: int64 = 0
+function InGameOptionsForm__sget_SAVE(): int64
+	InGameOptionsForm__clinit()
+	return InGameOptionsForm__sv_SAVE
+end
+function InGameOptionsForm__sset_SAVE(v: int64): int64
+	InGameOptionsForm__clinit()
+	InGameOptionsForm__sv_SAVE = v
+	return v
+end
+global InGameOptionsForm__sv_DEFAULT: int64 = 0
+function InGameOptionsForm__sget_DEFAULT(): int64
+	InGameOptionsForm__clinit()
+	return InGameOptionsForm__sv_DEFAULT
+end
+function InGameOptionsForm__sset_DEFAULT(v: int64): int64
+	InGameOptionsForm__clinit()
+	InGameOptionsForm__sv_DEFAULT = v
+	return v
+end
+function InGameOptionsForm__clinit(): int64
+	if (InGameOptionsForm__sinit ~= 0) then
+		return 0
+	end
+	InGameOptionsForm__sinit = 1
+	CommandForm__clinit()
+	InGameOptionsForm__sv_DISPLAY = (do local jv_t0: int64 = jr_str("Options In Game") local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = Command__sget_SCREEN() in Command__new_4(jv_t0, jv_t1, jv_t2, 1) end)
+	InGameOptionsForm__sv_SAVE = (do local jv_t3: int64 = jr_str("Save") local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = Command__sget_SCREEN() in Command__new_4(jv_t3, jv_t4, jv_t5, 1) end)
+	InGameOptionsForm__sv_DEFAULT = (do local jv_t6: int64 = jr_str("Default") local jv_t7: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t8: int64 = Command__sget_SCREEN() in Command__new_4(jv_t6, jv_t7, jv_t8, 1) end)
+	return 0
+end
+function InGameOptionsForm__initFields(this: int64): int64
+	return 0
+end
+function InGameOptionsForm__init_4(this: int64, p_commandListener: int64, p_title: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_commandListener: int64 = p_commandListener
+	local l_title: int64 = p_title
+	local l_backgrounBasicColor: int64 = p_backgrounBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	CommandForm__init_4(this, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InGameOptionsForm__initFields(this)
+	do local jv_t0: int64 = InGameOptionsForm__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InGameOptionsForm__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(InGameOptionsForm__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameFeatureFormUtil: int64 = GameFeatureFormUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_gameFeatureFormUtil local jv_t5: int64 = this local jv_t6: int64 = jm_get_0(InGameFeatureChoiceGroups__s_getExclusiveInstance_0()) local jv_t7: int64 = Choice__sget_EXCLUSIVE() jm_addChoiceGroup_3__hOUI(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = l_gameFeatureFormUtil local jv_t9: int64 = this local jv_t10: int64 = jm_get_0(InGameFeatureChoiceGroups__s_getMultipleInstance_0()) local jv_t11: int64 = Choice__sget_MULTIPLE() jm_addChoiceGroup_3__hOUI(jv_t8, jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initCommands_1__hO(this, l_commandListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameOptionsForm__new_4(p_commandListener: int64, p_title: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	InGameOptionsForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InGameOptionsForm local jv_t1: int64 = jsize_InGameOptionsForm in jnew(jv_t0, jv_t1) end)
+	InGameOptionsForm__init_4(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InGameOptionsForm__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hO(this, InGameOptionsForm__sget_DEFAULT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

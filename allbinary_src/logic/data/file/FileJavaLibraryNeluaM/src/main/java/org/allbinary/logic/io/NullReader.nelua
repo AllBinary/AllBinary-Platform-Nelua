@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.logic.io
+-- jclass NullReader extends Reader
+global NullReader__sinit: int64 = 0
+global NullReader__sv_NULL_READER: int64 = 0
+function NullReader__sget_NULL_READER(): int64
+	NullReader__clinit()
+	return NullReader__sv_NULL_READER
+end
+function NullReader__sset_NULL_READER(v: int64): int64
+	NullReader__clinit()
+	NullReader__sv_NULL_READER = v
+	return v
+end
+function NullReader__clinit(): int64
+	if (NullReader__sinit ~= 0) then
+		return 0
+	end
+	NullReader__sinit = 1
+	Reader__clinit()
+	NullReader__sv_NULL_READER = NullReader__new_0()
+	return 0
+end
+function NullReader__initFields(this: int64): int64
+	return 0
+end
+function NullReader__init_0(this: int64): int64
+	Reader__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullReader__initFields(this)
+end
+function NullReader__new_0(): int64
+	NullReader__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullReader local jv_t1: int64 = jsize_NullReader in jnew(jv_t0, jv_t1) end)
+	NullReader__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullReader__m_read_0(this: int64): int64
+	return (-1)
+end
+function NullReader__m_read_3__pAII(this: int64, p_cbuf: int64, p_off: int64, p_len: int64): int64
+	local l_cbuf: int64 = p_cbuf
+	local l_off: int64 = p_off
+	local l_len: int64 = p_len
+	return (-1)
+end
+function NullReader__m_ready_0(this: int64): int64
+	return 0
+end
+function NullReader__m_skip_1__pL(this: int64, p_n: int64): int64
+	local l_n: int64 = p_n
+	return 0
+end
+function NullReader__m_close_0(this: int64): int64
+	return 0
+end
+

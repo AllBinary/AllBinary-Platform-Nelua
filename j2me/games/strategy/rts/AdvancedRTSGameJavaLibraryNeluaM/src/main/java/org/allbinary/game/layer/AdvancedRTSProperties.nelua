@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.game.layer
+-- jclass AdvancedRTSProperties extends Object
+-- jfield AdvancedRTSProperties shakeListener vibration duration waypointBehaviorBase
+global AdvancedRTSProperties__sinit: int64 = 0
+function AdvancedRTSProperties__clinit(): int64
+	if (AdvancedRTSProperties__sinit ~= 0) then
+		return 0
+	end
+	AdvancedRTSProperties__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AdvancedRTSProperties__initFields(this: int64): int64
+	return 0
+end
+function AdvancedRTSProperties__s_createPropertiesSimulated_0(): int64
+	AdvancedRTSProperties__clinit()
+	return (do local jv_t0: int64 = NoShakeAnimationListener__sget_NO_SHAKE_ANIMATION_LISTENER() local jv_t1: int64 = AllBinaryNoVibration__sget_NO_VIBRATION() local jv_t2: int64 = WaypointBehaviorBase__new_0() in AdvancedRTSProperties__new_4(jv_t0, jv_t1, 0, jv_t2) end)
+end
+function AdvancedRTSProperties__s_createProperties_0(): int64
+	AdvancedRTSProperties__clinit()
+	return (do local jv_t0: int64 = ShakeAnimationListenerFactory__s_getInstance_0() local jv_t1: int64 = AllBinaryVibration__s_getInstance_0() local jv_t2: int64 = ji((jm_intValue_0(jm_getValue_0(jgetf_VIBRATION(GameConfigurationCentral__s_getInstance_0()))) * 100)) local jv_t3: int64 = WaypointBehaviorBase__new_0() in AdvancedRTSProperties__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+function AdvancedRTSProperties__init_4(this: int64, p_shakeListener: int64, p_vibration: int64, p_duration: int64, p_waypointBehaviorBase: int64): int64
+	local l_shakeListener: int64 = p_shakeListener
+	local l_vibration: int64 = p_vibration
+	local l_duration: int64 = p_duration
+	local l_waypointBehaviorBase: int64 = p_waypointBehaviorBase
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvancedRTSProperties__initFields(this)
+	AdvancedRTSProperties__uset_shakeListener(this, l_shakeListener)
+	AdvancedRTSProperties__uset_vibration(this, l_vibration)
+	AdvancedRTSProperties__uset_duration(this, l_duration)
+	AdvancedRTSProperties__uset_waypointBehaviorBase(this, l_waypointBehaviorBase)
+	return 0
+end
+function AdvancedRTSProperties__new_4(p_shakeListener: int64, p_vibration: int64, p_duration: int64, p_waypointBehaviorBase: int64): int64
+	AdvancedRTSProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdvancedRTSProperties local jv_t1: int64 = jsize_AdvancedRTSProperties in jnew(jv_t0, jv_t1) end)
+	AdvancedRTSProperties__init_4(this, p_shakeListener, p_vibration, p_duration, p_waypointBehaviorBase)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

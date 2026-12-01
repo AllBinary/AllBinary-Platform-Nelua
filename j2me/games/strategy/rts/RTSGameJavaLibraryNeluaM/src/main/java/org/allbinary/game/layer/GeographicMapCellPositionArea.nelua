@@ -1,0 +1,100 @@
+-- jpackage org.allbinary.game.layer
+-- jclass GeographicMapCellPositionArea extends GeographicMapCellPositionAreaBase
+-- jfield GeographicMapCellPositionArea cellPositionsUtil layerCoveringCellPositionsUtil reusableOccupyingGeographicMapCellPositionList reusableSurroundingGeographicMapCellPositionList surroundingCircularIndexUtil layerInterface LIST occupyingGeographicMapCellPositionList surroundingGeographicMapCellPositionList
+global GeographicMapCellPositionArea__sinit: int64 = 0
+function GeographicMapCellPositionArea__clinit(): int64
+	if (GeographicMapCellPositionArea__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__sinit = 1
+	GeographicMapCellPositionAreaBase__clinit()
+	return 0
+end
+function GeographicMapCellPositionArea__initFields(this: int64): int64
+	GeographicMapCellPositionArea__uset_cellPositionsUtil(this, CellPositionsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_layerCoveringCellPositionsUtil(this, LayerCoveringCellPositionsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_reusableOccupyingGeographicMapCellPositionList(this, BasicArrayListS__new_1(4))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_reusableSurroundingGeographicMapCellPositionList(this, BasicArrayListS__new_1(12))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_surroundingCircularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_LIST(this, jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_occupyingGeographicMapCellPositionList(this, GeographicMapCellPositionArea__uget_LIST(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_surroundingGeographicMapCellPositionList(this, GeographicMapCellPositionArea__uget_LIST(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellPositionArea__init_1(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	GeographicMapCellPositionAreaBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__initFields(this)
+	GeographicMapCellPositionArea__uset_layerInterface(this, l_layerInterface)
+	return 0
+end
+function GeographicMapCellPositionArea__new_1(p_layerInterface: int64): int64
+	GeographicMapCellPositionArea__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellPositionArea local jv_t1: int64 = jsize_GeographicMapCellPositionArea in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellPositionArea__init_1(this, p_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellPositionArea__m_update_1__pO(this: int64, p_geographicMapInterface: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	GeographicMapCellPositionArea__uset_occupyingGeographicMapCellPositionList(this, (do local jv_t0: int64 = GeographicMapCellPositionArea__uget_layerCoveringCellPositionsUtil(this) local jv_t1: int64 = l_geographicMapInterface local jv_t2: int64 = GeographicMapCellPositionArea__uget_layerInterface(this) local jv_t3: int64 = jm_getXP_0(GeographicMapCellPositionArea__uget_layerInterface(this)) local jv_t4: int64 = jm_getYP_0(GeographicMapCellPositionArea__uget_layerInterface(this)) local jv_t5: int64 = GeographicMapCellPositionArea__uget_reusableOccupyingGeographicMapCellPositionList(this) in jm_getAllXY_5__hOOIIO(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionArea__uset_surroundingGeographicMapCellPositionList(this, (do local jv_t6: int64 = GeographicMapCellPositionArea__uget_cellPositionsUtil(this) local jv_t7: int64 = l_geographicMapInterface local jv_t8: int64 = GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList(this) local jv_t9: int64 = GeographicMapCellPositionArea__uget_reusableSurroundingGeographicMapCellPositionList(this) in jm_getAllSurrounding_3__hOOO(jv_t6, jv_t7, jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil(this) local jv_t11: int64 = jm_size_0(GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList(this)) jm_setSize_1__hI(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellPositionArea__m_getOccupyingGeographicMapCellPositionList_0(this: int64): int64
+	return GeographicMapCellPositionArea__uget_occupyingGeographicMapCellPositionList(this)
+end
+function GeographicMapCellPositionArea__m_getSurroundingGeographicMapCellPositionList_0(this: int64): int64
+	return GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList(this)
+end
+function GeographicMapCellPositionArea__m_getNextSurroundingGeographicMapCellPosition_0(this: int64): int64
+	local l_geographicMapCellPosition: int64 = (do local jv_t0: int64 = GeographicMapCellPositionArea__uget_surroundingGeographicMapCellPositionList(this) local jv_t1: int64 = jm_getIndex_0(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil(this)) in jm_get_1__hI(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_next_0(GeographicMapCellPositionArea__uget_surroundingCircularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_geographicMapCellPosition
+end
+

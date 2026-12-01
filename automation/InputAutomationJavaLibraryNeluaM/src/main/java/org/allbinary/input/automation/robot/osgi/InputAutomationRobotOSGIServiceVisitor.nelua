@@ -1,0 +1,97 @@
+-- jpackage org.allbinary.input.automation.robot.osgi
+-- jclass InputAutomationRobotOSGIServiceVisitor extends Object implements OSGIServiceVisitorInterface
+-- jfield InputAutomationRobotOSGIServiceVisitor logUtil commonStrings
+global InputAutomationRobotOSGIServiceVisitor__sinit: int64 = 0
+function InputAutomationRobotOSGIServiceVisitor__clinit(): int64
+	if (InputAutomationRobotOSGIServiceVisitor__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationRobotOSGIServiceVisitor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputAutomationRobotOSGIServiceVisitor__initFields(this: int64): int64
+	InputAutomationRobotOSGIServiceVisitor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationRobotOSGIServiceVisitor__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationRobotOSGIServiceVisitor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationRobotOSGIServiceVisitor__initFields(this)
+	return 0
+end
+function InputAutomationRobotOSGIServiceVisitor__new_0(): int64
+	InputAutomationRobotOSGIServiceVisitor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationRobotOSGIServiceVisitor local jv_t1: int64 = jsize_InputAutomationRobotOSGIServiceVisitor in jnew(jv_t0, jv_t1) end)
+	InputAutomationRobotOSGIServiceVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	return jm_visit_1__hO(this, l_anyType)
+end
+function InputAutomationRobotOSGIServiceVisitor__m_visit_1__pO(this: int64, p_osgiServiceInterface: int64): int64
+	local l_osgiServiceInterface: int64 = p_osgiServiceInterface
+	while true do
+		do local jv_t0: int64 = InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("visit") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_inputAutomationRobotServiceInterface: int64 = l_osgiServiceInterface
+		local l_inputRobotInterfaceArray: int64 = jm_getInputRobotInterfaceArray_0(l_inputAutomationRobotServiceInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N68955: boolean = true
+			while true do
+				if (not jfirst_N68955) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N68955 = false
+				if (not (l_index < jr_alen(l_inputRobotInterfaceArray))) then
+					break
+				end
+				do local jv_t4: int64 = InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Adding: "), jm_getName_0(jr_aget(l_inputRobotInterfaceArray, l_index))) local jv_t6: int64 = this local jv_t7: int64 = jr_str("visit") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t8: int64 = InputRobotFactory__s_getInstance_0() local jv_t9: int64 = jr_aget(l_inputRobotInterfaceArray, l_index) jm_add_1__hO(jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t10: int64 = InputAutomationRobotOSGIServiceVisitor__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(InputAutomationRobotOSGIServiceVisitor__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("visit") local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

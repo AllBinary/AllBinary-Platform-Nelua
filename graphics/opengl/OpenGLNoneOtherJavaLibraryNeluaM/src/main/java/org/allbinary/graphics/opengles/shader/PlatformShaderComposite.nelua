@@ -1,0 +1,39 @@
+-- jpackage org.allbinary.graphics.opengles.shader
+-- jclass PlatformShaderComposite extends ShaderComposite
+global PlatformShaderComposite__sinit: int64 = 0
+function PlatformShaderComposite__clinit(): int64
+	if (PlatformShaderComposite__sinit ~= 0) then
+		return 0
+	end
+	PlatformShaderComposite__sinit = 1
+	ShaderComposite__clinit()
+	return 0
+end
+function PlatformShaderComposite__initFields(this: int64): int64
+	return 0
+end
+function PlatformShaderComposite__init_7(this: int64, p_requiresOpenGLVersion: int64, p_shaderArray: int64, p_compositeShaderUpdater: int64, p_shaderInitializer: int64, p_modelViewProjection: int64, p_colorOpenGLProcessor: int64, p_vertexOpenGLProcessor: int64): int64
+	local l_requiresOpenGLVersion: int64 = p_requiresOpenGLVersion
+	local l_shaderArray: int64 = p_shaderArray
+	local l_compositeShaderUpdater: int64 = p_compositeShaderUpdater
+	local l_shaderInitializer: int64 = p_shaderInitializer
+	local l_modelViewProjection: int64 = p_modelViewProjection
+	local l_colorOpenGLProcessor: int64 = p_colorOpenGLProcessor
+	local l_vertexOpenGLProcessor: int64 = p_vertexOpenGLProcessor
+	ShaderComposite__init_8(this, l_requiresOpenGLVersion, l_shaderArray, l_compositeShaderUpdater, l_shaderInitializer, l_modelViewProjection, l_colorOpenGLProcessor, l_vertexOpenGLProcessor, NullOpenGLProcessorFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlatformShaderComposite__initFields(this)
+	return 0
+end
+function PlatformShaderComposite__new_7(p_requiresOpenGLVersion: int64, p_shaderArray: int64, p_compositeShaderUpdater: int64, p_shaderInitializer: int64, p_modelViewProjection: int64, p_colorOpenGLProcessor: int64, p_vertexOpenGLProcessor: int64): int64
+	PlatformShaderComposite__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlatformShaderComposite local jv_t1: int64 = jsize_PlatformShaderComposite in jnew(jv_t0, jv_t1) end)
+	PlatformShaderComposite__init_7(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

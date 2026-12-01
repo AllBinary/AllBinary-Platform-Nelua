@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass DemoCanvasProgressUtil extends Object
+global DemoCanvasProgressUtil__sinit: int64 = 0
+function DemoCanvasProgressUtil__clinit(): int64
+	if (DemoCanvasProgressUtil__sinit ~= 0) then
+		return 0
+	end
+	DemoCanvasProgressUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function DemoCanvasProgressUtil__initFields(this: int64): int64
+	return 0
+end
+function DemoCanvasProgressUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DemoCanvasProgressUtil__initFields(this)
+end
+function DemoCanvasProgressUtil__new_0(): int64
+	DemoCanvasProgressUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DemoCanvasProgressUtil local jv_t1: int64 = jsize_DemoCanvasProgressUtil in jnew(jv_t0, jv_t1) end)
+	DemoCanvasProgressUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DemoCanvasProgressUtil__s_showProgress_1__pO(p_demoCanvas: int64): int64
+	DemoCanvasProgressUtil__clinit()
+	local l_demoCanvas: int64 = p_demoCanvas
+	DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__hOZ(l_demoCanvas, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DemoCanvasProgressUtil__s_showProgressOptionallyInTheBackground_2__pOZ(p_demoCanvas: int64, p_background: int64): int64
+	DemoCanvasProgressUtil__clinit()
+	local l_demoCanvas: int64 = p_demoCanvas
+	local l_background: int64 = p_background
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_startBackground_1__hZ(l_progressCanvas, l_background)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_paintableArray: int64 = jr_newArray(2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_paintableArray, 0, l_progressCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_paintableArray, 1, jm_getDefaultPaintableInterface_0(l_demoCanvas))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setDefaultPaintableInterface_1__hO(l_demoCanvas, PaintableComposite__new_1(l_paintableArray))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPaintableInterface_1__hU(l_demoCanvas, jm_getDefaultPaintableInterface_0(l_demoCanvas))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

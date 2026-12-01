@@ -1,0 +1,62 @@
+-- jpackage org.allbinary.game.layer.capital
+-- jclass HudCapital extends Capital
+-- jfield HudCapital capitalGraphic
+global HudCapital__sinit: int64 = 0
+function HudCapital__clinit(): int64
+	if (HudCapital__sinit ~= 0) then
+		return 0
+	end
+	HudCapital__sinit = 1
+	Capital__clinit()
+	return 0
+end
+function HudCapital__initFields(this: int64): int64
+	return 0
+end
+function HudCapital__init_1(this: int64, p_moneyGraphic: int64): int64
+	local l_moneyGraphic: int64 = p_moneyGraphic
+	Capital__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HudCapital__initFields(this)
+	HudCapital__uset_capitalGraphic(this, l_moneyGraphic)
+	return 0
+end
+function HudCapital__new_1(p_moneyGraphic: int64): int64
+	HudCapital__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HudCapital local jv_t1: int64 = jsize_HudCapital in jnew(jv_t0, jv_t1) end)
+	HudCapital__init_1(this, p_moneyGraphic)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HudCapital__m_removeMoney_1__pI(this: int64, p_points: int64): int64
+	local l_points: int64 = p_points
+	Capital__m_removeMoney_1__hI(this, l_points)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_reduce_1__hI(HudCapital__uget_capitalGraphic(this), l_points)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HudCapital__m_getTotalMoney_0(this: int64): int64
+	return jm_get_0(HudCapital__uget_capitalGraphic(this))
+end
+function HudCapital__m_addMoney_1__pI(this: int64, p_points: int64): int64
+	local l_points: int64 = p_points
+	Capital__m_addMoney_1__hI(this, l_points)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hI(HudCapital__uget_capitalGraphic(this), l_points)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,134 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageUnifierUtil extends Object
+-- jfield ImageUnifierUtil logUtil imageUtil
+global ImageUnifierUtil__sinit: int64 = 0
+global ImageUnifierUtil__sv_instance: int64 = 0
+function ImageUnifierUtil__sget_instance(): int64
+	ImageUnifierUtil__clinit()
+	return ImageUnifierUtil__sv_instance
+end
+function ImageUnifierUtil__sset_instance(v: int64): int64
+	ImageUnifierUtil__clinit()
+	ImageUnifierUtil__sv_instance = v
+	return v
+end
+function ImageUnifierUtil__clinit(): int64
+	if (ImageUnifierUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageUnifierUtil__sinit = 1
+	Object__clinit()
+	ImageUnifierUtil__sv_instance = ImageUnifierUtil__new_0()
+	return 0
+end
+function ImageUnifierUtil__initFields(this: int64): int64
+	ImageUnifierUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierUtil__uset_imageUtil(this, ImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierUtil__s_getInstance_0(): int64
+	ImageUnifierUtil__clinit()
+	return ImageUnifierUtil__sget_instance()
+end
+function ImageUnifierUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierUtil__initFields(this)
+	return 0
+end
+function ImageUnifierUtil__new_0(): int64
+	ImageUnifierUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierUtil local jv_t1: int64 = jsize_ImageUnifierUtil in jnew(jv_t0, jv_t1) end)
+	ImageUnifierUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierUtil__m_getDefaultConfiguration_0(this: int64): int64
+	local l_ge: int64 = GraphicsEnvironment__s_getLocalGraphicsEnvironment_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gd: int64 = jm_getDefaultScreenDevice_0(l_ge)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getDefaultConfiguration_0(l_gd)
+end
+function ImageUnifierUtil__m_getImage_2__pAO(this: int64, p_bufferedImageArray: int64, p_imageUnifierProperties: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_imageUnifierProperties: int64 = p_imageUnifierProperties
+	local l_newBufferedImage: int64 = (do local jv_t0: int64 = ImageUnifierUtil__uget_imageUtil(this) local jv_t1: int64 = jm_getWidth_0(l_imageUnifierProperties) local jv_t2: int64 = jm_getHeight_0(l_imageUnifierProperties) in jm_create_2__hII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = ImageUnifierUtil__uget_logUtil(this) local jv_t10: int64 = (do local jv_t7: int64 = (do local jv_t5: int64 = (do local jv_t3: int64 = jr_concat(jr_str("Setting Image - "), jgetf_WIDTH_LABEL(l_commonLabels)) local jv_t4: int64 = jr_strOf(jm_getWidth_0(l_newBufferedImage)) in jr_concat(jv_t3, jv_t4) end) local jv_t6: int64 = jgetf_HEIGHT_LABEL(l_commonLabels) in jr_concat(jv_t5, jv_t6) end) local jv_t8: int64 = jr_strOf(jm_getHeight_0(l_newBufferedImage)) in jr_concat(jv_t7, jv_t8) end) local jv_t11: int64 = this local jv_t12: int64 = jr_str("getImage") jm_putF_3__hSOS(jv_t9, jv_t10, jv_t11, jv_t12) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_g: int64 = jm_createGraphics_0(l_newBufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_columnIndex: int64 = 0
+	local l_rowIndex: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N69965: boolean = true
+		while true do
+			if (not jfirst_N69965) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69965 = false
+			if (not (l_index < jr_alen(l_bufferedImageArray))) then
+				break
+			end
+			local l_x: int64 = ji((do local jl_t13: int64 = jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))) in (jl_t13 * jr_postinc(&l_columnIndex)) end))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_y: int64 = ji((jm_intValue_0(jm_getHeight_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))) * l_rowIndex))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t18: int64 = ImageUnifierUtil__uget_logUtil(this) local jv_t19: int64 = (do local jv_t16: int64 = jr_concat((do local jv_t14: int64 = jr_concat(jr_concat(jr_str("Adding Image: "), jr_strOfLong(l_index)), jr_str(" x: ")) local jv_t15: int64 = jr_strOfLong(l_x) in jr_concat(jv_t14, jv_t15) end), jr_str(" y: ")) local jv_t17: int64 = jr_strOfLong(l_y) in jr_concat(jv_t16, jv_t17) end) local jv_t20: int64 = this local jv_t21: int64 = jr_str("getImage") jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t22: int64 = l_g local jv_t23: int64 = jr_aget(l_bufferedImageArray, l_index) local jv_t24: int64 = l_x local jv_t25: int64 = l_y local jv_t26: int64 = jm_intValue_0(jm_getWidth_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))) local jv_t27: int64 = jm_intValue_0(jm_getHeight_0(jm_getImageUnifierCell_0(l_imageUnifierProperties))) jm_drawImage_6__hOIIIIN(jv_t22, jv_t23, jv_t24, jv_t25, jv_t26, jv_t27, 0) end
+			if (jexc ~= 0) then
+				break
+			end
+			local l_totalColumnsMinusOne: int64 = (ji((jm_intValue_0(jm_getColumns_0(l_imageUnifierProperties)) - 1)))
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_columnIndex > l_totalColumnsMinusOne) then
+				l_rowIndex = ji((l_rowIndex + 1))
+				l_columnIndex = 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_dispose_0(l_g)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_newBufferedImage
+end
+

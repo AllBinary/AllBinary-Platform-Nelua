@@ -1,0 +1,137 @@
+-- jpackage org.allbinary.data.tables.staticpages
+-- jclass StaticPagesEntity extends AbSqlBean implements StaticPagesEntityInterface
+-- jfield StaticPagesEntity logUtil basicItemData TABLENAME
+global StaticPagesEntity__sinit: int64 = 0
+function StaticPagesEntity__clinit(): int64
+	if (StaticPagesEntity__sinit ~= 0) then
+		return 0
+	end
+	StaticPagesEntity__sinit = 1
+	AbSqlBean__clinit()
+	return 0
+end
+function StaticPagesEntity__initFields(this: int64): int64
+	StaticPagesEntity__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StaticPagesEntity__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StaticPagesEntity__uset_TABLENAME(this, jr_str("staticpages"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StaticPagesEntity__init_0(this: int64): int64
+	AbSqlBean__init_1(this, StaticPagesDbInitInfo__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StaticPagesEntity__initFields(this)
+	jm_setTableName_1__hS(this, StaticPagesEntity__uget_TABLENAME(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StaticPagesEntity__new_0(): int64
+	StaticPagesEntity__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StaticPagesEntity local jv_t1: int64 = jsize_StaticPagesEntity in jnew(jv_t0, jv_t1) end)
+	StaticPagesEntity__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StaticPagesEntity__m_insert_1__pO(this: int64, p_values: int64): int64
+	local l_values: int64 = p_values
+	while true do
+		AbSqlBean__m_insert_1__hO(this, l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = StaticPagesEntity__uget_logUtil(this) local jv_t3: int64 = jgetf_SUCCESS(StaticPagesEntity__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = StaticPagesEntity__uget_INSERT(this) jm_putF_3__hSOU(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = StaticPagesEntity__uget_logUtil(this) local jv_t9: int64 = jgetf_FAILURE(StaticPagesEntity__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = StaticPagesEntity__uget_INSERT(this) local jv_t12: int64 = l_e jm_put_4__hSOUU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StaticPagesEntity__m_getFile_2__pSS(this: int64, p_store: int64, p_keywords: int64): int64
+	local l_store: int64 = p_store
+	local l_keywords: int64 = p_keywords
+	local l_whereHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_whereHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()), l_store)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_whereHashMap, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)), l_keywords)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_file: int64 = AbSqlBean__m_getField_2__hOS(this, l_whereHashMap, SearchData__sget_PAGE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_file
+end
+function StaticPagesEntity__m_delete_1__pS(this: int64, p_keywords: int64): int64
+	local l_keywords: int64 = p_keywords
+	AbSqlBean__m_deleteWhere_2__hSS(this, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)), l_keywords)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StaticPagesEntity__m_dropTable_0(this: int64): int64
+	local l_returnStr: int64 = AbSqlBean__m_dropTable_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_returnStr
+end
+function StaticPagesEntity__m_update_1__pO(this: int64, p_updatedValues: int64): int64
+	local l_updatedValues: int64 = p_updatedValues
+	do local jv_t0: int64 = this local jv_t1: int64 = jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)) local jv_t2: int64 = jm_get_1__hS(l_updatedValues, jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this))) local jv_t3: int64 = l_updatedValues AbSqlBean__m_updateWhere_3__hSOO(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StaticPagesEntity__m_createTableStatement_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = (do local jv_t22: int64 = (do local jv_t20: int64 = (do local jv_t18: int64 = (do local jv_t16: int64 = (do local jv_t14: int64 = (do local jv_t12: int64 = (do local jv_t10: int64 = (do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = jm_append_1__hS(l_stringBuffer, jgetf_CREATE_TABLE(StaticPagesEntity__uget_sqlStrings(this))) local jv_t1: int64 = StaticPagesEntity__uget_TABLENAME(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_START(StaticPagesEntity__uget_sqlStrings(this)) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_SIXTY_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)) in jm_append_1__hS(jv_t8, jv_t9) end) local jv_t11: int64 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t10, jv_t11) end) local jv_t13: int64 = SearchData__sget_PAGE() in jm_append_1__hS(jv_t12, jv_t13) end) local jv_t15: int64 = jgetf_MAX_CHAR_COLUMN_NOT_NULL(StaticPagesEntity__uget_sqlTypeStrings(this)) in jm_append_1__hS(jv_t14, jv_t15) end) local jv_t17: int64 = jgetf_PRIMARY_KEY(StaticPagesEntity__uget_sqlStrings(this)) in jm_append_1__hS(jv_t16, jv_t17) end) local jv_t19: int64 = jgetf_NAME(StoreFrontData__s_getInstance_0()) in jm_append_1__hS(jv_t18, jv_t19) end) local jv_t21: int64 = jgetf_COMMA_SEP(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t20, jv_t21) end) local jv_t23: int64 = jgetf_KEYWORDS(StaticPagesEntity__uget_basicItemData(this)) in jm_append_1__hS(jv_t22, jv_t23) end) local jv_t25: int64 = jgetf_END(StaticPagesEntity__uget_sqlStrings(this)) jm_append_1__hS(jv_t24, jv_t25) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function StaticPagesEntity__m_createTable_0(this: int64): int64
+	return AbSqlBean__m_createTable_1__hO(this, jm_createTableStatement_0(this))
+end
+

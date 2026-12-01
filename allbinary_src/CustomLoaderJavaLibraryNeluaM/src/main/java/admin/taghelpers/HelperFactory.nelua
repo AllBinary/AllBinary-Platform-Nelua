@@ -1,0 +1,345 @@
+-- jpackage admin.taghelpers
+-- jclass HelperFactory extends Object
+-- jfield HelperFactory logUtil
+global HelperFactory__sinit: int64 = 0
+function HelperFactory__clinit(): int64
+	if (HelperFactory__sinit ~= 0) then
+		return 0
+	end
+	HelperFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function HelperFactory__initFields(this: int64): int64
+	HelperFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HelperFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HelperFactory__initFields(this)
+	return 0
+end
+function HelperFactory__new_0(): int64
+	HelperFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HelperFactory local jv_t1: int64 = jsize_HelperFactory in jnew(jv_t0, jv_t1) end)
+	HelperFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HelperFactory__s_getInstance_5__pOSSOO(p_abeClientInformation: int64, p_factoryName: int64, p_className: int64, p_hashMap: int64, p_httpServletRequest: int64): int64
+	HelperFactory__clinit()
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_factoryName: int64 = p_factoryName
+	local l_className: int64 = p_className
+	local l_hashMap: int64 = p_hashMap
+	local l_httpServletRequest: int64 = p_httpServletRequest
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_params: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_classes: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_abeFactory: int64 = AbeFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 0, jr_classNameOf(l_hashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 1, jm_getClass_2__hOS(l_abeFactory, l_abeClientInformation, jr_str("javax.servlet.http.HttpServletRequest")))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 0, l_hashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 1, l_httpServletRequest)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_anyType: int64 = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_anyType
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = (do local jv_t0: int64 = jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" HttpServletRequest=")) local jv_t1: int64 = jr_strOf(l_httpServletRequest) in jr_concat(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		local l_error_d1: int64 = jr_str("Failed To Get Instance")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			jm_put_4__hSSSU(l_logUtil, l_error_d1, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e_d1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HelperFactory__s_getInstance_5__pOSSOO(p_abeClientInformation: int64, p_factoryName: int64, p_className: int64, p_hashMap: int64, p_pageContext: int64): int64
+	HelperFactory__clinit()
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_factoryName: int64 = p_factoryName
+	local l_className: int64 = p_className
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_params: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_classes: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_abeFactory: int64 = AbeFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 0, jr_classNameOf(l_hashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 1, jm_getClass_2__hOS(l_abeFactory, l_abeClientInformation, jr_str("javax.servlet.jsp.PageContext")))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 0, l_hashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 1, l_pageContext)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_anyType: int64 = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_anyType
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_error: int64 = (do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" PageContext=")) local jv_t3: int64 = jr_strOf(l_pageContext) in jr_concat(jv_t2, jv_t3) end)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t6: int64 = l_logUtil local jv_t7: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t8: int64 = jr_concat(l_factoryName, jr_str("->HelperFactory")) local jv_t9: int64 = jr_str("getInstance(String, String, HashMap, PageContext)") local jv_t10: int64 = l_e_d1 jm_put_4__hSSSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HelperFactory__s_getInstance_6__pOSSOOO(p_abeClientInformation: int64, p_factoryName: int64, p_className: int64, p_hashMap: int64, p_specialhashMap: int64, p_pageContext: int64): int64
+	HelperFactory__clinit()
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_factoryName: int64 = p_factoryName
+	local l_className: int64 = p_className
+	local l_hashMap: int64 = p_hashMap
+	local l_specialhashMap: int64 = p_specialhashMap
+	local l_pageContext: int64 = p_pageContext
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_params: int64 = jr_newArray(3)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_classes: int64 = jr_newArray(3)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_abeFactory: int64 = AbeFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 0, jr_classNameOf(l_hashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 1, jr_classNameOf(l_specialhashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 2, jm_getClass_2__hOS(l_abeFactory, l_abeClientInformation, jr_str("javax.servlet.jsp.PageContext")))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 0, l_hashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 1, l_specialhashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 2, l_pageContext)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_anyType: int64 = jm_getInstance_4__hOSAA(l_abeFactory, l_abeClientInformation, l_className, l_classes, l_params)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_anyType
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_error: int64 = (do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Failed To Get Instance Args: HashMap="), jm_toString_0(l_hashMap)), jr_str(" PageContext=")) local jv_t3: int64 = jr_strOf(l_pageContext) in jr_concat(jv_t2, jv_t3) end)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_put_4__hSSSU(l_logUtil, l_error, jr_concat(l_factoryName, jr_str("->HelperFactory")), jr_str("getInstance(String, String, HashMap, PageContext)"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t6: int64 = l_logUtil local jv_t7: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t8: int64 = jr_concat(l_factoryName, jr_str("->HelperFactory")) local jv_t9: int64 = jr_str("getInstance(String, String, HashMap, PageContext)") local jv_t10: int64 = l_e_d1 jm_put_4__hSSSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HelperFactory__s_getInstance_3__pOSS(p_abeClientInformation: int64, p_factoryName: int64, p_className: int64): int64
+	HelperFactory__clinit()
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_factoryName: int64 = p_factoryName
+	local l_className: int64 = p_className
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_anyType: int64 = jm_getInstance_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_className)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_anyType
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = l_logUtil local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = jr_concat(l_factoryName, jr_str("->HelperFactory")) local jv_t5: int64 = jr_str("getInstance(String, String, HashMap, PageContext)") local jv_t6: int64 = l_e jm_put_4__hSSSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t9: int64 = l_logUtil local jv_t10: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_t11: int64 = jr_concat(l_factoryName, jr_str("->HelperFactory")) local jv_t12: int64 = jr_str("getInstance(String, String, HashMap, PageContext)") local jv_t13: int64 = l_e_d1 jm_put_4__hSSSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

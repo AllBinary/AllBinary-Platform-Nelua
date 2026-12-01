@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.game.input.mapping.event
+-- jclass InputMappingEvent extends AllBinaryEventObject
+-- jfield InputMappingEvent inputToGameKeyMapping
+global InputMappingEvent__sinit: int64 = 0
+function InputMappingEvent__clinit(): int64
+	if (InputMappingEvent__sinit ~= 0) then
+		return 0
+	end
+	InputMappingEvent__sinit = 1
+	AllBinaryEventObject__clinit()
+	return 0
+end
+function InputMappingEvent__initFields(this: int64): int64
+	InputMappingEvent__uset_inputToGameKeyMapping(this, InputToGameKeyMapping__s_getNullInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputMappingEvent__init_1(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	AllBinaryEventObject__init_1(this, l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputMappingEvent__initFields(this)
+	return 0
+end
+function InputMappingEvent__new_1(p_anyType: int64): int64
+	InputMappingEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputMappingEvent local jv_t1: int64 = jsize_InputMappingEvent in jnew(jv_t0, jv_t1) end)
+	InputMappingEvent__init_1(this, p_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputMappingEvent__m_setInputToGameKeyMapping_1__pO(this: int64, p_inputToGameKeyMapping: int64): int64
+	local l_inputToGameKeyMapping: int64 = p_inputToGameKeyMapping
+	InputMappingEvent__uset_inputToGameKeyMapping(this, l_inputToGameKeyMapping)
+	return 0
+end
+function InputMappingEvent__m_getInputToGameKeyMapping_0(this: int64): int64
+	return InputMappingEvent__uget_inputToGameKeyMapping(this)
+end
+

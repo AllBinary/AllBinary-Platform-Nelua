@@ -1,0 +1,265 @@
+-- jpackage org.allbinary.logic.communication.http.request
+-- jclass NameSpaceRequestParam extends Object
+-- jfield NameSpaceRequestParam logUtil nameSpaceVector nameSpacePropertiesHashMap value
+global NameSpaceRequestParam__sinit: int64 = 0
+function NameSpaceRequestParam__clinit(): int64
+	if (NameSpaceRequestParam__sinit ~= 0) then
+		return 0
+	end
+	NameSpaceRequestParam__sinit = 1
+	Object__clinit()
+	return 0
+end
+function NameSpaceRequestParam__initFields(this: int64): int64
+	NameSpaceRequestParam__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NameSpaceRequestParam__init_2(this: int64, p_nameSpace: int64, p_value: int64): int64
+	local l_nameSpace: int64 = p_nameSpace
+	local l_value: int64 = p_value
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NameSpaceRequestParam__initFields(this)
+	NameSpaceRequestParam__uset_nameSpaceVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	NameSpaceRequestParam__uset_nameSpacePropertiesHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	NameSpaceRequestParam__uset_value(this, l_value)
+	local l_beginIndex: int64 = jm_indexOf_1__hS(l_nameSpace, NameSpaceRequestParamData__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_beginIndex < 0) then
+		jthrow(Exception__new_1(jr_str("Not a NameSpaceRequest")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_packages: int64 = jm_substring_1__hI(l_nameSpace, ji((do local jl_t0: int64 = ji((l_beginIndex + jm_length_0(NameSpaceRequestParamData__sget_NAME()))) in (jl_t0 + jm_length_0(NameSpaceRequestParamData__sget_SEP())) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_sepTokenizer: int64 = Tokenizer__new_1(NameSpaceRequestParamData__sget_SEP())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nameSpaceWithPropertiesVector: int64 = jm_getTokensFromString_2__hSO(l_sepTokenizer, l_packages, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t1: int64 = LogConfigTypes__sget_LOGGING() local jv_t2: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t1, jv_t2) end)) then
+		do local jv_t3: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t4: int64 = jr_concat(jr_str("\x0aSep Tokens: "), jm_toString_0(l_nameSpaceWithPropertiesVector)) local jv_t5: int64 = this local jv_t6: int64 = jr_str("NameSpaceRequestParam()") jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_nameSpaceAndPropertiesTokenizer: int64 = Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIES())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_packageIndex: int64 = 0
+	local l_list: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	local l_size: int64 = jm_size_0(l_nameSpaceWithPropertiesVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while (l_index < l_size) do
+		local l_nameSpaceWithProperties: int64 = (do local jv_t7: int64 = l_nameSpaceWithPropertiesVector local jv_t8: int64 = jr_postinc(&l_index) in jm_get_1__hI(jv_t7, jv_t8) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_clear_0(l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nameSpaceAndPropertiesVector: int64 = jm_getTokensFromString_2__hSO(l_nameSpaceAndPropertiesTokenizer, l_nameSpaceWithProperties, l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+			do local jv_t11: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t12: int64 = jr_concat(jr_str("\x0aPackageName and PackageName Properties Tokens: "), jm_toString_0(l_nameSpaceAndPropertiesVector)) local jv_t13: int64 = this local jv_t14: int64 = jr_str("NameSpaceRequestParam()") jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jm_size_0(l_nameSpaceAndPropertiesVector) > 0) then
+			local l_packageName: int64 = jm_get_1__hI(l_nameSpaceAndPropertiesVector, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_packageName == 0) then
+				jthrow(Exception__new_1(jr_str("Package Name Is Null")))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_add_1__hS(NameSpaceRequestParam__uget_nameSpaceVector(this), l_packageName)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_size_0(l_nameSpaceAndPropertiesVector) > 1) then
+				local l_properties: int64 = jm_get_1__hI(l_nameSpaceAndPropertiesVector, 1)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_packagePropertiesHashMap: int64 = jm_generatePackagePropertiesHashMap_1__hS(this, l_properties)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t15: int64 = NameSpaceRequestParam__uget_nameSpacePropertiesHashMap(this) local jv_t16: int64 = jr_strOfLong(l_packageIndex) local jv_t17: int64 = l_packagePropertiesHashMap jm_put_2__hSO(jv_t15, jv_t16, jv_t17) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			l_packageIndex = ji((l_packageIndex + 1))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+		do local jv_t20: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t21: int64 = jr_concat(jr_str("NameSpace: "), jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector(this))) local jv_t22: int64 = this local jv_t23: int64 = jr_str("NameSpaceRequestParam()") jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function NameSpaceRequestParam__new_2(p_nameSpace: int64, p_value: int64): int64
+	NameSpaceRequestParam__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NameSpaceRequestParam local jv_t1: int64 = jsize_NameSpaceRequestParam in jnew(jv_t0, jv_t1) end)
+	NameSpaceRequestParam__init_2(this, p_nameSpace, p_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NameSpaceRequestParam__m_getPackages_0(this: int64): int64
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("NameSpace: "), jm_toString_0(NameSpaceRequestParam__uget_nameSpaceVector(this))) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getPackages()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return NameSpaceRequestParam__uget_nameSpaceVector(this)
+end
+function NameSpaceRequestParam__m_getPackageProperties_1__pI(this: int64, p_packageIndex: int64): int64
+	local l_packageIndex: int64 = p_packageIndex
+	local l_packagePropertiesHashMap: int64 = (do local jv_t0: int64 = NameSpaceRequestParam__uget_nameSpacePropertiesHashMap(this) local jv_t1: int64 = jr_strOfLong(l_packageIndex) in jm_get_1__hS(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_packagePropertiesHashMap == 0) then
+		l_packagePropertiesHashMap = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+		do local jv_t4: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Package Properties: "), jm_toString_0(l_packagePropertiesHashMap)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getPackagesProperties()") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_packagePropertiesHashMap
+end
+function NameSpaceRequestParam__m_getValue_0(this: int64): int64
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("\x0aValue: "), NameSpaceRequestParam__uget_value(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getValue()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return NameSpaceRequestParam__uget_value(this)
+end
+function NameSpaceRequestParam__m_generatePackagePropertiesHashMap_1__pS(this: int64, p_properties: int64): int64
+	local l_properties: int64 = p_properties
+	local l_propertiesTokenizer: int64 = Tokenizer__new_1(NameSpaceRequestParamData__sget_PROPERTIESSEPARATOR())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_packagePropertiesHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_propertyVector: int64 = jm_getTokensFromString_2__hSO(l_propertiesTokenizer, l_properties, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_propertyTokenizer: int64 = Tokenizer__new_1(jgetf_EQUALS(HtmlNameMathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	local l_size: int64 = jm_size_0(l_propertyVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while (l_index < l_size) do
+		local l_property: int64 = jm_get_1__hI(l_propertyVector, l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_clear_0(l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_propertyNameValueVector: int64 = jm_getTokensFromString_2__hSO(l_propertyTokenizer, l_property, l_list)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_index2: int64 = 0
+		while (l_index2 < jm_size_0(l_propertyNameValueVector)) do
+			local l_propertyName: int64 = (do local jv_t0: int64 = l_propertyNameValueVector local jv_t1: int64 = jr_postinc(&l_index2) in jm_get_1__hI(jv_t0, jv_t1) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_size_0(l_propertyNameValueVector) > 1) then
+				local l_propertyValue: int64 = (do local jv_t2: int64 = l_propertyNameValueVector local jv_t3: int64 = jr_postinc(&l_index2) in jm_get_1__hI(jv_t2, jv_t3) end)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+					do local jv_t6: int64 = NameSpaceRequestParam__uget_logUtil(this) local jv_t7: int64 = jr_concat(jr_concat(jr_concat(jr_str("\x0aProperty Name: "), l_propertyName), jr_str("\x0aProperty Value: ")), l_propertyValue) local jv_t8: int64 = this local jv_t9: int64 = jr_str("generatePackagePropertiesHashMap()") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				jm_put_2__hSS(l_packagePropertiesHashMap, l_propertyName, l_propertyValue)
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jm_put_2__hSS(l_packagePropertiesHashMap, l_propertyName, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_packagePropertiesHashMap
+end
+

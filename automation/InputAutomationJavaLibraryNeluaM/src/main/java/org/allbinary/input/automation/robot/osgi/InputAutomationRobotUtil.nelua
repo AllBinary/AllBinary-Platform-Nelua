@@ -1,0 +1,45 @@
+-- jpackage org.allbinary.input.automation.robot.osgi
+-- jclass InputAutomationRobotUtil extends Object
+global InputAutomationRobotUtil__sinit: int64 = 0
+function InputAutomationRobotUtil__clinit(): int64
+	if (InputAutomationRobotUtil__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationRobotUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputAutomationRobotUtil__initFields(this: int64): int64
+	return 0
+end
+function InputAutomationRobotUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationRobotUtil__initFields(this)
+	return 0
+end
+function InputAutomationRobotUtil__new_0(): int64
+	InputAutomationRobotUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationRobotUtil local jv_t1: int64 = jsize_InputAutomationRobotUtil in jnew(jv_t0, jv_t1) end)
+	InputAutomationRobotUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationRobotUtil__s_getChangeEvent_1__pO(p_inputRobotInterface: int64): int64
+	InputAutomationRobotUtil__clinit()
+	local l_inputRobotInterface: int64 = p_inputRobotInterface
+	local l_inputAutomationRobotInterfaceWrapper: int64 = InputAutomationRobotInterfaceWrapper__new_1(l_inputRobotInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inputAutomationRobotChangeEvent: int64 = InputAutomationRobotChangeEvent__new_1(l_inputAutomationRobotInterfaceWrapper)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_inputAutomationRobotChangeEvent
+end
+

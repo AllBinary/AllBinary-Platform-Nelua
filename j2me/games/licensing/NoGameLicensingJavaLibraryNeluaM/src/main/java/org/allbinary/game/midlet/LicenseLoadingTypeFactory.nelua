@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.game.midlet
+-- jclass LicenseLoadingTypeFactory extends Object
+-- jfield LicenseLoadingTypeFactory INITIAL_LOADING GAME_START LOGIN OTHER
+global LicenseLoadingTypeFactory__sinit: int64 = 0
+global LicenseLoadingTypeFactory__sv_instance: int64 = 0
+function LicenseLoadingTypeFactory__sget_instance(): int64
+	LicenseLoadingTypeFactory__clinit()
+	return LicenseLoadingTypeFactory__sv_instance
+end
+function LicenseLoadingTypeFactory__sset_instance(v: int64): int64
+	LicenseLoadingTypeFactory__clinit()
+	LicenseLoadingTypeFactory__sv_instance = v
+	return v
+end
+function LicenseLoadingTypeFactory__clinit(): int64
+	if (LicenseLoadingTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	LicenseLoadingTypeFactory__sinit = 1
+	Object__clinit()
+	LicenseLoadingTypeFactory__sv_instance = LicenseLoadingTypeFactory__new_0()
+	return 0
+end
+function LicenseLoadingTypeFactory__initFields(this: int64): int64
+	LicenseLoadingTypeFactory__uset_INITIAL_LOADING(this, LicenseLoadingType__new_1(jr_str("Initial Loading")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseLoadingTypeFactory__uset_GAME_START(this, LicenseLoadingType__new_1(jr_str("Game Start")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseLoadingTypeFactory__uset_LOGIN(this, LicenseLoadingType__new_1(jr_str("Login")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LicenseLoadingTypeFactory__uset_OTHER(this, LicenseLoadingType__new_1(jr_str("Other/Usually The First Non Demo Level")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LicenseLoadingTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LicenseLoadingTypeFactory__initFields(this)
+end
+function LicenseLoadingTypeFactory__new_0(): int64
+	LicenseLoadingTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LicenseLoadingTypeFactory local jv_t1: int64 = jsize_LicenseLoadingTypeFactory in jnew(jv_t0, jv_t1) end)
+	LicenseLoadingTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LicenseLoadingTypeFactory__s_getIntance_0(): int64
+	LicenseLoadingTypeFactory__clinit()
+	return LicenseLoadingTypeFactory__sget_instance()
+end
+

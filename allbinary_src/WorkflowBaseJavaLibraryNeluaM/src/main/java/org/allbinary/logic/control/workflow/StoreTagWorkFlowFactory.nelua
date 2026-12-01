@@ -1,0 +1,205 @@
+-- jpackage org.allbinary.logic.control.workflow
+-- jclass StoreTagWorkFlowFactory extends Object
+-- jfield StoreTagWorkFlowFactory logUtil
+global StoreTagWorkFlowFactory__sinit: int64 = 0
+global StoreTagWorkFlowFactory__sv_instance: int64 = 0
+function StoreTagWorkFlowFactory__sget_instance(): int64
+	StoreTagWorkFlowFactory__clinit()
+	return StoreTagWorkFlowFactory__sv_instance
+end
+function StoreTagWorkFlowFactory__sset_instance(v: int64): int64
+	StoreTagWorkFlowFactory__clinit()
+	StoreTagWorkFlowFactory__sv_instance = v
+	return v
+end
+function StoreTagWorkFlowFactory__clinit(): int64
+	if (StoreTagWorkFlowFactory__sinit ~= 0) then
+		return 0
+	end
+	StoreTagWorkFlowFactory__sinit = 1
+	Object__clinit()
+	StoreTagWorkFlowFactory__sv_instance = StoreTagWorkFlowFactory__new_0()
+	return 0
+end
+function StoreTagWorkFlowFactory__initFields(this: int64): int64
+	StoreTagWorkFlowFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreTagWorkFlowFactory__s_getInstance_0(): int64
+	StoreTagWorkFlowFactory__clinit()
+	return StoreTagWorkFlowFactory__sget_instance()
+end
+function StoreTagWorkFlowFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreTagWorkFlowFactory__initFields(this)
+	return 0
+end
+function StoreTagWorkFlowFactory__new_0(): int64
+	StoreTagWorkFlowFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreTagWorkFlowFactory local jv_t1: int64 = jsize_StoreTagWorkFlowFactory in jnew(jv_t0, jv_t1) end)
+	StoreTagWorkFlowFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreTagWorkFlowFactory__m_getInstance_3__pOOO(this: int64, p_abeClientInformation: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	while true do
+		local l_workFlowClassName: int64 = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Creating WorkFlow: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_workFlowClassName)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("->"))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = StoreTagWorkFlowFactory__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_params: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_classes: int64 = jr_newArray(2)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 0, jr_classNameOf(l_propertiesHashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_classes, 1, jm_getClass_2__hOS(AbeFactory__s_getInstance_0(), l_abeClientInformation, jr_str("javax.servlet.jsp.PageContext")))
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 0, l_propertiesHashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_aset(l_params, 1, l_pageContext)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_getInstance_4__hOSAA(AbeFactory__s_getInstance_0(), l_abeClientInformation, l_workFlowClassName, l_classes, l_params)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			local l_workFlowClassName_d1: int64 = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_stringBuffer_d1: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("Error Creating WorkFlow: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, l_workFlowClassName_d1)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_str("->"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d1, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t8: int64 = StoreTagWorkFlowFactory__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t10: int64 = this local jv_t11: int64 = jgetf_GET_INSTANCE(l_commonStrings_d1) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t13: int64 = LogConfigTypes__sget_LOGGING() local jv_t14: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t13, jv_t14) end)) then
+			local l_workFlowClassName_d2: int64 = jm_get_1__hS(l_propertiesHashMap, DynamicObjectData__sget_NAME())
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_stringBuffer_d2: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_str("Error Creating WorkFlow: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, l_workFlowClassName_d2)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_str("->"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_classNameOf(StoreTagWorkFlowFactory__sget_instance()))
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_commonStrings_d2: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t15: int64 = StoreTagWorkFlowFactory__uget_logUtil(this) local jv_t16: int64 = jm_toString_0(l_stringBuffer_d2) local jv_t17: int64 = this local jv_t18: int64 = jgetf_GET_INSTANCE(l_commonStrings_d2) local jv_t19: int64 = l_e_d1 jm_put_4__hSOSU(jv_t15, jv_t16, jv_t17, jv_t18, jv_t19) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

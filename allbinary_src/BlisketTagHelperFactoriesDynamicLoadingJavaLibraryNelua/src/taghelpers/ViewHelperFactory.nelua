@@ -1,0 +1,59 @@
+-- jpackage taghelpers
+-- jclass ViewHelperFactory extends Object implements TagHelperFactoryInterface
+global ViewHelperFactory__sinit: int64 = 0
+global ViewHelperFactory__sv_CLASSNAME: int64 = 0
+function ViewHelperFactory__sget_CLASSNAME(): int64
+	ViewHelperFactory__clinit()
+	return ViewHelperFactory__sv_CLASSNAME
+end
+function ViewHelperFactory__sset_CLASSNAME(v: int64): int64
+	ViewHelperFactory__clinit()
+	ViewHelperFactory__sv_CLASSNAME = v
+	return v
+end
+global ViewHelperFactory__sv_FACTORYNAME: int64 = 0
+function ViewHelperFactory__sget_FACTORYNAME(): int64
+	ViewHelperFactory__clinit()
+	return ViewHelperFactory__sv_FACTORYNAME
+end
+function ViewHelperFactory__sset_FACTORYNAME(v: int64): int64
+	ViewHelperFactory__clinit()
+	ViewHelperFactory__sv_FACTORYNAME = v
+	return v
+end
+function ViewHelperFactory__clinit(): int64
+	if (ViewHelperFactory__sinit ~= 0) then
+		return 0
+	end
+	ViewHelperFactory__sinit = 1
+	Object__clinit()
+	ViewHelperFactory__sv_CLASSNAME = jr_str("taghelpers.ViewHelper")
+	ViewHelperFactory__sv_FACTORYNAME = jr_str("taghelpers.ViewHelperFactory")
+	return 0
+end
+function ViewHelperFactory__initFields(this: int64): int64
+	return 0
+end
+function ViewHelperFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ViewHelperFactory__initFields(this)
+	return 0
+end
+function ViewHelperFactory__new_0(): int64
+	ViewHelperFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ViewHelperFactory local jv_t1: int64 = jsize_ViewHelperFactory in jnew(jv_t0, jv_t1) end)
+	ViewHelperFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ViewHelperFactory__m_getInstance_2__pOO(this: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	return (do local jv_t0: int64 = ViewHelperFactory__uget_FACTORYNAME(this) local jv_t1: int64 = ViewHelperFactory__uget_CLASSNAME(this) local jv_t2: int64 = l_propertiesHashMap local jv_t3: int64 = l_pageContext in HelperFactory__s_getInstance_4__hSSOO(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+

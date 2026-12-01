@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.globals
+-- jclass MESSAGES extends Object
+global MESSAGES__sinit: int64 = 0
+global MESSAGES__sv_CONTACTADMIN: int64 = 0
+function MESSAGES__sget_CONTACTADMIN(): int64
+	MESSAGES__clinit()
+	return MESSAGES__sv_CONTACTADMIN
+end
+function MESSAGES__sset_CONTACTADMIN(v: int64): int64
+	MESSAGES__clinit()
+	MESSAGES__sv_CONTACTADMIN = v
+	return v
+end
+function MESSAGES__clinit(): int64
+	if (MESSAGES__sinit ~= 0) then
+		return 0
+	end
+	MESSAGES__sinit = 1
+	Object__clinit()
+	MESSAGES__sv_CONTACTADMIN = jr_str("Please contact the administrator.")
+	return 0
+end
+function MESSAGES__initFields(this: int64): int64
+	return 0
+end
+function MESSAGES__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MESSAGES__initFields(this)
+	return 0
+end
+function MESSAGES__new_0(): int64
+	MESSAGES__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MESSAGES local jv_t1: int64 = jsize_MESSAGES in jnew(jv_t0, jv_t1) end)
+	MESSAGES__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

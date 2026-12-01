@@ -1,0 +1,94 @@
+-- jpackage org.allbinary.animation.vector
+-- jclass RectangleAdjustedAnimation extends Animation implements ColorCompositeInterface
+-- jfield RectangleAdjustedAnimation width height offsetX offsetY
+global RectangleAdjustedAnimation__sinit: int64 = 0
+function RectangleAdjustedAnimation__clinit(): int64
+	if (RectangleAdjustedAnimation__sinit ~= 0) then
+		return 0
+	end
+	RectangleAdjustedAnimation__sinit = 1
+	Animation__clinit()
+	return 0
+end
+function RectangleAdjustedAnimation__initFields(this: int64): int64
+	return 0
+end
+function RectangleAdjustedAnimation__init_5(this: int64, p_width: int64, p_height: int64, p_offsetX: int64, p_offsetY: int64, p_basicColor: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_offsetX: int64 = p_offsetX
+	local l_offsetY: int64 = p_offsetY
+	local l_basicColor: int64 = p_basicColor
+	Animation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RectangleAdjustedAnimation__initFields(this)
+	RectangleAdjustedAnimation__uset_width(this, l_width)
+	RectangleAdjustedAnimation__uset_height(this, l_height)
+	RectangleAdjustedAnimation__uset_offsetX(this, l_offsetX)
+	RectangleAdjustedAnimation__uset_offsetY(this, l_offsetY)
+	jm_setBasicColorP_1__hO(this, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RectangleAdjustedAnimation__new_5(p_width: int64, p_height: int64, p_offsetX: int64, p_offsetY: int64, p_basicColor: int64): int64
+	RectangleAdjustedAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RectangleAdjustedAnimation local jv_t1: int64 = jsize_RectangleAdjustedAnimation in jnew(jv_t0, jv_t1) end)
+	RectangleAdjustedAnimation__init_5(this, p_width, p_height, p_offsetX, p_offsetY, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RectangleAdjustedAnimation__m_nextFrame_0(this: int64): int64
+	return 0
+end
+function RectangleAdjustedAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do local jv_t0: int64 = RectangleAdjustedAnimation__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = jm_getBasicColorP_0(this) local jv_t3: int64 = jm_getColor_0(this) jm_setBasicColorP3_3__hOOI(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_graphics local jv_t5: int64 = ji((l_x + RectangleAdjustedAnimation__uget_offsetX(this))) local jv_t6: int64 = ji((l_y + RectangleAdjustedAnimation__uget_offsetY(this))) local jv_t7: int64 = RectangleAdjustedAnimation__uget_width(this) local jv_t8: int64 = RectangleAdjustedAnimation__uget_height(this) jm_drawRect_4__hIIII(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RectangleAdjustedAnimation__m_setWidth_1__pI(this: int64, p_width: int64): int64
+	local l_width: int64 = p_width
+	RectangleAdjustedAnimation__uset_width(this, l_width)
+	return 0
+end
+function RectangleAdjustedAnimation__m_setHeight_1__pI(this: int64, p_height: int64): int64
+	local l_height: int64 = p_height
+	RectangleAdjustedAnimation__uset_height(this, l_height)
+	return 0
+end
+function RectangleAdjustedAnimation__m_setOffsetX_1__pI(this: int64, p_offsetX: int64): int64
+	local l_offsetX: int64 = p_offsetX
+	RectangleAdjustedAnimation__uset_offsetX(this, l_offsetX)
+	return 0
+end
+function RectangleAdjustedAnimation__m_setOffsetY_1__pI(this: int64, p_offsetY: int64): int64
+	local l_offsetY: int64 = p_offsetY
+	RectangleAdjustedAnimation__uset_offsetY(this, l_offsetY)
+	return 0
+end
+function RectangleAdjustedAnimation__m_getBasicColorP_0(this: int64): int64
+	return Animation__m_getBasicColorP_0(this)
+end
+function RectangleAdjustedAnimation__m_setBasicColorP_1__pO(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	Animation__m_setBasicColorP_1__hO(this, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

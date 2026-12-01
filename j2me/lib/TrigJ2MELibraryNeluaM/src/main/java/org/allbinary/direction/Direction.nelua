@@ -1,0 +1,104 @@
+-- jpackage org.allbinary.direction
+-- jclass Direction extends Object
+-- jfield Direction name otherName value frameFactor
+global Direction__sinit: int64 = 0
+global Direction__sv_directionArray: int64 = 0
+function Direction__sget_directionArray(): int64
+	Direction__clinit()
+	return Direction__sv_directionArray
+end
+function Direction__sset_directionArray(v: int64): int64
+	Direction__clinit()
+	Direction__sv_directionArray = v
+	return v
+end
+function Direction__clinit(): int64
+	if (Direction__sinit ~= 0) then
+		return 0
+	end
+	Direction__sinit = 1
+	Object__clinit()
+	Direction__sv_directionArray = jr_newArray(13)
+	return 0
+end
+function Direction__initFields(this: int64): int64
+	return 0
+end
+function Direction__init_4(this: int64, p_name: int64, p_otherName: int64, p_value: int64, p_frameFactor: int64): int64
+	local l_name: int64 = p_name
+	local l_otherName: int64 = p_otherName
+	local l_value: int64 = p_value
+	local l_frameFactor: int64 = p_frameFactor
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Direction__initFields(this)
+	Direction__uset_name(this, l_name)
+	Direction__uset_otherName(this, l_otherName)
+	Direction__uset_value(this, l_value)
+	Direction__uset_frameFactor(this, l_frameFactor)
+	jr_aset(Direction__sget_directionArray(), l_value, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Direction__new_4(p_name: int64, p_otherName: int64, p_value: int64, p_frameFactor: int64): int64
+	Direction__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Direction local jv_t1: int64 = jsize_Direction in jnew(jv_t0, jv_t1) end)
+	Direction__init_4(this, p_name, p_otherName, p_value, p_frameFactor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Direction__s_getInstance_1__pI(p_direction: int64): int64
+	Direction__clinit()
+	local l_direction: int64 = p_direction
+	return jr_aget(Direction__sget_directionArray(), l_direction)
+end
+function Direction__m_getValue_0(this: int64): int64
+	return Direction__uget_value(this)
+end
+function Direction__m_getFrameFactor_0(this: int64): int64
+	return Direction__uget_frameFactor(this)
+end
+function Direction__m_getOtherName_0(this: int64): int64
+	return Direction__uget_otherName(this)
+end
+function Direction__m_getName_0(this: int64): int64
+	return Direction__uget_name(this)
+end
+function Direction__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Direction: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Or: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getOtherName_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Value: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, Direction__uget_value(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

@@ -1,0 +1,98 @@
+-- jpackage org.allbinary.game.collision
+-- jclass OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer extends LayerProcessor
+global OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__sinit: int64 = 0
+function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__clinit(): int64
+	if (OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__sinit ~= 0) then
+		return 0
+	end
+	OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__sinit = 1
+	LayerProcessor__clinit()
+	return 0
+end
+function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__initFields(this: int64): int64
+	return 0
+end
+function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__init_0(this: int64): int64
+	LayerProcessor__init_1(this, OptimizedAllBinaryCollisionLayerManager__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__initFields(this)
+	return 0
+end
+function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__new_0(): int64
+	OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer local jv_t1: int64 = jsize_OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer in jnew(jv_t0, jv_t1) end)
+	OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__m_processAt_3__pOOI(this: int64, p_allBinaryLayerManager: int64, p_layerInterface: int64, p_startIndex: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_layerInterface: int64 = p_layerInterface
+	local l_startIndex: int64 = p_startIndex
+	local l_collidableInterfaceCompositeInterface: int64 = l_layerInterface
+	local l_collidableBase: int64 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isCollidable_1__hO(l_collidableBase, l_collidableInterfaceCompositeInterface)) then
+		local l_layerManager: int64 = jm_getLayerManager_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_size: int64 = jm_getSize_0(l_layerManager)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_collidableInterfaceCompositeInterface2: int64 = 0
+		local l_collidableBase2: int64 = 0
+		do
+			local l_index: int64 = ji((l_startIndex + 1))
+			local jfirst_N70569: boolean = true
+			while true do
+				if (not jfirst_N70569) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N70569 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_collidableInterfaceCompositeInterface2 = jm_getLayerAt_1__hI(l_layerManager, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				l_collidableBase2 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface2)
+				if (jexc ~= 0) then
+					break
+				end
+				if (jt(jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface)) and jt(jm_isCollision_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2))) then
+					jm_collide_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_collide_2__hOO(l_collidableBase2, l_collidableInterfaceCompositeInterface2, l_collidableInterfaceCompositeInterface)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer__m_isProcessorLayer_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	if jt(jm_implmentsCollidableInterface_0(l_layerInterface)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+

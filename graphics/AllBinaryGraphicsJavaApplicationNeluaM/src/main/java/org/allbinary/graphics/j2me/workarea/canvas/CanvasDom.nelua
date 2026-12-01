@@ -1,0 +1,627 @@
+-- jpackage org.allbinary.graphics.j2me.workarea.canvas
+-- jclass CanvasDom extends Object
+-- jfield CanvasDom graphicsStrings graphicItemHashMap angle dimension grid
+global CanvasDom__sinit: int64 = 0
+global CanvasDom__sv_FRAME: int64 = 0
+function CanvasDom__sget_FRAME(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_FRAME
+end
+function CanvasDom__sset_FRAME(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_FRAME = v
+	return v
+end
+global CanvasDom__sv_ROTATE: int64 = 0
+function CanvasDom__sget_ROTATE(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_ROTATE
+end
+function CanvasDom__sset_ROTATE(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_ROTATE = v
+	return v
+end
+global CanvasDom__sv_SIZE: int64 = 0
+function CanvasDom__sget_SIZE(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_SIZE
+end
+function CanvasDom__sset_SIZE(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_SIZE = v
+	return v
+end
+global CanvasDom__sv_X: int64 = 0
+function CanvasDom__sget_X(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_X
+end
+function CanvasDom__sset_X(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_X = v
+	return v
+end
+global CanvasDom__sv_Y: int64 = 0
+function CanvasDom__sget_Y(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_Y
+end
+function CanvasDom__sset_Y(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_Y = v
+	return v
+end
+global CanvasDom__sv_ZOOM: int64 = 0
+function CanvasDom__sget_ZOOM(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_ZOOM
+end
+function CanvasDom__sset_ZOOM(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_ZOOM = v
+	return v
+end
+global CanvasDom__sv_GRID: int64 = 0
+function CanvasDom__sget_GRID(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_GRID
+end
+function CanvasDom__sset_GRID(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_GRID = v
+	return v
+end
+global CanvasDom__sv_ENABLED: int64 = 0
+function CanvasDom__sget_ENABLED(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_ENABLED
+end
+function CanvasDom__sset_ENABLED(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_ENABLED = v
+	return v
+end
+global CanvasDom__sv_POSSIBLE: int64 = 0
+function CanvasDom__sget_POSSIBLE(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_POSSIBLE
+end
+function CanvasDom__sset_POSSIBLE(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_POSSIBLE = v
+	return v
+end
+global CanvasDom__sv_GRAPHICITEMS: int64 = 0
+function CanvasDom__sget_GRAPHICITEMS(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_GRAPHICITEMS
+end
+function CanvasDom__sset_GRAPHICITEMS(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_GRAPHICITEMS = v
+	return v
+end
+global CanvasDom__sv_REAL_SIZE: int64 = 0
+function CanvasDom__sget_REAL_SIZE(): int64
+	CanvasDom__clinit()
+	return CanvasDom__sv_REAL_SIZE
+end
+function CanvasDom__sset_REAL_SIZE(v: int64): int64
+	CanvasDom__clinit()
+	CanvasDom__sv_REAL_SIZE = v
+	return v
+end
+function CanvasDom__clinit(): int64
+	if (CanvasDom__sinit ~= 0) then
+		return 0
+	end
+	CanvasDom__sinit = 1
+	Object__clinit()
+	CanvasDom__sv_FRAME = jr_str("frame")
+	CanvasDom__sv_ROTATE = jr_str("rotate")
+	CanvasDom__sv_SIZE = jr_str("size")
+	CanvasDom__sv_X = jr_str("X")
+	CanvasDom__sv_Y = jr_str("Y")
+	CanvasDom__sv_ZOOM = jr_str("zoom")
+	CanvasDom__sv_GRID = jr_str("grid")
+	CanvasDom__sv_ENABLED = jr_str("enabled")
+	CanvasDom__sv_POSSIBLE = jr_str("possible")
+	CanvasDom__sv_GRAPHICITEMS = jr_str("graphicItems")
+	CanvasDom__sv_REAL_SIZE = jr_str("realSize")
+	return 0
+end
+function CanvasDom__initFields(this: int64): int64
+	CanvasDom__uset_graphicsStrings(this, GraphicsStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasDom__init_1(this: int64, p_canvasNode: int64): int64
+	local l_canvasNode: int64 = p_canvasNode
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__initFields(this)
+	CanvasDom__uset_grid(this, Grid__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = CanvasDom__uget_grid(this) local jv_t1: int64 = jm_createXY_2__hII(PointFactory__s_getInstance_0(), 0, 0) jsetf_grid(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__uset_dimension(this, IntegerDimension__new_2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_name: int64 = jm_getNodeName_0(l_canvasNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_compareTo_1__hS(l_name, CanvasDom__sget_FRAME()) == 0) then
+		CanvasDom__uset_graphicItemHashMap(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_angleNode: int64 = (do local jv_t2: int64 = DomHelper__s_getInstance_0() local jv_t3: int64 = CanvasDom__uget_ROTATE(this) local jv_t4: int64 = jm_getChildNodes_0(l_canvasNode) in jm_searchNodeList_2__hSU(jv_t2, jv_t3, jv_t4) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_angleTextNode: int64 = jm_getFirstChild_0(l_angleNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_angle: int64 = jm_doubleValue_0(Double__new_1(jm_getNodeValue_0(l_angleTextNode)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setAngle_1__hD(this, l_angle)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_sizeNode: int64 = (do local jv_t5: int64 = DomHelper__s_getInstance_0() local jv_t6: int64 = CanvasDom__uget_SIZE(this) local jv_t7: int64 = jm_getChildNodes_0(l_canvasNode) in jm_searchNodeList_2__hSU(jv_t5, jv_t6, jv_t7) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_xNode: int64 = (do local jv_t8: int64 = DomHelper__s_getInstance_0() local jv_t9: int64 = CanvasDom__uget_X(this) local jv_t10: int64 = jm_getChildNodes_0(l_sizeNode) in jm_searchNodeList_2__hSU(jv_t8, jv_t9, jv_t10) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_xTextNode: int64 = jm_getFirstChild_0(l_xNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_x: int64 = jm_intValue_0(Integer__new_1(jm_getNodeValue_0(l_xTextNode)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_yNode: int64 = (do local jv_t11: int64 = DomHelper__s_getInstance_0() local jv_t12: int64 = CanvasDom__uget_Y(this) local jv_t13: int64 = jm_getChildNodes_0(l_sizeNode) in jm_searchNodeList_2__hSU(jv_t11, jv_t12, jv_t13) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_yTextNode: int64 = jm_getFirstChild_0(l_yNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_y: int64 = jm_intValue_0(Integer__new_1(jm_getNodeValue_0(l_yTextNode)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setWorkArea_2__hII(this, l_x, l_y)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_zoomNode: int64 = (do local jv_t14: int64 = DomHelper__s_getInstance_0() local jv_t15: int64 = CanvasDom__uget_ZOOM(this) local jv_t16: int64 = jm_getChildNodes_0(l_canvasNode) in jm_searchNodeList_2__hSU(jv_t14, jv_t15, jv_t16) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_zoomTextNode: int64 = jm_getFirstChild_0(l_zoomNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t17: int64 = CanvasDom__uget_grid(this) local jv_t18: int64 = jm_intValue_0(Integer__new_1(jm_getNodeValue_0(l_zoomTextNode))) jm_setZoom_1__hI(jv_t17, jv_t18) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridNode: int64 = (do local jv_t19: int64 = DomHelper__s_getInstance_0() local jv_t20: int64 = CanvasDom__uget_GRID(this) local jv_t21: int64 = jm_getChildNodes_0(l_canvasNode) in jm_searchNodeList_2__hSU(jv_t19, jv_t20, jv_t21) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridSizeNode: int64 = (do local jv_t22: int64 = DomHelper__s_getInstance_0() local jv_t23: int64 = CanvasDom__uget_SIZE(this) local jv_t24: int64 = jm_getChildNodes_0(l_gridNode) in jm_searchNodeList_2__hSU(jv_t22, jv_t23, jv_t24) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridXNode: int64 = (do local jv_t25: int64 = DomHelper__s_getInstance_0() local jv_t26: int64 = CanvasDom__uget_X(this) local jv_t27: int64 = jm_getChildNodes_0(l_gridSizeNode) in jm_searchNodeList_2__hSU(jv_t25, jv_t26, jv_t27) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridXTextNode: int64 = jm_getFirstChild_0(l_gridXNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridX: int64 = jm_intValue_0(Integer__new_1(jm_getNodeValue_0(l_gridXTextNode)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridYNode: int64 = (do local jv_t28: int64 = DomHelper__s_getInstance_0() local jv_t29: int64 = CanvasDom__uget_Y(this) local jv_t30: int64 = jm_getChildNodes_0(l_gridSizeNode) in jm_searchNodeList_2__hSU(jv_t28, jv_t29, jv_t30) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridYTextNode: int64 = jm_getFirstChild_0(l_gridYNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gridY: int64 = jm_intValue_0(Integer__new_1(jm_getNodeValue_0(l_gridYTextNode)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setGrid_2__hII(this, l_gridX, l_gridY)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_enableNode: int64 = (do local jv_t31: int64 = DomHelper__s_getInstance_0() local jv_t32: int64 = CanvasDom__uget_ENABLED(this) local jv_t33: int64 = jm_getChildNodes_0(l_gridNode) in jm_searchNodeList_2__hSU(jv_t31, jv_t32, jv_t33) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_enableTextNode: int64 = jm_getFirstChild_0(l_enableNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t34: int64 = CanvasDom__uget_grid(this) local jv_t35: int64 = jm_booleanValue_0(Boolean__new_1(jm_getNodeValue_0(l_enableTextNode))) jm_showGrid_1__hZ(jv_t34, jv_t35) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_possibleNode: int64 = (do local jv_t36: int64 = DomHelper__s_getInstance_0() local jv_t37: int64 = CanvasDom__uget_POSSIBLE(this) local jv_t38: int64 = jm_getChildNodes_0(l_gridNode) in jm_searchNodeList_2__hSU(jv_t36, jv_t37, jv_t38) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_possibleTextNode: int64 = jm_getFirstChild_0(l_possibleNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t39: int64 = CanvasDom__uget_grid(this) local jv_t40: int64 = jm_booleanValue_0(Boolean__new_1(jm_getNodeValue_0(l_possibleTextNode))) jsetf_isGridPossible(jv_t39, jv_t40) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_graphicItemNodeList: int64 = (do local jv_t41: int64 = DomHelper__s_getInstance_0() local jv_t42: int64 = CanvasDom__uget_GRAPHICITEMS(this) local jv_t43: int64 = jm_getChildNodes_0(l_canvasNode) in jm_getChildrenWithoutTextNodes_2__hSU(jv_t41, jv_t42, jv_t43) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_graphicItemNodeList ~= 0) then
+			CanvasDom__uset_graphicItemHashMap(this, jm_getInstance_1__hO(GraphicItemFactory__s_getInstance_0(), l_graphicItemNodeList))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		jthrow(Exception__new_1(jr_concat(jr_str("Frame Element Not Found but Found: "), l_name)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CanvasDom__new_1(p_canvasNode: int64): int64
+	CanvasDom__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CanvasDom local jv_t1: int64 = jsize_CanvasDom in jnew(jv_t0, jv_t1) end)
+	CanvasDom__init_1(this, p_canvasNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CanvasDom__init_b_1(this: int64, p_canvasJPanel: int64): int64
+	local l_canvasJPanel: int64 = p_canvasJPanel
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__initFields(this)
+	CanvasDom__uset_angle(this, jm_getAngle_0(l_canvasJPanel))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__uset_graphicItemHashMap(this, jm_getGraphicItemHashMap_0(l_canvasJPanel))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__uset_dimension(this, jm_getCanvasDimension_0(l_canvasJPanel))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__uset_grid(this, Grid__new_1(jm_getGrid_0(l_canvasJPanel)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasDom__uset_angle(this, jm_getAngle_0(l_canvasJPanel))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasDom__new_b_1(p_canvasJPanel: int64): int64
+	CanvasDom__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CanvasDom local jv_t1: int64 = jsize_CanvasDom in jnew(jv_t0, jv_t1) end)
+	CanvasDom__init_b_1(this, p_canvasJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CanvasDom__m_getAngle_0(this: int64): int64
+	return CanvasDom__uget_angle(this)
+end
+function CanvasDom__m_getGraphicItemHashMap_0(this: int64): int64
+	return CanvasDom__uget_graphicItemHashMap(this)
+end
+function CanvasDom__m_setAngle_1__pD(this: int64, p_angle: int64): int64
+	local l_angle: int64 = p_angle
+	CanvasDom__uset_angle(this, l_angle)
+	return 0
+end
+function CanvasDom__m_setWorkArea_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_setDimension_1__hO(this, IntegerDimension__new_2(l_x, l_y))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasDom__m_setGrid_2__pII(this: int64, p_gridX: int64, p_gridY: int64): int64
+	local l_gridX: int64 = p_gridX
+	local l_gridY: int64 = p_gridY
+	do local jv_t0: int64 = CanvasDom__uget_grid(this) local jv_t1: int64 = jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_gridX, l_gridY) jsetf_grid(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasDom__m_getPointNode_2__pOS(this: int64, p_point: int64, p_pointName: int64): int64
+	local l_point: int64 = p_point
+	local l_pointName: int64 = p_pointName
+	local l_document: int64 = WorkAreaJPanel__s_getDocument_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pointNode: int64 = jm_createElement_1__hS(l_document, l_pointName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_xNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_X(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_xTextNode: int64 = jm_createTextNode_1__hS(l_document, jr_strOfLong(jm_getX_0(l_point)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_xNode, l_xTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_yNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_Y(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_yTextNode: int64 = jm_createTextNode_1__hS(l_document, jr_strOfLong(jm_getY_0(l_point)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_yNode, l_yTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_pointNode, l_xNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_pointNode, l_yNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_pointNode
+end
+function CanvasDom__m_toDom_0(this: int64): int64
+	local l_document: int64 = WorkAreaJPanel__s_getDocument_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_frameNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_FRAME(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_angleNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_ROTATE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_angleTextNode: int64 = jm_createTextNode_1__hS(l_document, jm_toString_0(Double__new_1(jm_getAngle_0(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_angleNode, l_angleTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_sizeNode: int64 = (do local jv_t3: int64 = this local jv_t4: int64 = (do local jv_t0: int64 = PointFactory__s_getInstance_0() local jv_t1: int64 = jm_getWidth_0(jm_getDimension_0(this)) local jv_t2: int64 = jm_getHeight_0(jm_getDimension_0(this)) in jm_createXY_2__hII(jv_t0, jv_t1, jv_t2) end) local jv_t5: int64 = CanvasDom__uget_SIZE(this) in jm_getPointNode_2__hUS(jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_zoomNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_ZOOM(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_zoomTextNode: int64 = jm_createTextNode_1__hS(l_document, jm_toString_0(Integer__new_1(jm_getZoom_0(jm_getGrid_0(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_zoomNode, l_zoomTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gridNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_GRID(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gridSizeNode: int64 = (do local jv_t6: int64 = this local jv_t7: int64 = jgetf_grid(jm_getGrid_0(this)) local jv_t8: int64 = CanvasDom__uget_SIZE(this) in jm_getPointNode_2__hUS(jv_t6, jv_t7, jv_t8) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_gridNode, l_gridSizeNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_enableNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_ENABLED(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_enableTextNode: int64 = jm_createTextNode_1__hS(l_document, jm_toString_0(Boolean__new_1(jm_isGridOn_0(jm_getGrid_0(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_enableNode, l_enableTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_gridNode, l_enableNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_possibleNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_POSSIBLE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_possibleTextNode: int64 = jm_createTextNode_1__hS(l_document, jm_toString_0(Boolean__new_1(jm_isGridPossible_0(jm_getGrid_0(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_possibleNode, l_possibleTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_gridNode, l_possibleNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_realSizeNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_REAL_SIZE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vectorCenterGenerator: int64 = VectorCenterGenerator__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_calculate_1__hO(l_vectorCenterGenerator, jm_getGraphicItemHashMap_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_widthNode: int64 = jm_createElement_1__hS(l_document, jgetf_WIDTH(CanvasDom__uget_graphicsStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_widthTextNode: int64 = jm_createTextNode_1__hS(l_document, jr_strOfLong(jm_getWidth_0(l_vectorCenterGenerator)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_widthNode, l_widthTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_realSizeNode, l_widthNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_heightNode: int64 = jm_createElement_1__hS(l_document, jgetf_HEIGHT(CanvasDom__uget_graphicsStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_heightTextNode: int64 = jm_createTextNode_1__hS(l_document, jr_strOfLong(jm_getHeight_0(l_vectorCenterGenerator)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_heightNode, l_heightTextNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_realSizeNode, l_heightNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_frameNode, l_angleNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_frameNode, l_sizeNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_frameNode, l_zoomNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_frameNode, l_gridNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_frameNode, l_realSizeNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphicItemNode: int64 = jm_createElement_1__hS(l_document, CanvasDom__uget_GRAPHICITEMS(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphicItemArray: int64 = jm_toArray_0(jm_keySet_0(jm_getGraphicItemHashMap_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_graphicItemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N78430: boolean = true
+		while true do
+			if (not jfirst_N78430) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N78430 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = (do local jv_t9: int64 = CanvasDom__uget_graphicItemHashMap(this) local jv_t10: int64 = jr_aget(l_graphicItemArray, l_index) in jm_get_1__hO(jv_t9, jv_t10) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t11: int64 = jm_getName_0(l_item) in (jl_t11 == LinesGraphicItem__s_getStaticName_0()) end) then
+				if jt(jm_isValid_0(l_item)) then
+					jm_appendChild_1__hU(l_graphicItemNode, jm_toDom_1__hO(l_item, this))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_frameNode, l_graphicItemNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_frameNode
+end
+function CanvasDom__m_getDimension_0(this: int64): int64
+	return CanvasDom__uget_dimension(this)
+end
+function CanvasDom__m_setDimension_1__pO(this: int64, p_dimension: int64): int64
+	local l_dimension: int64 = p_dimension
+	CanvasDom__uset_dimension(this, l_dimension)
+	return 0
+end
+function CanvasDom__m_getGrid_0(this: int64): int64
+	return CanvasDom__uget_grid(this)
+end
+

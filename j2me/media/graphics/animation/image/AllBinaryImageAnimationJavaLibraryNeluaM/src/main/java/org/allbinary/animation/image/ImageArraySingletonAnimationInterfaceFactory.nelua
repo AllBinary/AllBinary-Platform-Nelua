@@ -1,0 +1,33 @@
+-- jpackage org.allbinary.animation.image
+-- jclass ImageArraySingletonAnimationInterfaceFactory extends SingletonAnimationInterfaceFactory
+global ImageArraySingletonAnimationInterfaceFactory__sinit: int64 = 0
+function ImageArraySingletonAnimationInterfaceFactory__clinit(): int64
+	if (ImageArraySingletonAnimationInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	ImageArraySingletonAnimationInterfaceFactory__sinit = 1
+	SingletonAnimationInterfaceFactory__clinit()
+	return 0
+end
+function ImageArraySingletonAnimationInterfaceFactory__initFields(this: int64): int64
+	return 0
+end
+function ImageArraySingletonAnimationInterfaceFactory__init_1(this: int64, p_imageArray: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	SingletonAnimationInterfaceFactory__init_1(this, ImageArrayAnimation__new_2(l_imageArray, AnimationBehavior__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArraySingletonAnimationInterfaceFactory__initFields(this)
+	return 0
+end
+function ImageArraySingletonAnimationInterfaceFactory__new_1(p_imageArray: int64): int64
+	ImageArraySingletonAnimationInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageArraySingletonAnimationInterfaceFactory local jv_t1: int64 = jsize_ImageArraySingletonAnimationInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	ImageArraySingletonAnimationInterfaceFactory__init_1(this, p_imageArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

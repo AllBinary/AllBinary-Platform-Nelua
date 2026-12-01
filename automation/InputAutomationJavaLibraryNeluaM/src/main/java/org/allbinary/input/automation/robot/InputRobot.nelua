@@ -1,0 +1,225 @@
+-- jpackage org.allbinary.input.automation.robot
+-- jclass InputRobot extends Object implements InputRobotInterface
+-- jfield InputRobot logUtil robot
+global InputRobot__sinit: int64 = 0
+global InputRobot__sv_NAME: int64 = 0
+function InputRobot__sget_NAME(): int64
+	InputRobot__clinit()
+	return InputRobot__sv_NAME
+end
+function InputRobot__sset_NAME(v: int64): int64
+	InputRobot__clinit()
+	InputRobot__sv_NAME = v
+	return v
+end
+function InputRobot__clinit(): int64
+	if (InputRobot__sinit ~= 0) then
+		return 0
+	end
+	InputRobot__sinit = 1
+	Object__clinit()
+	InputRobot__sv_NAME = jr_str("Java Robot")
+	return 0
+end
+function InputRobot__initFields(this: int64): int64
+	InputRobot__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__init_1(this: int64, p_graphicsDevice: int64): int64
+	local l_graphicsDevice: int64 = p_graphicsDevice
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputRobot__initFields(this)
+	InputRobot__uset_robot(this, Robot__new_1(l_graphicsDevice))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__new_1(p_graphicsDevice: int64): int64
+	InputRobot__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputRobot local jv_t1: int64 = jsize_InputRobot in jnew(jv_t0, jv_t1) end)
+	InputRobot__init_1(this, p_graphicsDevice)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputRobot__m_getName_0(this: int64): int64
+	return InputRobot__sget_NAME()
+end
+function InputRobot__m_getHelpSet_0(this: int64): int64
+	return 0
+end
+function InputRobot__m_getMousePoint_0(this: int64): int64
+	local l_point: int64 = jm_getLocation_0(MouseInfo__s_getPointerInfo_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_point
+end
+function InputRobot__m_mouseMoveToTarget_3__pOOO(this: int64, p_rectangle: int64, p_x: int64, p_y: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_point: int64 = PointHelper__s_getCenterPoint_1__hO(l_rectangle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = InputRobot__uget_robot(this) local jv_t1: int64 = jladd(jgetf_x(l_point), l_x) local jv_t2: int64 = jladd(jgetf_y(l_point), l_y) jm_mouseMove_2__hUU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_message: int64 = jm_toString_0((do local jv_t7: int64 = jm_append_1__hS((do local jv_t5: int64 = jm_append_1__hS((do local jv_t3: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Moved Mouse To: x: ")) local jv_t4: int64 = jgetf_x(l_point) in jm_appendint_1__hI(jv_t3, jv_t4) end), jr_str(" y: ")) local jv_t6: int64 = jgetf_y(l_point) in jm_appendint_1__hI(jv_t5, jv_t6) end), jr_str(" in the middle of: ")) local jv_t8: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_rectangle) in jm_append_1__hS(jv_t7, jv_t8) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(InputRobot__uget_logUtil(this), l_message, this, jr_str("moveMouseToTarget"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mouseMove_1__pO(this: int64, p_point: int64): int64
+	local l_point: int64 = p_point
+	do local jv_t0: int64 = this local jv_t1: int64 = jgetf_x(l_point) local jv_t2: int64 = jgetf_y(l_point) jm_mouseMove_2__hII(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mouseMove_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_mouseMove_2__hII(InputRobot__uget_robot(this), l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_message: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Moved Mouse To: x: ")), l_x), jr_str(" y: ")), l_y))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(InputRobot__uget_logUtil(this), l_message, this, jr_str("moveMouse"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mouseMoveToTarget_1__pO(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	jm_mouseMoveToTarget_3__hOII(this, l_rectangle, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_createScreenCapture_1__pO(this: int64, p_screenRect: int64): int64
+	local l_screenRect: int64 = p_screenRect
+	return jm_createScreenCapture_1__hO(InputRobot__uget_robot(this), l_screenRect)
+end
+function InputRobot__m_delay_1__pO(this: int64, p_ms: int64): int64
+	local l_ms: int64 = p_ms
+	jm_delay_1__hO(InputRobot__uget_robot(this), l_ms)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_getAutoDelay_0(this: int64): int64
+	return jm_getAutoDelay_0(InputRobot__uget_robot(this))
+end
+function InputRobot__m_getPixelColor_2__pOO(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	return jm_getPixelColor_2__hOO(InputRobot__uget_robot(this), l_x, l_y)
+end
+function InputRobot__m_isAutoWaitForIdle_0(this: int64): int64
+	return jm_isAutoWaitForIdle_0(InputRobot__uget_robot(this))
+end
+function InputRobot__m_keyPress_1__pO(this: int64, p_keycode: int64): int64
+	local l_keycode: int64 = p_keycode
+	jm_keyPress_1__hO(InputRobot__uget_robot(this), l_keycode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_keyRelease_1__pO(this: int64, p_keycode: int64): int64
+	local l_keycode: int64 = p_keycode
+	jm_keyRelease_1__hO(InputRobot__uget_robot(this), l_keycode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mouseMove_2__pOO(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_mouseMove_2__hOO(InputRobot__uget_robot(this), l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mousePress_1__pO(this: int64, p_buttons: int64): int64
+	local l_buttons: int64 = p_buttons
+	jm_mousePress_1__hO(InputRobot__uget_robot(this), l_buttons)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mouseRelease_1__pO(this: int64, p_buttons: int64): int64
+	local l_buttons: int64 = p_buttons
+	jm_mouseRelease_1__hO(InputRobot__uget_robot(this), l_buttons)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_mouseWheel_1__pO(this: int64, p_wheelAmt: int64): int64
+	local l_wheelAmt: int64 = p_wheelAmt
+	jm_mouseWheel_1__hO(InputRobot__uget_robot(this), l_wheelAmt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_setAutoDelay_1__pO(this: int64, p_ms: int64): int64
+	local l_ms: int64 = p_ms
+	jm_setAutoDelay_1__hO(InputRobot__uget_robot(this), l_ms)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_setAutoWaitForIdle_1__pZ(this: int64, p_isOn: int64): int64
+	local l_isOn: int64 = p_isOn
+	jm_setAutoWaitForIdle_1__hZ(InputRobot__uget_robot(this), l_isOn)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_toString_0(this: int64): int64
+	return jm_toString_0(InputRobot__uget_robot(this))
+end
+function InputRobot__m_waitForIdle_0(this: int64): int64
+	jm_waitForIdle_0(InputRobot__uget_robot(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputRobot__m_on_0(this: int64): int64
+	return 0
+end
+function InputRobot__m_off_0(this: int64): int64
+	return 0
+end
+

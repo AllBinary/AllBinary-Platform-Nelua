@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.graphics.draw
+-- jclass KeyValueDrawCharArray extends Object implements UpdateMyFontInterface
+-- jfield KeyValueDrawCharArray myFontProcessor LABEL labelX valueX value len
+global KeyValueDrawCharArray__sinit: int64 = 0
+function KeyValueDrawCharArray__clinit(): int64
+	if (KeyValueDrawCharArray__sinit ~= 0) then
+		return 0
+	end
+	KeyValueDrawCharArray__sinit = 1
+	Object__clinit()
+	return 0
+end
+function KeyValueDrawCharArray__initFields(this: int64): int64
+	KeyValueDrawCharArray__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValueDrawCharArray__uset_value(this, jm_getZeroCharArray_0(CharArrayFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueDrawCharArray__init_2(this: int64, p_label: int64, p_x: int64): int64
+	local l_label: int64 = p_label
+	local l_x: int64 = p_x
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValueDrawCharArray__initFields(this)
+	KeyValueDrawCharArray__uset_LABEL(this, l_label)
+	KeyValueDrawCharArray__uset_labelX(this, l_x)
+	return 0
+end
+function KeyValueDrawCharArray__new_2(p_label: int64, p_x: int64): int64
+	KeyValueDrawCharArray__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyValueDrawCharArray local jv_t1: int64 = jsize_KeyValueDrawCharArray in jnew(jv_t0, jv_t1) end)
+	KeyValueDrawCharArray__init_2(this, p_label, p_x)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyValueDrawCharArray__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_labelWidth: int64 = ji((do local jl_t2: int64 = (do local jv_t0: int64 = jm_getFont_0(l_graphics) local jv_t1: int64 = KeyValueDrawCharArray__uget_LABEL(this) in jm_stringWidth_1__hS(jv_t0, jv_t1) end) in (jl_t2 - jm_length_0(KeyValueDrawCharArray__uget_LABEL(this))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyValueDrawCharArray__uset_valueX(this, ji((l_labelWidth + KeyValueDrawCharArray__uget_labelX(this))))
+	KeyValueDrawCharArray__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueDrawCharArray__m_paint_2__pOI(this: int64, p_graphics: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_y: int64 = p_y
+	jm_process_1__hO(KeyValueDrawCharArray__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = KeyValueDrawCharArray__uget_LABEL(this) local jv_t2: int64 = KeyValueDrawCharArray__uget_labelX(this) local jv_t3: int64 = l_y jm_drawString_4__hSIII(jv_t0, jv_t1, jv_t2, jv_t3, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_graphics local jv_t5: int64 = KeyValueDrawCharArray__uget_value(this) local jv_t6: int64 = KeyValueDrawCharArray__uget_len(this) local jv_t7: int64 = KeyValueDrawCharArray__uget_valueX(this) local jv_t8: int64 = l_y jm_drawChars_6__hAIIIII(jv_t4, jv_t5, 0, jv_t6, jv_t7, jv_t8, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueDrawCharArray__m_update_2__pAI(this: int64, p_value: int64, p_len: int64): int64
+	local l_value: int64 = p_value
+	local l_len: int64 = p_len
+	KeyValueDrawCharArray__uset_value(this, l_value)
+	KeyValueDrawCharArray__uset_len(this, l_len)
+	return 0
+end
+

@@ -1,0 +1,151 @@
+-- jpackage org.allbinary.game.layer.resources
+-- jclass BasicGameResources extends Object
+-- jfield BasicGameResources logUtil RESOURCE RESOURCE_DESTROY
+global BasicGameResources__sinit: int64 = 0
+global BasicGameResources__sv_stringBuffer: int64 = 0
+function BasicGameResources__sget_stringBuffer(): int64
+	BasicGameResources__clinit()
+	return BasicGameResources__sv_stringBuffer
+end
+function BasicGameResources__sset_stringBuffer(v: int64): int64
+	BasicGameResources__clinit()
+	BasicGameResources__sv_stringBuffer = v
+	return v
+end
+function BasicGameResources__clinit(): int64
+	if (BasicGameResources__sinit ~= 0) then
+		return 0
+	end
+	BasicGameResources__sinit = 1
+	Object__clinit()
+	BasicGameResources__sv_stringBuffer = StringMaker__new_0()
+	return 0
+end
+function BasicGameResources__initFields(this: int64): int64
+	BasicGameResources__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGameResources__uset_RESOURCE(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGameResources__uset_RESOURCE_DESTROY(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGameResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGameResources__initFields(this)
+	return 0
+end
+function BasicGameResources__new_0(): int64
+	BasicGameResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGameResources local jv_t1: int64 = jsize_BasicGameResources in jnew(jv_t0, jv_t1) end)
+	BasicGameResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGameResources__m_init_2__pSA(this: int64, p_ROOT: int64, p_SIZE: int64): int64
+	local l_ROOT: int64 = p_ROOT
+	local l_SIZE: int64 = p_SIZE
+	while true do
+		local l_scale: int64 = jm_intValue_0(jm_getValue_0(jgetf_SCALE(GameConfigurationCentral__s_getInstance_0())))
+		if (jexc ~= 0) then
+			break
+		end
+		if ((l_scale > 1) and (ji((l_scale - 1)) < jr_alen(l_SIZE))) then
+			jm_append_2__hSS(this, l_ROOT, jr_aget(l_SIZE, ji((l_scale - 1))))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jthrow(Exception__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Invalid Value: ")), l_scale))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = BasicGameResources__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGameResources__m_append_2__pSS(this: int64, p_ROOT: int64, p_sizeString: int64): int64
+	local l_ROOT: int64 = p_ROOT
+	local l_sizeString: int64 = p_sizeString
+	local l_DESTROY: int64 = jr_str("_destroy")
+	local l_string: int64 = jm_getString_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BasicGameResources__sget_stringBuffer() local jv_t1: int64 = jm_length_0(BasicGameResources__sget_stringBuffer()) jm_delete_2__hII(jv_t0, 0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGameResources__uset_RESOURCE(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = BasicGameResources__sget_stringBuffer() local jv_t3: int64 = jm_length_0(BasicGameResources__sget_stringBuffer()) jm_delete_2__hII(jv_t2, 0, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_ROOT)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_DESTROY)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(BasicGameResources__sget_stringBuffer(), l_sizeString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGameResources__uset_RESOURCE_DESTROY(this, jm_toString_0(BasicGameResources__sget_stringBuffer()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGameResources__m_getString_0(this: int64): int64
+	return jm_getName_0(GameGraphicsResourceUtil__s_getInstance_0())
+end
+

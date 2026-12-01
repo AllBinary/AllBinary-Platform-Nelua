@@ -1,0 +1,40 @@
+-- jpackage admin.tags
+-- jclass LogTag extends TableTag
+global LogTag__sinit: int64 = 0
+function LogTag__clinit(): int64
+	if (LogTag__sinit ~= 0) then
+		return 0
+	end
+	LogTag__sinit = 1
+	TableTag__clinit()
+	return 0
+end
+function LogTag__initFields(this: int64): int64
+	return 0
+end
+function LogTag__init_0(this: int64): int64
+	TableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogTag__initFields(this)
+	jm_setTagHelperFactory_1__hO(this, LogHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTagRequestHelperFactory_1__hO(this, LogHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogTag__new_0(): int64
+	LogTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogTag local jv_t1: int64 = jsize_LogTag in jnew(jv_t0, jv_t1) end)
+	LogTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

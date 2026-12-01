@@ -1,0 +1,83 @@
+-- jpackage org.allbinary.input.motion.gesture
+-- jclass MotionGestureToMotionGestureActionAssociation extends Object
+-- jfield MotionGestureToMotionGestureActionAssociation list motionGestureAction
+global MotionGestureToMotionGestureActionAssociation__sinit: int64 = 0
+function MotionGestureToMotionGestureActionAssociation__clinit(): int64
+	if (MotionGestureToMotionGestureActionAssociation__sinit ~= 0) then
+		return 0
+	end
+	MotionGestureToMotionGestureActionAssociation__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MotionGestureToMotionGestureActionAssociation__initFields(this: int64): int64
+	return 0
+end
+function MotionGestureToMotionGestureActionAssociation__init_2(this: int64, p_list: int64, p_commandAction: int64): int64
+	local l_list: int64 = p_list
+	local l_commandAction: int64 = p_commandAction
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionGestureToMotionGestureActionAssociation__initFields(this)
+	MotionGestureToMotionGestureActionAssociation__uset_list(this, l_list)
+	MotionGestureToMotionGestureActionAssociation__uset_motionGestureAction(this, l_commandAction)
+	return 0
+end
+function MotionGestureToMotionGestureActionAssociation__new_2(p_list: int64, p_commandAction: int64): int64
+	MotionGestureToMotionGestureActionAssociation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionGestureToMotionGestureActionAssociation local jv_t1: int64 = jsize_MotionGestureToMotionGestureActionAssociation in jnew(jv_t0, jv_t1) end)
+	MotionGestureToMotionGestureActionAssociation__init_2(this, p_list, p_commandAction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MotionGestureToMotionGestureActionAssociation__m_getMotionGesture_0(this: int64): int64
+	return MotionGestureToMotionGestureActionAssociation__uget_list(this)
+end
+function MotionGestureToMotionGestureActionAssociation__m_setMotionGestures_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	MotionGestureToMotionGestureActionAssociation__uset_list(this, l_list)
+	return 0
+end
+function MotionGestureToMotionGestureActionAssociation__m_getCommandAction_0(this: int64): int64
+	return MotionGestureToMotionGestureActionAssociation__uget_motionGestureAction(this)
+end
+function MotionGestureToMotionGestureActionAssociation__m_setMotionGestureAction_1__pO(this: int64, p_commandAction: int64): int64
+	local l_commandAction: int64 = p_commandAction
+	MotionGestureToMotionGestureActionAssociation__uset_motionGestureAction(this, l_commandAction)
+	return 0
+end
+function MotionGestureToMotionGestureActionAssociation__m_isMotionGestureArrayEquals_1__pO(this: int64, p_aList: int64): int64
+	local l_aList: int64 = p_aList
+	local l_size: int64 = jm_size_0(l_aList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(MotionGestureToMotionGestureActionAssociation__uget_list(this)) ~= l_size) then
+		return 0
+	end
+	do
+		local l_i: int64 = ji((l_size - 1))
+		local jfirst_N67100: boolean = true
+		while true do
+			if (not jfirst_N67100) then
+				l_i = ji((l_i - 1))
+			end
+			jfirst_N67100 = false
+			if (not (l_i >= 0)) then
+				break
+			end
+			if (do local jl_t0: int64 = jr_aget(jgetf_objectArray(l_aList), l_i) in (jl_t0 ~= jr_aget(jgetf_objectArray(MotionGestureToMotionGestureActionAssociation__uget_list(this)), l_i)) end) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+

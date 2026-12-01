@@ -1,0 +1,83 @@
+-- jpackage org.allbinary.game.part.weapon
+-- jclass ArcedMultiBeamWeaponPart extends BasicWeaponPart
+-- jfield ArcedMultiBeamWeaponPart weaponLayerCircularStaticPool total TOTAL_ANGLE
+global ArcedMultiBeamWeaponPart__sinit: int64 = 0
+function ArcedMultiBeamWeaponPart__clinit(): int64
+	if (ArcedMultiBeamWeaponPart__sinit ~= 0) then
+		return 0
+	end
+	ArcedMultiBeamWeaponPart__sinit = 1
+	BasicWeaponPart__clinit()
+	return 0
+end
+function ArcedMultiBeamWeaponPart__initFields(this: int64): int64
+	ArcedMultiBeamWeaponPart__uset_TOTAL_ANGLE(this, ji(jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ArcedMultiBeamWeaponPart__init_7(this: int64, p_animationInterface: int64, p_sourceLayerInterface: int64, p_weaponLayerCircularStaticPool: int64, p_total: int64, p_weaponProperties: int64, p_scoreableInterface: int64, p_relativeRelationship: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	local l_sourceLayerInterface: int64 = p_sourceLayerInterface
+	local l_weaponLayerCircularStaticPool: int64 = p_weaponLayerCircularStaticPool
+	local l_total: int64 = p_total
+	local l_weaponProperties: int64 = p_weaponProperties
+	local l_scoreableInterface: int64 = p_scoreableInterface
+	local l_relativeRelationship: int64 = p_relativeRelationship
+	BasicWeaponPart__init_5(this, l_animationInterface, l_sourceLayerInterface, l_weaponProperties, l_scoreableInterface, l_relativeRelationship)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ArcedMultiBeamWeaponPart__initFields(this)
+	ArcedMultiBeamWeaponPart__uset_total(this, l_total)
+	ArcedMultiBeamWeaponPart__uset_weaponLayerCircularStaticPool(this, l_weaponLayerCircularStaticPool)
+	return 0
+end
+function ArcedMultiBeamWeaponPart__new_7(p_animationInterface: int64, p_sourceLayerInterface: int64, p_weaponLayerCircularStaticPool: int64, p_total: int64, p_weaponProperties: int64, p_scoreableInterface: int64, p_relativeRelationship: int64): int64
+	ArcedMultiBeamWeaponPart__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ArcedMultiBeamWeaponPart local jv_t1: int64 = jsize_ArcedMultiBeamWeaponPart in jnew(jv_t0, jv_t1) end)
+	ArcedMultiBeamWeaponPart__init_7(this, p_animationInterface, p_sourceLayerInterface, p_weaponLayerCircularStaticPool, p_total, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ArcedMultiBeamWeaponPart__m_processScore_5__pOIIOO(this: int64, p_allbinaryLayerManager: int64, p_angle: int64, p_otherAngle: int64, p_weaponProperties: int64, p_scoreableInterface: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	local l_weaponProperties: int64 = p_weaponProperties
+	local l_scoreableInterface: int64 = p_scoreableInterface
+	local l_increment: int64 = jr_i16((do local jv_t0: int64 = (ji((ArcedMultiBeamWeaponPart__uget_total(this) - 1))) local jv_t1: int64 = ArcedMultiBeamWeaponPart__uget_TOTAL_ANGLE(this) in jidiv(jv_t0, jv_t1) end))
+	local l_minAngle: int64 = jr_i16((ji((l_angle - (jishr((ji((l_increment * ArcedMultiBeamWeaponPart__uget_total(this)))), 1))))))
+	local l_next: int64 = 0
+	local l_weaponLayer: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N73847: boolean = true
+		while true do
+			if (not jfirst_N73847) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73847 = false
+			if (not (l_index < ArcedMultiBeamWeaponPart__uget_total(this))) then
+				break
+			end
+			l_weaponLayer = (do local jv_t2: int64 = ArcedMultiBeamWeaponPart__uget_weaponLayerCircularStaticPool(this) local jv_t3: int64 = jm_getOwnerLayerInterface_0(this) local jv_t4: int64 = jm_getX_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)) local jv_t5: int64 = jm_getY_0(ArcedMultiBeamWeaponPart__uget_relativeRelationship(this)) local jv_t6: int64 = (ji((l_minAngle + l_increment))) local jv_t7: int64 = l_otherAngle local jv_t8: int64 = l_weaponProperties local jv_t9: int64 = l_scoreableInterface in jm_getInstanceWeaponLayer_8__hUIIIIIOO(jv_t2, jv_t3, jv_t4, jv_t5, 0, jv_t6, jv_t7, jv_t8, jv_t9) end)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1(l_allbinaryLayerManager, jr_strOf(l_weaponLayer))
+			if (jexc ~= 0) then
+				break
+			end
+			l_next = ji((l_next + l_increment))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.thread
+-- jclass NullRunnable extends ARunnable
+global NullRunnable__sinit: int64 = 0
+global NullRunnable__sv_instance: int64 = 0
+function NullRunnable__sget_instance(): int64
+	NullRunnable__clinit()
+	return NullRunnable__sv_instance
+end
+function NullRunnable__sset_instance(v: int64): int64
+	NullRunnable__clinit()
+	NullRunnable__sv_instance = v
+	return v
+end
+function NullRunnable__clinit(): int64
+	if (NullRunnable__sinit ~= 0) then
+		return 0
+	end
+	NullRunnable__sinit = 1
+	ARunnable__clinit()
+	NullRunnable__sv_instance = NullRunnable__new_0()
+	return 0
+end
+function NullRunnable__initFields(this: int64): int64
+	return 0
+end
+function NullRunnable__s_getInstance_0(): int64
+	NullRunnable__clinit()
+	return NullRunnable__sget_instance()
+end
+function NullRunnable__init_0(this: int64): int64
+	ARunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NullRunnable__initFields(this)
+	return 0
+end
+function NullRunnable__new_0(): int64
+	NullRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullRunnable local jv_t1: int64 = jsize_NullRunnable in jnew(jv_t0, jv_t1) end)
+	NullRunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

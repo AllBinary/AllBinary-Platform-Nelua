@@ -1,0 +1,179 @@
+-- jpackage org.allbinary.input.automation.module.generic
+-- jclass SavedCaptureImagesWorker extends BasicEventHandler implements CaptureWorkerInterface
+-- jfield SavedCaptureImagesWorker logUtil commonStrings running screenScavangerRobot savedCaptureGenericProfileDataWorkerType
+global SavedCaptureImagesWorker__sinit: int64 = 0
+global SavedCaptureImagesWorker__sv_index: int64 = 0
+function SavedCaptureImagesWorker__sget_index(): int64
+	SavedCaptureImagesWorker__clinit()
+	return SavedCaptureImagesWorker__sv_index
+end
+function SavedCaptureImagesWorker__sset_index(v: int64): int64
+	SavedCaptureImagesWorker__clinit()
+	SavedCaptureImagesWorker__sv_index = v
+	return v
+end
+function SavedCaptureImagesWorker__clinit(): int64
+	if (SavedCaptureImagesWorker__sinit ~= 0) then
+		return 0
+	end
+	SavedCaptureImagesWorker__sinit = 1
+	BasicEventHandler__clinit()
+	return 0
+end
+function SavedCaptureImagesWorker__initFields(this: int64): int64
+	SavedCaptureImagesWorker__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	SavedCaptureImagesWorker__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SavedCaptureImagesWorker__init_1(this: int64, p_savedCaptureGenericProfileDataWorkerType: int64): int64
+	local l_savedCaptureGenericProfileDataWorkerType: int64 = p_savedCaptureGenericProfileDataWorkerType
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SavedCaptureImagesWorker__initFields(this)
+	SavedCaptureImagesWorker__uset_savedCaptureGenericProfileDataWorkerType(this, l_savedCaptureGenericProfileDataWorkerType)
+	SavedCaptureImagesWorker__uset_screenScavangerRobot(this, ScreenScavangerRobot__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	SavedCaptureImagesWorker__sset_index(ProcessingFrameIndexFactory__s_next_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SavedCaptureImagesWorker__new_1(p_savedCaptureGenericProfileDataWorkerType: int64): int64
+	SavedCaptureImagesWorker__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SavedCaptureImagesWorker local jv_t1: int64 = jsize_SavedCaptureImagesWorker in jnew(jv_t0, jv_t1) end)
+	SavedCaptureImagesWorker__init_1(this, p_savedCaptureGenericProfileDataWorkerType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SavedCaptureImagesWorker__m_setThread_1__pO(this: int64, p_thread: int64): int64
+	local l_thread: int64 = p_thread
+	return 0
+end
+function SavedCaptureImagesWorker__m_isRunning_0(this: int64): int64
+	return SavedCaptureImagesWorker__uget_running(this)
+end
+function SavedCaptureImagesWorker__m_setRunning_1__pZ(this: int64, p_running: int64): int64
+	local l_running: int64 = p_running
+	SavedCaptureImagesWorker__uset_running(this, l_running)
+	return 0
+end
+function SavedCaptureImagesWorker__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = SavedCaptureImagesWorker__uget_logUtil(this) local jv_t1: int64 = jgetf_START(SavedCaptureImagesWorker__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_timeHelper: int64 = TimeDelayHelper__new_1(1000)
+		if (jexc ~= 0) then
+			break
+		end
+		while jt(jm_isRunning_0(this)) do
+			jm_setStartTimeTNT_0(l_timeHelper)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_frame: int64 = Long__new_1(SavedCaptureImagesWorker__uget_index(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_filePathStringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_filePathStringBuffer, jm_getPath_0(SavedCaptureImagesWorker__uget_savedCaptureGenericProfileDataWorkerType(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_filePathStringBuffer, LongUtil__s_fillIn_1__hS(jm_toString_0(l_frame)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_filePathStringBuffer, jm_getExtension_0(jgetf_JPG(MediaDataFactory__s_getInstance_0())))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_filePath: int64 = jm_toString_0(l_filePathStringBuffer)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t4: int64 = SavedCaptureImagesWorker__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Loading Image File Path: "), l_filePath) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+			local l_file: int64 = File__new_1(l_filePath)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isFile_0(l_file)) then
+				local l_bufferedImage: int64 = ImageIO__s_read_1__hO(l_file)
+				if (jexc ~= 0) then
+					break
+				end
+				SavedCaptureImagesWorker__sset_index(jladd(SavedCaptureImagesWorker__sget_index(), 1))
+				do local jv_t8: int64 = CapturedBufferedImagesCacheSingleton__s_getInstance_0() local jv_t9: int64 = BufferedImageFrameCacheable__new_2(l_bufferedImage, l_frame) jm_add_1__hO(jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					break
+				end
+				local l_capturedImageEvent: int64 = CapturedImageWorkerResultsEvent__new_3(this, l_frame, l_bufferedImage)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_fireEvent_1__hO(this, l_capturedImageEvent)
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				do local jv_t10: int64 = SavedCaptureImagesWorker__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("Could Not Load File: "), l_filePath) local jv_t12: int64 = this local jv_t13: int64 = jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do local jv_t16: int64 = SavedCaptureImagesWorker__uget_logUtil(this) local jv_t17: int64 = (do local jv_t14: int64 = jgetf_ELAPSED(CommonLabels__s_getInstance_0()) local jv_t15: int64 = jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)) in jr_concat(jv_t14, jv_t15) end) local jv_t18: int64 = this local jv_t19: int64 = jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t16, jv_t17, jv_t18, jv_t19) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setRunning_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t20: int64 = SavedCaptureImagesWorker__uget_logUtil(this) local jv_t21: int64 = jgetf_END(SavedCaptureImagesWorker__uget_commonStrings(this)) local jv_t22: int64 = this local jv_t23: int64 = jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t24: int64 = SavedCaptureImagesWorker__uget_logUtil(this) local jv_t25: int64 = jgetf_EXCEPTION(SavedCaptureImagesWorker__uget_commonStrings(this)) local jv_t26: int64 = this local jv_t27: int64 = jgetf_RUN(SavedCaptureImagesWorker__uget_commonStrings(this)) local jv_t28: int64 = l_e jm_put_4__hSOSU(jv_t24, jv_t25, jv_t26, jv_t27, jv_t28) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

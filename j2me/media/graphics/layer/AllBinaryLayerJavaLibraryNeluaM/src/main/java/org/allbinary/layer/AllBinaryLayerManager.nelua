@@ -1,0 +1,246 @@
+-- jpackage org.allbinary.layer
+-- jclass AllBinaryLayerManager extends LayerManager
+-- jfield AllBinaryLayerManager layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
+global AllBinaryLayerManager__sinit: int64 = 0
+function AllBinaryLayerManager__clinit(): int64
+	if (AllBinaryLayerManager__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryLayerManager__sinit = 1
+	LayerManager__clinit()
+	return 0
+end
+function AllBinaryLayerManager__initFields(this: int64): int64
+	AllBinaryLayerManager__uset_layerManagerEventHandler(this, LayerManagerEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerManager__uset_createLayerManagerEvent(this, LayerManagerEvent__new_2(this, jgetf_CREATE(AllBinaryLayerManager__uget_layerManagerEventHandler(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerManager__uset_deleteLayerManagerEvent(this, LayerManagerEvent__new_2(this, jgetf_DELETE(AllBinaryLayerManager__uget_layerManagerEventHandler(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerManager__uset_basicLayerProcessorArray(this, jr_newArray(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayerManager__init_0(this: int64): int64
+	LayerManager__init_1(this, LayerManagerNoDebug__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayerManager__initFields(this)
+	return 0
+end
+function AllBinaryLayerManager__new_0(): int64
+	AllBinaryLayerManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryLayerManager local jv_t1: int64 = jsize_AllBinaryLayerManager in jnew(jv_t0, jv_t1) end)
+	AllBinaryLayerManager__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryLayerManager__m_getLayerProcessorArray_0(this: int64): int64
+	return AllBinaryLayerManager__uget_basicLayerProcessorArray(this)
+end
+function AllBinaryLayerManager__m_setLayerProcessorArray_1__pA(this: int64, p_layerProcessorArray: int64): int64
+	local l_layerProcessorArray: int64 = p_layerProcessorArray
+	AllBinaryLayerManager__uset_basicLayerProcessorArray(this, l_layerProcessorArray)
+	return 0
+end
+function AllBinaryLayerManager__m_log_0(this: int64): int64
+	local l_size: int64 = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N70008: boolean = true
+		while true do
+			if (not jfirst_N70008) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70008 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_layerProcessorInterface: int64 = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayerManager__m_append_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	if jt(jnot(jm_contains_1__hO(this, l_layerInterface))) then
+		jm_appendProcessors_1__hO(this, l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		LayerManager__m_append_1__hO(this, l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryLayerManager__m_appendAt_2__pOI(this: int64, p_layerInterface: int64, p_index: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_index: int64 = p_index
+	if jt(jnot(jm_contains_1__hO(this, l_layerInterface))) then
+		jm_appendProcessors_1__hO(this, l_layerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		LayerManager__m_appendAt_2__hOI(this, l_layerInterface, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryLayerManager__m_appendProcessors_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_createLayerManagerEvent(this), l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryLayerManager__uget_layerManagerEventHandler(this) local jv_t1: int64 = AllBinaryLayerManager__uget_createLayerManagerEvent(this) jm_fireEvent_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layerProcessorInterface: int64 = 0
+	do
+		local l_index: int64 = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
+		local jfirst_N70619: boolean = true
+		while true do
+			jfirst_N70619 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isProcessorLayer_1__hO(l_layerProcessorInterface, l_layerInterface)) then
+				jm_append_1__hO(jm_getLayerManager_0(l_layerProcessorInterface), l_layerInterface)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayerManager__m_remove_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	jm_setLayerInterface_1__hO(AllBinaryLayerManager__uget_deleteLayerManagerEvent(this), l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryLayerManager__uget_layerManagerEventHandler(this) local jv_t1: int64 = AllBinaryLayerManager__uget_deleteLayerManagerEvent(this) jm_fireDeleteEvent_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layerProcessorInterface: int64 = 0
+	do
+		local l_index: int64 = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
+		local jfirst_N70987: boolean = true
+		while true do
+			jfirst_N70987 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_remove_1__hO(jm_getLayerManager_0(l_layerProcessorInterface), l_layerInterface)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__m_remove_1__hO(this, l_layerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayerManager__m_process_0(this: int64): int64
+	local l_layerProcessorInterface: int64 = 0
+	local l_size: int64 = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N71317: boolean = true
+		while true do
+			if (not jfirst_N71317) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71317 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_process_1__hO(l_layerProcessorInterface, this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayerManager__m_cleanup_0(this: int64): int64
+	local l_layerProcessorInterface: int64 = 0
+	local l_size: int64 = jr_alen(AllBinaryLayerManager__uget_basicLayerProcessorArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N71574: boolean = true
+		while true do
+			if (not jfirst_N71574) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71574 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_layerProcessorInterface = jr_aget(AllBinaryLayerManager__uget_basicLayerProcessorArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_cleanup_0(jm_getLayerManager_0(l_layerProcessorInterface))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerManager__m_cleanup_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,53 @@
+-- jpackage javax.microedition.lcdui
+-- jclass NullImage extends Object
+global NullImage__sinit: int64 = 0
+global NullImage__sv_NULL_IMAGE_ARRAY: int64 = 0
+function NullImage__sget_NULL_IMAGE_ARRAY(): int64
+	NullImage__clinit()
+	return NullImage__sv_NULL_IMAGE_ARRAY
+end
+function NullImage__sset_NULL_IMAGE_ARRAY(v: int64): int64
+	NullImage__clinit()
+	NullImage__sv_NULL_IMAGE_ARRAY = v
+	return v
+end
+global NullImage__sv_NULL_IMAGE: int64 = 0
+function NullImage__sget_NULL_IMAGE(): int64
+	NullImage__clinit()
+	return NullImage__sv_NULL_IMAGE
+end
+function NullImage__sset_NULL_IMAGE(v: int64): int64
+	NullImage__clinit()
+	NullImage__sv_NULL_IMAGE = v
+	return v
+end
+function NullImage__clinit(): int64
+	if (NullImage__sinit ~= 0) then
+		return 0
+	end
+	NullImage__sinit = 1
+	Object__clinit()
+	NullImage__sv_NULL_IMAGE_ARRAY = jr_newArray(0)
+	NullImage__sv_NULL_IMAGE = Image__new_0()
+	return 0
+end
+function NullImage__initFields(this: int64): int64
+	return 0
+end
+function NullImage__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullImage__initFields(this)
+end
+function NullImage__new_0(): int64
+	NullImage__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullImage local jv_t1: int64 = jsize_NullImage in jnew(jv_t0, jv_t1) end)
+	NullImage__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

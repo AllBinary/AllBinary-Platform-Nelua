@@ -1,0 +1,190 @@
+-- jpackage org.allbinary.logic.io
+-- jclass BufferedWriterUtil extends Object
+-- jfield BufferedWriterUtil logUtil commonStrings commonLabels REMOVING_OLD
+global BufferedWriterUtil__sinit: int64 = 0
+global BufferedWriterUtil__sv_instance: int64 = 0
+function BufferedWriterUtil__sget_instance(): int64
+	BufferedWriterUtil__clinit()
+	return BufferedWriterUtil__sv_instance
+end
+function BufferedWriterUtil__sset_instance(v: int64): int64
+	BufferedWriterUtil__clinit()
+	BufferedWriterUtil__sv_instance = v
+	return v
+end
+function BufferedWriterUtil__clinit(): int64
+	if (BufferedWriterUtil__sinit ~= 0) then
+		return 0
+	end
+	BufferedWriterUtil__sinit = 1
+	Object__clinit()
+	BufferedWriterUtil__sv_instance = BufferedWriterUtil__new_0()
+	return 0
+end
+function BufferedWriterUtil__initFields(this: int64): int64
+	BufferedWriterUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BufferedWriterUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BufferedWriterUtil__uset_commonLabels(this, CommonLabels__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BufferedWriterUtil__uset_REMOVING_OLD(this, jr_str("Remove old for overwriting: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BufferedWriterUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BufferedWriterUtil__initFields(this)
+end
+function BufferedWriterUtil__new_0(): int64
+	BufferedWriterUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BufferedWriterUtil local jv_t1: int64 = jsize_BufferedWriterUtil in jnew(jv_t0, jv_t1) end)
+	BufferedWriterUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BufferedWriterUtil__s_getInstance_0(): int64
+	BufferedWriterUtil__clinit()
+	return BufferedWriterUtil__sget_instance()
+end
+function BufferedWriterUtil__m_overwrite_2__pSS(this: int64, p_path: int64, p_data: int64): int64
+	local l_path: int64 = p_path
+	local l_data: int64 = p_data
+	local l_abFile: int64 = AbFile__s_createAbFile_1__hS(l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_exists_0(l_abFile)) then
+		do local jv_t0: int64 = BufferedWriterUtil__uget_logUtil(this) local jv_t1: int64 = jr_concat(BufferedWriterUtil__uget_REMOVING_OLD(this), l_path) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_delete_0(l_abFile)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_name: int64 = jm_removeNameFromPath_1__hS(AbPathData__s_getInstance_0(), l_path)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_abFileDirectory: int64 = AbFile__s_createAbFile_1__hS(l_name)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_exists_0(l_abFileDirectory)) then
+		else
+			local l_stringBuilder: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t6: int64 = BufferedWriterUtil__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(jm_append_1__hS((do local jv_t4: int64 = jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this))) local jv_t5: int64 = jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this)) in jm_append_1__hS(jv_t4, jv_t5) end), l_name)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_result: int64 = jm_mkdirs_0(l_abFileDirectory)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t10: int64 = BufferedWriterUtil__uget_logUtil(this) local jv_t11: int64 = jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this))), l_result)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	jm_write_2__hOS(this, l_abFile, l_data)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BufferedWriterUtil__m_overwrite_2__pOS(this: int64, p_abFile: int64, p_data: int64): int64
+	local l_abFile: int64 = p_abFile
+	local l_data: int64 = p_data
+	if jt(jm_exists_0(l_abFile)) then
+		do local jv_t2: int64 = BufferedWriterUtil__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = BufferedWriterUtil__uget_REMOVING_OLD(this) local jv_t1: int64 = jm_getPath_0(l_abFile) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_delete_0(l_abFile)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_name: int64 = (do local jv_t6: int64 = AbPathData__s_getInstance_0() local jv_t7: int64 = jm_getAbsolutePath_0(l_abFile) in jm_removeNameFromPath_1__hS(jv_t6, jv_t7) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_abFileDirectory: int64 = AbFile__s_createAbFile_1__hS(l_name)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_exists_0(l_abFileDirectory)) then
+		else
+			local l_stringBuilder: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t10: int64 = BufferedWriterUtil__uget_logUtil(this) local jv_t11: int64 = jm_toString_0(jm_append_1__hS((do local jv_t8: int64 = jm_append_1__hS(l_stringBuilder, jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this))) local jv_t9: int64 = jgetf_COLON_SEP(BufferedWriterUtil__uget_commonLabels(this)) in jm_append_1__hS(jv_t8, jv_t9) end), l_name)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_result: int64 = jm_mkdirs_0(l_abFileDirectory)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t14: int64 = BufferedWriterUtil__uget_logUtil(this) local jv_t15: int64 = jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(l_stringBuilder, jgetf_RESULT_(BufferedWriterUtil__uget_commonLabels(this))), l_result)) local jv_t16: int64 = this local jv_t17: int64 = jgetf_CREATE(BufferedWriterUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	jm_write_2__hOS(this, l_abFile, l_data)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BufferedWriterUtil__m_write_2__pOS(this: int64, p_abFile: int64, p_data: int64): int64
+	local l_abFile: int64 = p_abFile
+	local l_data: int64 = p_data
+	local l_fileOut: int64 = BufferedWriter__new_1(FileWriter__new_1(AbFileNativeUtil__s_get_1__hO(l_abFile)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_write_3__hSII(l_fileOut, l_data, 0, jm_length_0(l_data))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_newLine_0(l_fileOut)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_flush_0(l_fileOut)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,94 @@
+-- jpackage org.allbinary.game.layer.drop
+-- jclass DropLayerProcessor extends BasicLayerProcessor
+global DropLayerProcessor__sinit: int64 = 0
+global DropLayerProcessor__sv_LAYER_PROCESSOR: int64 = 0
+function DropLayerProcessor__sget_LAYER_PROCESSOR(): int64
+	DropLayerProcessor__clinit()
+	return DropLayerProcessor__sv_LAYER_PROCESSOR
+end
+function DropLayerProcessor__sset_LAYER_PROCESSOR(v: int64): int64
+	DropLayerProcessor__clinit()
+	DropLayerProcessor__sv_LAYER_PROCESSOR = v
+	return v
+end
+function DropLayerProcessor__clinit(): int64
+	if (DropLayerProcessor__sinit ~= 0) then
+		return 0
+	end
+	DropLayerProcessor__sinit = 1
+	BasicLayerProcessor__clinit()
+	DropLayerProcessor__sv_LAYER_PROCESSOR = DropLayerProcessor__new_0()
+	return 0
+end
+function DropLayerProcessor__initFields(this: int64): int64
+	return 0
+end
+function DropLayerProcessor__init_0(this: int64): int64
+	BasicLayerProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DropLayerProcessor__initFields(this)
+	return 0
+end
+function DropLayerProcessor__new_0(): int64
+	DropLayerProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DropLayerProcessor local jv_t1: int64 = jsize_DropLayerProcessor in jnew(jv_t0, jv_t1) end)
+	DropLayerProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DropLayerProcessor__s_getInstance_0(): int64
+	DropLayerProcessor__clinit()
+	return DropLayerProcessor__sget_LAYER_PROCESSOR()
+end
+function DropLayerProcessor__m_process_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_list: int64 = jm_getList_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layerInterface: int64 = 0
+	local l_dropLayerInterface: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N70131: boolean = true
+		while true do
+			if (not jfirst_N70131) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70131 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_layerInterface = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_dropLayerInterface = l_layerInterface
+			l_layerInterface = jm_getDroppedLayer_0(l_dropLayerInterface)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1(l_allBinaryLayerManager, jr_strOf(l_layerInterface))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

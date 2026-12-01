@@ -1,0 +1,92 @@
+-- jpackage org.allbinary.logic.system.hardware
+-- jclass HardwareFactory extends Object
+-- jfield HardwareFactory logUtil tsUtil
+global HardwareFactory__sinit: int64 = 0
+global HardwareFactory__sv_instance: int64 = 0
+function HardwareFactory__sget_instance(): int64
+	HardwareFactory__clinit()
+	return HardwareFactory__sv_instance
+end
+function HardwareFactory__sset_instance(v: int64): int64
+	HardwareFactory__clinit()
+	HardwareFactory__sv_instance = v
+	return v
+end
+function HardwareFactory__clinit(): int64
+	if (HardwareFactory__sinit ~= 0) then
+		return 0
+	end
+	HardwareFactory__sinit = 1
+	Object__clinit()
+	HardwareFactory__sv_instance = HardwareFactory__new_0()
+	return 0
+end
+function HardwareFactory__initFields(this: int64): int64
+	HardwareFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HardwareFactory__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HardwareFactory__s_getInstance_0(): int64
+	HardwareFactory__clinit()
+	return HardwareFactory__sget_instance()
+end
+function HardwareFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HardwareFactory__initFields(this)
+	return 0
+end
+function HardwareFactory__new_0(): int64
+	HardwareFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HardwareFactory local jv_t1: int64 = jsize_HardwareFactory in jnew(jv_t0, jv_t1) end)
+	HardwareFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HardwareFactory__m_getInstance_1__pO(this: int64, p_os: int64): int64
+	local l_os: int64 = p_os
+	while true do
+		local l_operatingSystems: int64 = OperatingSystems__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if ((do local jv_t0: int64 = HardwareFactory__uget_tsUtil(this) local jv_t1: int64 = jm_getName_0(l_os) local jv_t2: int64 = jgetf_ANDROID(l_operatingSystems) in jm_compareTo_2__hSS(jv_t0, jv_t1, jv_t2) end) == 0) then
+			return AndroidHardware__new_0()
+		elseif ((do local jv_t3: int64 = HardwareFactory__uget_tsUtil(this) local jv_t4: int64 = jm_getName_0(l_os) local jv_t5: int64 = jgetf_HARMONY(l_operatingSystems) in jm_compareTo_2__hSS(jv_t3, jv_t4, jv_t5) end) == 0) then
+			return AndroidHardware__new_0()
+		end
+		jthrow(Exception__new_1(jr_concat(jr_str("No Hardware Imp for: "), jm_getName_0(l_os))))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = HardwareFactory__uget_logUtil(this) local jv_t7: int64 = jr_str("Ignoring Exception Returning NoHardware") local jv_t8: int64 = this local jv_t9: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return NoHardware__new_0()
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

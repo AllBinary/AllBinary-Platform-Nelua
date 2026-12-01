@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass FormUtil extends Object
+global FormUtil__sinit: int64 = 0
+global FormUtil__sv_instance: int64 = 0
+function FormUtil__sget_instance(): int64
+	FormUtil__clinit()
+	return FormUtil__sv_instance
+end
+function FormUtil__sset_instance(v: int64): int64
+	FormUtil__clinit()
+	FormUtil__sv_instance = v
+	return v
+end
+function FormUtil__clinit(): int64
+	if (FormUtil__sinit ~= 0) then
+		return 0
+	end
+	FormUtil__sinit = 1
+	Object__clinit()
+	FormUtil__sv_instance = FormUtil__new_0()
+	return 0
+end
+function FormUtil__initFields(this: int64): int64
+	return 0
+end
+function FormUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FormUtil__initFields(this)
+end
+function FormUtil__new_0(): int64
+	FormUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FormUtil local jv_t1: int64 = jsize_FormUtil in jnew(jv_t0, jv_t1) end)
+	FormUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FormUtil__s_getInstance_0(): int64
+	FormUtil__clinit()
+	return FormUtil__sget_instance()
+end
+function FormUtil__m_createFormRectangle_0(this: int64): int64
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = (do local jv_t0: int64 = jm_createXY_2__hII(l_pointFactory, 30, 10) local jv_t1: int64 = ji((jm_getLastWidth_0(l_displayInfo) - 30)) local jv_t2: int64 = ji((jm_getLastHeight_0(l_displayInfo) - 35)) in Rectangle__new_3(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_rectangle
+end
+

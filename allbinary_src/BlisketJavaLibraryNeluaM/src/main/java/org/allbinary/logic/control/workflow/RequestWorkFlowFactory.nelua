@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.logic.control.workflow
+-- jclass RequestWorkFlowFactory extends Object
+global RequestWorkFlowFactory__sinit: int64 = 0
+function RequestWorkFlowFactory__clinit(): int64
+	if (RequestWorkFlowFactory__sinit ~= 0) then
+		return 0
+	end
+	RequestWorkFlowFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RequestWorkFlowFactory__initFields(this: int64): int64
+	return 0
+end
+function RequestWorkFlowFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RequestWorkFlowFactory__initFields(this)
+	return 0
+end
+function RequestWorkFlowFactory__new_0(): int64
+	RequestWorkFlowFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RequestWorkFlowFactory local jv_t1: int64 = jsize_RequestWorkFlowFactory in jnew(jv_t0, jv_t1) end)
+	RequestWorkFlowFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RequestWorkFlowFactory__s_getInstance_4__pOOOO(p_request: int64, p_response: int64, p_servletConfig: int64, p_servletContext: int64): int64
+	RequestWorkFlowFactory__clinit()
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	local l_servletConfig: int64 = p_servletConfig
+	local l_servletContext: int64 = p_servletContext
+	local l_httpRequest: int64 = l_request
+	local l_requestCommand: int64 = jm_getPathInfo_0(l_httpRequest)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = jm_indexOf_1__hS(l_requestCommand, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeName: int64 = jm_substring_2__hII(l_requestCommand, 0, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_requestName: int64 = jm_substring_2__hII(l_requestCommand, l_index, jm_length_0(l_requestCommand))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_requestName, l_storeName)
+end
+function RequestWorkFlowFactory__s_getInstance_2__pOO(p_hashMap: int64, p_pageContext: int64): int64
+	RequestWorkFlowFactory__clinit()
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	local l_workFlowName: int64 = (do local jv_t0: int64 = jm_getRequest_0(l_pageContext) local jv_t1: int64 = jgetf_NAME(WorkFlowData__s_getInstance_0()) in jm_getParameter_1__hS(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_weblisketSession: int64 = WeblisketSession__new_2(l_hashMap, l_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeName: int64 = jm_getStoreName_0(l_weblisketSession)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_get_2__hSS(jm_create2_0(WorkFlowEntityFactory__s_getInstance_0()), l_workFlowName, l_storeName)
+end
+

@@ -1,0 +1,85 @@
+-- jpackage org.allbinary.game.ag.layer.hud.basic.notification
+-- jclass NoGameNotificationHudSingleton extends Object
+-- jfield NoGameNotificationHudSingleton logUtil gameNotificationHud
+global NoGameNotificationHudSingleton__sinit: int64 = 0
+global NoGameNotificationHudSingleton__sv_instance: int64 = 0
+function NoGameNotificationHudSingleton__sget_instance(): int64
+	NoGameNotificationHudSingleton__clinit()
+	return NoGameNotificationHudSingleton__sv_instance
+end
+function NoGameNotificationHudSingleton__sset_instance(v: int64): int64
+	NoGameNotificationHudSingleton__clinit()
+	NoGameNotificationHudSingleton__sv_instance = v
+	return v
+end
+function NoGameNotificationHudSingleton__clinit(): int64
+	if (NoGameNotificationHudSingleton__sinit ~= 0) then
+		return 0
+	end
+	NoGameNotificationHudSingleton__sinit = 1
+	Object__clinit()
+	NoGameNotificationHudSingleton__sv_instance = NoGameNotificationHudSingleton__new_0()
+	return 0
+end
+function NoGameNotificationHudSingleton__initFields(this: int64): int64
+	NoGameNotificationHudSingleton__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoGameNotificationHudSingleton__uset_gameNotificationHud(this, GameNotificationHud__sget_NULL_GAME_NOTIFICATION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NoGameNotificationHudSingleton__s_getInstance_0(): int64
+	NoGameNotificationHudSingleton__clinit()
+	return NoGameNotificationHudSingleton__sget_instance()
+end
+function NoGameNotificationHudSingleton__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoGameNotificationHudSingleton__initFields(this)
+	while true do
+		local l_basicHudFactory: int64 = BasicHudFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		NoGameNotificationHudSingleton__uset_gameNotificationHud(this, NoGameGameNotificationHud__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = NoGameNotificationHudSingleton__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NoGameNotificationHudSingleton__new_0(): int64
+	NoGameNotificationHudSingleton__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoGameNotificationHudSingleton local jv_t1: int64 = jsize_NoGameNotificationHudSingleton in jnew(jv_t0, jv_t1) end)
+	NoGameNotificationHudSingleton__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoGameNotificationHudSingleton__m_getGameNotificationHud_0(this: int64): int64
+	return NoGameNotificationHudSingleton__uget_gameNotificationHud(this)
+end
+

@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.animation.image
+-- jclass LeftToRightImageAnimationFactory extends BaseImageAnimationFactory
+global LeftToRightImageAnimationFactory__sinit: int64 = 0
+function LeftToRightImageAnimationFactory__clinit(): int64
+	if (LeftToRightImageAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	LeftToRightImageAnimationFactory__sinit = 1
+	BaseImageAnimationFactory__clinit()
+	return 0
+end
+function LeftToRightImageAnimationFactory__initFields(this: int64): int64
+	return 0
+end
+function LeftToRightImageAnimationFactory__init_5(this: int64, p_image: int64, p_sequenceArray: int64, p_dx: int64, p_dy: int64, p_animationBehaviorFactory: int64): int64
+	local l_image: int64 = p_image
+	local l_sequenceArray: int64 = p_sequenceArray
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	do local jv_t0: int64 = this local jv_t1: int64 = l_image local jv_t2: int64 = l_sequenceArray local jv_t3: int64 = jm_getWidth_0(l_image) local jv_t4: int64 = jm_getHeight_0(l_image) local jv_t5: int64 = l_dx local jv_t6: int64 = l_dy local jv_t7: int64 = l_animationBehaviorFactory BaseImageAnimationFactory__init_7(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	LeftToRightImageAnimationFactory__initFields(this)
+	return 0
+end
+function LeftToRightImageAnimationFactory__new_5(p_image: int64, p_sequenceArray: int64, p_dx: int64, p_dy: int64, p_animationBehaviorFactory: int64): int64
+	LeftToRightImageAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LeftToRightImageAnimationFactory local jv_t1: int64 = jsize_LeftToRightImageAnimationFactory in jnew(jv_t0, jv_t1) end)
+	LeftToRightImageAnimationFactory__init_5(this, p_image, p_sequenceArray, p_dx, p_dy, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LeftToRightImageAnimationFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	local l_scaledImage: int64 = (do local jv_t0: int64 = LeftToRightImageAnimationFactory__uget_animationFactoryImageScaleUtil(this) local jv_t1: int64 = jm_getImage_0(this) local jv_t2: int64 = jgetf_width(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t3: int64 = jgetf_height(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t4: int64 = jgetf_scaleWidth(LeftToRightImageAnimationFactory__uget_scaleProperties(this)) local jv_t5: int64 = jgetf_scaleHeight(LeftToRightImageAnimationFactory__uget_scaleProperties(this)) in jm_createImage_5__hUIIII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jgetf_dx(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) ~= 0) or (jgetf_dy(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) ~= 0)) then
+		jm_processAdjust_1__hO(LeftToRightImageAnimationFactory__uget_animationFactoryImageScaleUtil(this), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return (do local jv_t6: int64 = l_scaledImage local jv_t7: int64 = jm_getSequenceArray_0(this) local jv_t8: int64 = jgetf_dx(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t9: int64 = jgetf_dy(LeftToRightImageAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t10: int64 = jm_getOrCreateInstance_0(LeftToRightImageAnimationFactory__uget_animationBehaviorFactory(this)) in AdjustedLeftToRightImageAnimation__new_5(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)
+	else
+		return (do local jv_t11: int64 = l_scaledImage local jv_t12: int64 = jm_getSequenceArray_0(this) local jv_t13: int64 = jm_getOrCreateInstance_0(LeftToRightImageAnimationFactory__uget_animationBehaviorFactory(this)) in LeftToRightImageAnimation__new_3(jv_t11, jv_t12, jv_t13) end)
+	end
+	return 0
+end
+

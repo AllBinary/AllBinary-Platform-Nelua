@@ -1,0 +1,85 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FileUtil2 extends Object
+-- jfield FileUtil2 logUtil commonStrings streamUtil
+global FileUtil2__sinit: int64 = 0
+global FileUtil2__sv_instance: int64 = 0
+function FileUtil2__sget_instance(): int64
+	FileUtil2__clinit()
+	return FileUtil2__sv_instance
+end
+function FileUtil2__sset_instance(v: int64): int64
+	FileUtil2__clinit()
+	FileUtil2__sv_instance = v
+	return v
+end
+function FileUtil2__clinit(): int64
+	if (FileUtil2__sinit ~= 0) then
+		return 0
+	end
+	FileUtil2__sinit = 1
+	Object__clinit()
+	FileUtil2__sv_instance = FileUtil2__new_0()
+	return 0
+end
+function FileUtil2__initFields(this: int64): int64
+	FileUtil2__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil2__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil2__uset_streamUtil(this, StreamUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileUtil2__s_getInstance_0(): int64
+	FileUtil2__clinit()
+	return FileUtil2__sget_instance()
+end
+function FileUtil2__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileUtil2__initFields(this)
+	return 0
+end
+function FileUtil2__new_0(): int64
+	FileUtil2__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileUtil2 local jv_t1: int64 = jsize_FileUtil2 in jnew(jv_t0, jv_t1) end)
+	FileUtil2__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileUtil2__m_loadFileAsList_3__pOIA(this: int64, p_file: int64, p_max: int64, p_byteArray1: int64): int64
+	local l_file: int64 = p_file
+	local l_max: int64 = p_max
+	local l_byteArray1: int64 = p_byteArray1
+	local l_inputStream: int64 = 0
+	while true do
+		l_inputStream = AbFileInputStream__s_createFromAbFile_1__hO(l_file)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = FileUtil2__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(FileUtil2__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_ADD(FileUtil2__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_loadFileAsList_3__hOIA(SimpleFileUtil__s_getInstance_0(), l_inputStream, l_max, l_byteArray1)
+end
+

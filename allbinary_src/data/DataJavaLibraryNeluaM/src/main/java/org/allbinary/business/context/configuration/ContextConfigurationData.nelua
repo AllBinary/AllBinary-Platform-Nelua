@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.business.context.configuration
+-- jclass ContextConfigurationData extends Object
+-- jfield ContextConfigurationData NAME UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+global ContextConfigurationData__sinit: int64 = 0
+global ContextConfigurationData__sv_instance: int64 = 0
+function ContextConfigurationData__sget_instance(): int64
+	ContextConfigurationData__clinit()
+	return ContextConfigurationData__sv_instance
+end
+function ContextConfigurationData__sset_instance(v: int64): int64
+	ContextConfigurationData__clinit()
+	ContextConfigurationData__sv_instance = v
+	return v
+end
+function ContextConfigurationData__clinit(): int64
+	if (ContextConfigurationData__sinit ~= 0) then
+		return 0
+	end
+	ContextConfigurationData__sinit = 1
+	Object__clinit()
+	ContextConfigurationData__sv_instance = ContextConfigurationData__new_0()
+	return 0
+end
+function ContextConfigurationData__initFields(this: int64): int64
+	ContextConfigurationData__uset_NAME(this, jr_str("CONTEXT_CONFIGURATION_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextConfigurationData__uset_UNCRYPTED_EXTENSION(this, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextConfigurationData__uset_ENCRYPTED_EXTENSION(this, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ContextConfigurationData__s_getInstance_0(): int64
+	ContextConfigurationData__clinit()
+	return ContextConfigurationData__sget_instance()
+end
+function ContextConfigurationData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextConfigurationData__initFields(this)
+	return 0
+end
+function ContextConfigurationData__new_0(): int64
+	ContextConfigurationData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ContextConfigurationData local jv_t1: int64 = jsize_ContextConfigurationData in jnew(jv_t0, jv_t1) end)
+	ContextConfigurationData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

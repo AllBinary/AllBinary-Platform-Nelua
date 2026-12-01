@@ -1,0 +1,88 @@
+-- jpackage views.generic.address.shipping
+-- jclass TaxValidationView extends ShippingAddressView implements ValidationComponentInterface
+global TaxValidationView__sinit: int64 = 0
+function TaxValidationView__clinit(): int64
+	if (TaxValidationView__sinit ~= 0) then
+		return 0
+	end
+	TaxValidationView__sinit = 1
+	ShippingAddressView__clinit()
+	return 0
+end
+function TaxValidationView__initFields(this: int64): int64
+	return 0
+end
+function TaxValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	ShippingAddressView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TaxValidationView__initFields(this)
+	return 0
+end
+function TaxValidationView__new_1(p_transformInfoInterface: int64): int64
+	TaxValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TaxValidationView local jv_t1: int64 = jsize_TaxValidationView in jnew(jv_t0, jv_t1) end)
+	TaxValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TaxValidationView__m_isValid_0(this: int64): int64
+	local l_billingAddressesEntity: int64 = ShippingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_streetAddressList: int64 = jm_get_0(l_billingAddressesEntity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_streetAddressList == 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_streetAddressList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N72579: boolean = true
+		while true do
+			if (not jfirst_N72579) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72579 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_aStreetAddress: int64 = jm_get_1__hI(l_streetAddressList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if ((do local jv_t0: int64 = jm_getName_0(l_aStreetAddress) local jv_t1: int64 = ShippingAddressData__sget_TAX() in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0) then
+				TaxValidationView__uset_streetAddress(this, l_aStreetAddress)
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TaxValidationView__m_validationInfo_0(this: int64): int64
+	return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+end
+function TaxValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function TaxValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function TaxValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return ShippingAddressView__m_getTransformInfoInterface_0(this)
+end
+

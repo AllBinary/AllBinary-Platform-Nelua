@@ -1,0 +1,155 @@
+-- jpackage org.allbinary.globals
+-- jclass Globals extends Object
+-- jfield Globals logUtil
+global Globals__sinit: int64 = 0
+global Globals__sv_instance: int64 = 0
+function Globals__sget_instance(): int64
+	Globals__clinit()
+	return Globals__sv_instance
+end
+function Globals__sset_instance(v: int64): int64
+	Globals__clinit()
+	Globals__sv_instance = v
+	return v
+end
+function Globals__clinit(): int64
+	if (Globals__sinit ~= 0) then
+		return 0
+	end
+	Globals__sinit = 1
+	Object__clinit()
+	Globals__sv_instance = Globals__new_0()
+	return 0
+end
+function Globals__initFields(this: int64): int64
+	Globals__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Globals__s_getInstance_0(): int64
+	Globals__clinit()
+	return Globals__sget_instance()
+end
+function Globals__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Globals__initFields(this)
+	return 0
+end
+function Globals__new_0(): int64
+	Globals__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Globals local jv_t1: int64 = jsize_Globals in jnew(jv_t0, jv_t1) end)
+	Globals__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Globals__m_init_2__pOS(this: int64, p_classLoader: int64, p_pathString: int64): int64
+	local l_classLoader: int64 = p_classLoader
+	local l_pathString: int64 = p_pathString
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_appUrlGlobals: int64 = AppUrlGlobals__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setWebappPath_1__hS(l_appUrlGlobals, l_pathString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	URLGLOBALS__s_init_1__hO(l_appUrlGlobals)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WebappClassLoaderInfo__s_setLoader_1__hO(l_classLoader)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Setting Up AllBinary System Configuration Args: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_pathString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" ClassLoader: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_classNameOf(l_classLoader))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = Globals__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_pathString)) then
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("No Path Provided. Using Process Path: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, l_pathString)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(CommonSeps__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = Globals__uget_logUtil(this) local jv_t5: int64 = jm_toString_0(l_stringBuffer) local jv_t6: int64 = this local jv_t7: int64 = jgetf_INIT(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Webapp Path Set To: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = Globals__uget_logUtil(this) local jv_t9: int64 = jm_toString_0(l_stringBuffer) local jv_t10: int64 = this local jv_t11: int64 = jgetf_INIT(l_commonStrings) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

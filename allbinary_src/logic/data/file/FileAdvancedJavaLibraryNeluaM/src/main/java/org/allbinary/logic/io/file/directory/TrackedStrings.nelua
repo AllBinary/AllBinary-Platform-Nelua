@@ -1,0 +1,91 @@
+-- jpackage org.allbinary.logic.io.file.directory
+-- jclass TrackedStrings extends Object
+-- jfield TrackedStrings TARGET_PATH_WINDOWS TARGET_PATH_UNIX HTML_TEMP APPLICATION APP GIT_COMMAND CHANGE_DIRECTORY_OPTION LIST_FILES_COMMAND ERROR_UNMATCH_OPTION PATHSPEC_SEPARATOR SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE
+global TrackedStrings__sinit: int64 = 0
+global TrackedStrings__sv_instance: int64 = 0
+function TrackedStrings__sget_instance(): int64
+	TrackedStrings__clinit()
+	return TrackedStrings__sv_instance
+end
+function TrackedStrings__sset_instance(v: int64): int64
+	TrackedStrings__clinit()
+	TrackedStrings__sv_instance = v
+	return v
+end
+function TrackedStrings__clinit(): int64
+	if (TrackedStrings__sinit ~= 0) then
+		return 0
+	end
+	TrackedStrings__sinit = 1
+	Object__clinit()
+	TrackedStrings__sv_instance = TrackedStrings__new_0()
+	return 0
+end
+function TrackedStrings__initFields(this: int64): int64
+	TrackedStrings__uset_TARGET_PATH_WINDOWS(this, jr_str("\\target\\"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_TARGET_PATH_UNIX(this, jr_str("/target/"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_HTML_TEMP(this, jr_str("HTMLTemp"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_APPLICATION(this, jr_str("Application"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_APP(this, jr_str("\\app"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_GIT_COMMAND(this, jr_str("git"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_CHANGE_DIRECTORY_OPTION(this, jr_str("-C"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_LIST_FILES_COMMAND(this, jr_str("ls-files"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_ERROR_UNMATCH_OPTION(this, jr_str("--error-unmatch"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_PATHSPEC_SEPARATOR(this, jr_str("--"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackedStrings__uset_SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE(this, jr_str("-z"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrackedStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TrackedStrings__initFields(this)
+end
+function TrackedStrings__new_0(): int64
+	TrackedStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TrackedStrings local jv_t1: int64 = jsize_TrackedStrings in jnew(jv_t0, jv_t1) end)
+	TrackedStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TrackedStrings__s_getInstance_0(): int64
+	TrackedStrings__clinit()
+	return TrackedStrings__sget_instance()
+end
+

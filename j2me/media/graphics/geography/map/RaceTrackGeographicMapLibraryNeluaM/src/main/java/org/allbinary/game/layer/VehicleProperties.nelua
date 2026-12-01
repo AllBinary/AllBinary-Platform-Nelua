@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.game.layer
+-- jclass VehicleProperties extends Object
+-- jfield VehicleProperties velocityProperties vehicleFrictionProperties
+global VehicleProperties__sinit: int64 = 0
+function VehicleProperties__clinit(): int64
+	if (VehicleProperties__sinit ~= 0) then
+		return 0
+	end
+	VehicleProperties__sinit = 1
+	Object__clinit()
+	return 0
+end
+function VehicleProperties__initFields(this: int64): int64
+	return 0
+end
+function VehicleProperties__init_2(this: int64, p_velocityProperties: int64, p_vehicleFrictionProperties: int64): int64
+	local l_velocityProperties: int64 = p_velocityProperties
+	local l_vehicleFrictionProperties: int64 = p_vehicleFrictionProperties
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VehicleProperties__initFields(this)
+	VehicleProperties__uset_velocityProperties(this, l_velocityProperties)
+	VehicleProperties__uset_vehicleFrictionProperties(this, l_vehicleFrictionProperties)
+	return 0
+end
+function VehicleProperties__new_2(p_velocityProperties: int64, p_vehicleFrictionProperties: int64): int64
+	VehicleProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VehicleProperties local jv_t1: int64 = jsize_VehicleProperties in jnew(jv_t0, jv_t1) end)
+	VehicleProperties__init_2(this, p_velocityProperties, p_vehicleFrictionProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VehicleProperties__m_getVehicleFrictionProperties_0(this: int64): int64
+	return VehicleProperties__uget_vehicleFrictionProperties(this)
+end
+function VehicleProperties__m_setVehicleFrictionProperties_1__pO(this: int64, p_vehicleFrictionProperties: int64): int64
+	local l_vehicleFrictionProperties: int64 = p_vehicleFrictionProperties
+	VehicleProperties__uset_vehicleFrictionProperties(this, l_vehicleFrictionProperties)
+	return 0
+end
+function VehicleProperties__m_getVelocityProperties_0(this: int64): int64
+	return VehicleProperties__uget_velocityProperties(this)
+end
+

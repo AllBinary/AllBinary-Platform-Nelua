@@ -1,0 +1,143 @@
+-- jpackage org.allbinary.game.layer
+-- jclass RTSLayer2SelectedLogHelper extends RTSLayer2LogHelper
+-- jfield RTSLayer2SelectedLogHelper logUtil TRACK_TO_FIRE_OR_MOVE BUILDING_CHASE
+global RTSLayer2SelectedLogHelper__sinit: int64 = 0
+global RTSLayer2SelectedLogHelper__sv_instanceC: int64 = 0
+function RTSLayer2SelectedLogHelper__sget_instanceC(): int64
+	RTSLayer2SelectedLogHelper__clinit()
+	return RTSLayer2SelectedLogHelper__sv_instanceC
+end
+function RTSLayer2SelectedLogHelper__sset_instanceC(v: int64): int64
+	RTSLayer2SelectedLogHelper__clinit()
+	RTSLayer2SelectedLogHelper__sv_instanceC = v
+	return v
+end
+function RTSLayer2SelectedLogHelper__clinit(): int64
+	if (RTSLayer2SelectedLogHelper__sinit ~= 0) then
+		return 0
+	end
+	RTSLayer2SelectedLogHelper__sinit = 1
+	RTSLayer2LogHelper__clinit()
+	RTSLayer2SelectedLogHelper__sv_instanceC = RTSLayer2SelectedLogHelper__new_0()
+	return 0
+end
+function RTSLayer2SelectedLogHelper__initFields(this: int64): int64
+	RTSLayer2SelectedLogHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayer2SelectedLogHelper__uset_TRACK_TO_FIRE_OR_MOVE(this, jr_str("trackTo:fireOrMove"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayer2SelectedLogHelper__uset_BUILDING_CHASE(this, jr_str("buildingChase"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__init_0(this: int64): int64
+	RTSLayer2LogHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RTSLayer2SelectedLogHelper__initFields(this)
+end
+function RTSLayer2SelectedLogHelper__new_0(): int64
+	RTSLayer2SelectedLogHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSLayer2SelectedLogHelper local jv_t1: int64 = jsize_RTSLayer2SelectedLogHelper in jnew(jv_t0, jv_t1) end)
+	RTSLayer2SelectedLogHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSLayer2SelectedLogHelper__s_getInstance_0(): int64
+	RTSLayer2SelectedLogHelper__clinit()
+	return RTSLayer2SelectedLogHelper__sget_instanceC()
+end
+function RTSLayer2SelectedLogHelper__m_steeringUp_1__pO(this: int64, p_pathFindingLayerInterface: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Up"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_TRACK_TO_FIRE_OR_MOVE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_steeringFireOrStop_1__pO(this: int64, p_pathFindingLayerInterface: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Fire/All Stop"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_TRACK_TO_FIRE_OR_MOVE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingAbove_1__pO(this: int64, p_pathFindingLayerInterface: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" Building Above"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingChaseLeft_2__pOI(this: int64, p_pathFindingLayerInterface: int64, p_angle: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	local l_angle: int64 = p_angle
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Going Left: ")), l_angle)) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingChaseRight_2__pOI(this: int64, p_pathFindingLayerInterface: int64, p_angle: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	local l_angle: int64 = p_angle
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Going Right: ")), l_angle)) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingDown_1__pO(this: int64, p_pathFindingLayerInterface: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" Building Below"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingChaseDown_2__pOI(this: int64, p_pathFindingLayerInterface: int64, p_angle: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	local l_angle: int64 = p_angle
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Going Down: ")), l_angle)) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingChaseUp_2__pOI(this: int64, p_pathFindingLayerInterface: int64, p_angle: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	local l_angle: int64 = p_angle
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Going Up: ")), l_angle)) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingLeft_1__pO(this: int64, p_pathFindingLayerInterface: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" Building Left"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayer2SelectedLogHelper__m_buildingRight_1__pO(this: int64, p_pathFindingLayerInterface: int64): int64
+	local l_pathFindingLayerInterface: int64 = p_pathFindingLayerInterface
+	do local jv_t2: int64 = RTSLayer2SelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_pathFindingLayerInterface) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" Building Right"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayer2SelectedLogHelper__uget_BUILDING_CHASE(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,95 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass RaceTracksPathPrinter extends Object
+global RaceTracksPathPrinter__sinit: int64 = 0
+function RaceTracksPathPrinter__clinit(): int64
+	if (RaceTracksPathPrinter__sinit ~= 0) then
+		return 0
+	end
+	RaceTracksPathPrinter__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RaceTracksPathPrinter__initFields(this: int64): int64
+	return 0
+end
+function RaceTracksPathPrinter__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RaceTracksPathPrinter__initFields(this)
+end
+function RaceTracksPathPrinter__new_0(): int64
+	RaceTracksPathPrinter__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTracksPathPrinter local jv_t1: int64 = jsize_RaceTracksPathPrinter in jnew(jv_t0, jv_t1) end)
+	RaceTracksPathPrinter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceTracksPathPrinter__m_printPath_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N67053: boolean = true
+		while true do
+			if (not jfirst_N67053) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67053 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_anyType: int64 = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			PreLogUtil__s_put_3__hSOS(jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("pathList.add(cellPositionFactory.getInstance")) local jv_t1: int64 = jm_toString_0(l_anyType) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(");"))), this, jr_str("printPath"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTracksPathPrinter__m_printPaths_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N67383: boolean = true
+		while true do
+			if (not jfirst_N67383) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67383 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jr_println(jm_toString_0((do local jv_t0: int64 = jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str(" Path ")), l_index) local jv_t1: int64 = jgetf_COLON_SEP(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_printPath_1__hO(this, jm_get_1__hI(l_list, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

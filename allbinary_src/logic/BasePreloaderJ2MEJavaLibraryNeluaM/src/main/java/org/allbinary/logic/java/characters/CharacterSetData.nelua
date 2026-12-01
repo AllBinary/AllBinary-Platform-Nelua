@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.logic.java.characters
+-- jclass CharacterSetData extends Object
+-- jfield CharacterSetData US_ASCII ISO_8859_1 UTF_8 UTF_16 UTF_16BE UTF_16LE
+global CharacterSetData__sinit: int64 = 0
+global CharacterSetData__sv_instance: int64 = 0
+function CharacterSetData__sget_instance(): int64
+	CharacterSetData__clinit()
+	return CharacterSetData__sv_instance
+end
+function CharacterSetData__sset_instance(v: int64): int64
+	CharacterSetData__clinit()
+	CharacterSetData__sv_instance = v
+	return v
+end
+function CharacterSetData__clinit(): int64
+	if (CharacterSetData__sinit ~= 0) then
+		return 0
+	end
+	CharacterSetData__sinit = 1
+	Object__clinit()
+	CharacterSetData__sv_instance = CharacterSetData__new_0()
+	return 0
+end
+function CharacterSetData__initFields(this: int64): int64
+	CharacterSetData__uset_US_ASCII(this, jr_str("US-ASCII"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterSetData__uset_ISO_8859_1(this, jr_str("ISO-8859-1"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterSetData__uset_UTF_8(this, jr_str("UTF-8"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterSetData__uset_UTF_16(this, jr_str("UTF-16"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterSetData__uset_UTF_16BE(this, jr_str("UTF-16BE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterSetData__uset_UTF_16LE(this, jr_str("UTF-16LE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CharacterSetData__s_getInstance_0(): int64
+	CharacterSetData__clinit()
+	return CharacterSetData__sget_instance()
+end
+function CharacterSetData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CharacterSetData__initFields(this)
+	return 0
+end
+function CharacterSetData__new_0(): int64
+	CharacterSetData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CharacterSetData local jv_t1: int64 = jsize_CharacterSetData in jnew(jv_t0, jv_t1) end)
+	CharacterSetData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

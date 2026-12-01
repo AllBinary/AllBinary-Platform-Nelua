@@ -1,0 +1,192 @@
+-- jpackage org.allbinary.media.image
+-- jclass MirrorImageUtil extends Object
+-- jfield MirrorImageUtil logUtil imageUtil
+global MirrorImageUtil__sinit: int64 = 0
+global MirrorImageUtil__sv_instance: int64 = 0
+function MirrorImageUtil__sget_instance(): int64
+	MirrorImageUtil__clinit()
+	return MirrorImageUtil__sv_instance
+end
+function MirrorImageUtil__sset_instance(v: int64): int64
+	MirrorImageUtil__clinit()
+	MirrorImageUtil__sv_instance = v
+	return v
+end
+function MirrorImageUtil__clinit(): int64
+	if (MirrorImageUtil__sinit ~= 0) then
+		return 0
+	end
+	MirrorImageUtil__sinit = 1
+	Object__clinit()
+	MirrorImageUtil__sv_instance = MirrorImageUtil__new_0()
+	return 0
+end
+function MirrorImageUtil__initFields(this: int64): int64
+	MirrorImageUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MirrorImageUtil__uset_imageUtil(this, ImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MirrorImageUtil__s_getInstance_0(): int64
+	MirrorImageUtil__clinit()
+	return MirrorImageUtil__sget_instance()
+end
+function MirrorImageUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MirrorImageUtil__initFields(this)
+	return 0
+end
+function MirrorImageUtil__new_0(): int64
+	MirrorImageUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MirrorImageUtil local jv_t1: int64 = jsize_MirrorImageUtil in jnew(jv_t0, jv_t1) end)
+	MirrorImageUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MirrorImageUtil__m_getImage_3__pOZZ(this: int64, p_bufferedImage: int64, p_verticle: int64, p_horizontal: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_verticle: int64 = p_verticle
+	local l_horizontal: int64 = p_horizontal
+	jm_putF_3__hSOS(MirrorImageUtil__uget_logUtil(this), jr_str("Starting"), this, jr_str("getImage"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newBufferedImage: int64 = (do local jv_t0: int64 = MirrorImageUtil__uget_imageUtil(this) local jv_t1: int64 = jm_getWidth_1__hN(l_bufferedImage, 0) local jv_t2: int64 = jm_getHeight_1__hN(l_bufferedImage, 0) in jm_create_2__hUU(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_g: int64 = jm_createGraphics_0(l_newBufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_verticle) then
+		local l_tx: int64 = AffineTransform__s_getScaleInstance_2__hII(1, (-1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_translate_2__hIU(l_tx, 0, ji((0 - jm_getHeight_1__hN(l_bufferedImage, 0))))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_op: int64 = AffineTransformOp__new_2(l_tx, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR())
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_bufferedImage = jm_filter_2__hON(l_op, l_bufferedImage, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(l_horizontal) then
+		local l_tx_d1: int64 = AffineTransform__s_getScaleInstance_2__hII((-1), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_translate_2__hUI(l_tx_d1, ji((0 - jm_getWidth_1__hN(l_bufferedImage, 0))), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_op_d1: int64 = AffineTransformOp__new_2(l_tx_d1, AffineTransformOp__sget_TYPE_NEAREST_NEIGHBOR())
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_bufferedImage = jm_filter_2__hON(l_op_d1, l_bufferedImage, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t3: int64 = l_g local jv_t4: int64 = l_bufferedImage local jv_t5: int64 = jm_getWidth_1__hN(l_bufferedImage, 0) local jv_t6: int64 = jm_getHeight_1__hN(l_bufferedImage, 0) jm_drawImage_6__hOIIUUN(jv_t3, jv_t4, 0, 0, jv_t5, jv_t6, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_dispose_0(l_g)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_newBufferedImage
+end
+function MirrorImageUtil__m_getImages_3__pOZZ(this: int64, p_bufferedImage: int64, p_verticle: int64, p_horizontal: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_verticle: int64 = p_verticle
+	local l_horizontal: int64 = p_horizontal
+	local l_width: int64 = jm_getWidth_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_height: int64 = jm_getHeight_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cellHeight: int64 = l_height
+	local l_cellWidth: int64 = l_height
+	local l_numberOfFramesPerOrientation: int64 = jidiv(l_width, l_cellWidth)
+	local l_numberOfFrames: int64 = l_numberOfFramesPerOrientation
+	if jt(l_verticle) then
+		l_numberOfFrames = ji((l_numberOfFrames * 2))
+	end
+	if jt(l_horizontal) then
+		l_numberOfFrames = ji((l_numberOfFrames * 2))
+	end
+	do local jv_t2: int64 = MirrorImageUtil__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = jr_concat(jr_concat(jr_str("numberOfFramesPerOrientation: "), jr_strOfLong(l_numberOfFramesPerOrientation)), jr_str(" numberOfFrames: ")) local jv_t1: int64 = jr_strOfLong(l_numberOfFrames) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getImages") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImageArray: int64 = jr_newArray(l_numberOfFrames)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N70448: boolean = true
+		while true do
+			if (not jfirst_N70448) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70448 = false
+			if (not (l_index < l_numberOfFramesPerOrientation)) then
+				break
+			end
+			local l_x: int64 = ji((l_index * l_cellWidth))
+			jr_aset(l_bufferedImageArray, l_index, jm_getSubimage_4__hIIII(l_bufferedImage, l_x, l_y, l_cellWidth, l_cellHeight))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N70646: boolean = true
+		while true do
+			if (not jfirst_N70646) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N70646 = false
+			if (not (l_index_d1 < l_numberOfFramesPerOrientation)) then
+				break
+			end
+			jr_aset(l_bufferedImageArray, ji((l_index_d1 + l_numberOfFramesPerOrientation)), jm_getImage_3__hOZZ(this, jr_aget(l_bufferedImageArray, l_index_d1), l_verticle, l_horizontal))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_bufferedImageArray
+end
+

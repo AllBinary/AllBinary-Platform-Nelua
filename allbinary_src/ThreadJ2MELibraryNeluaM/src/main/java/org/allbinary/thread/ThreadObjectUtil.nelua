@@ -1,0 +1,88 @@
+-- jpackage org.allbinary.thread
+-- jclass ThreadObjectUtil extends Object
+-- jfield ThreadObjectUtil NULL_PRIORITY_RUNNABLE
+global ThreadObjectUtil__sinit: int64 = 0
+global ThreadObjectUtil__sv_instance: int64 = 0
+function ThreadObjectUtil__sget_instance(): int64
+	ThreadObjectUtil__clinit()
+	return ThreadObjectUtil__sv_instance
+end
+function ThreadObjectUtil__sset_instance(v: int64): int64
+	ThreadObjectUtil__clinit()
+	ThreadObjectUtil__sv_instance = v
+	return v
+end
+function ThreadObjectUtil__clinit(): int64
+	if (ThreadObjectUtil__sinit ~= 0) then
+		return 0
+	end
+	ThreadObjectUtil__sinit = 1
+	Object__clinit()
+	ThreadObjectUtil__sv_instance = ThreadObjectUtil__new_0()
+	return 0
+end
+function ThreadObjectUtil__initFields(this: int64): int64
+	ThreadObjectUtil__uset_NULL_PRIORITY_RUNNABLE(this, NullPriorityRunnable__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ThreadObjectUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ThreadObjectUtil__initFields(this)
+end
+function ThreadObjectUtil__new_0(): int64
+	ThreadObjectUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ThreadObjectUtil local jv_t1: int64 = jsize_ThreadObjectUtil in jnew(jv_t0, jv_t1) end)
+	ThreadObjectUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ThreadObjectUtil__s_getInstance_0(): int64
+	ThreadObjectUtil__clinit()
+	return ThreadObjectUtil__sget_instance()
+end
+function ThreadObjectUtil__m_notifyObject_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	jm_notify_0(l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ThreadObjectUtil__m_waitObject_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	jm_wait_0(l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ThreadObjectUtil__m_waitObjectFor_2__pOL(this: int64, p_anyType: int64, p_delay: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_delay: int64 = p_delay
+	jm_waitFor_2__hOL(TsUtil__s_getInstance_0(), l_anyType, l_delay)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ThreadObjectUtil__m_processThread_1__pO(this: int64, p_runnable: int64): int64
+	local l_runnable: int64 = p_runnable
+	local l_thread: int64 = Thread__new_1(l_runnable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_start_0(l_thread)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

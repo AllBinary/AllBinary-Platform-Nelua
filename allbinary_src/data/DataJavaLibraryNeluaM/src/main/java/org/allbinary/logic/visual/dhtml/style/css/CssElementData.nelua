@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.css
+-- jclass CssElementData extends Object
+-- jfield CssElementData NAME
+global CssElementData__sinit: int64 = 0
+global CssElementData__sv_instance: int64 = 0
+function CssElementData__sget_instance(): int64
+	CssElementData__clinit()
+	return CssElementData__sv_instance
+end
+function CssElementData__sset_instance(v: int64): int64
+	CssElementData__clinit()
+	CssElementData__sv_instance = v
+	return v
+end
+function CssElementData__clinit(): int64
+	if (CssElementData__sinit ~= 0) then
+		return 0
+	end
+	CssElementData__sinit = 1
+	Object__clinit()
+	CssElementData__sv_instance = CssElementData__new_0()
+	return 0
+end
+function CssElementData__initFields(this: int64): int64
+	CssElementData__uset_NAME(this, jr_str("CSS_ELEMENT_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssElementData__s_getInstance_0(): int64
+	CssElementData__clinit()
+	return CssElementData__sget_instance()
+end
+function CssElementData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementData__initFields(this)
+	return 0
+end
+function CssElementData__new_0(): int64
+	CssElementData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssElementData local jv_t1: int64 = jsize_CssElementData in jnew(jv_t0, jv_t1) end)
+	CssElementData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

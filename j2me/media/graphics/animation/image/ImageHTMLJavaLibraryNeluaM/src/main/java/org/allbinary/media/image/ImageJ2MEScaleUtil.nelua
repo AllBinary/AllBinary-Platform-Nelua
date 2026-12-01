@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageJ2MEScaleUtil extends Object
+global ImageJ2MEScaleUtil__sinit: int64 = 0
+global ImageJ2MEScaleUtil__sv_instance: int64 = 0
+function ImageJ2MEScaleUtil__sget_instance(): int64
+	ImageJ2MEScaleUtil__clinit()
+	return ImageJ2MEScaleUtil__sv_instance
+end
+function ImageJ2MEScaleUtil__sset_instance(v: int64): int64
+	ImageJ2MEScaleUtil__clinit()
+	ImageJ2MEScaleUtil__sv_instance = v
+	return v
+end
+function ImageJ2MEScaleUtil__clinit(): int64
+	if (ImageJ2MEScaleUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageJ2MEScaleUtil__sinit = 1
+	Object__clinit()
+	ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0()
+	return 0
+end
+function ImageJ2MEScaleUtil__initFields(this: int64): int64
+	return 0
+end
+function ImageJ2MEScaleUtil__s_getInstance_0(): int64
+	ImageJ2MEScaleUtil__clinit()
+	return ImageJ2MEScaleUtil__sget_instance()
+end
+function ImageJ2MEScaleUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJ2MEScaleUtil__initFields(this)
+	return 0
+end
+function ImageJ2MEScaleUtil__new_0(): int64
+	ImageJ2MEScaleUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageJ2MEScaleUtil local jv_t1: int64 = jsize_ImageJ2MEScaleUtil in jnew(jv_t0, jv_t1) end)
+	ImageJ2MEScaleUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageJ2MEScaleUtil__m_scaleArray_3__pAII(this: int64, p_images: int64, p_width: int64, p_height: int64): int64
+	local l_images: int64 = p_images
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_scaledImages: int64 = jr_newArray(jr_alen(l_images))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = jr_alen(l_images)
+		local jfirst_N70308: boolean = true
+		while true do
+			jfirst_N70308 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_scaledImages
+end
+function ImageJ2MEScaleUtil__m_scale_3__pOII(this: int64, p_image: int64, p_width: int64, p_height: int64): int64
+	local l_image: int64 = p_image
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	return l_image
+end
+

@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.content
+-- jclass NotificationUtil extends Object
+global NotificationUtil__sinit: int64 = 0
+global NotificationUtil__sv_SINGLETON: int64 = 0
+function NotificationUtil__sget_SINGLETON(): int64
+	NotificationUtil__clinit()
+	return NotificationUtil__sv_SINGLETON
+end
+function NotificationUtil__sset_SINGLETON(v: int64): int64
+	NotificationUtil__clinit()
+	NotificationUtil__sv_SINGLETON = v
+	return v
+end
+function NotificationUtil__clinit(): int64
+	if (NotificationUtil__sinit ~= 0) then
+		return 0
+	end
+	NotificationUtil__sinit = 1
+	Object__clinit()
+	NotificationUtil__sv_SINGLETON = NotificationUtil__new_0()
+	return 0
+end
+function NotificationUtil__initFields(this: int64): int64
+	return 0
+end
+function NotificationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NotificationUtil__initFields(this)
+end
+function NotificationUtil__new_0(): int64
+	NotificationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NotificationUtil local jv_t1: int64 = jsize_NotificationUtil in jnew(jv_t0, jv_t1) end)
+	NotificationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NotificationUtil__s_getInstance_0(): int64
+	NotificationUtil__clinit()
+	return NotificationUtil__sget_SINGLETON()
+end
+function NotificationUtil__m_notify_3__pOSS(this: int64, p_command: int64, p_resource: int64, p_message: int64): int64
+	local l_command: int64 = p_command
+	local l_resource: int64 = p_resource
+	local l_message: int64 = p_message
+	return 0
+end
+

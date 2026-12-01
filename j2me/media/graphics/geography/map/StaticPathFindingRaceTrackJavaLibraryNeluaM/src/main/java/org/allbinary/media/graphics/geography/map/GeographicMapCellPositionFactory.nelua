@@ -1,0 +1,88 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellPositionFactory extends GeographicMapCellPositionBaseFactory
+-- jfield GeographicMapCellPositionFactory logUtil
+global GeographicMapCellPositionFactory__sinit: int64 = 0
+global GeographicMapCellPositionFactory__sv_hashtable: int64 = 0
+function GeographicMapCellPositionFactory__sget_hashtable(): int64
+	GeographicMapCellPositionFactory__clinit()
+	return GeographicMapCellPositionFactory__sv_hashtable
+end
+function GeographicMapCellPositionFactory__sset_hashtable(v: int64): int64
+	GeographicMapCellPositionFactory__clinit()
+	GeographicMapCellPositionFactory__sv_hashtable = v
+	return v
+end
+function GeographicMapCellPositionFactory__clinit(): int64
+	if (GeographicMapCellPositionFactory__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionFactory__sinit = 1
+	GeographicMapCellPositionBaseFactory__clinit()
+	GeographicMapCellPositionFactory__sv_hashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
+	return 0
+end
+function GeographicMapCellPositionFactory__initFields(this: int64): int64
+	GeographicMapCellPositionFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellPositionFactory__init_0(this: int64): int64
+	GeographicMapCellPositionBaseFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GeographicMapCellPositionFactory__initFields(this)
+end
+function GeographicMapCellPositionFactory__new_0(): int64
+	GeographicMapCellPositionFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellPositionFactory local jv_t1: int64 = jsize_GeographicMapCellPositionFactory in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellPositionFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellPositionFactory__m_getInstance_1__pO(this: int64, p_geographicMapInterface: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_allBinaryTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPositionFactoryCanBeNull: int64 = (do local jv_t0: int64 = GeographicMapCellPositionFactory__sget_hashtable() local jv_t1: int64 = jm_getDataId_0(l_allBinaryTiledLayer) in jm_get_1__hU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_geographicMapCellPositionFactoryCanBeNull == 0) then
+		do local jv_t4: int64 = GeographicMapCellPositionFactory__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Creating GeographicMapCellPositionFactory for TileLayer: ")) local jv_t3: int64 = jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)) in jm_appendint_1__hI(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_geographicMapCellPositionFactoryCanBeNull = BasicGeographicMapCellPositionFactory__new_1(l_geographicMapInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t8: int64 = GeographicMapCellPositionFactory__sget_hashtable() local jv_t9: int64 = jm_getDataId_0(l_allBinaryTiledLayer) local jv_t10: int64 = l_geographicMapCellPositionFactoryCanBeNull jm_put_2__hUO(jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_geographicMapCellPositionFactoryCanBeNull
+	else
+		do local jv_t13: int64 = GeographicMapCellPositionFactory__uget_logUtil(this) local jv_t14: int64 = jm_toString_0((do local jv_t11: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Reusing GeographicMapCellPositionFactory for TileLayer: ")) local jv_t12: int64 = jm_intValue_0(jm_getDataId_0(l_allBinaryTiledLayer)) in jm_appendint_1__hI(jv_t11, jv_t12) end)) local jv_t15: int64 = this local jv_t16: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_geographicMapCellPositionFactoryCanBeNull
+	end
+	return 0
+end
+function GeographicMapCellPositionFactory__s_getHashtable_0(): int64
+	GeographicMapCellPositionFactory__clinit()
+	return GeographicMapCellPositionFactory__sget_hashtable()
+end
+

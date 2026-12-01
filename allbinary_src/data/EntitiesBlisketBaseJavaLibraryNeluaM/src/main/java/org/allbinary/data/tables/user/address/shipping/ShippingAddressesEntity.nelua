@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.data.tables.user.address.shipping
+-- jclass ShippingAddressesEntity extends StreetAddressesEntity
+-- jfield ShippingAddressesEntity TABLENAME
+global ShippingAddressesEntity__sinit: int64 = 0
+function ShippingAddressesEntity__clinit(): int64
+	if (ShippingAddressesEntity__sinit ~= 0) then
+		return 0
+	end
+	ShippingAddressesEntity__sinit = 1
+	StreetAddressesEntity__clinit()
+	return 0
+end
+function ShippingAddressesEntity__initFields(this: int64): int64
+	ShippingAddressesEntity__uset_TABLENAME(this, jr_str("shipping"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShippingAddressesEntity__init_1(this: int64, p_userName: int64): int64
+	local l_userName: int64 = p_userName
+	StreetAddressesEntity__init_1(this, l_userName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ShippingAddressesEntity__initFields(this)
+	ShippingAddressesEntity__u_setTableName_1__hS(this, ShippingAddressesEntity__uget_TABLENAME(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShippingAddressesEntity__new_1(p_userName: int64): int64
+	ShippingAddressesEntity__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ShippingAddressesEntity local jv_t1: int64 = jsize_ShippingAddressesEntity in jnew(jv_t0, jv_t1) end)
+	ShippingAddressesEntity__init_1(this, p_userName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

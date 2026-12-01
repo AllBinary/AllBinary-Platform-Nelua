@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.game.ag.layer.pickup.life
+-- jclass LifePickedUpLayerInterfaceFactory extends PickedUpLayerInterfaceFactory implements PickupProcessorInterface
+-- jfield LifePickedUpLayerInterfaceFactory pool
+global LifePickedUpLayerInterfaceFactory__sinit: int64 = 0
+global LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface: int64 = 0
+function LifePickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface(): int64
+	LifePickedUpLayerInterfaceFactory__clinit()
+	return LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface
+end
+function LifePickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(v: int64): int64
+	LifePickedUpLayerInterfaceFactory__clinit()
+	LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = v
+	return v
+end
+function LifePickedUpLayerInterfaceFactory__clinit(): int64
+	if (LifePickedUpLayerInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	LifePickedUpLayerInterfaceFactory__sinit = 1
+	PickedUpLayerInterfaceFactory__clinit()
+	LifePickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+	return 0
+end
+function LifePickedUpLayerInterfaceFactory__initFields(this: int64): int64
+	LifePickedUpLayerInterfaceFactory__uset_pool(this, LifeLayerCircularStaticPool__new_2(LifeLayerFactory__new_0(), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LifePickedUpLayerInterfaceFactory__s_init_0(): int64
+	LifePickedUpLayerInterfaceFactory__clinit()
+	LifePickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(LifePickedUpLayerInterfaceFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LifePickedUpLayerInterfaceFactory__init_0(this: int64): int64
+	do local jv_t4: int64 = this local jv_t5: int64 = jgetf_LIFE(PickedUpLayerTypeFactory__s_getInstance_0()) local jv_t6: int64 = IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI((do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_RESOURCE(LifeResources__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end), 0), 10, 10) local jv_t7: int64 = jm_getInstance_1__hI((do local jv_t2: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t3: int64 = jgetf_RESOURCE(LifeResources__s_getInstance_0()) in jm_get_1__hS(jv_t2, jv_t3) end), 0) PickedUpLayerInterfaceFactory__init_3(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	LifePickedUpLayerInterfaceFactory__initFields(this)
+	return 0
+end
+function LifePickedUpLayerInterfaceFactory__new_0(): int64
+	LifePickedUpLayerInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LifePickedUpLayerInterfaceFactory local jv_t1: int64 = jsize_LifePickedUpLayerInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	LifePickedUpLayerInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LifePickedUpLayerInterfaceFactory__m_getTotal_0(this: int64): int64
+	return 1
+end
+function LifePickedUpLayerInterfaceFactory__s_getInstance_0(): int64
+	LifePickedUpLayerInterfaceFactory__clinit()
+	return LifePickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface()
+end
+function LifePickedUpLayerInterfaceFactory__m_process_1__pO(this: int64, p_sourceLayerInterface: int64): int64
+	local l_sourceLayerInterface: int64 = p_sourceLayerInterface
+	jm_visit_1__hO(LifePickedUpLayerInterfaceFactory__uget_pool(this), l_sourceLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.graphics.color
+-- jclass BasicColorSetUtil extends Object
+global BasicColorSetUtil__sinit: int64 = 0
+global BasicColorSetUtil__sv_instance: int64 = 0
+function BasicColorSetUtil__sget_instance(): int64
+	BasicColorSetUtil__clinit()
+	return BasicColorSetUtil__sv_instance
+end
+function BasicColorSetUtil__sset_instance(v: int64): int64
+	BasicColorSetUtil__clinit()
+	BasicColorSetUtil__sv_instance = v
+	return v
+end
+function BasicColorSetUtil__clinit(): int64
+	if (BasicColorSetUtil__sinit ~= 0) then
+		return 0
+	end
+	BasicColorSetUtil__sinit = 1
+	Object__clinit()
+	BasicColorSetUtil__sv_instance = BasicColorSetUtil__new_0()
+	return 0
+end
+function BasicColorSetUtil__initFields(this: int64): int64
+	return 0
+end
+function BasicColorSetUtil__s_getInstance_0(): int64
+	BasicColorSetUtil__clinit()
+	return BasicColorSetUtil__sget_instance()
+end
+function BasicColorSetUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicColorSetUtil__initFields(this)
+	return 0
+end
+function BasicColorSetUtil__new_0(): int64
+	BasicColorSetUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicColorSetUtil local jv_t1: int64 = jsize_BasicColorSetUtil in jnew(jv_t0, jv_t1) end)
+	BasicColorSetUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicColorSetUtil__m_setBasicColorP_2__pOO(this: int64, p_graphics: int64, p_basicColor: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_basicColor: int64 = p_basicColor
+	jm_setColor_1__hI(l_graphics, jm_intValue_0(l_basicColor))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicColorSetUtil__m_setBasicColorP3_3__pOOI(this: int64, p_graphics: int64, p_basicColor: int64, p_value: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_basicColor: int64 = p_basicColor
+	local l_value: int64 = p_value
+	jm_setColor_1__hI(l_graphics, l_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,131 @@
+-- jpackage org.allbinary.business.category.store
+-- jclass StoreCategoryFactory extends CategoryAbstractFactory implements CategoryFactoryInterface
+-- jfield StoreCategoryFactory logUtil transformInfoInterface
+global StoreCategoryFactory__sinit: int64 = 0
+function StoreCategoryFactory__clinit(): int64
+	if (StoreCategoryFactory__sinit ~= 0) then
+		return 0
+	end
+	StoreCategoryFactory__sinit = 1
+	CategoryAbstractFactory__clinit()
+	return 0
+end
+function StoreCategoryFactory__initFields(this: int64): int64
+	StoreCategoryFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreCategoryFactory__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	CategoryAbstractFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreCategoryFactory__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_CATEGORY(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = StoreCategoryFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_START(StoreCategoryFactory__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("StoreCategoryFactory(TransformInfoInterface transformInfoInterface)") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	StoreCategoryFactory__uset_transformInfoInterface(this, l_transformInfoInterface)
+	return 0
+end
+function StoreCategoryFactory__new_1(p_transformInfoInterface: int64): int64
+	StoreCategoryFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreCategoryFactory local jv_t1: int64 = jsize_StoreCategoryFactory in jnew(jv_t0, jv_t1) end)
+	StoreCategoryFactory__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreCategoryFactory__m_getRootInstance_0(this: int64): int64
+	while true do
+		local l_categoryPropertiesFactoryInterface: int64 = RootStoreCategoryPropertiesFactory__new_1(StoreCategoryFactory__uget_transformInfoInterface(this))
+		if (jexc ~= 0) then
+			break
+		end
+		return Category__new_1(l_categoryPropertiesFactoryInterface)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = StoreCategoryFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getInstance(String, int)") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreCategoryFactory__m_getRootInstance_1__pO(this: int64, p_categoryPath: int64): int64
+	local l_categoryPath: int64 = p_categoryPath
+	while true do
+		local l_level: int64 = CategoryUtil__s_getPathLevel_1__hO(l_categoryPath)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_categoryPropertiesFactoryInterface: int64 = RootStoreCategoryPropertiesFactory__new_2(StoreCategoryFactory__uget_transformInfoInterface(this), l_categoryPath)
+		if (jexc ~= 0) then
+			break
+		end
+		return Category__new_2(l_categoryPropertiesFactoryInterface, l_level)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = StoreCategoryFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getInstance(String, int)") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreCategoryFactory__m_getRootInstanceFromNode_1__pO(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	while true do
+		local l_categoryPropertiesFactoryInterface: int64 = RootStoreCategoryPropertiesFactory__new_2(StoreCategoryFactory__uget_transformInfoInterface(this), l_node)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_categoryPath: int64 = (do local jv_t0: int64 = CategoryUtil__s_getNameFromNode_1__hO(l_node) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_level: int64 = CategoryUtil__s_getPathLevel_1__hO(l_categoryPath)
+		if (jexc ~= 0) then
+			break
+		end
+		return Category__new_2(l_categoryPropertiesFactoryInterface, l_level)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = StoreCategoryFactory__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(StoreCategoryFactory__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getInstance(String, int)") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

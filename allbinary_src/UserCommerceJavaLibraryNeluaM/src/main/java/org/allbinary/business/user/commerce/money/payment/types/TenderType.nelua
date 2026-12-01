@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.types
+-- jclass TenderType extends Object
+-- jfield TenderType name
+global TenderType__sinit: int64 = 0
+function TenderType__clinit(): int64
+	if (TenderType__sinit ~= 0) then
+		return 0
+	end
+	TenderType__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TenderType__initFields(this: int64): int64
+	return 0
+end
+function TenderType__init_1(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TenderType__initFields(this)
+	TenderType__uset_name(this, l_name)
+	return 0
+end
+function TenderType__new_1(p_name: int64): int64
+	TenderType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TenderType local jv_t1: int64 = jsize_TenderType in jnew(jv_t0, jv_t1) end)
+	TenderType__init_1(this, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TenderType__m_isEqual_1__pO(this: int64, p_tenderType: int64): int64
+	local l_tenderType: int64 = p_tenderType
+	if ((do local jv_t0: int64 = jm_toString_0(this) local jv_t1: int64 = jm_toString_0(l_tenderType) in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function TenderType__m_toString_0(this: int64): int64
+	return TenderType__uget_name(this)
+end
+

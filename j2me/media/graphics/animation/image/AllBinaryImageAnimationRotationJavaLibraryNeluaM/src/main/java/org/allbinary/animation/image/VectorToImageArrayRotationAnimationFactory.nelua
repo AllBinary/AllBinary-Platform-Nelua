@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.animation.image
+-- jclass VectorToImageArrayRotationAnimationFactory extends BaseImageAnimationFactory
+-- jfield VectorToImageArrayRotationAnimationFactory imageArray angleIncrement
+global VectorToImageArrayRotationAnimationFactory__sinit: int64 = 0
+function VectorToImageArrayRotationAnimationFactory__clinit(): int64
+	if (VectorToImageArrayRotationAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	VectorToImageArrayRotationAnimationFactory__sinit = 1
+	BaseImageAnimationFactory__clinit()
+	return 0
+end
+function VectorToImageArrayRotationAnimationFactory__initFields(this: int64): int64
+	VectorToImageArrayRotationAnimationFactory__uset_imageArray(this, NullImage__sget_NULL_IMAGE_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorToImageArrayRotationAnimationFactory__init_3(this: int64, p_vectorInfo: int64, p_basicColor: int64, p_animationBehaviorFactory: int64): int64
+	local l_vectorInfo: int64 = p_vectorInfo
+	local l_basicColor: int64 = p_basicColor
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	do local jv_t7: int64 = this local jv_t8: int64 = (do local jv_t3: int64 = AnimationFrameToImageUtil__s_getInstance_0() local jv_t4: int64 = jm_getWidth_0(l_vectorInfo) local jv_t5: int64 = jm_getHeight_0(l_vectorInfo) local jv_t6: int64 = (do local jv_t0: int64 = jm_getPoints_0(l_vectorInfo) local jv_t1: int64 = l_basicColor local jv_t2: int64 = jm_getOrCreateInstance_0(l_animationBehaviorFactory) in VectorAnimation__s_createVectorAnimation_3__hUOU(jv_t0, jv_t1, jv_t2) end) in jm_getInstanceTranslate_3__hIIU(jv_t3, jv_t4, jv_t5, jv_t6) end) local jv_t9: int64 = PrimitiveIntUtil__s_getArrayInstance_0() local jv_t10: int64 = l_animationBehaviorFactory BaseImageAnimationFactory__init_7(jv_t7, jv_t8, jv_t9, 0, 0, 0, 0, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorToImageArrayRotationAnimationFactory__initFields(this)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorToImageArrayRotationAnimationFactory__new_3(p_vectorInfo: int64, p_basicColor: int64, p_animationBehaviorFactory: int64): int64
+	VectorToImageArrayRotationAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VectorToImageArrayRotationAnimationFactory local jv_t1: int64 = jsize_VectorToImageArrayRotationAnimationFactory in jnew(jv_t0, jv_t1) end)
+	VectorToImageArrayRotationAnimationFactory__init_3(this, p_vectorInfo, p_basicColor, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VectorToImageArrayRotationAnimationFactory__m_init_0(this: int64): int64
+	local l_angleFactory: int64 = AngleFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorToImageArrayRotationAnimationFactory__uset_angleIncrement(this, (do local jv_t0: int64 = jgetf_TOTAL_ANGLE(l_angleFactory) local jv_t1: int64 = jm_getGameControlFidelity_0(GameConfigurationCentral__s_getInstance_0()) in jidiv(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorToImageArrayRotationAnimationFactory__uset_imageArray(this, (do local jv_t2: int64 = ImageToRotationImageArrayUtil__s_getInstance_0() local jv_t3: int64 = jm_getImage_0(this) local jv_t4: int64 = jm_getAngleIncrement_0(this) local jv_t5: int64 = jgetf_TOTAL_ANGLE(l_angleFactory) in jm_generate_3__hUII(jv_t2, jv_t3, jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorToImageArrayRotationAnimationFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	if ((jgetf_dx(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) ~= 0) or (jgetf_dy(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) ~= 0)) then
+		return (do local jv_t0: int64 = VectorToImageArrayRotationAnimationFactory__uget_imageArray(this) local jv_t1: int64 = AngleInfo__s_getInstance_1__hI(jr_i16(jm_getAngleIncrement_0(this))) local jv_t2: int64 = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()) local jv_t3: int64 = jgetf_dx(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t4: int64 = jgetf_dy(VectorToImageArrayRotationAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t5: int64 = jm_getOrCreateInstance_0(VectorToImageArrayRotationAnimationFactory__uget_animationBehaviorFactory(this)) in AdjustedImageArrayRotationAnimation__new_6(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end)
+	else
+		return (do local jv_t6: int64 = VectorToImageArrayRotationAnimationFactory__uget_imageArray(this) local jv_t7: int64 = AngleInfo__s_getInstance_1__hI(jr_i16(VectorToImageArrayRotationAnimationFactory__uget_angleIncrement(this))) local jv_t8: int64 = jgetf_TOTAL_ANGLE(AngleFactory__s_getInstance_0()) local jv_t9: int64 = jm_getOrCreateInstance_0(VectorToImageArrayRotationAnimationFactory__uget_animationBehaviorFactory(this)) in AdjustedImageArrayRotationAnimation__s_createAnimation_4__hAUIU(jv_t6, jv_t7, jv_t8, jv_t9) end)
+	end
+	return 0
+end
+function VectorToImageArrayRotationAnimationFactory__m_getAngleIncrement_0(this: int64): int64
+	return VectorToImageArrayRotationAnimationFactory__uget_angleIncrement(this)
+end
+function VectorToImageArrayRotationAnimationFactory__m_setInitialScale_1__pO(this: int64, p_scaleProperties: int64): int64
+	local l_scaleProperties: int64 = p_scaleProperties
+	return 0
+end
+

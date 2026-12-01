@@ -1,0 +1,149 @@
+-- jpackage org.allbinary.bundle.logic.system.loader
+-- jclass CryptService extends Object
+-- jfield CryptService logUtil commonStrings abCryptUtil
+global CryptService__sinit: int64 = 0
+function CryptService__clinit(): int64
+	if (CryptService__sinit ~= 0) then
+		return 0
+	end
+	CryptService__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CryptService__initFields(this: int64): int64
+	CryptService__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CryptService__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CryptService__uset_abCryptUtil(this, AbCryptUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CryptService__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CryptService__initFields(this)
+	do local jv_t0: int64 = Globals__s_getInstance_0() local jv_t1: int64 = jm_getClassLoader_0(jr_classNameOf(this)) local jv_t2: int64 = jr_str("./") jm_init_2__hUS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = CryptService__uget_logUtil(this) local jv_t4: int64 = jr_concat(jr_str("Set Globals: "), URLGLOBALS__s_getWebappPath_0()) local jv_t5: int64 = this local jv_t6: int64 = jgetf_CONSTRUCTOR(CryptService__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CryptService__new_0(): int64
+	CryptService__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CryptService local jv_t1: int64 = jsize_CryptService in jnew(jv_t0, jv_t1) end)
+	CryptService__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CryptService__m_getDecryptedInputStream_3__pOSO(this: int64, p_abeClientInformation: int64, p_name: int64, p_inputStream: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_name: int64 = p_name
+	local l_inputStream: int64 = p_inputStream
+	while true do
+		local l_key: int64 = jm_getKey_2__hOS(AbKeys__s_getInstance_0(), l_abeClientInformation, l_name)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_decrypted: int64 = jm_decrypt_2__hOS(CryptService__uget_abCryptUtil(this), l_inputStream, l_key)
+		if (jexc ~= 0) then
+			break
+		end
+		return ByteArrayInputStream__new_1(l_decrypted)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_showLicenseDialog_2__hOU(this, l_abeClientInformation, l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		jm_showLicenseDialog_2__hOU(this, l_abeClientInformation, l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CryptService__m_showLicenseDialog_2__pOO(this: int64, p_abeClientInformation: int64, p_e: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_e: int64 = p_e
+	while true do
+		do local jv_t0: int64 = CryptService__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(CryptService__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(CryptService__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSO(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_basicTextJDialog: int64 = BasicTextJDialog__new_1(jm_getMessage_0(l_e))
+		if (jexc ~= 0) then
+			break
+		end
+		while true do
+			local l_abeLicenseInterface: int64 = jm_getLicenseInstance_1__hO(AbeLicenseInterfaceFactory__s_getInstance_0(), l_abeClientInformation)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_abeLicenseInterface ~= AbeNoLicense__s_getInstance_0()) then
+				if jt(jm_isValid_0(l_abeLicenseInterface)) then
+					jm_setText_1__hS(l_basicTextJDialog, jr_str("Subscription Invalid"))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			break
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+			local l_e2: int64 = jexc
+			jexc = 0
+			do local jv_t5: int64 = CryptService__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(CryptService__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_INIT(CryptService__uget_commonStrings(this)) local jv_t9: int64 = l_e2 jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_addCloseListener_1__hO(l_basicTextJDialog, ExitCloseListener__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setVisible_1__hZ(l_basicTextJDialog, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e3: int64 = jexc
+		jexc = 0
+		do local jv_t10: int64 = CryptService__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(CryptService__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_INIT(CryptService__uget_commonStrings(this)) local jv_t14: int64 = l_e3 jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

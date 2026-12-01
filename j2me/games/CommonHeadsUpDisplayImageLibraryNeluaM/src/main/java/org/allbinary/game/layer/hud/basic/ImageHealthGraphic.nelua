@@ -1,0 +1,109 @@
+-- jpackage org.allbinary.game.layer.hud.basic
+-- jclass ImageHealthGraphic extends HealthGraphic
+-- jfield ImageHealthGraphic image
+global ImageHealthGraphic__sinit: int64 = 0
+function ImageHealthGraphic__clinit(): int64
+	if (ImageHealthGraphic__sinit ~= 0) then
+		return 0
+	end
+	ImageHealthGraphic__sinit = 1
+	HealthGraphic__clinit()
+	return 0
+end
+function ImageHealthGraphic__initFields(this: int64): int64
+	return 0
+end
+function ImageHealthGraphic__init_4(this: int64, p_animationInterface: int64, p_healthInterface: int64, p_location: int64, p_direction: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	local l_healthInterface: int64 = p_healthInterface
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	HealthGraphic__init_4(this, l_animationInterface, l_healthInterface, l_location, l_direction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageHealthGraphic__initFields(this)
+	ImageHealthGraphic__uset_image(this, jr_newArray(jm_getMaxHealth_0(ImageHealthGraphic__uget_healthInterface(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageCacheFactory: int64 = ImageCacheFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_numOfHealth: int64 = 0
+		local jfirst_N71179: boolean = true
+		while true do
+			if (not jfirst_N71179) then
+				l_numOfHealth = ji((l_numOfHealth + 1))
+			end
+			jfirst_N71179 = false
+			if (not (l_numOfHealth <= ImageHealthGraphic__uget_max(this))) then
+				break
+			end
+			do local jv_t0: int64 = ImageHealthGraphic__uget_image(this) local jv_t1: int64 = l_numOfHealth local jv_t2: int64 = jm_get_3__hOII(l_imageCacheFactory, this, ji((l_numOfHealth + ji((1 * 10)))), 10) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_numOfHealth_d1: int64 = 0
+		local jfirst_N71337: boolean = true
+		while true do
+			if (not jfirst_N71337) then
+				l_numOfHealth_d1 = ji((l_numOfHealth_d1 + 1))
+			end
+			jfirst_N71337 = false
+			if (not (l_numOfHealth_d1 <= ImageHealthGraphic__uget_max(this))) then
+				break
+			end
+			do
+				local l_index: int64 = 0
+				local jfirst_N71345: boolean = true
+				while true do
+					if (not jfirst_N71345) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N71345 = false
+					if (not (l_index < l_numOfHealth_d1)) then
+						break
+					end
+					do local jv_t3: int64 = ImageHealthGraphic__uget_animationInterface(this) local jv_t4: int64 = jm_getGraphics_0(jr_aget(ImageHealthGraphic__uget_image(this), l_numOfHealth_d1)) local jv_t5: int64 = ji((l_numOfHealth_d1 * 10)) jm_paint_3__hUII(jv_t3, jv_t4, jv_t5, 0) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageHealthGraphic__new_4(p_animationInterface: int64, p_healthInterface: int64, p_location: int64, p_direction: int64): int64
+	ImageHealthGraphic__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageHealthGraphic local jv_t1: int64 = jsize_ImageHealthGraphic in jnew(jv_t0, jv_t1) end)
+	ImageHealthGraphic__init_4(this, p_animationInterface, p_healthInterface, p_location, p_direction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageHealthGraphic__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	do local jv_t2: int64 = l_graphics local jv_t3: int64 = (do local jv_t0: int64 = ImageHealthGraphic__uget_image(this) local jv_t1: int64 = ImageHealthGraphic__uget_max(this) in jr_aget(jv_t0, jv_t1) end) local jv_t4: int64 = ImageHealthGraphic__uget_x(this) local jv_t5: int64 = ImageHealthGraphic__uget_y(this) local jv_t6: int64 = Anchor__sget_TOP_LEFT() jm_drawImage_4__hOUUI(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

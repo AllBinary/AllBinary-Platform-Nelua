@@ -1,0 +1,77 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonsListBuilder extends BaseTouchInput
+-- jfield TouchButtonsListBuilder baseTouchInputList
+global TouchButtonsListBuilder__sinit: int64 = 0
+function TouchButtonsListBuilder__clinit(): int64
+	if (TouchButtonsListBuilder__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonsListBuilder__sinit = 1
+	BaseTouchInput__clinit()
+	return 0
+end
+function TouchButtonsListBuilder__initFields(this: int64): int64
+	TouchButtonsListBuilder__uset_baseTouchInputList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsListBuilder__init_0(this: int64): int64
+	BaseTouchInput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TouchButtonsListBuilder__initFields(this)
+end
+function TouchButtonsListBuilder__new_0(): int64
+	TouchButtonsListBuilder__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonsListBuilder local jv_t1: int64 = jsize_TouchButtonsListBuilder in jnew(jv_t0, jv_t1) end)
+	TouchButtonsListBuilder__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchButtonsListBuilder__m_addList_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_size: int64 = jm_size_0(TouchButtonsListBuilder__uget_baseTouchInputList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_baseTouchInput: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N66811: boolean = true
+		while true do
+			if (not jfirst_N66811) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66811 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_baseTouchInput = jm_get_1__hI(TouchButtonsListBuilder__uget_baseTouchInputList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addAllList_1__hU(l_list, jm_getList_0(l_baseTouchInput))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsListBuilder__m_add_1__pO(this: int64, p_baseTouchInput: int64): int64
+	local l_baseTouchInput: int64 = p_baseTouchInput
+	jm_add_1__hO(TouchButtonsListBuilder__uget_baseTouchInputList(this), l_baseTouchInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

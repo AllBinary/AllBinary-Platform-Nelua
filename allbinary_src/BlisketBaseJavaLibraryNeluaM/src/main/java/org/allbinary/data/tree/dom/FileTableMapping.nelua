@@ -1,0 +1,128 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass FileTableMapping extends Object implements TableMappingInterface
+-- jfield FileTableMapping file
+global FileTableMapping__sinit: int64 = 0
+function FileTableMapping__clinit(): int64
+	if (FileTableMapping__sinit ~= 0) then
+		return 0
+	end
+	FileTableMapping__sinit = 1
+	Object__clinit()
+	return 0
+end
+function FileTableMapping__initFields(this: int64): int64
+	return 0
+end
+function FileTableMapping__init_1(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileTableMapping__initFields(this)
+	FileTableMapping__uset_file(this, l_file)
+	return 0
+end
+function FileTableMapping__new_1(p_file: int64): int64
+	FileTableMapping__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileTableMapping local jv_t1: int64 = jsize_FileTableMapping in jnew(jv_t0, jv_t1) end)
+	FileTableMapping__init_1(this, p_file)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileTableMapping__m_getKey_0(this: int64): int64
+	return jm_getPath_0(FileTableMapping__uget_file(this))
+end
+function FileTableMapping__m_toVector_0(this: int64): int64
+	local l_filePropertyVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_filePropertyVector, jm_getAbsolutePath_0(FileTableMapping__uget_file(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_filePropertyVector, jm_getCanonicalPath_0(FileTableMapping__uget_file(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_filePropertyVector, jm_getName_0(FileTableMapping__uget_file(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_filePropertyVector, jm_getParent_0(FileTableMapping__uget_file(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_filePropertyVector, jm_getPath_0(FileTableMapping__uget_file(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_filePropertyVector
+end
+function FileTableMapping__m_toHashMap_0(this: int64): int64
+	local l_filePropertyHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pathData: int64 = AbPathData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pathUtil: int64 = PathUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rootFileName: int64 = jm_getNameFromPath_1__hS(l_pathData, jm_getWithoutExtension_1__hS(l_pathUtil, jm_getPath_0(FileTableMapping__uget_file(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fileData: int64 = FileData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_filePropertyHashMap, jgetf_ROOT_NAME(l_fileData), l_rootFileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_filePropertyHashMap local jv_t1: int64 = jgetf_ISFILE(l_fileData) local jv_t2: int64 = jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isFile_0(FileTableMapping__uget_file(this)))) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_filePropertyHashMap local jv_t4: int64 = jgetf_ISDIRECTORY(l_fileData) local jv_t5: int64 = jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isDirectory_0(FileTableMapping__uget_file(this)))) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_filePropertyHashMap local jv_t7: int64 = jgetf_ISHIDDEN(l_fileData) local jv_t8: int64 = jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isHidden_0(FileTableMapping__uget_file(this)))) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_filePropertyHashMap local jv_t10: int64 = jgetf_ISABSOLUTE(l_fileData) local jv_t11: int64 = jm_toString_0(Boolean__s_valueOf_1__hZ(jm_isAbsolute_0(FileTableMapping__uget_file(this)))) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_filePropertyHashMap local jv_t13: int64 = jgetf_ABSOLUTE_PATH(l_fileData) local jv_t14: int64 = jm_getAbsolutePath_0(FileTableMapping__uget_file(this)) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_filePropertyHashMap local jv_t16: int64 = jgetf_CANONICAL_PATH(l_fileData) local jv_t17: int64 = jm_getCanonicalPath_0(FileTableMapping__uget_file(this)) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_filePropertyHashMap local jv_t19: int64 = jgetf_NAME(l_fileData) local jv_t20: int64 = jm_getName_0(FileTableMapping__uget_file(this)) jm_put_2__hSS(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_filePropertyHashMap local jv_t22: int64 = jgetf_PARENT(l_fileData) local jv_t23: int64 = jm_getParent_0(FileTableMapping__uget_file(this)) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_filePropertyHashMap local jv_t25: int64 = jgetf_PATH(l_fileData) local jv_t26: int64 = jm_getPath_0(FileTableMapping__uget_file(this)) jm_put_2__hSS(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_filePropertyHashMap
+end
+

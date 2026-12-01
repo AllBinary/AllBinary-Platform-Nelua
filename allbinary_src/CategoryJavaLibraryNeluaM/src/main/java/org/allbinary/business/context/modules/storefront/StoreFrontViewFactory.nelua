@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.business.context.modules.storefront
+-- jclass StoreFrontViewFactory extends Object
+-- jfield StoreFrontViewFactory logUtil
+global StoreFrontViewFactory__sinit: int64 = 0
+function StoreFrontViewFactory__clinit(): int64
+	if (StoreFrontViewFactory__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontViewFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StoreFrontViewFactory__initFields(this: int64): int64
+	StoreFrontViewFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontViewFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontViewFactory__initFields(this)
+	return 0
+end
+function StoreFrontViewFactory__new_0(): int64
+	StoreFrontViewFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontViewFactory local jv_t1: int64 = jsize_StoreFrontViewFactory in jnew(jv_t0, jv_t1) end)
+	StoreFrontViewFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontViewFactory__s_getInstance_1__pS(p_storeName: int64): int64
+	StoreFrontViewFactory__clinit()
+	local l_storeName: int64 = p_storeName
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_storeFronts: int64 = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		return StoreFrontView__new_1(jm_getStoreFrontInterface_1__hS(l_storeFronts, l_storeName))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_FACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = l_logUtil local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = jr_str("StoreFrontFactory") local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSSSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,98 @@
+-- jpackage org.allbinary.game.ag.layer.weapon.mine
+-- jclass MineLayer extends SimpleWeaponLayer
+-- jfield MineLayer viewPositionEventHandler
+global MineLayer__sinit: int64 = 0
+global MineLayer__sv_NAME: int64 = 0
+function MineLayer__sget_NAME(): int64
+	MineLayer__clinit()
+	return MineLayer__sv_NAME
+end
+function MineLayer__sset_NAME(v: int64): int64
+	MineLayer__clinit()
+	MineLayer__sv_NAME = v
+	return v
+end
+function MineLayer__clinit(): int64
+	if (MineLayer__sinit ~= 0) then
+		return 0
+	end
+	MineLayer__sinit = 1
+	SimpleWeaponLayer__clinit()
+	MineLayer__sv_NAME = jr_str("MineLayer")
+	return 0
+end
+function MineLayer__initFields(this: int64): int64
+	MineLayer__uset_viewPositionEventHandler(this, ViewPositionEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineLayer__init_1(this: int64, p_viewPosition: int64): int64
+	local l_viewPosition: int64 = p_viewPosition
+	do local jv_t2: int64 = this local jv_t3: int64 = MineLayer__sget_NAME() local jv_t4: int64 = RemoteInfo__sget_REMOTE_INFO() local jv_t5: int64 = jm_getMovmentInstance_0(NoMovementFactory__s_getInstance_0()) local jv_t6: int64 = jm_getInstance_1__hI((do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_RESOURCE(MineWeaponResources__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end), 0) local jv_t7: int64 = SimpleWeaponLayer__s_createDestroyed_0() local jv_t8: int64 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 10, 10) local jv_t9: int64 = l_viewPosition SimpleWeaponLayer__init_8(jv_t2, jv_t3, jv_t4, (-1), jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineLayer__initFields(this)
+	return 0
+end
+function MineLayer__new_1(p_viewPosition: int64): int64
+	MineLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MineLayer local jv_t1: int64 = jsize_MineLayer in jnew(jv_t0, jv_t1) end)
+	MineLayer__init_1(this, p_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MineLayer__m_initXYZ_3__pIII(this: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jm_setPosition_3__hIII(this, ji((l_x + 5)), ji((l_y + 5)), l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListener_1__hO(MineLayer__uget_viewPositionEventHandler(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = DropWeaponSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineLayer__m_damage_2__pII(this: int64, p_damage: int64, p_damageType: int64): int64
+	local l_damage: int64 = p_damage
+	local l_damageType: int64 = p_damageType
+	MineLayer__uset_totalDamage(this, ji((jm_getInitDamage_0(this) + 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineLayer__m_getDamage_1__pI(this: int64, p_damageType: int64): int64
+	local l_damageType: int64 = p_damageType
+	SimpleWeaponLayer__m_getDamage_1__hI(this, l_damageType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getInitDamage_0(this)
+end
+function MineLayer__m_setDestroyed_1__pZ(this: int64, p_destroyed: int64): int64
+	local l_destroyed: int64 = p_destroyed
+	SimpleWeaponLayer__m_setDestroyed_1__hZ(this, l_destroyed)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isDestroyed_0(this)) then
+		jm_removeListener_1__hO(MineLayer__uget_viewPositionEventHandler(this), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

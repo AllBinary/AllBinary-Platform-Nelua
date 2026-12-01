@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.business.user.role
+-- jclass UserRole extends Object implements Serializable
+-- jfield UserRole basicUserRole userFactoryInterface
+global UserRole__sinit: int64 = 0
+function UserRole__clinit(): int64
+	if (UserRole__sinit ~= 0) then
+		return 0
+	end
+	UserRole__sinit = 1
+	Object__clinit()
+	return 0
+end
+function UserRole__initFields(this: int64): int64
+	return 0
+end
+function UserRole__init_2(this: int64, p_aBasicUserRole: int64, p_aUserFactoryInterface: int64): int64
+	local l_aBasicUserRole: int64 = p_aBasicUserRole
+	local l_aUserFactoryInterface: int64 = p_aUserFactoryInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserRole__initFields(this)
+	UserRole__uset_basicUserRole(this, l_aBasicUserRole)
+	UserRole__uset_userFactoryInterface(this, l_aUserFactoryInterface)
+	return 0
+end
+function UserRole__new_2(p_aBasicUserRole: int64, p_aUserFactoryInterface: int64): int64
+	UserRole__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserRole local jv_t1: int64 = jsize_UserRole in jnew(jv_t0, jv_t1) end)
+	UserRole__init_2(this, p_aBasicUserRole, p_aUserFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserRole__m_toString_0(this: int64): int64
+	return jm_toString_0(UserRole__uget_basicUserRole(this))
+end
+function UserRole__m_getBasicUserRole_0(this: int64): int64
+	return UserRole__uget_basicUserRole(this)
+end
+function UserRole__m_getUserFactory_0(this: int64): int64
+	return UserRole__uget_userFactoryInterface(this)
+end
+function UserRole__m_getSessionTimeout_0(this: int64): int64
+	return jm_getSessionTimeout_0(UserRole__uget_basicUserRole(this))
+end
+function UserRole__m_getSessionInactivityTimeout_0(this: int64): int64
+	return jm_getSessionInactivityTimeout_0(UserRole__uget_basicUserRole(this))
+end
+

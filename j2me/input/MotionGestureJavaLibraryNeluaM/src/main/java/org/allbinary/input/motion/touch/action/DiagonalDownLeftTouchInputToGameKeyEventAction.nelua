@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.input.motion.touch.action
+-- jclass DiagonalDownLeftTouchInputToGameKeyEventAction extends GameKeyCompleteMotionGestureInputEvent
+global DiagonalDownLeftTouchInputToGameKeyEventAction__sinit: int64 = 0
+global DiagonalDownLeftTouchInputToGameKeyEventAction__sv_instance: int64 = 0
+function DiagonalDownLeftTouchInputToGameKeyEventAction__sget_instance(): int64
+	DiagonalDownLeftTouchInputToGameKeyEventAction__clinit()
+	return DiagonalDownLeftTouchInputToGameKeyEventAction__sv_instance
+end
+function DiagonalDownLeftTouchInputToGameKeyEventAction__sset_instance(v: int64): int64
+	DiagonalDownLeftTouchInputToGameKeyEventAction__clinit()
+	DiagonalDownLeftTouchInputToGameKeyEventAction__sv_instance = v
+	return v
+end
+function DiagonalDownLeftTouchInputToGameKeyEventAction__clinit(): int64
+	if (DiagonalDownLeftTouchInputToGameKeyEventAction__sinit ~= 0) then
+		return 0
+	end
+	DiagonalDownLeftTouchInputToGameKeyEventAction__sinit = 1
+	GameKeyCompleteMotionGestureInputEvent__clinit()
+	DiagonalDownLeftTouchInputToGameKeyEventAction__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function DiagonalDownLeftTouchInputToGameKeyEventAction__initFields(this: int64): int64
+	return 0
+end
+function DiagonalDownLeftTouchInputToGameKeyEventAction__s_getInstance_0(): int64
+	DiagonalDownLeftTouchInputToGameKeyEventAction__clinit()
+	if (do local jl_t0: int64 = DiagonalDownLeftTouchInputToGameKeyEventAction__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		DiagonalDownLeftTouchInputToGameKeyEventAction__sset_instance(DiagonalDownLeftTouchInputToGameKeyEventAction__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return DiagonalDownLeftTouchInputToGameKeyEventAction__sget_instance()
+end
+function DiagonalDownLeftTouchInputToGameKeyEventAction__init_0(this: int64): int64
+	do local jv_t0: int64 = this local jv_t1: int64 = jr_str("Diagonal Down Left Action") local jv_t2: int64 = jgetf_DIAGONAL_DOWN_LEFT(TouchMotionGestureFactory__s_getInstance_0()) local jv_t3: int64 = jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())) GameKeyCompleteMotionGestureInputEvent__init_3(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	DiagonalDownLeftTouchInputToGameKeyEventAction__initFields(this)
+	return 0
+end
+function DiagonalDownLeftTouchInputToGameKeyEventAction__new_0(): int64
+	DiagonalDownLeftTouchInputToGameKeyEventAction__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DiagonalDownLeftTouchInputToGameKeyEventAction local jv_t1: int64 = jsize_DiagonalDownLeftTouchInputToGameKeyEventAction in jnew(jv_t0, jv_t1) end)
+	DiagonalDownLeftTouchInputToGameKeyEventAction__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

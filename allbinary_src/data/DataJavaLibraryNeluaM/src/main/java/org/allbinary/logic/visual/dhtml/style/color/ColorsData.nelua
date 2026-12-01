@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.color
+-- jclass ColorsData extends Object
+-- jfield ColorsData NAME
+global ColorsData__sinit: int64 = 0
+global ColorsData__sv_instance: int64 = 0
+function ColorsData__sget_instance(): int64
+	ColorsData__clinit()
+	return ColorsData__sv_instance
+end
+function ColorsData__sset_instance(v: int64): int64
+	ColorsData__clinit()
+	ColorsData__sv_instance = v
+	return v
+end
+function ColorsData__clinit(): int64
+	if (ColorsData__sinit ~= 0) then
+		return 0
+	end
+	ColorsData__sinit = 1
+	Object__clinit()
+	ColorsData__sv_instance = ColorsData__new_0()
+	return 0
+end
+function ColorsData__initFields(this: int64): int64
+	ColorsData__uset_NAME(this, jr_str("COLORS_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorsData__s_getInstance_0(): int64
+	ColorsData__clinit()
+	return ColorsData__sget_instance()
+end
+function ColorsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorsData__initFields(this)
+	return 0
+end
+function ColorsData__new_0(): int64
+	ColorsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorsData local jv_t1: int64 = jsize_ColorsData in jnew(jv_t0, jv_t1) end)
+	ColorsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

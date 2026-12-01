@@ -1,0 +1,103 @@
+-- jpackage admin.taghelpers
+-- jclass AuthenticationHelperUtil extends Object
+-- jfield AuthenticationHelperUtil logUtil
+global AuthenticationHelperUtil__sinit: int64 = 0
+global AuthenticationHelperUtil__sv_instance: int64 = 0
+function AuthenticationHelperUtil__sget_instance(): int64
+	AuthenticationHelperUtil__clinit()
+	return AuthenticationHelperUtil__sv_instance
+end
+function AuthenticationHelperUtil__sset_instance(v: int64): int64
+	AuthenticationHelperUtil__clinit()
+	AuthenticationHelperUtil__sv_instance = v
+	return v
+end
+function AuthenticationHelperUtil__clinit(): int64
+	if (AuthenticationHelperUtil__sinit ~= 0) then
+		return 0
+	end
+	AuthenticationHelperUtil__sinit = 1
+	Object__clinit()
+	AuthenticationHelperUtil__sv_instance = AuthenticationHelperUtil__new_0()
+	return 0
+end
+function AuthenticationHelperUtil__initFields(this: int64): int64
+	AuthenticationHelperUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AuthenticationHelperUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AuthenticationHelperUtil__initFields(this)
+end
+function AuthenticationHelperUtil__new_0(): int64
+	AuthenticationHelperUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AuthenticationHelperUtil local jv_t1: int64 = jsize_AuthenticationHelperUtil in jnew(jv_t0, jv_t1) end)
+	AuthenticationHelperUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AuthenticationHelperUtil__s_getInstance_0(): int64
+	AuthenticationHelperUtil__clinit()
+	return AuthenticationHelperUtil__sget_instance()
+end
+function AuthenticationHelperUtil__m_isAuthorized_2__pOS(this: int64, p_authenticationHelper: int64, p_filePath: int64): int64
+	local l_authenticationHelper: int64 = p_authenticationHelper
+	local l_filePath: int64 = p_filePath
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = AuthenticationHelperUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jgetf_START(CommonLabels__s_getInstance_0()), l_filePath) local jv_t4: int64 = this local jv_t5: int64 = jr_str("isAuthorized()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_endIndex: int64 = jm_getLastSeparatorIndex_1__hS(HttpRequestUtil__s_getInstance_0(), l_filePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fullPath: int64 = (do local jv_t8: int64 = (do local jv_t6: int64 = URLGLOBALS__s_getWebappPath_0() local jv_t7: int64 = jm_substring_2__hII(l_filePath, 0, l_endIndex) in jr_concat(jv_t6, jv_t7) end) local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t8, jv_t9) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_downloadFilePermissions: int64 = HttpFilePermissions__new_1(l_fullPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_userRoles: int64 = jm_getUserRoles_0(l_downloadFilePermissions)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_userRole: int64 = jm_getRole_0(l_authenticationHelper)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_basicUserRole: int64 = jm_getBasicUserRole_0(l_userRole)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_contains_1__hO(l_userRoles, l_basicUserRole)) then
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			jm_putF_3__hSOS(AuthenticationHelperUtil__uget_logUtil(this), jr_str("Authorized"), this, jr_str("isAuthorized()"))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 1
+	else
+		if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+			do local jv_t14: int64 = AuthenticationHelperUtil__uget_logUtil(this) local jv_t15: int64 = jr_concat(jr_str("Not Authorized: "), jm_toString_0(l_basicUserRole)) local jv_t16: int64 = this local jv_t17: int64 = jr_str("isAuthorized()") jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	return 0
+end
+

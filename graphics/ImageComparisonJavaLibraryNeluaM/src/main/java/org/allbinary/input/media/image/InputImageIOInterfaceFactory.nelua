@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.input.media.image
+-- jclass InputImageIOInterfaceFactory extends Object
+global InputImageIOInterfaceFactory__sinit: int64 = 0
+function InputImageIOInterfaceFactory__clinit(): int64
+	if (InputImageIOInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	InputImageIOInterfaceFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputImageIOInterfaceFactory__initFields(this: int64): int64
+	return 0
+end
+function InputImageIOInterfaceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputImageIOInterfaceFactory__initFields(this)
+	return 0
+end
+function InputImageIOInterfaceFactory__new_0(): int64
+	InputImageIOInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputImageIOInterfaceFactory local jv_t1: int64 = jsize_InputImageIOInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	InputImageIOInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputImageIOInterfaceFactory__s_getInstance_1__pO(p_imageType: int64): int64
+	InputImageIOInterfaceFactory__clinit()
+	local l_imageType: int64 = p_imageType
+	if (l_imageType == InputImageType__sget_CAPTURE()) then
+		return CapturedImageInputOutput__new_0()
+	elseif (l_imageType == InputImageType__sget_COMPARISON()) then
+		return ComparisonImageInputOutput__new_0()
+	elseif (l_imageType == InputImageType__sget_MOTION()) then
+		return MotionRectanglesImageInputOutput__new_0()
+	else
+		jthrow(Exception__new_1(jr_concat(jr_str("No ImageIOInterface for: "), jm_toString_0(l_imageType))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

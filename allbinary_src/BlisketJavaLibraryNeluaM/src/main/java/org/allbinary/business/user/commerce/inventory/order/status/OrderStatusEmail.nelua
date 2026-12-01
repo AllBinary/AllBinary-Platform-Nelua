@@ -1,0 +1,194 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.order.status
+-- jclass OrderStatusEmail extends Object
+-- jfield OrderStatusEmail logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
+global OrderStatusEmail__sinit: int64 = 0
+function OrderStatusEmail__clinit(): int64
+	if (OrderStatusEmail__sinit ~= 0) then
+		return 0
+	end
+	OrderStatusEmail__sinit = 1
+	Object__clinit()
+	return 0
+end
+function OrderStatusEmail__initFields(this: int64): int64
+	OrderStatusEmail__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderStatusEmail__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderStatusEmail__init_2(this: int64, p_abeClientInformation: int64, p_orderHistory: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_orderHistory: int64 = p_orderHistory
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderStatusEmail__initFields(this)
+	OrderStatusEmail__uset_abeClientInformation(this, l_abeClientInformation)
+	OrderStatusEmail__uset_orderHistory(this, l_orderHistory)
+	local l_storeName: int64 = jm_getStoreName_0(l_orderHistory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderStatusEmail__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderStatusEmail__uset_user(this, (do local jv_t0: int64 = UserEntityFactory__s_getInstance_0() local jv_t1: int64 = jm_getUserName_0(l_orderHistory) in jm_getUser_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderStatusEmail__new_2(p_abeClientInformation: int64, p_orderHistory: int64): int64
+	OrderStatusEmail__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OrderStatusEmail local jv_t1: int64 = jsize_OrderStatusEmail in jnew(jv_t0, jv_t1) end)
+	OrderStatusEmail__init_2(this, p_abeClientInformation, p_orderHistory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OrderStatusEmail__m_process_0(this: int64): int64
+	jm_notifyStoreAdmin_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_notifyUser_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderStatusEmail__m_notifyStoreAdmin_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this), jr_str("Order Email"), this, jr_str("emailStoreAdmin"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_adminEmailSubject: int64 = jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_adminEmailTextBody: int64 = (do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: ")) local jv_t3: int64 = jm_getUserName_0(OrderStatusEmail__uget_user(this)) in jr_concat(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_adminBasicEmailInfo: int64 = AdminEmailInfo__new_2(l_adminEmailSubject, l_adminEmailTextBody)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeAdminBasicEmailInfo: int64 = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_adminEmailSubject, l_adminEmailTextBody)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeAdminEmailInfo: int64 = EmailInfo__new_1(l_storeAdminBasicEmailInfo)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_adminEmailInfo: int64 = EmailInfo__new_1(l_adminBasicEmailInfo)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_userEmailEventNameData: int64 = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_adminUserEmailEventHandler: int64 = (do local jv_t4: int64 = AdminUserEmailEventHandlerSingletons__s_getInstance_0() local jv_t5: int64 = OrderStatusEmail__uget_abeClientInformation(this) local jv_t6: int64 = l_userEmailEventNameData in jm_getInstance_2__hOO(jv_t4, jv_t5, jv_t6) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeAdminUserEmailEventHandler: int64 = (do local jv_t7: int64 = StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0() local jv_t8: int64 = l_userEmailEventNameData local jv_t9: int64 = OrderStatusEmail__uget_abeClientInformation(this) local jv_t10: int64 = OrderStatusEmail__uget_storeFrontInterface(this) in jm_getInstance_3__hOOO(jv_t7, jv_t8, jv_t9, jv_t10) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_receiveEmailInfo_2__hOO(l_storeAdminUserEmailEventHandler, l_userEmailEventNameData, l_storeAdminEmailInfo)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_receiveEmailInfo_2__hOO(l_adminUserEmailEventHandler, l_userEmailEventNameData, l_adminEmailInfo)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t11: int64 = LogConfigTypes__sget_LOGGING() local jv_t12: int64 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t11, jv_t12) end)) then
+			do local jv_t13: int64 = OrderStatusEmail__uget_logUtil(this) local jv_t14: int64 = jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)) local jv_t15: int64 = this local jv_t16: int64 = jr_str("emailAdmin") local jv_t17: int64 = l_e jm_put_4__hUOSU(jv_t13, jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderStatusEmail__m_notifyUser_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(OrderStatusEmail__uget_logUtil(this), jr_str("Email User"), this, jr_str("notifyUser()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_subject: int64 = jr_concat(jr_concat(jr_str("Order "), jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Attempt"))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_textBody: int64 = (do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Order attempt: "), jm_getId_0(OrderStatusEmail__uget_orderHistory(this))), jr_str(" Preprocessing by: ")) local jv_t3: int64 = jm_getUserName_0(OrderStatusEmail__uget_user(this)) in jr_concat(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_basicEmailInfo: int64 = StoreEmailInfo__new_3(OrderStatusEmail__uget_storeFrontInterface(this), l_subject, l_textBody)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_emailInfo: int64 = EmailInfo__new_1(l_basicEmailInfo)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_userEmailEventNameData: int64 = UserEmailEventNameData__s_getInstance_1__hS(jm_getStatus_0(OrderStatusEmail__uget_orderHistory(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_userEmailEventHandler: int64 = (do local jv_t4: int64 = UserEmailEventHandlerSingletons__s_getInstance_0() local jv_t5: int64 = OrderStatusEmail__uget_abeClientInformation(this) local jv_t6: int64 = l_userEmailEventNameData local jv_t7: int64 = OrderStatusEmail__uget_user(this) in jm_getInstance_3__hOOO(jv_t4, jv_t5, jv_t6, jv_t7) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_receiveEmailInfo_2__hOO(l_userEmailEventHandler, l_userEmailEventNameData, l_emailInfo)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = OrderStatusEmail__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(OrderStatusEmail__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("notifyUser") local jv_t14: int64 = l_e jm_put_4__hUOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

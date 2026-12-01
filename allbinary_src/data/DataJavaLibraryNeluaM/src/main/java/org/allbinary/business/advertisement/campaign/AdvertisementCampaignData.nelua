@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.business.advertisement.campaign
+-- jclass AdvertisementCampaignData extends Object
+-- jfield AdvertisementCampaignData NAME DESCRIPTION CONFIG
+global AdvertisementCampaignData__sinit: int64 = 0
+global AdvertisementCampaignData__sv_instance: int64 = 0
+function AdvertisementCampaignData__sget_instance(): int64
+	AdvertisementCampaignData__clinit()
+	return AdvertisementCampaignData__sv_instance
+end
+function AdvertisementCampaignData__sset_instance(v: int64): int64
+	AdvertisementCampaignData__clinit()
+	AdvertisementCampaignData__sv_instance = v
+	return v
+end
+function AdvertisementCampaignData__clinit(): int64
+	if (AdvertisementCampaignData__sinit ~= 0) then
+		return 0
+	end
+	AdvertisementCampaignData__sinit = 1
+	Object__clinit()
+	AdvertisementCampaignData__sv_instance = AdvertisementCampaignData__new_0()
+	return 0
+end
+function AdvertisementCampaignData__initFields(this: int64): int64
+	AdvertisementCampaignData__uset_NAME(this, jr_str("ADVERTISEMENTCAMPAIGN_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementCampaignData__uset_DESCRIPTION(this, jr_str("ADVERTISEMENTCAMPAIGN_DESCRIPTION"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementCampaignData__uset_CONFIG(this, jr_str("ADVERTISEMENTCAMPAIGN_CONFIG"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdvertisementCampaignData__s_getInstance_0(): int64
+	AdvertisementCampaignData__clinit()
+	return AdvertisementCampaignData__sget_instance()
+end
+function AdvertisementCampaignData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementCampaignData__initFields(this)
+	return 0
+end
+function AdvertisementCampaignData__new_0(): int64
+	AdvertisementCampaignData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdvertisementCampaignData local jv_t1: int64 = jsize_AdvertisementCampaignData in jnew(jv_t0, jv_t1) end)
+	AdvertisementCampaignData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

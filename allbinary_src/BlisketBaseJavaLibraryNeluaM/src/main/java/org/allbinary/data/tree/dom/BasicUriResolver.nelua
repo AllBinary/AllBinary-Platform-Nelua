@@ -1,0 +1,176 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass BasicUriResolver extends Object implements URIResolver
+-- jfield BasicUriResolver logUtil uriResolverStrings extension
+global BasicUriResolver__sinit: int64 = 0
+function BasicUriResolver__clinit(): int64
+	if (BasicUriResolver__sinit ~= 0) then
+		return 0
+	end
+	BasicUriResolver__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicUriResolver__initFields(this: int64): int64
+	BasicUriResolver__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicUriResolver__uset_uriResolverStrings(this, URIResolverStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicUriResolver__init_1(this: int64, p_extension: int64): int64
+	local l_extension: int64 = p_extension
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicUriResolver__initFields(this)
+	BasicUriResolver__uset_extension(this, l_extension)
+	return 0
+end
+function BasicUriResolver__new_1(p_extension: int64): int64
+	BasicUriResolver__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicUriResolver local jv_t1: int64 = jsize_BasicUriResolver in jnew(jv_t0, jv_t1) end)
+	BasicUriResolver__init_1(this, p_extension)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicUriResolver__m_getExtension_0(this: int64): int64
+	return BasicUriResolver__uget_extension(this)
+end
+function BasicUriResolver__m_resolve_2__pSS(this: int64, p_href: int64, p_base: int64): int64
+	local l_href: int64 = p_href
+	local l_base: int64 = p_base
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_href)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_abPath: int64 = AbFilePath__new_1(jm_toString_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_XMLLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_ATTEMPT(BasicUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_href)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_BASE(BasicUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_base)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_NEW_PATH(BasicUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(l_abPath))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_NOTE(BasicUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_URL_GLOBAL(BasicUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_REQUIRED_EXTENSION(BasicUriResolver__uget_uriResolverStrings(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, BasicUriResolver__uget_extension(this))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = BasicUriResolver__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jgetf_RESOLVE(BasicUriResolver__uget_uriResolverStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return StreamSource__new_1(jm_getInputStream_1__hO((do local jv_t6: int64 = jgetf_UNCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()) local jv_t7: int64 = jgetf_ENCRYPTED_EXTENSION(TransformInfoTemplateData__s_getInstance_0()) in CryptFileReader__new_2(jv_t6, jv_t7) end), l_abPath))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_TransformerException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		jthrow(TransformerException__new_1(l_e_d1))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicUriResolver__m_toString_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_IMPORT_URL(BasicUriResolver__uget_uriResolverStrings(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		return jr_str("BasicUriResolver - Does not work without webapp path should be changed")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition
+-- jclass ProfileActionScriptConditionFactory extends Object
+global ProfileActionScriptConditionFactory__sinit: int64 = 0
+function ProfileActionScriptConditionFactory__clinit(): int64
+	if (ProfileActionScriptConditionFactory__sinit ~= 0) then
+		return 0
+	end
+	ProfileActionScriptConditionFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ProfileActionScriptConditionFactory__initFields(this: int64): int64
+	return 0
+end
+function ProfileActionScriptConditionFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ProfileActionScriptConditionFactory__initFields(this)
+	return 0
+end
+function ProfileActionScriptConditionFactory__new_0(): int64
+	ProfileActionScriptConditionFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ProfileActionScriptConditionFactory local jv_t1: int64 = jsize_ProfileActionScriptConditionFactory in jnew(jv_t0, jv_t1) end)
+	ProfileActionScriptConditionFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ProfileActionScriptConditionFactory__s_getInstance_1__pO(p_node: int64): int64
+	ProfileActionScriptConditionFactory__clinit()
+	local l_node: int64 = p_node
+	local l_profileActionScriptConditionInterface: int64 = 0
+	if ((do local jv_t0: int64 = ColorAtActionScriptConditionData__sget_NAME() local jv_t1: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNodeNoThrow_2__hSU(jv_t0, jv_t1) end) ~= 0) then
+		l_profileActionScriptConditionInterface = ColorAtActionScriptCondition__new_1(l_node)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((do local jv_t2: int64 = TimeIntervalActionScriptConditionData__sget_NAME() local jv_t3: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNodeNoThrow_2__hSU(jv_t2, jv_t3) end) ~= 0) then
+		l_profileActionScriptConditionInterface = TimeIntervalActionScriptCondition__new_1(l_node)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((do local jv_t4: int64 = AlwaysActionScriptConditionData__sget_NAME() local jv_t5: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNodeNoThrow_2__hSU(jv_t4, jv_t5) end) ~= 0) then
+		l_profileActionScriptConditionInterface = AlwaysActionScriptCondition__new_1(l_node)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_profileActionScriptConditionInterface
+end
+

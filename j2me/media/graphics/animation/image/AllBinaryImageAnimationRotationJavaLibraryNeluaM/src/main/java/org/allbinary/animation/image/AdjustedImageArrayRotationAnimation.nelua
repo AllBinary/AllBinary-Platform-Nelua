@@ -1,0 +1,97 @@
+-- jpackage org.allbinary.animation.image
+-- jclass AdjustedImageArrayRotationAnimation extends ImageArrayRotationAnimation
+-- jfield AdjustedImageArrayRotationAnimation dx dy
+global AdjustedImageArrayRotationAnimation__sinit: int64 = 0
+function AdjustedImageArrayRotationAnimation__clinit(): int64
+	if (AdjustedImageArrayRotationAnimation__sinit ~= 0) then
+		return 0
+	end
+	AdjustedImageArrayRotationAnimation__sinit = 1
+	ImageArrayRotationAnimation__clinit()
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__initFields(this: int64): int64
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__s_createAdjustedImageArrayRotationAnimationInfo_2__pOO(p_anyType: int64, p_animationBehavior: int64): int64
+	AdjustedImageArrayRotationAnimation__clinit()
+	local l_anyType: int64 = p_anyType
+	local l_animationBehavior: int64 = p_animationBehavior
+	local l_imageRotationAnimationInfo: int64 = l_anyType
+	return (do local jv_t0: int64 = jm_getImageArray_0(l_imageRotationAnimationInfo) local jv_t1: int64 = jm_getAngleInfoP_0(l_imageRotationAnimationInfo) local jv_t2: int64 = jm_getTotalAngle_0(l_imageRotationAnimationInfo) local jv_t3: int64 = jm_getDx_0(l_imageRotationAnimationInfo) local jv_t4: int64 = jm_getDy_0(l_imageRotationAnimationInfo) local jv_t5: int64 = l_animationBehavior in AdjustedImageArrayRotationAnimation__new_6(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end)
+end
+function AdjustedImageArrayRotationAnimation__s_createAnimation_4__pAOIO(p_imageArray: int64, p_angleInfo: int64, p_totalAngle: int64, p_animationBehavior: int64): int64
+	AdjustedImageArrayRotationAnimation__clinit()
+	local l_imageArray: int64 = p_imageArray
+	local l_angleInfo: int64 = p_angleInfo
+	local l_totalAngle: int64 = p_totalAngle
+	local l_animationBehavior: int64 = p_animationBehavior
+	return (do local jv_t0: int64 = l_imageArray local jv_t1: int64 = l_angleInfo local jv_t2: int64 = l_totalAngle local jv_t3: int64 = ji((0 - (jishr(jm_getWidth_0(jr_aget(l_imageArray, 0)), 2)))) local jv_t4: int64 = ji((0 - (jishr(jm_getHeight_0(jr_aget(l_imageArray, 0)), 2)))) local jv_t5: int64 = l_animationBehavior in AdjustedImageArrayRotationAnimation__new_6(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end)
+end
+function AdjustedImageArrayRotationAnimation__init_6(this: int64, p_imageArray: int64, p_angleInfo: int64, p_totalAngle: int64, p_dx: int64, p_dy: int64, p_animationBehavior: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	local l_angleInfo: int64 = p_angleInfo
+	local l_totalAngle: int64 = p_totalAngle
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_animationBehavior: int64 = p_animationBehavior
+	ImageArrayRotationAnimation__init_4(this, l_imageArray, l_angleInfo, l_totalAngle, l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdjustedImageArrayRotationAnimation__initFields(this)
+	jm_init_2__hII(this, l_dx, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__new_6(p_imageArray: int64, p_angleInfo: int64, p_totalAngle: int64, p_dx: int64, p_dy: int64, p_animationBehavior: int64): int64
+	AdjustedImageArrayRotationAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdjustedImageArrayRotationAnimation local jv_t1: int64 = jsize_AdjustedImageArrayRotationAnimation in jnew(jv_t0, jv_t1) end)
+	AdjustedImageArrayRotationAnimation__init_6(this, p_imageArray, p_angleInfo, p_totalAngle, p_dx, p_dy, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdjustedImageArrayRotationAnimation__m_init_2__pII(this: int64, p_dx: int64, p_dy: int64): int64
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	jm_setDx_1__hI(this, l_dx)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setDy_1__hI(this, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do local jv_t0: int64 = this local jv_t1: int64 = l_graphics local jv_t2: int64 = ji((l_x + AdjustedImageArrayRotationAnimation__uget_dx(this))) local jv_t3: int64 = ji((l_y + AdjustedImageArrayRotationAnimation__uget_dy(this))) ImageArrayRotationAnimation__m_paintXY_3__hOII(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__m_setDx_1__pI(this: int64, p_dx: int64): int64
+	local l_dx: int64 = p_dx
+	AdjustedImageArrayRotationAnimation__uset_dx(this, l_dx)
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__m_getDx_0(this: int64): int64
+	return AdjustedImageArrayRotationAnimation__uget_dx(this)
+end
+function AdjustedImageArrayRotationAnimation__m_setDy_1__pI(this: int64, p_dy: int64): int64
+	local l_dy: int64 = p_dy
+	AdjustedImageArrayRotationAnimation__uset_dy(this, l_dy)
+	return 0
+end
+function AdjustedImageArrayRotationAnimation__m_getDy_0(this: int64): int64
+	return AdjustedImageArrayRotationAnimation__uget_dy(this)
+end
+

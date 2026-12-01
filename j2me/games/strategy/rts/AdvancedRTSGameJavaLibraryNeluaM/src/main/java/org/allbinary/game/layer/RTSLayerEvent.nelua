@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.game.layer
+-- jclass RTSLayerEvent extends AllBinaryEventObject
+-- jfield RTSLayerEvent rtsLayer
+global RTSLayerEvent__sinit: int64 = 0
+function RTSLayerEvent__clinit(): int64
+	if (RTSLayerEvent__sinit ~= 0) then
+		return 0
+	end
+	RTSLayerEvent__sinit = 1
+	AllBinaryEventObject__clinit()
+	return 0
+end
+function RTSLayerEvent__initFields(this: int64): int64
+	RTSLayerEvent__uset_rtsLayer(this, NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerEvent__init_1(this: int64, p_rtsLayer: int64): int64
+	local l_rtsLayer: int64 = p_rtsLayer
+	AllBinaryEventObject__init_1(this, l_rtsLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerEvent__initFields(this)
+	return 0
+end
+function RTSLayerEvent__new_1(p_rtsLayer: int64): int64
+	RTSLayerEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSLayerEvent local jv_t1: int64 = jsize_RTSLayerEvent in jnew(jv_t0, jv_t1) end)
+	RTSLayerEvent__init_1(this, p_rtsLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSLayerEvent__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("RTSLayerEvent: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("RTSLayer: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(jm_getRtsLayer_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function RTSLayerEvent__m_getRtsLayer_0(this: int64): int64
+	return RTSLayerEvent__uget_rtsLayer(this)
+end
+function RTSLayerEvent__m_setRtsLayer_1__pO(this: int64, p_rtsLayer: int64): int64
+	local l_rtsLayer: int64 = p_rtsLayer
+	RTSLayerEvent__uset_rtsLayer(this, l_rtsLayer)
+	return 0
+end
+

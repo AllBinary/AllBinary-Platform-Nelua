@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.logic.visual.media
+-- jclass MediaIOUtil extends Object
+global MediaIOUtil__sinit: int64 = 0
+global MediaIOUtil__sv_instance: int64 = 0
+function MediaIOUtil__sget_instance(): int64
+	MediaIOUtil__clinit()
+	return MediaIOUtil__sv_instance
+end
+function MediaIOUtil__sset_instance(v: int64): int64
+	MediaIOUtil__clinit()
+	MediaIOUtil__sv_instance = v
+	return v
+end
+function MediaIOUtil__clinit(): int64
+	if (MediaIOUtil__sinit ~= 0) then
+		return 0
+	end
+	MediaIOUtil__sinit = 1
+	Object__clinit()
+	MediaIOUtil__sv_instance = MediaIOUtil__new_0()
+	return 0
+end
+function MediaIOUtil__initFields(this: int64): int64
+	return 0
+end
+function MediaIOUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MediaIOUtil__initFields(this)
+end
+function MediaIOUtil__new_0(): int64
+	MediaIOUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaIOUtil local jv_t1: int64 = jsize_MediaIOUtil in jnew(jv_t0, jv_t1) end)
+	MediaIOUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MediaIOUtil__s_getInstance_0(): int64
+	MediaIOUtil__clinit()
+	return MediaIOUtil__sget_instance()
+end
+function MediaIOUtil__m_getReaderFormatNames_0(this: int64): int64
+	return ImageIO__s_getReaderFormatNames_0()
+end
+function MediaIOUtil__m_getWriterFormatNames_0(this: int64): int64
+	return ImageIO__s_getWriterFormatNames_0()
+end
+

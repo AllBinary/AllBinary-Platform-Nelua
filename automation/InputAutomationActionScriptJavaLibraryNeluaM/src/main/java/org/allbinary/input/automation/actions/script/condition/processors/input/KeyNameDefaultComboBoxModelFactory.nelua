@@ -1,0 +1,68 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass KeyNameDefaultComboBoxModelFactory extends Object
+global KeyNameDefaultComboBoxModelFactory__sinit: int64 = 0
+function KeyNameDefaultComboBoxModelFactory__clinit(): int64
+	if (KeyNameDefaultComboBoxModelFactory__sinit ~= 0) then
+		return 0
+	end
+	KeyNameDefaultComboBoxModelFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function KeyNameDefaultComboBoxModelFactory__initFields(this: int64): int64
+	return 0
+end
+function KeyNameDefaultComboBoxModelFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeyNameDefaultComboBoxModelFactory__initFields(this)
+	return 0
+end
+function KeyNameDefaultComboBoxModelFactory__new_0(): int64
+	KeyNameDefaultComboBoxModelFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyNameDefaultComboBoxModelFactory local jv_t1: int64 = jsize_KeyNameDefaultComboBoxModelFactory in jnew(jv_t0, jv_t1) end)
+	KeyNameDefaultComboBoxModelFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyNameDefaultComboBoxModelFactory__s_getInstance_0(): int64
+	KeyNameDefaultComboBoxModelFactory__clinit()
+	local l_defaultComboBoxModel: int64 = DefaultComboBoxModel__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keyArray: int64 = KeySingletonFactory__s_getArray_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N66702: boolean = true
+		while true do
+			if (not jfirst_N66702) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66702 = false
+			if (not (l_index < jr_alen(l_keyArray))) then
+				break
+			end
+			local l_keyAsString: int64 = AwtKeyEvent__s_getKeyText_1__hO(jr_aget(l_keyArray, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addElement_1__hS(l_defaultComboBoxModel, l_keyAsString)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_defaultComboBoxModel
+end
+

@@ -1,0 +1,79 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass CurrentlyPressedTouchButtonSingleton extends Object
+-- jfield CurrentlyPressedTouchButtonSingleton list
+global CurrentlyPressedTouchButtonSingleton__sinit: int64 = 0
+global CurrentlyPressedTouchButtonSingleton__sv_instance: int64 = 0
+function CurrentlyPressedTouchButtonSingleton__sget_instance(): int64
+	CurrentlyPressedTouchButtonSingleton__clinit()
+	return CurrentlyPressedTouchButtonSingleton__sv_instance
+end
+function CurrentlyPressedTouchButtonSingleton__sset_instance(v: int64): int64
+	CurrentlyPressedTouchButtonSingleton__clinit()
+	CurrentlyPressedTouchButtonSingleton__sv_instance = v
+	return v
+end
+function CurrentlyPressedTouchButtonSingleton__clinit(): int64
+	if (CurrentlyPressedTouchButtonSingleton__sinit ~= 0) then
+		return 0
+	end
+	CurrentlyPressedTouchButtonSingleton__sinit = 1
+	Object__clinit()
+	CurrentlyPressedTouchButtonSingleton__sv_instance = CurrentlyPressedTouchButtonSingleton__new_0()
+	return 0
+end
+function CurrentlyPressedTouchButtonSingleton__initFields(this: int64): int64
+	CurrentlyPressedTouchButtonSingleton__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentlyPressedTouchButtonSingleton__s_getInstance_0(): int64
+	CurrentlyPressedTouchButtonSingleton__clinit()
+	return CurrentlyPressedTouchButtonSingleton__sget_instance()
+end
+function CurrentlyPressedTouchButtonSingleton__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentlyPressedTouchButtonSingleton__initFields(this)
+	return 0
+end
+function CurrentlyPressedTouchButtonSingleton__new_0(): int64
+	CurrentlyPressedTouchButtonSingleton__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CurrentlyPressedTouchButtonSingleton local jv_t1: int64 = jsize_CurrentlyPressedTouchButtonSingleton in jnew(jv_t0, jv_t1) end)
+	CurrentlyPressedTouchButtonSingleton__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CurrentlyPressedTouchButtonSingleton__m_size_0(this: int64): int64
+	return jm_size_0(CurrentlyPressedTouchButtonSingleton__uget_list(this))
+end
+function CurrentlyPressedTouchButtonSingleton__m_removeAt_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_removeAt_1__hI(CurrentlyPressedTouchButtonSingleton__uget_list(this), l_index)
+end
+function CurrentlyPressedTouchButtonSingleton__m_remove_1__pO(this: int64, p_touchButtonInput: int64): int64
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	return jm_remove_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list(this), l_touchButtonInput)
+end
+function CurrentlyPressedTouchButtonSingleton__m_get_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jr_aget(jgetf_objectArray(CurrentlyPressedTouchButtonSingleton__uget_list(this)), l_index)
+end
+function CurrentlyPressedTouchButtonSingleton__m_contains_1__pO(this: int64, p_touchButtonInput: int64): int64
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	return jm_contains_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list(this), l_touchButtonInput)
+end
+function CurrentlyPressedTouchButtonSingleton__m_add_1__pO(this: int64, p_touchButtonInput: int64): int64
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	jm_add_1__hO(CurrentlyPressedTouchButtonSingleton__uget_list(this), l_touchButtonInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

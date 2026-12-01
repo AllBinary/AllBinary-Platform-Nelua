@@ -1,0 +1,62 @@
+-- jpackage org.allbinary.animation.image
+-- jclass ImageArrayAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
+-- jfield ImageArrayAnimationFactory dx dy imageArray animationBehaviorFactory
+global ImageArrayAnimationFactory__sinit: int64 = 0
+function ImageArrayAnimationFactory__clinit(): int64
+	if (ImageArrayAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	ImageArrayAnimationFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageArrayAnimationFactory__initFields(this: int64): int64
+	ImageArrayAnimationFactory__uset_dx(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArrayAnimationFactory__uset_dy(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageArrayAnimationFactory__init_4(this: int64, p_imageArray: int64, p_dx: int64, p_dy: int64, p_animationBehaviorFactory: int64): int64
+	local l_imageArray: int64 = p_imageArray
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArrayAnimationFactory__initFields(this)
+	ImageArrayAnimationFactory__uset_imageArray(this, l_imageArray)
+	ImageArrayAnimationFactory__uset_animationBehaviorFactory(this, l_animationBehaviorFactory)
+	ImageArrayAnimationFactory__uset_dx(this, l_dx)
+	ImageArrayAnimationFactory__uset_dy(this, l_dy)
+	return 0
+end
+function ImageArrayAnimationFactory__new_4(p_imageArray: int64, p_dx: int64, p_dy: int64, p_animationBehaviorFactory: int64): int64
+	ImageArrayAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageArrayAnimationFactory local jv_t1: int64 = jsize_ImageArrayAnimationFactory in jnew(jv_t0, jv_t1) end)
+	ImageArrayAnimationFactory__init_4(this, p_imageArray, p_dx, p_dy, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageArrayAnimationFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	if ((ImageArrayAnimationFactory__uget_dx(this) ~= 0) or (ImageArrayAnimationFactory__uget_dy(this) ~= 0)) then
+		return (do local jv_t0: int64 = ImageArrayAnimationFactory__uget_imageArray(this) local jv_t1: int64 = ImageArrayAnimationFactory__uget_dx(this) local jv_t2: int64 = ImageArrayAnimationFactory__uget_dy(this) local jv_t3: int64 = jm_getOrCreateInstance_0(ImageArrayAnimationFactory__uget_animationBehaviorFactory(this)) in AdjustedImageArrayAnimation__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	else
+		return (do local jv_t4: int64 = ImageArrayAnimationFactory__uget_imageArray(this) local jv_t5: int64 = AnimationBehavior__s_getInstance_0() in ImageArrayAnimation__new_2(jv_t4, jv_t5) end)
+	end
+	return 0
+end
+function ImageArrayAnimationFactory__m_setInitialScale_1__pO(this: int64, p_scaleProperties: int64): int64
+	local l_scaleProperties: int64 = p_scaleProperties
+	return 0
+end
+

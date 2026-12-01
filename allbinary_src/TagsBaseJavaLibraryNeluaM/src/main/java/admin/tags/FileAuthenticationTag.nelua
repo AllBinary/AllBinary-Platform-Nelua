@@ -1,0 +1,810 @@
+-- jpackage admin.tags
+-- jclass FileAuthenticationTag extends CustomTagSupport
+-- jfield FileAuthenticationTag logUtil attemptsInteger weblisketSession request command userName password newPassword authenticated sessionUserName role timeout roles
+global FileAuthenticationTag__sinit: int64 = 0
+function FileAuthenticationTag__clinit(): int64
+	if (FileAuthenticationTag__sinit ~= 0) then
+		return 0
+	end
+	FileAuthenticationTag__sinit = 1
+	CustomTagSupport__clinit()
+	return 0
+end
+function FileAuthenticationTag__initFields(this: int64): int64
+	FileAuthenticationTag__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__init_0(this: int64): int64
+	CustomTagSupport__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileAuthenticationTag__initFields(this)
+	return 0
+end
+function FileAuthenticationTag__new_0(): int64
+	FileAuthenticationTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileAuthenticationTag local jv_t1: int64 = jsize_FileAuthenticationTag in jnew(jv_t0, jv_t1) end)
+	FileAuthenticationTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileAuthenticationTag__m_setCommand_1__pS(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	FileAuthenticationTag__uset_command(this, l_command)
+	return 0
+end
+function FileAuthenticationTag__m_setUserName_1__pS(this: int64, p_userName: int64): int64
+	local l_userName: int64 = p_userName
+	FileAuthenticationTag__uset_userName(this, l_userName)
+	return 0
+end
+function FileAuthenticationTag__m_setPassword_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	FileAuthenticationTag__uset_password(this, l_value)
+	return 0
+end
+function FileAuthenticationTag__m_setNewPassword_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	FileAuthenticationTag__uset_newPassword(this, l_value)
+	return 0
+end
+function FileAuthenticationTag__m_setRoles_1__pO(this: int64, p_values: int64): int64
+	local l_values: int64 = p_values
+	FileAuthenticationTag__uset_roles(this, l_values)
+	return 0
+end
+function FileAuthenticationTag__m_makeSessionValid_2__pOS(this: int64, p_storedRole: int64, p_userName: int64): int64
+	local l_storedRole: int64 = p_storedRole
+	local l_userName: int64 = p_userName
+	jm_setAuthenticated_0(FileAuthenticationTag__uget_weblisketSession(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRole_1__hO(FileAuthenticationTag__uget_weblisketSession(this), l_storedRole)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(FileAuthenticationTag__uget_weblisketSession(this), l_userName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = FileAuthenticationTag__uget_request(this) local jv_t1: int64 = WeblisketSessionData__sget_REMOVABLEUSERNAME() jm_removeAttribute_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = FileAuthenticationTag__uget_request(this) local jv_t3: int64 = WeblisketSessionData__sget_REMOVABLEPASSWORD() jm_removeAttribute_1__hS(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_getFormData_0(this: int64): int64
+	FileAuthenticationTag__uset_authenticated(this, jm_getAuthentication_0(FileAuthenticationTag__uget_weblisketSession(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileAuthenticationTag__uset_sessionUserName(this, jm_getUserName_0(FileAuthenticationTag__uget_weblisketSession(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileAuthenticationTag__uset_role(this, jm_getRole_0(FileAuthenticationTag__uget_weblisketSession(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileAuthenticationTag__uset_attemptsInteger(this, jm_getAttempts_0(FileAuthenticationTag__uget_weblisketSession(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileAuthenticationTag__uset_timeout(this, jm_getTimeout_0(FileAuthenticationTag__uget_weblisketSession(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_nextAttempt_0(this: int64): int64
+	if ((FileAuthenticationTag__uget_attemptsInteger(this) ~= 0) and (jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger(this)) > 0)) then
+		do local jv_t0: int64 = FileAuthenticationTag__uget_weblisketSession(this) local jv_t1: int64 = Integer__new_1(ji((jm_intValue_0(FileAuthenticationTag__uget_attemptsInteger(this)) + 1))) jm_setAttempts_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t2: int64 = FileAuthenticationTag__uget_weblisketSession(this) local jv_t3: int64 = Integer__new_1(1) jm_setAttempts_1__hO(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function FileAuthenticationTag__m_changePassword_0(this: int64): int64
+	while true do
+		local l_userName: int64 = (do local jv_t0: int64 = FileAuthenticationTag__uget_request(this) local jv_t1: int64 = WeblisketSessionData__sget_REMOVABLEUSERNAME() in jm_getParameter_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_password: int64 = (do local jv_t2: int64 = FileAuthenticationTag__uget_request(this) local jv_t3: int64 = WeblisketSessionData__sget_REMOVABLEPASSWORD() in jm_getParameter_1__hS(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_newPassword: int64 = (do local jv_t4: int64 = FileAuthenticationTag__uget_request(this) local jv_t5: int64 = WeblisketSessionData__sget_REMOVABLENEWPASSWORD() in jm_getParameter_1__hS(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_newReenteredPassword: int64 = (do local jv_t6: int64 = FileAuthenticationTag__uget_request(this) local jv_t7: int64 = WeblisketSessionData__sget_REMOVABLEREENTERNEWPASSWORD() in jm_getParameter_1__hS(jv_t6, jv_t7) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_compareTo_1__hS(l_newPassword, l_newReenteredPassword) ~= 0) then
+			return 0
+		end
+		local l_installerInfo: int64 = InstallerInfo__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_2__hSS(l_installerInfo, l_userName, l_password)) then
+			jm_setPassword_1__hS(l_installerInfo, l_newPassword)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_write_0(l_installerInfo)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setUserName_1__hS(FileAuthenticationTag__uget_weblisketSession(this), l_userName)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setPassword_1__hS(FileAuthenticationTag__uget_weblisketSession(this), l_newPassword)
+			if (jexc ~= 0) then
+				break
+			end
+			return 1
+		end
+		return 0
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("invalidateSession()") local jv_t14: int64 = l_e_d1 jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_invalidateSession_0(this: int64): int64
+	while true do
+		jm_clear_0(FileAuthenticationTag__uget_weblisketSession(this))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_intValue_0(Integer__new_1(TagSupport__sget_EVAL_BODY_INCLUDE()))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("invalidateSession()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return TagSupport__sget_SKIP_BODY()
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_isSessionOld_0(this: int64): int64
+	while true do
+		if (FileAuthenticationTag__uget_role(this) ~= 0) then
+			local l_timeCreated: int64 = jm_getCreationTime_0(FileAuthenticationTag__uget_weblisketSession(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_sessionTimout: int64 = jm_getSessionTimeout_0(FileAuthenticationTag__uget_role(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_calendar: int64 = Calendar__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_timeFirst: int64 = jlsub(jm_getTimeInMillis_0(l_calendar), l_sessionTimout)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_timeFirst > l_timeCreated) then
+				if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+					local l_stringBuffer: int64 = StringMaker__new_0()
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str("Session Is Old - Timeout: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendlong_1__hL(l_stringBuffer, l_sessionTimout)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str(" Eval: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendlong_1__hL(l_stringBuffer, l_timeFirst)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str(" > "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendlong_1__hL(l_stringBuffer, l_timeCreated)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t2: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("isSessionOld()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				return jm_booleanValue_0(1)
+			end
+		else
+			if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+				jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this), jr_str("Role Is Not In Session"), this, jr_str("isSessionOld()"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return jm_booleanValue_0(jm_isRarelyUsedSession_0(this))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("isSessionOld()") local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_isRarelyUsedSession_0(this: int64): int64
+	if (FileAuthenticationTag__uget_role(this) ~= 0) then
+		local l_timeCreated: int64 = jm_getCreationTime_0(FileAuthenticationTag__uget_weblisketSession(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_lastAccess: int64 = jm_getLastAccessedTime_0(FileAuthenticationTag__uget_weblisketSession(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_timePassed: int64 = jm_getSessionInactivityTimeout_0(FileAuthenticationTag__uget_role(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_calendar: int64 = Calendar__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_timeFirst: int64 = jlsub(jm_getTimeInMillis_0(l_calendar), l_lastAccess)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Session Is Rarely Used - Timeout: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendlong_1__hL(l_stringBuffer, l_lastAccess)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" Eval: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendlong_1__hL(l_stringBuffer, l_timeFirst)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" > "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendlong_1__hL(l_stringBuffer, l_timePassed)
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("isRarelyUsedSession()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_AUTHENTICATION(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			jm_putF_3__hSOS(FileAuthenticationTag__uget_logUtil(this), jr_str("Role Is Not In Session"), this, jr_str("isRarelyUsedSession()"))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function FileAuthenticationTag__m_isRoleValid_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = this local jv_t1: int64 = jgetf_INSTALLER(BasicUserRoleFactory__s_getInstance_0()) local jv_t2: int64 = FileAuthenticationTag__uget_userName(this) jm_makeSessionValid_2__hUS(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_booleanValue_0(1)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("isRoleValid()") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_validRole_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Trying New login<p>"))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to set valid role")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("validRole()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_invalidRole_0(this: int64): int64
+	while true do
+		jm_setAuthenticated_1__hZ(FileAuthenticationTag__uget_weblisketSession(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Sorry your username and password is invalid on this page."))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Trying New login<p>"))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to set role invalid")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("invalidRole()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_isAuthenticationSessionValid_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = BooleanUtil__s_getInstance_0() local jv_t1: int64 = FileAuthenticationTag__uget_authenticated(this) in jm_getFromString_1__hS(jv_t0, jv_t1) end)) then
+			local l_size: int64 = jm_size_0(FileAuthenticationTag__uget_roles(this))
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index: int64 = 0
+				local jfirst_N76196: boolean = true
+				while true do
+					if (not jfirst_N76196) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N76196 = false
+					if (not (l_index < l_size)) then
+						break
+					end
+					local l_mustBeOfRole: int64 = jm_get_1__hI(FileAuthenticationTag__uget_roles(this), l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					if ((FileAuthenticationTag__uget_sessionUserName(this) ~= 0) and jt(jm_equals_1__hO(FileAuthenticationTag__uget_role(this), l_mustBeOfRole))) then
+						return jm_booleanValue_0(1)
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_booleanValue_0(0)
+		end
+		return jm_booleanValue_0(0)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("isAuthenticationSessionValid()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_processIfNewLogin_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t4: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t5: int64 = (do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Starting for User: "), FileAuthenticationTag__uget_userName(this)), jr_str(" Attempt: ")) local jv_t3: int64 = jr_strOf(jm_getAttempts_0(FileAuthenticationTag__uget_weblisketSession(this))) in jr_concat(jv_t2, jv_t3) end) local jv_t6: int64 = this local jv_t7: int64 = jr_str("processIfNewLogin()") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((((FileAuthenticationTag__uget_userName(this) ~= 0) and ((do local jv_t8: int64 = FileAuthenticationTag__uget_userName(this) local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_compareTo_1__hS(jv_t8, jv_t9) end) ~= 0)) and (FileAuthenticationTag__uget_password(this) ~= 0)) and ((do local jv_t10: int64 = FileAuthenticationTag__uget_password(this) local jv_t11: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_compareTo_1__hS(jv_t10, jv_t11) end) ~= 0)) then
+			local l_login: int64 = 0
+			local l_installerInfo: int64 = InstallerInfo__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t12: int64 = l_installerInfo local jv_t13: int64 = FileAuthenticationTag__uget_userName(this) local jv_t14: int64 = FileAuthenticationTag__uget_password(this) in jm_isValid_2__hSS(jv_t12, jv_t13, jv_t14) end)) then
+				l_login = GLOBALS2__sget_LOGINSUCCESS()
+			else
+				l_login = GLOBALS2__sget_LOGINFAILED()
+			end
+			if (jm_compareTo_1__hS(l_login, GLOBALS2__sget_LOGINSUCCESS()) == 0) then
+				do local jv_t15: int64 = FileAuthenticationTag__uget_weblisketSession(this) local jv_t16: int64 = Integer__new_1(0) jm_setAttempts_1__hO(jv_t15, jv_t16) end
+				if (jexc ~= 0) then
+					break
+				end
+				return jm_booleanValue_0(1)
+			end
+			jm_nextAttempt_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_booleanValue_0(0)
+		end
+		jm_nextAttempt_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_booleanValue_0(0)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t17: int64 = LogConfigTypes__sget_LOGGING() local jv_t18: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t17, jv_t18) end)) then
+			do local jv_t19: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t20: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t21: int64 = this local jv_t22: int64 = jr_str("processIfNewLogin()") local jv_t23: int64 = l_e jm_put_4__hSOSU(jv_t19, jv_t20, jv_t21, jv_t22, jv_t23) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_processInvalidation_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = BooleanUtil__s_getInstance_0() local jv_t1: int64 = FileAuthenticationTag__uget_timeout(this) in jm_getFromString_1__hS(jv_t0, jv_t1) end)) then
+			jm_invalidateSession_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_booleanValue_0(1)
+		end
+		do
+			do local jv_t2: int64 = FileAuthenticationTag__uget_weblisketSession(this) local jv_t3: int64 = jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()) jm_setTimeout_1__hS(jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+			return jm_booleanValue_0(0)
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_JSPTAGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(FileAuthenticationTag__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("isSetToInvalidate()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileAuthenticationTag__m_doStartTag_0(this: int64): int64
+	while true do
+		local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		FileAuthenticationTag__uset_request(this, jm_getRequest_0(FileAuthenticationTag__uget_pageContext(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		FileAuthenticationTag__uset_weblisketSession(this, BasicWeblisketSession__new_1(FileAuthenticationTag__uget_pageContext(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_getFormData_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t3: int64 = jr_str("Started") local jv_t4: int64 = this local jv_t5: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (FileAuthenticationTag__uget_command(this) ~= 0) then
+			if ((do local jv_t6: int64 = FileAuthenticationTag__uget_command(this) local jv_t7: int64 = GLOBALS2__sget_CHANGEPASSWORD() in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+				if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+					do local jv_t10: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t11: int64 = jr_str("Change Password") local jv_t12: int64 = this local jv_t13: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if jt(jnot(jm_changePassword_0(this))) then
+					jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this)), jr_str("Password Change Attempt Failed.<p>"))
+					if (jexc ~= 0) then
+						break
+					end
+					return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this)
+				else
+					jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this)), jr_str("Password Changed Successfully.<p>"))
+					if (jexc ~= 0) then
+						break
+					end
+					return FileAuthenticationTag__uget_SKIP_BODY(this)
+				end
+			elseif ((do local jv_t14: int64 = FileAuthenticationTag__uget_command(this) local jv_t15: int64 = WeblisketSessionData__sget_INVALIDATESESSION() in jm_compareTo_1__hS(jv_t14, jv_t15) end) == 0) then
+				if jt((do local jv_t16: int64 = LogConfigTypes__sget_LOGGING() local jv_t17: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t16, jv_t17) end)) then
+					do local jv_t18: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t19: int64 = jr_str("INVALIDATESESSION") local jv_t20: int64 = this local jv_t21: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				return jm_invalidateSession_0(this)
+			else
+				if jt(jm_isSessionOld_0(this)) then
+					if jt(jm_processInvalidation_0(this)) then
+						if jt((do local jv_t22: int64 = LogConfigTypes__sget_LOGGING() local jv_t23: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t22, jv_t23) end)) then
+							do local jv_t24: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t25: int64 = jr_str("Processing Invalidation") local jv_t26: int64 = this local jv_t27: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t24, jv_t25, jv_t26, jv_t27) end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this)), jr_str("Please login again.<p>"))
+						if (jexc ~= 0) then
+							break
+						end
+						if ((do local jv_t28: int64 = FileAuthenticationTag__uget_command(this) local jv_t29: int64 = GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED() in jm_compareTo_1__hS(jv_t28, jv_t29) end) == 0) then
+							return TagSupport__sget_SKIP_BODY()
+						else
+							return TagSupport__sget_EVAL_BODY_INCLUDE()
+						end
+					else
+						if jt((do local jv_t30: int64 = LogConfigTypes__sget_LOGGING() local jv_t31: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t30, jv_t31) end)) then
+							do local jv_t32: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t33: int64 = jr_str("Preparing session for invalidation") local jv_t34: int64 = this local jv_t35: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t32, jv_t33, jv_t34, jv_t35) end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						if ((do local jv_t36: int64 = FileAuthenticationTag__uget_command(this) local jv_t37: int64 = GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED() in jm_compareTo_1__hS(jv_t36, jv_t37) end) == 0) then
+							return TagSupport__sget_SKIP_BODY()
+						else
+							return TagSupport__sget_EVAL_BODY_INCLUDE()
+						end
+					end
+				end
+				if (((((FileAuthenticationTag__uget_userName(this) == 0) or ((do local jv_t38: int64 = FileAuthenticationTag__uget_userName(this) local jv_t39: int64 = jgetf_EMPTY_STRING(l_stringUtil) in jm_compareTo_1__hS(jv_t38, jv_t39) end) == 0)) and ((FileAuthenticationTag__uget_password(this) == 0) or ((do local jv_t40: int64 = FileAuthenticationTag__uget_password(this) local jv_t41: int64 = jgetf_EMPTY_STRING(l_stringUtil) in jm_compareTo_1__hS(jv_t40, jv_t41) end) == 0))) and (FileAuthenticationTag__uget_roles(this) ~= 0)) and jt(jm_isAuthenticationSessionValid_0(this))) then
+					if jt((do local jv_t42: int64 = LogConfigTypes__sget_LOGGING() local jv_t43: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t42, jv_t43) end)) then
+						do local jv_t44: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t45: int64 = jr_str("Authenticated session is valid") local jv_t46: int64 = this local jv_t47: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t44, jv_t45, jv_t46, jv_t47) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if ((do local jv_t48: int64 = FileAuthenticationTag__uget_command(this) local jv_t49: int64 = GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED() in jm_compareTo_1__hS(jv_t48, jv_t49) end) == 0) then
+						return TagSupport__sget_EVAL_BODY_INCLUDE()
+					else
+						return TagSupport__sget_SKIP_BODY()
+					end
+				end
+				if (((FileAuthenticationTag__uget_userName(this) ~= 0) and (FileAuthenticationTag__uget_password(this) ~= 0)) and jt(jm_processIfNewLogin_0(this))) then
+					if jt((do local jv_t50: int64 = LogConfigTypes__sget_LOGGING() local jv_t51: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t50, jv_t51) end)) then
+						do local jv_t52: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t53: int64 = jr_str("Processing new login.") local jv_t54: int64 = this local jv_t55: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t52, jv_t53, jv_t54, jv_t55) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if jt(jm_isRoleValid_0(this)) then
+						if jt((do local jv_t56: int64 = LogConfigTypes__sget_LOGGING() local jv_t57: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t56, jv_t57) end)) then
+							do local jv_t58: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t59: int64 = jr_str("Role is valid - Processing new login") local jv_t60: int64 = this local jv_t61: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t58, jv_t59, jv_t60, jv_t61) end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						do local jv_t62: int64 = jm_getOut_0(FileAuthenticationTag__uget_pageContext(this)) local jv_t63: int64 = jr_strOf(FileAuthenticationTag__u_validRole_0(this)) jm_print_1(jv_t62, jv_t63) end
+						if (jexc ~= 0) then
+							break
+						end
+						if ((do local jv_t64: int64 = FileAuthenticationTag__uget_command(this) local jv_t65: int64 = GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED() in jm_compareTo_1__hS(jv_t64, jv_t65) end) == 0) then
+							return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this)
+						else
+							return FileAuthenticationTag__uget_SKIP_BODY(this)
+						end
+					else
+						if jt((do local jv_t66: int64 = LogConfigTypes__sget_LOGGING() local jv_t67: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t66, jv_t67) end)) then
+							do local jv_t68: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t69: int64 = jr_str("Role is not valid - Processing new login") local jv_t70: int64 = this local jv_t71: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t68, jv_t69, jv_t70, jv_t71) end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						do local jv_t72: int64 = jm_getOut_0(FileAuthenticationTag__uget_pageContext(this)) local jv_t73: int64 = jr_strOf(FileAuthenticationTag__u_invalidRole_0(this)) jm_print_1(jv_t72, jv_t73) end
+						if (jexc ~= 0) then
+							break
+						end
+						if ((do local jv_t74: int64 = FileAuthenticationTag__uget_command(this) local jv_t75: int64 = GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED() in jm_compareTo_1__hS(jv_t74, jv_t75) end) == 0) then
+							return FileAuthenticationTag__uget_SKIP_BODY(this)
+						else
+							return FileAuthenticationTag__uget_EVAL_BODY_INCLUDE(this)
+						end
+					end
+				else
+					if jt((do local jv_t76: int64 = LogConfigTypes__sget_LOGGING() local jv_t77: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t76, jv_t77) end)) then
+						do local jv_t78: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t79: int64 = jr_str("Invalid Login") local jv_t80: int64 = this local jv_t81: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t78, jv_t79, jv_t80, jv_t81) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					if ((((FileAuthenticationTag__uget_userName(this) ~= 0) and ((do local jv_t82: int64 = FileAuthenticationTag__uget_userName(this) local jv_t83: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_compareTo_1__hS(jv_t82, jv_t83) end) ~= 0)) and (FileAuthenticationTag__uget_password(this) ~= 0)) and ((do local jv_t84: int64 = FileAuthenticationTag__uget_password(this) local jv_t85: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_compareTo_1__hS(jv_t84, jv_t85) end) ~= 0)) then
+						jm_print_1__hS(jm_getOut_0(FileAuthenticationTag__uget_pageContext(this)), jr_str("Sorry your username and/or password is invalid.<p>"))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+				if jt((do local jv_t86: int64 = LogConfigTypes__sget_LOGGING() local jv_t87: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t86, jv_t87) end)) then
+					local l_stringBuffer: int64 = StringMaker__new_0()
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str("Major authentication error - userName: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_userName(this))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str(" Password: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_password(this))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str(" Command: "))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_stringBuffer, FileAuthenticationTag__uget_command(this))
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t88: int64 = FileAuthenticationTag__uget_logUtil(this) local jv_t89: int64 = jm_toString_0(l_stringBuffer) local jv_t90: int64 = this local jv_t91: int64 = jgetf_DO_START_TAG(FileAuthenticationTag__uget_tagStrings(this)) jm_putF_3__hSOS(jv_t88, jv_t89, jv_t90, jv_t91) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if ((do local jv_t92: int64 = FileAuthenticationTag__uget_command(this) local jv_t93: int64 = GLOBALS2__sget_PROCESSBODYIFAUTHENTICATED() in jm_compareTo_1__hS(jv_t92, jv_t93) end) == 0) then
+					return TagSupport__sget_SKIP_BODY()
+				else
+					return TagSupport__sget_EVAL_BODY_INCLUDE()
+				end
+			end
+		end
+		return FileAuthenticationTag__uget_SKIP_BODY(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(FileAuthenticationTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return FileAuthenticationTag__uget_SKIP_BODY(this)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(FileAuthenticationTag__uget_pageContext(this), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return FileAuthenticationTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

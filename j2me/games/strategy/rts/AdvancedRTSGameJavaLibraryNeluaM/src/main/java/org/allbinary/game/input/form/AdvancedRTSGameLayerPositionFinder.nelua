@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.game.input.form
+-- jclass AdvancedRTSGameLayerPositionFinder extends Object implements LayerPositionFinderInterface
+global AdvancedRTSGameLayerPositionFinder__sinit: int64 = 0
+global AdvancedRTSGameLayerPositionFinder__sv_instance: int64 = 0
+function AdvancedRTSGameLayerPositionFinder__sget_instance(): int64
+	AdvancedRTSGameLayerPositionFinder__clinit()
+	return AdvancedRTSGameLayerPositionFinder__sv_instance
+end
+function AdvancedRTSGameLayerPositionFinder__sset_instance(v: int64): int64
+	AdvancedRTSGameLayerPositionFinder__clinit()
+	AdvancedRTSGameLayerPositionFinder__sv_instance = v
+	return v
+end
+function AdvancedRTSGameLayerPositionFinder__clinit(): int64
+	if (AdvancedRTSGameLayerPositionFinder__sinit ~= 0) then
+		return 0
+	end
+	AdvancedRTSGameLayerPositionFinder__sinit = 1
+	Object__clinit()
+	AdvancedRTSGameLayerPositionFinder__sv_instance = AdvancedRTSGameLayerPositionFinder__new_0()
+	return 0
+end
+function AdvancedRTSGameLayerPositionFinder__initFields(this: int64): int64
+	return 0
+end
+function AdvancedRTSGameLayerPositionFinder__s_getInstance_0(): int64
+	AdvancedRTSGameLayerPositionFinder__clinit()
+	return AdvancedRTSGameLayerPositionFinder__sget_instance()
+end
+function AdvancedRTSGameLayerPositionFinder__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvancedRTSGameLayerPositionFinder__initFields(this)
+	return 0
+end
+function AdvancedRTSGameLayerPositionFinder__new_0(): int64
+	AdvancedRTSGameLayerPositionFinder__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdvancedRTSGameLayerPositionFinder local jv_t1: int64 = jsize_AdvancedRTSGameLayerPositionFinder in jnew(jv_t0, jv_t1) end)
+	AdvancedRTSGameLayerPositionFinder__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_layerInterface: int64 = jm_getLayerInterface_1__hO(DropCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_layerInterface == AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) then
+		l_layerInterface = jm_getLayerInterface_1__hO(WaypointCellPositionHistory__s_getInstance_0(), l_geographicMapCellPosition)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_layerInterface
+end
+

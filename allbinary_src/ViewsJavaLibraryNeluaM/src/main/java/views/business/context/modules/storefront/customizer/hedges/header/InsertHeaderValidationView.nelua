@@ -1,0 +1,139 @@
+-- jpackage views.business.context.modules.storefront.customizer.hedges.header
+-- jclass InsertHeaderValidationView extends TopBarView implements ValidationComponentInterface
+-- jfield InsertHeaderValidationView logUtil LOGOPATH
+global InsertHeaderValidationView__sinit: int64 = 0
+function InsertHeaderValidationView__clinit(): int64
+	if (InsertHeaderValidationView__sinit ~= 0) then
+		return 0
+	end
+	InsertHeaderValidationView__sinit = 1
+	TopBarView__clinit()
+	return 0
+end
+function InsertHeaderValidationView__initFields(this: int64): int64
+	InsertHeaderValidationView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InsertHeaderValidationView__uset_LOGOPATH(this, jr_str("logo/"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertHeaderValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	TopBarView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InsertHeaderValidationView__initFields(this)
+	local l_multipartRequestHashMap: int64 = jm_toHashMap_0(MultipartRequestParams__new_1(jm_getPageContext_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeFrontInterface: int64 = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fullPath: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = URLGLOBALS__s_getWebappPath_0() local jv_t1: int64 = jm_getCurrentHostNamePath_0(l_storeFrontInterface) in jr_concat(jv_t0, jv_t1) end) local jv_t3: int64 = InsertHeaderValidationView__uget_LOGOPATH(this) in jr_concat(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_multipartRequestHashMap, jgetf_IMAGEPATH(LogoData__s_getInstance_0()), l_fullPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InsertHeaderValidationView__uset_heading(this, HeadingValidation__new_1(l_multipartRequestHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertHeaderValidationView__new_1(p_transformInfoInterface: int64): int64
+	InsertHeaderValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InsertHeaderValidationView local jv_t1: int64 = jsize_InsertHeaderValidationView in jnew(jv_t0, jv_t1) end)
+	InsertHeaderValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InsertHeaderValidationView__m_toXmlDoc_0(this: int64): int64
+	return 0
+end
+function InsertHeaderValidationView__m_isValid_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InsertHeaderValidationView__uget_logUtil(this) local jv_t3: int64 = jr_str("topbarValidation") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(InsertHeaderValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_isValid: int64 = jm_isValid_0(InsertHeaderValidationView__uget_heading(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_isValid == 1) then
+			do local jv_t6: int64 = CustomizerUtil__s_getInstance_0() local jv_t7: int64 = jm_getTransformInfoInterface_0(this) local jv_t8: int64 = jr_strOf(this) jm_insert_2(jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_isValid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+			do local jv_t11: int64 = InsertHeaderValidationView__uget_logUtil(this) local jv_t12: int64 = jr_str("Failed to validate") local jv_t13: int64 = this local jv_t14: int64 = jgetf_IS_VALID(InsertHeaderValidationView__uget_commonStrings(this)) local jv_t15: int64 = l_e jm_put_4__hSOSU(jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertHeaderValidationView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(InsertHeaderValidationView__uget_heading(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(InsertHeaderValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertHeaderValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function InsertHeaderValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function InsertHeaderValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return TopBarView__m_getTransformInfoInterface_0(this)
+end
+

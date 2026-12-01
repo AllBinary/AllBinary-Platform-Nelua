@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.media.graphics.geography.pathfinding
+-- jclass PathFindingNodeCostInfoData extends Object
+-- jfield PathFindingNodeCostInfoData MAX_TOTAL_COST MAX_NODE_COST
+global PathFindingNodeCostInfoData__sinit: int64 = 0
+global PathFindingNodeCostInfoData__sv_instance: int64 = 0
+function PathFindingNodeCostInfoData__sget_instance(): int64
+	PathFindingNodeCostInfoData__clinit()
+	return PathFindingNodeCostInfoData__sv_instance
+end
+function PathFindingNodeCostInfoData__sset_instance(v: int64): int64
+	PathFindingNodeCostInfoData__clinit()
+	PathFindingNodeCostInfoData__sv_instance = v
+	return v
+end
+function PathFindingNodeCostInfoData__clinit(): int64
+	if (PathFindingNodeCostInfoData__sinit ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoData__sinit = 1
+	Object__clinit()
+	PathFindingNodeCostInfoData__sv_instance = PathFindingNodeCostInfoData__new_0()
+	return 0
+end
+function PathFindingNodeCostInfoData__initFields(this: int64): int64
+	PathFindingNodeCostInfoData__uset_MAX_TOTAL_COST(this, Integer__sget_MAX_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoData__uset_MAX_NODE_COST(this, jidiv(Integer__sget_MAX_VALUE(), 10000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PathFindingNodeCostInfoData__s_getInstance_0(): int64
+	PathFindingNodeCostInfoData__clinit()
+	return PathFindingNodeCostInfoData__sget_instance()
+end
+function PathFindingNodeCostInfoData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoData__initFields(this)
+	return 0
+end
+function PathFindingNodeCostInfoData__new_0(): int64
+	PathFindingNodeCostInfoData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathFindingNodeCostInfoData local jv_t1: int64 = jsize_PathFindingNodeCostInfoData in jnew(jv_t0, jv_t1) end)
+	PathFindingNodeCostInfoData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

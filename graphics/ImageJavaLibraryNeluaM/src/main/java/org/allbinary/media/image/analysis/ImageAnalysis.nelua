@@ -1,0 +1,247 @@
+-- jpackage org.allbinary.media.image.analysis
+-- jclass ImageAnalysis extends Object
+-- jfield ImageAnalysis logUtil
+global ImageAnalysis__sinit: int64 = 0
+global ImageAnalysis__sv_instance: int64 = 0
+function ImageAnalysis__sget_instance(): int64
+	ImageAnalysis__clinit()
+	return ImageAnalysis__sv_instance
+end
+function ImageAnalysis__sset_instance(v: int64): int64
+	ImageAnalysis__clinit()
+	ImageAnalysis__sv_instance = v
+	return v
+end
+function ImageAnalysis__clinit(): int64
+	if (ImageAnalysis__sinit ~= 0) then
+		return 0
+	end
+	ImageAnalysis__sinit = 1
+	Object__clinit()
+	ImageAnalysis__sv_instance = ImageAnalysis__new_0()
+	return 0
+end
+function ImageAnalysis__initFields(this: int64): int64
+	ImageAnalysis__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageAnalysis__s_getInstance_0(): int64
+	ImageAnalysis__clinit()
+	return ImageAnalysis__sget_instance()
+end
+function ImageAnalysis__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageAnalysis__initFields(this)
+	return 0
+end
+function ImageAnalysis__new_0(): int64
+	ImageAnalysis__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageAnalysis local jv_t1: int64 = jsize_ImageAnalysis in jnew(jv_t0, jv_t1) end)
+	ImageAnalysis__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageAnalysis__m_process_2__pAO(this: int64, p_bufferedImageArray: int64, p_colorRangeInterface: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_colorRangeInterface: int64 = p_colorRangeInterface
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = ImageAnalysis__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = jgetf_START(CommonLabels__s_getInstance_0()) local jv_t1: int64 = jm_toString_0(l_colorRangeInterface) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jgetf_PROCESS(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageAnalysisResultsArray: int64 = jr_newArray(jr_alen(l_bufferedImageArray))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69377: boolean = true
+		while true do
+			if (not jfirst_N69377) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69377 = false
+			if (not (l_index < jr_alen(l_bufferedImageArray))) then
+				break
+			end
+			jr_aset(l_imageAnalysisResultsArray, l_index, ImageAnalysis__s_process_2__hOO(jr_aget(l_bufferedImageArray, l_index), l_colorRangeInterface))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_imageAnalysisResultsArray
+end
+function ImageAnalysis__s_process_2__pOO(p_bufferedImage: int64, p_colorRangeInterface: int64): int64
+	ImageAnalysis__clinit()
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_colorRangeInterface: int64 = p_colorRangeInterface
+	local l_imageAnalysisResults: int64 = ImageAnalysisResults__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_redTotal: int64 = 0
+	local l_greenTotal: int64 = 0
+	local l_blueTotal: int64 = 0
+	do
+		local l_indexY: int64 = 0
+		local jfirst_N69755: boolean = true
+		while true do
+			if (not jfirst_N69755) then
+				l_indexY = ji((l_indexY + 1))
+			end
+			jfirst_N69755 = false
+			if (not (l_indexY < jm_getHeight_0(l_bufferedImage))) then
+				break
+			end
+			do
+				local l_indexX: int64 = 0
+				local jfirst_N69763: boolean = true
+				while true do
+					if (not jfirst_N69763) then
+						l_indexX = ji((l_indexX + 1))
+					end
+					jfirst_N69763 = false
+					if (not (l_indexX < jm_getWidth_0(l_bufferedImage))) then
+						break
+					end
+					local l_keyInteger: int64 = Integer__s_valueOf_1__hU(jm_getRGB_2__hII(l_bufferedImage, l_indexX, l_indexY))
+					if (jexc ~= 0) then
+						break
+					end
+					local l_colorCacheable: int64 = jm_get_1__hO(ColorCacheFactory__s_getInstance_0(), l_keyInteger)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_color: int64 = jm_getColor_0(l_colorCacheable)
+					if (jexc ~= 0) then
+						break
+					end
+					ImageAnalysis__s_processColorRangeResults_3__hOOO(l_imageAnalysisResults, l_colorRangeInterface, l_color)
+					if (jexc ~= 0) then
+						break
+					end
+					ImageAnalysis__s_processImageColorResults_3__hUOO(jm_getImageColorResults_0(l_imageAnalysisResults), l_colorRangeInterface, l_color)
+					if (jexc ~= 0) then
+						break
+					end
+					l_redTotal = jladd(l_redTotal, jm_getRed_0(l_color))
+					if (jexc ~= 0) then
+						break
+					end
+					l_greenTotal = jladd(l_greenTotal, jm_getGreen_0(l_color))
+					if (jexc ~= 0) then
+						break
+					end
+					l_blueTotal = jladd(l_blueTotal, jm_getBlue_0(l_color))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalPixels: int64 = jm_getTotalPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_colorAverage: int64 = jm_getColorAverage_0(jm_getImageColorResults_0(l_imageAnalysisResults))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAvgRed_1__hD(l_colorAverage, jd2f(jd((jf(jd2f(jl2d(l_redTotal))) / jf(jd2f(jl2d(l_totalPixels)))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAvgGreen_1__hD(l_colorAverage, jd2f(jd((jf(jd2f(jl2d(l_greenTotal))) / jf(jd2f(jl2d(l_totalPixels)))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAvgBlue_1__hD(l_colorAverage, jd2f(jd((jf(jd2f(jl2d(l_blueTotal))) / jf(jd2f(jl2d(l_totalPixels)))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_imageAnalysisResults
+end
+function ImageAnalysis__s_processColorRangeResults_3__pOOO(p_imageAnalysisResults: int64, p_colorRangeInterface: int64, p_color: int64): int64
+	ImageAnalysis__clinit()
+	local l_imageAnalysisResults: int64 = p_imageAnalysisResults
+	local l_colorRangeInterface: int64 = p_colorRangeInterface
+	local l_color: int64 = p_color
+	if jt(jm_isInRange_1__hO(l_colorRangeInterface, l_color)) then
+		jm_addMatchingPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	jm_addTotalPixelsChecked_0(jm_getImageColorRangeResults_0(l_imageAnalysisResults))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageAnalysis__s_processImageColorResults_3__pOOO(p_imageColorResults: int64, p_colorRangeInterface: int64, p_color: int64): int64
+	ImageAnalysis__clinit()
+	local l_imageColorResults: int64 = p_imageColorResults
+	local l_colorRangeInterface: int64 = p_colorRangeInterface
+	local l_color: int64 = p_color
+	if (do local jl_t0: int64 = jm_getRed_0(l_color) in (jl_t0 < jm_getMinRed_0(jm_getColorRange_0(l_imageColorResults))) end) then
+		do local jv_t1: int64 = jm_getColorRange_0(l_imageColorResults) local jv_t2: int64 = jm_getRed_0(l_color) jm_setMinRed_1__hI(jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t3: int64 = jm_getGreen_0(l_color) in (jl_t3 < jm_getMinGreen_0(jm_getColorRange_0(l_imageColorResults))) end) then
+		do local jv_t4: int64 = jm_getColorRange_0(l_imageColorResults) local jv_t5: int64 = jm_getGreen_0(l_color) jm_setMinGreen_1__hI(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t6: int64 = jm_getBlue_0(l_color) in (jl_t6 < jm_getMinBlue_0(jm_getColorRange_0(l_imageColorResults))) end) then
+		do local jv_t7: int64 = jm_getColorRange_0(l_imageColorResults) local jv_t8: int64 = jm_getBlue_0(l_color) jm_setMinBlue_1__hI(jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t9: int64 = jm_getRed_0(l_color) in (jl_t9 > jm_getMaxRed_0(jm_getColorRange_0(l_imageColorResults))) end) then
+		do local jv_t10: int64 = jm_getColorRange_0(l_imageColorResults) local jv_t11: int64 = jm_getRed_0(l_color) jm_setMaxRed_1__hI(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t12: int64 = jm_getGreen_0(l_color) in (jl_t12 > jm_getMaxGreen_0(jm_getColorRange_0(l_imageColorResults))) end) then
+		do local jv_t13: int64 = jm_getColorRange_0(l_imageColorResults) local jv_t14: int64 = jm_getGreen_0(l_color) jm_setMaxGreen_1__hI(jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t15: int64 = jm_getBlue_0(l_color) in (jl_t15 > jm_getMaxBlue_0(jm_getColorRange_0(l_imageColorResults))) end) then
+		do local jv_t16: int64 = jm_getColorRange_0(l_imageColorResults) local jv_t17: int64 = jm_getBlue_0(l_color) jm_setMaxBlue_1__hI(jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

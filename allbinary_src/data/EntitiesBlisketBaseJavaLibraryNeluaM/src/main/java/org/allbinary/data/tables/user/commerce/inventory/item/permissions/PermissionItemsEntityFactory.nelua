@@ -1,0 +1,81 @@
+-- jpackage org.allbinary.data.tables.user.commerce.inventory.item.permissions
+-- jclass PermissionItemsEntityFactory extends Object
+-- jfield PermissionItemsEntityFactory logUtil
+global PermissionItemsEntityFactory__sinit: int64 = 0
+global PermissionItemsEntityFactory__sv_instance: int64 = 0
+function PermissionItemsEntityFactory__sget_instance(): int64
+	PermissionItemsEntityFactory__clinit()
+	return PermissionItemsEntityFactory__sv_instance
+end
+function PermissionItemsEntityFactory__sset_instance(v: int64): int64
+	PermissionItemsEntityFactory__clinit()
+	PermissionItemsEntityFactory__sv_instance = v
+	return v
+end
+function PermissionItemsEntityFactory__clinit(): int64
+	if (PermissionItemsEntityFactory__sinit ~= 0) then
+		return 0
+	end
+	PermissionItemsEntityFactory__sinit = 1
+	Object__clinit()
+	PermissionItemsEntityFactory__sv_instance = PermissionItemsEntityFactory__new_0()
+	return 0
+end
+function PermissionItemsEntityFactory__initFields(this: int64): int64
+	PermissionItemsEntityFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PermissionItemsEntityFactory__s_getInstance_0(): int64
+	PermissionItemsEntityFactory__clinit()
+	return PermissionItemsEntityFactory__sget_instance()
+end
+function PermissionItemsEntityFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PermissionItemsEntityFactory__initFields(this)
+	return 0
+end
+function PermissionItemsEntityFactory__new_0(): int64
+	PermissionItemsEntityFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PermissionItemsEntityFactory local jv_t1: int64 = jsize_PermissionItemsEntityFactory in jnew(jv_t0, jv_t1) end)
+	PermissionItemsEntityFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PermissionItemsEntityFactory__s_getPermissionItemsEntityInstance_0(): int64
+	PermissionItemsEntityFactory__clinit()
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		return PermissionItemsEntity__new_0()
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = l_logUtil local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = jr_str("PermissionItemsEntityFactory") local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSSSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

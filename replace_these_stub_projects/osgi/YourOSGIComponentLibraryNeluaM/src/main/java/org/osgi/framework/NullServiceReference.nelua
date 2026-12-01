@@ -1,0 +1,46 @@
+-- jpackage org.osgi.framework
+-- jclass NullServiceReference extends Object
+global NullServiceReference__sinit: int64 = 0
+function NullServiceReference__clinit(): int64
+	if (NullServiceReference__sinit ~= 0) then
+		return 0
+	end
+	NullServiceReference__sinit = 1
+	Object__clinit()
+	return 0
+end
+function NullServiceReference__initFields(this: int64): int64
+	return 0
+end
+function NullServiceReference__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullServiceReference__initFields(this)
+end
+function NullServiceReference__new_0(): int64
+	NullServiceReference__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullServiceReference local jv_t1: int64 = jsize_NullServiceReference in jnew(jv_t0, jv_t1) end)
+	NullServiceReference__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullServiceReference__m_getProperty_1__pS(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	return jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+end
+function NullServiceReference__m_getPropertyKeys_0(this: int64): int64
+	return jm_getArrayInstance_0(StringUtil__s_getInstance_0())
+end
+function NullServiceReference__m_compareTo_1__pO(this: int64, p_o: int64): int64
+	local l_o: int64 = p_o
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

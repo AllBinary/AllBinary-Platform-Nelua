@@ -1,0 +1,245 @@
+-- jpackage org.allbinary.media.audio
+-- jclass AllBinaryMediaManager extends Object
+global AllBinaryMediaManager__sinit: int64 = 0
+global AllBinaryMediaManager__sv_THIS: int64 = 0
+function AllBinaryMediaManager__sget_THIS(): int64
+	AllBinaryMediaManager__clinit()
+	return AllBinaryMediaManager__sv_THIS
+end
+function AllBinaryMediaManager__sset_THIS(v: int64): int64
+	AllBinaryMediaManager__clinit()
+	AllBinaryMediaManager__sv_THIS = v
+	return v
+end
+global AllBinaryMediaManager__sv_mostUsedTotal: int64 = 0
+function AllBinaryMediaManager__sget_mostUsedTotal(): int64
+	AllBinaryMediaManager__clinit()
+	return AllBinaryMediaManager__sv_mostUsedTotal
+end
+function AllBinaryMediaManager__sset_mostUsedTotal(v: int64): int64
+	AllBinaryMediaManager__clinit()
+	AllBinaryMediaManager__sv_mostUsedTotal = v
+	return v
+end
+function AllBinaryMediaManager__clinit(): int64
+	if (AllBinaryMediaManager__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryMediaManager__sinit = 1
+	Object__clinit()
+	AllBinaryMediaManager__sv_THIS = jr_str("AllBinaryMediaManagerAndroid")
+	AllBinaryMediaManager__sv_mostUsedTotal = 0
+	return 0
+end
+function AllBinaryMediaManager__initFields(this: int64): int64
+	return 0
+end
+function AllBinaryMediaManager__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryMediaManager__initFields(this)
+	return 0
+end
+function AllBinaryMediaManager__new_0(): int64
+	AllBinaryMediaManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryMediaManager local jv_t1: int64 = jsize_AllBinaryMediaManager in jnew(jv_t0, jv_t1) end)
+	AllBinaryMediaManager__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryMediaManager__s_isMuted_0(): int64
+	AllBinaryMediaManager__clinit()
+	return 0
+end
+function AllBinaryMediaManager__s_setMuted_1__pZ(p_aMuted: int64): int64
+	AllBinaryMediaManager__clinit()
+	local l_aMuted: int64 = p_aMuted
+	return 0
+end
+function AllBinaryMediaManager__s_update_0(): int64
+	AllBinaryMediaManager__clinit()
+	return 1
+end
+function AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface: int64): int64
+	AllBinaryMediaManager__clinit()
+	local l_soundsFactoryInterface: int64 = p_soundsFactoryInterface
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonString: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_START(l_commonString) local jv_t2: int64 = AllBinaryMediaManager__sget_THIS() local jv_t3: int64 = jgetf_INIT(l_commonString) jm_putF_3__hSSS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryMediaManager__s_shutdown_1__hO(l_soundsFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(ProgressCanvasFactory__s_getInstance_0(), 50, jr_str("Media Manager"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_gc_0(TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(Sounds__new_1(l_soundsFactoryInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_END(l_commonString) local jv_t6: int64 = AllBinaryMediaManager__sget_THIS() local jv_t7: int64 = jgetf_INIT(l_commonString) jm_putF_3__hSSS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryMediaManager__s_shutdown_1__pO(p_soundsFactoryInterface: int64): int64
+	AllBinaryMediaManager__clinit()
+	local l_soundsFactoryInterface: int64 = p_soundsFactoryInterface
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonString: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_START(l_commonString) local jv_t2: int64 = AllBinaryMediaManager__sget_THIS() local jv_t3: int64 = jr_str("shutdown") jm_putF_3__hSSS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isInitialized_0(l_soundsFactoryInterface)) then
+		jm_stopAll_0(Sounds__new_1(l_soundsFactoryInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_soundInterfaceArray: int64 = jm_getSoundInterfaceArray_0(l_soundsFactoryInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_player: int64 = 0
+		local l_player2: int64 = 0
+		local l_androidMediaPlayerWrapper: int64 = 0
+		do
+			local l_i: int64 = 0
+			local jfirst_N76307: boolean = true
+			while true do
+				if (not jfirst_N76307) then
+					l_i = ji((l_i + 1))
+				end
+				jfirst_N76307 = false
+				if (not (l_i < jr_alen(l_soundInterfaceArray))) then
+					break
+				end
+				if (jr_aget(l_soundInterfaceArray, l_i) ~= 0) then
+					l_player = jm_getPlayerP_0(jr_aget(l_soundInterfaceArray, l_i))
+					if (jexc ~= 0) then
+						break
+					end
+					if (l_player ~= 0) then
+						l_player2 = jm_getPlayerP_0((l_player))
+						if (jexc ~= 0) then
+							break
+						end
+						if (do local jv_t4: int64 = jclass(l_player2) local jv_t5: int64 = jcid_AndroidMediaPlayerWrapper in jisa(jv_t4, jv_t5) end) then
+							l_androidMediaPlayerWrapper = l_player2
+							do local jv_t6: int64 = MediaPlayerUtil__s_getInstance_0() local jv_t7: int64 = jm_getMediaPlayer_0(l_androidMediaPlayerWrapper) jm_waitForMediaPlayer_1__hU(jv_t6, jv_t7) end
+							if (jexc ~= 0) then
+								break
+							end
+						else
+							jthrow(Exception__new_1(jr_concat(jr_str("Unknown Property Player: "), jr_classNameOf(l_player))))
+							if (jexc ~= 0) then
+								break
+							end
+						end
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_closeAll_0(Sounds__new_1(l_soundsFactoryInterface))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_gc_0(TsUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setInitialized_1__hZ(l_soundsFactoryInterface, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		AllBinaryMediaManager__sset_mostUsedTotal(0)
+	end
+	do local jv_t8: int64 = l_logUtil local jv_t9: int64 = jgetf_START(l_commonString) local jv_t10: int64 = AllBinaryMediaManager__sget_THIS() local jv_t11: int64 = jr_str("shutdown") jm_putF_3__hSSS(jv_t8, jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: int64): int64
+	AllBinaryMediaManager__clinit()
+	local l_resource: int64 = p_resource
+	AllBinaryMediaManager__sset_mostUsedTotal(ji((AllBinaryMediaManager__sget_mostUsedTotal() + 1)))
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = Features__s_getInstance_0() local jv_t1: int64 = jgetf_SOUND(GameFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_t0, jv_t1) end)) then
+		while true do
+			return AndroidMediaPlayerWrapper__new_1(l_resource)
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+			local l_e: int64 = jexc
+			jexc = 0
+			do local jv_t4: int64 = l_logUtil local jv_t5: int64 = (do local jv_t2: int64 = jr_concat(jr_str("Could not create AndroidMediaPlayerWrapper using NoPlayer at "), jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0())) local jv_t3: int64 = jr_strOfLong(AllBinaryMediaManager__sget_mostUsedTotal()) in jr_concat(jv_t2, jv_t3) end) local jv_t6: int64 = AllBinaryMediaManager__sget_THIS() local jv_t7: int64 = jr_str("createPlayer") local jv_t8: int64 = l_e jm_put_4__hSSSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			return NoPlayer__sget_NO_PLAYER()
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		return NoPlayer__sget_NO_PLAYER()
+	end
+	return 0
+end
+function AllBinaryMediaManager__s_createPlayerFromInputStream_2__pOS(p_stream: int64, p_type: int64): int64
+	AllBinaryMediaManager__clinit()
+	local l_stream: int64 = p_stream
+	local l_type: int64 = p_type
+	jthrow(MediaException__new_1(jr_str("No Input Stream Player")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryMediaManager__s_playTone_3__pIII(p_frequency: int64, p_time: int64, p_volume: int64): int64
+	AllBinaryMediaManager__clinit()
+	local l_frequency: int64 = p_frequency
+	local l_time: int64 = p_time
+	local l_volume: int64 = p_volume
+	jthrow(MediaException__new_1(jr_str("No Tone Player")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryMediaManager__s_isInitialized_0(): int64
+	AllBinaryMediaManager__clinit()
+	return 1
+end
+

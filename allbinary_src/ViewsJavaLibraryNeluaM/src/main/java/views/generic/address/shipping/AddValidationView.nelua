@@ -1,0 +1,56 @@
+-- jpackage views.generic.address.shipping
+-- jclass AddValidationView extends ShippingAddressView implements ValidationComponentInterface
+global AddValidationView__sinit: int64 = 0
+function AddValidationView__clinit(): int64
+	if (AddValidationView__sinit ~= 0) then
+		return 0
+	end
+	AddValidationView__sinit = 1
+	ShippingAddressView__clinit()
+	return 0
+end
+function AddValidationView__initFields(this: int64): int64
+	return 0
+end
+function AddValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	ShippingAddressView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AddValidationView__initFields(this)
+	return 0
+end
+function AddValidationView__new_1(p_transformInfoInterface: int64): int64
+	AddValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AddValidationView local jv_t1: int64 = jsize_AddValidationView in jnew(jv_t0, jv_t1) end)
+	AddValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AddValidationView__m_isValid_0(this: int64): int64
+	AddValidationView__uset_streetAddress(this, StreetAddress__new_1(jm_getRequest_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_isValid_0(AddValidationView__uget_streetAddress(this)) == 0) then
+		return 0
+	end
+	return 1
+end
+function AddValidationView__m_validationInfo_0(this: int64): int64
+	return jm_validationInfo_0(AddValidationView__uget_streetAddress(this))
+end
+function AddValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function AddValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function AddValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return ShippingAddressView__m_getTransformInfoInterface_0(this)
+end
+

@@ -1,0 +1,197 @@
+-- jpackage org.allbinary.logic.visual.transform.info.objectConfig.generator
+-- jclass StoreFileGenerator extends TransformInfoObjectConfigGenerator
+-- jfield StoreFileGenerator logUtil commonStrings output fileAbPath file
+global StoreFileGenerator__sinit: int64 = 0
+function StoreFileGenerator__clinit(): int64
+	if (StoreFileGenerator__sinit ~= 0) then
+		return 0
+	end
+	StoreFileGenerator__sinit = 1
+	TransformInfoObjectConfigGenerator__clinit()
+	return 0
+end
+function StoreFileGenerator__initFields(this: int64): int64
+	StoreFileGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFileGenerator__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFileGenerator__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	TransformInfoObjectConfigGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFileGenerator__initFields(this)
+	local l_httpTransformInfoInterface: int64 = l_transformInfoInterface
+	local l_weblisketSession: int64 = (do local jv_t0: int64 = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface) local jv_t1: int64 = jm_getPageContext_0(l_httpTransformInfoInterface) in WeblisketSession__new_2(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getStoreName_0(l_weblisketSession))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_abPath: int64 = (do local jv_t2: int64 = jm_toString_0(l_stringBuffer) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fileName: int64 = (do local jv_t4: int64 = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface) local jv_t5: int64 = jgetf_FILE(InputOutputTypeData__s_getInstance_0()) in jm_get_1__hU(jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) then
+		local l_transformInfoHttpStoreInterface: int64 = l_transformInfoInterface
+		l_fileName = (do local jv_t6: int64 = jm_getName_0(l_transformInfoInterface) local jv_t7: int64 = ji((jm_length_0(jm_getStoreName_0(l_transformInfoHttpStoreInterface)) + 1)) in jm_substring_1__hI(jv_t6, jv_t7) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_outputMappingHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_put_2__hSS(l_outputMappingHashMap, jgetf_PREVIEW(TransformInfosData__s_getInstance_0()), jr_str("Preview"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_put_2__hSS(l_outputMappingHashMap, jgetf_SMALL_PREVIEW(TransformInfosData__s_getInstance_0()), jr_str("SmallPreview"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t8: int64 = l_outputMappingHashMap local jv_t9: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) local jv_t10: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_put_2__hSS(jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_replace: int64 = Replace__new_1(l_outputMappingHashMap)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_fileName = jm_all_1__hS(l_replace, l_fileName)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_fileName)) then
+		jthrow(Exception__new_1(jr_str("TransformInfoObjectConfigGenerator FileName Not Specified")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_tempOutput: int64 = (do local jv_t11: int64 = jm_getPropertiesHashMap_0(l_httpTransformInfoInterface) local jv_t12: int64 = jgetf_NAME(InputOutputTypeData__s_getInstance_0()) in jm_get_1__hS(jv_t11, jv_t12) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_tempOutput)) then
+		l_tempOutput = jgetf_DEFAULT(InputOutputTypeData__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	StoreFileGenerator__uset_output(this, l_tempOutput)
+	if jt(jm_isEmpty_1__hS(l_stringValidationUtil, StoreFileGenerator__uget_output(this))) then
+		jthrow(Exception__new_1(jr_str("TransformInfoObjectConfigGenerator Output=extension Not Specified")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	l_stringBuffer = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, StoreFileGenerator__uget_output(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_abPath = (do local jv_t13: int64 = jm_toString_0(l_abPath) local jv_t14: int64 = jm_toString_0(l_stringBuffer) in AbPath__new_2(jv_t13, jv_t14) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFileGenerator__uset_fileAbPath(this, l_abPath)
+	StoreFileGenerator__uset_file(this, AbFile__s_createAbFileFromAbPath_1__hO(StoreFileGenerator__uget_fileAbPath(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t15: int64 = LogConfigTypes__sget_LOGGING() local jv_t16: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t15, jv_t16) end)) then
+		do local jv_t17: int64 = StoreFileGenerator__uget_logUtil(this) local jv_t18: int64 = jr_concat(jr_str("File: "), jm_toString_0(StoreFileGenerator__uget_fileAbPath(this))) local jv_t19: int64 = this local jv_t20: int64 = jgetf_CONSTRUCTOR(StoreFileGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t17, jv_t18, jv_t19, jv_t20) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function StoreFileGenerator__new_1(p_transformInfoInterface: int64): int64
+	StoreFileGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFileGenerator local jv_t1: int64 = jsize_StoreFileGenerator in jnew(jv_t0, jv_t1) end)
+	StoreFileGenerator__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFileGenerator__m_process_1__pS(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = StoreFileGenerator__uget_logUtil(this) local jv_t3: int64 = jr_str("Processing") local jv_t4: int64 = this local jv_t5: int64 = jgetf_PROCESS(StoreFileGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(jm_exists_0(StoreFileGenerator__uget_file(this)))) then
+		jm_createNewFile_0(StoreFileGenerator__uget_file(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jm_exists_0(StoreFileGenerator__uget_file(this))) then
+		local l_inputStream: int64 = ByteArrayInputStream__new_1(jm_getBytes_0(l_input))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = FileUtil__s_getInstance_0() local jv_t7: int64 = l_inputStream local jv_t8: int64 = StoreFileGenerator__uget_file(this) jm_write_2__hOO(jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_concat(jr_str("Could Not Create: "), jm_toString_0(StoreFileGenerator__uget_fileAbPath(this)))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+		do local jv_t11: int64 = StoreFileGenerator__uget_logUtil(this) local jv_t12: int64 = jr_str("Processed") local jv_t13: int64 = this local jv_t14: int64 = jgetf_PROCESS(StoreFileGenerator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+end
+

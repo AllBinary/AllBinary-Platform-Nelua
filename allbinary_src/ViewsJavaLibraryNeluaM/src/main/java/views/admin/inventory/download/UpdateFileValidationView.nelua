@@ -1,0 +1,647 @@
+-- jpackage views.admin.inventory.download
+-- jclass UpdateFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface
+-- jfield UpdateFileValidationView logUtil commonStrings
+global UpdateFileValidationView__sinit: int64 = 0
+function UpdateFileValidationView__clinit(): int64
+	if (UpdateFileValidationView__sinit ~= 0) then
+		return 0
+	end
+	UpdateFileValidationView__sinit = 1
+	DownloadableInventoryItemView__clinit()
+	return 0
+end
+function UpdateFileValidationView__initFields(this: int64): int64
+	UpdateFileValidationView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UpdateFileValidationView__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpdateFileValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	DownloadableInventoryItemView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UpdateFileValidationView__initFields(this)
+	return 0
+end
+function UpdateFileValidationView__new_1(p_transformInfoInterface: int64): int64
+	UpdateFileValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UpdateFileValidationView local jv_t1: int64 = jsize_UpdateFileValidationView in jnew(jv_t0, jv_t1) end)
+	UpdateFileValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UpdateFileValidationView__m_isValid_0(this: int64): int64
+	while true do
+		local l_command: int64 = (do local jv_t0: int64 = jm_getRequestHashMap_0(this) local jv_t1: int64 = GLOBALS2__sget_ADMINCOMMAND() in jm_get_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_command)) or (jm_compareTo_1__hS(l_command, jgetf_UPDATE(UpdateFileValidationView__uget_commonStrings(this))) ~= 0)) then
+			if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+				do local jv_t4: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Invalid AdminCommand="), l_command) local jv_t6: int64 = this local jv_t7: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		while true do
+			local l_inventoryEntity: int64 = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+			if (jexc ~= 0) then
+				break
+			end
+			UpdateFileValidationView__uset_itemInterface(this, jm_getItem_1__hU(l_inventoryEntity, UpdateFileValidationView__uget_id(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			break
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_MoneyException))) then
+			local l_e: int64 = jexc
+			jexc = 0
+			if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+				do local jv_t10: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t11: int64 = jr_str("Existing Item With MoneyException") local jv_t12: int64 = this local jv_t13: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		if (UpdateFileValidationView__uget_itemInterface(this) == 0) then
+			if jt((do local jv_t15: int64 = LogConfigTypes__sget_LOGGING() local jv_t16: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t15, jv_t16) end)) then
+				do local jv_t17: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t18: int64 = jr_str("Item Does Not Exist") local jv_t19: int64 = this local jv_t20: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t17, jv_t18, jv_t19, jv_t20) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		if (jm_isValid_0(BasicItemValidation__new_1(UpdateFileValidationView__uget_itemInterface(this))) == 0) then
+			if jt((do local jv_t21: int64 = LogConfigTypes__sget_LOGGING() local jv_t22: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t21, jv_t22) end)) then
+				do local jv_t23: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t24: int64 = jr_str("BasicItem is not valid") local jv_t25: int64 = this local jv_t26: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t23, jv_t24, jv_t25, jv_t26) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		local l_storeFrontInterface: int64 = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fullCategory: int64 = jm_toString_0((do local jv_t31: int64 = (do local jv_t29: int64 = (do local jv_t27: int64 = StringMaker__new_0() local jv_t28: int64 = URLGLOBALS__s_getWebappPath_0() in jm_append_1__hS(jv_t27, jv_t28) end) local jv_t30: int64 = jm_getCurrentHostNamePath_0(l_storeFrontInterface) in jm_append_1__hS(jv_t29, jv_t30) end) local jv_t32: int64 = jm_getCategory_0(UpdateFileValidationView__uget_itemInterface(this)) in jm_append_1__hS(jv_t31, jv_t32) end))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_categoryFile: int64 = AbFile__s_createAbFile_1__hS(l_fullCategory)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_isDirectory_0(l_categoryFile))) then
+			if jt((do local jv_t33: int64 = LogConfigTypes__sget_LOGGING() local jv_t34: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t33, jv_t34) end)) then
+				do local jv_t35: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t36: int64 = jr_concat(jr_str("Category Does Not Exist: "), l_fullCategory) local jv_t37: int64 = this local jv_t38: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t35, jv_t36, jv_t37, jv_t38) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		local l_downloadableFileObject: int64 = (do local jv_t39: int64 = jm_getRequestHashMap_0(this) local jv_t40: int64 = DownloadItemData__sget_FILE() in jm_get_1__hU(jv_t39, jv_t40) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_downloadableFileObject)) then
+			local l_fileItem: int64 = l_downloadableFileObject
+			local l_fileName: int64 = jm_getName_0(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jm_getSize_0(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			HttpFileUploadUtil__s_log_1__hO(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_isValid_2__hSL(this, l_fileName, l_size) == 0) then
+				return 0
+			else
+				jm_processFile_1__hO(this, l_fileItem)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t41: int64 = jm_getRequestHashMap_0(this) local jv_t42: int64 = DownloadItemData__sget_SIZE() local jv_t43: int64 = jr_strOfLong(l_size) jm_put_2__hSS(jv_t41, jv_t42, jv_t43) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		else
+			do local jv_t44: int64 = jm_getRequestHashMap_0(this) local jv_t45: int64 = DownloadItemData__sget_FILE() jm_remove_1__hU(jv_t44, jv_t45) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_licenseFileObject: int64 = (do local jv_t46: int64 = jm_getRequestHashMap_0(this) local jv_t47: int64 = DownloadItemData__sget_LICENSE_FILE() in jm_get_1__hS(jv_t46, jv_t47) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_licenseFileObject)) then
+			local l_fileItem_d1: int64 = l_licenseFileObject
+			local l_fileName_d1: int64 = jm_getName_0(l_fileItem_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d1: int64 = jm_getSize_0(l_fileItem_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			HttpFileUploadUtil__s_log_1__hO(l_fileItem_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_isValid_2__hSL(this, l_fileName_d1, l_size_d1) == 0) then
+			else
+				jm_processFile_1__hO(this, l_fileItem_d1)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		else
+			do local jv_t48: int64 = jm_getRequestHashMap_0(this) local jv_t49: int64 = DownloadItemData__sget_LICENSE_FILE() jm_remove_1__hS(jv_t48, jv_t49) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_extraFilesObject: int64 = (do local jv_t50: int64 = jm_getRequestHashMap_0(this) local jv_t51: int64 = DownloadItemData__sget_EXTRA_FILES() in jm_get_1__hS(jv_t50, jv_t51) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_extraFilesObject)) then
+			local l_fileItem_d2: int64 = l_extraFilesObject
+			local l_fileName_d2: int64 = jm_getName_0(l_fileItem_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d2: int64 = jm_getSize_0(l_fileItem_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			HttpFileUploadUtil__s_log_1__hO(l_fileItem_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_isValid_2__hSL(this, l_fileName_d2, l_size_d2) == 0) then
+			else
+				jm_processFile_1__hO(this, l_fileItem_d2)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_unzip_1__hO(this, l_fileItem_d2)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		else
+			do local jv_t52: int64 = jm_getRequestHashMap_0(this) local jv_t53: int64 = DownloadItemData__sget_EXTRA_FILES() jm_remove_1__hS(jv_t52, jv_t53) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_hashMap: int64 = jm_getRequestHashMap_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t54: int64 = l_hashMap local jv_t55: int64 = jgetf_ID(UpdateFileValidationView__uget_basicItemData(this)) local jv_t56: int64 = jm_getId_0(UpdateFileValidationView__uget_itemInterface(this)) jm_put_2__hSS(jv_t54, jv_t55, jv_t56) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_licenseObject: int64 = jm_get_1__hS(l_hashMap, DownloadItemData__sget_LICENSE_FILE())
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_licenseObject ~= 0) then
+			do local jv_t57: int64 = l_hashMap local jv_t58: int64 = DownloadItemData__sget_LICENSE_FILE() local jv_t59: int64 = jm_getName_0((l_licenseObject)) jm_put_2__hSS(jv_t57, jv_t58, jv_t59) end
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t60: int64 = l_hashMap local jv_t61: int64 = DownloadItemData__sget_LICENSE_FILE() local jv_t62: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_put_2__hSS(jv_t60, jv_t61, jv_t62) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_fileObject: int64 = jm_get_1__hU(l_hashMap, DownloadItemData__sget_FILE())
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_fileObject ~= 0) then
+			do local jv_t63: int64 = l_hashMap local jv_t64: int64 = DownloadItemData__sget_FILE() local jv_t65: int64 = jm_getName_0((l_fileObject)) jm_put_2__hUS(jv_t63, jv_t64, jv_t65) end
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t66: int64 = l_hashMap local jv_t67: int64 = DownloadItemData__sget_FILE() local jv_t68: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_put_2__hUS(jv_t66, jv_t67, jv_t68) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		UpdateFileValidationView__uset_downloadableItem(this, DownloadableItem__new_1(l_hashMap))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_downloadableItemValidation: int64 = DownloadableItemValidation__new_1(UpdateFileValidationView__uget_downloadableItem(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_isValid_0(l_downloadableItemValidation) == 0) then
+			if jt((do local jv_t69: int64 = LogConfigTypes__sget_LOGGING() local jv_t70: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t69, jv_t70) end)) then
+				do local jv_t71: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t72: int64 = jr_str("DownloadableItem is not valid") local jv_t73: int64 = this local jv_t74: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t71, jv_t72, jv_t73, jv_t74) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t75: int64 = LogConfigTypes__sget_LOGGING() local jv_t76: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t75, jv_t76) end)) then
+			do local jv_t77: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t78: int64 = jr_str("Exception in validation") local jv_t79: int64 = this local jv_t80: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) local jv_t81: int64 = l_e_d1 jm_put_4__hSOSU(jv_t77, jv_t78, jv_t79, jv_t80, jv_t81) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpdateFileValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function UpdateFileValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function UpdateFileValidationView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_command: int64 = (do local jv_t0: int64 = jm_getRequestHashMap_0(this) local jv_t1: int64 = GLOBALS2__sget_ADMINCOMMAND() in jm_get_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_command)) or (jm_compareTo_1__hS(l_command, jgetf_UPDATE(UpdateFileValidationView__uget_commonStrings(this))) ~= 0)) then
+			return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+		end
+		if (UpdateFileValidationView__uget_itemInterface(this) == 0) then
+			local l_ITEM_NOT_FOUND: int64 = jr_str("Item Does Not Exist")
+			if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+				jm_putF_3__hSOS(UpdateFileValidationView__uget_logUtil(this), l_ITEM_NOT_FOUND, this, jr_str("validationInfo()"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return l_ITEM_NOT_FOUND
+		end
+		local l_basicItemValidation: int64 = BasicItemValidation__new_1(UpdateFileValidationView__uget_itemInterface(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_isValid_0(l_basicItemValidation) == 0) then
+			jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(l_basicItemValidation))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_storeFrontInterface: int64 = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fullCategory: int64 = jm_toString_0((do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = StringMaker__new_0() local jv_t5: int64 = URLGLOBALS__s_getWebappPath_0() in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jm_getCurrentHostNamePath_0(l_storeFrontInterface) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jm_getCategory_0(UpdateFileValidationView__uget_itemInterface(this)) in jm_append_1__hS(jv_t8, jv_t9) end))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			do local jv_t12: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t13: int64 = jr_concat(jr_str("Category: "), l_fullCategory) local jv_t14: int64 = this local jv_t15: int64 = jr_str("validationInfo()") jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_categoryFile: int64 = AbFile__s_createAbFile_1__hS(l_fullCategory)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_isDirectory_0(l_categoryFile))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Category "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getCategory_0(UpdateFileValidationView__uget_itemInterface(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" does not exist."))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("<br />"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_downloadableFileObject: int64 = (do local jv_t16: int64 = jm_getRequestHashMap_0(this) local jv_t17: int64 = DownloadItemData__sget_FILE() in jm_get_1__hU(jv_t16, jv_t17) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_downloadableFileObject)) then
+			local l_fileItem: int64 = l_downloadableFileObject
+			local l_fileName: int64 = jm_getName_0(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jm_getSize_0(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_validationInfo_3__hOSL(this, l_stringBuffer, l_fileName, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_append_1__hS(l_stringBuffer, jr_str("Download File Missing"))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_licenseFileObject: int64 = (do local jv_t18: int64 = jm_getRequestHashMap_0(this) local jv_t19: int64 = DownloadItemData__sget_LICENSE_FILE() in jm_get_1__hS(jv_t18, jv_t19) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_licenseFileObject)) then
+			local l_fileItem_d1: int64 = l_licenseFileObject
+			local l_fileName_d1: int64 = jm_getName_0(l_fileItem_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d1: int64 = jm_getSize_0(l_fileItem_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_validationInfo_3__hOSL(this, l_stringBuffer, l_fileName_d1, l_size_d1)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+		end
+		local l_extraFilesObject: int64 = (do local jv_t20: int64 = jm_getRequestHashMap_0(this) local jv_t21: int64 = DownloadItemData__sget_EXTRA_FILES() in jm_get_1__hS(jv_t20, jv_t21) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_extraFilesObject)) then
+			local l_fileItem_d2: int64 = l_extraFilesObject
+			local l_fileName_d2: int64 = jm_getName_0(l_fileItem_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size_d2: int64 = jm_getSize_0(l_fileItem_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_validationInfo_3__hOSL(this, l_stringBuffer, l_fileName_d2, l_size_d2)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+		end
+		if (UpdateFileValidationView__uget_downloadableItem(this) ~= 0) then
+			local l_downloadableItemValidation: int64 = DownloadableItemValidation__new_1(UpdateFileValidationView__uget_downloadableItem(this))
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_isValid_0(l_downloadableItemValidation) == 0) then
+				local l_log: int64 = jm_validationInfo_0(l_downloadableItemValidation)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t22: int64 = LogConfigTypes__sget_LOGGING() local jv_t23: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t22, jv_t23) end)) then
+					do local jv_t24: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t25: int64 = l_log local jv_t26: int64 = this local jv_t27: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t24, jv_t25, jv_t26, jv_t27) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				jm_append_1__hS(l_stringBuffer, l_log)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t28: int64 = LogConfigTypes__sget_LOGGING() local jv_t29: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t28, jv_t29) end)) then
+			jm_put_4__hSOSU(UpdateFileValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpdateFileValidationView__m_isValid_2__pSL(this: int64, p_fileName: int64, p_size: int64): int64
+	local l_fileName: int64 = p_fileName
+	local l_size: int64 = p_size
+	local l_fileData: int64 = FileData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_size > jgetf_MINDOWNLOADABLEFILESIZE(l_fileData)) then
+		if (l_size < jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData)) then
+			if jt(jnot((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = l_fileName local jv_t2: int64 = jgetf_MINLEN(l_fileData) local jv_t3: int64 = jgetf_MAXLEN(l_fileData) in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+				if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+					local l_stringBuffer: int64 = StringMaker__new_0()
+					if (jexc ~= 0) then
+						return 0
+					end
+					jm_append_1__hS(l_stringBuffer, jr_str("File name is not valid: "))
+					if (jexc ~= 0) then
+						return 0
+					end
+					jm_append_1__hS(l_stringBuffer, l_fileName)
+					if (jexc ~= 0) then
+						return 0
+					end
+					do local jv_t6: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(l_stringBuffer) local jv_t8: int64 = this local jv_t9: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+					if (jexc ~= 0) then
+						return 0
+					end
+				end
+				return 0
+			else
+			end
+		else
+			if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+				local l_stringBuffer_d1: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer_d1, jr_str("File Size To Large: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_appendlong_1__hL(l_stringBuffer_d1, l_size)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer_d1, jr_str(">"))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_appendint_1__hI(l_stringBuffer_d1, jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData))
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t12: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t13: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t14: int64 = this local jv_t15: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+			return 0
+		end
+	else
+		if jt((do local jv_t16: int64 = LogConfigTypes__sget_LOGGING() local jv_t17: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t16, jv_t17) end)) then
+			local l_stringBuffer_d2: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_str("File Size To Small: "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendlong_1__hL(l_stringBuffer_d2, l_size)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer_d2, jr_str(">"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendint_1__hI(l_stringBuffer_d2, jgetf_MINDOWNLOADABLEFILESIZE(l_fileData))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t18: int64 = UpdateFileValidationView__uget_logUtil(this) local jv_t19: int64 = jm_toString_0(l_stringBuffer_d2) local jv_t20: int64 = this local jv_t21: int64 = jgetf_IS_VALID(UpdateFileValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	return 1
+end
+function UpdateFileValidationView__m_validationInfo_3__pOSL(this: int64, p_stringBuffer: int64, p_fileName: int64, p_size: int64): int64
+	local l_stringBuffer: int64 = p_stringBuffer
+	local l_fileName: int64 = p_fileName
+	local l_size: int64 = p_size
+	local l_fileData: int64 = FileData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_size > jgetf_MINDOWNLOADABLEFILESIZE(l_fileData)) then
+		if (l_size < jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData)) then
+			if jt(jnot((do local jv_t0: int64 = StringValidationUtil__s_getInstance_0() local jv_t1: int64 = l_fileName local jv_t2: int64 = jgetf_MINLEN(l_fileData) local jv_t3: int64 = jgetf_MAXLEN(l_fileData) in jm_isValidRequired_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end))) then
+				jm_append_1__hS(l_stringBuffer, jr_str("File Name must be more than "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_appendint_1__hI(l_stringBuffer, jgetf_MINLEN(l_fileData))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" and less than "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_appendint_1__hI(l_stringBuffer, jgetf_MAXLEN(l_fileData))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" characters in length: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, l_fileName)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
+				if (jexc ~= 0) then
+					return 0
+				end
+			else
+			end
+		else
+			jm_append_1__hS(l_stringBuffer, jr_str("File Is Not The Right Size. "))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendint_1__hI(l_stringBuffer, jgetf_MINDOWNLOADABLEFILESIZE(l_fileData))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("< >"))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_appendint_1__hI(l_stringBuffer, jgetf_MAXDOWNLOADABLEFILESIZE(l_fileData))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("<br/>"))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function UpdateFileValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return DownloadableInventoryItemView__m_getTransformInfoInterface_0(this)
+end
+

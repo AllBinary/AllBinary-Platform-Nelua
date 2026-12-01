@@ -1,0 +1,116 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageJ2MEScaleUtil extends Object
+-- jfield ImageJ2MEScaleUtil logUtil
+global ImageJ2MEScaleUtil__sinit: int64 = 0
+global ImageJ2MEScaleUtil__sv_instance: int64 = 0
+function ImageJ2MEScaleUtil__sget_instance(): int64
+	ImageJ2MEScaleUtil__clinit()
+	return ImageJ2MEScaleUtil__sv_instance
+end
+function ImageJ2MEScaleUtil__sset_instance(v: int64): int64
+	ImageJ2MEScaleUtil__clinit()
+	ImageJ2MEScaleUtil__sv_instance = v
+	return v
+end
+function ImageJ2MEScaleUtil__clinit(): int64
+	if (ImageJ2MEScaleUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageJ2MEScaleUtil__sinit = 1
+	Object__clinit()
+	ImageJ2MEScaleUtil__sv_instance = ImageJ2MEScaleUtil__new_0()
+	return 0
+end
+function ImageJ2MEScaleUtil__initFields(this: int64): int64
+	ImageJ2MEScaleUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageJ2MEScaleUtil__s_getInstance_0(): int64
+	ImageJ2MEScaleUtil__clinit()
+	return ImageJ2MEScaleUtil__sget_instance()
+end
+function ImageJ2MEScaleUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageJ2MEScaleUtil__initFields(this)
+	return 0
+end
+function ImageJ2MEScaleUtil__new_0(): int64
+	ImageJ2MEScaleUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageJ2MEScaleUtil local jv_t1: int64 = jsize_ImageJ2MEScaleUtil in jnew(jv_t0, jv_t1) end)
+	ImageJ2MEScaleUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageJ2MEScaleUtil__m_scaleArray_3__pAII(this: int64, p_images: int64, p_width: int64, p_height: int64): int64
+	local l_images: int64 = p_images
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_scaledImages: int64 = jr_newArray(jr_alen(l_images))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = jr_alen(l_images)
+		local jfirst_N77083: boolean = true
+		while true do
+			jfirst_N77083 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			jr_aset(l_scaledImages, l_index, jm_scale_3__hOII(this, jr_aget(l_images, l_index), l_width, l_height))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_scaledImages
+end
+function ImageJ2MEScaleUtil__m_scale_3__pOII(this: int64, p_image: int64, p_width: int64, p_height: int64): int64
+	local l_image: int64 = p_image
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_originalPlayNImage: int64 = 0
+	if jt(jm_isMutable_0(l_image)) then
+		local l_originalHTMLImage: int64 = l_image
+		l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_originalHTMLImage_d1: int64 = l_image
+		l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_scaledImage: int64 = Image__s_createImageWH_2__hII(l_width, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_htmlImage: int64 = l_scaledImage
+	local l_scaledPlayNImage: int64 = jm_getImage_0(l_htmlImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_canvas: int64 = jm_get_1__hO((jm_graphics_0(PlayN__s_getInstance_0())), l_scaledPlayNImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_canvas local jv_t1: int64 = l_originalPlayNImage local jv_t2: int64 = jm_getWidth_0(l_scaledImage) local jv_t3: int64 = jm_getHeight_0(l_scaledImage) local jv_t4: int64 = jm_getWidth_0(l_image) local jv_t5: int64 = jm_getHeight_0(l_image) jm_drawScale_9__hOIIIIIIII(jv_t0, jv_t1, 0, 0, jv_t2, jv_t3, 0, 0, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_scaledImage
+end
+

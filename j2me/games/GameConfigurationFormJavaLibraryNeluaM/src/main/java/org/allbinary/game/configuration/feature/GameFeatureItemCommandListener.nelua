@@ -1,0 +1,76 @@
+-- jpackage org.allbinary.game.configuration.feature
+-- jclass GameFeatureItemCommandListener extends Object implements ItemCommandListener
+-- jfield GameFeatureItemCommandListener logUtil gameOptionsForm
+global GameFeatureItemCommandListener__sinit: int64 = 0
+function GameFeatureItemCommandListener__clinit(): int64
+	if (GameFeatureItemCommandListener__sinit ~= 0) then
+		return 0
+	end
+	GameFeatureItemCommandListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GameFeatureItemCommandListener__initFields(this: int64): int64
+	GameFeatureItemCommandListener__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameFeatureItemCommandListener__init_1(this: int64, p_gameOptionsForm: int64): int64
+	local l_gameOptionsForm: int64 = p_gameOptionsForm
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameFeatureItemCommandListener__initFields(this)
+	GameFeatureItemCommandListener__uset_gameOptionsForm(this, l_gameOptionsForm)
+	return 0
+end
+function GameFeatureItemCommandListener__new_1(p_gameOptionsForm: int64): int64
+	GameFeatureItemCommandListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameFeatureItemCommandListener local jv_t1: int64 = jsize_GameFeatureItemCommandListener in jnew(jv_t0, jv_t1) end)
+	GameFeatureItemCommandListener__init_1(this, p_gameOptionsForm)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameFeatureItemCommandListener__m_commandAction_2__pOO(this: int64, p_command: int64, p_item: int64): int64
+	local l_command: int64 = p_command
+	local l_item: int64 = p_item
+	while true do
+		local l_itemLabel: int64 = jm_getLabel_0(l_item)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = GameFeatureItemCommandListener__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_ITEM_LABEL(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end), l_itemLabel)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_COMMAND_ACTION(MidletStrings__s_getInstance_0()) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		if (do local jv_t6: int64 = jclass(l_item) local jv_t7: int64 = jcid_GameConfigurationGauge in jisa(jv_t6, jv_t7) end) then
+			do local jv_t8: int64 = GameConfigurationUtil__s_getInstance_0() local jv_t9: int64 = GameFeatureItemCommandListener__uget_gameOptionsForm(this) local jv_t10: int64 = l_item jm_change_2__hOO(jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t11: int64 = GameFeatureItemCommandListener__uget_logUtil(this) local jv_t12: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t13: int64 = this local jv_t14: int64 = jgetf_COMMAND_ACTION(MidletStrings__s_getInstance_0()) local jv_t15: int64 = l_e jm_put_4__hSOSU(jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

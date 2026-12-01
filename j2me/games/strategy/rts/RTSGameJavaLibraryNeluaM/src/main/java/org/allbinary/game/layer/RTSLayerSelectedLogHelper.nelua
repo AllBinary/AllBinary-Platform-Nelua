@@ -1,0 +1,361 @@
+-- jpackage org.allbinary.game.layer
+-- jclass RTSLayerSelectedLogHelper extends RTSLayerLogHelper
+-- jfield RTSLayerSelectedLogHelper logUtil commonSeps positionStrings TRACKTO_TURNTO
+global RTSLayerSelectedLogHelper__sinit: int64 = 0
+global RTSLayerSelectedLogHelper__sv_instanceC: int64 = 0
+function RTSLayerSelectedLogHelper__sget_instanceC(): int64
+	RTSLayerSelectedLogHelper__clinit()
+	return RTSLayerSelectedLogHelper__sv_instanceC
+end
+function RTSLayerSelectedLogHelper__sset_instanceC(v: int64): int64
+	RTSLayerSelectedLogHelper__clinit()
+	RTSLayerSelectedLogHelper__sv_instanceC = v
+	return v
+end
+function RTSLayerSelectedLogHelper__clinit(): int64
+	if (RTSLayerSelectedLogHelper__sinit ~= 0) then
+		return 0
+	end
+	RTSLayerSelectedLogHelper__sinit = 1
+	RTSLayerLogHelper__clinit()
+	RTSLayerSelectedLogHelper__sv_instanceC = RTSLayerSelectedLogHelper__new_0()
+	return 0
+end
+function RTSLayerSelectedLogHelper__initFields(this: int64): int64
+	RTSLayerSelectedLogHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerSelectedLogHelper__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerSelectedLogHelper__uset_positionStrings(this, PositionStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerSelectedLogHelper__uset_TRACKTO_TURNTO(this, jr_str("trackTo:turnTo"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__init_0(this: int64): int64
+	RTSLayerLogHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RTSLayerSelectedLogHelper__initFields(this)
+end
+function RTSLayerSelectedLogHelper__new_0(): int64
+	RTSLayerSelectedLogHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSLayerSelectedLogHelper local jv_t1: int64 = jsize_RTSLayerSelectedLogHelper in jnew(jv_t0, jv_t1) end)
+	RTSLayerSelectedLogHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSLayerSelectedLogHelper__s_getInstance_0(): int64
+	RTSLayerSelectedLogHelper__clinit()
+	return RTSLayerSelectedLogHelper__sget_instanceC()
+end
+function RTSLayerSelectedLogHelper__m_setClosestGeographicMapCellHistory_2__pOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_pathsList: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_pathsList: int64 = p_pathsList
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_START(CommonLabels__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_pathsList))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" -> "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_pathsList))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: setClosestGeographicMapCellHistory") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_trackTo_5__pOOIIS(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_nextUnvisitedPathGeographicMapCellPosition: int64, p_dx: int64, p_dy: int64, p_reason: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_nextUnvisitedPathGeographicMapCellPosition: int64 = p_nextUnvisitedPathGeographicMapCellPosition
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_reason: int64 = p_reason
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_nextUnvisitedPathGeographicMapCellPosition))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_dx)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_DY_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_reason)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: trackTo") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_turnTo_8__pOIIOIOZI(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_dx: int64, p_dy: int64, p_angleInfo: int64, p_angle: int64, p_movementAngle: int64, p_evading: int64, p_targetAngle: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_angleInfo: int64 = p_angleInfo
+	local l_angle: int64 = p_angle
+	local l_movementAngle: int64 = p_movementAngle
+	local l_evading: int64 = p_evading
+	local l_targetAngle: int64 = p_targetAngle
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" steering - "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_DX_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_dx)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(RTSLayerSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_DY_LABEL(RTSLayerSelectedLogHelper__uget_positionStrings(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" angle: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_angle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" movementAngle: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_name(l_movementAngle))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_FORWARD_SLASH(RTSLayerSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendshort_1__hI(l_stringBuffer, jm_getValue_0(l_movementAngle))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_angleInfo ~= 0) then
+		local l_angleIncrement: int64 = jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(l_angleInfo))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" angleIncrement: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendshort_1__hI(l_stringBuffer, l_angleIncrement)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Evading: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, l_evading)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_doneMoving_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - done moving 0,0"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_closeEnough_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - close enough"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_movingLeft_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - allow movingLeft"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_movingRight_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - allow movingRight"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_movingUp_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - allow movingUp"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_movingDown_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - allow movingDown"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_currentMoveEnded_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - correct angle, but movement not needed for current deltas so reseting movement angle"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_evade_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - evade"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_rotateLeft_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - rotating left"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_rotateRight_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - rotating right"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_handle_2__pOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_movementAngle: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_movementAngle: int64 = p_movementAngle
+	do local jv_t8: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t9: int64 = jm_toString_0((do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - movementAngle: ")) local jv_t3: int64 = jgetf_name(l_movementAngle) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_FORWARD_SLASH(RTSLayerSelectedLogHelper__uget_commonSeps(this)) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jm_getValue_0(l_movementAngle) in jm_appendshort_1__hI(jv_t6, jv_t7) end)) local jv_t10: int64 = this local jv_t11: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_noRotation_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" steering - Do not rotate"))) local jv_t4: int64 = this local jv_t5: int64 = RTSLayerSelectedLogHelper__uget_TRACKTO_TURNTO(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerSelectedLogHelper__m_notOnPath_4__pOOOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_geographicMapCellHistory: int64, p_currentGeographicMapCellPosition: int64, p_pathList: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_geographicMapCellHistory: int64 = p_geographicMapCellHistory
+	local l_currentGeographicMapCellPosition: int64 = p_currentGeographicMapCellPosition
+	local l_pathList: int64 = p_pathList
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = RTSLayerSelectedLogHelper__uget_logUtil(this) local jv_t13: int64 = jm_toString_0((do local jv_t10: int64 = jm_append_1__hS((do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jm_getTotalVisited_0(l_geographicMapCellHistory) in jm_appendint_1__hI(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jm_toString_1__hO(l_stringUtil, l_currentGeographicMapCellPosition) in jm_append_1__hS(jv_t8, jv_t9) end), jr_str(" - trying to move but not on path: ")) local jv_t11: int64 = jm_toString_1__hO(l_stringUtil, l_pathList) in jm_append_1__hS(jv_t10, jv_t11) end)) local jv_t14: int64 = this local jv_t15: int64 = jr_str("turnTo") jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

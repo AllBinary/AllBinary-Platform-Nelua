@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.layer
+-- jclass SpriteFactory extends Object implements SpriteFactoryInterface
+-- jfield SpriteFactory logUtil
+global SpriteFactory__sinit: int64 = 0
+global SpriteFactory__sv_instance: int64 = 0
+function SpriteFactory__sget_instance(): int64
+	SpriteFactory__clinit()
+	return SpriteFactory__sv_instance
+end
+function SpriteFactory__sset_instance(v: int64): int64
+	SpriteFactory__clinit()
+	SpriteFactory__sv_instance = v
+	return v
+end
+function SpriteFactory__clinit(): int64
+	if (SpriteFactory__sinit ~= 0) then
+		return 0
+	end
+	SpriteFactory__sinit = 1
+	Object__clinit()
+	SpriteFactory__sv_instance = SpriteFactory__new_0()
+	return 0
+end
+function SpriteFactory__initFields(this: int64): int64
+	SpriteFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SpriteFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SpriteFactory__initFields(this)
+end
+function SpriteFactory__new_0(): int64
+	SpriteFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SpriteFactory local jv_t1: int64 = jsize_SpriteFactory in jnew(jv_t0, jv_t1) end)
+	SpriteFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SpriteFactory__s_getInstance_0(): int64
+	SpriteFactory__clinit()
+	return SpriteFactory__sget_instance()
+end
+function SpriteFactory__m_createSprite_3__pOII(this: int64, p_image: int64, p_frameWidth: int64, p_frameHeight: int64): int64
+	local l_image: int64 = p_image
+	local l_frameWidth: int64 = p_frameWidth
+	local l_frameHeight: int64 = p_frameHeight
+	return Sprite__new_3(l_image, l_frameWidth, l_frameHeight)
+end
+

@@ -1,0 +1,79 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass DemoGameRunnable extends GameRunnable
+-- jfield DemoGameRunnable logUtil demoCanvas gameTickTimeDelayHelper
+global DemoGameRunnable__sinit: int64 = 0
+function DemoGameRunnable__clinit(): int64
+	if (DemoGameRunnable__sinit ~= 0) then
+		return 0
+	end
+	DemoGameRunnable__sinit = 1
+	GameRunnable__clinit()
+	return 0
+end
+function DemoGameRunnable__initFields(this: int64): int64
+	DemoGameRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	DemoGameRunnable__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DemoGameRunnable__init_1(this: int64, p_demoCanvas: int64): int64
+	local l_demoCanvas: int64 = p_demoCanvas
+	GameRunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DemoGameRunnable__initFields(this)
+	DemoGameRunnable__uset_demoCanvas(this, l_demoCanvas)
+	return 0
+end
+function DemoGameRunnable__new_1(p_demoCanvas: int64): int64
+	DemoGameRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DemoGameRunnable local jv_t1: int64 = jsize_DemoGameRunnable in jnew(jv_t0, jv_t1) end)
+	DemoGameRunnable__init_1(this, p_demoCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DemoGameRunnable__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = jm_getLoopTimeHelperP_0(DemoGameRunnable__uget_demoCanvas(this)) local jv_t1: int64 = jm_setStartTime_0(DemoGameRunnable__uget_gameTickTimeDelayHelper(this)) jm_setStartTime_1__hL(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_processGame_0(DemoGameRunnable__uget_demoCanvas(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = DemoGameRunnable__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_RUN(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DemoGameRunnable__m_processLoopSleep_0(this: int64): int64
+	jm_processLoopSleep_0(DemoGameRunnable__uget_demoCanvas(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

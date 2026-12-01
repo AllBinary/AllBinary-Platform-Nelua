@@ -1,0 +1,172 @@
+-- jpackage admin.taghelpers
+-- jclass InitHelper extends BasicTable
+-- jfield InitHelper logUtil
+global InitHelper__sinit: int64 = 0
+function InitHelper__clinit(): int64
+	if (InitHelper__sinit ~= 0) then
+		return 0
+	end
+	InitHelper__sinit = 1
+	BasicTable__clinit()
+	return 0
+end
+function InitHelper__initFields(this: int64): int64
+	InitHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	BasicTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitHelper__initFields(this)
+	return 0
+end
+function InitHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	InitHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InitHelper local jv_t1: int64 = jsize_InitHelper in jnew(jv_t0, jv_t1) end)
+	InitHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InitHelper__m_drop_0(this: int64): int64
+	while true do
+		if jt(jm_dropTable_0(InitInfoEntity__new_0())) then
+			return jr_str("Table Dropped Successfully")
+		else
+			return jr_str("Failed To Drop Table")
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop log table")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InitHelper__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_DROP(InitHelper__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitHelper__m_create_0(this: int64): int64
+	while true do
+		return jm_createTable_0(InitInfoEntity__new_0())
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create new log table")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InitHelper__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("create()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitHelper__m_view_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Fix Me")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(InitHelper__uget_logUtil(this), l_success, this, jr_str("view()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to view Log table")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = InitHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("view()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitHelper__m_restore_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = jr_str("Fix Me")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(InitHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = InitHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("restore()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitHelper__m_backup_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = jr_str("Fix Me")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(InitHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = InitHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(InitHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("backup()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

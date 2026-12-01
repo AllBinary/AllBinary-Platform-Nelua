@@ -1,0 +1,266 @@
+-- jpackage org.allbinary.graphics.opengles
+-- jclass CurrentDisplayableFactory extends Object
+-- jfield CurrentDisplayableFactory commonStrings canvasStrings stringUtil SET_DISPLAYABLE SET_RUNNABLE CLEAR_RUNNABLE SET_USED_RUNNABLE RUNNABLE RUNNABLE_WAS_ALREADY_IN_USE DEFAULT_CHILD_NAME_LIST displayable openGlReadydisplayable runnable usedRunnable
+global CurrentDisplayableFactory__sinit: int64 = 0
+global CurrentDisplayableFactory__sv_instance: int64 = 0
+function CurrentDisplayableFactory__sget_instance(): int64
+	CurrentDisplayableFactory__clinit()
+	return CurrentDisplayableFactory__sv_instance
+end
+function CurrentDisplayableFactory__sset_instance(v: int64): int64
+	CurrentDisplayableFactory__clinit()
+	CurrentDisplayableFactory__sv_instance = v
+	return v
+end
+function CurrentDisplayableFactory__clinit(): int64
+	if (CurrentDisplayableFactory__sinit ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__sinit = 1
+	Object__clinit()
+	CurrentDisplayableFactory__sv_instance = CurrentDisplayableFactory__new_0()
+	return 0
+end
+function CurrentDisplayableFactory__initFields(this: int64): int64
+	CurrentDisplayableFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_canvasStrings(this, CanvasStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_SET_DISPLAYABLE(this, jr_str("setDisplayable"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_SET_RUNNABLE(this, jr_str("setRunnable"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_CLEAR_RUNNABLE(this, jr_str("clearRunnable"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_SET_USED_RUNNABLE(this, jr_str("setUsedRunnable"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_RUNNABLE(this, jr_str("Runnable: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_RUNNABLE_WAS_ALREADY_IN_USE(this, jr_str("Runnable was already in use: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_DEFAULT_CHILD_NAME_LIST(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_displayable(this, NullDisplayable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_openGlReadydisplayable(this, NullDisplayable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_runnable(this, NullWaitGameRunnable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_usedRunnable(this, NullWaitGameRunnable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentDisplayableFactory__s_getInstance_0(): int64
+	CurrentDisplayableFactory__clinit()
+	return CurrentDisplayableFactory__sget_instance()
+end
+function CurrentDisplayableFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__initFields(this)
+	do local jv_t0: int64 = CurrentDisplayableFactory__uget_DEFAULT_CHILD_NAME_LIST(this) local jv_t1: int64 = jgetf_ABOUT(CurrentDisplayableFactory__uget_canvasStrings(this)) jm_add_1__hS(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = CurrentDisplayableFactory__uget_DEFAULT_CHILD_NAME_LIST(this) local jv_t3: int64 = jgetf_OPTIONS(CurrentDisplayableFactory__uget_canvasStrings(this)) jm_add_1__hS(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = CurrentDisplayableFactory__uget_DEFAULT_CHILD_NAME_LIST(this) local jv_t5: int64 = GameInputMappingCanvas__sget_NAME() jm_add_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = CurrentDisplayableFactory__uget_DEFAULT_CHILD_NAME_LIST(this) local jv_t7: int64 = GameInputMappingInstructionsCanvas__sget_NAME() jm_add_1__hS(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = CurrentDisplayableFactory__uget_DEFAULT_CHILD_NAME_LIST(this) local jv_t9: int64 = HighScoresCanvas__sget_NAME() jm_add_1__hS(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentDisplayableFactory__new_0(): int64
+	CurrentDisplayableFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CurrentDisplayableFactory local jv_t1: int64 = jsize_CurrentDisplayableFactory in jnew(jv_t0, jv_t1) end)
+	CurrentDisplayableFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CurrentDisplayableFactory__m_setMyCanvas_1__pO(this: int64, p_displayable: int64): int64
+	local l_displayable: int64 = p_displayable
+	if (do local jv_t0: int64 = jclass(CurrentDisplayableFactory__uget_displayable(this)) local jv_t1: int64 = jcid_MyCanvas in jisa(jv_t0, jv_t1) end) then
+		if jt(jm_hasChild_1__hO(l_displayable, CurrentDisplayableFactory__uget_displayable(this))) then
+			do local jv_t4: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Child Displayable is already set for: ")) local jv_t3: int64 = jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil(this), l_displayable) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t5: int64 = this local jv_t6: int64 = CurrentDisplayableFactory__uget_SET_DISPLAYABLE(this) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			return 0
+		end
+	end
+	jm_setDisplayable_1__hO(this, l_displayable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentDisplayableFactory__m_setDisplayable_1__pO(this: int64, p_displayable: int64): int64
+	local l_displayable: int64 = p_displayable
+	CurrentDisplayableFactory__uset_displayable(this, l_displayable)
+	jm_setOpenGlReadydisplayable_1__hO(this, l_displayable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO(this: int64, p_openGlReadydisplayable: int64): int64
+	local l_openGlReadydisplayable: int64 = p_openGlReadydisplayable
+	CurrentDisplayableFactory__uset_openGlReadydisplayable(this, l_openGlReadydisplayable)
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentDisplayableFactory__m_getOpenGlReadydisplayable_0(this: int64): int64
+	return CurrentDisplayableFactory__uget_openGlReadydisplayable(this)
+end
+function CurrentDisplayableFactory__m_setRunnable_1__pO(this: int64, p_runnable: int64): int64
+	local l_runnable: int64 = p_runnable
+	do local jv_t4: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = CurrentDisplayableFactory__uget_RUNNABLE(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil(this), l_runnable) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t5: int64 = this local jv_t6: int64 = CurrentDisplayableFactory__uget_SET_RUNNABLE(this) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_runnable(this, l_runnable)
+	if (do local jl_t7: int64 = CurrentDisplayableFactory__uget_usedRunnable(this) in (jl_t7 ~= CurrentDisplayableFactory__uget_runnable(this)) end) then
+		jm_update_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t12: int64 = jm_toString_0((do local jv_t10: int64 = (do local jv_t8: int64 = StringMaker__new_0() local jv_t9: int64 = CurrentDisplayableFactory__uget_RUNNABLE_WAS_ALREADY_IN_USE(this) in jm_append_1__hS(jv_t8, jv_t9) end) local jv_t11: int64 = jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil(this), l_runnable) in jm_append_1__hS(jv_t10, jv_t11) end)) local jv_t13: int64 = this local jv_t14: int64 = CurrentDisplayableFactory__uget_SET_RUNNABLE(this) PreLogUtil__s_put_3__hSOS(jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CurrentDisplayableFactory__m_clearRunnable_0(this: int64): int64
+	do local jv_t6: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = CurrentDisplayableFactory__uget_RUNNABLE(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t5: int64 = (do local jv_t2: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t3: int64 = NullRunnable__s_getInstance_0() in jm_toString_1__hU(jv_t2, jv_t3) end) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t7: int64 = this local jv_t8: int64 = CurrentDisplayableFactory__uget_CLEAR_RUNNABLE(this) PreLogUtil__s_put_3__hSOS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUsedRunnable_1__hU(this, NullWaitGameRunnable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CurrentDisplayableFactory__m_update_0(this: int64): int64
+	do
+		local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_features: int64 = Features__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_stringMaker: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringMaker, (do local jv_t0: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t1: int64 = CurrentDisplayableFactory__uget_openGlReadydisplayable(this) in jm_toString_1__hO(jv_t0, jv_t1) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jt(SWTUtil__sget_isSWT()) and jt(jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()))))) then
+			do local jv_t12: int64 = jm_toString_0((do local jv_t10: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = jm_append_1__hU(l_stringMaker, jgetf_SPACE(l_commonSeps)) local jv_t3: int64 = SWTUtil__sget_SWT() in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_SPACE(l_commonSeps) in jm_append_1__hU(jv_t4, jv_t5) end) local jv_t7: int64 = CurrentDisplayableFactory__uget_RUNNABLE(this) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t11: int64 = (do local jv_t8: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t9: int64 = NullRunnable__s_getInstance_0() in jm_toString_1__hU(jv_t8, jv_t9) end) in jm_append_1__hS(jv_t10, jv_t11) end)) local jv_t13: int64 = this local jv_t14: int64 = jgetf_UPDATE(CurrentDisplayableFactory__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setUsedRunnable_1__hU(this, NullWaitGameRunnable__s_getInstance_0())
+			if (jexc ~= 0) then
+				return 0
+			end
+		elseif jt(J2MEUtil__s_isHTML_0()) then
+			do local jv_t25: int64 = jm_toString_0((do local jv_t23: int64 = (do local jv_t19: int64 = (do local jv_t17: int64 = (do local jv_t15: int64 = jm_append_1__hU(l_stringMaker, jgetf_SPACE(l_commonSeps)) local jv_t16: int64 = jgetf_HTML(GraphicsStrings__s_getInstance_0()) in jm_append_1__hS(jv_t15, jv_t16) end) local jv_t18: int64 = jgetf_SPACE(l_commonSeps) in jm_append_1__hU(jv_t17, jv_t18) end) local jv_t20: int64 = CurrentDisplayableFactory__uget_RUNNABLE(this) in jm_append_1__hS(jv_t19, jv_t20) end) local jv_t24: int64 = (do local jv_t21: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t22: int64 = CurrentDisplayableFactory__uget_runnable(this) in jm_toString_1__hO(jv_t21, jv_t22) end) in jm_append_1__hS(jv_t23, jv_t24) end)) local jv_t26: int64 = this local jv_t27: int64 = jgetf_UPDATE(CurrentDisplayableFactory__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t25, jv_t26, jv_t27) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setUsedRunnable_1__hO(this, CurrentDisplayableFactory__uget_runnable(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+		elseif (((do local jv_t28: int64 = jclass(CurrentDisplayableFactory__uget_openGlReadydisplayable(this)) local jv_t29: int64 = jcid_DemoCanvas in jisa(jv_t28, jv_t29) end) or (do local jv_t30: int64 = jclass(CurrentDisplayableFactory__uget_openGlReadydisplayable(this)) local jv_t31: int64 = jcid_AllBinaryGameCanvas in jisa(jv_t30, jv_t31) end)) or jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0())))) then
+			do local jv_t42: int64 = jm_toString_0((do local jv_t40: int64 = (do local jv_t36: int64 = (do local jv_t34: int64 = (do local jv_t32: int64 = jm_append_1__hU(l_stringMaker, jgetf_SPACE(l_commonSeps)) local jv_t33: int64 = jm_toString_0(jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0())) in jm_append_1__hS(jv_t32, jv_t33) end) local jv_t35: int64 = jgetf_SPACE(l_commonSeps) in jm_append_1__hU(jv_t34, jv_t35) end) local jv_t37: int64 = CurrentDisplayableFactory__uget_RUNNABLE(this) in jm_append_1__hS(jv_t36, jv_t37) end) local jv_t41: int64 = (do local jv_t38: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t39: int64 = CurrentDisplayableFactory__uget_runnable(this) in jm_toString_1__hO(jv_t38, jv_t39) end) in jm_append_1__hS(jv_t40, jv_t41) end)) local jv_t43: int64 = this local jv_t44: int64 = jgetf_UPDATE(CurrentDisplayableFactory__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t42, jv_t43, jv_t44) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setUsedRunnable_1__hO(this, CurrentDisplayableFactory__uget_runnable(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			do local jv_t49: int64 = jm_toString_0((do local jv_t47: int64 = jm_append_1__hS(l_stringMaker, CurrentDisplayableFactory__uget_RUNNABLE(this)) local jv_t48: int64 = (do local jv_t45: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t46: int64 = NullRunnable__s_getInstance_0() in jm_toString_1__hU(jv_t45, jv_t46) end) in jm_append_1__hS(jv_t47, jv_t48) end)) local jv_t50: int64 = this local jv_t51: int64 = jgetf_UPDATE(CurrentDisplayableFactory__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t49, jv_t50, jv_t51) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setUsedRunnable_1__hU(this, NullWaitGameRunnable__s_getInstance_0())
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function CurrentDisplayableFactory__m_getDisplayable_0(this: int64): int64
+	return CurrentDisplayableFactory__uget_displayable(this)
+end
+function CurrentDisplayableFactory__m_getUsedRunnable_0(this: int64): int64
+	return CurrentDisplayableFactory__uget_usedRunnable(this)
+end
+function CurrentDisplayableFactory__m_setUsedRunnable_1__pO(this: int64, p_usedRunnable: int64): int64
+	local l_usedRunnable: int64 = p_usedRunnable
+	do local jv_t10: int64 = jm_toString_0((do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = CurrentDisplayableFactory__uget_RUNNABLE(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t5: int64 = (do local jv_t2: int64 = CurrentDisplayableFactory__uget_stringUtil(this) local jv_t3: int64 = CurrentDisplayableFactory__uget_runnable(this) in jm_toString_1__hO(jv_t2, jv_t3) end) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_COLON_SEP(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jm_toString_1__hO(CurrentDisplayableFactory__uget_stringUtil(this), l_usedRunnable) in jm_append_1__hS(jv_t8, jv_t9) end)) local jv_t11: int64 = this local jv_t12: int64 = CurrentDisplayableFactory__uget_SET_USED_RUNNABLE(this) PreLogUtil__s_put_3__hSOS(jv_t10, jv_t11, jv_t12) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	CurrentDisplayableFactory__uset_usedRunnable(this, l_usedRunnable)
+	return 0
+end
+

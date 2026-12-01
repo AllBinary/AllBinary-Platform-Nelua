@@ -1,0 +1,309 @@
+-- jpackage org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+-- jclass LogoValidation extends Validation implements DomNodeInterface
+-- jfield LogoValidation logUtil logoFileItem logoAbPath logoFile isFile
+global LogoValidation__sinit: int64 = 0
+function LogoValidation__clinit(): int64
+	if (LogoValidation__sinit ~= 0) then
+		return 0
+	end
+	LogoValidation__sinit = 1
+	Validation__clinit()
+	return 0
+end
+function LogoValidation__initFields(this: int64): int64
+	LogoValidation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogoValidation__init_0(this: int64): int64
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogoValidation__initFields(this)
+	LogoValidation__uset_isFile(this, 0)
+	LogoValidation__uset_logoAbPath(this, 0)
+	LogoValidation__uset_logoFile(this, 0)
+	return 0
+end
+function LogoValidation__new_0(): int64
+	LogoValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogoValidation local jv_t1: int64 = jsize_LogoValidation in jnew(jv_t0, jv_t1) end)
+	LogoValidation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogoValidation__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogoValidation__initFields(this)
+	LogoValidation__uset_isFile(this, 0)
+	LogoValidation__uset_logoAbPath(this, (do local jv_t2: int64 = jm_getNodeValue_0((do local jv_t0: int64 = jgetf_IMAGEPATH(LogoData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogoValidation__uset_logoFile(this, jm_getNodeValue_0((do local jv_t4: int64 = jgetf_IMAGEFILENAME(LogoData__s_getInstance_0()) local jv_t5: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t4, jv_t5) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogoValidation__new_1(p_node: int64): int64
+	LogoValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogoValidation local jv_t1: int64 = jsize_LogoValidation in jnew(jv_t0, jv_t1) end)
+	LogoValidation__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogoValidation__init_b_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogoValidation__initFields(this)
+	LogoValidation__uset_isFile(this, 1)
+	jm_getFormData_1__hO(this, l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogoValidation__new_b_1(p_hashMap: int64): int64
+	LogoValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogoValidation local jv_t1: int64 = jsize_LogoValidation in jnew(jv_t0, jv_t1) end)
+	LogoValidation__init_b_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogoValidation__m_getFormData_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	LogoValidation__uset_logoFileItem(this, jm_get_1__hS(l_hashMap, jgetf_IMAGE(LogoData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogoValidation__uset_logoAbPath(this, (do local jv_t0: int64 = jm_get_1__hS(l_hashMap, jgetf_IMAGEPATH(LogoData__s_getInstance_0())) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (LogoValidation__uget_logoFileItem(this) ~= 0) then
+		LogoValidation__uset_logoFile(this, (do local jv_t2: int64 = HttpRequestUtil__s_getInstance_0() local jv_t3: int64 = jm_getName_0(LogoValidation__uget_logoFileItem(this)) in jm_generateFileName_1__hS(jv_t2, jv_t3) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("HashMap: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(l_hashMap))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aLogoFileName: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, LogoValidation__uget_logoFile(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = LogoValidation__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(l_stringBuffer) local jv_t8: int64 = this local jv_t9: int64 = jr_str("getFormData()") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function LogoValidation__m_isValid_0(this: int64): int64
+	while true do
+		local l_valid: int64 = 1
+		local l_fileData: int64 = FileData__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = LogoValidation__uget_logUtil(this) local jv_t3: int64 = jr_str("LogoValidation") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot((do local jv_t6: int64 = StringValidationUtil__s_getInstance_0() local jv_t7: int64 = jm_toString_0(LogoValidation__uget_logoAbPath(this)) in jm_isValidRequired_3__hSII(jv_t6, jv_t7, 0, 512) end))) then
+			if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+				do local jv_t10: int64 = LogoValidation__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("logoPath is invalid: "), jm_toString_0(LogoValidation__uget_logoAbPath(this))) local jv_t12: int64 = this local jv_t13: int64 = jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		if jt(jnot((do local jv_t14: int64 = StringValidationUtil__s_getInstance_0() local jv_t15: int64 = LogoValidation__uget_logoFile(this) local jv_t16: int64 = jgetf_MINLEN(l_fileData) local jv_t17: int64 = jgetf_MAXLEN(l_fileData) in jm_isValidRequired_3__hSII(jv_t14, jv_t15, jv_t16, jv_t17) end))) then
+			if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+				do local jv_t20: int64 = LogoValidation__uget_logUtil(this) local jv_t21: int64 = jr_concat(jr_str("logoFile is invalid: "), LogoValidation__uget_logoFile(this)) local jv_t22: int64 = this local jv_t23: int64 = jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		if jt(LogoValidation__uget_isFile(this)) then
+			if (LogoValidation__uget_logoFileItem(this) == 0) then
+				return 0
+			end
+			if ((do local jl_t24: int64 = jm_getSize_0(LogoValidation__uget_logoFileItem(this)) in (jl_t24 > jgetf_MAXIMAGEFILESIZE(l_fileData)) end) or (do local jl_t25: int64 = jm_getSize_0(LogoValidation__uget_logoFileItem(this)) in (jl_t25 < jgetf_MINIMAGEFILESIZE(l_fileData)) end)) then
+				if jt((do local jv_t26: int64 = LogConfigTypes__sget_LOGGING() local jv_t27: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t26, jv_t27) end)) then
+					do local jv_t30: int64 = LogoValidation__uget_logUtil(this) local jv_t31: int64 = (do local jv_t28: int64 = jr_concat(jr_concat(jr_str("Image File Is Not The Right Size. "), jr_strOfLong(jgetf_MINIMAGEFILESIZE(l_fileData))), jr_str("< > ")) local jv_t29: int64 = jr_strOfLong(jgetf_MAXIMAGEFILESIZE(l_fileData)) in jr_concat(jv_t28, jv_t29) end) local jv_t32: int64 = this local jv_t33: int64 = jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t30, jv_t31, jv_t32, jv_t33) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				return 0
+			end
+		end
+		if jt((do local jv_t34: int64 = LogConfigTypes__sget_LOGGING() local jv_t35: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t34, jv_t35) end)) then
+			do local jv_t36: int64 = LogoValidation__uget_logUtil(this) local jv_t37: int64 = jr_concat(jr_str("Logo Validation: "), jr_strOf(l_valid)) local jv_t38: int64 = this local jv_t39: int64 = jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t36, jv_t37, jv_t38, jv_t39) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_valid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t40: int64 = LogConfigTypes__sget_LOGGING() local jv_t41: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t40, jv_t41) end)) then
+			do local jv_t42: int64 = LogoValidation__uget_logUtil(this) local jv_t43: int64 = jr_str("Failed to validate form") local jv_t44: int64 = this local jv_t45: int64 = jgetf_IS_VALID(LogoValidation__uget_commonStrings(this)) local jv_t46: int64 = l_e jm_put_4__hSOSU(jv_t42, jv_t43, jv_t44, jv_t45, jv_t46) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogoValidation__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Logo is not valid."))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(LogoValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogoValidation__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function LogoValidation__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function LogoValidation__m_toHashMap_0(this: int64): int64
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jgetf_IMAGE(LogoData__s_getInstance_0()) local jv_t2: int64 = jgetf_EMPTY_STRING(l_stringUtil) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (LogoValidation__uget_logoFile(this) ~= 0) then
+		do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jgetf_IMAGEPATH(LogoData__s_getInstance_0()) local jv_t5: int64 = jm_toString_0(LogoValidation__uget_logoAbPath(this)) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = l_hashMap local jv_t7: int64 = jgetf_IMAGEFILENAME(LogoData__s_getInstance_0()) local jv_t8: int64 = LogoValidation__uget_logoFile(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_put_2__hSN(l_hashMap, jgetf_IMAGEPATH(LogoData__s_getInstance_0()), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t9: int64 = l_hashMap local jv_t10: int64 = jgetf_IMAGEFILENAME(LogoData__s_getInstance_0()) local jv_t11: int64 = LogoValidation__uget_logoFile(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_hashMap
+end
+function LogoValidation__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_hashMap: int64 = jm_toHashMap_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, jgetf_NAME(LogoData__s_getInstance_0()), l_hashMap)
+end
+function LogoValidation__m_processLogoFile_0(this: int64): int64
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Processing logoFile: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(LogoValidation__uget_logoAbPath(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, LogoValidation__uget_logoFile(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = LogoValidation__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("processLogoFile()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t8: int64 = (do local jv_t6: int64 = LogoValidation__uget_logoAbPath(this) local jv_t7: int64 = LogoValidation__uget_logoFile(this) in LogoImageFileUtil__new_2(jv_t6, jv_t7) end) local jv_t9: int64 = LogoValidation__uget_logoFileItem(this) jm_saveFiles_1__hO(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

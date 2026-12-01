@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+-- jclass SimplePathFinderGraphVisitorFactory extends PathFinderGraphVisitorFactoryBase
+-- jfield SimplePathFinderGraphVisitorFactory edgeMinimum minPathWeight maxPathWeight
+global SimplePathFinderGraphVisitorFactory__sinit: int64 = 0
+function SimplePathFinderGraphVisitorFactory__clinit(): int64
+	if (SimplePathFinderGraphVisitorFactory__sinit ~= 0) then
+		return 0
+	end
+	SimplePathFinderGraphVisitorFactory__sinit = 1
+	PathFinderGraphVisitorFactoryBase__clinit()
+	return 0
+end
+function SimplePathFinderGraphVisitorFactory__initFields(this: int64): int64
+	return 0
+end
+function SimplePathFinderGraphVisitorFactory__init_3(this: int64, p_edgeMinimum: int64, p_minPathWeight: int64, p_maxPathWeight: int64): int64
+	local l_edgeMinimum: int64 = p_edgeMinimum
+	local l_minPathWeight: int64 = p_minPathWeight
+	local l_maxPathWeight: int64 = p_maxPathWeight
+	PathFinderGraphVisitorFactoryBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SimplePathFinderGraphVisitorFactory__initFields(this)
+	SimplePathFinderGraphVisitorFactory__uset_edgeMinimum(this, l_edgeMinimum)
+	SimplePathFinderGraphVisitorFactory__uset_minPathWeight(this, l_minPathWeight)
+	SimplePathFinderGraphVisitorFactory__uset_maxPathWeight(this, l_maxPathWeight)
+	return 0
+end
+function SimplePathFinderGraphVisitorFactory__new_3(p_edgeMinimum: int64, p_minPathWeight: int64, p_maxPathWeight: int64): int64
+	SimplePathFinderGraphVisitorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SimplePathFinderGraphVisitorFactory local jv_t1: int64 = jsize_SimplePathFinderGraphVisitorFactory in jnew(jv_t0, jv_t1) end)
+	SimplePathFinderGraphVisitorFactory__init_3(this, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SimplePathFinderGraphVisitorFactory__m_getInstance_1__pO(this: int64, p_geographicMapInterface: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	return (do local jv_t0: int64 = l_geographicMapInterface local jv_t1: int64 = SimplePathFinderGraphVisitorFactory__uget_edgeMinimum(this) local jv_t2: int64 = SimplePathFinderGraphVisitorFactory__uget_minPathWeight(this) local jv_t3: int64 = SimplePathFinderGraphVisitorFactory__uget_maxPathWeight(this) in BasePathFinderGraphVisitor__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+

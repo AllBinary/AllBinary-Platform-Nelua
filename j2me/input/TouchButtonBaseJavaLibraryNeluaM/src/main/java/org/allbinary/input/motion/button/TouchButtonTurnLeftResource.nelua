@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonTurnLeftResource extends TouchButtonResource
+global TouchButtonTurnLeftResource__sinit: int64 = 0
+global TouchButtonTurnLeftResource__sv_instance: int64 = 0
+function TouchButtonTurnLeftResource__sget_instance(): int64
+	TouchButtonTurnLeftResource__clinit()
+	return TouchButtonTurnLeftResource__sv_instance
+end
+function TouchButtonTurnLeftResource__sset_instance(v: int64): int64
+	TouchButtonTurnLeftResource__clinit()
+	TouchButtonTurnLeftResource__sv_instance = v
+	return v
+end
+function TouchButtonTurnLeftResource__clinit(): int64
+	if (TouchButtonTurnLeftResource__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonTurnLeftResource__sinit = 1
+	TouchButtonResource__clinit()
+	TouchButtonTurnLeftResource__sv_instance = TouchButtonTurnLeftResource__new_0()
+	return 0
+end
+function TouchButtonTurnLeftResource__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonTurnLeftResource__s_getInstance_0(): int64
+	TouchButtonTurnLeftResource__clinit()
+	return TouchButtonTurnLeftResource__sget_instance()
+end
+function TouchButtonTurnLeftResource__init_0(this: int64): int64
+	TouchButtonResource__init_2(this, jr_str("/touch_button_turn_left_arrow_64_by_64.png"), jr_str("/touch_button_turn_left_arrow_hint_64_by_64.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonTurnLeftResource__initFields(this)
+	return 0
+end
+function TouchButtonTurnLeftResource__new_0(): int64
+	TouchButtonTurnLeftResource__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonTurnLeftResource local jv_t1: int64 = jsize_TouchButtonTurnLeftResource in jnew(jv_t0, jv_t1) end)
+	TouchButtonTurnLeftResource__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

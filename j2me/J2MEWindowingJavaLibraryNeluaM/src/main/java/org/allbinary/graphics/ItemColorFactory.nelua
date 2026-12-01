@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.graphics
+-- jclass ItemColorFactory extends Object
+-- jfield ItemColorFactory INVERT_PAINT PAINT TEXT_FIELD_NO_FOCUS
+global ItemColorFactory__sinit: int64 = 0
+global ItemColorFactory__sv_instance: int64 = 0
+function ItemColorFactory__sget_instance(): int64
+	ItemColorFactory__clinit()
+	return ItemColorFactory__sv_instance
+end
+function ItemColorFactory__sset_instance(v: int64): int64
+	ItemColorFactory__clinit()
+	ItemColorFactory__sv_instance = v
+	return v
+end
+function ItemColorFactory__clinit(): int64
+	if (ItemColorFactory__sinit ~= 0) then
+		return 0
+	end
+	ItemColorFactory__sinit = 1
+	Object__clinit()
+	ItemColorFactory__sv_instance = ItemColorFactory__new_0()
+	return 0
+end
+function ItemColorFactory__initFields(this: int64): int64
+	ItemColorFactory__uset_INVERT_PAINT(this, ji(4278190080))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ItemColorFactory__uset_PAINT(this, ji(4292900632))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ItemColorFactory__uset_TEXT_FIELD_NO_FOCUS(this, 8355711)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ItemColorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ItemColorFactory__initFields(this)
+end
+function ItemColorFactory__new_0(): int64
+	ItemColorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ItemColorFactory local jv_t1: int64 = jsize_ItemColorFactory in jnew(jv_t0, jv_t1) end)
+	ItemColorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ItemColorFactory__s_getInstance_0(): int64
+	ItemColorFactory__clinit()
+	return ItemColorFactory__sget_instance()
+end
+

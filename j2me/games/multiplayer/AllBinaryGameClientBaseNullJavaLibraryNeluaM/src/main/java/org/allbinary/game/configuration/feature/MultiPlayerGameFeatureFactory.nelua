@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.game.configuration.feature
+-- jclass MultiPlayerGameFeatureFactory extends Object
+global MultiPlayerGameFeatureFactory__sinit: int64 = 0
+global MultiPlayerGameFeatureFactory__sv_instance: int64 = 0
+function MultiPlayerGameFeatureFactory__sget_instance(): int64
+	MultiPlayerGameFeatureFactory__clinit()
+	return MultiPlayerGameFeatureFactory__sv_instance
+end
+function MultiPlayerGameFeatureFactory__sset_instance(v: int64): int64
+	MultiPlayerGameFeatureFactory__clinit()
+	MultiPlayerGameFeatureFactory__sv_instance = v
+	return v
+end
+function MultiPlayerGameFeatureFactory__clinit(): int64
+	if (MultiPlayerGameFeatureFactory__sinit ~= 0) then
+		return 0
+	end
+	MultiPlayerGameFeatureFactory__sinit = 1
+	Object__clinit()
+	MultiPlayerGameFeatureFactory__sv_instance = MultiPlayerGameFeatureFactory__new_0()
+	return 0
+end
+function MultiPlayerGameFeatureFactory__initFields(this: int64): int64
+	return 0
+end
+function MultiPlayerGameFeatureFactory__s_getInstance_0(): int64
+	MultiPlayerGameFeatureFactory__clinit()
+	return MultiPlayerGameFeatureFactory__sget_instance()
+end
+function MultiPlayerGameFeatureFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MultiPlayerGameFeatureFactory__initFields(this)
+	return 0
+end
+function MultiPlayerGameFeatureFactory__new_0(): int64
+	MultiPlayerGameFeatureFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MultiPlayerGameFeatureFactory local jv_t1: int64 = jsize_MultiPlayerGameFeatureFactory in jnew(jv_t0, jv_t1) end)
+	MultiPlayerGameFeatureFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MultiPlayerGameFeatureFactory__m_addCommands_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_gameCommandsFactory: int64 = GameCommandsFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_canvas: int64 = l_anyType
+	jm_addCommand_1__hU(l_canvas, jgetf_QUIT_COMMAND(l_gameCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.animation.image
+-- jclass SetColorProcessor extends ModifierBaseProcessor
+global SetColorProcessor__sinit: int64 = 0
+global SetColorProcessor__sv_instanceC: int64 = 0
+function SetColorProcessor__sget_instanceC(): int64
+	SetColorProcessor__clinit()
+	return SetColorProcessor__sv_instanceC
+end
+function SetColorProcessor__sset_instanceC(v: int64): int64
+	SetColorProcessor__clinit()
+	SetColorProcessor__sv_instanceC = v
+	return v
+end
+function SetColorProcessor__clinit(): int64
+	if (SetColorProcessor__sinit ~= 0) then
+		return 0
+	end
+	SetColorProcessor__sinit = 1
+	ModifierBaseProcessor__clinit()
+	SetColorProcessor__sv_instanceC = SetColorProcessor__new_0()
+	return 0
+end
+function SetColorProcessor__initFields(this: int64): int64
+	return 0
+end
+function SetColorProcessor__init_0(this: int64): int64
+	ModifierBaseProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SetColorProcessor__initFields(this)
+end
+function SetColorProcessor__new_0(): int64
+	SetColorProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SetColorProcessor local jv_t1: int64 = jsize_SetColorProcessor in jnew(jv_t0, jv_t1) end)
+	SetColorProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SetColorProcessor__s_getInstance_0(): int64
+	SetColorProcessor__clinit()
+	return SetColorProcessor__sget_instanceC()
+end
+function SetColorProcessor__m_updateColor_5__pOOOIO(this: int64, p_imageModifierUtil: int64, p_originalImage: int64, p_imageToShow: int64, p_index: int64, p_basicColor: int64): int64
+	local l_imageModifierUtil: int64 = p_imageModifierUtil
+	local l_originalImage: int64 = p_originalImage
+	local l_imageToShow: int64 = p_imageToShow
+	local l_index: int64 = p_index
+	local l_basicColor: int64 = p_basicColor
+	jm_setColor_4__hOOIO(l_imageModifierUtil, l_originalImage, l_imageToShow, l_index, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.game.identification
+-- jclass CompositeGroup extends Object
+-- jfield CompositeGroup logUtil groupInterface list
+global CompositeGroup__sinit: int64 = 0
+function CompositeGroup__clinit(): int64
+	if (CompositeGroup__sinit ~= 0) then
+		return 0
+	end
+	CompositeGroup__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CompositeGroup__initFields(this: int64): int64
+	CompositeGroup__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompositeGroup__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeGroup__init_1(this: int64, p_groupInterface: int64): int64
+	local l_groupInterface: int64 = p_groupInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompositeGroup__initFields(this)
+	CompositeGroup__uset_groupInterface(this, l_groupInterface)
+	return 0
+end
+function CompositeGroup__new_1(p_groupInterface: int64): int64
+	CompositeGroup__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CompositeGroup local jv_t1: int64 = jsize_CompositeGroup in jnew(jv_t0, jv_t1) end)
+	CompositeGroup__init_1(this, p_groupInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CompositeGroup__m_clear_0(this: int64): int64
+	jm_clear_0(CompositeGroup__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeGroup__m_add_1__pO(this: int64, p_groupInterface: int64): int64
+	local l_groupInterface: int64 = p_groupInterface
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_groupCommonFactory: int64 = GroupCommonFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_ADDING_LABEL(l_groupCommonFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(l_groupInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_TO_LABEL(l_groupCommonFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, (do local jv_t0: int64 = StringUtil__s_getInstance_0() local jv_t1: int64 = CompositeGroup__uget_groupInterface(this) in jm_toString_1__hO(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = CompositeGroup__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jgetf_ADD(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hO(CompositeGroup__uget_list(this), l_groupInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeGroup__m_isInGroup_1__pO(this: int64, p_groupInterface: int64): int64
+	local l_groupInterface: int64 = p_groupInterface
+	if jt(jm_contains_1__hO(CompositeGroup__uget_list(this), l_groupInterface)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function CompositeGroup__m_getGroup_0(this: int64): int64
+	return CompositeGroup__uget_groupInterface(this)
+end
+

@@ -1,0 +1,36 @@
+-- jpackage org.allbinary.logic.communication.log
+-- jclass ExceptionFactory extends Object
+global ExceptionFactory__sinit: int64 = 0
+function ExceptionFactory__clinit(): int64
+	if (ExceptionFactory__sinit ~= 0) then
+		return 0
+	end
+	ExceptionFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ExceptionFactory__initFields(this: int64): int64
+	return 0
+end
+function ExceptionFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ExceptionFactory__initFields(this)
+end
+function ExceptionFactory__new_0(): int64
+	ExceptionFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ExceptionFactory local jv_t1: int64 = jsize_ExceptionFactory in jnew(jv_t0, jv_t1) end)
+	ExceptionFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ExceptionFactory__s_createThrowable_1__pS(p_message: int64): int64
+	ExceptionFactory__clinit()
+	local l_message: int64 = p_message
+	return Throwable__new_1(l_message)
+end
+

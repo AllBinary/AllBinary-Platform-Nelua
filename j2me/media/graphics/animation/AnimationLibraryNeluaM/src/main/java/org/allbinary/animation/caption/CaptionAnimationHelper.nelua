@@ -1,0 +1,99 @@
+-- jpackage org.allbinary.animation.caption
+-- jclass CaptionAnimationHelper extends CaptionAnimationHelperBase
+-- jfield CaptionAnimationHelper timeHelper textAnimation captionAnimation animation
+global CaptionAnimationHelper__sinit: int64 = 0
+function CaptionAnimationHelper__clinit(): int64
+	if (CaptionAnimationHelper__sinit ~= 0) then
+		return 0
+	end
+	CaptionAnimationHelper__sinit = 1
+	CaptionAnimationHelperBase__clinit()
+	return 0
+end
+function CaptionAnimationHelper__initFields(this: int64): int64
+	CaptionAnimationHelper__uset_timeHelper(this, TimeDelayHelper__new_1(620))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CaptionAnimationHelper__uset_textAnimation(this, (do local jv_t0: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t1: int64 = AnimationBehavior__s_getInstance_0() in TextAnimation__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CaptionAnimationHelper__uset_animation(this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CaptionAnimationHelper__init_5(this: int64, p_captionAnimation: int64, p_captionDx: int64, p_captionDy: int64, p_dx: int64, p_dy: int64): int64
+	local l_captionAnimation: int64 = p_captionAnimation
+	local l_captionDx: int64 = p_captionDx
+	local l_captionDy: int64 = p_captionDy
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	CaptionAnimationHelperBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CaptionAnimationHelper__initFields(this)
+	CaptionAnimationHelper__uset_captionAnimation(this, CaptionAnimation__new_6(l_captionAnimation, CaptionAnimationHelper__uget_textAnimation(this), l_captionDx, l_captionDy, l_dx, l_dy))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CaptionAnimationHelper__new_5(p_captionAnimation: int64, p_captionDx: int64, p_captionDy: int64, p_dx: int64, p_dy: int64): int64
+	CaptionAnimationHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CaptionAnimationHelper local jv_t1: int64 = jsize_CaptionAnimationHelper in jnew(jv_t0, jv_t1) end)
+	CaptionAnimationHelper__init_5(this, p_captionAnimation, p_captionDx, p_captionDy, p_dx, p_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CaptionAnimationHelper__m_isShowing_0(this: int64): int64
+	if (do local jl_t0: int64 = CaptionAnimationHelper__uget_animation(this) in (jl_t0 == CaptionAnimationHelper__uget_captionAnimation(this)) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function CaptionAnimationHelper__m_tick_0(this: int64): int64
+	if jt((do local jv_t0: int64 = CaptionAnimationHelper__uget_timeHelper(this) local jv_t1: int64 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+		CaptionAnimationHelper__uset_animation(this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CaptionAnimationHelper__m_update_2__pSO(this: int64, p_message: int64, p_basicColor: int64): int64
+	local l_message: int64 = p_message
+	local l_basicColor: int64 = p_basicColor
+	jm_setBasicColorP_1__hO(CaptionAnimationHelper__uget_textAnimation(this), l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(CaptionAnimationHelper__uget_textAnimation(this), l_message)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CaptionAnimationHelper__uset_animation(this, CaptionAnimationHelper__uget_captionAnimation(this))
+	jm_setStartTimeTNT_0(CaptionAnimationHelper__uget_timeHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CaptionAnimationHelper__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	jm_paintXY_3__hOII(CaptionAnimationHelper__uget_animation(this), l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

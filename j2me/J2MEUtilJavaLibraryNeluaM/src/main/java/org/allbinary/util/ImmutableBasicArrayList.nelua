@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.util
+-- jclass ImmutableBasicArrayList extends BasicArrayListS
+-- jfield ImmutableBasicArrayList name
+global ImmutableBasicArrayList__sinit: int64 = 0
+function ImmutableBasicArrayList__clinit(): int64
+	if (ImmutableBasicArrayList__sinit ~= 0) then
+		return 0
+	end
+	ImmutableBasicArrayList__sinit = 1
+	BasicArrayListS__clinit()
+	return 0
+end
+function ImmutableBasicArrayList__initFields(this: int64): int64
+	return 0
+end
+function ImmutableBasicArrayList__init_2(this: int64, p_name: int64, p_size: int64): int64
+	local l_name: int64 = p_name
+	local l_size: int64 = p_size
+	BasicArrayListS__init_1(this, l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImmutableBasicArrayList__initFields(this)
+	ImmutableBasicArrayList__uset_name(this, l_name)
+	return 0
+end
+function ImmutableBasicArrayList__new_2(p_name: int64, p_size: int64): int64
+	ImmutableBasicArrayList__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImmutableBasicArrayList local jv_t1: int64 = jsize_ImmutableBasicArrayList in jnew(jv_t0, jv_t1) end)
+	ImmutableBasicArrayList__init_2(this, p_name, p_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImmutableBasicArrayList__m_add_1__pO(this: int64, p_e: int64): int64
+	local l_e: int64 = p_e
+	ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function ImmutableBasicArrayList__m_addAt_2__pIO(this: int64, p_index: int64, p_element: int64): int64
+	local l_index: int64 = p_index
+	local l_element: int64 = p_element
+	ForcedLogUtil__s_log_2__hSO(ImmutableBasicArrayList__uget_name(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImmutableBasicArrayList__m_toString_0(this: int64): int64
+	return ImmutableBasicArrayList__uget_name(this)
+end
+

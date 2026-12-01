@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.android.input.motion
+-- jclass AllAnalogControllerVisitor extends AnalogControllerVisitor
+global AllAnalogControllerVisitor__sinit: int64 = 0
+function AllAnalogControllerVisitor__clinit(): int64
+	if (AllAnalogControllerVisitor__sinit ~= 0) then
+		return 0
+	end
+	AllAnalogControllerVisitor__sinit = 1
+	AnalogControllerVisitor__clinit()
+	return 0
+end
+function AllAnalogControllerVisitor__initFields(this: int64): int64
+	return 0
+end
+function AllAnalogControllerVisitor__init_0(this: int64): int64
+	AnalogControllerVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AllAnalogControllerVisitor__initFields(this)
+end
+function AllAnalogControllerVisitor__new_0(): int64
+	AllAnalogControllerVisitor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllAnalogControllerVisitor local jv_t1: int64 = jsize_AllAnalogControllerVisitor in jnew(jv_t0, jv_t1) end)
+	AllAnalogControllerVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllAnalogControllerVisitor__m_process_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_analogLocationInputProcessor: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_analogLocationInputProcessor: int64 = p_analogLocationInputProcessor
+	local l_analogLocationInputList: int64 = jm_getList_0(AnalogLocationInputFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_analogLocationInput: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(l_analogLocationInputList) - 1))
+		local jfirst_N68345: boolean = true
+		while true do
+			if (not jfirst_N68345) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N68345 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_analogLocationInput = jm_get_1__hI(l_analogLocationInputList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_process_2__hOO(l_analogLocationInputProcessor, l_allbinaryLayerManager, l_analogLocationInput)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

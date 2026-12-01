@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass FormPlayerGameInputProcessor extends Processor
+-- jfield FormPlayerGameInputProcessor playerGameInputCompositeInterface
+global FormPlayerGameInputProcessor__sinit: int64 = 0
+function FormPlayerGameInputProcessor__clinit(): int64
+	if (FormPlayerGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	FormPlayerGameInputProcessor__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function FormPlayerGameInputProcessor__initFields(this: int64): int64
+	return 0
+end
+function FormPlayerGameInputProcessor__init_1(this: int64, p_playerGameInputCompositeInterface: int64): int64
+	local l_playerGameInputCompositeInterface: int64 = p_playerGameInputCompositeInterface
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FormPlayerGameInputProcessor__initFields(this)
+	FormPlayerGameInputProcessor__uset_playerGameInputCompositeInterface(this, l_playerGameInputCompositeInterface)
+	return 0
+end
+function FormPlayerGameInputProcessor__new_1(p_playerGameInputCompositeInterface: int64): int64
+	FormPlayerGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FormPlayerGameInputProcessor local jv_t1: int64 = jsize_FormPlayerGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	FormPlayerGameInputProcessor__init_1(this, p_playerGameInputCompositeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FormPlayerGameInputProcessor__m_process_0(this: int64): int64
+	jm_update_0(jm_getPlayerGameInput_0(FormPlayerGameInputProcessor__uget_playerGameInputCompositeInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

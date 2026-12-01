@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.game.layer.item
+-- jclass LayerInterfaceFactoryImageItem extends ABCustomImageItem
+-- jfield LayerInterfaceFactoryImageItem animationArray layerInterfaceFactoryInterface
+global LayerInterfaceFactoryImageItem__sinit: int64 = 0
+function LayerInterfaceFactoryImageItem__clinit(): int64
+	if (LayerInterfaceFactoryImageItem__sinit ~= 0) then
+		return 0
+	end
+	LayerInterfaceFactoryImageItem__sinit = 1
+	ABCustomImageItem__clinit()
+	return 0
+end
+function LayerInterfaceFactoryImageItem__initFields(this: int64): int64
+	return 0
+end
+function LayerInterfaceFactoryImageItem__init_7(this: int64, p_label: int64, p_img: int64, p_layout: int64, p_altText: int64, p_basicColor: int64, p_animationArray: int64, p_layerInterfaceFactoryInterface: int64): int64
+	local l_label: int64 = p_label
+	local l_img: int64 = p_img
+	local l_layout: int64 = p_layout
+	local l_altText: int64 = p_altText
+	local l_basicColor: int64 = p_basicColor
+	local l_animationArray: int64 = p_animationArray
+	local l_layerInterfaceFactoryInterface: int64 = p_layerInterfaceFactoryInterface
+	ABCustomImageItem__init_6(this, l_label, l_img, l_layout, l_altText, l_basicColor, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerInterfaceFactoryImageItem__initFields(this)
+	LayerInterfaceFactoryImageItem__uset_animationArray(this, l_animationArray)
+	LayerInterfaceFactoryImageItem__uset_layerInterfaceFactoryInterface(this, l_layerInterfaceFactoryInterface)
+	return 0
+end
+function LayerInterfaceFactoryImageItem__new_7(p_label: int64, p_img: int64, p_layout: int64, p_altText: int64, p_basicColor: int64, p_animationArray: int64, p_layerInterfaceFactoryInterface: int64): int64
+	LayerInterfaceFactoryImageItem__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LayerInterfaceFactoryImageItem local jv_t1: int64 = jsize_LayerInterfaceFactoryImageItem in jnew(jv_t0, jv_t1) end)
+	LayerInterfaceFactoryImageItem__init_7(this, p_label, p_img, p_layout, p_altText, p_basicColor, p_animationArray, p_layerInterfaceFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LayerInterfaceFactoryImageItem__m_getLayerInterfaceFactoryInterface_0(this: int64): int64
+	return LayerInterfaceFactoryImageItem__uget_layerInterfaceFactoryInterface(this)
+end
+function LayerInterfaceFactoryImageItem__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	ABCustomImageItem__m_paintXY_3__hOII(this, l_graphics, l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = jr_alen(LayerInterfaceFactoryImageItem__uget_animationArray(this))
+		local jfirst_N75991: boolean = true
+		while true do
+			jfirst_N75991 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			jm_paintXY_3__hOII(jr_aget(LayerInterfaceFactoryImageItem__uget_animationArray(this), l_index), l_graphics, l_x, l_y)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

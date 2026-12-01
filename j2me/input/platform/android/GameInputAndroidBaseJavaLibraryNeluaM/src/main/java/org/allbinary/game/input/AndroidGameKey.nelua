@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.game.input
+-- jclass AndroidGameKey extends Input
+global AndroidGameKey__sinit: int64 = 0
+function AndroidGameKey__clinit(): int64
+	if (AndroidGameKey__sinit ~= 0) then
+		return 0
+	end
+	AndroidGameKey__sinit = 1
+	Input__clinit()
+	return 0
+end
+function AndroidGameKey__initFields(this: int64): int64
+	return 0
+end
+function AndroidGameKey__init_2(this: int64, p_keyCode: int64, p_name: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_name: int64 = p_name
+	Input__init_2(this, l_keyCode, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidGameKey__initFields(this)
+	local l_inputFactory: int64 = InputFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jgetf_inputIntegerArray(l_inputFactory) local jv_t1: int64 = jm_getId_0(this) local jv_t2: int64 = this jr_aset(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidGameKey__new_2(p_keyCode: int64, p_name: int64): int64
+	AndroidGameKey__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidGameKey local jv_t1: int64 = jsize_AndroidGameKey in jnew(jv_t0, jv_t1) end)
+	AndroidGameKey__init_2(this, p_keyCode, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidGameKey__m_toString_0(this: int64): int64
+	return jr_concat(jr_str("AndroidGameKey: "), Input__m_toString_0(this))
+end
+function AndroidGameKey__s_getString_1__pI(p_keyCode: int64): int64
+	AndroidGameKey__clinit()
+	local l_keyCode: int64 = p_keyCode
+	local l_input: int64 = jm_getInstanceById_1__hI(InputFactory__s_getInstance_0(), l_keyCode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_input ~= 0) then
+		return jm_getName_0(l_input)
+	else
+		return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	end
+	return 0
+end
+

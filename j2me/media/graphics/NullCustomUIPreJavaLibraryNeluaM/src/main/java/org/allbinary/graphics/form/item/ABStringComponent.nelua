@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.graphics.form.item
+-- jclass ABStringComponent extends Object
+global ABStringComponent__sinit: int64 = 0
+global ABStringComponent__sv_NULL_STRING_COMPONENT: int64 = 0
+function ABStringComponent__sget_NULL_STRING_COMPONENT(): int64
+	ABStringComponent__clinit()
+	return ABStringComponent__sv_NULL_STRING_COMPONENT
+end
+function ABStringComponent__sset_NULL_STRING_COMPONENT(v: int64): int64
+	ABStringComponent__clinit()
+	ABStringComponent__sv_NULL_STRING_COMPONENT = v
+	return v
+end
+function ABStringComponent__clinit(): int64
+	if (ABStringComponent__sinit ~= 0) then
+		return 0
+	end
+	ABStringComponent__sinit = 1
+	Object__clinit()
+	ABStringComponent__sv_NULL_STRING_COMPONENT = (do local jv_t0: int64 = jgetf_BLACK(BasicColorFactory__s_getInstance_0()) local jv_t1: int64 = jgetf_WHITE(BasicColorFactory__s_getInstance_0()) in ABStringComponent__new_2(jv_t0, jv_t1) end)
+	return 0
+end
+function ABStringComponent__initFields(this: int64): int64
+	return 0
+end
+function ABStringComponent__m_getBackgroundBasicColor_0(this: int64): int64
+	return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
+end
+function ABStringComponent__init_2(this: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ABStringComponent__initFields(this)
+	return 0
+end
+function ABStringComponent__new_2(p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	ABStringComponent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ABStringComponent local jv_t1: int64 = jsize_ABStringComponent in jnew(jv_t0, jv_t1) end)
+	ABStringComponent__init_2(this, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ABStringComponent__m_getForegroundBasicColor_0(this: int64): int64
+	return jgetf_WHITE(BasicColorFactory__s_getInstance_0())
+end
+function ABStringComponent__m_setForegroundBasicColor_1__pO(this: int64, p_foregroundBasicColor: int64): int64
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	return 0
+end
+

@@ -1,0 +1,175 @@
+-- jpackage org.allbinary.business.installer
+-- jclass DeleteCloud extends Object
+-- jfield DeleteCloud logUtil
+global DeleteCloud__sinit: int64 = 0
+function DeleteCloud__clinit(): int64
+	if (DeleteCloud__sinit ~= 0) then
+		return 0
+	end
+	DeleteCloud__sinit = 1
+	Object__clinit()
+	return 0
+end
+function DeleteCloud__initFields(this: int64): int64
+	DeleteCloud__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DeleteCloud__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DeleteCloud__initFields(this)
+	return 0
+end
+function DeleteCloud__new_0(): int64
+	DeleteCloud__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DeleteCloud local jv_t1: int64 = jsize_DeleteCloud in jnew(jv_t0, jv_t1) end)
+	DeleteCloud__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DeleteCloud__m_delete_3__pSII(this: int64, p_prePath: int64, p_current: int64, p_total: int64): int64
+	local l_prePath: int64 = p_prePath
+	local l_current: int64 = p_current
+	local l_total: int64 = p_total
+	while true do
+		if jt(jm_isType_1__hS(AbIOSystem__s_getInstance_0(), jr_str("com.vobject.appengine.java.io"))) then
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_prePath)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_path: int64 = (do local jv_t0: int64 = jm_toString_0(l_stringBuffer) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_file: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_path)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_fileBasicArrayList: int64 = jm_search_2__hOZ(Directory__s_getInstance_0(), l_file, 1)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jm_size_0(l_fileBasicArrayList)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Searched: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toFileSystemString_0(l_path))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" BasicArrayList: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_portion: int64 = ji((jidiv(l_size, l_total) + 1))
+			local l_start: int64 = ji((l_portion * l_current))
+			local l_end: int64 = ji((l_start + l_portion))
+			if (l_end > l_size) then
+				l_end = l_size
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" Section: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_start)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" - "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_end)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t2: int64 = DeleteCloud__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("initialize()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+			local l_nextFile: int64 = 0
+			do
+				local l_index: int64 = l_start
+				local jfirst_N70285: boolean = true
+				while true do
+					if (not jfirst_N70285) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N70285 = false
+					if (not (l_index < l_end)) then
+						break
+					end
+					l_nextFile = jm_get_1__hI(l_fileBasicArrayList, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					while true do
+						if ((do local jv_t6: int64 = jm_getPath_0(l_nextFile) local jv_t7: int64 = jgetf_FILE(FileUploadData__s_getInstance_0()) in jm_indexOf_1__hS(jv_t6, jv_t7) end) < 0) then
+							jm_delete_0(l_nextFile)
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						break
+					end
+					if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+						local l_e: int64 = jexc
+						jexc = 0
+					end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_putF_3__hSOS(DeleteCloud__uget_logUtil(this), jr_str("Deleted Files From Cloud"), this, jr_str("initialize()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		jm_put_4__hSOSU(DeleteCloud__uget_logUtil(this), jr_str("Unable to copy installer files into cloud"), this, jr_str("initialize()"), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

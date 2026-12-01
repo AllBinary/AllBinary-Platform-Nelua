@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass InputAutomationClientInformationFactory extends Object
+global InputAutomationClientInformationFactory__sinit: int64 = 0
+global InputAutomationClientInformationFactory__sv_instance: int64 = 0
+function InputAutomationClientInformationFactory__sget_instance(): int64
+	InputAutomationClientInformationFactory__clinit()
+	return InputAutomationClientInformationFactory__sv_instance
+end
+function InputAutomationClientInformationFactory__sset_instance(v: int64): int64
+	InputAutomationClientInformationFactory__clinit()
+	InputAutomationClientInformationFactory__sv_instance = v
+	return v
+end
+function InputAutomationClientInformationFactory__clinit(): int64
+	if (InputAutomationClientInformationFactory__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationClientInformationFactory__sinit = 1
+	Object__clinit()
+	InputAutomationClientInformationFactory__sv_instance = InputAutomationClientInformation__new_0()
+	return 0
+end
+function InputAutomationClientInformationFactory__initFields(this: int64): int64
+	return 0
+end
+function InputAutomationClientInformationFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InputAutomationClientInformationFactory__initFields(this)
+end
+function InputAutomationClientInformationFactory__new_0(): int64
+	InputAutomationClientInformationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationClientInformationFactory local jv_t1: int64 = jsize_InputAutomationClientInformationFactory in jnew(jv_t0, jv_t1) end)
+	InputAutomationClientInformationFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationClientInformationFactory__s_getInstance_0(): int64
+	InputAutomationClientInformationFactory__clinit()
+	return InputAutomationClientInformationFactory__sget_instance()
+end
+

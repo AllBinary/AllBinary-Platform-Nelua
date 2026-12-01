@@ -1,0 +1,1267 @@
+-- jpackage org.allbinary.game.midlet
+-- jclass GameMidlet extends ProgressMidlet implements CommandListener
+-- jfield GameMidlet enumerationUtil basicColorFactory features midletStrings myCommandsFactory gameStrings gameAdStateFactory gameStateFactory tsUtil DISPLAYABLE COMMAND_NAME NO_COMMAND NO_DISPLAYABLE COMMAND_ACTION PAUSE_APP_BACKGROUND UN_PAUSE_APP_BACKGROUND aboutCommandProcessor webCommandProcessor gameMidletStateFactory gameStartTimeHelper fullScreenUtil debugInterface allbinaryGameCanvasRunnableInterface thread loadGameForm isFullScreen resized startedBefore
+global GameMidlet__sinit: int64 = 0
+function GameMidlet__clinit(): int64
+	if (GameMidlet__sinit ~= 0) then
+		return 0
+	end
+	GameMidlet__sinit = 1
+	ProgressMidlet__clinit()
+	return 0
+end
+function GameMidlet__initFields(this: int64): int64
+	GameMidlet__uset_enumerationUtil(this, EnumerationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_basicColorFactory(this, BasicColorFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_features(this, Features__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_midletStrings(this, MidletStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_myCommandsFactory(this, MyCommandsFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_gameStrings(this, GameStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_gameAdStateFactory(this, GameAdStateFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_gameStateFactory(this, GameStateFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_tsUtil(this, TsUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_DISPLAYABLE(this, jr_str(" Displayable: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_COMMAND_NAME(this, jr_str("command Name/Label: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_NO_COMMAND(this, jr_str("No Command"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_NO_DISPLAYABLE(this, jr_str("No Displayable"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_COMMAND_ACTION(this, jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("GameMidlet::")) local jv_t1: int64 = jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_PAUSE_APP_BACKGROUND(this, jr_str("pauseAppBackground"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_UN_PAUSE_APP_BACKGROUND(this, jr_str("unPauseAppBackground"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_aboutCommandProcessor(this, AboutCommandProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_webCommandProcessor(this, WebCommandProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_gameMidletStateFactory(this, GameMidletStateFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_gameStartTimeHelper(this, TimeDelayHelper__new_1(240))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_fullScreenUtil(this, FullScreenUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_allbinaryGameCanvasRunnableInterface(this, NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_thread(this, NullThread__sget_NULL_THREAD())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_startedBefore(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__init_1(this: int64, p_clientInformationFactory: int64): int64
+	local l_clientInformationFactory: int64 = p_clientInformationFactory
+	ProgressMidlet__init_1(this, l_clientInformationFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__initFields(this)
+	jm_initWithRange_2__hII(SmallIntegerSingletonFactory__s_getInstance_0(), 657, 6)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_loadGameForm(this, CommandForm__s_getNullCommandForm_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_1__hO(l_progressCanvas, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GameFeatureEventHandler__s_getInstance_0() local jv_t1: int64 = ChangedGameFeatureListener__s_getInstance_0() jm_addListenerInterface_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(GamePersistanceSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_debugInterface(this, DebugFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__new_1(p_clientInformationFactory: int64): int64
+	GameMidlet__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameMidlet local jv_t1: int64 = jsize_GameMidlet in jnew(jv_t0, jv_t1) end)
+	GameMidlet__init_1(this, p_clientInformationFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameMidlet__m_init_0(this: int64): int64
+	return 0
+end
+function GameMidlet__m_setDemo_0(this: int64): int64
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(GameMidlet__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_createGame_0(this: int64): int64
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(GameMidlet__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_mediaShutdown_0(this: int64): int64
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(GameMidlet__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_stopAll_0(this: int64): int64
+	return 0
+end
+function GameMidlet__m_pauseApp_0(this: int64): int64
+	jm_pauseAppBackground_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameAdState: int64 = jm_getCurrentInstance_0(GameMidlet__uget_gameAdStateFactory(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_stopAll_0(jm_getAdvertisements_0(l_gameAdState))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_pauseAppBackground_1__pZ(this: int64, p_background: int64): int64
+	local l_background: int64 = p_background
+	do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = GameMidlet__uget_PAUSE_APP_BACKGROUND(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t4: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) in (jl_t4 ~= NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()) end) then
+		jm_pause_0(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t5: int64 = GameMidlet__uget_logUtil(this) local jv_t6: int64 = jr_str("<<<<<< Null") local jv_t7: int64 = this local jv_t8: int64 = GameMidlet__uget_PAUSE_APP_BACKGROUND(this) jm_putF_3__hSOS(jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_shutdown_0(AllBinarySensorManager__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_unPauseApp_0(this: int64): int64
+	jm_unPauseAppBackground_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameAdState: int64 = jm_getCurrentInstance_0(GameMidlet__uget_gameAdStateFactory(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_startAll_0(jm_getAdvertisements_0(l_gameAdState))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_unPauseAppBackground_1__pZ(this: int64, p_background: int64): int64
+	local l_background: int64 = p_background
+	do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = GameMidlet__uget_UN_PAUSE_APP_BACKGROUND(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(AllBinarySensorManager__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameCanvasRunnableInterface: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)
+	if (l_gameCanvasRunnableInterface ~= NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()) then
+		jm_unPause_0(l_gameCanvasRunnableInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t4: int64 = GameMidlet__uget_logUtil(this) local jv_t5: int64 = jr_str("<<<<<< Null") local jv_t6: int64 = this local jv_t7: int64 = GameMidlet__uget_UN_PAUSE_APP_BACKGROUND(this) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameMidlet__m_destroyAppInRunnable_2__pZZ(this: int64, p_unconditional: int64, p_isProgress: int64): int64
+	local l_unconditional: int64 = p_unconditional
+	local l_isProgress: int64 = p_isProgress
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isProgress) then
+		jm_start_0(l_progressCanvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_commandAction_2__hUO(this, jgetf_SET_DISPLAYABLE(GameMidlet__uget_myCommandsFactory(this)), l_progressCanvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_destroyApp_1__hZ(this, l_unconditional)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isProgress) then
+		jm_end_0(l_progressCanvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameMidlet__m_destroyApp_1__pZ(this: int64, p_unconditional: int64): int64
+	local l_unconditional: int64 = p_unconditional
+	local l_METHOD_NAME: int64 = jr_str("GameMidlet::destroyApp")
+	while true do
+		PreLogUtil__s_put_3__hSOS(jm_toString_0(GameStatisticsFactory__s_getInstance_0()), this, l_METHOD_NAME)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_gameAdState: int64 = jm_getCurrentInstance_0(GameMidlet__uget_gameAdStateFactory(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_stopAll_0(jm_getAdvertisements_0(l_gameAdState))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_isDestroyed_0(this))) then
+			jm_stopGameCanvasRunnableInterface_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setGameCanvasRunnableInterface_1__hU(this, NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_mediaShutdown_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("Midlet Managment Error: Midlet Should Only Be Destroyed Once"), this, l_METHOD_NAME)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		ProgressMidlet__m_destroyApp_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		PreLogUtil__s_put_3__hSOS(jgetf_END(GameMidlet__uget_commonStrings(this)), this, l_METHOD_NAME)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = l_METHOD_NAME local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = GameMidlet__uget_logUtil(this) local jv_t6: int64 = jgetf_END(GameMidlet__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = l_METHOD_NAME jm_putF_3__hSOS(jv_t5, jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_startApp_0(this: int64): int64
+	while true do
+		local l_gameAdState: int64 = jm_getCurrentInstance_0(GameMidlet__uget_gameAdStateFactory(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_startAll_0(jm_getAdvertisements_0(l_gameAdState))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_START_APP: int64 = jr_str("startApp")
+		do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = l_START_APP jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_gameCanvasRunnableInterface: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)
+		if (l_gameCanvasRunnableInterface == NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()) then
+			do local jv_t4: int64 = GameMidlet__uget_gameMidletStateFactory(this) local jv_t5: int64 = jgetf_NO_GAME_STATE(GameMidlet__uget_gameStateFactory(this)) jm_setCurrentGameState_1__hU(jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setDemo_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("GameCanvasRunnableInterface is available"), this, l_START_APP)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_gameCanvasRunnableInterface == jm_getCurrentDisplayable_0(this)) then
+				jm_unPauseAppBackground_1__hZ(this, 0)
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jm_putF_3__hSOS(GameMidlet__uget_logUtil(this), jr_str("GameCanvasRunnableInterface is not current displayable"), this, l_START_APP)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = GameMidlet__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(GameMidlet__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("startApp") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_destroyApp_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_notifyDestroyed_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_commandAction_2__pOO(this: int64, p_command: int64, p_displayable: int64): int64
+	local l_command: int64 = p_command
+	local l_displayable: int64 = p_displayable
+	while true do
+		local l_displayableAsString: int64 = GameMidlet__uget_NO_DISPLAYABLE(this)
+		if (l_displayable ~= 0) then
+			l_displayableAsString = jm_toString_0(l_displayable)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_label: int64 = GameMidlet__uget_NO_COMMAND(this)
+		if (l_command ~= 0) then
+			l_label = jm_getLabel_0(l_command)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		do local jv_t4: int64 = jm_toString_0(jm_append_1__hS((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = GameMidlet__uget_COMMAND_NAME(this) in jm_append_1__hS(jv_t0, jv_t1) end), l_label) local jv_t3: int64 = GameMidlet__uget_DISPLAYABLE(this) in jm_append_1__hS(jv_t2, jv_t3) end), l_displayableAsString)) local jv_t5: int64 = this local jv_t6: int64 = GameMidlet__uget_COMMAND_ACTION(this) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_gameCommandsFactory: int64 = GameCommandsFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_allbinaryGameCanvasRunnableInterface: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)
+		local l_gameCanvasRunnableInterface: int64 = l_allbinaryGameCanvasRunnableInterface
+		if (l_command == jgetf_SHOW_GAME_CANVAS(l_gameCommandsFactory)) then
+			if ((jm_getCurrent_0(jm_getDisplay_0(this)) ~= l_gameCanvasRunnableInterface) and (do local jl_t7: int64 = jm_getType_0(l_allbinaryGameCanvasRunnableInterface) in (jl_t7 ~= jm_getType_0(NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE())) end)) then
+				jm_setDisplay_1__hO(this, l_gameCanvasRunnableInterface)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_unPauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory)) then
+			local l_menuListener: int64 = l_displayable
+			jm_close_0(l_menuListener)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setDisplay_1__hO(this, l_gameCanvasRunnableInterface)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_unPauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_EXIT_COMMAND(l_gameCommandsFactory)) then
+			if (jm_size_0(jm_getEventListenerInterfaceListP_0(GameMidletEventHandler__s_getInstance_0())) == 0) then
+				jm_exitProgress_1__hZ(this, 1)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do local jv_t8: int64 = GameMidletEventHandler__s_getInstance_0() local jv_t9: int64 = DemoGameMidletEvent__new_2(this, jgetf_NONE(DemoGameMidletStateFactory__s_getInstance_0())) jm_fireEvent_1__hO(jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_EXIT_WITHOUT_PROGRESS_COMMAND(l_gameCommandsFactory)) then
+			jm_exitProgress_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (((l_command == jgetf_START_COMMAND(l_gameCommandsFactory)) or (l_command == jgetf_RESTART_COMMAND(l_gameCommandsFactory))) or (l_command == jgetf_CONTINUE_COMMAND(l_gameCommandsFactory))) then
+			if ((do local jl_t10: int64 = jm_getCurrentGameState_0(GameMidlet__uget_gameMidletStateFactory(this)) in (jl_t10 ~= jgetf_PLAYING_GAME_STATE(GameMidlet__uget_gameStateFactory(this))) end) or (l_command == jgetf_RESTART_COMMAND(l_gameCommandsFactory))) then
+				if jt(jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper(this))) then
+					if ((l_command == jgetf_START_COMMAND(l_gameCommandsFactory)) and jt(jm_isDemoLoading_0(this))) then
+						do local jv_t11: int64 = GameMidlet__uget_logUtil(this) local jv_t12: int64 = jr_str("Trying to Start Game Before Loading Complete") local jv_t13: int64 = this local jv_t14: int64 = jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings(this)) jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+						if (jexc ~= 0) then
+							break
+						end
+					else
+						GameMidlet__uset_startedBefore(this, 1)
+						jm_createGame_0(this)
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t15: int64 = GameMidlet__uget_gameMidletStateFactory(this) local jv_t16: int64 = jgetf_PLAYING_GAME_STATE(GameMidlet__uget_gameStateFactory(this)) jm_setCurrentGameState_1__hU(jv_t15, jv_t16) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				else
+					do local jv_t17: int64 = GameMidlet__uget_logUtil(this) local jv_t18: int64 = jr_str("Starting Game Too Often") local jv_t19: int64 = this local jv_t20: int64 = jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings(this)) jm_putF_3__hSOS(jv_t17, jv_t18, jv_t19, jv_t20) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			else
+				do local jv_t21: int64 = GameMidlet__uget_logUtil(this) local jv_t22: int64 = jr_str("Already in playing state") local jv_t23: int64 = this local jv_t24: int64 = GameMidlet__uget_COMMAND_ACTION(this) jm_putF_3__hSOS(jv_t21, jv_t22, jv_t23, jv_t24) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == jgetf_BUY_COMMAND(l_gameCommandsFactory)) then
+			local l_inApplicationPurchaseFactory: int64 = InApplicationPurchaseFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_list: int64 = jm_getList_0(LockableFeatureFactory__s_getInstance_0())
+			if (jexc ~= 0) then
+				break
+			end
+			local l_lockableFeature: int64 = jm_get_1__hI(l_list, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_size_0(l_list) > 0) and jt(jnot(jm_isPurchased_1__hO(l_inApplicationPurchaseFactory, l_lockableFeature)))) then
+				jm_purchase_1__hO(l_inApplicationPurchaseFactory, l_lockableFeature)
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jm_fireSuccess_1__hS(TextNotificationUtil__s_getInstance_0(), jr_str("Already Purchased"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == jgetf_QUIT_COMMAND(l_gameCommandsFactory)) then
+			if jt(jm_isTimeTNT_0(GameMidlet__uget_gameStartTimeHelper(this))) then
+				if (do local jv_t25: int64 = jclass(l_displayable) local jv_t26: int64 = jcid_HighScoreTextBox in jisa(jv_t25, jv_t26) end) then
+					local l_menuListener_d1: int64 = l_displayable
+					jm_close_0(l_menuListener_d1)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				jm_stopGameCanvasRunnableInterface_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t27: int64 = GameMidlet__uget_gameMidletStateFactory(this) local jv_t28: int64 = jgetf_NO_GAME_STATE(GameMidlet__uget_gameStateFactory(this)) jm_setCurrentGameState_1__hU(jv_t27, jv_t28) end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setDemo_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == jgetf_RESUME_COMMAND(GameMidlet__uget_myCommandsFactory(this))) then
+			jm_unPauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_PAUSE_COMMAND(GameMidlet__uget_myCommandsFactory(this))) then
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_SET_DISPLAYABLE(GameMidlet__uget_myCommandsFactory(this))) then
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setDisplay_1__hO(this, l_displayable)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory)) then
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_menuListener_d2: int64 = l_displayable
+			jm_open_0(l_menuListener_d2)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setDisplay_1__hO(this, l_displayable)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_START_TRACE(l_gameCommandsFactory)) then
+			jm_start_0(GameMidlet__uget_debugInterface(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_gameCanvas: int64 = l_allbinaryGameCanvasRunnableInterface
+			jm_addCommand_1__hU(l_gameCanvas, jgetf_STOP_TRACE(l_gameCommandsFactory))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeCommand_1__hU(l_gameCanvas, jgetf_START_TRACE(l_gameCommandsFactory))
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_STOP_TRACE(l_gameCommandsFactory)) then
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_stop_0(GameMidlet__uget_debugInterface(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_unPauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_gameCanvas_d1: int64 = l_allbinaryGameCanvasRunnableInterface
+			jm_addCommand_1__hU(l_gameCanvas_d1, jgetf_START_TRACE(l_gameCommandsFactory))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeCommand_1__hU(l_gameCanvas_d1, jgetf_STOP_TRACE(l_gameCommandsFactory))
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_DEFAULT_OPTIONS(l_gameCommandsFactory)) then
+			local l_tempDisplayable: int64 = l_displayable
+			if (do local jv_t29: int64 = jclass(l_tempDisplayable) local jv_t30: int64 = jcid_GameOptionsForm in jisa(jv_t29, jv_t30) end) then
+				jm_setDefault_1__hO(GameFeatureFormUtil__s_getInstance_0(), l_tempDisplayable)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == GameInputMappingInstructionsCanvas__sget_DISPLAY()) then
+			local l_tempDisplayable_d1: int64 = l_displayable
+			if (do local jv_t31: int64 = jclass(l_tempDisplayable_d1) local jv_t32: int64 = jcid_GameInputMappingCanvas in jisa(jv_t31, jv_t32) end) then
+				local l_gameInputMappingCanvas: int64 = l_tempDisplayable_d1
+				jm_update_0(l_gameInputMappingCanvas)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do local jv_t33: int64 = this local jv_t34: int64 = jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory) local jv_t35: int64 = jm_getInputMappingInstructionsCanvas_0(this) jm_commandAction_2__hUO(jv_t33, jv_t34, jv_t35) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif jt(jm_isHighScoreCommand_1__hO(HighScoreCommandsFactory__s_getInstance_0(), l_command)) then
+			local l_tempDisplayable_d2: int64 = l_displayable
+			if (do local jv_t36: int64 = jclass(l_tempDisplayable_d2) local jv_t37: int64 = jcid_HighScoresCanvas in jisa(jv_t36, jv_t37) end) then
+				local l_highScoresCanvas: int64 = l_tempDisplayable_d2
+				jm_updateCommand_1__hO(l_highScoresCanvas, l_command)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == jgetf_DISPLAY(HighScoreCommands__s_getInstance_0())) then
+			do local jv_t38: int64 = this local jv_t39: int64 = jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory) local jv_t40: int64 = jm_createHighScoresCanvas_0(this) jm_commandAction_2__hUO(jv_t38, jv_t39, jv_t40) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == GameInputMappingInstructionsCanvas__sget_CLOSE()) then
+			local l_menuListener_d3: int64 = l_displayable
+			jm_close_0(l_menuListener_d3)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t41: int64 = this local jv_t42: int64 = GameInputMappingCanvas__sget_DISPLAY() local jv_t43: int64 = NullCanvas__sget_NULL_CANVAS() jm_commandAction_2__hUU(jv_t41, jv_t42, jv_t43) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == GameInputMappingCanvas__sget_DISPLAY()) then
+			if jt(J2MEUtil__s_isHTML_0()) then
+				jm_pauseAppBackground_1__hZ(this, 0)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do local jv_t44: int64 = this local jv_t45: int64 = jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory) local jv_t46: int64 = jm_getInputMappingCanvas_0(this) jm_commandAction_2__hUO(jv_t44, jv_t45, jv_t46) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == GameInputMappingCanvas__sget_DEFAULT()) then
+			local l_tempDisplayable_d3: int64 = l_displayable
+			if (do local jv_t47: int64 = jclass(l_tempDisplayable_d3) local jv_t48: int64 = jcid_GameInputMappingCanvas in jisa(jv_t47, jv_t48) end) then
+				local l_gameInputMappingCanvas_d1: int64 = l_tempDisplayable_d3
+				jm_setDefault_0(l_gameInputMappingCanvas_d1)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == InGameOptionsForm__sget_DISPLAY()) then
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("In Game Options"))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_layerManager: int64 = jm_createGameLayerManager_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_inGameOptionsFormFactory: int64 = InGameOptionsFormFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t49: int64 = l_inGameOptionsFormFactory local jv_t50: int64 = this local jv_t51: int64 = InGameFeatures__new_0() local jv_t52: int64 = jr_str("Options In Game") local jv_t53: int64 = jm_getBackgroundBasicColor_0(l_layerManager) local jv_t54: int64 = jm_getForegroundBasicColor_0(l_layerManager) jm_init_5__hOOSUU(jv_t49, jv_t50, jv_t51, jv_t52, jv_t53, jv_t54) end
+			if (jexc ~= 0) then
+				break
+			end
+			local l_inGameOptionsForm: int64 = jm_get_0(l_inGameOptionsFormFactory)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setItemStateListener_1__hO(l_inGameOptionsForm, l_allbinaryGameCanvasRunnableInterface)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_commandAction_2__hUO(this, jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory), l_inGameOptionsForm)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == InGameOptionsForm__sget_DEFAULT()) then
+			local l_inGameOptionsForm_d1: int64 = jm_get_0(InGameOptionsFormFactory__s_getInstance_0())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setDefault_1__hO(GameFeatureFormUtil__s_getInstance_0(), l_inGameOptionsForm_d1)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_DISPLAY_OPTIONS(l_gameCommandsFactory)) then
+			AllBinaryMediaManager__s_setMuted_1__hZ(1)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_stopAll_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_mainFeatureFactory: int64 = MainFeatureFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			GameMidlet__uset_isFullScreen(this, (do local jv_t55: int64 = GameMidlet__uget_features(this) local jv_t56: int64 = jgetf_FULL_SCREEN(l_mainFeatureFactory) in jm_isFeature_1__hU(jv_t55, jv_t56) end))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hZ(ResizableListenerHandler__s_getInstance_0(), 1)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setResized_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t57: int64 = this local jv_t58: int64 = jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory) local jv_t59: int64 = jm_getGameOptionsForm_0(this) jm_commandAction_2__hUO(jv_t57, jv_t58, jv_t59) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_CLOSE_OPTIONS(l_gameCommandsFactory)) then
+			jm_fireEvent_1__hZ(ResizableListenerHandler__s_getInstance_0(), 0)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_commandAction_2__hUO(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory), l_displayable)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("Close isFullScreen/change: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendboolean_1__hZ(l_stringBuffer, GameMidlet__uget_isFullScreen(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendboolean_1__hZ(l_stringBuffer, (do local jv_t60: int64 = GameMidlet__uget_fullScreenUtil(this) local jv_t61: int64 = GameMidlet__uget_isFullScreen(this) in jm_isScreenChange_1__hZ(jv_t60, jv_t61) end))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" isResized: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendboolean_1__hZ(l_stringBuffer, jm_isResized_0(this))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t62: int64 = jm_toString_0(l_stringBuffer) local jv_t63: int64 = this local jv_t64: int64 = GameMidlet__uget_COMMAND_ACTION(this) PreLogUtil__s_put_3__hSOS(jv_t62, jv_t63, jv_t64) end
+			if (jexc ~= 0) then
+				break
+			end
+			if (jt(jm_isResized_0(this)) or jt((do local jv_t65: int64 = GameMidlet__uget_fullScreenUtil(this) local jv_t66: int64 = GameMidlet__uget_isFullScreen(this) in jm_isScreenChange_1__hZ(jv_t65, jv_t66) end))) then
+				jm_updateFullScreen_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			AllBinaryMediaManager__s_setMuted_1__hZ(0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_DISPLAY_LOAD_FORM(l_gameCommandsFactory)) then
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_keyValuePersistance: int64 = GamePersistanceSingleton__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_clear_0(l_keyValuePersistance)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_loadAll_1__hU(l_keyValuePersistance, GameMidlet__uget_abeClientInformation(this))
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t67: int64 = jm_getLoadGameForm_0(this) in (jl_t67 == CommandForm__s_getNullCommandForm_0()) end) then
+				local l_layerManager_d1: int64 = jm_createGameLayerManager_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setLoadGameForm_1__hO(this, (do local jv_t68: int64 = this local jv_t69: int64 = jr_str("Load Game") local jv_t70: int64 = jm_getBackgroundBasicColor_0(l_layerManager_d1) local jv_t71: int64 = jm_getForegroundBasicColor_0(l_layerManager_d1) in LoadGameForm__new_4(jv_t68, jv_t69, jv_t70, jv_t71) end))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jm_update_0(jm_getLoadGameForm_0(this))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do local jv_t72: int64 = this local jv_t73: int64 = jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory) local jv_t74: int64 = jm_getLoadGameForm_0(this) jm_commandAction_2__hUO(jv_t72, jv_t73, jv_t74) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_LOAD_FILE(l_gameCommandsFactory)) then
+			local l_loadGameForm: int64 = jm_getLoadGameForm_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_index: int64 = jm_getSelectedId_0(l_loadGameForm)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_index ~= (-1)) then
+				local l_keyValuePersistance_d1: int64 = GamePersistanceSingleton__s_getInstance_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setStartStateHashtable_1__hU(this, jm_get_1__hI(l_keyValuePersistance_d1, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_menuListener_d4: int64 = jm_getLoadGameForm_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_close_0(l_menuListener_d4)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t75: int64 = jm_toString_0(BasicMotionGesturesHandler__s_getInstance_0()) local jv_t76: int64 = this local jv_t77: int64 = GameMidlet__uget_COMMAND_ACTION(this) PreLogUtil__s_put_3__hSOS(jv_t75, jv_t76, jv_t77) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t78: int64 = this local jv_t79: int64 = jgetf_START_COMMAND(l_gameCommandsFactory) local jv_t80: int64 = NullCanvas__sget_NULL_CANVAS() jm_commandAction_2__hUU(jv_t78, jv_t79, jv_t80) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t81: int64 = jm_toString_0(BasicMotionGesturesHandler__s_getInstance_0()) local jv_t82: int64 = this local jv_t83: int64 = GameMidlet__uget_COMMAND_ACTION(this) PreLogUtil__s_put_3__hSOS(jv_t81, jv_t82, jv_t83) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == jgetf_DELETE_FILE(l_gameCommandsFactory)) then
+			local l_loadGameForm_d1: int64 = jm_getLoadGameForm_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_index_d1: int64 = jm_getSelectedText_0(l_loadGameForm_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_index_d1 ~= (-1)) then
+				local l_keyValuePersistance_d2: int64 = GamePersistanceSingleton__s_getInstance_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_delete_2__hUI(l_keyValuePersistance_d2, GameMidlet__uget_abeClientInformation(this), l_index_d1)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_clear_0(l_keyValuePersistance_d2)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_loadAllSize_2__hUI(l_keyValuePersistance_d2, GameMidlet__uget_abeClientInformation(this), 1)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_update_0(jm_getLoadGameForm_0(this))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		elseif (l_command == jgetf_SAVE(l_gameCommandsFactory)) then
+			local l_keyValuePersistance_d3: int64 = GamePersistanceSingleton__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_pauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t84: int64 = l_keyValuePersistance_d3 local jv_t85: int64 = GameMidlet__uget_abeClientInformation(this) local jv_t86: int64 = jm_getCurrentStateHashtable_0(this) jm_save_2__hUO(jv_t84, jv_t85, jv_t86) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_unPauseAppBackground_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND()) then
+			do local jv_t87: int64 = GameMidlet__uget_logUtil(this) local jv_t88: int64 = jr_str("Submitted Score") local jv_t89: int64 = this local jv_t90: int64 = GameMidlet__uget_COMMAND_ACTION(this) jm_putF_3__hSOS(jv_t87, jv_t88, jv_t89, jv_t90) end
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jv_t91: int64 = jclass(l_displayable) local jv_t92: int64 = jcid_HighScoreTextBox in jisa(jv_t91, jv_t92) end) then
+				local l_highScoreTextBox: int64 = l_displayable
+				jsetf_submitted(l_highScoreTextBox, 1)
+			end
+			jm_setHighScoreSubmitted_1__hZ(l_allbinaryGameCanvasRunnableInterface, 1)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_commandAction_2__hUO(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory), l_displayable)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_DISPLAY_ABOUT(l_gameCommandsFactory)) then
+			do local jv_t93: int64 = GameMidlet__uget_aboutCommandProcessor(this) local jv_t94: int64 = this local jv_t95: int64 = jgetf_SET_MENU_DISPLAYABLE(l_gameCommandsFactory) local jv_t96: int64 = jm_getAboutCanvas_0(this) jm_process_3__hOUO(jv_t93, jv_t94, jv_t95, jv_t96) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_OPEN_WEB_URL(l_gameCommandsFactory)) then
+			do local jv_t97: int64 = GameMidlet__uget_webCommandProcessor(this) local jv_t98: int64 = this local jv_t99: int64 = jgetf_OPEN_WEB_URL(l_gameCommandsFactory) local jv_t100: int64 = NullCanvas__sget_NULL_CANVAS() jm_process_3__hOUU(jv_t97, jv_t98, jv_t99, jv_t100) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (l_command == jgetf_TOGGLE_KEYBOARD(l_gameCommandsFactory)) then
+			local l_virtualKeyboardEventHandler: int64 = VirtualKeyboardEventHandler__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hU(l_virtualKeyboardEventHandler, jgetf_SHOW_EVENT(l_virtualKeyboardEventHandler))
+			if (jexc ~= 0) then
+				break
+			end
+		elseif ((do local jv_t101: int64 = GameMidlet__uget_tsUtil(this) local jv_t102: int64 = jm_getLabel_0(l_command) local jv_t103: int64 = jm_getLabel_0(jgetf_TOGGLE_FULLSCREEN(l_gameCommandsFactory)) in jm_compareTo_2__hSS(jv_t101, jv_t102, jv_t103) end) == 0) then
+			local l_mainFeatureFactory_d1: int64 = MainFeatureFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_isFullScreen: int64 = (do local jv_t104: int64 = GameMidlet__uget_features(this) local jv_t105: int64 = jgetf_FULL_SCREEN(l_mainFeatureFactory_d1) in jm_isFeature_1__hU(jv_t104, jv_t105) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(l_isFullScreen) then
+				do local jv_t106: int64 = GameMidlet__uget_features(this) local jv_t107: int64 = jgetf_FULL_SCREEN(l_mainFeatureFactory_d1) jm_removeDefault_1__hU(jv_t106, jv_t107) end
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				do local jv_t108: int64 = GameMidlet__uget_features(this) local jv_t109: int64 = jgetf_FULL_SCREEN(l_mainFeatureFactory_d1) jm_addDefault_1__hU(jv_t108, jv_t109) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_updateFullScreen_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t114: int64 = GameMidlet__uget_logUtil(this) local jv_t115: int64 = jm_toString_0((do local jv_t112: int64 = (do local jv_t110: int64 = StringMaker__new_0() local jv_t111: int64 = jgetf_EXCEPTION_LABEL(GameMidlet__uget_commonStrings(this)) in jm_append_1__hS(jv_t110, jv_t111) end) local jv_t113: int64 = jm_getLabel_0(l_command) in jm_append_1__hS(jv_t112, jv_t113) end)) local jv_t116: int64 = this local jv_t117: int64 = jgetf_COMMAND_ACTION(GameMidlet__uget_midletStrings(this)) local jv_t118: int64 = l_e jm_put_4__hSOSU(jv_t114, jv_t115, jv_t116, jv_t117, jv_t118) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_command ~= jgetf_EXIT_COMMAND(GameCommandsFactory__s_getInstance_0())) then
+			jm_exitProgress_1__hZ(this, 0)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_updateFullScreen_0(this: int64): int64
+	local l_mainFeatureFactory: int64 = MainFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_isFullScreen: int64 = (do local jv_t0: int64 = GameMidlet__uget_features(this) local jv_t1: int64 = jgetf_FULL_SCREEN(l_mainFeatureFactory) in jm_isFeature_1__hU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayable: int64 = jm_getCurrent_0(jm_getDisplay_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jv_t2: int64 = jclass(l_displayable) local jv_t3: int64 = jcid_Canvas in jisa(jv_t2, jv_t3) end) then
+		local l_canvas: int64 = l_displayable
+		jm_setFullScreenMode_1__hZ(l_canvas, l_isFullScreen)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameMidlet__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_getInputMappingInstructionsCanvas_0(this: int64): int64
+	return GameInputMappingInstructionsCanvas__new_2(this, jm_createGameLayerManager_0(this))
+end
+function GameMidlet__m_getInputMappingCanvas_0(this: int64): int64
+	return (do local jv_t0: int64 = GameMidlet__uget_abeClientInformation(this) local jv_t1: int64 = this local jv_t2: int64 = jm_createGameLayerManager_0(this) local jv_t3: int64 = jm_getHelpPaintable_0(this) in GameInputMappingCanvas__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+function GameMidlet__m_getAboutCanvas_0(this: int64): int64
+	return (do local jv_t0: int64 = this local jv_t1: int64 = jgetf_ABOUT(CanvasStrings__s_getInstance_0()) local jv_t2: int64 = jm_createGameLayerManager_0(this) local jv_t3: int64 = jgetf_paintableArray(AboutPaintableFactory__s_getInstance_0()) in BasicPaintablesCanvas__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+function GameMidlet__m_getHelpPaintable_0(this: int64): int64
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(GameMidlet__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_createHighScoresCanvas_0(this: int64): int64
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(GameMidlet__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_startGameCanvasRunnableInterface_0(this: int64): int64
+	local l_threadFactoryUtil: int64 = ThreadFactoryUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidlet__uset_thread(this, jm_getInstanceGameCanvasRunnable_1__hO(l_threadFactoryUtil, GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = GameMidlet__uget_logUtil(this) local jv_t3: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Thread Priority: ")) local jv_t1: int64 = jm_getPriority_0(GameMidlet__uget_thread(this)) in jm_appendint_1__hI(jv_t0, jv_t1) end)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("startGameCanvasRunnableInterface") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) local jv_t7: int64 = GameMidlet__uget_thread(this) jm_setThread_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_start_1__hO(l_threadFactoryUtil, GameMidlet__uget_thread(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_stopGameCanvasRunnableInterface_0(this: int64): int64
+	do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllListeners_0(GameNotificationEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllListeners_0(ColorChangeEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameEventHandlerUtil__s_removeAllListeners_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameCanvasRunnableInterface: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)
+	if (l_gameCanvasRunnableInterface ~= NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()) then
+		do local jv_t6: int64 = GameMidlet__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Set Running False: ")) local jv_t5: int64 = jm_toString_0(l_gameCanvasRunnableInterface) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setRunning_1__hZ(l_gameCanvasRunnableInterface, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t10: int64 = GameMidlet__uget_logUtil(this) local jv_t11: int64 = jr_str("StopGame - Could Not Stop") local jv_t12: int64 = this local jv_t13: int64 = jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t14: int64 = ThreadUtil__s_getInstance_0() local jv_t15: int64 = GameMidlet__uget_thread(this) jm_join_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t16: int64 = GameMidlet__uget_features(this) local jv_t17: int64 = jgetf_LOAD_ALL(MainFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_t16, jv_t17) end)) then
+		jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("Stopped Game Runnable"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("Stopped Main Runnable"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t18: int64 = GameMidlet__uget_logUtil(this) local jv_t19: int64 = jgetf_END(GameMidlet__uget_commonStrings(this)) local jv_t20: int64 = this local jv_t21: int64 = jgetf_STOP_GAME_CANVAS_RUNNABLE_INTERFACE(GameMidlet__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_getGameCanvasRunnableInterface_0(this: int64): int64
+	return GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this)
+end
+function GameMidlet__m_setGameCanvasRunnableInterface_1__pO(this: int64, p_gameCanvasRunnableInterface: int64): int64
+	local l_gameCanvasRunnableInterface: int64 = p_gameCanvasRunnableInterface
+	GameMidlet__uset_allbinaryGameCanvasRunnableInterface(this, l_gameCanvasRunnableInterface)
+	return 0
+end
+function GameMidlet__m_createGameLayerManager_0(this: int64): int64
+	local l_gameInfo: int64 = (do local jv_t0: int64 = jgetf_SINGLE_PLAYER(GameTypeFactory__s_getInstance_0()) local jv_t1: int64 = GameMode__sget_SERVER() local jv_t2: int64 = jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()) in GameInfo__new_5(jv_t0, jv_t1, jv_t2, 1, 1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t3: int64 = jgetf_BLACK(GameMidlet__uget_basicColorFactory(this)) local jv_t4: int64 = jgetf_WHITE(GameMidlet__uget_basicColorFactory(this)) local jv_t5: int64 = l_gameInfo in AllBinaryGameLayerManager__new_3(jv_t3, jv_t4, jv_t5) end)
+end
+function GameMidlet__m_getGameOptionsForm_0(this: int64): int64
+	local l_layerManager: int64 = jm_createGameLayerManager_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t0: int64 = GameOptionsFormFactory__s_getInstance_0() local jv_t1: int64 = this local jv_t2: int64 = jr_str("Game Options") local jv_t3: int64 = jm_getBackgroundBasicColor_0(l_layerManager) local jv_t4: int64 = jm_getForegroundBasicColor_0(l_layerManager) in jm_init_4__hOSUU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end)
+end
+function GameMidlet__m_save_0(this: int64): int64
+	do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_SAVE(GameMidlet__uget_commonStrings(this)) jm_putF_3__hSOU(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashtable: int64 = jm_getCurrentStateHashtable_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = GamePersistanceSingleton__s_getInstance_0() local jv_t5: int64 = GameMidlet__uget_abeClientInformation(this) local jv_t6: int64 = l_hashtable jm_save_2__hUO(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidlet__m_getCurrentStateHashtable_0(this: int64): int64
+	do local jv_t0: int64 = GameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getCurrentStateHashtable") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashtable: int64 = jm_createHashtable_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t4: int64 = GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this) in (jl_t4 ~= NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()) end) then
+		local l_currentHashtable: int64 = jm_getCurrentStateHashtable_0(GameMidlet__uget_allbinaryGameCanvasRunnableInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_enumeration: int64 = jm_keys_0(l_currentHashtable)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_key: int64 = 0
+		while jt(jm_hasMoreElements_1__hO(GameMidlet__uget_enumerationUtil(this), l_enumeration)) do
+			l_key = jm_nextElement_1__hO(GameMidlet__uget_enumerationUtil(this), l_enumeration)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_put_2__hOU(l_hashtable, l_key, jm_get_1__hO(l_currentHashtable, l_key))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_hashtable
+end
+function GameMidlet__m_setLoadGameForm_1__pO(this: int64, p_loadGameForm: int64): int64
+	local l_loadGameForm: int64 = p_loadGameForm
+	GameMidlet__uset_loadGameForm(this, l_loadGameForm)
+	return 0
+end
+function GameMidlet__m_getLoadGameForm_0(this: int64): int64
+	return GameMidlet__uget_loadGameForm(this)
+end
+function GameMidlet__m_setResized_1__pZ(this: int64, p_resized: int64): int64
+	local l_resized: int64 = p_resized
+	GameMidlet__uset_resized(this, l_resized)
+	return 0
+end
+function GameMidlet__m_isResized_0(this: int64): int64
+	return GameMidlet__uget_resized(this)
+end
+function GameMidlet__m_isDemoLoading_0(this: int64): int64
+	if jt(GameMidlet__uget_startedBefore(this)) then
+		return 0
+	end
+	local l_displayable: int64 = jm_getCurrent_0(jm_getDisplay_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jv_t0: int64 = jclass(l_displayable) local jv_t1: int64 = jcid_DemoCanvas in jisa(jv_t0, jv_t1) end) then
+		local l_demoCanvas: int64 = l_displayable
+		if jt(jm_isDemoLoading_0(l_demoCanvas)) then
+			return 1
+		end
+	end
+	return 0
+end
+

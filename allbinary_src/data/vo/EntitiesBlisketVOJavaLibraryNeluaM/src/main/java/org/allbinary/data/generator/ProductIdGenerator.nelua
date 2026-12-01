@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.data.generator
+-- jclass ProductIdGenerator extends UniqueIdGenerator
+-- jfield ProductIdGenerator IDFILE
+global ProductIdGenerator__sinit: int64 = 0
+function ProductIdGenerator__clinit(): int64
+	if (ProductIdGenerator__sinit ~= 0) then
+		return 0
+	end
+	ProductIdGenerator__sinit = 1
+	UniqueIdGenerator__clinit()
+	return 0
+end
+function ProductIdGenerator__initFields(this: int64): int64
+	ProductIdGenerator__uset_IDFILE(this, jr_str("productId"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ProductIdGenerator__init_0(this: int64): int64
+	UniqueIdGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ProductIdGenerator__initFields(this)
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, ProductIdGenerator__uget_IDFILE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, UniqueIdGenerator__sget_EXT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = this local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = ProductIdGenerator__uget_IDFILE(this) UniqueIdGenerator__m_setFile_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ProductIdGenerator__new_0(): int64
+	ProductIdGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ProductIdGenerator local jv_t1: int64 = jsize_ProductIdGenerator in jnew(jv_t0, jv_t1) end)
+	ProductIdGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

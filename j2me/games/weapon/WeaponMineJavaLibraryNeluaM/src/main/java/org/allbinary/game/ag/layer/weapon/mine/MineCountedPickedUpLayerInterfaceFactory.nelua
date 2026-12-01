@@ -1,0 +1,87 @@
+-- jpackage org.allbinary.game.ag.layer.weapon.mine
+-- jclass MineCountedPickedUpLayerInterfaceFactory extends CountedPickedUpLayerInterfaceFactory
+-- jfield MineCountedPickedUpLayerInterfaceFactory weaponLayerCircularStaticPool weaponProperties smallIntegerSingletonFactory
+global MineCountedPickedUpLayerInterfaceFactory__sinit: int64 = 0
+global MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface: int64 = 0
+function MineCountedPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface(): int64
+	MineCountedPickedUpLayerInterfaceFactory__clinit()
+	return MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface
+end
+function MineCountedPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(v: int64): int64
+	MineCountedPickedUpLayerInterfaceFactory__clinit()
+	MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = v
+	return v
+end
+function MineCountedPickedUpLayerInterfaceFactory__clinit(): int64
+	if (MineCountedPickedUpLayerInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	MineCountedPickedUpLayerInterfaceFactory__sinit = 1
+	CountedPickedUpLayerInterfaceFactory__clinit()
+	MineCountedPickedUpLayerInterfaceFactory__sv_pickedUpLayerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY()
+	return 0
+end
+function MineCountedPickedUpLayerInterfaceFactory__initFields(this: int64): int64
+	MineCountedPickedUpLayerInterfaceFactory__uset_weaponLayerCircularStaticPool(this, MineLayerCircularStaticPool__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineCountedPickedUpLayerInterfaceFactory__uset_weaponProperties(this, WeaponProperties__new_5((-1), (-1), 0, 8000, jr_i16(10)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineCountedPickedUpLayerInterfaceFactory__uset_smallIntegerSingletonFactory(this, SmallIntegerSingletonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineCountedPickedUpLayerInterfaceFactory__s_init_0(): int64
+	MineCountedPickedUpLayerInterfaceFactory__clinit()
+	MineCountedPickedUpLayerInterfaceFactory__sset_pickedUpLayerInterfaceFactoryInterface(MineCountedPickedUpLayerInterfaceFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineCountedPickedUpLayerInterfaceFactory__init_0(this: int64): int64
+	do local jv_t4: int64 = this local jv_t5: int64 = jgetf_MINE(PickedUpLayerTypeFactory__s_getInstance_0()) local jv_t6: int64 = IconLayerFactory__s_getInstance_3__hUII(jm_getInstance_1__hI((do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_DROP_ICON_RESOURCE(MineWeaponResources__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end), 0), 10, 10) local jv_t7: int64 = jm_getInstance_1__hI((do local jv_t2: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t3: int64 = jgetf_DROP_RESOURCE(MineWeaponResources__s_getInstance_0()) in jm_get_1__hS(jv_t2, jv_t3) end), 0) CountedPickedUpLayerInterfaceFactory__init_3(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	MineCountedPickedUpLayerInterfaceFactory__initFields(this)
+	return 0
+end
+function MineCountedPickedUpLayerInterfaceFactory__new_0(): int64
+	MineCountedPickedUpLayerInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MineCountedPickedUpLayerInterfaceFactory local jv_t1: int64 = jsize_MineCountedPickedUpLayerInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	MineCountedPickedUpLayerInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MineCountedPickedUpLayerInterfaceFactory__s_getInstance_0(): int64
+	MineCountedPickedUpLayerInterfaceFactory__clinit()
+	return MineCountedPickedUpLayerInterfaceFactory__sget_pickedUpLayerInterfaceFactoryInterface()
+end
+function MineCountedPickedUpLayerInterfaceFactory__m_getTotal_0(this: int64): int64
+	return 3
+end
+function MineCountedPickedUpLayerInterfaceFactory__m_getNextInstance_4__pOIII(this: int64, p_hashtable: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	local l_sourceLayerInterface: int64 = jm_get_1__hO(l_hashtable, jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory(this), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_angle: int64 = jm_get_1__hO(l_hashtable, jm_getAt_1__hI(MineCountedPickedUpLayerInterfaceFactory__uget_smallIntegerSingletonFactory(this), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_scoreableInterface: int64 = l_sourceLayerInterface
+	return (do local jv_t0: int64 = MineCountedPickedUpLayerInterfaceFactory__uget_weaponLayerCircularStaticPool(this) local jv_t1: int64 = l_sourceLayerInterface local jv_t2: int64 = l_x local jv_t3: int64 = l_y local jv_t4: int64 = l_z local jv_t5: int64 = jm_intValue_0(l_angle) local jv_t6: int64 = MineCountedPickedUpLayerInterfaceFactory__uget_weaponProperties(this) local jv_t7: int64 = l_scoreableInterface in jm_getInstanceWeaponLayer_8__hOIIIIIOO(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, 0, jv_t6, jv_t7) end)
+end
+

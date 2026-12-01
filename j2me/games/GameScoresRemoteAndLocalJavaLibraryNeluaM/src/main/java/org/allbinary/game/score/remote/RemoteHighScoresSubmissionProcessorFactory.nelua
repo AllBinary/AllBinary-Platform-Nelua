@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.game.score.remote
+-- jclass RemoteHighScoresSubmissionProcessorFactory extends Object
+global RemoteHighScoresSubmissionProcessorFactory__sinit: int64 = 0
+global RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON: int64 = 0
+function RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON(): int64
+	RemoteHighScoresSubmissionProcessorFactory__clinit()
+	return RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON
+end
+function RemoteHighScoresSubmissionProcessorFactory__sset_SINGLETON(v: int64): int64
+	RemoteHighScoresSubmissionProcessorFactory__clinit()
+	RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = v
+	return v
+end
+function RemoteHighScoresSubmissionProcessorFactory__clinit(): int64
+	if (RemoteHighScoresSubmissionProcessorFactory__sinit ~= 0) then
+		return 0
+	end
+	RemoteHighScoresSubmissionProcessorFactory__sinit = 1
+	Object__clinit()
+	RemoteHighScoresSubmissionProcessorFactory__sv_SINGLETON = RemoteHighScoresSubmissionProcessor__new_0()
+	return 0
+end
+function RemoteHighScoresSubmissionProcessorFactory__initFields(this: int64): int64
+	return 0
+end
+function RemoteHighScoresSubmissionProcessorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RemoteHighScoresSubmissionProcessorFactory__initFields(this)
+end
+function RemoteHighScoresSubmissionProcessorFactory__new_0(): int64
+	RemoteHighScoresSubmissionProcessorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RemoteHighScoresSubmissionProcessorFactory local jv_t1: int64 = jsize_RemoteHighScoresSubmissionProcessorFactory in jnew(jv_t0, jv_t1) end)
+	RemoteHighScoresSubmissionProcessorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0(): int64
+	RemoteHighScoresSubmissionProcessorFactory__clinit()
+	return RemoteHighScoresSubmissionProcessorFactory__sget_SINGLETON()
+end
+

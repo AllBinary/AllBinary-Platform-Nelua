@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.canvas
+-- jclass GameGlobalsFactory extends Object
+-- jfield GameGlobalsFactory newCanvas newDisplaybleTime point
+global GameGlobalsFactory__sinit: int64 = 0
+global GameGlobalsFactory__sv_instance: int64 = 0
+function GameGlobalsFactory__sget_instance(): int64
+	GameGlobalsFactory__clinit()
+	return GameGlobalsFactory__sv_instance
+end
+function GameGlobalsFactory__sset_instance(v: int64): int64
+	GameGlobalsFactory__clinit()
+	GameGlobalsFactory__sv_instance = v
+	return v
+end
+function GameGlobalsFactory__clinit(): int64
+	if (GameGlobalsFactory__sinit ~= 0) then
+		return 0
+	end
+	GameGlobalsFactory__sinit = 1
+	Object__clinit()
+	GameGlobalsFactory__sv_instance = GameGlobalsFactory__new_0()
+	return 0
+end
+function GameGlobalsFactory__initFields(this: int64): int64
+	GameGlobalsFactory__uset_newCanvas(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameGlobalsFactory__uset_newDisplaybleTime(this, Integer__sget_MIN_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameGlobalsFactory__uset_point(this, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameGlobalsFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameGlobalsFactory__initFields(this)
+end
+function GameGlobalsFactory__new_0(): int64
+	GameGlobalsFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameGlobalsFactory local jv_t1: int64 = jsize_GameGlobalsFactory in jnew(jv_t0, jv_t1) end)
+	GameGlobalsFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameGlobalsFactory__s_getInstance_0(): int64
+	GameGlobalsFactory__clinit()
+	return GameGlobalsFactory__sget_instance()
+end
+

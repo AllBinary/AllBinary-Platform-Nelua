@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.game.layer
+-- jclass SWTUtil extends Object
+global SWTUtil__sinit: int64 = 0
+global SWTUtil__sv_isSWT: int64 = 0
+function SWTUtil__sget_isSWT(): int64
+	SWTUtil__clinit()
+	return SWTUtil__sv_isSWT
+end
+function SWTUtil__sset_isSWT(v: int64): int64
+	SWTUtil__clinit()
+	SWTUtil__sv_isSWT = v
+	return v
+end
+global SWTUtil__sv_SWT: int64 = 0
+function SWTUtil__sget_SWT(): int64
+	SWTUtil__clinit()
+	return SWTUtil__sv_SWT
+end
+function SWTUtil__sset_SWT(v: int64): int64
+	SWTUtil__clinit()
+	SWTUtil__sv_SWT = v
+	return v
+end
+function SWTUtil__clinit(): int64
+	if (SWTUtil__sinit ~= 0) then
+		return 0
+	end
+	SWTUtil__sinit = 1
+	Object__clinit()
+	SWTUtil__sv_isSWT = 1
+	SWTUtil__sv_SWT = jr_str("SWT")
+	return 0
+end
+function SWTUtil__initFields(this: int64): int64
+	return 0
+end
+function SWTUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SWTUtil__initFields(this)
+end
+function SWTUtil__new_0(): int64
+	SWTUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SWTUtil local jv_t1: int64 = jsize_SWTUtil in jnew(jv_t0, jv_t1) end)
+	SWTUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

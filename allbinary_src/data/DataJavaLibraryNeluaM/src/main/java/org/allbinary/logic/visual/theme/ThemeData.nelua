@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.logic.visual.theme
+-- jclass ThemeData extends Object
+-- jfield ThemeData NAME PATH PREVIEW_IMAGE_NAME PREVIEW_IMAGE_PATH
+global ThemeData__sinit: int64 = 0
+global ThemeData__sv_instance: int64 = 0
+function ThemeData__sget_instance(): int64
+	ThemeData__clinit()
+	return ThemeData__sv_instance
+end
+function ThemeData__sset_instance(v: int64): int64
+	ThemeData__clinit()
+	ThemeData__sv_instance = v
+	return v
+end
+function ThemeData__clinit(): int64
+	if (ThemeData__sinit ~= 0) then
+		return 0
+	end
+	ThemeData__sinit = 1
+	Object__clinit()
+	ThemeData__sv_instance = ThemeData__new_0()
+	return 0
+end
+function ThemeData__initFields(this: int64): int64
+	ThemeData__uset_NAME(this, jr_str("THEME_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThemeData__uset_PATH(this, jr_str("THEME_PATH"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThemeData__uset_PREVIEW_IMAGE_NAME(this, jr_str("THEME_PREVIEW_IMAGE_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThemeData__uset_PREVIEW_IMAGE_PATH(this, jr_str("THEME_PREVIEW_IMAGE_PATH"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ThemeData__s_getInstance_0(): int64
+	ThemeData__clinit()
+	return ThemeData__sget_instance()
+end
+function ThemeData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThemeData__initFields(this)
+	return 0
+end
+function ThemeData__new_0(): int64
+	ThemeData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ThemeData local jv_t1: int64 = jsize_ThemeData in jnew(jv_t0, jv_t1) end)
+	ThemeData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,98 @@
+-- jpackage org.allbinary.logic.java.anyType
+-- jclass MethodUtil extends Object
+global MethodUtil__sinit: int64 = 0
+function MethodUtil__clinit(): int64
+	if (MethodUtil__sinit ~= 0) then
+		return 0
+	end
+	MethodUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MethodUtil__initFields(this: int64): int64
+	return 0
+end
+function MethodUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MethodUtil__initFields(this)
+	return 0
+end
+function MethodUtil__new_0(): int64
+	MethodUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MethodUtil local jv_t1: int64 = jsize_MethodUtil in jnew(jv_t0, jv_t1) end)
+	MethodUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MethodUtil__s_viewAll_2__pOS(p_myClass: int64, p_lineBreak: int64): int64
+	MethodUtil__clinit()
+	local l_myClass: int64 = p_myClass
+	local l_lineBreak: int64 = p_lineBreak
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_method: int64 = jm_getMethods_0(l_myClass)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("Methods: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_lineBreak)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N67152: boolean = true
+		while true do
+			if (not jfirst_N67152) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67152 = false
+			if (not (l_index < jr_alen(l_method))) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getReturnType_0(jr_aget(l_method, l_index))))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getName_0(jr_aget(l_method, l_index)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("("))
+			if (jexc ~= 0) then
+				break
+			end
+			ParamsUtil__s_viewParams_1__hU(jm_getParameterTypes_0(jr_aget(l_method, l_index)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(")"))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_lineBreak)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

@@ -1,0 +1,113 @@
+-- jpackage org.allbinary.logic.communication.log
+-- jclass XmlRpcRemoteLogClient extends XmlRpcAbeClient
+-- jfield XmlRpcRemoteLogClient noCrypt
+global XmlRpcRemoteLogClient__sinit: int64 = 0
+function XmlRpcRemoteLogClient__clinit(): int64
+	if (XmlRpcRemoteLogClient__sinit ~= 0) then
+		return 0
+	end
+	XmlRpcRemoteLogClient__sinit = 1
+	XmlRpcAbeClient__clinit()
+	return 0
+end
+function XmlRpcRemoteLogClient__initFields(this: int64): int64
+	XmlRpcRemoteLogClient__uset_noCrypt(this, NoCrypt__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function XmlRpcRemoteLogClient__init_1(this: int64, p_clientInfo: int64): int64
+	local l_clientInfo: int64 = p_clientInfo
+	XmlRpcAbeClient__init_2(this, l_clientInfo, jr_str("SSLLogServ.logUtil"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	XmlRpcRemoteLogClient__initFields(this)
+	return 0
+end
+function XmlRpcRemoteLogClient__new_1(p_clientInfo: int64): int64
+	XmlRpcRemoteLogClient__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_XmlRpcRemoteLogClient local jv_t1: int64 = jsize_XmlRpcRemoteLogClient in jnew(jv_t0, jv_t1) end)
+	XmlRpcRemoteLogClient__init_1(this, p_clientInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function XmlRpcRemoteLogClient__m_get_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	while true do
+		local l_param: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_serverUrl: int64 = (do local jv_t0: int64 = XmlRpcRemoteLogClient__u_getClientInfo_0(this) local jv_t1: int64 = jm_getServer_0(this) in jm_getLicenseServer_1__hI(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_index: int64 = jm_lastIndexOf_1__hS(l_serverUrl, jr_str("/"))
+		if (jexc ~= 0) then
+			break
+		end
+		l_serverUrl = jr_concat(jm_substring_2__hII(l_serverUrl, 0, ji((l_index + 1))), jr_str("logservssl.php"))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_xmlRpcClient: int64 = XmlRpcClient__new_1(l_serverUrl)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setClient_1__hO(this, l_xmlRpcClient)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = l_xmlRpcClient local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_setBasicAuthentication_2__hSS(jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_hashtable: int64 = l_anyType
+		jm_add_1__hO(l_param, l_hashtable)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = (do local jv_t5: int64 = l_xmlRpcClient local jv_t6: int64 = jm_getRemoteMethod_0(this) local jv_t7: int64 = l_param local jv_t8: int64 = XmlRpcRemoteLogClient__uget_noCrypt(this) in jm_executeWithCrypt_3__hUOO(jv_t5, jv_t6, jv_t7, jv_t8) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jr_println((do local jv_t11: int64 = (do local jv_t9: int64 = jgetf_RESULT_(CommonLabels__s_getInstance_0()) local jv_t10: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) in jr_concat(jv_t9, jv_t10) end) local jv_t12: int64 = jm_toString_0(l_result) in jr_concat(jv_t11, jv_t12) end))
+		if (jexc ~= 0) then
+			break
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_IOException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jr_println(jr_str("IOException Trying Other Servers"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot((do local jv_t13: int64 = jm_getMessage_0(l_e) local jv_t14: int64 = XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED(this) in jm_startsWith_1__hU(jv_t13, jv_t14) end))) then
+			return jm_tryAnother_1__hO(this, l_anyType)
+		else
+			jthrow(Exception__new_1(XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG(this)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_XmlRpcException))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		return jm_tryAnother_1__hO(this, l_anyType)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d2: int64 = jexc
+		jexc = 0
+		return jm_tryAnother_1__hO(this, l_anyType)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,406 @@
+-- jpackage org.allbinary.game.input
+-- jclass ScrollMapPlayerGameInput extends PlayerGameInput
+-- jfield ScrollMapPlayerGameInput inputProcessorArray border inputList isSingleKeyProcessing geographicMapInterface maxBottom maxRight scrollMapEvent
+global ScrollMapPlayerGameInput__sinit: int64 = 0
+function ScrollMapPlayerGameInput__clinit(): int64
+	if (ScrollMapPlayerGameInput__sinit ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__sinit = 1
+	PlayerGameInput__clinit()
+	return 0
+end
+function ScrollMapPlayerGameInput__initFields(this: int64): int64
+	ScrollMapPlayerGameInput__uset_inputProcessorArray(this, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__uset_border(this, 150)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__uset_isSingleKeyProcessing(this, jb((jt((do local jv_t0: int64 = Features__s_getInstance_0() local jv_t1: int64 = jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_t0, jv_t1) end)) or jt((do local jv_t2: int64 = Features__s_getInstance_0() local jv_t3: int64 = jgetf_SINGLE_KEY_PRESS(InputFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_t2, jv_t3) end)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__uset_scrollMapEvent(this, ScrollMapEvent__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__init_3(this: int64, p_geographicMapInterface: int64, p_list: int64, p_playerInputId: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_list: int64 = p_list
+	local l_playerInputId: int64 = p_playerInputId
+	PlayerGameInput__init_3(this, l_list, BasicArrayListD__new_0(), l_playerInputId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__initFields(this)
+	jm_initInputProcessors_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__uset_geographicMapInterface(this, l_geographicMapInterface)
+	ScrollMapPlayerGameInput__uset_inputList(this, l_list)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__new_3(p_geographicMapInterface: int64, p_list: int64, p_playerInputId: int64): int64
+	ScrollMapPlayerGameInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScrollMapPlayerGameInput local jv_t1: int64 = jsize_ScrollMapPlayerGameInput in jnew(jv_t0, jv_t1) end)
+	ScrollMapPlayerGameInput__init_3(this, p_geographicMapInterface, p_list, p_playerInputId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScrollMapPlayerGameInput__m_move_2__pII(this: int64, p_dx: int64, p_dy: int64): int64
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_terrainTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_moveDXY_2__hII(l_terrainTiledLayer, ji((0 - l_dx)), ji((0 - l_dy)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setDxDy_2__hII(ScrollMapPlayerGameInput__uget_scrollMapEvent(this), ji((0 - l_dx)), ji((0 - l_dy)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ScrollMapEventHandler__s_getInstance_0() local jv_t1: int64 = ScrollMapPlayerGameInput__uget_scrollMapEvent(this) jm_fireEvent_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_init_0(this: int64): int64
+	ScrollMapPlayerGameInput__uset_maxBottom(this, jm_getSpecialHeight_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapPlayerGameInput__uset_maxRight(this, jm_getSpecialWidth_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_scrollMiddleX_0(this: int64): int64
+	local l_terrainTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_move_2__hII(this, ji((0 - jm_getXP_0(l_terrainTiledLayer))), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_getWidth_0(l_terrainTiledLayer) in (jl_t0 < jm_getLastWidth_0(l_displayInfo)) end) then
+		local l_diffX: int64 = (jishr((ji((do local jl_t1: int64 = jm_getLastWidth_0(l_displayInfo) in (jl_t1 - jm_getWidth_0(l_terrainTiledLayer)) end))), 1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_move_2__hII(this, ji((0 - l_diffX)), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_diffX_d1: int64 = (jishr((ji((do local jl_t2: int64 = jm_getWidth_0(l_terrainTiledLayer) in (jl_t2 - jm_getLastWidth_0(l_displayInfo)) end))), 1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_move_2__hII(this, l_diffX_d1, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_scrollY_1__pI(this: int64, p_anchor: int64): int64
+	local l_anchor: int64 = p_anchor
+	local l_terrainTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_anchor == Graphics__sget_TOP()) then
+		jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this), jr_str("Top"), this, jr_str("scrollY"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_anchor == Graphics__sget_BOTTOM()) then
+		jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this), jr_str("Bottom"), this, jr_str("scrollY"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_diffY: int64 = (ji((do local jl_t0: int64 = jm_getHeight_0(l_terrainTiledLayer) in (jl_t0 - jm_getLastHeight_0(l_displayInfo)) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_move_2__hII(this, 0, l_diffY)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_anchor == Graphics__sget_VCENTER()) then
+		jm_putF_3__hSOS(ScrollMapPlayerGameInput__uget_logUtil(this), jr_str("Center"), this, jr_str("scrollY"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_diffY_d1: int64 = jidiv((ji((do local jl_t1: int64 = jm_getHeight_0(l_terrainTiledLayer) in (jl_t1 - jm_getLastHeight_0(l_displayInfo)) end))), 2)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_move_2__hII(this, 0, l_diffY_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("No Such Anchor Supported")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_up_0(this: int64): int64
+	local l_y: int64 = ji((jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))) - 10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_keepOnMapMinY_1__hI(this, l_y)) then
+		jm_move_2__hII(this, 0, (-10))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_down_0(this: int64): int64
+	local l_y: int64 = ji((ji((0 - jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))))) + 10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_keepOnMapMaxY_1__hI(this, l_y)) then
+		jm_move_2__hII(this, 0, 10)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_right_0(this: int64): int64
+	local l_x: int64 = ji((jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))) + 10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_keepOnMapMinX_1__hI(this, l_x)) then
+		jm_move_2__hII(this, 10, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_left_0(this: int64): int64
+	local l_x: int64 = ji((ji((0 - jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))))) - 10))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_keepOnMapMaxX_1__hI(this, l_x)) then
+		jm_move_2__hII(this, (-10), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_initInputProcessors_0(this: int64): int64
+	do local jv_t0: int64 = ScrollMapPlayerGameInput__uget_inputProcessorArray(this) local jv_t1: int64 = Canvas__sget_UP() local jv_t2: int64 = ScrollMapUpGameInputProcessor__new_1(this) jr_aset(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = ScrollMapPlayerGameInput__uget_inputProcessorArray(this) local jv_t4: int64 = Canvas__sget_DOWN() local jv_t5: int64 = ScrollMapDownGameInputProcessor__new_1(this) jr_aset(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = ScrollMapPlayerGameInput__uget_inputProcessorArray(this) local jv_t7: int64 = Canvas__sget_KEY_NUM9() local jv_t8: int64 = ScrollMapRightGameInputProcessor__new_1(this) jr_aset(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = ScrollMapPlayerGameInput__uget_inputProcessorArray(this) local jv_t10: int64 = Canvas__sget_KEY_NUM7() local jv_t11: int64 = ScrollMapLeftGameInputProcessor__new_1(this) jr_aset(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputProcessorUtil__s_init_1__hA(ScrollMapPlayerGameInput__uget_inputProcessorArray(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_processInputKey_1__pI(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	do local jv_t0: int64 = jr_aget(ScrollMapPlayerGameInput__uget_inputProcessorArray(this), l_key) local jv_t1: int64 = AllBinaryGameLayerManager__s_getNullInstance_0() local jv_t2: int64 = GameKeyEvent__sget_NONE() jm_processEvent_2__hUU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_processInput_1__pO(this: int64, p_layerManager: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	while true do
+		local l_size: int64 = jm_size_0(ScrollMapPlayerGameInput__uget_inputList(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_key: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N81940: boolean = true
+			while true do
+				if (not jfirst_N81940) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N81940 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_gameKeyEvent: int64 = jm_get_1__hI(ScrollMapPlayerGameInput__uget_inputList(this), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				l_key = jm_getKey_0(l_gameKeyEvent)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_processInputKey_1__hI(this, l_key)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(ScrollMapPlayerGameInput__uget_isSingleKeyProcessing(this)) then
+			jm_clear_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_update_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = ScrollMapPlayerGameInput__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(ScrollMapPlayerGameInput__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS_INPUT(ScrollMapPlayerGameInput__uget_gameInputStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_getSpecialHeight_0(this: int64): int64
+	local l_terrainTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_getHeight_0(l_terrainTiledLayer) in (jl_t0 > jm_getLastHeight_0(l_displayInfo)) end) then
+		return ji((do local jl_t1: int64 = jm_getHeight_0(l_terrainTiledLayer) in (jl_t1 - jm_getLastHeight_0(l_displayInfo)) end))
+	else
+		return ji((do local jl_t3: int64 = ji((do local jl_t2: int64 = jm_getLastHeight_0(l_displayInfo) in (jl_t2 - jm_getHeight_0(l_terrainTiledLayer)) end)) in (jl_t3 + jm_getCellHeight_0(l_terrainTiledLayer)) end))
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_getSpecialWidth_0(this: int64): int64
+	local l_terrainTiledLayer: int64 = jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_getWidth_0(l_terrainTiledLayer) in (jl_t0 > jm_getLastWidth_0(l_displayInfo)) end) then
+		return ji((do local jl_t1: int64 = jm_getWidth_0(l_terrainTiledLayer) in (jl_t1 - jm_getLastWidth_0(l_displayInfo)) end))
+	else
+		return ji((do local jl_t3: int64 = ji((do local jl_t2: int64 = jm_getLastWidth_0(l_displayInfo) in (jl_t2 - jm_getWidth_0(l_terrainTiledLayer)) end)) in (jl_t3 + jm_getCellWidth_0(l_terrainTiledLayer)) end))
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_keepOnMapMaxY_1__pI(this: int64, p_newY: int64): int64
+	local l_newY: int64 = p_newY
+	local l_y: int64 = jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_y > ji((do local jl_t0: int64 = ScrollMapPlayerGameInput__uget_maxBottom(this) in (jl_t0 + ScrollMapPlayerGameInput__uget_border(this)) end))) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_keepOnMapMinY_1__pI(this: int64, p_newY: int64): int64
+	local l_newY: int64 = p_newY
+	local l_y: int64 = jm_getYP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_y < ji((0 - ScrollMapPlayerGameInput__uget_border(this)))) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_keepOnMapMaxX_1__pI(this: int64, p_newX: int64): int64
+	local l_newX: int64 = p_newX
+	local l_x: int64 = jm_getXP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_x < ji((do local jl_t0: int64 = ji((0 - ScrollMapPlayerGameInput__uget_maxRight(this))) in (jl_t0 - ScrollMapPlayerGameInput__uget_border(this)) end))) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+function ScrollMapPlayerGameInput__m_keepOnMapMinX_1__pI(this: int64, p_newX: int64): int64
+	local l_newX: int64 = p_newX
+	local l_x: int64 = jm_getXP_0(jm_getAllBinaryTiledLayer_0(ScrollMapPlayerGameInput__uget_geographicMapInterface(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_x > ScrollMapPlayerGameInput__uget_border(this)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+

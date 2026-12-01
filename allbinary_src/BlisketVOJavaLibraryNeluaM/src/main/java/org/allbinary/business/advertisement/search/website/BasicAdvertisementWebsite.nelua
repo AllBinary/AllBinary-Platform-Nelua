@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.business.advertisement.search.website
+-- jclass BasicAdvertisementWebsite extends Object implements AdvertisementWebsiteInterface
+-- jfield BasicAdvertisementWebsite websiteId
+global BasicAdvertisementWebsite__sinit: int64 = 0
+function BasicAdvertisementWebsite__clinit(): int64
+	if (BasicAdvertisementWebsite__sinit ~= 0) then
+		return 0
+	end
+	BasicAdvertisementWebsite__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicAdvertisementWebsite__initFields(this: int64): int64
+	return 0
+end
+function BasicAdvertisementWebsite__init_1(this: int64, p_websiteId: int64): int64
+	local l_websiteId: int64 = p_websiteId
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAdvertisementWebsite__initFields(this)
+	BasicAdvertisementWebsite__uset_websiteId(this, l_websiteId)
+	return 0
+end
+function BasicAdvertisementWebsite__new_1(p_websiteId: int64): int64
+	BasicAdvertisementWebsite__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicAdvertisementWebsite local jv_t1: int64 = jsize_BasicAdvertisementWebsite in jnew(jv_t0, jv_t1) end)
+	BasicAdvertisementWebsite__init_1(this, p_websiteId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicAdvertisementWebsite__m_toString_0(this: int64): int64
+	return BasicAdvertisementWebsite__uget_websiteId(this)
+end
+

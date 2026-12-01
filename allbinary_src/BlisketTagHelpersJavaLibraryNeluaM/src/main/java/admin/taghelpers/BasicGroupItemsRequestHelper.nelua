@@ -1,0 +1,333 @@
+-- jpackage admin.taghelpers
+-- jclass BasicGroupItemsRequestHelper extends ModifyTable
+-- jfield BasicGroupItemsRequestHelper logUtil basicItemData request id itemOne itemTwo itemThree itemFour itemFive itemSix itemSeven itemEight itemNine itemTen timeEntered lastModified
+global BasicGroupItemsRequestHelper__sinit: int64 = 0
+function BasicGroupItemsRequestHelper__clinit(): int64
+	if (BasicGroupItemsRequestHelper__sinit ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__sinit = 1
+	ModifyTable__clinit()
+	return 0
+end
+function BasicGroupItemsRequestHelper__initFields(this: int64): int64
+	BasicGroupItemsRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGroupItemsRequestHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	ModifyTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__initFields(this)
+	BasicGroupItemsRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGroupItemsRequestHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	BasicGroupItemsRequestHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicGroupItemsRequestHelper local jv_t1: int64 = jsize_BasicGroupItemsRequestHelper in jnew(jv_t0, jv_t1) end)
+	BasicGroupItemsRequestHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicGroupItemsRequestHelper__m_getFormData_0(this: int64): int64
+	BasicGroupItemsRequestHelper__uset_id(this, (do local jv_t0: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t1: int64 = jgetf_ID(BasicGroupItemsRequestHelper__uget_basicItemData(this)) in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemOne(this, (do local jv_t2: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t3: int64 = BasicGroupItemData__sget_ITEM_ONE() in jm_getParameter_1__hS(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemTwo(this, (do local jv_t4: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t5: int64 = BasicGroupItemData__sget_ITEM_TWO() in jm_getParameter_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemThree(this, (do local jv_t6: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t7: int64 = BasicGroupItemData__sget_ITEM_THREE() in jm_getParameter_1__hS(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemFour(this, (do local jv_t8: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t9: int64 = BasicGroupItemData__sget_ITEM_FOUR() in jm_getParameter_1__hS(jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemFive(this, (do local jv_t10: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t11: int64 = BasicGroupItemData__sget_ITEM_FIVE() in jm_getParameter_1__hS(jv_t10, jv_t11) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemSix(this, (do local jv_t12: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t13: int64 = BasicGroupItemData__sget_ITEM_SIX() in jm_getParameter_1__hS(jv_t12, jv_t13) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemSeven(this, (do local jv_t14: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t15: int64 = BasicGroupItemData__sget_ITEM_SEVEN() in jm_getParameter_1__hS(jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemEight(this, (do local jv_t16: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t17: int64 = BasicGroupItemData__sget_ITEM_EIGHT() in jm_getParameter_1__hS(jv_t16, jv_t17) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemNine(this, (do local jv_t18: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t19: int64 = BasicGroupItemData__sget_ITEM_NINE() in jm_getParameter_1__hS(jv_t18, jv_t19) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_itemTen(this, (do local jv_t20: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t21: int64 = BasicGroupItemData__sget_ITEM_TEN() in jm_getParameter_1__hS(jv_t20, jv_t21) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_timeEntered(this, (do local jv_t22: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t23: int64 = jgetf_TIMECREATED(EntryData__s_getInstance_0()) in jm_getParameter_1__hS(jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicGroupItemsRequestHelper__uset_lastModified(this, (do local jv_t24: int64 = BasicGroupItemsRequestHelper__uget_request(this) local jv_t25: int64 = jgetf_LASTMODIFIED(EntryData__s_getInstance_0()) in jm_getParameter_1__hS(jv_t24, jv_t25) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGroupItemsRequestHelper__m_getHashMap_0(this: int64): int64
+	local l_values: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_values local jv_t1: int64 = jgetf_ID(BasicGroupItemsRequestHelper__uget_basicItemData(this)) local jv_t2: int64 = BasicGroupItemsRequestHelper__uget_id(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_values local jv_t4: int64 = BasicGroupItemData__sget_ITEM_ONE() local jv_t5: int64 = BasicGroupItemsRequestHelper__uget_itemOne(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_values local jv_t7: int64 = BasicGroupItemData__sget_ITEM_TWO() local jv_t8: int64 = BasicGroupItemsRequestHelper__uget_itemTwo(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_values local jv_t10: int64 = BasicGroupItemData__sget_ITEM_THREE() local jv_t11: int64 = BasicGroupItemsRequestHelper__uget_itemThree(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_values local jv_t13: int64 = BasicGroupItemData__sget_ITEM_FOUR() local jv_t14: int64 = BasicGroupItemsRequestHelper__uget_itemFour(this) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_values local jv_t16: int64 = BasicGroupItemData__sget_ITEM_FIVE() local jv_t17: int64 = BasicGroupItemsRequestHelper__uget_itemFive(this) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_values local jv_t19: int64 = BasicGroupItemData__sget_ITEM_SIX() local jv_t20: int64 = BasicGroupItemsRequestHelper__uget_itemSix(this) jm_put_2__hSS(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_values local jv_t22: int64 = BasicGroupItemData__sget_ITEM_SEVEN() local jv_t23: int64 = BasicGroupItemsRequestHelper__uget_itemSeven(this) jm_put_2__hSS(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_values local jv_t25: int64 = BasicGroupItemData__sget_ITEM_EIGHT() local jv_t26: int64 = BasicGroupItemsRequestHelper__uget_itemEight(this) jm_put_2__hSS(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t27: int64 = l_values local jv_t28: int64 = BasicGroupItemData__sget_ITEM_NINE() local jv_t29: int64 = BasicGroupItemsRequestHelper__uget_itemNine(this) jm_put_2__hSS(jv_t27, jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = l_values local jv_t31: int64 = BasicGroupItemData__sget_ITEM_TEN() local jv_t32: int64 = BasicGroupItemsRequestHelper__uget_itemTen(this) jm_put_2__hSS(jv_t30, jv_t31, jv_t32) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_values
+end
+function BasicGroupItemsRequestHelper__m_insert_0(this: int64): int64
+	while true do
+		local l_calendar: int64 = Calendar__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_values: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_id(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemOne(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemTwo(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemThree(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemFour(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemFive(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemSix(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemSeven(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemEight(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemNine(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicGroupItemsRequestHelper__uget_itemTen(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_time)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_time)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_insert_1__hO(jm_getBasicGroupItemsEntityInstance_0(BasicGroupItemsEntityFactory__s_getInstance_0()), l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_concat(jr_concat(jr_str("Successfully inserted "), BasicGroupItemsRequestHelper__uget_id(this)), jr_str(" into items table"))
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_concat(jr_concat(jr_str("Failed to insert "), BasicGroupItemsRequestHelper__uget_id(this)), jr_str(" into items table"))
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = BasicGroupItemsRequestHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("inserts()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGroupItemsRequestHelper__m_delete_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = jm_getBasicGroupItemsEntityInstance_0(BasicGroupItemsEntityFactory__s_getInstance_0()) local jv_t1: int64 = BasicGroupItemsRequestHelper__uget_id(this) jm_delete_1__hS(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_str("Successfully deleted")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(BasicGroupItemsRequestHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to delete")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = BasicGroupItemsRequestHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("delete()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicGroupItemsRequestHelper__m_update_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Update Pricing Successful")
+		local l_values: int64 = jm_getHashMap_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_update_1__hO(jm_getBasicGroupItemsEntityInstance_0(BasicGroupItemsEntityFactory__s_getInstance_0()), l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t6: int64 = BasicGroupItemsRequestHelper__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(jm_append_1__hS((do local jv_t4: int64 = (do local jv_t2: int64 = StringMaker__new_0() local jv_t3: int64 = BasicGroupItemsRequestHelper__uget_id(this) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t4, jv_t5) end), l_success)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("update()") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_concat(jr_str("Failed to update: "), BasicGroupItemsRequestHelper__uget_id(this))
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			do local jv_t12: int64 = BasicGroupItemsRequestHelper__uget_logUtil(this) local jv_t13: int64 = jgetf_EXCEPTION(BasicGroupItemsRequestHelper__uget_commonStrings(this)) local jv_t14: int64 = this local jv_t15: int64 = jr_str("update()") local jv_t16: int64 = l_e jm_put_4__hSOSU(jv_t12, jv_t13, jv_t14, jv_t15, jv_t16) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

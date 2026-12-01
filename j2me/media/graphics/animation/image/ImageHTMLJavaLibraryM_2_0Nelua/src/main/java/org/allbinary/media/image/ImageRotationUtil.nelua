@@ -1,0 +1,179 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageRotationUtil extends Object
+-- jfield ImageRotationUtil playnUtil
+global ImageRotationUtil__sinit: int64 = 0
+global ImageRotationUtil__sv_instance: int64 = 0
+function ImageRotationUtil__sget_instance(): int64
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sv_instance
+end
+function ImageRotationUtil__sset_instance(v: int64): int64
+	ImageRotationUtil__clinit()
+	ImageRotationUtil__sv_instance = v
+	return v
+end
+function ImageRotationUtil__clinit(): int64
+	if (ImageRotationUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageRotationUtil__sinit = 1
+	Object__clinit()
+	ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+	return 0
+end
+function ImageRotationUtil__initFields(this: int64): int64
+	ImageRotationUtil__uset_playnUtil(this, HTMLPlaynUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__s_getInstance_0(): int64
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sget_instance()
+end
+function ImageRotationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageRotationUtil__initFields(this)
+	return 0
+end
+function ImageRotationUtil__new_0(): int64
+	ImageRotationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageRotationUtil local jv_t1: int64 = jsize_ImageRotationUtil in jnew(jv_t0, jv_t1) end)
+	ImageRotationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageRotationUtil__m_rotateImage_3__pOOI(this: int64, p_originalImage: int64, p_image: int64, p_totalAngle: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_image: int64 = p_image
+	local l_totalAngle: int64 = p_totalAngle
+	if jt(jm_isMutable_0(l_image)) then
+		local l_htmlImage: int64 = l_image
+		local l_canvasImage: int64 = jm_getImage_0(l_htmlImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_canvas: int64 = jm_getCanvas_1__hO(ImageRotationUtil__uget_playnUtil(this), l_canvasImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_save_0(l_canvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_clear_0(l_canvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = l_canvas local jv_t1: int64 = jidiv(jm_getWidth_0(l_originalImage), 2) local jv_t2: int64 = jidiv(jm_getHeight_0(l_originalImage), 2) jm_translate_2__hII(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_image2: int64 = jm_rotateImageCanvasSurface_4__hOOOI(this, l_originalImage, l_image, l_canvas, l_totalAngle)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_drawImage_3__hOOO(this, l_originalImage, l_image, l_canvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_restore_0(l_canvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image2
+	else
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__m_rotateImageCanvasSurfaceClear_4__pOOOI(this: int64, p_originalImage: int64, p_image: int64, p_canvasSurface: int64, p_totalAngle: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_image: int64 = p_image
+	local l_canvasSurface: int64 = p_canvasSurface
+	local l_totalAngle: int64 = p_totalAngle
+	if jt(jm_isMutable_0(l_image)) then
+		do local jv_t0: int64 = l_canvasSurface local jv_t1: int64 = jidiv(ji((0 - jm_getWidth_0(l_originalImage))), 2) local jv_t2: int64 = jidiv(ji((0 - jm_getHeight_0(l_originalImage))), 2) jm_translate_2__hII(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_clear_0(l_canvasSurface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = l_canvasSurface local jv_t4: int64 = jidiv(jm_getWidth_0(l_originalImage), 2) local jv_t5: int64 = jidiv(jm_getHeight_0(l_originalImage), 2) jm_translate_2__hII(jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_rotateImageCanvasSurface_4__hOOOI(this, l_originalImage, l_image, l_canvasSurface, l_totalAngle)
+	else
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__m_rotateImageCanvasSurface_4__pOOOI(this: int64, p_originalImage: int64, p_image: int64, p_canvasSurface: int64, p_totalAngle: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_image: int64 = p_image
+	local l_canvasSurface: int64 = p_canvasSurface
+	local l_totalAngle: int64 = p_totalAngle
+	if jt(jm_isMutable_0(l_image)) then
+		jm_rotate_1__hD(l_canvasSurface, jd2f(Math__s_toRadians_1(jl2d(l_totalAngle))))
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image
+	else
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__m_drawImage_3__pOOO(this: int64, p_originalImage: int64, p_image: int64, p_canvasSurface: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_image: int64 = p_image
+	local l_canvasSurface: int64 = p_canvasSurface
+	local l_originalPlayNImage: int64 = 0
+	if jt(jm_isMutable_0(l_originalImage)) then
+		local l_originalHTMLImage: int64 = l_originalImage
+		l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_originalHTMLImage_d1: int64 = l_originalImage
+		l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t0: int64 = l_canvasSurface local jv_t1: int64 = l_originalPlayNImage local jv_t2: int64 = jidiv(ji((0 - jm_getWidth_0(l_originalImage))), 2) local jv_t3: int64 = jidiv(ji((0 - jm_getHeight_0(l_originalImage))), 2) jm_draw_3__hOII(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__m_createRotatedImage_2__pOI(this: int64, p_originalImage: int64, p_rotationInDegrees: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_rotationInDegrees: int64 = p_rotationInDegrees
+	local l_image: int64 = (do local jv_t0: int64 = ImageCreationUtil__s_getInstance_0() local jv_t1: int64 = jm_getWidth_0(l_originalImage) local jv_t2: int64 = jm_getHeight_0(l_originalImage) in jm_createImageWH_2__hII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rotatedImage: int64 = jm_rotateImage_3__hOOI(this, l_originalImage, l_image, l_rotationInDegrees)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_rotatedImage == 0) then
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_rotatedImage
+end
+

@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.business.category.store.theme
+-- jclass StoreThemeCategoryValidationView extends StoreThemeCategoryView implements ValidationInterface
+global StoreThemeCategoryValidationView__sinit: int64 = 0
+function StoreThemeCategoryValidationView__clinit(): int64
+	if (StoreThemeCategoryValidationView__sinit ~= 0) then
+		return 0
+	end
+	StoreThemeCategoryValidationView__sinit = 1
+	StoreThemeCategoryView__clinit()
+	return 0
+end
+function StoreThemeCategoryValidationView__initFields(this: int64): int64
+	return 0
+end
+function StoreThemeCategoryValidationView__init_1(this: int64, p_categoryInterface: int64): int64
+	local l_categoryInterface: int64 = p_categoryInterface
+	StoreThemeCategoryView__init_1(this, l_categoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreThemeCategoryValidationView__initFields(this)
+	return 0
+end
+function StoreThemeCategoryValidationView__new_1(p_categoryInterface: int64): int64
+	StoreThemeCategoryValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreThemeCategoryValidationView local jv_t1: int64 = jsize_StoreThemeCategoryValidationView in jnew(jv_t0, jv_t1) end)
+	StoreThemeCategoryValidationView__init_1(this, p_categoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreThemeCategoryValidationView__m_isValid_0(this: int64): int64
+	return 1
+end
+function StoreThemeCategoryValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function StoreThemeCategoryValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function StoreThemeCategoryValidationView__m_validationInfo_0(this: int64): int64
+	return jr_str("Error")
+end
+

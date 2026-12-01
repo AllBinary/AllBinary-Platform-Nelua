@@ -1,0 +1,279 @@
+-- jpackage org.allbinary.business.init
+-- jclass InstallerInfo extends Object
+-- jfield InstallerInfo logUtil
+global InstallerInfo__sinit: int64 = 0
+global InstallerInfo__sv_instance: int64 = 0
+function InstallerInfo__sget_instance(): int64
+	InstallerInfo__clinit()
+	return InstallerInfo__sv_instance
+end
+function InstallerInfo__sset_instance(v: int64): int64
+	InstallerInfo__clinit()
+	InstallerInfo__sv_instance = v
+	return v
+end
+global InstallerInfo__sv_INITFILENAME: int64 = 0
+function InstallerInfo__sget_INITFILENAME(): int64
+	InstallerInfo__clinit()
+	return InstallerInfo__sv_INITFILENAME
+end
+function InstallerInfo__sset_INITFILENAME(v: int64): int64
+	InstallerInfo__clinit()
+	InstallerInfo__sv_INITFILENAME = v
+	return v
+end
+global InstallerInfo__sv_PACKAGE: int64 = 0
+function InstallerInfo__sget_PACKAGE(): int64
+	InstallerInfo__clinit()
+	return InstallerInfo__sv_PACKAGE
+end
+function InstallerInfo__sset_PACKAGE(v: int64): int64
+	InstallerInfo__clinit()
+	InstallerInfo__sv_PACKAGE = v
+	return v
+end
+global InstallerInfo__sv_userName: int64 = 0
+function InstallerInfo__sget_userName(): int64
+	InstallerInfo__clinit()
+	return InstallerInfo__sv_userName
+end
+function InstallerInfo__sset_userName(v: int64): int64
+	InstallerInfo__clinit()
+	InstallerInfo__sv_userName = v
+	return v
+end
+global InstallerInfo__sv_password: int64 = 0
+function InstallerInfo__sget_password(): int64
+	InstallerInfo__clinit()
+	return InstallerInfo__sv_password
+end
+function InstallerInfo__sset_password(v: int64): int64
+	InstallerInfo__clinit()
+	InstallerInfo__sv_password = v
+	return v
+end
+global InstallerInfo__sv_hasRead: int64 = 0
+function InstallerInfo__sget_hasRead(): int64
+	InstallerInfo__clinit()
+	return InstallerInfo__sv_hasRead
+end
+function InstallerInfo__sset_hasRead(v: int64): int64
+	InstallerInfo__clinit()
+	InstallerInfo__sv_hasRead = v
+	return v
+end
+function InstallerInfo__clinit(): int64
+	if (InstallerInfo__sinit ~= 0) then
+		return 0
+	end
+	InstallerInfo__sinit = 1
+	Object__clinit()
+	InstallerInfo__sv_instance = InstallerInfo__new_0()
+	InstallerInfo__sv_INITFILENAME = jr_str("installerdata.dat")
+	InstallerInfo__sv_PACKAGE = jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0())
+	InstallerInfo__sv_userName = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	InstallerInfo__sv_password = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	InstallerInfo__sv_hasRead = 0
+	return 0
+end
+function InstallerInfo__initFields(this: int64): int64
+	InstallerInfo__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InstallerInfo__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InstallerInfo__initFields(this)
+	return 0
+end
+function InstallerInfo__new_0(): int64
+	InstallerInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InstallerInfo local jv_t1: int64 = jsize_InstallerInfo in jnew(jv_t0, jv_t1) end)
+	InstallerInfo__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InstallerInfo__m_write_0(this: int64): int64
+	local l_FILEABPATH: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = URLGLOBALS__s_getMainPath_0() local jv_t1: int64 = InstallerInfo__sget_PACKAGE() in jr_concat(jv_t0, jv_t1) end) local jv_t3: int64 = InstallerInfo__sget_INITFILENAME() in AbPath__new_2(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_newFile: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_createNewFile_0(l_newFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_dataOutputStream: int64 = jm_getInstanceForAbFile_1__hO(DataOutputStreamFactory__s_getInstance_0(), l_newFile)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_cryptedUserName: int64 = jm_getBytes_0((do local jv_t4: int64 = WeakCrypt__new_1(1) local jv_t5: int64 = jm_getUserName_0(this) in jm_encrypt_1__hO(jv_t4, jv_t5) end))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_cryptedPassword: int64 = jm_getBytes_0((do local jv_t6: int64 = WeakCrypt__new_1(2) local jv_t7: int64 = jm_getPassword_0(this) in jm_encrypt_1__hO(jv_t6, jv_t7) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedUserName))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeUTF_1__hS(l_dataOutputStream, DatabaseEncoder__s_encode_1__hA(l_cryptedPassword))
+		if (jexc ~= 0) then
+			break
+		end
+		InstallerInfo__sset_hasRead(0)
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_str("Failed"), this, jr_str("write"))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InstallerInfo__m_read_0(this: int64): int64
+	local l_FILEABPATH: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = URLGLOBALS__s_getMainPath_0() local jv_t1: int64 = InstallerInfo__sget_PACKAGE() in jr_concat(jv_t0, jv_t1) end) local jv_t3: int64 = InstallerInfo__sget_INITFILENAME() in AbPath__new_2(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_file: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_FILEABPATH)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isFile_0(l_file)) then
+			local l_iFile: int64 = AbFileLocalInputStream__new_1(l_file)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_iData: int64 = AbDataInputStream__new_1(l_iFile)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_decryptedUserName: int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_decryptedPassword: int64 = jr_newString1(DatabaseEncoder__s_decode_1__hS(jm_readUTF_0(l_iData)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setUserName_1__hU(this, jm_decrypt_1__hS(WeakCrypt__new_1(1), l_decryptedUserName))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_setPassword_1__hU(this, jm_decrypt_1__hS(WeakCrypt__new_1(2), l_decryptedPassword))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+				do local jv_t6: int64 = InstallerInfo__uget_logUtil(this) local jv_t7: int64 = jr_concat(jr_str("Not a File - Failed Loading: "), jm_toString_0(l_FILEABPATH)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("read") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_str("Failed"), this, jr_str("read"))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InstallerInfo__s_setHasRead_1__pZ(p_value: int64): int64
+	InstallerInfo__clinit()
+	local l_value: int64 = p_value
+	InstallerInfo__sset_hasRead(l_value)
+	return 0
+end
+function InstallerInfo__m_setUserName_1__pS(this: int64, p_userName: int64): int64
+	local l_userName: int64 = p_userName
+	InstallerInfo__sset_userName(l_userName)
+	return 0
+end
+function InstallerInfo__m_setPassword_1__pS(this: int64, p_password: int64): int64
+	local l_password: int64 = p_password
+	InstallerInfo__sset_password(l_password)
+	return 0
+end
+function InstallerInfo__m_updateIfNeeded_0(this: int64): int64
+	if jt(jnot(InstallerInfo__sget_hasRead())) then
+		InstallerInfo__sset_hasRead(1)
+		jm_read_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if ((InstallerInfo__sget_userName() == 0) or (InstallerInfo__sget_password() == 0)) then
+			if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+				jm_putF_3__hSOS(InstallerInfo__uget_logUtil(this), jr_str("Failed"), this, jr_str("updateIfNeeded"))
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+function InstallerInfo__m_getUserName_0(this: int64): int64
+	jm_updateIfNeeded_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InstallerInfo__sget_userName()
+end
+function InstallerInfo__m_getPassword_0(this: int64): int64
+	jm_updateIfNeeded_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InstallerInfo__sget_password()
+end
+function InstallerInfo__m_isValid_2__pSS(this: int64, p_userName: int64, p_password: int64): int64
+	local l_userName: int64 = p_userName
+	local l_password: int64 = p_password
+	jm_updateIfNeeded_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((((InstallerInfo__uget_userName(this) ~= 0) and (jm_compareTo_1__hS(InstallerInfo__uget_userName(this), l_userName) == 0)) and (InstallerInfo__uget_password(this) ~= 0)) and (jm_compareTo_1__hS(InstallerInfo__uget_password(this), l_password) == 0)) then
+		return 1
+	end
+	return 0
+end
+

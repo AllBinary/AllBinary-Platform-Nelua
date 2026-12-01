@@ -1,0 +1,230 @@
+-- jpackage org.allbinary.logic.visual.media
+-- jclass MediaUtil extends Object
+-- jfield MediaUtil logUtil
+global MediaUtil__sinit: int64 = 0
+global MediaUtil__sv_instance: int64 = 0
+function MediaUtil__sget_instance(): int64
+	MediaUtil__clinit()
+	return MediaUtil__sv_instance
+end
+function MediaUtil__sset_instance(v: int64): int64
+	MediaUtil__clinit()
+	MediaUtil__sv_instance = v
+	return v
+end
+function MediaUtil__clinit(): int64
+	if (MediaUtil__sinit ~= 0) then
+		return 0
+	end
+	MediaUtil__sinit = 1
+	Object__clinit()
+	MediaUtil__sv_instance = MediaUtil__new_0()
+	return 0
+end
+function MediaUtil__initFields(this: int64): int64
+	MediaUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MediaUtil__s_getInstance_0(): int64
+	MediaUtil__clinit()
+	return MediaUtil__sget_instance()
+end
+function MediaUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MediaUtil__initFields(this)
+	return 0
+end
+function MediaUtil__new_0(): int64
+	MediaUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaUtil local jv_t1: int64 = jsize_MediaUtil in jnew(jv_t0, jv_t1) end)
+	MediaUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MediaUtil__m_saveImageFile_6__pOSSOII(this: int64, p_originalImageFile: int64, p_newImageFileName: int64, p_category: int64, p_mediaData: int64, p_newWidth: int64, p_newHeight: int64): int64
+	local l_originalImageFile: int64 = p_originalImageFile
+	local l_newImageFileName: int64 = p_newImageFileName
+	local l_category: int64 = p_category
+	local l_mediaData: int64 = p_mediaData
+	local l_newWidth: int64 = p_newWidth
+	local l_newHeight: int64 = p_newHeight
+	if ((l_originalImageFile == 0) or jt(jnot(jm_isFile_0(l_originalImageFile)))) then
+		jthrow(Exception__new_1(jr_str("Original Image File Does Not Exist.")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_bufferedImage: int64 = ImageIOUtil__s_read_1__hO(l_originalImageFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_bufferedImage == 0) then
+		jthrow(Exception__new_1(jr_str("Unable to find ImageReader for this file.")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_hashMap: int64 = jm_getImageBufferPropertyHashMap_1__hO(this, l_bufferedImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = MediaUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Image Properties: "), jm_toString_0(l_hashMap)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("saveImageFile()") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_imageFile: int64 = AbFile__s_createAbFile_1__hS(jr_concat(l_category, l_newImageFileName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_createNewFile_0(l_imageFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageUtil: int64 = ImageUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newBufferedImage: int64 = jm_createBufferedImageForSave_3__hOII(l_imageUtil, l_bufferedImage, l_newWidth, l_newHeight)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_isWritten: int64 = ImageIOUtil__s_write_3__hOSO(l_newBufferedImage, jm_getName_0(l_mediaData), l_imageFile)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(l_isWritten)) then
+		jthrow(Exception__new_1(jr_str("Unable to write.")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+		local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Get Path: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_originalImageFile))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aNewImageFileName: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, l_newImageFileName)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aCategory: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, l_category)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aSave File Type: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_getName_0(l_mediaData))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t8: int64 = jm_append_1__hS(l_stringBuffer, jr_str("\x0aNew")) local jv_t9: int64 = jgetf_WIDTH_LABEL(l_commonLabels) jm_append_1__hS(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_newWidth)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t10: int64 = jm_append_1__hS(l_stringBuffer, jr_str("\x0aNew")) local jv_t11: int64 = jgetf_HEIGHT_LABEL(l_commonLabels) jm_append_1__hS(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_newHeight)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aFile Length: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_originalImageFile))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aNew File Length: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendlong_1__hI(l_stringBuffer, jm_length_0(l_imageFile))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t12: int64 = MediaUtil__uget_logUtil(this) local jv_t13: int64 = jm_toString_0(l_stringBuffer) local jv_t14: int64 = this local jv_t15: int64 = jr_str("saveImageFile()") jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function MediaUtil__s_getImageBufferPropertyHashMap_1__pO(p_bufferedImage: int64): int64
+	MediaUtil__clinit()
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_propertyStringArray: int64 = jm_getPropertyNames_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_propertyStringArray ~= 0) then
+		do
+			local l_index: int64 = 0
+			local jfirst_N73765: boolean = true
+			while true do
+				if (not jfirst_N73765) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73765 = false
+				if (not (l_index < jr_alen(l_propertyStringArray))) then
+					break
+				end
+				local l_propertyObject: int64 = jm_getProperty_1__hS(l_bufferedImage, jr_aget(l_propertyStringArray, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jr_aget(l_propertyStringArray, l_index) local jv_t2: int64 = jm_toString_0(l_propertyObject) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_hashMap
+end
+

@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass TitleResource extends Object
+global TitleResource__sinit: int64 = 0
+global TitleResource__sv_RESOURCE_TITLE: int64 = 0
+function TitleResource__sget_RESOURCE_TITLE(): int64
+	TitleResource__clinit()
+	return TitleResource__sv_RESOURCE_TITLE
+end
+function TitleResource__sset_RESOURCE_TITLE(v: int64): int64
+	TitleResource__clinit()
+	TitleResource__sv_RESOURCE_TITLE = v
+	return v
+end
+function TitleResource__clinit(): int64
+	if (TitleResource__sinit ~= 0) then
+		return 0
+	end
+	TitleResource__sinit = 1
+	Object__clinit()
+	TitleResource__sv_RESOURCE_TITLE = jr_str("/title_sprite_100_by_100.png")
+	return 0
+end
+function TitleResource__initFields(this: int64): int64
+	return 0
+end
+function TitleResource__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TitleResource__initFields(this)
+end
+function TitleResource__new_0(): int64
+	TitleResource__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TitleResource local jv_t1: int64 = jsize_TitleResource in jnew(jv_t0, jv_t1) end)
+	TitleResource__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

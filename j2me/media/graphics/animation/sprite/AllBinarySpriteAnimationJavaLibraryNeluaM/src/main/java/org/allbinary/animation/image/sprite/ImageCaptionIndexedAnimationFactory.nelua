@@ -1,0 +1,108 @@
+-- jpackage org.allbinary.animation.image.sprite
+-- jclass ImageCaptionIndexedAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
+-- jfield ImageCaptionIndexedAnimationFactory animationFactoryImageScaleUtil animationFactorySpriteScaleUtil captionImage spriteMovieImage frameWidth frameHeight captionDx captionDy dx dy time soundInterface scaleProperties animationBehaviorFactory
+global ImageCaptionIndexedAnimationFactory__sinit: int64 = 0
+function ImageCaptionIndexedAnimationFactory__clinit(): int64
+	if (ImageCaptionIndexedAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	ImageCaptionIndexedAnimationFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageCaptionIndexedAnimationFactory__initFields(this: int64): int64
+	ImageCaptionIndexedAnimationFactory__uset_animationFactoryImageScaleUtil(this, AnimationFactoryImageScaleUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCaptionIndexedAnimationFactory__uset_animationFactorySpriteScaleUtil(this, AnimationFactorySpriteScaleUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCaptionIndexedAnimationFactory__uset_scaleProperties(this, ScaleProperties__sget_instance())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCaptionIndexedAnimationFactory__init_11(this: int64, p_captionImage: int64, p_spriteMovieImage: int64, p_soundInterface: int64, p_frameWidth: int64, p_frameHeight: int64, p_captionDx: int64, p_captionDy: int64, p_dx: int64, p_dy: int64, p_time: int64, p_animationBehaviorFactory: int64): int64
+	local l_captionImage: int64 = p_captionImage
+	local l_spriteMovieImage: int64 = p_spriteMovieImage
+	local l_soundInterface: int64 = p_soundInterface
+	local l_frameWidth: int64 = p_frameWidth
+	local l_frameHeight: int64 = p_frameHeight
+	local l_captionDx: int64 = p_captionDx
+	local l_captionDy: int64 = p_captionDy
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_time: int64 = p_time
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCaptionIndexedAnimationFactory__initFields(this)
+	if (l_animationBehaviorFactory == AnimationBehaviorFactory__s_getInstance_0()) then
+		ForcedLogUtil__s_log_2__hSO(jr_str("Using default AnimationBehaviorFactory with IndexedAnimationFactory"), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	ImageCaptionIndexedAnimationFactory__uset_captionImage(this, l_captionImage)
+	ImageCaptionIndexedAnimationFactory__uset_spriteMovieImage(this, l_spriteMovieImage)
+	ImageCaptionIndexedAnimationFactory__uset_frameWidth(this, l_frameWidth)
+	ImageCaptionIndexedAnimationFactory__uset_frameHeight(this, l_frameHeight)
+	ImageCaptionIndexedAnimationFactory__uset_captionDx(this, l_captionDx)
+	ImageCaptionIndexedAnimationFactory__uset_captionDy(this, l_captionDy)
+	ImageCaptionIndexedAnimationFactory__uset_dx(this, l_dx)
+	ImageCaptionIndexedAnimationFactory__uset_dy(this, l_dy)
+	ImageCaptionIndexedAnimationFactory__uset_time(this, l_time)
+	ImageCaptionIndexedAnimationFactory__uset_soundInterface(this, l_soundInterface)
+	ImageCaptionIndexedAnimationFactory__uset_animationBehaviorFactory(this, l_animationBehaviorFactory)
+	return 0
+end
+function ImageCaptionIndexedAnimationFactory__new_11(p_captionImage: int64, p_spriteMovieImage: int64, p_soundInterface: int64, p_frameWidth: int64, p_frameHeight: int64, p_captionDx: int64, p_captionDy: int64, p_dx: int64, p_dy: int64, p_time: int64, p_animationBehaviorFactory: int64): int64
+	ImageCaptionIndexedAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageCaptionIndexedAnimationFactory local jv_t1: int64 = jsize_ImageCaptionIndexedAnimationFactory in jnew(jv_t0, jv_t1) end)
+	ImageCaptionIndexedAnimationFactory__init_11(this, p_captionImage, p_spriteMovieImage, p_soundInterface, p_frameWidth, p_frameHeight, p_captionDx, p_captionDy, p_dx, p_dy, p_time, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageCaptionIndexedAnimationFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	local l_scaledImage: int64 = (do local jv_t0: int64 = ImageCaptionIndexedAnimationFactory__uget_animationFactoryImageScaleUtil(this) local jv_t1: int64 = ImageCaptionIndexedAnimationFactory__uget_captionImage(this) local jv_t2: int64 = jm_getWidth_0(ImageCaptionIndexedAnimationFactory__uget_captionImage(this)) local jv_t3: int64 = jm_getHeight_0(ImageCaptionIndexedAnimationFactory__uget_captionImage(this)) local jv_t4: int64 = jgetf_scaleWidth(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this)) local jv_t5: int64 = jgetf_scaleHeight(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this)) in jm_createImage_5__hOIIII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_animationInterface: int64 = ImageAnimation__new_2(l_scaledImage, jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_sprite: int64 = (do local jv_t6: int64 = ImageCaptionIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil(this) local jv_t7: int64 = ImageCaptionIndexedAnimationFactory__uget_spriteMovieImage(this) local jv_t8: int64 = ImageCaptionIndexedAnimationFactory__uget_frameWidth(this) local jv_t9: int64 = ImageCaptionIndexedAnimationFactory__uget_frameHeight(this) local jv_t10: int64 = jgetf_scaleWidth(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this)) local jv_t11: int64 = jgetf_scaleHeight(ImageCaptionIndexedAnimationFactory__uget_scaleProperties(this)) in jm_createImage_5__hOIIII(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_movieIndexedAnimationInterface: int64 = (do local jv_t12: int64 = l_sprite local jv_t13: int64 = ImageCaptionIndexedAnimationFactory__uget_spriteMovieImage(this) local jv_t14: int64 = jgetf_ZERO_ARRAY(BasicColorUtil__s_getInstance_0()) local jv_t15: int64 = jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this)) in SpriteIndexedAnimation__new_4(jv_t12, jv_t13, jv_t14, jv_t15) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_player: int64 = jm_getPlayerP_0(ImageCaptionIndexedAnimationFactory__uget_soundInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_player == 0) then
+		jthrow(Exception__new_1(jr_str("Sound Was not Initialized")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return (do local jv_t16: int64 = l_animationInterface local jv_t17: int64 = l_movieIndexedAnimationInterface local jv_t18: int64 = l_player local jv_t19: int64 = ImageCaptionIndexedAnimationFactory__uget_captionDx(this) local jv_t20: int64 = ImageCaptionIndexedAnimationFactory__uget_captionDy(this) local jv_t21: int64 = ImageCaptionIndexedAnimationFactory__uget_dx(this) local jv_t22: int64 = ImageCaptionIndexedAnimationFactory__uget_dy(this) local jv_t23: int64 = ImageCaptionIndexedAnimationFactory__uget_time(this) local jv_t24: int64 = jm_getOrCreateInstance_0(ImageCaptionIndexedAnimationFactory__uget_animationBehaviorFactory(this)) in CaptionIndexedAnimation__new_9(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20, jv_t21, jv_t22, jv_t23, jv_t24) end)
+end
+function ImageCaptionIndexedAnimationFactory__m_setInitialScale_1__pO(this: int64, p_scaleProperties: int64): int64
+	local l_scaleProperties: int64 = p_scaleProperties
+	ImageCaptionIndexedAnimationFactory__uset_scaleProperties(this, l_scaleProperties)
+	return 0
+end
+

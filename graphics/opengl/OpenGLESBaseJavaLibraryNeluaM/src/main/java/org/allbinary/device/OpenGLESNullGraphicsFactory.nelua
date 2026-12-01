@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.device
+-- jclass OpenGLESNullGraphicsFactory extends Object
+global OpenGLESNullGraphicsFactory__sinit: int64 = 0
+global OpenGLESNullGraphicsFactory__sv_instance: int64 = 0
+function OpenGLESNullGraphicsFactory__sget_instance(): int64
+	OpenGLESNullGraphicsFactory__clinit()
+	return OpenGLESNullGraphicsFactory__sv_instance
+end
+function OpenGLESNullGraphicsFactory__sset_instance(v: int64): int64
+	OpenGLESNullGraphicsFactory__clinit()
+	OpenGLESNullGraphicsFactory__sv_instance = v
+	return v
+end
+function OpenGLESNullGraphicsFactory__clinit(): int64
+	if (OpenGLESNullGraphicsFactory__sinit ~= 0) then
+		return 0
+	end
+	OpenGLESNullGraphicsFactory__sinit = 1
+	Object__clinit()
+	OpenGLESNullGraphicsFactory__sv_instance = OpenGLESGraphics__new_0()
+	return 0
+end
+function OpenGLESNullGraphicsFactory__initFields(this: int64): int64
+	return 0
+end
+function OpenGLESNullGraphicsFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return OpenGLESNullGraphicsFactory__initFields(this)
+end
+function OpenGLESNullGraphicsFactory__new_0(): int64
+	OpenGLESNullGraphicsFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLESNullGraphicsFactory local jv_t1: int64 = jsize_OpenGLESNullGraphicsFactory in jnew(jv_t0, jv_t1) end)
+	OpenGLESNullGraphicsFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OpenGLESNullGraphicsFactory__s_getInstance_0(): int64
+	OpenGLESNullGraphicsFactory__clinit()
+	return OpenGLESNullGraphicsFactory__sget_instance()
+end
+

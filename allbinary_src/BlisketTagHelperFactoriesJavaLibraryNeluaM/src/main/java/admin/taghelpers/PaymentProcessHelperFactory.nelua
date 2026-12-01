@@ -1,0 +1,59 @@
+-- jpackage admin.taghelpers
+-- jclass PaymentProcessHelperFactory extends TagHelperFactory
+-- jfield PaymentProcessHelperFactory logUtil
+global PaymentProcessHelperFactory__sinit: int64 = 0
+function PaymentProcessHelperFactory__clinit(): int64
+	if (PaymentProcessHelperFactory__sinit ~= 0) then
+		return 0
+	end
+	PaymentProcessHelperFactory__sinit = 1
+	TagHelperFactory__clinit()
+	return 0
+end
+function PaymentProcessHelperFactory__initFields(this: int64): int64
+	PaymentProcessHelperFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentProcessHelperFactory__init_0(this: int64): int64
+	TagHelperFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentProcessHelperFactory__initFields(this)
+	return 0
+end
+function PaymentProcessHelperFactory__new_0(): int64
+	PaymentProcessHelperFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentProcessHelperFactory local jv_t1: int64 = jsize_PaymentProcessHelperFactory in jnew(jv_t0, jv_t1) end)
+	PaymentProcessHelperFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentProcessHelperFactory__m_getInstance_2__pOO(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	while true do
+		return PaymentProcessHelper__new_2(l_hashMap, l_pageContext)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PaymentProcessHelperFactory__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(PaymentProcessHelperFactory__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(PaymentProcessHelperFactory__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

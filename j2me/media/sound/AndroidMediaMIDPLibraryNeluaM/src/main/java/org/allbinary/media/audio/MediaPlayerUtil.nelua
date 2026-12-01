@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.media.audio
+-- jclass MediaPlayerUtil extends Object
+-- jfield MediaPlayerUtil logUtil
+global MediaPlayerUtil__sinit: int64 = 0
+global MediaPlayerUtil__sv_instance: int64 = 0
+function MediaPlayerUtil__sget_instance(): int64
+	MediaPlayerUtil__clinit()
+	return MediaPlayerUtil__sv_instance
+end
+function MediaPlayerUtil__sset_instance(v: int64): int64
+	MediaPlayerUtil__clinit()
+	MediaPlayerUtil__sv_instance = v
+	return v
+end
+function MediaPlayerUtil__clinit(): int64
+	if (MediaPlayerUtil__sinit ~= 0) then
+		return 0
+	end
+	MediaPlayerUtil__sinit = 1
+	Object__clinit()
+	MediaPlayerUtil__sv_instance = MediaPlayerUtil__new_0()
+	return 0
+end
+function MediaPlayerUtil__initFields(this: int64): int64
+	MediaPlayerUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MediaPlayerUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MediaPlayerUtil__initFields(this)
+end
+function MediaPlayerUtil__new_0(): int64
+	MediaPlayerUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MediaPlayerUtil local jv_t1: int64 = jsize_MediaPlayerUtil in jnew(jv_t0, jv_t1) end)
+	MediaPlayerUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MediaPlayerUtil__s_getInstance_0(): int64
+	MediaPlayerUtil__clinit()
+	return MediaPlayerUtil__sget_instance()
+end
+function MediaPlayerUtil__m_waitForMediaPlayer_1__pO(this: int64, p_mediaPlayer: int64): int64
+	local l_mediaPlayer: int64 = p_mediaPlayer
+	local l_MESSAGE: int64 = jr_str("Not Stopped Waiting")
+	local l_METHOD_NAME: int64 = jr_str("wait")
+	local l_index: int64 = 0
+	while (jt(jm_isPlaying_0(l_mediaPlayer)) and (l_index < 50)) do
+		jm_putF_3__hSOS(MediaPlayerUtil__uget_logUtil(this), l_MESSAGE, this, l_METHOD_NAME)
+		if (jexc ~= 0) then
+			break
+		end
+		Thread__s_sleep_1__hI(100)
+		if (jexc ~= 0) then
+			break
+		end
+		l_index = ji((l_index + 1))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

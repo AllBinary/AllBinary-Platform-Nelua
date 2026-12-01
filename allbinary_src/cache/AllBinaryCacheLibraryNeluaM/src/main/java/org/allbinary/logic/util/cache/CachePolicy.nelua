@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.logic.util.cache
+-- jclass CachePolicy extends Object
+-- jfield CachePolicy name maxTime maxSize
+global CachePolicy__sinit: int64 = 0
+function CachePolicy__clinit(): int64
+	if (CachePolicy__sinit ~= 0) then
+		return 0
+	end
+	CachePolicy__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CachePolicy__initFields(this: int64): int64
+	return 0
+end
+function CachePolicy__init_3(this: int64, p_name: int64, p_maxTime: int64, p_maxSize: int64): int64
+	local l_name: int64 = p_name
+	local l_maxTime: int64 = p_maxTime
+	local l_maxSize: int64 = p_maxSize
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CachePolicy__initFields(this)
+	CachePolicy__uset_name(this, l_name)
+	jm_setMaxTime_1__hL(this, l_maxTime)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMaxSize_1__hL(this, l_maxSize)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CachePolicy__new_3(p_name: int64, p_maxTime: int64, p_maxSize: int64): int64
+	CachePolicy__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CachePolicy local jv_t1: int64 = jsize_CachePolicy in jnew(jv_t0, jv_t1) end)
+	CachePolicy__init_3(this, p_name, p_maxTime, p_maxSize)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CachePolicy__m_getMaxTime_0(this: int64): int64
+	return CachePolicy__uget_maxTime(this)
+end
+function CachePolicy__m_setMaxTime_1__pL(this: int64, p_maxTime: int64): int64
+	local l_maxTime: int64 = p_maxTime
+	CachePolicy__uset_maxTime(this, l_maxTime)
+	return 0
+end
+function CachePolicy__m_getMaxSize_0(this: int64): int64
+	return CachePolicy__uget_maxSize(this)
+end
+function CachePolicy__m_setMaxSize_1__pL(this: int64, p_maxSize: int64): int64
+	local l_maxSize: int64 = p_maxSize
+	CachePolicy__uset_maxSize(this, l_maxSize)
+	return 0
+end
+function CachePolicy__m_getName_0(this: int64): int64
+	return CachePolicy__uget_name(this)
+end
+

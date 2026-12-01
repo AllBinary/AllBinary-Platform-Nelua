@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.graphics.color
+-- jclass BasicColorCacheFactory extends Object
+-- jfield BasicColorCacheFactory hashtable
+global BasicColorCacheFactory__sinit: int64 = 0
+global BasicColorCacheFactory__sv_instance: int64 = 0
+function BasicColorCacheFactory__sget_instance(): int64
+	BasicColorCacheFactory__clinit()
+	return BasicColorCacheFactory__sv_instance
+end
+function BasicColorCacheFactory__sset_instance(v: int64): int64
+	BasicColorCacheFactory__clinit()
+	BasicColorCacheFactory__sv_instance = v
+	return v
+end
+function BasicColorCacheFactory__clinit(): int64
+	if (BasicColorCacheFactory__sinit ~= 0) then
+		return 0
+	end
+	BasicColorCacheFactory__sinit = 1
+	Object__clinit()
+	BasicColorCacheFactory__sv_instance = BasicColorCacheFactory__new_0()
+	return 0
+end
+function BasicColorCacheFactory__initFields(this: int64): int64
+	BasicColorCacheFactory__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicColorCacheFactory__s_getInstance_0(): int64
+	BasicColorCacheFactory__clinit()
+	return BasicColorCacheFactory__sget_instance()
+end
+function BasicColorCacheFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicColorCacheFactory__initFields(this)
+	return 0
+end
+function BasicColorCacheFactory__new_0(): int64
+	BasicColorCacheFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicColorCacheFactory local jv_t1: int64 = jsize_BasicColorCacheFactory in jnew(jv_t0, jv_t1) end)
+	BasicColorCacheFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicColorCacheFactory__m_add_1__pO(this: int64, p_basicDefaultColor: int64): int64
+	local l_basicDefaultColor: int64 = p_basicDefaultColor
+	do local jv_t0: int64 = BasicColorCacheFactory__uget_hashtable(this) local jv_t1: int64 = Integer__new_1(jm_intValue_0(l_basicDefaultColor)) local jv_t2: int64 = l_basicDefaultColor jm_put_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicColorCacheFactory__m_getAndOrCreate_1__pO(this: int64, p_integer: int64): int64
+	local l_integer: int64 = p_integer
+	local l_basicColor: int64 = jm_get_1__hO(BasicColorCacheFactory__uget_hashtable(this), l_integer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_basicColor == 0) then
+		l_basicColor = (do local jv_t0: int64 = BasicColorFactory__s_getInstance_0() local jv_t1: int64 = jm_intValue_0(l_integer) in jm_createInstance_1__hI(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_put_2__hOO(BasicColorCacheFactory__uget_hashtable(this), l_integer, l_basicColor)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_basicColor
+end
+

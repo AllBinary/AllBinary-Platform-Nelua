@@ -1,0 +1,244 @@
+-- jpackage org.allbinary.game.input
+-- jclass MapSelectionGameInputProcessor extends Processor implements GameInputProcessorInterface PlayerGameInputCompositeInterface
+-- jfield MapSelectionGameInputProcessor logUtil gameCanvas raceTrackGeographicMapInterfaceFactoryInterface preGameSelectorPaintable inputTimeHelper playerGameInput lockedIndex abRunnable
+global MapSelectionGameInputProcessor__sinit: int64 = 0
+function MapSelectionGameInputProcessor__clinit(): int64
+	if (MapSelectionGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	MapSelectionGameInputProcessor__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function MapSelectionGameInputProcessor__initFields(this: int64): int64
+	MapSelectionGameInputProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MapSelectionGameInputProcessor__uset_inputTimeHelper(this, TimeDelayHelper__new_1(650))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MapSelectionGameInputProcessor__uset_abRunnable(this, MapSelectionRunnable__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MapSelectionGameInputProcessor__init_4(this: int64, p_gameCanvas: int64, p_raceTrackGeographicMapInterfaceFactoryInterface: int64, p_mapSelectorPaintable: int64, p_lockedIndex: int64): int64
+	local l_gameCanvas: int64 = p_gameCanvas
+	local l_raceTrackGeographicMapInterfaceFactoryInterface: int64 = p_raceTrackGeographicMapInterfaceFactoryInterface
+	local l_mapSelectorPaintable: int64 = p_mapSelectorPaintable
+	local l_lockedIndex: int64 = p_lockedIndex
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MapSelectionGameInputProcessor__initFields(this)
+	MapSelectionGameInputProcessor__uset_gameCanvas(this, l_gameCanvas)
+	MapSelectionGameInputProcessor__uset_raceTrackGeographicMapInterfaceFactoryInterface(this, l_raceTrackGeographicMapInterfaceFactoryInterface)
+	MapSelectionGameInputProcessor__uset_preGameSelectorPaintable(this, l_mapSelectorPaintable)
+	MapSelectionGameInputProcessor__uset_playerGameInput(this, GameInputProcessorComposite__new_2(jr_str("Map Selection"), this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MapSelectionGameInputProcessor__uset_lockedIndex(this, l_lockedIndex)
+	return 0
+end
+function MapSelectionGameInputProcessor__new_4(p_gameCanvas: int64, p_raceTrackGeographicMapInterfaceFactoryInterface: int64, p_mapSelectorPaintable: int64, p_lockedIndex: int64): int64
+	MapSelectionGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MapSelectionGameInputProcessor local jv_t1: int64 = jsize_MapSelectionGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	MapSelectionGameInputProcessor__init_4(this, p_gameCanvas, p_raceTrackGeographicMapInterfaceFactoryInterface, p_mapSelectorPaintable, p_lockedIndex)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MapSelectionGameInputProcessor__m_process_0(this: int64): int64
+	jm_update_0(jm_getPlayerGameInput_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MapSelectionGameInputProcessor__m_onInput_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N85961: boolean = true
+		while true do
+			if (not jfirst_N85961) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N85961 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_anyType: int64 = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_key: int64 = GameKeyEventUtil__s_getKey_1__hO(l_anyType)
+			if (jexc ~= 0) then
+				break
+			end
+			if ((((l_key == Canvas__sget_LEFT()) or (l_key == Canvas__sget_RIGHT())) or (l_key == Canvas__sget_UP())) or (l_key == Canvas__sget_DOWN())) then
+				if jt(jm_isTimeTNT_0(MapSelectionGameInputProcessor__uget_inputTimeHelper(this))) then
+					do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+					if (jexc ~= 0) then
+						break
+					end
+					jm_processInputKey_1__hI(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable(this)), l_key)
+					if (jexc ~= 0) then
+						break
+					end
+					break
+				end
+			elseif (l_key == Canvas__sget_KEY_NUM0()) then
+				local l_selectedIndex: int64 = jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(MapSelectionGameInputProcessor__uget_preGameSelectorPaintable(this)))
+				if (jexc ~= 0) then
+					break
+				end
+				if ((l_selectedIndex < MapSelectionGameInputProcessor__uget_lockedIndex(this)) or jt(jnot(jm_isLocked_0(LockedUtil__s_getInstance_0())))) then
+					if jt(jnot(jm_isRunning_0(MapSelectionGameInputProcessor__uget_abRunnable(this)))) then
+						jm_setRunning_1__hZ(MapSelectionGameInputProcessor__uget_abRunnable(this), 1)
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t2: int64 = ThreadObjectUtil__s_getInstance_0() local jv_t3: int64 = MapSelectionGameInputProcessor__uget_abRunnable(this) jm_processThread_1__hO(jv_t2, jv_t3) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					break
+				else
+					jm_fire_0(LockedFeatureNotificationUtil__s_getInstance_0())
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			jm_clear_0(l_list)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MapSelectionGameInputProcessor__m_processInput_1__pO(this: int64, p_layerManager: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	return 0
+end
+function MapSelectionGameInputProcessor__m_initInputProcessors_0(this: int64): int64
+	return 0
+end
+function MapSelectionGameInputProcessor__m_getName_0(this: int64): int64
+	return jm_toString_0(this)
+end
+function MapSelectionGameInputProcessor__m_getPlayerGameInput_0(this: int64): int64
+	return MapSelectionGameInputProcessor__uget_playerGameInput(this)
+end
+-- jclass MapSelectionRunnable extends Processor
+-- jfield MapSelectionRunnable jouter inputProcessor
+-- jouter MapSelectionRunnable MapSelectionGameInputProcessor
+global MapSelectionRunnable__sinit: int64 = 0
+function MapSelectionRunnable__clinit(): int64
+	if (MapSelectionRunnable__sinit ~= 0) then
+		return 0
+	end
+	MapSelectionRunnable__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function MapSelectionRunnable__initFields(this: int64): int64
+	return 0
+end
+function MapSelectionGameInputProcessor__init_1(this: int64, p_inputProcessor: int64): int64
+	local l_inputProcessor: int64 = p_inputProcessor
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MapSelectionGameInputProcessor__initFields(this)
+	MapSelectionGameInputProcessor__uset_inputProcessor(this, l_inputProcessor)
+	return 0
+end
+function MapSelectionGameInputProcessor__new_1(p_inputProcessor: int64): int64
+	MapSelectionGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MapSelectionGameInputProcessor local jv_t1: int64 = jsize_MapSelectionGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	MapSelectionGameInputProcessor__init_1(this, p_inputProcessor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MapSelectionGameInputProcessor__m_run_0(this: int64): int64
+	while true do
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_track: int64 = ji((jm_getSelectedIndex_0(jm_getPreGameSelectionForm_0(jgetf_preGameSelectorPaintable(MapSelectionGameInputProcessor__uget_inputProcessor(this)))) + 1))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_wave: int64 = jm_getFirstWaveWithTrack_1__hI(jgetf_raceTrackGeographicMapInterfaceFactoryInterface(MapSelectionGameInputProcessor__uget_inputProcessor(this)), l_track)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setCurrentLevel_1__hI(jm_getGameInfo_0(jm_getLayerManager_0(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor(this)))), l_wave)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_buildGameInit_1__hZ(jgetf_gameCanvas(MapSelectionGameInputProcessor__uget_inputProcessor(this)), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = GameKeyEventHandler__s_getInstance_0() local jv_t3: int64 = jm_getPlayerGameInput_0(MapSelectionGameInputProcessor__uget_inputProcessor(this)) jm_removeListener_1__hU(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_setRunning_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_logUtil: int64 = LogUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(l_commonStrings) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

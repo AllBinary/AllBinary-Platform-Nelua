@@ -1,0 +1,154 @@
+-- jpackage org.allbinary.logic.io
+-- jclass SmallDelete extends Object
+-- jfield SmallDelete logUtil commonStrings fileName string
+global SmallDelete__sinit: int64 = 0
+function SmallDelete__clinit(): int64
+	if (SmallDelete__sinit ~= 0) then
+		return 0
+	end
+	SmallDelete__sinit = 1
+	Object__clinit()
+	return 0
+end
+function SmallDelete__initFields(this: int64): int64
+	SmallDelete__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallDelete__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallDelete__init_1(this: int64, p_fileName: int64): int64
+	local l_fileName: int64 = p_fileName
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallDelete__initFields(this)
+	SmallDelete__uset_fileName(this, l_fileName)
+	SmallDelete__uset_string(this, jm_readAsString_1__hS(AbFileSystem__s_getInstance_0(), l_fileName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallDelete__new_1(p_fileName: int64): int64
+	SmallDelete__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SmallDelete local jv_t1: int64 = jsize_SmallDelete in jnew(jv_t0, jv_t1) end)
+	SmallDelete__init_1(this, p_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SmallDelete__m_deleteAtStart_2__pSS(this: int64, p_start: int64, p_end: int64): int64
+	local l_start: int64 = p_start
+	local l_end: int64 = p_end
+	while true do
+		local l_beginIndex: int64 = 0
+		local l_endIndex: int64 = 0
+		l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_start)
+		if (jexc ~= 0) then
+			break
+		end
+		l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (((((l_endIndex > l_beginIndex) and (l_beginIndex >= 0)) and (l_endIndex >= 0)) and (l_beginIndex < 10)) and (l_endIndex < 525)) then
+			local l_text: int64 = (do local jv_t0: int64 = SmallDelete__uget_string(this) local jv_t1: int64 = l_endIndex local jv_t2: int64 = jm_length_0(SmallDelete__uget_string(this)) in jm_substring_2__hII(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_idFile: int64 = FileOutputStream__new_1(SmallDelete__uget_fileName(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_idOutData: int64 = DataOutputStream__new_1(l_idFile)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_writeBytes_1__hS(l_idOutData, l_text)
+			if (jexc ~= 0) then
+				break
+			end
+			return 1
+		end
+		return 0
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = SmallDelete__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(SmallDelete__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("deleteAtStart") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallDelete__m_deleteBetween_3__pSSS(this: int64, p_start: int64, p_end: int64, p_newText: int64): int64
+	local l_start: int64 = p_start
+	local l_end: int64 = p_end
+	local l_newText: int64 = p_newText
+	while true do
+		local l_beginIndex: int64 = 0
+		local l_endIndex: int64 = 0
+		l_beginIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_start)
+		if (jexc ~= 0) then
+			break
+		end
+		l_endIndex = jm_indexOf_1__hS(SmallDelete__uget_string(this), l_end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (((((l_endIndex > l_beginIndex) and (l_beginIndex >= 0)) and (l_endIndex >= 0)) and (l_beginIndex < 50)) and (l_endIndex < 425)) then
+			local l_newStart: int64 = jm_substring_2__hII(SmallDelete__uget_string(this), 0, l_beginIndex)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_text: int64 = (do local jv_t0: int64 = SmallDelete__uget_string(this) local jv_t1: int64 = ji((l_endIndex + jm_length_0(l_end))) local jv_t2: int64 = jm_length_0(SmallDelete__uget_string(this)) in jm_substring_2__hII(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_idFile: int64 = FileOutputStream__new_1(SmallDelete__uget_fileName(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_idOutData: int64 = DataOutputStream__new_1(l_idFile)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_writeBytes_1__hS(l_idOutData, jr_concat(jr_concat(l_newStart, l_newText), l_text))
+			if (jexc ~= 0) then
+				break
+			end
+			return 1
+		end
+		return 0
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = SmallDelete__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(SmallDelete__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("deleteAtStart") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

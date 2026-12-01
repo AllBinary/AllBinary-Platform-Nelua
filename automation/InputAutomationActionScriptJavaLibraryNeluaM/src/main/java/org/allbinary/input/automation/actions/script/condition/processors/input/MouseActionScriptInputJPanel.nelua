@@ -1,0 +1,561 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass MouseActionScriptInputJPanel extends JPanel
+-- jfield MouseActionScriptInputJPanel logUtil commonStrings mouseActionScriptInputInterface button1JCheckBox button2JCheckBox inputAutomationTypeJComboBox inputTypeJLabel jLabel1 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 mouseActionJButton mouseActionJDialog mouseDelayJTextField mouseXJTextField mouseYJTextField okJButton titleJLabel
+global MouseActionScriptInputJPanel__sinit: int64 = 0
+function MouseActionScriptInputJPanel__clinit(): int64
+	if (MouseActionScriptInputJPanel__sinit ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function MouseActionScriptInputJPanel__initFields(this: int64): int64
+	MouseActionScriptInputJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__init_1(this: int64, p_mouseActionScriptInputInterface: int64): int64
+	local l_mouseActionScriptInputInterface: int64 = p_mouseActionScriptInputInterface
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__initFields(this)
+	do local jv_t2: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t3: int64 = (do local jv_t0: int64 = jgetf_START(CommonLabels__s_getInstance_0()) local jv_t1: int64 = jr_strOf(l_mouseActionScriptInputInterface) in jr_concat(jv_t0, jv_t1) end) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(MouseActionScriptInputJPanel__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_mouseActionScriptInputInterface(this, l_mouseActionScriptInputInterface)
+	local l_defaultComboBoxModel: int64 = DefaultComboBoxModel__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addElement_1__hS(l_defaultComboBoxModel, TempInputRobotNames__sget_LOW_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addElement_1__hS(l_defaultComboBoxModel, TempInputRobotNames__sget_SYS_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addElement_1__hS(l_defaultComboBoxModel, InputRobot__sget_NAME())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setModel_1__hO(MouseActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this), l_defaultComboBoxModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_set_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__new_1(p_mouseActionScriptInputInterface: int64): int64
+	MouseActionScriptInputJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseActionScriptInputJPanel local jv_t1: int64 = jsize_MouseActionScriptInputJPanel in jnew(jv_t0, jv_t1) end)
+	MouseActionScriptInputJPanel__init_1(this, p_mouseActionScriptInputInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseActionScriptInputJPanel__m_set_0(this: int64): int64
+	local l_inputTypeComboBoxModel: int64 = jm_getModel_0(MouseActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelectedItem_1__hS(l_inputTypeComboBoxModel, jm_getName_0(jm_getInputRobotInterface_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((do local jl_t0: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t0 & InputEvent__sget_BUTTON1_MASK()) end) ~= 0) then
+		jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button1JCheckBox(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button1JCheckBox(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if ((do local jl_t1: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t1 & InputEvent__sget_BUTTON2_MASK()) end) ~= 0) then
+		jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button2JCheckBox(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setSelected_1__hZ(MouseActionScriptInputJPanel__uget_button2JCheckBox(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t2: int64 = MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this) local jv_t3: int64 = jr_strOfLong(jm_getTime_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this))) jm_setText_1__hS(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = MouseActionScriptInputJPanel__uget_mouseXJTextField(this) local jv_t5: int64 = jr_strOfLong(jgetf_x(jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) jm_setText_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = MouseActionScriptInputJPanel__uget_mouseYJTextField(this) local jv_t7: int64 = jr_strOfLong(jgetf_y(jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) jm_setText_1__hS(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_log_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__m_updateInputType_0(this: int64): int64
+	local l_comboBoxModel: int64 = jm_getModel_0(MouseActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_selectedItem: int64 = jm_getSelectedItem_0(l_comboBoxModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_selectedItem))) then
+		do local jv_t0: int64 = MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this) local jv_t1: int64 = jm_get_1__hS(InputRobotFactory__s_getInstance_0(), l_selectedItem) jm_setInputRobotInterface_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__m_update_0(this: int64): int64
+	jm_updateInputType_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this) local jv_t1: int64 = Integer__s_valueOfString_1(jm_getText_0(MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this))) jm_setTime_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Button State: "), jr_strOfLong(jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) local jv_t4: int64 = this local jv_t5: int64 = jr_str("update") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isSelected_0(MouseActionScriptInputJPanel__uget_button1JCheckBox(this))) then
+		if ((do local jl_t6: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t6 & InputEvent__sget_BUTTON1_MASK()) end) == 0) then
+			do local jv_t8: int64 = MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this) local jv_t9: int64 = (do local jl_t7: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t7 | InputEvent__sget_BUTTON1_MASK()) end) jm_setButtonClicks_1__hU(jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t10: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("Button 1 Selected: "), jr_strOfLong(jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) local jv_t12: int64 = this local jv_t13: int64 = jr_str("update") jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		if ((do local jl_t14: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t14 & InputEvent__sget_BUTTON1_MASK()) end) ~= 0) then
+			do local jv_t16: int64 = MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this) local jv_t17: int64 = (do local jl_t15: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t15 ~ InputEvent__sget_BUTTON1_MASK()) end) jm_setButtonClicks_1__hU(jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t18: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t19: int64 = jr_concat(jr_str("Button 1 Deselected: "), jr_strOfLong(jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) local jv_t20: int64 = this local jv_t21: int64 = jr_str("update") jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if jt(jm_isSelected_0(MouseActionScriptInputJPanel__uget_button2JCheckBox(this))) then
+		if ((do local jl_t22: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t22 & InputEvent__sget_BUTTON2_MASK()) end) == 0) then
+			do local jv_t24: int64 = MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this) local jv_t25: int64 = (do local jl_t23: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t23 | InputEvent__sget_BUTTON2_MASK()) end) jm_setButtonClicks_1__hU(jv_t24, jv_t25) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t26: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t27: int64 = jr_concat(jr_str("Button 2 Selected: "), jr_strOfLong(jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) local jv_t28: int64 = this local jv_t29: int64 = jr_str("update") jm_putF_3__hSOS(jv_t26, jv_t27, jv_t28, jv_t29) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		if ((do local jl_t30: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t30 & InputEvent__sget_BUTTON2_MASK()) end) ~= 0) then
+			do local jv_t32: int64 = MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this) local jv_t33: int64 = (do local jl_t31: int64 = jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) in (jl_t31 ~ InputEvent__sget_BUTTON2_MASK()) end) jm_setButtonClicks_1__hU(jv_t32, jv_t33) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t34: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t35: int64 = jr_concat(jr_str("Button 2 Deselected: "), jr_strOfLong(jm_getButtonClicks_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)))) local jv_t36: int64 = this local jv_t37: int64 = jr_str("update") jm_putF_3__hSOS(jv_t34, jv_t35, jv_t36, jv_t37) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	local l_mouseXString: int64 = jm_getText_0(MouseActionScriptInputJPanel__uget_mouseXJTextField(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseXString))) and jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseXString))) then
+		do local jv_t38: int64 = jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) local jv_t39: int64 = Integer__s_parseInt_1__hS(l_mouseXString) jsetf_x(jv_t38, jv_t39) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_mouseYString: int64 = jm_getText_0(MouseActionScriptInputJPanel__uget_mouseYJTextField(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseYString))) and jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_mouseYString))) then
+		do local jv_t40: int64 = jm_getPoint_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this)) local jv_t41: int64 = Integer__s_parseInt_1__hS(l_mouseYString) jsetf_y(jv_t40, jv_t41) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_log_0(MouseActionScriptInputJPanel__uget_mouseActionScriptInputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__m_getMouseActionJDialog_0(this: int64): int64
+	return MouseActionScriptInputJPanel__uget_mouseActionJDialog(this)
+end
+function MouseActionScriptInputJPanel__m_setMouseActionJDialog_1__pO(this: int64, p_mouseActionJDialog: int64): int64
+	local l_mouseActionJDialog: int64 = p_mouseActionJDialog
+	MouseActionScriptInputJPanel__uset_mouseActionJDialog(this, l_mouseActionJDialog)
+	return 0
+end
+function MouseActionScriptInputJPanel__m_initComponents_0(this: int64): int64
+	MouseActionScriptInputJPanel__uset_mouseActionJDialog(this, JDialog__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_titleJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_okJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_jLabel2(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_jLabel3(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_button1JCheckBox(this, JCheckBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_button2JCheckBox(this, JCheckBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_jLabel4(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_mouseXJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_jLabel5(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_mouseYJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_inputTypeJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_inputAutomationTypeJComboBox(this, JComboBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_jLabel6(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_mouseDelayJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_mouseActionJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__uset_jLabel1(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = MouseActionScriptInputJPanel__uget_mouseActionJDialog(this) local jv_t1: int64 = Dimension__new_2(275, 185) jm_setMinimumSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_titleJLabel(this), jr_str("Mouse Input Options"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_okJButton(this), jr_str("OK"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = MouseActionScriptInputJPanel__uget_okJButton(this) local jv_t3: int64 = MouseActionScriptInputJPanel_1__new_1(this) jm_addActionListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_jLabel2(this), jr_str("Buttons:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_jLabel3(this), jr_str("Move To:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = MouseActionScriptInputJPanel__uget_button1JCheckBox(this) local jv_t5: int64 = jgetf_ONE(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = MouseActionScriptInputJPanel__uget_button1JCheckBox(this) local jv_t7: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = MouseActionScriptInputJPanel__uget_button1JCheckBox(this) local jv_t9: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = MouseActionScriptInputJPanel__uget_button2JCheckBox(this) local jv_t11: int64 = jgetf_TWO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = MouseActionScriptInputJPanel__uget_button2JCheckBox(this) local jv_t13: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = MouseActionScriptInputJPanel__uget_button2JCheckBox(this) local jv_t15: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = MouseActionScriptInputJPanel__uget_button2JCheckBox(this) local jv_t17: int64 = MouseActionScriptInputJPanel_2__new_1(this) jm_addActionListener_1__hO(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_jLabel4(this), jr_str("x:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = MouseActionScriptInputJPanel__uget_mouseXJTextField(this) local jv_t19: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_jLabel5(this), jr_str("y:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t20: int64 = MouseActionScriptInputJPanel__uget_mouseYJTextField(this) local jv_t21: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) jm_setText_1__hS(jv_t20, jv_t21) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_inputTypeJLabel(this), jr_str("Input Type:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_jLabel6(this), jr_str("Delay:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this), jr_str("100"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_mouseActionJDialogLayout: int64 = GroupLayout__new_1(jm_getContentPane_0(MouseActionScriptInputJPanel__uget_mouseActionJDialog(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(jm_getContentPane_0(MouseActionScriptInputJPanel__uget_mouseActionJDialog(this)), l_mouseActionJDialogLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_mouseActionJDialogLayout, (do local jv_t104: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t105: int64 = jm_addContainerGap_0((do local jv_t102: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_mouseActionJDialogLayout)) local jv_t103: int64 = (do local jv_t99: int64 = (do local jv_t22: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t23: int64 = MouseActionScriptInputJPanel__uget_inputTypeJLabel(this) in jm_addComponent_1__hO(jv_t22, jv_t23) end) local jv_t100: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t101: int64 = (do local jv_t97: int64 = (do local jv_t39: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t40: int64 = (do local jv_t37: int64 = (do local jv_t26: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t27: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t28: int64 = jm_addGap_3__hIII((do local jv_t24: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t25: int64 = MouseActionScriptInputJPanel__uget_jLabel2(this) in jm_addComponent_1__hO(jv_t24, jv_t25) end), 25, 25, 25) in jm_addGroup_2__hUU(jv_t26, jv_t27, jv_t28) end) local jv_t38: int64 = (do local jv_t35: int64 = (do local jv_t33: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t34: int64 = (do local jv_t31: int64 = (do local jv_t29: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t30: int64 = MouseActionScriptInputJPanel__uget_jLabel3(this) in jm_addComponent_1__hO(jv_t29, jv_t30) end) local jv_t32: int64 = MouseActionScriptInputJPanel__uget_jLabel6(this) in jm_addComponent_1__hO(jv_t31, jv_t32) end) in jm_addGroup_1__hU(jv_t33, jv_t34) end) local jv_t36: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t35, jv_t36) end) in jm_addGroup_1__hU(jv_t37, jv_t38) end) in jm_addGroup_1__hU(jv_t39, jv_t40) end) local jv_t98: int64 = (do local jv_t95: int64 = (do local jv_t64: int64 = (do local jv_t55: int64 = (do local jv_t48: int64 = (do local jv_t41: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t42: int64 = MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this) local jv_t43: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t44: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t45: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t41, jv_t42, jv_t43, jv_t44, 154, jv_t45) end) local jv_t49: int64 = jm_addGap_3__hIII((do local jv_t46: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t47: int64 = MouseActionScriptInputJPanel__uget_titleJLabel(this) in jm_addComponent_1__hO(jv_t46, jv_t47) end), 45, 45, 45) in jm_addGroup_1__hU(jv_t48, jv_t49) end) local jv_t56: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t57: int64 = (do local jv_t52: int64 = (do local jv_t50: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t51: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t50, jv_t51) end) local jv_t53: int64 = MouseActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this) local jv_t54: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOIII(jv_t52, jv_t53, 0, 154, jv_t54) end) in jm_addGroup_2__hUU(jv_t55, jv_t56, jv_t57) end) local jv_t65: int64 = (do local jv_t62: int64 = (do local jv_t60: int64 = (do local jv_t58: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t59: int64 = MouseActionScriptInputJPanel__uget_button1JCheckBox(this) in jm_addComponent_1__hO(jv_t58, jv_t59) end) local jv_t61: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t60, jv_t61) end) local jv_t63: int64 = MouseActionScriptInputJPanel__uget_button2JCheckBox(this) in jm_addComponent_1__hO(jv_t62, jv_t63) end) in jm_addGroup_1__hU(jv_t64, jv_t65) end) local jv_t96: int64 = (do local jv_t91: int64 = (do local jv_t89: int64 = (do local jv_t87: int64 = (do local jv_t85: int64 = (do local jv_t83: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t84: int64 = (do local jv_t81: int64 = (do local jv_t70: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_TRAILING(GroupLayout__sget_Alignment())) local jv_t71: int64 = (do local jv_t68: int64 = (do local jv_t66: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t67: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t66, jv_t67) end) local jv_t69: int64 = MouseActionScriptInputJPanel__uget_okJButton(this) in jm_addComponent_1__hO(jv_t68, jv_t69) end) in jm_addGroup_1__hU(jv_t70, jv_t71) end) local jv_t82: int64 = (do local jv_t77: int64 = (do local jv_t74: int64 = (do local jv_t72: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t73: int64 = MouseActionScriptInputJPanel__uget_jLabel4(this) in jm_addComponent_1__hO(jv_t72, jv_t73) end) local jv_t75: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t76: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUII(jv_t74, jv_t75, 5, jv_t76) end) local jv_t78: int64 = MouseActionScriptInputJPanel__uget_mouseXJTextField(this) local jv_t79: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t80: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t77, jv_t78, jv_t79, 59, jv_t80) end) in jm_addGroup_1__hU(jv_t81, jv_t82) end) in jm_addGroup_1__hU(jv_t83, jv_t84) end) local jv_t86: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t85, jv_t86) end) local jv_t88: int64 = MouseActionScriptInputJPanel__uget_jLabel5(this) in jm_addComponent_1__hO(jv_t87, jv_t88) end) local jv_t90: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t89, jv_t90) end) local jv_t92: int64 = MouseActionScriptInputJPanel__uget_mouseYJTextField(this) local jv_t93: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t94: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t91, jv_t92, jv_t93, 62, jv_t94) end) in jm_addGroup_1__hU(jv_t95, jv_t96) end) in jm_addGroup_1__hU(jv_t97, jv_t98) end) in jm_addGroup_2__hUU(jv_t99, jv_t100, jv_t101) end) in jm_addGroup_1__hU(jv_t102, jv_t103) end)) in jm_addGroup_1__hU(jv_t104, jv_t105) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_mouseActionJDialogLayout, (do local jv_t170: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t171: int64 = jm_addContainerGap_0((do local jv_t168: int64 = (do local jv_t164: int64 = (do local jv_t162: int64 = (do local jv_t144: int64 = (do local jv_t142: int64 = (do local jv_t133: int64 = (do local jv_t131: int64 = (do local jv_t119: int64 = (do local jv_t117: int64 = (do local jv_t108: int64 = (do local jv_t106: int64 = jm_createSequentialGroup_0(l_mouseActionJDialogLayout) local jv_t107: int64 = MouseActionScriptInputJPanel__uget_titleJLabel(this) in jm_addComponent_1__hO(jv_t106, jv_t107) end) local jv_t109: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t108, jv_t109) end) local jv_t118: int64 = (do local jv_t112: int64 = (do local jv_t110: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t111: int64 = MouseActionScriptInputJPanel__uget_inputTypeJLabel(this) in jm_addComponent_1__hO(jv_t110, jv_t111) end) local jv_t113: int64 = MouseActionScriptInputJPanel__uget_inputAutomationTypeJComboBox(this) local jv_t114: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t115: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t116: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t112, jv_t113, jv_t114, jv_t115, jv_t116) end) in jm_addGroup_1__hU(jv_t117, jv_t118) end) local jv_t120: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t119, jv_t120) end) local jv_t132: int64 = (do local jv_t129: int64 = (do local jv_t121: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t122: int64 = MouseActionScriptInputJPanel__uget_jLabel2(this) local jv_t123: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t124: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t121, jv_t122, jv_t123, 15, jv_t124) end) local jv_t130: int64 = (do local jv_t127: int64 = (do local jv_t125: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t126: int64 = MouseActionScriptInputJPanel__uget_button1JCheckBox(this) in jm_addComponent_1__hO(jv_t125, jv_t126) end) local jv_t128: int64 = MouseActionScriptInputJPanel__uget_button2JCheckBox(this) in jm_addComponent_1__hO(jv_t127, jv_t128) end) in jm_addGroup_1__hU(jv_t129, jv_t130) end) in jm_addGroup_1__hU(jv_t131, jv_t132) end) local jv_t134: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t133, jv_t134) end) local jv_t143: int64 = (do local jv_t137: int64 = (do local jv_t135: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t136: int64 = MouseActionScriptInputJPanel__uget_jLabel6(this) in jm_addComponent_1__hO(jv_t135, jv_t136) end) local jv_t138: int64 = MouseActionScriptInputJPanel__uget_mouseDelayJTextField(this) local jv_t139: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t140: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t141: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t137, jv_t138, jv_t139, jv_t140, jv_t141) end) in jm_addGroup_1__hU(jv_t142, jv_t143) end) local jv_t145: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t144, jv_t145) end) local jv_t163: int64 = (do local jv_t157: int64 = (do local jv_t152: int64 = (do local jv_t150: int64 = (do local jv_t148: int64 = (do local jv_t146: int64 = jm_createParallelGroup_1__hU(l_mouseActionJDialogLayout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t147: int64 = MouseActionScriptInputJPanel__uget_jLabel3(this) in jm_addComponent_1__hO(jv_t146, jv_t147) end) local jv_t149: int64 = MouseActionScriptInputJPanel__uget_jLabel4(this) in jm_addComponent_1__hO(jv_t148, jv_t149) end) local jv_t151: int64 = MouseActionScriptInputJPanel__uget_jLabel5(this) in jm_addComponent_1__hO(jv_t150, jv_t151) end) local jv_t153: int64 = MouseActionScriptInputJPanel__uget_mouseYJTextField(this) local jv_t154: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t155: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t156: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t152, jv_t153, jv_t154, jv_t155, jv_t156) end) local jv_t158: int64 = MouseActionScriptInputJPanel__uget_mouseXJTextField(this) local jv_t159: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t160: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t161: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t157, jv_t158, jv_t159, jv_t160, jv_t161) end) in jm_addGroup_1__hU(jv_t162, jv_t163) end) local jv_t165: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t166: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t167: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUUI(jv_t164, jv_t165, jv_t166, jv_t167) end) local jv_t169: int64 = MouseActionScriptInputJPanel__uget_okJButton(this) in jm_addComponent_1__hO(jv_t168, jv_t169) end)) in jm_addGroup_1__hU(jv_t170, jv_t171) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel__u_setMinimumSize_1__hO(this, Dimension__new_2(100, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_mouseActionJButton(this), jr_str("Edit"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t172: int64 = MouseActionScriptInputJPanel__uget_mouseActionJButton(this) local jv_t173: int64 = MouseActionScriptInputJPanel_3__new_1(this) jm_addActionListener_1__hO(jv_t172, jv_t173) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(MouseActionScriptInputJPanel__uget_jLabel1(this), jr_str("Mouse:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t181: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t182: int64 = (do local jv_t179: int64 = (do local jv_t176: int64 = (do local jv_t174: int64 = jm_createSequentialGroup_0(l_layout) local jv_t175: int64 = MouseActionScriptInputJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t174, jv_t175) end) local jv_t177: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t178: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUII(jv_t176, jv_t177, 36, jv_t178) end) local jv_t180: int64 = MouseActionScriptInputJPanel__uget_mouseActionJButton(this) in jm_addComponent_1__hO(jv_t179, jv_t180) end) in jm_addGroup_1__hU(jv_t181, jv_t182) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t187: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t188: int64 = (do local jv_t185: int64 = (do local jv_t183: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t184: int64 = MouseActionScriptInputJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t183, jv_t184) end) local jv_t186: int64 = MouseActionScriptInputJPanel__uget_mouseActionJButton(this) in jm_addComponent_1__hO(jv_t185, jv_t186) end) in jm_addGroup_1__hU(jv_t187, jv_t188) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__m_button2JCheckBoxActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function MouseActionScriptInputJPanel__m_okJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		jm_update_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setVisible_1__hZ(jm_getMouseActionJDialog_0(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = MouseActionScriptInputJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(MouseActionScriptInputJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("okButtonActionPerformed") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInputJPanel__m_mouseActionJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_setVisible_1__hZ(jm_getMouseActionJDialog_0(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass MouseActionScriptInputJPanel_1 extends ActionListener
+-- jfield MouseActionScriptInputJPanel_1 jouter
+-- jouter MouseActionScriptInputJPanel_1 MouseActionScriptInputJPanel
+function MouseActionScriptInputJPanel_1__clinit(): int64
+	return 0
+end
+function MouseActionScriptInputJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function MouseActionScriptInputJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseActionScriptInputJPanel_1 local jv_t1: int64 = jsize_MouseActionScriptInputJPanel_1 in jnew(jv_t0, jv_t1) end)
+	MouseActionScriptInputJPanel_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseActionScriptInputJPanel_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	MouseActionScriptInputJPanel_1__u_okJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass MouseActionScriptInputJPanel_2 extends ActionListener
+-- jfield MouseActionScriptInputJPanel_2 jouter
+-- jouter MouseActionScriptInputJPanel_2 MouseActionScriptInputJPanel
+function MouseActionScriptInputJPanel_2__clinit(): int64
+	return 0
+end
+function MouseActionScriptInputJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function MouseActionScriptInputJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseActionScriptInputJPanel_2 local jv_t1: int64 = jsize_MouseActionScriptInputJPanel_2 in jnew(jv_t0, jv_t1) end)
+	MouseActionScriptInputJPanel_2__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseActionScriptInputJPanel_2__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	MouseActionScriptInputJPanel_2__u_button2JCheckBoxActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass MouseActionScriptInputJPanel_3 extends ActionListener
+-- jfield MouseActionScriptInputJPanel_3 jouter
+-- jouter MouseActionScriptInputJPanel_3 MouseActionScriptInputJPanel
+function MouseActionScriptInputJPanel_3__clinit(): int64
+	return 0
+end
+function MouseActionScriptInputJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function MouseActionScriptInputJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseActionScriptInputJPanel_3 local jv_t1: int64 = jsize_MouseActionScriptInputJPanel_3 in jnew(jv_t0, jv_t1) end)
+	MouseActionScriptInputJPanel_3__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInputJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseActionScriptInputJPanel_3__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	MouseActionScriptInputJPanel_3__u_mouseActionJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

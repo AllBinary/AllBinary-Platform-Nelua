@@ -1,0 +1,263 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.basket
+-- jclass BasketReview extends Object
+-- jfield BasketReview items
+global BasketReview__sinit: int64 = 0
+function BasketReview__clinit(): int64
+	if (BasketReview__sinit ~= 0) then
+		return 0
+	end
+	BasketReview__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasketReview__initFields(this: int64): int64
+	BasketReview__uset_items(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasketReview__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasketReview__initFields(this)
+	return 0
+end
+function BasketReview__new_0(): int64
+	BasketReview__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasketReview local jv_t1: int64 = jsize_BasketReview in jnew(jv_t0, jv_t1) end)
+	BasketReview__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasketReview__m_isValid_0(this: int64): int64
+	return 1
+end
+function BasketReview__m_addItem_1__pO(this: int64, p_item: int64): int64
+	local l_item: int64 = p_item
+	jm_add_1__hO(BasketReview__uget_items(this), l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasketReview__m_getItems_0(this: int64): int64
+	return BasketReview__uget_items(this)
+end
+function BasketReview__m_removeItem_1__pS(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	local l_itemArray: int64 = jm_toArray_0(BasketReview__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_itemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N72493: boolean = true
+		while true do
+			if (not jfirst_N72493) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72493 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jr_aget(l_itemArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0) then
+				jm_remove_1__hO(BasketReview__uget_items(this), l_item)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasketReview__m_adjustItem_2__pSS(this: int64, p_id: int64, p_num: int64): int64
+	local l_id: int64 = p_id
+	local l_num: int64 = p_num
+	local l_itemArray: int64 = jm_toArray_0(BasketReview__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_itemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N72864: boolean = true
+		while true do
+			if (not jfirst_N72864) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72864 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jr_aget(l_itemArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0) then
+				jm_setNumber_1__hS(l_item, l_num)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasketReview__m_getTotalWeight_0(this: int64): int64
+	local l_weightFloat: int64 = jd(0.0)
+	local l_itemArray: int64 = jm_toArray_0(BasketReview__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_itemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N73276: boolean = true
+		while true do
+			if (not jfirst_N73276) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73276 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jr_aget(l_itemArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_weightFloat = jd2f(jd((jf(l_weightFloat) + jf(jm_floatValue_0(Float__new_1(jm_getWeight_0(l_item)))))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(Float__new_1(l_weightFloat))
+end
+function BasketReview__m_getNumberOfItems_0(this: int64): int64
+	return Integer__new_1(jm_size_0(BasketReview__uget_items(this)))
+end
+function BasketReview__m_getIds_0(this: int64): int64
+	local l_idSet: int64 = HashSet__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_itemArray: int64 = jm_toArray_0(BasketReview__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_itemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N73741: boolean = true
+		while true do
+			if (not jfirst_N73741) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73741 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jr_aget(l_itemArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hS(l_idSet, jm_getId_0(l_item))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_idSet
+end
+function BasketReview__m_getNumberOf_1__pS(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	local l_itemArray: int64 = jm_toArray_0(BasketReview__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_itemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N74071: boolean = true
+		while true do
+			if (not jfirst_N74071) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74071 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jr_aget(l_itemArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_compareTo_1__hS(jm_getId_0(l_item), l_id) == 0) then
+				return Integer__new_1(jm_getNumber_0(l_item))
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Integer__new_1(0)
+end
+function BasketReview__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = jm_createElement_1__hS(l_document, BasketData__sget_BASKET())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_itemArray: int64 = jm_toArray_0(BasketReview__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_itemArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N74533: boolean = true
+		while true do
+			if (not jfirst_N74533) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74533 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_item: int64 = jr_aget(l_itemArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(ItemView__new_2(l_item, BasicArrayListD__new_0()), l_document))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

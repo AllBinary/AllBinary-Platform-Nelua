@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.input
+-- jclass AllBinarySensorManager extends Object
+-- jfield AllBinarySensorManager ORIENTATION_SENSOR_INPUT ORIENTATION_TYPE list
+global AllBinarySensorManager__sinit: int64 = 0
+global AllBinarySensorManager__sv_instance: int64 = 0
+function AllBinarySensorManager__sget_instance(): int64
+	AllBinarySensorManager__clinit()
+	return AllBinarySensorManager__sv_instance
+end
+function AllBinarySensorManager__sset_instance(v: int64): int64
+	AllBinarySensorManager__clinit()
+	AllBinarySensorManager__sv_instance = v
+	return v
+end
+function AllBinarySensorManager__clinit(): int64
+	if (AllBinarySensorManager__sinit ~= 0) then
+		return 0
+	end
+	AllBinarySensorManager__sinit = 1
+	Object__clinit()
+	AllBinarySensorManager__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function AllBinarySensorManager__initFields(this: int64): int64
+	AllBinarySensorManager__uset_ORIENTATION_SENSOR_INPUT(this, jr_str("Orientation Sensor Input"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinarySensorManager__uset_ORIENTATION_TYPE(this, jr_str("Orientation Type"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinarySensorManager__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinarySensorManager__s_getInstance_0(): int64
+	AllBinarySensorManager__clinit()
+	if (do local jl_t0: int64 = AllBinarySensorManager__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		AllBinarySensorManager__sset_instance(AllBinarySensorManager__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return AllBinarySensorManager__sget_instance()
+end
+function AllBinarySensorManager__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinarySensorManager__initFields(this)
+	return 0
+end
+function AllBinarySensorManager__new_0(): int64
+	AllBinarySensorManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinarySensorManager local jv_t1: int64 = jsize_AllBinarySensorManager in jnew(jv_t0, jv_t1) end)
+	AllBinarySensorManager__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinarySensorManager__m_init_0(this: int64): int64
+	return 0
+end
+function AllBinarySensorManager__m_getSensorNamesList_0(this: int64): int64
+	return AllBinarySensorManager__uget_list(this)
+end
+function AllBinarySensorManager__m_shutdown_0(this: int64): int64
+	return 0
+end
+

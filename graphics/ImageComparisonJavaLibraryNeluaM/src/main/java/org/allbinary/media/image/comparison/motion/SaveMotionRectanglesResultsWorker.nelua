@@ -1,0 +1,133 @@
+-- jpackage org.allbinary.media.image.comparison.motion
+-- jclass SaveMotionRectanglesResultsWorker extends Object implements MotionRectanglesResultsListener
+-- jfield SaveMotionRectanglesResultsWorker logUtil commonStrings running motionRectanglesVector
+global SaveMotionRectanglesResultsWorker__sinit: int64 = 0
+function SaveMotionRectanglesResultsWorker__clinit(): int64
+	if (SaveMotionRectanglesResultsWorker__sinit ~= 0) then
+		return 0
+	end
+	SaveMotionRectanglesResultsWorker__sinit = 1
+	Object__clinit()
+	return 0
+end
+function SaveMotionRectanglesResultsWorker__initFields(this: int64): int64
+	SaveMotionRectanglesResultsWorker__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	SaveMotionRectanglesResultsWorker__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SaveMotionRectanglesResultsWorker__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SaveMotionRectanglesResultsWorker__initFields(this)
+	SaveMotionRectanglesResultsWorker__uset_motionRectanglesVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SaveMotionRectanglesResultsWorker__new_0(): int64
+	SaveMotionRectanglesResultsWorker__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SaveMotionRectanglesResultsWorker local jv_t1: int64 = jsize_SaveMotionRectanglesResultsWorker in jnew(jv_t0, jv_t1) end)
+	SaveMotionRectanglesResultsWorker__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SaveMotionRectanglesResultsWorker__m_getMotionRectanglesVector_0(this: int64): int64
+	return SaveMotionRectanglesResultsWorker__uget_motionRectanglesVector(this)
+end
+function SaveMotionRectanglesResultsWorker__m_onMotionRectanglesImageComparisonResultsEvent_1__pO(this: int64, p_motionRectanglesResultsEvent: int64): int64
+	local l_motionRectanglesResultsEvent: int64 = p_motionRectanglesResultsEvent
+	jm_add_1__hO(jm_getMotionRectanglesVector_0(this), l_motionRectanglesResultsEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_run_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SaveMotionRectanglesResultsWorker__m_onEvent_1__pO(this: int64, p_allBinaryEventObject: int64): int64
+	local l_allBinaryEventObject: int64 = p_allBinaryEventObject
+	jm_onMotionRectanglesImageComparisonResultsEvent_1__hO(this, l_allBinaryEventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SaveMotionRectanglesResultsWorker__m_isRunning_0(this: int64): int64
+	return SaveMotionRectanglesResultsWorker__uget_running(this)
+end
+function SaveMotionRectanglesResultsWorker__m_setRunning_1__pZ(this: int64, p_running: int64): int64
+	local l_running: int64 = p_running
+	SaveMotionRectanglesResultsWorker__uset_running(this, l_running)
+	return 0
+end
+function SaveMotionRectanglesResultsWorker__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = SaveMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t1: int64 = jgetf_START(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_timeHelper: int64 = TimeDelayHelper__new_1(1000)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setStartTimeTNT_0(l_timeHelper)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_motionRectanglesResultsEvent: int64 = jm_get_1__hI(jm_getMotionRectanglesVector_0(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_motionRectangles: int64 = jm_getMotionRectangles_0(l_motionRectanglesResultsEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = MotionRectanglesImageInputOutput__new_0() local jv_t5: int64 = l_motionRectangles local jv_t6: int64 = jm_getFrame_0(l_motionRectanglesResultsEvent) jm_save_2__hOU(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_remove_1__hO(jm_getMotionRectanglesVector_0(this), l_motionRectangles)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t9: int64 = SaveMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t10: int64 = (do local jv_t7: int64 = jgetf_ELAPSED(CommonLabels__s_getInstance_0()) local jv_t8: int64 = jr_strOfLong(jm_getElapsedTNT_0(l_timeHelper)) in jr_concat(jv_t7, jv_t8) end) local jv_t11: int64 = this local jv_t12: int64 = jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t13: int64 = SaveMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t14: int64 = jgetf_END(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t15: int64 = this local jv_t16: int64 = jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t17: int64 = SaveMotionRectanglesResultsWorker__uget_logUtil(this) local jv_t18: int64 = jgetf_EXCEPTION(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t19: int64 = this local jv_t20: int64 = jgetf_RUN(SaveMotionRectanglesResultsWorker__uget_commonStrings(this)) local jv_t21: int64 = l_e jm_put_4__hSOSU(jv_t17, jv_t18, jv_t19, jv_t20, jv_t21) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

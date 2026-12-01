@@ -1,0 +1,548 @@
+-- jpackage org.allbinary.business.backup
+-- jclass BlisketBackupFactory extends Object
+-- jfield BlisketBackupFactory logUtil stringUtil commonStrings directory
+global BlisketBackupFactory__sinit: int64 = 0
+global BlisketBackupFactory__sv_instance: int64 = 0
+function BlisketBackupFactory__sget_instance(): int64
+	BlisketBackupFactory__clinit()
+	return BlisketBackupFactory__sv_instance
+end
+function BlisketBackupFactory__sset_instance(v: int64): int64
+	BlisketBackupFactory__clinit()
+	BlisketBackupFactory__sv_instance = v
+	return v
+end
+function BlisketBackupFactory__clinit(): int64
+	if (BlisketBackupFactory__sinit ~= 0) then
+		return 0
+	end
+	BlisketBackupFactory__sinit = 1
+	Object__clinit()
+	BlisketBackupFactory__sv_instance = BlisketBackupFactory__new_0()
+	return 0
+end
+function BlisketBackupFactory__initFields(this: int64): int64
+	BlisketBackupFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BlisketBackupFactory__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BlisketBackupFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BlisketBackupFactory__uset_directory(this, Directory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BlisketBackupFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BlisketBackupFactory__initFields(this)
+end
+function BlisketBackupFactory__new_0(): int64
+	BlisketBackupFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BlisketBackupFactory local jv_t1: int64 = jsize_BlisketBackupFactory in jnew(jv_t0, jv_t1) end)
+	BlisketBackupFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BlisketBackupFactory__s_getInstance_0(): int64
+	BlisketBackupFactory__clinit()
+	return BlisketBackupFactory__sget_instance()
+end
+function BlisketBackupFactory__m_getFileBasicArrayList_1__pS(this: int64, p_pathString: int64): int64
+	local l_pathString: int64 = p_pathString
+	local l_path: int64 = AbPath__new_2(l_pathString, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_file: int64 = AbFile__s_createAbFileFromAbPath_1__hO(l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_search_2__hOZ(BlisketBackupFactory__uget_directory(this), l_file, 1)
+end
+function BlisketBackupFactory__m_backup_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BlisketBackupFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("backup()") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_BACKUP_PATH(PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_backupPath: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_path: int64 = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileBasicArrayList: int64 = jm_getFileBasicArrayList_1__hS(this, l_backupPath)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_backup_2__hOS(this, l_fileBasicArrayList, jr_concat(jm_toFileSystemString_0(l_path), jr_str("backup.zip")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("backup()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BlisketBackupFactory__m_backupViews_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BlisketBackupFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("backupViews()") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_BACKUP_PATH(PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_backupPath: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_path: int64 = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeFrontsEntity: int64 = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeFrontNamesBasicArrayList: int64 = jm_getStoreFrontNames_0(l_storeFrontsEntity)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_storeFrontNamesBasicArrayList)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nextStore: int64 = 0
+		local l_viewsPath: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N75444: boolean = true
+			while true do
+				if (not jfirst_N75444) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N75444 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_nextStore = jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jgetf_VIEWS_PATH(PATH_GLOBALS__s_getInstance_0()))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_nextStore)
+				if (jexc ~= 0) then
+					break
+				end
+				l_viewsPath = jm_toString_0(l_stringBuffer)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Backup Store Views: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_nextStore)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" from: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_viewsPath)
+				if (jexc ~= 0) then
+					break
+				end
+				PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), this, jr_str("backupViews()"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_addAllList_1__hO(l_fileBasicArrayList, jm_getFileBasicArrayList_1__hS(this, l_viewsPath))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_backup_2__hOS(this, l_fileBasicArrayList, jr_concat(jm_toFileSystemString_0(l_path), jr_str("backupViews.zip")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("backupViews()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BlisketBackupFactory__m_backupResources_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BlisketBackupFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("backupResources()") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_BACKUP_PATH(PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_backupPath: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_path: int64 = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeFrontsEntity: int64 = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeFrontNamesBasicArrayList: int64 = jm_getStoreFrontNames_0(l_storeFrontsEntity)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_storeFrontNamesBasicArrayList)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nextStore: int64 = 0
+		local l_storeFrontInterface: int64 = 0
+		local l_resourcesPath: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N76794: boolean = true
+			while true do
+				if (not jfirst_N76794) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N76794 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_nextStore = jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				l_storeFrontInterface = jm_getStoreFrontInterface_1__hS(l_storeFrontsEntity, l_nextStore)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getCurrentHostNamePath_0(l_storeFrontInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getCategoryPath_0(l_storeFrontInterface))
+				if (jexc ~= 0) then
+					break
+				end
+				l_resourcesPath = jm_toString_0(l_stringBuffer)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Backup Store Resrouces: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_nextStore)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" from: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_resourcesPath)
+				if (jexc ~= 0) then
+					break
+				end
+				PreLogUtil__s_put_3__hSOS(jm_toString_0(l_stringBuffer), this, jr_str("backupResources()"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_addAllList_1__hO(l_fileBasicArrayList, jm_getFileBasicArrayList_1__hS(this, l_resourcesPath))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_backup_2__hOS(this, l_fileBasicArrayList, jr_concat(jm_toFileSystemString_0(l_path), jr_str("backupResources.zip")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("backupResources()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BlisketBackupFactory__m_backupJsps_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BlisketBackupFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("backupJsps()") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_BACKUP_PATH(PATH_GLOBALS__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_backupPath: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_path: int64 = AbPath__new_2(l_backupPath, jgetf_EMPTY_STRING(BlisketBackupFactory__uget_stringUtil(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileBasicArrayList: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeFrontsEntity: int64 = jm_getStoreFrontsEntityInstance_0(StoreFrontsEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_storeFrontNamesBasicArrayList: int64 = jm_getStoreFrontNames_0(l_storeFrontsEntity)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_storeFrontNamesBasicArrayList)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_nextStore: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N78134: boolean = true
+			while true do
+				if (not jfirst_N78134) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N78134 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_nextStore = jm_get_1__hI(l_storeFrontNamesBasicArrayList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Backup Store Jsps: "), l_nextStore), this, jr_str("backupJsps()"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getWebappPath_0())
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, l_nextStore)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_addAllList_1__hO(l_fileBasicArrayList, jm_getFileBasicArrayList_1__hS(this, jm_toString_0(l_stringBuffer)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_backup_2__hOS(this, l_fileBasicArrayList, jr_concat(jm_toFileSystemString_0(l_path), jr_str("backupJsps.zip")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("backupJsps()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BlisketBackupFactory__m_backup_2__pOS(this: int64, p_fileBasicArrayList: int64, p_zipFile: int64): int64
+	local l_fileBasicArrayList: int64 = p_fileBasicArrayList
+	local l_zipFile: int64 = p_zipFile
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("ZipFile: "))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_zipFile)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" BasicArrayList: "))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_fileBasicArrayList))
+		if (jexc ~= 0) then
+			break
+		end
+		PreLogUtil__s_put_3__hSOS(jr_concat(jr_str("Creating Backup Zip File: "), jm_toString_0(l_stringBuffer)), this, jr_str("backup()"))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_create_2__hSO(ZipFileUtil__s_getInstance_0(), l_zipFile, l_fileBasicArrayList)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_putF_3__hSOS(BlisketBackupFactory__uget_logUtil(this), jr_str("Created Backup Zip File"), this, jr_str("backup()"))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = BlisketBackupFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(BlisketBackupFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("backup()") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,131 @@
+-- jpackage org.allbinary.logic.communication.smtp.event.handler
+-- jclass UserEmailEventHandler extends Object
+-- jfield UserEmailEventHandler emailVector emailInfo userEmailEventNameData
+global UserEmailEventHandler__sinit: int64 = 0
+function UserEmailEventHandler__clinit(): int64
+	if (UserEmailEventHandler__sinit ~= 0) then
+		return 0
+	end
+	UserEmailEventHandler__sinit = 1
+	Object__clinit()
+	return 0
+end
+function UserEmailEventHandler__initFields(this: int64): int64
+	return 0
+end
+function UserEmailEventHandler__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserEmailEventHandler__initFields(this)
+	UserEmailEventHandler__uset_emailVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserEmailEventHandler__new_0(): int64
+	UserEmailEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserEmailEventHandler local jv_t1: int64 = jsize_UserEmailEventHandler in jnew(jv_t0, jv_t1) end)
+	UserEmailEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserEmailEventHandler__m_receiveEmailInfo_2__pOO(this: int64, p_userEmailEventNameData: int64, p_emailInfo: int64): int64
+	local l_userEmailEventNameData: int64 = p_userEmailEventNameData
+	local l_emailInfo: int64 = p_emailInfo
+	UserEmailEventHandler__uset_userEmailEventNameData(this, l_userEmailEventNameData)
+	UserEmailEventHandler__uset_emailInfo(this, l_emailInfo)
+	jm_fireEmailEvent_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserEmailEventHandler__m_addListener_1__pO(this: int64, p_vector: int64): int64
+	local l_vector: int64 = p_vector
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N68325: boolean = true
+		while true do
+			if (not jfirst_N68325) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68325 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_userEmailEventListenerInterface: int64 = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addListener_1__hO(this, l_userEmailEventListenerInterface)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserEmailEventHandler__m_addListener_1__pO(this: int64, p_emailEventListenerInterface: int64): int64
+	local l_emailEventListenerInterface: int64 = p_emailEventListenerInterface
+	jm_add_1__hO(UserEmailEventHandler__uget_emailVector(this), l_emailEventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserEmailEventHandler__m_removeListener_1__pO(this: int64, p_emailEventListenerInterface: int64): int64
+	local l_emailEventListenerInterface: int64 = p_emailEventListenerInterface
+	jm_remove_1__hO(UserEmailEventHandler__uget_emailVector(this), l_emailEventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserEmailEventHandler__m_fireEmailEvent_0(this: int64): int64
+	local l_emailEvent: int64 = (do local jv_t0: int64 = this local jv_t1: int64 = UserEmailEventHandler__uget_userEmailEventNameData(this) local jv_t2: int64 = UserEmailEventHandler__uget_emailInfo(this) in EmailEvent__new_4(jv_t0, jv_t1, jv_t2, 0) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(UserEmailEventHandler__uget_emailVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N68826: boolean = true
+		while true do
+			if (not jfirst_N68826) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68826 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_emailEventListenerInterface: int64 = jm_get_1__hI(UserEmailEventHandler__uget_emailVector(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_onEmailSendRequest_1__hO(l_emailEventListenerInterface, l_emailEvent)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,11 @@
+-- jpackage javax.microedition.khronos.opengles
+-- jinterface GL11 extends GL10
+global GL11__sinit: int64 = 0
+function GL11__clinit(): int64
+	if (GL11__sinit ~= 0) then
+		return 0
+	end
+	GL11__sinit = 1
+	return 0
+end
+

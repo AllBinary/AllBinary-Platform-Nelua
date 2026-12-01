@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.game.input
+-- jclass InputProcessor extends Object
+-- jfield InputProcessor gameInputStrings
+global InputProcessor__sinit: int64 = 0
+function InputProcessor__clinit(): int64
+	if (InputProcessor__sinit ~= 0) then
+		return 0
+	end
+	InputProcessor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputProcessor__initFields(this: int64): int64
+	InputProcessor__uset_gameInputStrings(this, GameInputStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputProcessor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InputProcessor__initFields(this)
+end
+function InputProcessor__new_0(): int64
+	InputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputProcessor local jv_t1: int64 = jsize_InputProcessor in jnew(jv_t0, jv_t1) end)
+	InputProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputProcessor__m_keyPressedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	return 0
+end
+function InputProcessor__m_keyReleasedByDevice_3__pOII(this: int64, p_canvas: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_canvas: int64 = p_canvas
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	return 0
+end
+

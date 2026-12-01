@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass CommandRunnable extends Object implements Runnable
+-- jfield CommandRunnable logUtil commonStrings commandFormInputProcessor command
+global CommandRunnable__sinit: int64 = 0
+function CommandRunnable__clinit(): int64
+	if (CommandRunnable__sinit ~= 0) then
+		return 0
+	end
+	CommandRunnable__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CommandRunnable__initFields(this: int64): int64
+	CommandRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandRunnable__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandRunnable__init_2(this: int64, p_commandFormInputProcessor: int64, p_command: int64): int64
+	local l_commandFormInputProcessor: int64 = p_commandFormInputProcessor
+	local l_command: int64 = p_command
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandRunnable__initFields(this)
+	CommandRunnable__uset_commandFormInputProcessor(this, l_commandFormInputProcessor)
+	CommandRunnable__uset_command(this, l_command)
+	return 0
+end
+function CommandRunnable__new_2(p_commandFormInputProcessor: int64, p_command: int64): int64
+	CommandRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommandRunnable local jv_t1: int64 = jsize_CommandRunnable in jnew(jv_t0, jv_t1) end)
+	CommandRunnable__init_2(this, p_commandFormInputProcessor, p_command)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CommandRunnable__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = CommandRunnable__uget_logUtil(this) local jv_t1: int64 = jgetf_START_RUNNABLE(CommandRunnable__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(CommandRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_canvas: int64 = jm_getCanvas_0(CommandRunnable__uget_commandFormInputProcessor(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_commandListener: int64 = jm_getCustomCommandListener_0(l_canvas)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_commandAction_2__hOO(l_commandListener, CommandRunnable__uget_command(this), l_canvas)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = CommandRunnable__uget_logUtil(this) local jv_t5: int64 = jgetf_END_RUNNABLE(CommandRunnable__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(CommandRunnable__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = CommandRunnable__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(CommandRunnable__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_RUN(CommandRunnable__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

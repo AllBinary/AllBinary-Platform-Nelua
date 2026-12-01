@@ -1,0 +1,79 @@
+-- jpackage org.allbinary.game.configuration.feature
+-- jclass GameFeatureChoiceGroups extends Object
+-- jfield GameFeatureChoiceGroups hashtable
+global GameFeatureChoiceGroups__sinit: int64 = 0
+global GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive: int64 = 0
+function GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive(): int64
+	GameFeatureChoiceGroups__clinit()
+	return GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive
+end
+function GameFeatureChoiceGroups__sset_gameFeatureChoiceGroupsExclusive(v: int64): int64
+	GameFeatureChoiceGroups__clinit()
+	GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive = v
+	return v
+end
+global GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple: int64 = 0
+function GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple(): int64
+	GameFeatureChoiceGroups__clinit()
+	return GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple
+end
+function GameFeatureChoiceGroups__sset_gameFeatureChoiceGroupsMultiple(v: int64): int64
+	GameFeatureChoiceGroups__clinit()
+	GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple = v
+	return v
+end
+function GameFeatureChoiceGroups__clinit(): int64
+	if (GameFeatureChoiceGroups__sinit ~= 0) then
+		return 0
+	end
+	GameFeatureChoiceGroups__sinit = 1
+	Object__clinit()
+	GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsExclusive = GameFeatureChoiceGroups__new_0()
+	GameFeatureChoiceGroups__sv_gameFeatureChoiceGroupsMultiple = GameFeatureChoiceGroups__new_0()
+	return 0
+end
+function GameFeatureChoiceGroups__initFields(this: int64): int64
+	GameFeatureChoiceGroups__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameFeatureChoiceGroups__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameFeatureChoiceGroups__initFields(this)
+	return 0
+end
+function GameFeatureChoiceGroups__new_0(): int64
+	GameFeatureChoiceGroups__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameFeatureChoiceGroups local jv_t1: int64 = jsize_GameFeatureChoiceGroups in jnew(jv_t0, jv_t1) end)
+	GameFeatureChoiceGroups__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameFeatureChoiceGroups__s_getExclusiveInstance_0(): int64
+	GameFeatureChoiceGroups__clinit()
+	return GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsExclusive()
+end
+function GameFeatureChoiceGroups__s_getMultipleInstance_0(): int64
+	GameFeatureChoiceGroups__clinit()
+	return GameFeatureChoiceGroups__sget_gameFeatureChoiceGroupsMultiple()
+end
+function GameFeatureChoiceGroups__m_get_0(this: int64): int64
+	return GameFeatureChoiceGroups__uget_hashtable(this)
+end
+function GameFeatureChoiceGroups__m_add_2__pSO(this: int64, p_name: int64, p_list: int64): int64
+	local l_name: int64 = p_name
+	local l_list: int64 = p_list
+	jm_put_2__hSO(GameFeatureChoiceGroups__uget_hashtable(this), l_name, l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

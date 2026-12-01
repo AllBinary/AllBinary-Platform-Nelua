@@ -1,0 +1,99 @@
+-- jpackage org.allbinary.media.graphics.geography.pathfinding
+-- jclass PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase
+-- jfield PathFindingNodeCostInfoFactory pathFindingNodeCostInfoAdjacencyList
+global PathFindingNodeCostInfoFactory__sinit: int64 = 0
+function PathFindingNodeCostInfoFactory__clinit(): int64
+	if (PathFindingNodeCostInfoFactory__sinit ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoFactory__sinit = 1
+	PathFindingNodeCostInfoFactoryBase__clinit()
+	return 0
+end
+function PathFindingNodeCostInfoFactory__initFields(this: int64): int64
+	return 0
+end
+function PathFindingNodeCostInfoFactory__init_1(this: int64, p_max: int64): int64
+	local l_max: int64 = p_max
+	PathFindingNodeCostInfoFactoryBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoFactory__initFields(this)
+	PathFindingNodeCostInfoFactory__uset_pathFindingNodeCostInfoAdjacencyList(this, jr_newArray2(l_max, l_max))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PathFindingNodeCostInfoFactory__new_1(p_max: int64): int64
+	PathFindingNodeCostInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathFindingNodeCostInfoFactory local jv_t1: int64 = jsize_PathFindingNodeCostInfoFactory in jnew(jv_t0, jv_t1) end)
+	PathFindingNodeCostInfoFactory__init_1(this, p_max)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PathFindingNodeCostInfoFactory__m_create_5__pOOOLL(this: int64, p_geographicMapInterface: int64, p_goingToGeographicMapCellPosition: int64, p_geographicMapCellPosition: int64, p_costFromStart: int64, p_costToEnd: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_goingToGeographicMapCellPosition: int64 = p_goingToGeographicMapCellPosition
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_costFromStart: int64 = p_costFromStart
+	local l_costToEnd: int64 = p_costToEnd
+	jm_getInstance_4__hOOLL(this, l_goingToGeographicMapCellPosition, l_geographicMapCellPosition, l_costFromStart, l_costToEnd)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PathFindingNodeCostInfoFactory__m_getInstance_4__pOOLL(this: int64, p_goingToGeographicMapCellPosition: int64, p_geographicMapCellPosition: int64, p_costFromStart: int64, p_costToEnd: int64): int64
+	local l_goingToGeographicMapCellPosition: int64 = p_goingToGeographicMapCellPosition
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_costFromStart: int64 = p_costFromStart
+	local l_costToEnd: int64 = p_costToEnd
+	local l_pathFindingNodeCostInfo: int64 = jm_getInstance_2__hOO(this, l_goingToGeographicMapCellPosition, l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_pathFindingNodeCostInfo == 0) then
+		l_pathFindingNodeCostInfo = PathFindingNodeCostInfo__new_2(l_costFromStart, l_costToEnd)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setCalculatedTotalCost_0(l_pathFindingNodeCostInfo)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = (do local jv_t0: int64 = PathFindingNodeCostInfoFactory__uget_pathFindingNodeCostInfoAdjacencyList(this) local jv_t1: int64 = jm_getId_0(l_geographicMapCellPosition) in jr_aget(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getId_0(l_goingToGeographicMapCellPosition) local jv_t4: int64 = l_pathFindingNodeCostInfo jr_aset(jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setCostFromStart_1__hL(l_pathFindingNodeCostInfo, l_costFromStart)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setCostToEnd_1__hL(l_pathFindingNodeCostInfo, l_costToEnd)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setCalculatedTotalCost_0(l_pathFindingNodeCostInfo)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_pathFindingNodeCostInfo
+end
+function PathFindingNodeCostInfoFactory__m_getInstance_2__pOO(this: int64, p_goingToFromGeographicMapCellPosition: int64, p_geographicMapCellPosition: int64): int64
+	local l_goingToFromGeographicMapCellPosition: int64 = p_goingToFromGeographicMapCellPosition
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	return (do local jv_t2: int64 = (do local jv_t0: int64 = PathFindingNodeCostInfoFactory__uget_pathFindingNodeCostInfoAdjacencyList(this) local jv_t1: int64 = jm_getId_0(l_geographicMapCellPosition) in jr_aget(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getId_0(l_goingToFromGeographicMapCellPosition) in jr_aget(jv_t2, jv_t3) end)
+end
+function PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO(this: int64, p_geographicMapInterface: int64, p_comingFromGeographicMapCellPosition: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_comingFromGeographicMapCellPosition: int64 = p_comingFromGeographicMapCellPosition
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	return jgetf_totalCostP(jm_getInstance_2__hOO(this, l_comingFromGeographicMapCellPosition, l_geographicMapCellPosition))
+end
+

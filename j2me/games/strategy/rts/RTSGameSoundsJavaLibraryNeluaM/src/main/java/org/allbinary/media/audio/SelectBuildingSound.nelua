@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.media.audio
+-- jclass SelectBuildingSound extends CompositeSound
+global SelectBuildingSound__sinit: int64 = 0
+global SelectBuildingSound__sv_soundInterface: int64 = 0
+function SelectBuildingSound__sget_soundInterface(): int64
+	SelectBuildingSound__clinit()
+	return SelectBuildingSound__sv_soundInterface
+end
+function SelectBuildingSound__sset_soundInterface(v: int64): int64
+	SelectBuildingSound__clinit()
+	SelectBuildingSound__sv_soundInterface = v
+	return v
+end
+function SelectBuildingSound__clinit(): int64
+	if (SelectBuildingSound__sinit ~= 0) then
+		return 0
+	end
+	SelectBuildingSound__sinit = 1
+	CompositeSound__clinit()
+	SelectBuildingSound__sv_soundInterface = SelectBuildingSound__new_0()
+	return 0
+end
+function SelectBuildingSound__initFields(this: int64): int64
+	return 0
+end
+function SelectBuildingSound__init_0(this: int64): int64
+	CompositeSound__init_1(this, jr_str("resource:/wav/select_building.wav"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectBuildingSound__initFields(this)
+	return 0
+end
+function SelectBuildingSound__new_0(): int64
+	SelectBuildingSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SelectBuildingSound local jv_t1: int64 = jsize_SelectBuildingSound in jnew(jv_t0, jv_t1) end)
+	SelectBuildingSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SelectBuildingSound__s_getInstance_0(): int64
+	SelectBuildingSound__clinit()
+	return SelectBuildingSound__sget_soundInterface()
+end
+

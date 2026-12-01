@@ -1,0 +1,101 @@
+-- jpackage org.allbinary.game.behavior.topview.placement
+-- jclass AllAnimationsEverywhereTileMapPlacementVisitor extends TileMapPlacementVisitor
+global AllAnimationsEverywhereTileMapPlacementVisitor__sinit: int64 = 0
+function AllAnimationsEverywhereTileMapPlacementVisitor__clinit(): int64
+	if (AllAnimationsEverywhereTileMapPlacementVisitor__sinit ~= 0) then
+		return 0
+	end
+	AllAnimationsEverywhereTileMapPlacementVisitor__sinit = 1
+	TileMapPlacementVisitor__clinit()
+	return 0
+end
+function AllAnimationsEverywhereTileMapPlacementVisitor__initFields(this: int64): int64
+	return 0
+end
+function AllAnimationsEverywhereTileMapPlacementVisitor__init_0(this: int64): int64
+	TileMapPlacementVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AllAnimationsEverywhereTileMapPlacementVisitor__initFields(this)
+end
+function AllAnimationsEverywhereTileMapPlacementVisitor__new_0(): int64
+	AllAnimationsEverywhereTileMapPlacementVisitor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllAnimationsEverywhereTileMapPlacementVisitor local jv_t1: int64 = jsize_AllAnimationsEverywhereTileMapPlacementVisitor in jnew(jv_t0, jv_t1) end)
+	AllAnimationsEverywhereTileMapPlacementVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllAnimationsEverywhereTileMapPlacementVisitor__m_visit_2__pOA(this: int64, p_lastMap: int64, p_mapData: int64): int64
+	local l_lastMap: int64 = p_lastMap
+	local l_mapData: int64 = p_mapData
+	local l_size: int64 = jr_alen(l_mapData)
+	local l_size2: int64 = ji((jr_alen(jr_aget(l_mapData, 0)) - 7))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N67621: boolean = true
+		while true do
+			if (not jfirst_N67621) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67621 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do
+				local l_index2: int64 = 0
+				local jfirst_N67629: boolean = true
+				while true do
+					if (not jfirst_N67629) then
+						l_index2 = ji((l_index2 + 7))
+					end
+					jfirst_N67629 = false
+					if (not (l_index2 < l_size2)) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), l_index2, 1)
+					if (jexc ~= 0) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), ji((l_index2 + 1)), 17)
+					if (jexc ~= 0) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), ji((l_index2 + 2)), 33)
+					if (jexc ~= 0) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), ji((l_index2 + 3)), 49)
+					if (jexc ~= 0) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), ji((l_index2 + 4)), 65)
+					if (jexc ~= 0) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), ji((l_index2 + 5)), 81)
+					if (jexc ~= 0) then
+						break
+					end
+					jr_aset(jr_aget(l_mapData, l_index), ji((l_index2 + 6)), 97)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

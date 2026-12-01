@@ -1,0 +1,37 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonResource extends Object
+-- jfield TouchButtonResource RESOURCE HINT
+global TouchButtonResource__sinit: int64 = 0
+function TouchButtonResource__clinit(): int64
+	if (TouchButtonResource__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonResource__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TouchButtonResource__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonResource__init_2(this: int64, p_resource: int64, p_hint: int64): int64
+	local l_resource: int64 = p_resource
+	local l_hint: int64 = p_hint
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonResource__initFields(this)
+	TouchButtonResource__uset_RESOURCE(this, l_resource)
+	TouchButtonResource__uset_HINT(this, l_hint)
+	return 0
+end
+function TouchButtonResource__new_2(p_resource: int64, p_hint: int64): int64
+	TouchButtonResource__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonResource local jv_t1: int64 = jsize_TouchButtonResource in jnew(jv_t0, jv_t1) end)
+	TouchButtonResource__init_2(this, p_resource, p_hint)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

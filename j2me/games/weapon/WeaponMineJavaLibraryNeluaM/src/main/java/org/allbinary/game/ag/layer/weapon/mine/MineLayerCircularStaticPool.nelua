@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.game.ag.layer.weapon.mine
+-- jclass MineLayerCircularStaticPool extends Object
+global MineLayerCircularStaticPool__sinit: int64 = 0
+global MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL: int64 = 0
+function MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL(): int64
+	MineLayerCircularStaticPool__clinit()
+	return MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL
+end
+function MineLayerCircularStaticPool__sset_WEAPON_LAYER_CIRCULAR_STATIC_POOL(v: int64): int64
+	MineLayerCircularStaticPool__clinit()
+	MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = v
+	return v
+end
+function MineLayerCircularStaticPool__clinit(): int64
+	if (MineLayerCircularStaticPool__sinit ~= 0) then
+		return 0
+	end
+	MineLayerCircularStaticPool__sinit = 1
+	Object__clinit()
+	MineLayerCircularStaticPool__sv_WEAPON_LAYER_CIRCULAR_STATIC_POOL = WeaponLayerCircularPool__new_0()
+	return 0
+end
+function MineLayerCircularStaticPool__initFields(this: int64): int64
+	return 0
+end
+function MineLayerCircularStaticPool__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return MineLayerCircularStaticPool__initFields(this)
+end
+function MineLayerCircularStaticPool__new_0(): int64
+	MineLayerCircularStaticPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MineLayerCircularStaticPool local jv_t1: int64 = jsize_MineLayerCircularStaticPool in jnew(jv_t0, jv_t1) end)
+	MineLayerCircularStaticPool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MineLayerCircularStaticPool__s_init_1__pO(p_viewPositionFactoryInterface: int64): int64
+	MineLayerCircularStaticPool__clinit()
+	local l_viewPositionFactoryInterface: int64 = p_viewPositionFactoryInterface
+	MineCountedPickedUpLayerInterfaceFactory__s_init_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL() local jv_t1: int64 = MineLayerFactory__new_1(l_viewPositionFactoryInterface) jm_initAllBinaryLayerCircularPool_2__hOI(jv_t0, jv_t1, 20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MineLayerCircularStaticPool__s_getInstance_0(): int64
+	MineLayerCircularStaticPool__clinit()
+	return MineLayerCircularStaticPool__sget_WEAPON_LAYER_CIRCULAR_STATIC_POOL()
+end
+

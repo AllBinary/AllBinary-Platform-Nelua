@@ -1,0 +1,128 @@
+-- jpackage org.allbinary.game.layer.waypoint
+-- jclass WaypointLayer extends AdvancedRTSGameLayer
+global WaypointLayer__sinit: int64 = 0
+function WaypointLayer__clinit(): int64
+	if (WaypointLayer__sinit ~= 0) then
+		return 0
+	end
+	WaypointLayer__sinit = 1
+	AdvancedRTSGameLayer__clinit()
+	return 0
+end
+function WaypointLayer__initFields(this: int64): int64
+	return 0
+end
+function WaypointLayer__init_10(this: int64, p_remoteInfo: int64, p_parentLayer: int64, p_groupInterface: int64, p_rootName: int64, p_name: int64, p_animationInterfaceFactoryInterface: int64, p_proceduralAnimationInterfaceFactoryInterface: int64, p_rectangle: int64, p_x: int64, p_y: int64): int64
+	local l_remoteInfo: int64 = p_remoteInfo
+	local l_parentLayer: int64 = p_parentLayer
+	local l_groupInterface: int64 = p_groupInterface
+	local l_rootName: int64 = p_rootName
+	local l_name: int64 = p_name
+	local l_animationInterfaceFactoryInterface: int64 = p_animationInterfaceFactoryInterface
+	local l_proceduralAnimationInterfaceFactoryInterface: int64 = p_proceduralAnimationInterfaceFactoryInterface
+	local l_rectangle: int64 = p_rectangle
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do local jv_t0: int64 = this local jv_t1: int64 = l_remoteInfo local jv_t2: int64 = l_parentLayer local jv_t3: int64 = AdvancedRTSProperties__s_createProperties_0() local jv_t4: int64 = l_groupInterface local jv_t5: int64 = l_rootName local jv_t6: int64 = l_name local jv_t7: int64 = Health__new_1(1000) local jv_t8: int64 = NullRTSFormInputFactory__s_getInstance_0() local jv_t9: int64 = l_animationInterfaceFactoryInterface local jv_t10: int64 = l_animationInterfaceFactoryInterface local jv_t11: int64 = l_animationInterfaceFactoryInterface local jv_t12: int64 = l_animationInterfaceFactoryInterface local jv_t13: int64 = l_animationInterfaceFactoryInterface local jv_t14: int64 = l_proceduralAnimationInterfaceFactoryInterface local jv_t15: int64 = l_rectangle local jv_t16: int64 = l_x local jv_t17: int64 = l_y local jv_t18: int64 = TileLayerPositionIntoViewPosition__new_0() AdvancedRTSGameLayer__init_18(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, jv_t15, jv_t16, jv_t17, jv_t18) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointLayer__initFields(this)
+	jm_setCollidableInferface_1__hO(this, CollidableWaypointBehavior__new_1(1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t19: int64 = jm_getWaypointBehavior_0(this) local jv_t20: int64 = Waypoint__new_2(this, AttackSound__s_getInstance_0()) jm_setWaypoint_1__hO(jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAnimationInterface_1__hU(this, WaypointLayer__uget_indexedButShouldBeRotationAnimationInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointLayer__new_10(p_remoteInfo: int64, p_parentLayer: int64, p_groupInterface: int64, p_rootName: int64, p_name: int64, p_animationInterfaceFactoryInterface: int64, p_proceduralAnimationInterfaceFactoryInterface: int64, p_rectangle: int64, p_x: int64, p_y: int64): int64
+	WaypointLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WaypointLayer local jv_t1: int64 = jsize_WaypointLayer in jnew(jv_t0, jv_t1) end)
+	WaypointLayer__init_10(this, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WaypointLayer__m_construct_1__pO(this: int64, p_rtsPlayerLayerInterface: int64): int64
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	WaypointLayer__uset_percentCompleteP(this, 100)
+	jm_initVisibility_1__hO(this, l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointLayer__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	if jt(jm_isVisible_0(this)) then
+		AdvancedRTSGameLayer__m_paint_1__hO(this, l_graphics)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function WaypointLayer__m_processTick_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	while true do
+		jm_nextFrame_0(WaypointLayer__uget_indexedButShouldBeRotationAnimationInterface(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = WaypointLayer__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(WaypointLayer__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("processTick") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointLayer__m_damage_2__pII(this: int64, p_damage: int64, p_damageType: int64): int64
+	local l_damage: int64 = p_damage
+	local l_damageType: int64 = p_damageType
+	return 0
+end
+function WaypointLayer__m_getDamage_1__pI(this: int64, p_damageType: int64): int64
+	local l_damageType: int64 = p_damageType
+	return 0
+end
+function WaypointLayer__m_setDestroyed_1__pZ(this: int64, p_destroyed: int64): int64
+	local l_destroyed: int64 = p_destroyed
+	AdvancedRTSGameLayer__m_setDestroyed_1__hZ(this, l_destroyed)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isDestroyed_0(this)) then
+		jm_removeLayer_1__hO(WaypointCellPositionHistory__s_getInstance_0(), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function WaypointLayer__m_getType_0(this: int64): int64
+	return WaypointLayer__s_getStaticType_0()
+end
+function WaypointLayer__s_getStaticType_0(): int64
+	WaypointLayer__clinit()
+	return 4
+end
+function WaypointLayer__m_isSelfUpgradeable_0(this: int64): int64
+	return 0
+end
+

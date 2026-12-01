@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.graphics.font
+-- jclass FontDebugBase extends Object
+-- jfield FontDebugBase SET_FONT
+global FontDebugBase__sinit: int64 = 0
+global FontDebugBase__sv_instanceBase: int64 = 0
+function FontDebugBase__sget_instanceBase(): int64
+	FontDebugBase__clinit()
+	return FontDebugBase__sv_instanceBase
+end
+function FontDebugBase__sset_instanceBase(v: int64): int64
+	FontDebugBase__clinit()
+	FontDebugBase__sv_instanceBase = v
+	return v
+end
+function FontDebugBase__clinit(): int64
+	if (FontDebugBase__sinit ~= 0) then
+		return 0
+	end
+	FontDebugBase__sinit = 1
+	Object__clinit()
+	FontDebugBase__sv_instanceBase = FontDebugBase__new_0()
+	return 0
+end
+function FontDebugBase__initFields(this: int64): int64
+	FontDebugBase__uset_SET_FONT(this, jr_str("setFont"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FontDebugBase__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FontDebugBase__initFields(this)
+end
+function FontDebugBase__new_0(): int64
+	FontDebugBase__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FontDebugBase local jv_t1: int64 = jsize_FontDebugBase in jnew(jv_t0, jv_t1) end)
+	FontDebugBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FontDebugBase__s_getInstance_0(): int64
+	FontDebugBase__clinit()
+	return FontDebugBase__sget_instanceBase()
+end
+function FontDebugBase__m_debugMetrics_4__pODOO(this: int64, p_currentFont: int64, p_convertedTextSize: int64, p_displayMetrics: int64, p_stringBuffer: int64): int64
+	local l_currentFont: int64 = p_currentFont
+	local l_convertedTextSize: int64 = p_convertedTextSize
+	local l_displayMetrics: int64 = p_displayMetrics
+	local l_stringBuffer: int64 = p_stringBuffer
+	return 0
+end
+function FontDebugBase__m_debugDpi_2__pIO(this: int64, p_densityDpi: int64, p_stringBuffer: int64): int64
+	local l_densityDpi: int64 = p_densityDpi
+	local l_stringBuffer: int64 = p_stringBuffer
+	return 0
+end
+function FontDebugBase__m_debugDimension_4__pODIO(this: int64, p_currentFont: int64, p_convertedTextSize: int64, p_longestDimensionTotalPixels: int64, p_stringBuffer: int64): int64
+	local l_currentFont: int64 = p_currentFont
+	local l_convertedTextSize: int64 = p_convertedTextSize
+	local l_longestDimensionTotalPixels: int64 = p_longestDimensionTotalPixels
+	local l_stringBuffer: int64 = p_stringBuffer
+	return 0
+end
+

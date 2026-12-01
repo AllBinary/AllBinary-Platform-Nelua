@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass DomNodeListHelper extends Object
+global DomNodeListHelper__sinit: int64 = 0
+function DomNodeListHelper__clinit(): int64
+	if (DomNodeListHelper__sinit ~= 0) then
+		return 0
+	end
+	DomNodeListHelper__sinit = 1
+	Object__clinit()
+	return 0
+end
+function DomNodeListHelper__initFields(this: int64): int64
+	return 0
+end
+function DomNodeListHelper__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DomNodeListHelper__initFields(this)
+end
+function DomNodeListHelper__new_0(): int64
+	DomNodeListHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DomNodeListHelper local jv_t1: int64 = jsize_DomNodeListHelper in jnew(jv_t0, jv_t1) end)
+	DomNodeListHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DomNodeListHelper__s_getVector_1__pO(p_nodeList: int64): int64
+	DomNodeListHelper__clinit()
+	local l_nodeList: int64 = p_nodeList
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_getLength_0(l_nodeList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N67539: boolean = true
+		while true do
+			if (not jfirst_N67539) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67539 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jm_add_1__hS(l_vector, DomNodeHelper__s_getTextNodeValue_1__hU(jm_item_1__hI(l_nodeList, l_index)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_vector
+end
+

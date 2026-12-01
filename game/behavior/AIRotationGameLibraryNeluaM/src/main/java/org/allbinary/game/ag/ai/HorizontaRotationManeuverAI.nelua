@@ -1,0 +1,242 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass HorizontaRotationManeuverAI extends BasicAI implements ArtificialIntelligenceTransitionInterface
+-- jfield HorizontaRotationManeuverAI circularIndexUtil currentSpeedDivisor rotationAnimationInterface baseVelocityInterface velocityInterface
+global HorizontaRotationManeuverAI__sinit: int64 = 0
+function HorizontaRotationManeuverAI__clinit(): int64
+	if (HorizontaRotationManeuverAI__sinit ~= 0) then
+		return 0
+	end
+	HorizontaRotationManeuverAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function HorizontaRotationManeuverAI__initFields(this: int64): int64
+	HorizontaRotationManeuverAI__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstanceAt_2__hII(10, Integer__sget_MAX_VALUE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HorizontaRotationManeuverAI__uset_currentSpeedDivisor(this, 5)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__init_2(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HorizontaRotationManeuverAI__initFields(this)
+	local l_rotationAnimationInterfaceCompositeInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HorizontaRotationManeuverAI__uset_rotationAnimationInterface(this, jm_getRotationAnimationInterface_0(l_rotationAnimationInterfaceCompositeInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_velocityInterfaceCompositeInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HorizontaRotationManeuverAI__uset_baseVelocityInterface(this, jm_getVelocityProperties_0(l_velocityInterfaceCompositeInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HorizontaRotationManeuverAI__uset_velocityInterface(this, HorizontaRotationManeuverAI__uget_baseVelocityInterface(this))
+	local l_rotationAnimationInterface: int64 = HorizontaRotationManeuverAI__uget_rotationAnimationInterface(this)
+	local l_angleIncrementInfo: int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__new_2(p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	HorizontaRotationManeuverAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HorizontaRotationManeuverAI local jv_t1: int64 = jsize_HorizontaRotationManeuverAI in jnew(jv_t0, jv_t1) end)
+	HorizontaRotationManeuverAI__init_2(this, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HorizontaRotationManeuverAI__m_transition_0(this: int64): int64
+	local l_rotationAnimationInterface: int64 = HorizontaRotationManeuverAI__uget_rotationAnimationInterface(this)
+	local l_angleIncrementInfo: int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rotationAnimationInterfaceCompositeInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_allbinaryLayer: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_allbinaryLayer local jv_t1: int64 = jm_getXP_0(l_allbinaryLayer) local jv_t2: int64 = jm_getZP_0(l_allbinaryLayer) jm_setPosition_3__hIII(jv_t0, jv_t1, 1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_rotationAnimationInterface: int64 = (HorizontaRotationManeuverAI__uget_rotationAnimationInterface(this))
+	local l_angleIncrementInfo: int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_frame: int64 = jm_getFrame_0(HorizontaRotationManeuverAI__uget_rotationAnimationInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_ownerLayerInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((ji((do local jl_t0: int64 = jm_getXP_0(l_ownerLayerInterface) in (jl_t0 - jm_getWidth_0(l_ownerLayerInterface)) end)) <= 0) and (l_frame == jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo)))) then
+		jm_reverse_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_drop_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((do local jl_t2: int64 = ji((do local jl_t1: int64 = jm_getX2_0(l_ownerLayerInterface) in (jl_t1 + jm_getWidth_0(l_ownerLayerInterface)) end)) in (jl_t2 > jm_getLastWidth_0(l_displayInfo)) end) and (l_frame == jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)))) then
+		jm_reverse_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_accelerate_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_drop_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_index: int64 = jm_getIndex_0(HorizontaRotationManeuverAI__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jirem(l_index, HorizontaRotationManeuverAI__uget_currentSpeedDivisor(this)) == 0) and (jirem(l_index, 2) == 0)) then
+		BasicAI__m_processKeyAI_1__hU(this, Canvas__sget_UP())
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t5: int64 = HorizontaRotationManeuverAI__uget_velocityInterface(this) local jv_t6: int64 = (do local jv_t3: int64 = jm_getMaxForwardVelocity_0(HorizontaRotationManeuverAI__uget_velocityInterface(this)) local jv_t4: int64 = HorizontaRotationManeuverAI__uget_currentSpeedDivisor(this) in jidiv(jv_t3, jv_t4) end) jm_limitMaxXYVelocity_1__hI(jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_next_0(HorizontaRotationManeuverAI__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_frame == jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo))) then
+		BasicAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_frame == jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo))) then
+		BasicAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_POUND())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__m_reverse_0(this: int64): int64
+	local l_rotationAnimationInterface: int64 = HorizontaRotationManeuverAI__uget_rotationAnimationInterface(this)
+	local l_angleIncrementInfo: int64 = jm_getAngleIncrementInfo_0(jm_getAngleInfoP_0(l_rotationAnimationInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_frame: int64 = jm_getFrame_0(HorizontaRotationManeuverAI__uget_rotationAnimationInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_frame == jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo))) then
+		local l_rotationAnimationInterfaceCompositeInterface: int64 = jm_getOwnerLayerInterface_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface, jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_zero_0(HorizontaRotationManeuverAI__uget_baseVelocityInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_frame == jm_intValue_0(jgetf_RIGHT_FRAME(l_angleIncrementInfo))) then
+		local l_rotationAnimationInterfaceCompositeInterface_d1: int64 = jm_getOwnerLayerInterface_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setFrame_1__hI(l_rotationAnimationInterfaceCompositeInterface_d1, jm_intValue_0(jgetf_LEFT_FRAME(l_angleIncrementInfo)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_zero_0(HorizontaRotationManeuverAI__uget_baseVelocityInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__m_accelerate_0(this: int64): int64
+	if (HorizontaRotationManeuverAI__uget_currentSpeedDivisor(this) > 1) then
+		HorizontaRotationManeuverAI__uset_currentSpeedDivisor(this, ji((HorizontaRotationManeuverAI__uget_currentSpeedDivisor(this) - 1)))
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__m_drop_0(this: int64): int64
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_ownerLayerInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = jm_getYP_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t1: int64 = ji((do local jl_t0: int64 = jm_getY2_0(l_ownerLayerInterface) in (jl_t0 + jm_getHeight_0(l_ownerLayerInterface)) end)) in (jl_t1 > jm_getLastHeight_0(l_displayInfo)) end) then
+		l_y = 0
+	else
+		l_y = ji((l_y + ji((jm_getHeight_0(l_ownerLayerInterface) + 1))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t2: int64 = l_ownerLayerInterface local jv_t3: int64 = jm_getXP_0(l_ownerLayerInterface) local jv_t4: int64 = l_y local jv_t5: int64 = jm_getZP_0(l_ownerLayerInterface) jm_setPosition_3__hIII(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HorizontaRotationManeuverAI__m_getId_0(this: int64): int64
+	return ArtificialIntelligence__sget_AI_ID()
+end
+

@@ -1,0 +1,311 @@
+-- jpackage org.allbinary.image
+-- jclass ImageCacheBase extends Object
+-- jfield ImageCacheBase logUtil imageFactory hashtable SIZE widths heights listOfList availableListOfList volume nextIndex
+global ImageCacheBase__sinit: int64 = 0
+function ImageCacheBase__clinit(): int64
+	if (ImageCacheBase__sinit ~= 0) then
+		return 0
+	end
+	ImageCacheBase__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageCacheBase__initFields(this: int64): int64
+	ImageCacheBase__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_imageFactory(this, ImageFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_SIZE(this, 128)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_widths(this, jr_newArray(ImageCacheBase__uget_SIZE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_heights(this, jr_newArray(ImageCacheBase__uget_SIZE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_listOfList(this, jr_newArray(ImageCacheBase__uget_SIZE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_availableListOfList(this, jr_newArray(ImageCacheBase__uget_SIZE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_volume(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__uset_nextIndex(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCacheBase__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageCacheBase__initFields(this)
+	do
+		local l_index: int64 = ji((jr_alen(ImageCacheBase__uget_listOfList(this)) - 1))
+		local jfirst_N74824: boolean = true
+		while true do
+			if (not jfirst_N74824) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N74824 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			do local jv_t0: int64 = ImageCacheBase__uget_listOfList(this) local jv_t1: int64 = l_index local jv_t2: int64 = BasicArrayListD__new_0() jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = ji((jr_alen(ImageCacheBase__uget_availableListOfList(this)) - 1))
+		local jfirst_N74966: boolean = true
+		while true do
+			if (not jfirst_N74966) then
+				l_index_d1 = ji((l_index_d1 - 1))
+			end
+			jfirst_N74966 = false
+			if (not (l_index_d1 >= 0)) then
+				break
+			end
+			do local jv_t3: int64 = ImageCacheBase__uget_availableListOfList(this) local jv_t4: int64 = l_index_d1 local jv_t5: int64 = BasicArrayListD__new_0() jr_aset(jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCacheBase__new_0(): int64
+	ImageCacheBase__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageCacheBase local jv_t1: int64 = jsize_ImageCacheBase in jnew(jv_t0, jv_t1) end)
+	ImageCacheBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageCacheBase__m_getImage_1__pO(this: int64, p_resourceId: int64): int64
+	local l_resourceId: int64 = p_resourceId
+	local l_imageCanBeNull: int64 = jm_get_1__hO(ImageCacheBase__uget_hashtable(this), l_resourceId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_imageCanBeNull == 0) then
+		return NullImage__sget_NULL_IMAGE()
+	end
+	return l_imageCanBeNull
+end
+function ImageCacheBase__m_releaseAll_0(this: int64): int64
+	do
+		local l_index: int64 = ji((jr_alen(ImageCacheBase__uget_listOfList(this)) - 1))
+		local jfirst_N75322: boolean = true
+		while true do
+			if (not jfirst_N75322) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N75322 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_clear_0(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = jr_aget(ImageCacheBase__uget_availableListOfList(this), l_index) local jv_t1: int64 = jr_aget(ImageCacheBase__uget_listOfList(this), l_index) jm_addAllList_1__hO(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = ImageCacheBase__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("ImageCache: ")) local jv_t3: int64 = jm_toString_0(this) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("releaseAll") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCacheBase__m_getIndexWH_2__pII(this: int64, p_width: int64, p_height: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_foundIndex: int64 = (-1)
+	local l_size: int64 = jr_alen(ImageCacheBase__uget_widths(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N75701: boolean = true
+		while true do
+			if (not jfirst_N75701) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75701 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			if ((jr_aget(ImageCacheBase__uget_widths(this), l_index) == l_width) and (jr_aget(ImageCacheBase__uget_heights(this), l_index) == l_height)) then
+				l_foundIndex = l_index
+				return l_foundIndex
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_foundIndex
+end
+function ImageCacheBase__m_getFromAvailable_3__pIII(this: int64, p_foundIndex: int64, p_width: int64, p_height: int64): int64
+	local l_foundIndex: int64 = p_foundIndex
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	if (l_foundIndex ~= (-1)) then
+		if (jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_foundIndex)) > 0) then
+			local l_list: int64 = jr_aget(ImageCacheBase__uget_availableListOfList(this), l_foundIndex)
+			if (jexc ~= 0) then
+				return 0
+			end
+			return jm_removeAt_1__hI(l_list, ji((jm_size_0(l_list) - 1)))
+		end
+	end
+	return NullImage__sget_NULL_IMAGE()
+end
+function ImageCacheBase__m_get_3__pSII(this: int64, p_caller: int64, p_width: int64, p_height: int64): int64
+	local l_caller: int64 = p_caller
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCacheBase__m_getWithKey_1__pO(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageCacheBase__m_createImage_3__pSII(this: int64, p_caller: int64, p_width: int64, p_height: int64): int64
+	local l_caller: int64 = p_caller
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	return jm_createImage_3__hSII(ImageCacheBase__uget_imageFactory(this), l_caller, l_width, l_height)
+end
+function ImageCacheBase__m_createImageFromInputStream_2__pOO(this: int64, p_key: int64, p_inputStream: int64): int64
+	local l_key: int64 = p_key
+	local l_inputStream: int64 = p_inputStream
+	return jm_createImageFromInputStream_2__hOO(ImageCacheBase__uget_imageFactory(this), l_key, l_inputStream)
+end
+function ImageCacheBase__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((ImageCacheBase__uget_nextIndex(this) - 1))
+		local jfirst_N76842: boolean = true
+		while true do
+			if (not jfirst_N76842) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N76842 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			local l_width: int64 = jr_aget(ImageCacheBase__uget_widths(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_height: int64 = jr_aget(ImageCacheBase__uget_heights(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_total: int64 = jm_size_0(jr_aget(ImageCacheBase__uget_listOfList(this), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_totalAvailable: int64 = jm_size_0(jr_aget(ImageCacheBase__uget_availableListOfList(this), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" w: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_width)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" h: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_height)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_total)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" available: "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, l_totalAvailable)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function ImageCacheBase__m_getHashtableP_0(this: int64): int64
+	return ImageCacheBase__uget_hashtable(this)
+end
+function ImageCacheBase__m_init_1__pO(this: int64, p_image: int64): int64
+	local l_image: int64 = p_image
+	return 0
+end
+function ImageCacheBase__m_initProgress_0(this: int64): int64
+	return 0
+end
+

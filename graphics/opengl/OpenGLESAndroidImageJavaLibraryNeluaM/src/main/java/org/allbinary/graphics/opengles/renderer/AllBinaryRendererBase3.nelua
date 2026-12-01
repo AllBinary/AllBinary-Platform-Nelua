@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.graphics.opengles.renderer
+-- jclass AllBinaryRendererBase3 extends Object
+-- jfield AllBinaryRendererBase3 list
+global AllBinaryRendererBase3__sinit: int64 = 0
+function AllBinaryRendererBase3__clinit(): int64
+	if (AllBinaryRendererBase3__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryRendererBase3__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AllBinaryRendererBase3__initFields(this: int64): int64
+	AllBinaryRendererBase3__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryRendererBase3__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AllBinaryRendererBase3__initFields(this)
+end
+function AllBinaryRendererBase3__new_0(): int64
+	AllBinaryRendererBase3__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryRendererBase3 local jv_t1: int64 = jsize_AllBinaryRendererBase3 in jnew(jv_t0, jv_t1) end)
+	AllBinaryRendererBase3__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryRendererBase3__m_update_1__pO(this: int64, p_gl: int64): int64
+	local l_gl: int64 = p_gl
+	while (jm_size_0(AllBinaryRendererBase3__uget_list(this)) > 0) do
+		local l_openGLESImage: int64 = jm_removeAt_1__hI(AllBinaryRendererBase3__uget_list(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_openGLESImage ~= 0) then
+			jm_set_1__hO(l_openGLESImage, l_gl)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryRendererBase3__m_add_1__pO(this: int64, p_image: int64): int64
+	local l_image: int64 = p_image
+	jm_add_1__hO(AllBinaryRendererBase3__uget_list(this), l_image)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

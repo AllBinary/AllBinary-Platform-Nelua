@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.animation.text
+-- jclass CustomTextBoxIndexedAnimationFactory extends Object implements AnimationInterfaceFactoryInterface
+-- jfield CustomTextBoxIndexedAnimationFactory logUtil scaleProperties maxLength
+global CustomTextBoxIndexedAnimationFactory__sinit: int64 = 0
+function CustomTextBoxIndexedAnimationFactory__clinit(): int64
+	if (CustomTextBoxIndexedAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	CustomTextBoxIndexedAnimationFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CustomTextBoxIndexedAnimationFactory__initFields(this: int64): int64
+	CustomTextBoxIndexedAnimationFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomTextBoxIndexedAnimationFactory__init_2(this: int64, p_fontSize: int64, p_maxLength: int64): int64
+	local l_fontSize: int64 = p_fontSize
+	local l_maxLength: int64 = p_maxLength
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomTextBoxIndexedAnimationFactory__initFields(this)
+	CustomTextBoxIndexedAnimationFactory__uset_scaleProperties(this, ScaleProperties__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this), l_fontSize)
+	CustomTextBoxIndexedAnimationFactory__uset_maxLength(this, l_maxLength)
+	return 0
+end
+function CustomTextBoxIndexedAnimationFactory__new_2(p_fontSize: int64, p_maxLength: int64): int64
+	CustomTextBoxIndexedAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomTextBoxIndexedAnimationFactory local jv_t1: int64 = jsize_CustomTextBoxIndexedAnimationFactory in jnew(jv_t0, jv_t1) end)
+	CustomTextBoxIndexedAnimationFactory__init_2(this, p_fontSize, p_maxLength)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomTextBoxIndexedAnimationFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	local l_abToGBUtil: int64 = ABToGBUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_abCanvas: int64 = jgetf_abCanvas(l_abToGBUtil)
+	local l_font: int64 = (do local jv_t0: int64 = Font__sget_FACE_SYSTEM() local jv_t1: int64 = Font__sget_STYLE_PLAIN() local jv_t2: int64 = jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this)) in Font__s_getFont_3__hIII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_customTextBox: int64 = (do local jv_t3: int64 = jm_getCustomCommandListener_0(l_abCanvas) local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t6: int64 = CustomTextBoxIndexedAnimationFactory__uget_maxLength(this) local jv_t7: int64 = TextField__sget_ANY() local jv_t8: int64 = l_font local jv_t9: int64 = jm_getBackgroundBasicColor_0(jm_getLayerManager_0(l_abCanvas)) local jv_t10: int64 = jm_getForegroundBasicColor_0(jm_getLayerManager_0(l_abCanvas)) in CustomTextBox2__new_8(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CustomTextBoxIndexedAnimation__new_1(l_customTextBox)
+end
+function CustomTextBoxIndexedAnimationFactory__m_setInitialScale_1__pO(this: int64, p_scaleProperties: int64): int64
+	local l_scaleProperties: int64 = p_scaleProperties
+	local l_fontSize: int64 = jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this))
+	CustomTextBoxIndexedAnimationFactory__uset_scaleProperties(this, l_scaleProperties)
+	if (jgetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this)) < 6) then
+		jsetf_scaleHeight(CustomTextBoxIndexedAnimationFactory__uget_scaleProperties(this), l_fontSize)
+	end
+	return 0
+end
+

@@ -1,0 +1,402 @@
+-- jpackage admin.taghelpers
+-- jclass QuoteHelper extends BasicTable
+-- jfield QuoteHelper logUtil abeClientInformation weblisketSession storeFrontInterface portion
+global QuoteHelper__sinit: int64 = 0
+function QuoteHelper__clinit(): int64
+	if (QuoteHelper__sinit ~= 0) then
+		return 0
+	end
+	QuoteHelper__sinit = 1
+	BasicTable__clinit()
+	return 0
+end
+function QuoteHelper__initFields(this: int64): int64
+	QuoteHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	BasicTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteHelper__initFields(this)
+	local l_storeName: int64 = jm_get_1__hS(l_hashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_storeName ~= 0) then
+		QuoteHelper__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(l_storeName))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		QuoteHelper__uset_storeFrontInterface(this, StoreFront__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	QuoteHelper__uset_weblisketSession(this, WeblisketSession__new_2(l_hashMap, l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteHelper__uset_portion(this, Portion__new_1(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	QuoteHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_QuoteHelper local jv_t1: int64 = jsize_QuoteHelper in jnew(jv_t0, jv_t1) end)
+	QuoteHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function QuoteHelper__m_emailUser_1__pO(this: int64, p_quoteRequest: int64): int64
+	local l_quoteRequest: int64 = p_quoteRequest
+	local l_user: int64 = (do local jv_t0: int64 = UserEntityFactory__s_getInstance_0() local jv_t1: int64 = jm_getUserName_0(l_quoteRequest) in jm_getUser_1__hS(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_userEmailSubject: int64 = jr_str("Quote Request Receipt")
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("This is just a verification email. "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("We usually respond to quote request within 24 hours."))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0a\x0aThank You For Your Business."))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_userEmailTextBody: int64 = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_basicEmailInfo: int64 = StoreEmailInfo__new_3(QuoteHelper__uget_storeFrontInterface(this), l_userEmailSubject, l_userEmailTextBody)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_emailInfo: int64 = EmailInfo__new_1(l_basicEmailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_userEmailEventHandler: int64 = (do local jv_t2: int64 = UserEmailEventHandlerSingletons__s_getInstance_0() local jv_t3: int64 = QuoteHelper__uget_abeClientInformation(this) local jv_t4: int64 = UserEmailEventNameData__sget_QUOTEREQUEST() local jv_t5: int64 = l_user in jm_getInstance_3__hOUO(jv_t2, jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_receiveEmailInfo_2__hUO(l_userEmailEventHandler, UserEmailEventNameData__sget_QUOTEREQUEST(), l_emailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__m_emailAdmins_1__pO(this: int64, p_quoteRequest: int64): int64
+	local l_quoteRequest: int64 = p_quoteRequest
+	local l_adminEmailSubject: int64 = jr_str("Quote Request")
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aUserName: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getUserName_0(l_quoteRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aProject Info: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getProjectInfo_0(l_quoteRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aUser Comments: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getUserComments_0(l_quoteRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aBudget: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getBudget_0(l_quoteRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aTime Frame: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getTimeFrame_0(l_quoteRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("\x0aComments: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getComments_0(l_quoteRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adminEmailTextBody: int64 = jm_toString_0(l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_basicEmailInfo: int64 = StoreEmailInfo__new_3(QuoteHelper__uget_storeFrontInterface(this), l_adminEmailSubject, l_adminEmailTextBody)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_emailInfo: int64 = EmailInfo__new_1(l_basicEmailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeAdminUserEmailEventHandler: int64 = (do local jv_t0: int64 = AdminUserEmailEventHandlerSingletons__s_getInstance_0() local jv_t1: int64 = QuoteHelper__uget_abeClientInformation(this) local jv_t2: int64 = UserEmailEventNameData__sget_QUOTEREQUEST() in jm_getInstance_2__hOU(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_adminUserEmailEventHandler: int64 = (do local jv_t3: int64 = StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0() local jv_t4: int64 = UserEmailEventNameData__sget_QUOTEREQUEST() local jv_t5: int64 = QuoteHelper__uget_abeClientInformation(this) local jv_t6: int64 = QuoteHelper__uget_storeFrontInterface(this) in jm_getInstance_3__hUOO(jv_t3, jv_t4, jv_t5, jv_t6) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_receiveEmailInfo_2__hUO(l_storeAdminUserEmailEventHandler, UserEmailEventNameData__sget_QUOTEREQUEST(), l_emailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_receiveEmailInfo_2__hUO(l_adminUserEmailEventHandler, UserEmailEventNameData__sget_QUOTEREQUEST(), l_emailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__m_email_0(this: int64): int64
+	while true do
+		local l_quoteRequestEntity: int64 = jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_userName: int64 = jm_getUserName_0(QuoteHelper__uget_weblisketSession(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_vector: int64 = jm_getIds_1__hS(l_quoteRequestEntity, l_userName)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_id: int64 = 0
+		local l_size: int64 = jm_size_0(l_vector)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N79497: boolean = true
+			while true do
+				if (not jfirst_N79497) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N79497 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_nextId: int64 = jm_intValue_0((jm_get_1__hI(l_vector, l_index)))
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_id < l_nextId) then
+					l_id = l_nextId
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_quoteRequest: int64 = jm_get_2__hSI(l_quoteRequestEntity, l_userName, l_id)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_quoteRequest ~= 0) then
+			jm_emailUser_1__hO(this, l_quoteRequest)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_emailAdmins_1__hO(this, l_quoteRequest)
+			if (jexc ~= 0) then
+				break
+			end
+			return jr_str("Thank You For Your Business.<p/>")
+		else
+			jthrow(Exception__new_1(jr_str("No Quote Request")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = QuoteHelper__uget_logUtil(this) local jv_t3: int64 = jgetf_FAILURE(QuoteHelper__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("email") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Thank You For Your Business.<p>")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__m_drop_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_dropTable_0(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = QuoteHelper__uget_logUtil(this) local jv_t3: int64 = l_success local jv_t4: int64 = this local jv_t5: int64 = jgetf_DROP(QuoteHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop QuoteRequest table")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = QuoteHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_DROP(QuoteHelper__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hUOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__m_create_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_createTable_0(jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(QuoteHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create new QuoteRequest table")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = QuoteHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("create()") local jv_t8: int64 = l_e jm_put_4__hUOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__m_restore_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()) local jv_t2: int64 = QuoteHelper__uget_portion(this) in jm_restoreTable_2__hUO(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			jm_putF_3__hSOS(QuoteHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = QuoteHelper__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("restore()") local jv_t11: int64 = l_e jm_put_4__hUOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteHelper__m_backup_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = jm_getQuoteRequestEntityInstance_0(QuoteRequestEntityFactory__s_getInstance_0()) in jm_backupTable_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(QuoteHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = QuoteHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(QuoteHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("backup()") local jv_t10: int64 = l_e jm_put_4__hUOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

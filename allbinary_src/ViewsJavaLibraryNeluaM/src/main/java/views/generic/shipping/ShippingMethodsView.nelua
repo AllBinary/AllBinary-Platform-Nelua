@@ -1,0 +1,227 @@
+-- jpackage views.generic.shipping
+-- jclass ShippingMethodsView extends HttpStoreComponentView implements DomNodeInterface
+-- jfield ShippingMethodsView logUtil shippingMethods storeFrontInterface
+global ShippingMethodsView__sinit: int64 = 0
+function ShippingMethodsView__clinit(): int64
+	if (ShippingMethodsView__sinit ~= 0) then
+		return 0
+	end
+	ShippingMethodsView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function ShippingMethodsView__initFields(this: int64): int64
+	ShippingMethodsView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShippingMethodsView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ShippingMethodsView__initFields(this)
+	ShippingMethodsView__uset_storeFrontInterface(this, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ShippingMethodsView__uset_shippingMethods(this, (do local jv_t0: int64 = ShippingMethodsView__uget_abeClientInformation(this) local jv_t1: int64 = ShippingMethodsView__uget_storeFrontInterface(this) in ShippingMethods__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShippingMethodsView__new_1(p_transformInfoInterface: int64): int64
+	ShippingMethodsView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ShippingMethodsView local jv_t1: int64 = jsize_ShippingMethodsView in jnew(jv_t0, jv_t1) end)
+	ShippingMethodsView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ShippingMethodsView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_shippingMethodsNode: int64 = jm_createElement_1__hS(l_document, ShippingMethodsData__sget_SHIPPINGMETHODSORDERSUMMARIES())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_order: int64 = jm_getOrder_0(jm_getWeblisketSession_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_basket: int64 = jm_getBasket_0(jm_getOrder_0(jm_getWeblisketSession_0(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_shippingAddressesEntityInterface: int64 = (do local jv_t0: int64 = ShippingAddressesEntityFactory__s_getInstance_0() local jv_t1: int64 = jm_getUserName_0(jm_getWeblisketSession_0(this)) in jm_getInstance_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_streetAddress: int64 = jm_getDefault_0(l_shippingAddressesEntityInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_shippingVector: int64 = jm_get_0(ShippingMethodsView__uget_shippingMethods(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_shippingVector)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N73750: boolean = true
+			while true do
+				if (not jfirst_N73750) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73750 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_shippingMethodNode: int64 = jm_createElement_1__hS(l_document, ShippingMethodsData__sget_SHIPPINGMETHODORDERSUMMARY())
+				if (jexc ~= 0) then
+					break
+				end
+				local l_shipping: int64 = jm_get_1__hI(l_shippingVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_shippingView: int64 = l_shipping
+				jm_appendChild_1__hU(l_shippingMethodNode, jm_toXmlNode_1__hO(l_shippingView, l_document))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_shippingCost: int64 = jm_getCost_1__hO(l_shipping, l_order)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_subTotal: int64 = jm_getSubTotal_0(l_basket)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_taxRate: int64 = (do local jv_t5: int64 = (do local jv_t2: int64 = TaxFactory__s_getInstance_0() local jv_t3: int64 = ShippingMethodsView__uget_abeClientInformation(this) local jv_t4: int64 = ShippingMethodsView__uget_storeFrontInterface(this) in jm_getInstance_2__hUO(jv_t2, jv_t3, jv_t4) end) local jv_t6: int64 = l_streetAddress local jv_t7: int64 = ShippingMethodsView__uget_storeFrontInterface(this) in jm_getTaxRate_2__hOO(jv_t5, jv_t6, jv_t7) end)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_tax: int64 = Money__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				local l_total: int64 = Money__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_total, jm_toString_0(l_shippingCost))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_total, jm_toString_0(l_subTotal))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_tax, jm_toString_0(l_total))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_multiply_1__hO(l_tax, l_taxRate)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_total, jm_toString_0(l_tax))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_shippingMethodNode, (do local jv_t8: int64 = l_document local jv_t9: int64 = ShippingMethodsData__sget_SHIPPINGCOST() local jv_t10: int64 = jm_toString_0(l_shippingCost) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t8, jv_t9, jv_t10) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_shippingMethodNode, (do local jv_t11: int64 = l_document local jv_t12: int64 = ShippingMethodsData__sget_TAXRATE() local jv_t13: int64 = jm_toString_0(l_taxRate) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t11, jv_t12, jv_t13) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_shippingMethodNode, (do local jv_t14: int64 = l_document local jv_t15: int64 = ShippingMethodsData__sget_SUBTOTAL() local jv_t16: int64 = jm_toString_0(l_subTotal) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t14, jv_t15, jv_t16) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_shippingMethodNode, (do local jv_t17: int64 = l_document local jv_t18: int64 = ShippingMethodsData__sget_TAX() local jv_t19: int64 = jm_toString_0(l_tax) in ModDomHelper__s_createNameValueNodes_3__hOUS(jv_t17, jv_t18, jv_t19) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_shippingMethodNode, (do local jv_t20: int64 = l_document local jv_t21: int64 = ShippingMethodsData__sget_TOTAL() local jv_t22: int64 = jm_toString_0(l_total) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t20, jv_t21, jv_t22) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hU(l_shippingMethodNode, (do local jv_t23: int64 = l_document local jv_t24: int64 = jgetf_DEFAULT(EntryData__s_getInstance_0()) local jv_t25: int64 = jm_getName_0(jm_getDefault_0(ShippingMethodsView__uget_shippingMethods(this))) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t23, jv_t24, jv_t25) end))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hO(l_shippingMethodsNode, l_shippingMethodNode)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_shippingMethodsNode
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t26: int64 = LogConfigTypes__sget_LOGGING() local jv_t27: int64 = jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t26, jv_t27) end)) then
+			do local jv_t28: int64 = ShippingMethodsView__uget_logUtil(this) local jv_t29: int64 = jgetf_FAILURE(ShippingMethodsView__uget_commonStrings(this)) local jv_t30: int64 = this local jv_t31: int64 = jr_str("toXmlNode") local jv_t32: int64 = l_e jm_put_4__hSOSU(jv_t28, jv_t29, jv_t30, jv_t31, jv_t32) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShippingMethodsView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShippingMethodsView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to view ShippingMethods")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = ShippingMethodsView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(ShippingMethodsView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

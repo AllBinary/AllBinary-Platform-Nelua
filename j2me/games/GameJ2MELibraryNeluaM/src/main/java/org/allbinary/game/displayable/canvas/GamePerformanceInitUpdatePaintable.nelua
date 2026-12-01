@@ -1,0 +1,129 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GamePerformanceInitUpdatePaintable extends InitUpdatePaintable implements UpdateMyFontInterface
+-- jfield GamePerformanceInitUpdatePaintable halfHeight yArray myFontProcessor baseRefreshHelperCharArray defaultStringWidth RED
+global GamePerformanceInitUpdatePaintable__sinit: int64 = 0
+function GamePerformanceInitUpdatePaintable__clinit(): int64
+	if (GamePerformanceInitUpdatePaintable__sinit ~= 0) then
+		return 0
+	end
+	GamePerformanceInitUpdatePaintable__sinit = 1
+	InitUpdatePaintable__clinit()
+	return 0
+end
+function GamePerformanceInitUpdatePaintable__initFields(this: int64): int64
+	GamePerformanceInitUpdatePaintable__uset_halfHeight(this, jm_getLastHalfHeight_0(DisplayInfoSingleton__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = this local jv_t10: int64 = (do local jv_t0: int64 = ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) local jv_t1: int64 = ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) local jv_t2: int64 = ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 15)) local jv_t3: int64 = ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 15)) local jv_t4: int64 = ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 30)) local jv_t5: int64 = ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 30)) local jv_t6: int64 = ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 45)) local jv_t7: int64 = ji((ji((GamePerformanceInitUpdatePaintable__uget_halfHeight(this) + 30)) + 45)) local ja_t8: [8]int64 = {jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7} in jr_arrayOfN((@*[0]int64)(&ja_t8), 8) end) GamePerformanceInitUpdatePaintable__uset_yArray(jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePerformanceInitUpdatePaintable__uset_myFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePerformanceInitUpdatePaintable__uset_baseRefreshHelperCharArray(this, jr_newArray2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePerformanceInitUpdatePaintable__uset_RED(this, jm_intValue_0(jgetf_RED(BasicColorFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GamePerformanceInitUpdatePaintable__init_0(this: int64): int64
+	InitUpdatePaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GamePerformanceInitUpdatePaintable__initFields(this)
+end
+function GamePerformanceInitUpdatePaintable__new_0(): int64
+	GamePerformanceInitUpdatePaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GamePerformanceInitUpdatePaintable local jv_t1: int64 = jsize_GamePerformanceInitUpdatePaintable in jnew(jv_t0, jv_t1) end)
+	GamePerformanceInitUpdatePaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GamePerformanceInitUpdatePaintable__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePerformanceInitUpdatePaintable__uset_defaultStringWidth(this, MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GamePerformanceInitUpdatePaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GamePerformanceInitUpdatePaintable__m_init_0(this: int64): int64
+	return 0
+end
+function GamePerformanceInitUpdatePaintable__m_update_0(this: int64): int64
+	GamePerformanceInitUpdatePaintable__uset_baseRefreshHelperCharArray(this, jm_to2DCharArray_0(GameStatisticsFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GamePerformanceInitUpdatePaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(GamePerformanceInitUpdatePaintable__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setColor_1__hI(l_graphics, GamePerformanceInitUpdatePaintable__uget_RED(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_charArray: int64 = 0
+	local l_charArray2: int64 = 0
+	local l_size2: int64 = 0
+	local l_size3: int64 = 0
+	local l_size: int64 = ji((jr_alen(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(this)) - 2))
+	do
+		local l_index: int64 = l_size
+		local jfirst_N71240: boolean = true
+		while true do
+			if (not jfirst_N71240) then
+				l_index = ji((l_index - 2))
+			end
+			jfirst_N71240 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_charArray = jr_aget(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_charArray2 = jr_aget(GamePerformanceInitUpdatePaintable__uget_baseRefreshHelperCharArray(this), ji((l_index + 1)))
+			if (jexc ~= 0) then
+				break
+			end
+			l_size2 = jr_alen(l_charArray)
+			l_size3 = jr_alen(l_charArray2)
+			jm_drawChars_6__hAIIIII(l_graphics, l_charArray, 0, l_size2, 0, jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(this), l_index), 0)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = l_graphics local jv_t1: int64 = l_charArray2 local jv_t2: int64 = l_size3 local jv_t3: int64 = ji((l_size2 * GamePerformanceInitUpdatePaintable__uget_defaultStringWidth(this))) local jv_t4: int64 = jr_aget(GamePerformanceInitUpdatePaintable__uget_yArray(this), ji((l_index + 1))) jm_drawChars_6__hAIIIII(jv_t0, jv_t1, 0, jv_t2, jv_t3, jv_t4, 0) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

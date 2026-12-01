@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.physics.movement
+-- jclass CustomGravityConstantVelocityMovement extends BasicConstantVelocityMovement
+-- jfield CustomGravityConstantVelocityMovement customGravity gravityUtil
+global CustomGravityConstantVelocityMovement__sinit: int64 = 0
+function CustomGravityConstantVelocityMovement__clinit(): int64
+	if (CustomGravityConstantVelocityMovement__sinit ~= 0) then
+		return 0
+	end
+	CustomGravityConstantVelocityMovement__sinit = 1
+	BasicConstantVelocityMovement__clinit()
+	return 0
+end
+function CustomGravityConstantVelocityMovement__initFields(this: int64): int64
+	CustomGravityConstantVelocityMovement__uset_gravityUtil(this, GravityUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomGravityConstantVelocityMovement__init_2(this: int64, p_speedBasicDecimal: int64, p_customGravity: int64): int64
+	local l_speedBasicDecimal: int64 = p_speedBasicDecimal
+	local l_customGravity: int64 = p_customGravity
+	BasicConstantVelocityMovement__init_2(this, l_speedBasicDecimal, (do local jv_t0: int64 = ji(jm_getUnscaled_0(l_speedBasicDecimal)) local jv_t1: int64 = ji(jm_getUnscaled_0(l_speedBasicDecimal)) in VelocityProperties__new_2(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomGravityConstantVelocityMovement__initFields(this)
+	CustomGravityConstantVelocityMovement__uset_customGravity(this, l_customGravity)
+	return 0
+end
+function CustomGravityConstantVelocityMovement__new_2(p_speedBasicDecimal: int64, p_customGravity: int64): int64
+	CustomGravityConstantVelocityMovement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomGravityConstantVelocityMovement local jv_t1: int64 = jsize_CustomGravityConstantVelocityMovement in jnew(jv_t0, jv_t1) end)
+	CustomGravityConstantVelocityMovement__init_2(this, p_speedBasicDecimal, p_customGravity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomGravityConstantVelocityMovement__m_process_1__pO(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	BasicConstantVelocityMovement__m_process_1__hO(this, l_layer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = CustomGravityConstantVelocityMovement__uget_gravityUtil(this) local jv_t1: int64 = jm_getVelocityProperties_0(this) local jv_t2: int64 = CustomGravityConstantVelocityMovement__uget_customGravity(this) jm_process_2__hUI(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_velocityProperties: int64 = jm_getVelocityProperties_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_limitMaxYForwardVelocity_0(l_velocityProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,235 @@
+-- jpackage org.allbinary.input.automation.module.osgi
+-- jclass InputAutomationModuleBundleActivator extends Object implements BundleActivator
+-- jfield InputAutomationModuleBundleActivator logUtil commonStrings inputAutomationModuleInterface serviceFactory
+global InputAutomationModuleBundleActivator__sinit: int64 = 0
+function InputAutomationModuleBundleActivator__clinit(): int64
+	if (InputAutomationModuleBundleActivator__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationModuleBundleActivator__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputAutomationModuleBundleActivator__initFields(this: int64): int64
+	InputAutomationModuleBundleActivator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleBundleActivator__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationModuleBundleActivator__initFields(this)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__new_0(): int64
+	InputAutomationModuleBundleActivator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationModuleBundleActivator local jv_t1: int64 = jsize_InputAutomationModuleBundleActivator in jnew(jv_t0, jv_t1) end)
+	InputAutomationModuleBundleActivator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationModuleBundleActivator__m_init_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_getInputAutomationConfigurationModuleChangeListener_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	local l_serviceReference: int64 = jm_getServiceReference_1__hS(l_context, jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_serviceReference ~= 0) then
+		local l_inputAutomationConfigurationModuleChangeListener: int64 = jm_getService_1__hO(l_context, l_serviceReference)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_inputAutomationConfigurationModuleChangeListener == 0) then
+			jthrow(Exception__new_1(jr_str("No Service For ServiceReference")))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_inputAutomationConfigurationModuleChangeListener
+	else
+		do local jv_t0: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("No ServiceReference: "), jm_getName_0(jr_str("InputAutomationConfigurationModuleChangeListener"))) local jv_t2: int64 = this local jv_t3: int64 = jr_str("addModules") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_addModules_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	while true do
+		do local jv_t0: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("addModules") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_inputAutomationConfigurationModuleChangeListener: int64 = jm_getInputAutomationConfigurationModuleChangeListener_1__hO(this, l_context)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_inputAutomationConfigurationModuleChangeListener ~= 0) then
+			do
+				local l_index: int64 = 0
+				local jfirst_N68921: boolean = true
+				while true do
+					if (not jfirst_N68921) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N68921 = false
+					if (not (l_index < jr_alen(jm_getInputAutomationModuleInterface_0(this)))) then
+						break
+					end
+					local l_inputAutomationConfigurationModuleChangeEvent: int64 = InputAutomationConfigurationUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputAutomationModuleInterface_0(this), l_index))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_onAdd_1__hO(l_inputAutomationConfigurationModuleChangeListener, l_inputAutomationConfigurationModuleChangeEvent)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(InputAutomationModuleBundleActivator__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("addModules") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_registerAsService_1__pO(this: int64, p_bundleContext: int64): int64
+	local l_bundleContext: int64 = p_bundleContext
+	do local jv_t0: int64 = l_bundleContext local jv_t1: int64 = InputAutomationModuleBundleActivator__u_getServiceFactory_0(this) local jv_t2: int64 = jm_getName_0(jr_str("InputAutomationModuleServiceInterface")) OSGIActivatorUtil__s_registerAsService_3__hOOS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_removeModules_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	while true do
+		do local jv_t0: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("removeModules") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_inputAutomationConfigurationModuleChangeListener: int64 = jm_getInputAutomationConfigurationModuleChangeListener_1__hO(this, l_context)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_inputAutomationConfigurationModuleChangeListener ~= 0) then
+			do
+				local l_index: int64 = 0
+				local jfirst_N69488: boolean = true
+				while true do
+					if (not jfirst_N69488) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N69488 = false
+					if (not (l_index < jr_alen(jm_getInputAutomationModuleInterface_0(this)))) then
+						break
+					end
+					local l_inputAutomationConfigurationModuleChangeEvent: int64 = InputAutomationConfigurationUtil__s_getChangeEvent_1__hU(jr_aget(jm_getInputAutomationModuleInterface_0(this), l_index))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_onRemove_1__hO(l_inputAutomationConfigurationModuleChangeListener, l_inputAutomationConfigurationModuleChangeEvent)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(InputAutomationModuleBundleActivator__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("removeModules") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_start_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	do local jv_t0: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addModules_1__hO(this, l_context)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_registerAsService_1__hO(this, l_context)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_stop_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	do local jv_t0: int64 = InputAutomationModuleBundleActivator__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationModuleBundleActivator__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("stop") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeModules_1__hO(this, l_context)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_getInputAutomationModuleInterface_0(this: int64): int64
+	return InputAutomationModuleBundleActivator__uget_inputAutomationModuleInterface(this)
+end
+function InputAutomationModuleBundleActivator__m_setInputAutomationModuleInterface_1__pA(this: int64, p_inputAutomationModuleInterface: int64): int64
+	local l_inputAutomationModuleInterface: int64 = p_inputAutomationModuleInterface
+	InputAutomationModuleBundleActivator__uset_inputAutomationModuleInterface(this, l_inputAutomationModuleInterface)
+	return 0
+end
+function InputAutomationModuleBundleActivator__m_getServiceFactory_0(this: int64): int64
+	return InputAutomationModuleBundleActivator__uget_serviceFactory(this)
+end
+function InputAutomationModuleBundleActivator__m_setServiceFactory_1__pO(this: int64, p_serviceObject: int64): int64
+	local l_serviceObject: int64 = p_serviceObject
+	InputAutomationModuleBundleActivator__uset_serviceFactory(this, l_serviceObject)
+	return 0
+end
+

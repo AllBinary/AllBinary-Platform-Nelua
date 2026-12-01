@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.business.advertisement.search.category
+-- jclass BasicAdvertisementCategory extends Object implements AdvertisementCategoryInterface
+-- jfield BasicAdvertisementCategory categoryId
+global BasicAdvertisementCategory__sinit: int64 = 0
+function BasicAdvertisementCategory__clinit(): int64
+	if (BasicAdvertisementCategory__sinit ~= 0) then
+		return 0
+	end
+	BasicAdvertisementCategory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicAdvertisementCategory__initFields(this: int64): int64
+	return 0
+end
+function BasicAdvertisementCategory__init_1(this: int64, p_categoryId: int64): int64
+	local l_categoryId: int64 = p_categoryId
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicAdvertisementCategory__initFields(this)
+	BasicAdvertisementCategory__uset_categoryId(this, l_categoryId)
+	return 0
+end
+function BasicAdvertisementCategory__new_1(p_categoryId: int64): int64
+	BasicAdvertisementCategory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicAdvertisementCategory local jv_t1: int64 = jsize_BasicAdvertisementCategory in jnew(jv_t0, jv_t1) end)
+	BasicAdvertisementCategory__init_1(this, p_categoryId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicAdvertisementCategory__m_toString_0(this: int64): int64
+	return BasicAdvertisementCategory__uget_categoryId(this)
+end
+

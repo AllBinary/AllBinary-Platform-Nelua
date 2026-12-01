@@ -1,0 +1,59 @@
+-- jpackage admin.taghelpers
+-- jclass WorkFlowHelperFactory extends Object implements TagHelperFactoryInterface
+global WorkFlowHelperFactory__sinit: int64 = 0
+global WorkFlowHelperFactory__sv_CLASSNAME: int64 = 0
+function WorkFlowHelperFactory__sget_CLASSNAME(): int64
+	WorkFlowHelperFactory__clinit()
+	return WorkFlowHelperFactory__sv_CLASSNAME
+end
+function WorkFlowHelperFactory__sset_CLASSNAME(v: int64): int64
+	WorkFlowHelperFactory__clinit()
+	WorkFlowHelperFactory__sv_CLASSNAME = v
+	return v
+end
+global WorkFlowHelperFactory__sv_FACTORYNAME: int64 = 0
+function WorkFlowHelperFactory__sget_FACTORYNAME(): int64
+	WorkFlowHelperFactory__clinit()
+	return WorkFlowHelperFactory__sv_FACTORYNAME
+end
+function WorkFlowHelperFactory__sset_FACTORYNAME(v: int64): int64
+	WorkFlowHelperFactory__clinit()
+	WorkFlowHelperFactory__sv_FACTORYNAME = v
+	return v
+end
+function WorkFlowHelperFactory__clinit(): int64
+	if (WorkFlowHelperFactory__sinit ~= 0) then
+		return 0
+	end
+	WorkFlowHelperFactory__sinit = 1
+	Object__clinit()
+	WorkFlowHelperFactory__sv_CLASSNAME = jr_str("admin.taghelpers.WorkFlowHelper")
+	WorkFlowHelperFactory__sv_FACTORYNAME = jr_str("WorkFlowHelperFactory")
+	return 0
+end
+function WorkFlowHelperFactory__initFields(this: int64): int64
+	return 0
+end
+function WorkFlowHelperFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkFlowHelperFactory__initFields(this)
+	return 0
+end
+function WorkFlowHelperFactory__new_0(): int64
+	WorkFlowHelperFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkFlowHelperFactory local jv_t1: int64 = jsize_WorkFlowHelperFactory in jnew(jv_t0, jv_t1) end)
+	WorkFlowHelperFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkFlowHelperFactory__m_getInstance_2__pOO(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	return (do local jv_t0: int64 = WorkFlowHelperFactory__uget_FACTORYNAME(this) local jv_t1: int64 = WorkFlowHelperFactory__uget_CLASSNAME(this) local jv_t2: int64 = l_hashMap local jv_t3: int64 = l_pageContext in HelperFactory__s_getInstance_4__hSSOO(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+

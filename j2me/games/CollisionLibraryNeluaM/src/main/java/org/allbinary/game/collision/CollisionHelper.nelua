@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.game.collision
+-- jclass CollisionHelper extends Object
+-- jfield CollisionHelper sourceLayerInterface
+global CollisionHelper__sinit: int64 = 0
+function CollisionHelper__clinit(): int64
+	if (CollisionHelper__sinit ~= 0) then
+		return 0
+	end
+	CollisionHelper__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CollisionHelper__initFields(this: int64): int64
+	return 0
+end
+function CollisionHelper__init_1(this: int64, p_sourceLayerInterface: int64): int64
+	local l_sourceLayerInterface: int64 = p_sourceLayerInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollisionHelper__initFields(this)
+	CollisionHelper__uset_sourceLayerInterface(this, l_sourceLayerInterface)
+	return 0
+end
+function CollisionHelper__new_1(p_sourceLayerInterface: int64): int64
+	CollisionHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollisionHelper local jv_t1: int64 = jsize_CollisionHelper in jnew(jv_t0, jv_t1) end)
+	CollisionHelper__init_1(this, p_sourceLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollisionHelper__m_isCollidable_1__pO(this: int64, p_layerInterface: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	return 1
+end
+function CollisionHelper__m_getOwnerLayerInterface_0(this: int64): int64
+	return CollisionHelper__uget_sourceLayerInterface(this)
+end
+function CollisionHelper__m_setOwnerLayerInterface_1__pO(this: int64, p_sourceLayerInterface: int64): int64
+	local l_sourceLayerInterface: int64 = p_sourceLayerInterface
+	CollisionHelper__uset_sourceLayerInterface(this, l_sourceLayerInterface)
+	return 0
+end
+

@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.input
+-- jclass NoAllBinarySensor extends AllBinarySensor
+global NoAllBinarySensor__sinit: int64 = 0
+global NoAllBinarySensor__sv_instance: int64 = 0
+function NoAllBinarySensor__sget_instance(): int64
+	NoAllBinarySensor__clinit()
+	return NoAllBinarySensor__sv_instance
+end
+function NoAllBinarySensor__sset_instance(v: int64): int64
+	NoAllBinarySensor__clinit()
+	NoAllBinarySensor__sv_instance = v
+	return v
+end
+function NoAllBinarySensor__clinit(): int64
+	if (NoAllBinarySensor__sinit ~= 0) then
+		return 0
+	end
+	NoAllBinarySensor__sinit = 1
+	AllBinarySensor__clinit()
+	NoAllBinarySensor__sv_instance = NoAllBinarySensor__new_0()
+	return 0
+end
+function NoAllBinarySensor__initFields(this: int64): int64
+	return 0
+end
+function NoAllBinarySensor__s_getInstance_0(): int64
+	NoAllBinarySensor__clinit()
+	return NoAllBinarySensor__sget_instance()
+end
+function NoAllBinarySensor__init_0(this: int64): int64
+	AllBinarySensor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoAllBinarySensor__initFields(this)
+	return 0
+end
+function NoAllBinarySensor__new_0(): int64
+	NoAllBinarySensor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoAllBinarySensor local jv_t1: int64 = jsize_NoAllBinarySensor in jnew(jv_t0, jv_t1) end)
+	NoAllBinarySensor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

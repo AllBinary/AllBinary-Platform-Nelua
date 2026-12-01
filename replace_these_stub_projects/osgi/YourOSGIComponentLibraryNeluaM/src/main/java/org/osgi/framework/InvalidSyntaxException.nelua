@@ -1,0 +1,31 @@
+-- jpackage org.osgi.framework
+-- jclass InvalidSyntaxException extends Exception
+global InvalidSyntaxException__sinit: int64 = 0
+function InvalidSyntaxException__clinit(): int64
+	if (InvalidSyntaxException__sinit ~= 0) then
+		return 0
+	end
+	InvalidSyntaxException__sinit = 1
+	Exception__clinit()
+	return 0
+end
+function InvalidSyntaxException__initFields(this: int64): int64
+	return 0
+end
+function InvalidSyntaxException__init_0(this: int64): int64
+	Exception__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InvalidSyntaxException__initFields(this)
+end
+function InvalidSyntaxException__new_0(): int64
+	InvalidSyntaxException__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InvalidSyntaxException local jv_t1: int64 = jsize_InvalidSyntaxException in jnew(jv_t0, jv_t1) end)
+	InvalidSyntaxException__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

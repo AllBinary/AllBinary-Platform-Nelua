@@ -1,0 +1,212 @@
+-- jpackage org.allbinary.gui.dialog
+-- jclass BasicTextJDialog extends JDialog
+-- jfield BasicTextJDialog closeListenerInterface jButton1 textJLabel
+global BasicTextJDialog__sinit: int64 = 0
+function BasicTextJDialog__clinit(): int64
+	if (BasicTextJDialog__sinit ~= 0) then
+		return 0
+	end
+	BasicTextJDialog__sinit = 1
+	JDialog__clinit()
+	return 0
+end
+function BasicTextJDialog__initFields(this: int64): int64
+	return 0
+end
+function BasicTextJDialog__init_3(this: int64, p_parent: int64, p_modal: int64, p_text: int64): int64
+	local l_parent: int64 = p_parent
+	local l_modal: int64 = p_modal
+	local l_text: int64 = p_text
+	JDialog__init_2(this, l_parent, l_modal)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(this, l_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTextJDialog__new_3(p_parent: int64, p_modal: int64, p_text: int64): int64
+	BasicTextJDialog__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTextJDialog local jv_t1: int64 = jsize_BasicTextJDialog in jnew(jv_t0, jv_t1) end)
+	BasicTextJDialog__init_3(this, p_parent, p_modal, p_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTextJDialog__m_setText_1__pS(this: int64, p_text: int64): int64
+	local l_text: int64 = p_text
+	jm_setText_1__hS(BasicTextJDialog__uget_textJLabel(this), l_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTextJDialog__m_addCloseListener_1__pO(this: int64, p_closeListenerInterface: int64): int64
+	local l_closeListenerInterface: int64 = p_closeListenerInterface
+	BasicTextJDialog__uset_closeListenerInterface(this, l_closeListenerInterface)
+	return 0
+end
+function BasicTextJDialog__init_1(this: int64, p_text: int64): int64
+	local l_text: int64 = p_text
+	JDialog__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(BasicTextJDialog__uget_textJLabel(this), l_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTextJDialog__new_1(p_text: int64): int64
+	BasicTextJDialog__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTextJDialog local jv_t1: int64 = jsize_BasicTextJDialog in jnew(jv_t0, jv_t1) end)
+	BasicTextJDialog__init_1(this, p_text)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTextJDialog__m_initComponents_0(this: int64): int64
+	BasicTextJDialog__uset_jButton1(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog__uset_textJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog__u_setDefaultCloseOperation_1__hU(this, WindowConstants__sget_DISPOSE_ON_CLOSE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(BasicTextJDialog__uget_jButton1(this), jr_str("OK"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BasicTextJDialog__uget_jButton1(this) local jv_t1: int64 = BasicTextJDialog_1__new_1(this) jm_addActionListener_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(BasicTextJDialog__uget_textJLabel(this), jr_str("No Text Set"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(BasicTextJDialog__u_getContentPane_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(BasicTextJDialog__u_getContentPane_0(this), l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t14: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t15: int64 = jm_addContainerGap_0((do local jv_t12: int64 = jm_createSequentialGroup_0(l_layout) local jv_t13: int64 = (do local jv_t10: int64 = (do local jv_t4: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t5: int64 = (do local jv_t2: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_layout), 80, 80, 80) local jv_t3: int64 = BasicTextJDialog__uget_jButton1(this) in jm_addComponent_1__hO(jv_t2, jv_t3) end) in jm_addGroup_1__hU(jv_t4, jv_t5) end) local jv_t11: int64 = (do local jv_t6: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)) local jv_t7: int64 = BasicTextJDialog__uget_textJLabel(this) local jv_t8: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t9: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t6, jv_t7, jv_t8, 184, jv_t9) end) in jm_addGroup_1__hU(jv_t10, jv_t11) end) in jm_addGroup_1__hU(jv_t12, jv_t13) end)) in jm_addGroup_1__hU(jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t22: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t23: int64 = (do local jv_t20: int64 = jm_addGap_3__hIII((do local jv_t16: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_layout), 20, 20, 20) local jv_t17: int64 = BasicTextJDialog__uget_textJLabel(this) local jv_t18: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t19: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t16, jv_t17, jv_t18, 20, jv_t19) end), 30, 30, 30) local jv_t21: int64 = BasicTextJDialog__uget_jButton1(this) in jm_addComponent_1__hO(jv_t20, jv_t21) end) in jm_addGroup_1__hU(jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog__u_pack_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicTextJDialog__m_jButton1ActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_setVisible_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (BasicTextJDialog__uget_closeListenerInterface(this) ~= 0) then
+		jm_onClose_0(BasicTextJDialog__uget_closeListenerInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BasicTextJDialog__s_main_1__pA(p_args: int64): int64
+	BasicTextJDialog__clinit()
+	local l_args: int64 = p_args
+	EventQueue__s_invokeLater_1__hO(BasicTextJDialog_2__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass BasicTextJDialog_1 extends ActionListener
+-- jfield BasicTextJDialog_1 jouter
+-- jouter BasicTextJDialog_1 BasicTextJDialog
+function BasicTextJDialog_1__clinit(): int64
+	return 0
+end
+function BasicTextJDialog_1__initFields(this: int64): int64
+	return 0
+end
+function BasicTextJDialog_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTextJDialog_1 local jv_t1: int64 = jsize_BasicTextJDialog_1 in jnew(jv_t0, jv_t1) end)
+	BasicTextJDialog_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTextJDialog_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	BasicTextJDialog_1__u_jButton1ActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass BasicTextJDialog_2 extends ARunnable
+-- jfield BasicTextJDialog_2 jouter
+-- jouter BasicTextJDialog_2 BasicTextJDialog
+function BasicTextJDialog_2__clinit(): int64
+	return 0
+end
+function BasicTextJDialog_2__initFields(this: int64): int64
+	return 0
+end
+function BasicTextJDialog_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicTextJDialog_2 local jv_t1: int64 = jsize_BasicTextJDialog_2 in jnew(jv_t0, jv_t1) end)
+	BasicTextJDialog_2__uset_jouter(this, p_jouter)
+	ARunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicTextJDialog_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicTextJDialog_2__m_run_0(this: int64): int64
+	jm_setVisible_1__hZ(BasicTextJDialog__new_3(JFrame__new_0(), 1, jr_str("Test")), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

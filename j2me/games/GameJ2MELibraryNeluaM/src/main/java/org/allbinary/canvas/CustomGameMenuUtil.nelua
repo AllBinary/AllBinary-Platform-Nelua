@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.canvas
+-- jclass CustomGameMenuUtil extends Object
+global CustomGameMenuUtil__sinit: int64 = 0
+function CustomGameMenuUtil__clinit(): int64
+	if (CustomGameMenuUtil__sinit ~= 0) then
+		return 0
+	end
+	CustomGameMenuUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CustomGameMenuUtil__initFields(this: int64): int64
+	return 0
+end
+function CustomGameMenuUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CustomGameMenuUtil__initFields(this)
+end
+function CustomGameMenuUtil__new_0(): int64
+	CustomGameMenuUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomGameMenuUtil local jv_t1: int64 = jsize_CustomGameMenuUtil in jnew(jv_t0, jv_t1) end)
+	CustomGameMenuUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomGameMenuUtil__s_add_1__pO(p_canvas: int64): int64
+	CustomGameMenuUtil__clinit()
+	local l_canvas: int64 = p_canvas
+	local l_gameCommandsFactory: int64 = GameCommandsFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(AppletUtil__s_isAppletLoader_1__hO(l_canvas)) then
+	elseif jt(J2MEUtil__s_isHTML_0()) then
+	else
+		jm_addCommand_1__hU(l_canvas, jgetf_EXIT_COMMAND(l_gameCommandsFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

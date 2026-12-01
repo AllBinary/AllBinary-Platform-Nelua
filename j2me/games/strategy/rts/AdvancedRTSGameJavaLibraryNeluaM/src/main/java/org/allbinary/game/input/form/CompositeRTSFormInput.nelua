@@ -1,0 +1,185 @@
+-- jpackage org.allbinary.game.input.form
+-- jclass CompositeRTSFormInput extends RTSFormInput
+-- jfield CompositeRTSFormInput rtsFormInputArray itemIndex isPrimaryWaypointCreator
+global CompositeRTSFormInput__sinit: int64 = 0
+function CompositeRTSFormInput__clinit(): int64
+	if (CompositeRTSFormInput__sinit ~= 0) then
+		return 0
+	end
+	CompositeRTSFormInput__sinit = 1
+	RTSFormInput__clinit()
+	return 0
+end
+function CompositeRTSFormInput__initFields(this: int64): int64
+	return 0
+end
+function CompositeRTSFormInput__init_3(this: int64, p_groupInterface: int64, p_isPrimaryWaypointCreator: int64, p_itemIndex: int64): int64
+	local l_groupInterface: int64 = p_groupInterface
+	local l_isPrimaryWaypointCreator: int64 = p_isPrimaryWaypointCreator
+	local l_itemIndex: int64 = p_itemIndex
+	RTSFormInput__init_1(this, l_groupInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CompositeRTSFormInput__initFields(this)
+	CompositeRTSFormInput__uset_itemIndex(this, l_itemIndex)
+	CompositeRTSFormInput__uset_isPrimaryWaypointCreator(this, l_isPrimaryWaypointCreator)
+	CompositeRTSFormInput__uset_rtsFormInputArray(this, jr_newArray(2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = CompositeRTSFormInput__uget_rtsFormInputArray(this) local jv_t1: int64 = WaypointRTSFormInput__new_2(CompositeRTSFormInput__uget_groupInterfaceArray(this), l_isPrimaryWaypointCreator) jr_aset(jv_t0, 0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = CompositeRTSFormInput__uget_rtsFormInputArray(this) local jv_t3: int64 = UnitRTSFormInput__new_1(CompositeRTSFormInput__uget_groupInterfaceArray(this)) jr_aset(jv_t2, 1, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeRTSFormInput__new_3(p_groupInterface: int64, p_isPrimaryWaypointCreator: int64, p_itemIndex: int64): int64
+	CompositeRTSFormInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CompositeRTSFormInput local jv_t1: int64 = jsize_CompositeRTSFormInput in jnew(jv_t0, jv_t1) end)
+	CompositeRTSFormInput__init_3(this, p_groupInterface, p_isPrimaryWaypointCreator, p_itemIndex)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CompositeRTSFormInput__m_setAllBinaryGameLayerManager_1__pO(this: int64, p_allBinaryGameLayerManager: int64): int64
+	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+	RTSFormInput__m_setAllBinaryGameLayerManager_1__hO(this, l_allBinaryGameLayerManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCompositeInterface: int64 = l_allBinaryGameLayerManager
+	local l_geographicMapInterface: int64 = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(CompositeRTSFormInput__uget_rtsFormInputArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N80912: boolean = true
+		while true do
+			if (not jfirst_N80912) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N80912 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jm_setAllBinaryGameLayerManager_1__hO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), l_index), l_allBinaryGameLayerManager)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeRTSFormInput__m_processAtPoint_4__pOOOO(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_point: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_point: int64 = p_point
+	local l_scrollSelectionForm: int64 = jm_getCurrentScrollSelectionForm_0(l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = jm_getSelectedIndexForPoint_1__hO(l_scrollSelectionForm, l_point)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jm_isStickyItemSelected_0(this)) and (l_associatedRtsLayer == CollidableDestroyableDamageableLayer__s_getNullInstance_0())) then
+		if (do local jl_t0: int64 = jm_getSelectedStickyItemIndex_0(this) in (jl_t0 <= jr_aget(CompositeRTSFormInput__uget_itemIndex(this), 0)) end) then
+			jm_processAtPoint_4__hOOOO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif (l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex(this), 0)) then
+		jm_processAtPoint_4__hOOOO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 1), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CompositeRTSFormInput__m_processGameSpecific_5__pOOOOI(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_item: int64, p_index: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_item: int64 = p_item
+	local l_index: int64 = p_index
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = CompositeRTSFormInput__uget_logUtil(this) local jv_t5: int64 = (do local jv_t2: int64 = jr_concat((do local jv_t0: int64 = jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()) local jv_t1: int64 = jr_strOfLong(l_index) in jr_concat(jv_t0, jv_t1) end), jr_str(" > ")) local jv_t3: int64 = jr_strOfLong(jr_aget(CompositeRTSFormInput__uget_itemIndex(this), 0)) in jr_concat(jv_t2, jv_t3) end) local jv_t6: int64 = this local jv_t7: int64 = jgetf_PROCESS(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jm_isStickyItemSelected_0(this)) and (l_associatedRtsLayer == CollidableDestroyableDamageableLayer__s_getNullInstance_0())) then
+		if (do local jl_t8: int64 = jm_getSelectedStickyItemIndex_0(this) in (jl_t8 <= jr_aget(CompositeRTSFormInput__uget_itemIndex(this), 0)) end) then
+			jm_processGameSpecific_5__hOOOOI(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif (l_index > jr_aget(CompositeRTSFormInput__uget_itemIndex(this), 0)) then
+		jm_processGameSpecific_5__hOOOOI(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 1), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function CompositeRTSFormInput__m_processSticky_4__pOOOO(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_point: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_point: int64 = p_point
+	return jm_processSticky_4__hOOOO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_point)
+end
+function CompositeRTSFormInput__m_processStickyGameSpecific_5__pOOOOI(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_item: int64, p_index: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_item: int64 = p_item
+	local l_index: int64 = p_index
+	jm_processStickyGameSpecific_5__hOOOOI(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0), l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeRTSFormInput__m_getSelectedStickyItemIndex_0(this: int64): int64
+	return jm_getSelectedStickyItemIndex_0(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0))
+end
+function CompositeRTSFormInput__m_isStickyItemSelected_0(this: int64): int64
+	return jm_isStickyItemSelected_0(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0))
+end
+function CompositeRTSFormInput__m_setStickyItemSelected_1__pZ(this: int64, p_stickyItemSelected: int64): int64
+	local l_stickyItemSelected: int64 = p_stickyItemSelected
+	jm_setStickyItemSelected_1__hZ(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0), l_stickyItemSelected)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CompositeRTSFormInput__m_getSelectedStickyItem_0(this: int64): int64
+	return jm_getSelectedStickyItem_0(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0))
+end
+function CompositeRTSFormInput__m_setSelectedStickyItem_1__pO(this: int64, p_selectedStickyItem: int64): int64
+	local l_selectedStickyItem: int64 = p_selectedStickyItem
+	jm_setSelectedStickyItem_1__hO(jr_aget(CompositeRTSFormInput__uget_rtsFormInputArray(this), 0), l_selectedStickyItem)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

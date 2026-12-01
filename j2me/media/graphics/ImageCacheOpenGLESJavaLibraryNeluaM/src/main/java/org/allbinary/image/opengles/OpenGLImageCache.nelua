@@ -1,0 +1,184 @@
+-- jpackage org.allbinary.image.opengles
+-- jclass OpenGLImageCache extends ImageCache
+-- jfield OpenGLImageCache imageCache preResourceImageUtil gl lock list renderer
+global OpenGLImageCache__sinit: int64 = 0
+function OpenGLImageCache__clinit(): int64
+	if (OpenGLImageCache__sinit ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__sinit = 1
+	ImageCache__clinit()
+	return 0
+end
+function OpenGLImageCache__initFields(this: int64): int64
+	OpenGLImageCache__uset_imageCache(this, ImageCacheFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__uset_preResourceImageUtil(this, PreResourceImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__uset_gl(this, NullGL10__sget_NULL_GL10())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__uset_lock(this, SynchObject__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__uset_renderer(this, AllBinaryRendererBase3__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLImageCache__init_0(this: int64): int64
+	ImageCache__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLImageCache__initFields(this)
+	return 0
+end
+function OpenGLImageCache__new_0(): int64
+	OpenGLImageCache__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLImageCache local jv_t1: int64 = jsize_OpenGLImageCache in jnew(jv_t0, jv_t1) end)
+	OpenGLImageCache__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OpenGLImageCache__m_addListener_1__pO(this: int64, p_renderer: int64): int64
+	local l_renderer: int64 = p_renderer
+	OpenGLImageCache__uset_renderer(this, l_renderer)
+	return 0
+end
+function OpenGLImageCache__m_update_1__pO(this: int64, p_gl: int64): int64
+	local l_gl: int64 = p_gl
+	OpenGLImageCache__uset_gl(this, l_gl)
+	do
+		do
+			local l_index: int64 = ji((jm_size_0(OpenGLImageCache__uget_list(this)) - 1))
+			local jfirst_N77471: boolean = true
+			while true do
+				if (not jfirst_N77471) then
+					l_index = ji((l_index - 1))
+				end
+				jfirst_N77471 = false
+				if (not (l_index >= 0)) then
+					break
+				end
+				local l_openGLESImage: int64 = (jr_aget(jgetf_objectArray(OpenGLImageCache__uget_list(this)), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_openGLESImage ~= OpenGLESImage__sget_NULL_OPENGL_IMAGE()) then
+					jm_set_1__hO(l_openGLESImage, l_gl)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function OpenGLImageCache__m_createImage_3__pSII(this: int64, p_caller: int64, p_width: int64, p_height: int64): int64
+	local l_caller: int64 = p_caller
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_textureSize: int64 = l_width
+	if (l_height > l_width) then
+		l_textureSize = l_height
+	end
+	while ((jirem(l_textureSize, 4)) ~= 0) do
+		l_textureSize = ji((l_textureSize + 1))
+	end
+	l_width = l_textureSize
+	l_height = l_textureSize
+	local l_image2: int64 = jm_get_3__hSII(OpenGLImageCache__uget_imageCache(this), l_caller, l_width, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_image: int64 = jm_encapsulate_1__hO(OpenGLImageCache__uget_preResourceImageUtil(this), l_image2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		if (l_image ~= NullImage__sget_NULL_IMAGE()) then
+			jm_add_1__hO(OpenGLImageCache__uget_list(this), l_image)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return l_image
+end
+function OpenGLImageCache__m_createImageFromInputStream_2__pOO(this: int64, p_key: int64, p_inputStream: int64): int64
+	local l_key: int64 = p_key
+	local l_inputStream: int64 = p_inputStream
+	local l_cachedImage: int64 = jm_getWithKey_1__hO(OpenGLImageCache__uget_imageCache(this), l_key)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_image: int64 = jm_encapsulate_1__hO(OpenGLImageCache__uget_preResourceImageUtil(this), l_cachedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		if (l_image ~= NullImage__sget_NULL_IMAGE()) then
+			jm_add_1__hO(OpenGLImageCache__uget_list(this), l_image)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return l_image
+end
+function OpenGLImageCache__m_getGlP_0(this: int64): int64
+	return OpenGLImageCache__uget_gl(this)
+end
+function OpenGLImageCache__m_init_1__pO(this: int64, p_image: int64): int64
+	local l_image: int64 = p_image
+	while true do
+		do
+			if jt(jm_contains_1__hO(OpenGLImageCache__uget_list(this), l_image)) then
+				jthrow(RuntimeException__new_0())
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_add_1__hO(OpenGLImageCache__uget_list(this), l_image)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_add_1__hO(OpenGLImageCache__uget_renderer(this), l_image)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = OpenGLImageCache__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(OpenGLImageCache__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(OpenGLImageCache__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

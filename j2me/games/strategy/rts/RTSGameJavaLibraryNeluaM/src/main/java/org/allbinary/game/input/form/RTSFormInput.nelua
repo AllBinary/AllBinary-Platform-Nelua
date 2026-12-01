@@ -1,0 +1,263 @@
+-- jpackage org.allbinary.game.input.form
+-- jclass RTSFormInput extends Object
+-- jfield RTSFormInput logUtil groupCommonFactory hashtable newUnconstructedRTSLayerInterfaceArray groupInterfaceArray selectedGeographicCellPosition stickyItemSelected selectedStickyItemIndex selectedStickyItem
+global RTSFormInput__sinit: int64 = 0
+function RTSFormInput__clinit(): int64
+	if (RTSFormInput__sinit ~= 0) then
+		return 0
+	end
+	RTSFormInput__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RTSFormInput__initFields(this: int64): int64
+	RTSFormInput__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_groupCommonFactory(this, GroupCommonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_hashtable(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_newUnconstructedRTSLayerInterfaceArray(this, jr_newArray(7))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_selectedGeographicCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_selectedStickyItem(this, ABCustomItem__s_getNullInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSFormInput__init_1(this: int64, p_groupInterfaceArray: int64): int64
+	local l_groupInterfaceArray: int64 = p_groupInterfaceArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__initFields(this)
+	local l_size: int64 = jr_alen(RTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N83598: boolean = true
+		while true do
+			if (not jfirst_N83598) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N83598 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do local jv_t0: int64 = RTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = CollidableDestroyableDamageableLayer__s_getNullInstance_0() jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_groupInterfaceArray(this, l_groupInterfaceArray)
+	do local jv_t3: int64 = RTSFormInput__uget_hashtable(this) local jv_t4: int64 = jgetf_NAME(DirectionFactory__s_getInstance_0()) local jv_t5: int64 = jgetf_DOWN(DirectionFactory__s_getInstance_0()) jm_put_2__hSU(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_groupInterfaceArray ~= 0) then
+		do local jv_t6: int64 = RTSFormInput__uget_hashtable(this) local jv_t7: int64 = jgetf_ID(RTSFormInput__uget_groupCommonFactory(this)) local jv_t8: int64 = l_groupInterfaceArray jm_put_2__hUA(jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function RTSFormInput__new_1(p_groupInterfaceArray: int64): int64
+	RTSFormInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSFormInput local jv_t1: int64 = jsize_RTSFormInput in jnew(jv_t0, jv_t1) end)
+	RTSFormInput__init_1(this, p_groupInterfaceArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSFormInput__m_setAllBinaryGameLayerManager_1__pO(this: int64, p_allBinaryGameLayerManager: int64): int64
+	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+	return 0
+end
+function RTSFormInput__m_processAtPoint_4__pOOOO(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_point: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_point: int64 = p_point
+	local l_index: int64 = jm_getIndexAt_2__hOO(this, l_rtsPlayerLayerInterface, l_point)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_index < 0) then
+		return 0
+	end
+	local l_scrollSelectionForm: int64 = jm_getCurrentScrollSelectionForm_0(l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_item: int64 = jm_get_1__hI(l_scrollSelectionForm, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_item == 0) then
+		return 0
+	end
+	jm_processGameSpecific_5__hOOOOI(this, l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSFormInput__m_process_1__pO(this: int64, p_layerManager: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	jm_setAllBinaryGameLayerManager_1__hO(this, l_layerManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSFormInput__m_processGameSpecific_5__pOOOOI(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_item: int64, p_index: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_item: int64 = p_item
+	local l_index: int64 = p_index
+	return 0
+end
+function RTSFormInput__m_processSticky_4__pOOOO(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_point: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_point: int64 = p_point
+	local l_index: int64 = jm_getIndexAt_2__hOO(this, l_rtsPlayerLayerInterface, l_point)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_index < 0) then
+		return 0
+	end
+	local l_scrollSelectionForm: int64 = jm_getCurrentScrollSelectionForm_0(l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_item: int64 = jm_get_1__hI(l_scrollSelectionForm, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_item == 0) then
+		return 0
+	end
+	jm_processStickyGameSpecific_5__hOOOOI(this, l_associatedRtsLayer, l_rtsPlayerLayerInterface, l_layerManager, l_item, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function RTSFormInput__m_processStickyGameSpecific_5__pOOOOI(this: int64, p_associatedRtsLayer: int64, p_rtsPlayerLayerInterface: int64, p_layerManager: int64, p_item: int64, p_index: int64): int64
+	local l_associatedRtsLayer: int64 = p_associatedRtsLayer
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_layerManager: int64 = p_layerManager
+	local l_item: int64 = p_item
+	local l_index: int64 = p_index
+	return 0
+end
+function RTSFormInput__m_getItemAt_2__pOO(this: int64, p_rtsPlayerLayerInterface: int64, p_point: int64): int64
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_point: int64 = p_point
+	do local jv_t2: int64 = RTSFormInput__uget_logUtil(this) local jv_t3: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Point: ")) local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_point) in jm_append_1__hS(jv_t0, jv_t1) end)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getItemAt") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_scrollSelectionForm: int64 = jm_getCurrentScrollSelectionForm_0(l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getSelectedItem_1__hO(l_scrollSelectionForm, l_point)
+end
+function RTSFormInput__m_getIndexAt_2__pOO(this: int64, p_rtsPlayerLayerInterface: int64, p_point: int64): int64
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_point: int64 = p_point
+	do local jv_t2: int64 = RTSFormInput__uget_logUtil(this) local jv_t3: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Point: ")) local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_point) in jm_append_1__hS(jv_t0, jv_t1) end)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getItemAt") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_scrollSelectionForm: int64 = jm_getCurrentScrollSelectionForm_0(l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getSelectedIndexForPoint_1__hO(l_scrollSelectionForm, l_point)
+end
+function RTSFormInput__m_getInstance_3__pOOO(this: int64, p_layerManager: int64, p_aItem: int64, p_geographicMapCellPosition: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	local l_aItem: int64 = p_aItem
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_item: int64 = l_aItem
+	local l_layerInterfaceFactoryInterface: int64 = jm_getLayerInterfaceFactoryInterface_0(l_item)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cellPoint: int64 = jm_getPoint_0(l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_layerInterfaceFactoryInterface ~= 0) then
+		do local jv_t0: int64 = RTSFormInput__uget_hashtable(this) local jv_t1: int64 = AllBinaryGameLayerManager__sget_ID() local jv_t2: int64 = l_layerManager jm_put_2__hUO(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return (do local jv_t3: int64 = l_layerInterfaceFactoryInterface local jv_t4: int64 = jm_getHashtable_0(this) local jv_t5: int64 = jm_getX_0(l_cellPoint) local jv_t6: int64 = jm_getY_0(l_cellPoint) local jv_t7: int64 = jm_getZ_0(l_cellPoint) in jm_getNextInstance_4__hOIII(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end)
+	end
+	return CollidableDestroyableDamageableLayer__s_getNullInstance_0()
+end
+function RTSFormInput__m_getSelectedGeographicCellPosition_0(this: int64): int64
+	return RTSFormInput__uget_selectedGeographicCellPosition(this)
+end
+function RTSFormInput__m_setSelectedGeographicCellPosition_1__pO(this: int64, p_selectedGeographicCellPosition: int64): int64
+	local l_selectedGeographicCellPosition: int64 = p_selectedGeographicCellPosition
+	do local jv_t2: int64 = RTSFormInput__uget_logUtil(this) local jv_t3: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Selected GeographicMapCellPosition: ")) local jv_t1: int64 = jm_toString_0(l_selectedGeographicCellPosition) in jm_append_1__hS(jv_t0, jv_t1) end)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setSelectedGeographicCellPosition") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSFormInput__uset_selectedGeographicCellPosition(this, l_selectedGeographicCellPosition)
+	return 0
+end
+function RTSFormInput__m_isStickyItemSelected_0(this: int64): int64
+	return RTSFormInput__uget_stickyItemSelected(this)
+end
+function RTSFormInput__m_setStickyItemSelected_1__pZ(this: int64, p_stickyItemSelected: int64): int64
+	local l_stickyItemSelected: int64 = p_stickyItemSelected
+	RTSFormInput__uset_stickyItemSelected(this, l_stickyItemSelected)
+	return 0
+end
+function RTSFormInput__m_getSelectedStickyItem_0(this: int64): int64
+	return RTSFormInput__uget_selectedStickyItem(this)
+end
+function RTSFormInput__m_setSelectedStickyItem_1__pO(this: int64, p_selectedStickyItem: int64): int64
+	local l_selectedStickyItem: int64 = p_selectedStickyItem
+	RTSFormInput__uset_selectedStickyItem(this, l_selectedStickyItem)
+	return 0
+end
+function RTSFormInput__m_getSelectedStickyItemIndex_0(this: int64): int64
+	return RTSFormInput__uget_selectedStickyItemIndex(this)
+end
+function RTSFormInput__m_setSelectedStickyItemIndex_1__pI(this: int64, p_selectedStickyItemIndex: int64): int64
+	local l_selectedStickyItemIndex: int64 = p_selectedStickyItemIndex
+	RTSFormInput__uset_selectedStickyItemIndex(this, l_selectedStickyItemIndex)
+	return 0
+end
+function RTSFormInput__m_getHashtable_0(this: int64): int64
+	return RTSFormInput__uget_hashtable(this)
+end
+

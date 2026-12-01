@@ -1,0 +1,50 @@
+-- jpackage org.allbinary.game.combat.damage
+-- jclass DamageFloaters extends Paintable
+global DamageFloaters__sinit: int64 = 0
+global DamageFloaters__sv_SINGLETON: int64 = 0
+function DamageFloaters__sget_SINGLETON(): int64
+	DamageFloaters__clinit()
+	return DamageFloaters__sv_SINGLETON
+end
+function DamageFloaters__sset_SINGLETON(v: int64): int64
+	DamageFloaters__clinit()
+	DamageFloaters__sv_SINGLETON = v
+	return v
+end
+function DamageFloaters__clinit(): int64
+	if (DamageFloaters__sinit ~= 0) then
+		return 0
+	end
+	DamageFloaters__sinit = 1
+	Paintable__clinit()
+	DamageFloaters__sv_SINGLETON = DamageFloaters__new_0()
+	return 0
+end
+function DamageFloaters__initFields(this: int64): int64
+	return 0
+end
+function DamageFloaters__init_0(this: int64): int64
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DamageFloaters__initFields(this)
+end
+function DamageFloaters__new_0(): int64
+	DamageFloaters__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DamageFloaters local jv_t1: int64 = jsize_DamageFloaters in jnew(jv_t0, jv_t1) end)
+	DamageFloaters__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DamageFloaters__s_getInstance_0(): int64
+	DamageFloaters__clinit()
+	return DamageFloaters__sget_SINGLETON()
+end
+function DamageFloaters__m_add_1__pI(this: int64, p_damage: int64): int64
+	local l_damage: int64 = p_damage
+	return 0
+end
+

@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.game.configuration.feature
+-- jclass SensorFeatureFactory extends Object
+-- jfield SensorFeatureFactory NO_ORIENTATION ORIENTATION_SENSORS SIMULATED_ORIENTATION_SENSORS YAW YAW_MINUS_RIGHT_PLUS_LEFT YAW_MINUS_LEFT_PLUS_RIGHT PITCH ROLL
+global SensorFeatureFactory__sinit: int64 = 0
+global SensorFeatureFactory__sv_instance: int64 = 0
+function SensorFeatureFactory__sget_instance(): int64
+	SensorFeatureFactory__clinit()
+	return SensorFeatureFactory__sv_instance
+end
+function SensorFeatureFactory__sset_instance(v: int64): int64
+	SensorFeatureFactory__clinit()
+	SensorFeatureFactory__sv_instance = v
+	return v
+end
+function SensorFeatureFactory__clinit(): int64
+	if (SensorFeatureFactory__sinit ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__sinit = 1
+	Object__clinit()
+	SensorFeatureFactory__sv_instance = SensorFeatureFactory__new_0()
+	return 0
+end
+function SensorFeatureFactory__initFields(this: int64): int64
+	SensorFeatureFactory__uset_NO_ORIENTATION(this, SensorFeature__new_1(jr_str("No Orientation")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_ORIENTATION_SENSORS(this, SensorFeature__new_1(jr_str("Orientation Sensors")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_SIMULATED_ORIENTATION_SENSORS(this, SensorFeature__new_1(jr_str("Simulated Orientation Sensors")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_YAW(this, SensorFeature__new_1(jr_str("Yaw")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_YAW_MINUS_RIGHT_PLUS_LEFT(this, SensorFeature__new_1(jr_str("Yaw -Right +Left")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_YAW_MINUS_LEFT_PLUS_RIGHT(this, SensorFeature__new_1(jr_str("Yaw -Left +Right ")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_PITCH(this, SensorFeature__new_1(jr_str("Pitch")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__uset_ROLL(this, SensorFeature__new_1(jr_str("Roll")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SensorFeatureFactory__s_getInstance_0(): int64
+	SensorFeatureFactory__clinit()
+	return SensorFeatureFactory__sget_instance()
+end
+function SensorFeatureFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SensorFeatureFactory__initFields(this)
+	return 0
+end
+function SensorFeatureFactory__new_0(): int64
+	SensorFeatureFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SensorFeatureFactory local jv_t1: int64 = jsize_SensorFeatureFactory in jnew(jv_t0, jv_t1) end)
+	SensorFeatureFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

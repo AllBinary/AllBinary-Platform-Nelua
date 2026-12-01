@@ -1,0 +1,40 @@
+-- jpackage org.allbinary.animation
+-- jclass IndexedAnimationBehaviorFactory extends AnimationBehaviorFactory
+-- jfield IndexedAnimationBehaviorFactory frameDelayTime loopTotal
+global IndexedAnimationBehaviorFactory__sinit: int64 = 0
+function IndexedAnimationBehaviorFactory__clinit(): int64
+	if (IndexedAnimationBehaviorFactory__sinit ~= 0) then
+		return 0
+	end
+	IndexedAnimationBehaviorFactory__sinit = 1
+	AnimationBehaviorFactory__clinit()
+	return 0
+end
+function IndexedAnimationBehaviorFactory__initFields(this: int64): int64
+	return 0
+end
+function IndexedAnimationBehaviorFactory__init_2(this: int64, p_loopTotal: int64, p_frameDelayTime: int64): int64
+	local l_loopTotal: int64 = p_loopTotal
+	local l_frameDelayTime: int64 = p_frameDelayTime
+	AnimationBehaviorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	IndexedAnimationBehaviorFactory__initFields(this)
+	IndexedAnimationBehaviorFactory__uset_loopTotal(this, l_loopTotal)
+	IndexedAnimationBehaviorFactory__uset_frameDelayTime(this, l_frameDelayTime)
+	return 0
+end
+function IndexedAnimationBehaviorFactory__new_2(p_loopTotal: int64, p_frameDelayTime: int64): int64
+	IndexedAnimationBehaviorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_IndexedAnimationBehaviorFactory local jv_t1: int64 = jsize_IndexedAnimationBehaviorFactory in jnew(jv_t0, jv_t1) end)
+	IndexedAnimationBehaviorFactory__init_2(this, p_loopTotal, p_frameDelayTime)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function IndexedAnimationBehaviorFactory__m_getOrCreateInstance_0(this: int64): int64
+	return (do local jv_t0: int64 = IndexedAnimationBehaviorFactory__uget_loopTotal(this) local jv_t1: int64 = IndexedAnimationBehaviorFactory__uget_frameDelayTime(this) in IndexedAnimationBehavior__new_2(jv_t0, jv_t1) end)
+end
+

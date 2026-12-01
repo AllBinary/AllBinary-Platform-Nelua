@@ -1,0 +1,96 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellPositionTracking extends Object
+-- jfield GeographicMapCellPositionTracking currentGeographicMapCellPosition previousGeographicMapCellPosition newGeographicMapCellPosition currentCellType
+global GeographicMapCellPositionTracking__sinit: int64 = 0
+function GeographicMapCellPositionTracking__clinit(): int64
+	if (GeographicMapCellPositionTracking__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionTracking__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GeographicMapCellPositionTracking__initFields(this: int64): int64
+	GeographicMapCellPositionTracking__uset_currentGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionTracking__uset_previousGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionTracking__uset_newGeographicMapCellPosition(this, SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionTracking__uset_currentCellType(this, GeographicMapCellType__sget_NULL_GEOGRAPHIC_MAP_CELL_TYPE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellPositionTracking__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellPositionTracking__initFields(this)
+	return 0
+end
+function GeographicMapCellPositionTracking__new_0(): int64
+	GeographicMapCellPositionTracking__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellPositionTracking local jv_t1: int64 = jsize_GeographicMapCellPositionTracking in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellPositionTracking__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellPositionTracking__m_getCurrentOverCellType_1__pO(this: int64, p_geographicMap: int64): int64
+	local l_geographicMap: int64 = p_geographicMap
+	local l_geographicMapCellPosition: int64 = GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this)
+	if (l_geographicMapCellPosition ~= GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this)) then
+		GeographicMapCellPositionTracking__uset_currentCellType(this, jm_getCellTypeAt_1__hO(l_geographicMap, l_geographicMapCellPosition))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GeographicMapCellPositionTracking__uget_currentCellType(this)
+end
+function GeographicMapCellPositionTracking__m_updateStart_2__pOO(this: int64, p_gameCanvasInterface: int64, p_layer: int64): int64
+	local l_gameCanvasInterface: int64 = p_gameCanvasInterface
+	local l_layer: int64 = p_layer
+	if (l_gameCanvasInterface ~= SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()) then
+		local l_geographicMapCompositeInterface: int64 = jm_getLayerManager_0(l_gameCanvasInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_geographicMapInterface: int64 = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		GeographicMapCellPositionTracking__uset_newGeographicMapCellPosition(this, (do local jv_t2: int64 = l_geographicMapInterface local jv_t3: int64 = ji((do local jl_t0: int64 = jm_getXP_0(l_layer) in (jl_t0 + jm_getHalfWidth_0(l_layer)) end)) local jv_t4: int64 = ji((do local jl_t1: int64 = jm_getYP_0(l_layer) in (jl_t1 + jm_getHalfHeight_0(l_layer)) end)) in jm_getCellPositionAtXY_2__hII(jv_t2, jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (do local jl_t5: int64 = GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this) in (jl_t5 ~= GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this)) end) then
+			GeographicMapCellPositionTracking__uset_currentGeographicMapCellPosition(this, GeographicMapCellPositionTracking__uget_newGeographicMapCellPosition(this))
+			return 1
+		end
+	end
+	return 0
+end
+function GeographicMapCellPositionTracking__m_updateEnd_0(this: int64): int64
+	if (do local jl_t0: int64 = GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this) in (jl_t0 ~= GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this)) end) then
+		GeographicMapCellPositionTracking__uset_previousGeographicMapCellPosition(this, GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this))
+		return 1
+	end
+	return 0
+end
+function GeographicMapCellPositionTracking__m_getPreviousGeographicMapCellPosition_0(this: int64): int64
+	return GeographicMapCellPositionTracking__uget_previousGeographicMapCellPosition(this)
+end
+function GeographicMapCellPositionTracking__m_getCurrentGeographicMapCellPosition_0(this: int64): int64
+	return GeographicMapCellPositionTracking__uget_currentGeographicMapCellPosition(this)
+end
+

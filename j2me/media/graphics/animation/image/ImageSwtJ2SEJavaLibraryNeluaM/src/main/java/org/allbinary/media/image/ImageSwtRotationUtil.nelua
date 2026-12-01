@@ -1,0 +1,223 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageSwtRotationUtil extends Object
+-- jfield ImageSwtRotationUtil logUtil commonStrings imageUtil gameFeatureFactory features NO_COPY
+global ImageSwtRotationUtil__sinit: int64 = 0
+global ImageSwtRotationUtil__sv_instance: int64 = 0
+function ImageSwtRotationUtil__sget_instance(): int64
+	ImageSwtRotationUtil__clinit()
+	return ImageSwtRotationUtil__sv_instance
+end
+function ImageSwtRotationUtil__sset_instance(v: int64): int64
+	ImageSwtRotationUtil__clinit()
+	ImageSwtRotationUtil__sv_instance = v
+	return v
+end
+function ImageSwtRotationUtil__clinit(): int64
+	if (ImageSwtRotationUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__sinit = 1
+	Object__clinit()
+	ImageSwtRotationUtil__sv_instance = ImageSwtRotationUtil__new_0()
+	return 0
+end
+function ImageSwtRotationUtil__initFields(this: int64): int64
+	ImageSwtRotationUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__uset_imageUtil(this, ImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__uset_gameFeatureFactory(this, GameFeatureFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__uset_features(this, Features__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__uset_NO_COPY(this, jr_str("SWT should not copy images after initial loading as the alpha is not honored"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageSwtRotationUtil__s_getInstance_0(): int64
+	ImageSwtRotationUtil__clinit()
+	return ImageSwtRotationUtil__sget_instance()
+end
+function ImageSwtRotationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageSwtRotationUtil__initFields(this)
+	return 0
+end
+function ImageSwtRotationUtil__new_0(): int64
+	ImageSwtRotationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageSwtRotationUtil local jv_t1: int64 = jsize_ImageSwtRotationUtil in jnew(jv_t0, jv_t1) end)
+	ImageSwtRotationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageSwtRotationUtil__m_getRotatedImage_2__pOI(this: int64, p_bufferedImage: int64, p_totalAngle: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_totalAngle: int64 = p_totalAngle
+	if jt(jnot((do local jv_t0: int64 = ImageSwtRotationUtil__uget_features(this) local jv_t1: int64 = jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageSwtRotationUtil__uget_gameFeatureFactory(this)) in jm_isFeature_1__hU(jv_t0, jv_t1) end))) then
+		do local jv_t2: int64 = ImageSwtRotationUtil__uget_logUtil(this) local jv_t3: int64 = ImageSwtRotationUtil__uget_NO_COPY(this) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(ImageSwtRotationUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_bufferedImage
+	end
+	return l_bufferedImage
+end
+function ImageSwtRotationUtil__m_getRotatedImage2_4__pOOOD(this: int64, p_bufferedImage: int64, p_newBufferedImage: int64, p_gc: int64, p_angle: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_newBufferedImage: int64 = p_newBufferedImage
+	local l_gc: int64 = p_gc
+	local l_angle: int64 = p_angle
+	if jt(jnot((do local jv_t0: int64 = ImageSwtRotationUtil__uget_features(this) local jv_t1: int64 = jgetf_POST_IMAGE_LOADING_MODIFICATION(ImageSwtRotationUtil__uget_gameFeatureFactory(this)) in jm_isFeature_1__hU(jv_t0, jv_t1) end))) then
+		do local jv_t2: int64 = ImageSwtRotationUtil__uget_logUtil(this) local jv_t3: int64 = ImageSwtRotationUtil__uget_NO_COPY(this) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(ImageSwtRotationUtil__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_bufferedImage
+	end
+	return l_bufferedImage
+end
+function ImageSwtRotationUtil__m_rotateImage_4__pOOOI(this: int64, p_originalSwtImage: int64, p_newSwtImage: int64, p_gc: int64, p_totalAngle: int64): int64
+	local l_originalSwtImage: int64 = p_originalSwtImage
+	local l_newSwtImage: int64 = p_newSwtImage
+	local l_gc: int64 = p_gc
+	local l_totalAngle: int64 = p_totalAngle
+	return jm_getRotatedImage2_4__hOOOI(this, l_originalSwtImage, l_newSwtImage, l_gc, l_totalAngle)
+end
+function ImageSwtRotationUtil__m_getRotatedImageSWT_4__pOOOI(this: int64, p_bufferedImage: int64, p_newSwtImage: int64, p_gc: int64, p_totalAngle: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_newSwtImage: int64 = p_newSwtImage
+	local l_gc: int64 = p_gc
+	local l_totalAngle: int64 = p_totalAngle
+	return jm_getRotatedImage2_4__hOOOI(this, l_bufferedImage, l_newSwtImage, l_gc, l_totalAngle)
+end
+function ImageSwtRotationUtil__m_getRotatedImages_3__pOII(this: int64, p_bufferedImage: int64, p_numberOfFrames: int64, p_totalAngle: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_numberOfFrames: int64 = p_numberOfFrames
+	local l_totalAngle: int64 = p_totalAngle
+	local l_bufferedImageArray: int64 = jr_newArray(l_numberOfFrames)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_angle: int64 = 0
+	local l_size: int64 = jr_alen(l_bufferedImageArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N76485: boolean = true
+		while true do
+			if (not jfirst_N76485) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N76485 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_angle = ji(((jidiv(l_totalAngle, l_size)) * l_index))
+			jr_aset(l_bufferedImageArray, l_index, jm_getRotatedImage_2__hOI(this, l_bufferedImage, l_angle))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_bufferedImageArray
+end
+function ImageSwtRotationUtil__m_createSpriteImage_1__pA(this: int64, p_bufferedImageArray: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_columns: int64 = 9
+	local l_rows: int64 = 0
+	local l_size: int64 = jr_alen(l_bufferedImageArray)
+	if (l_size < l_columns) then
+		l_columns = l_size
+	end
+	l_rows = (jidiv(l_size, l_columns))
+	if (jirem(l_size, l_columns) ~= 0) then
+		l_rows = ji((l_rows + 1))
+	end
+	local l_firstBufferedImage: int64 = jr_aget(l_bufferedImageArray, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageData: int64 = jm_getImageData_0(l_firstBufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImage: int64 = (do local jv_t0: int64 = ImageSwtRotationUtil__uget_imageUtil(this) local jv_t1: int64 = ji((jgetf_width(l_imageData) * l_columns)) local jv_t2: int64 = ji((jgetf_height(l_imageData) * l_rows)) in jm_create_2__hII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gc: int64 = GC__new_1(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAntialias_1__hI(l_gc, SWT__sget_ON())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setInterpolation_1__hI(l_gc, SWT__sget_HIGH())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_columnIndex: int64 = 0
+	local l_rowIndex: int64 = 0
+	local l_nextBufferedImage: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N77475: boolean = true
+		while true do
+			if (not jfirst_N77475) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N77475 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			if ((jidiv(l_index, 9) ~= 0) and (jirem(l_index, 9) == 0)) then
+				l_rowIndex = ji((l_rowIndex + 1))
+				l_columnIndex = 0
+			end
+			l_nextBufferedImage = jr_aget(l_bufferedImageArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_imageData = jm_getImageData_0(l_nextBufferedImage)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t3: int64 = l_gc local jv_t4: int64 = l_bufferedImage local jv_t5: int64 = jgetf_width(jm_getBounds_0(l_bufferedImage)) local jv_t6: int64 = jgetf_height(jm_getBounds_0(l_bufferedImage)) local jv_t7: int64 = ji((jgetf_width(l_imageData) * l_columnIndex)) local jv_t8: int64 = ji((jgetf_height(l_imageData) * l_rowIndex)) local jv_t9: int64 = jgetf_width(l_imageData) local jv_t10: int64 = jgetf_height(l_imageData) jm_drawImage_9__hOIIUIIIII(jv_t3, jv_t4, 0, 0, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				break
+			end
+			l_columnIndex = ji((l_columnIndex + 1))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_dispose_0(l_gc)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_bufferedImage
+end
+

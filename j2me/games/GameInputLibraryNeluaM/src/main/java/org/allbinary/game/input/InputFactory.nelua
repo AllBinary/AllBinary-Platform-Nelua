@@ -1,0 +1,126 @@
+-- jpackage org.allbinary.game.input
+-- jclass InputFactory extends Object
+-- jfield InputFactory logUtil commonStrings KEY_CODE_LABEL DEVICE_ID_LABEL MAX inputIntegerArray NO_INPUT
+global InputFactory__sinit: int64 = 0
+global InputFactory__sv_instance: int64 = 0
+function InputFactory__sget_instance(): int64
+	InputFactory__clinit()
+	return InputFactory__sv_instance
+end
+function InputFactory__sset_instance(v: int64): int64
+	InputFactory__clinit()
+	InputFactory__sv_instance = v
+	return v
+end
+function InputFactory__clinit(): int64
+	if (InputFactory__sinit ~= 0) then
+		return 0
+	end
+	InputFactory__sinit = 1
+	Object__clinit()
+	InputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function InputFactory__initFields(this: int64): int64
+	InputFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__uset_KEY_CODE_LABEL(this, jr_str("KeyCode: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__uset_DEVICE_ID_LABEL(this, jr_str("DeviceId: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__uset_MAX(this, jm_getMin_0(SmallIntegerSingletonFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__uset_inputIntegerArray(this, jr_newArray(InputFactory__uget_MAX(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__uset_NO_INPUT(this, Input__new_2(0, jgetf_UNKNOWN(InputFactory__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputFactory__s_getInstance_0(): int64
+	InputFactory__clinit()
+	if (do local jl_t0: int64 = InputFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		InputFactory__sset_instance(InputFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return InputFactory__sget_instance()
+end
+function InputFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputFactory__initFields(this)
+	local l_size: int64 = jr_alen(InputFactory__uget_inputIntegerArray(this))
+	do
+		local l_index: int64 = 0
+		local jfirst_N68488: boolean = true
+		while true do
+			if (not jfirst_N68488) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68488 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			do local jv_t0: int64 = InputFactory__uget_inputIntegerArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = InputFactory__uget_NO_INPUT(this) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputFactory__new_0(): int64
+	InputFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputFactory local jv_t1: int64 = jsize_InputFactory in jnew(jv_t0, jv_t1) end)
+	InputFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputFactory__m_add_2__pIO(this: int64, p_id: int64, p_input: int64): int64
+	local l_id: int64 = p_id
+	local l_input: int64 = p_input
+	jr_aset(InputFactory__uget_inputIntegerArray(this), l_id, l_input)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputFactory__m_getInstanceById_1__pI(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	if (l_id < 0) then
+		l_id = ji((0 - l_id))
+	end
+	if (l_id > jr_alen(InputFactory__uget_inputIntegerArray(this))) then
+		do local jv_t0: int64 = InputFactory__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Warning id: ")), l_id)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_GET_INSTANCE(InputFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return InputFactory__uget_NO_INPUT(this)
+	end
+	return jr_aget(InputFactory__uget_inputIntegerArray(this), l_id)
+end
+

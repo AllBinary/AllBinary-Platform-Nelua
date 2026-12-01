@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GameEventHandlerUtil extends Object
+global GameEventHandlerUtil__sinit: int64 = 0
+function GameEventHandlerUtil__clinit(): int64
+	if (GameEventHandlerUtil__sinit ~= 0) then
+		return 0
+	end
+	GameEventHandlerUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GameEventHandlerUtil__initFields(this: int64): int64
+	return 0
+end
+function GameEventHandlerUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameEventHandlerUtil__initFields(this)
+end
+function GameEventHandlerUtil__new_0(): int64
+	GameEventHandlerUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameEventHandlerUtil local jv_t1: int64 = jsize_GameEventHandlerUtil in jnew(jv_t0, jv_t1) end)
+	GameEventHandlerUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameEventHandlerUtil__s_removeAllListeners_0(): int64
+	GameEventHandlerUtil__clinit()
+	jm_removeAllListeners_0(BasicMotionGesturesHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllListeners_0(GameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListener_0(GameInputMotionEventProcessorFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,119 @@
+-- jpackage org.allbinary.game.ag.ai.scroller
+-- jclass TerrainPatrolAI extends PacePatrolAI
+-- jfield TerrainPatrolAI terrainEventListener DOWN CLIFF
+global TerrainPatrolAI__sinit: int64 = 0
+function TerrainPatrolAI__clinit(): int64
+	if (TerrainPatrolAI__sinit ~= 0) then
+		return 0
+	end
+	TerrainPatrolAI__sinit = 1
+	PacePatrolAI__clinit()
+	return 0
+end
+function TerrainPatrolAI__initFields(this: int64): int64
+	TerrainPatrolAI__uset_terrainEventListener(this, TerrainEventListener__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TerrainPatrolAI__uset_DOWN(this, jgetf_DOWN(AngleFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TerrainPatrolAI__uset_CLIFF(this, BasicTerrainInfo__new_1(TerrainPatrolAI__uget_DOWN(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TerrainPatrolAI__init_3(this: int64, p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	PacePatrolAI__init_3(this, l_hashtable, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TerrainPatrolAI__initFields(this)
+	do local jv_t0: int64 = TerrainEventHandler__s_getInstance_1__hO(l_ownerLayerInterface) local jv_t1: int64 = TerrainPatrolAI__uget_terrainEventListener(this) jm_addListener_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = TerrainPatrolAI__uget_terrainEventListener(this) local jv_t5: int64 = (do local jv_t2: int64 = TerrainEventCircularStaticPool__s_getInstance_0() local jv_t3: int64 = TerrainPatrolAI__uget_CLIFF(this) in jm_getNext_1__hO(jv_t2, jv_t3) end) jm_onTerrainEvent_1__hU(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TerrainPatrolAI__new_3(p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	TerrainPatrolAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TerrainPatrolAI local jv_t1: int64 = jsize_TerrainPatrolAI in jnew(jv_t0, jv_t1) end)
+	TerrainPatrolAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TerrainPatrolAI__m_update_0(this: int64): int64
+	PacePatrolAI__m_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_changeDirectionIfCliffReached_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TerrainPatrolAI__m_changeDirectionIfCliffReached_0(this: int64): int64
+	local l_list: int64 = jm_getList_0(TerrainPatrolAI__uget_terrainEventListener(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N71593: boolean = true
+		while true do
+			if (not jfirst_N71593) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71593 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_terrainEvent: int64 = jm_removeAt_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_basicTerrainInfo: int64 = jm_getBasicTerrainInfo_0(l_terrainEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_angle: int64 = jm_getAngle_0(l_basicTerrainInfo)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_angle == TerrainPatrolAI__uget_DOWN(this)) then
+				jm_nextDirection_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+				if jt(jnot(TerrainPatrolAI__uget_isFollowLimitedByTerrain(this))) then
+					jm_putF_3__hSOS(TerrainPatrolAI__uget_logUtil(this), jr_str("Following Limited"), this, jr_str("onTerrainEvent"))
+					if (jexc ~= 0) then
+						break
+					end
+					TerrainPatrolAI__uset_isFollowLimitedByTerrain(this, 1)
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

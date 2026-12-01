@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.input.automation
+-- jclass InputAutomationData extends Object
+global InputAutomationData__sinit: int64 = 0
+global InputAutomationData__sv_NAME: int64 = 0
+function InputAutomationData__sget_NAME(): int64
+	InputAutomationData__clinit()
+	return InputAutomationData__sv_NAME
+end
+function InputAutomationData__sset_NAME(v: int64): int64
+	InputAutomationData__clinit()
+	InputAutomationData__sv_NAME = v
+	return v
+end
+global InputAutomationData__sv_INSTALLATION: int64 = 0
+function InputAutomationData__sget_INSTALLATION(): int64
+	InputAutomationData__clinit()
+	return InputAutomationData__sv_INSTALLATION
+end
+function InputAutomationData__sset_INSTALLATION(v: int64): int64
+	InputAutomationData__clinit()
+	InputAutomationData__sv_INSTALLATION = v
+	return v
+end
+function InputAutomationData__clinit(): int64
+	if (InputAutomationData__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationData__sinit = 1
+	Object__clinit()
+	InputAutomationData__sv_NAME = jr_str("INPUT_AUTOMATION")
+	InputAutomationData__sv_INSTALLATION = jr_str("INPUT_AUTOMATION_INSTALLATION")
+	return 0
+end
+function InputAutomationData__initFields(this: int64): int64
+	return 0
+end
+function InputAutomationData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationData__initFields(this)
+	return 0
+end
+function InputAutomationData__new_0(): int64
+	InputAutomationData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationData local jv_t1: int64 = jsize_InputAutomationData in jnew(jv_t0, jv_t1) end)
+	InputAutomationData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

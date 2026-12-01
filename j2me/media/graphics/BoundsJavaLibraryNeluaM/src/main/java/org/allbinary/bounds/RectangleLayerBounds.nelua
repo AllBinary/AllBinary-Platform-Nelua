@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.bounds
+-- jclass RectangleLayerBounds extends LayerBounds
+global RectangleLayerBounds__sinit: int64 = 0
+function RectangleLayerBounds__clinit(): int64
+	if (RectangleLayerBounds__sinit ~= 0) then
+		return 0
+	end
+	RectangleLayerBounds__sinit = 1
+	LayerBounds__clinit()
+	return 0
+end
+function RectangleLayerBounds__initFields(this: int64): int64
+	return 0
+end
+function RectangleLayerBounds__init_1(this: int64, p_rectangle: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	LayerBounds__init_1(this, l_rectangle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RectangleLayerBounds__initFields(this)
+	return 0
+end
+function RectangleLayerBounds__new_1(p_rectangle: int64): int64
+	RectangleLayerBounds__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RectangleLayerBounds local jv_t1: int64 = jsize_RectangleLayerBounds in jnew(jv_t0, jv_t1) end)
+	RectangleLayerBounds__init_1(this, p_rectangle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RectangleLayerBounds__m_visit_1__pO(this: int64, p_boundsVisitorInterface: int64): int64
+	local l_boundsVisitorInterface: int64 = p_boundsVisitorInterface
+	if (do local jl_t0: int64 = jm_getX_0(l_boundsVisitorInterface) in (jl_t0 > jm_getMaxX_0(RectangleLayerBounds__uget_rectangle(this))) end) then
+		jm_maxX_0(l_boundsVisitorInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t1: int64 = jm_getY_0(l_boundsVisitorInterface) in (jl_t1 > jm_getMaxY_0(RectangleLayerBounds__uget_rectangle(this))) end) then
+		jm_maxY_0(l_boundsVisitorInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t2: int64 = jm_getX_0(l_boundsVisitorInterface) in (jl_t2 < jm_getX_0(jm_getPoint_0(RectangleLayerBounds__uget_rectangle(this)))) end) then
+		jm_minX_0(l_boundsVisitorInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t3: int64 = jm_getY_0(l_boundsVisitorInterface) in (jl_t3 < jm_getY_0(jm_getPoint_0(RectangleLayerBounds__uget_rectangle(this)))) end) then
+		jm_minY_0(l_boundsVisitorInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

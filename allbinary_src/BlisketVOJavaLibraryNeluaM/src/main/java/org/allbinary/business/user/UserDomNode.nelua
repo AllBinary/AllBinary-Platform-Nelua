@@ -1,0 +1,65 @@
+-- jpackage org.allbinary.business.user
+-- jclass UserDomNode extends Object implements DomNodeInterface
+-- jfield UserDomNode dataMappingInterface
+global UserDomNode__sinit: int64 = 0
+function UserDomNode__clinit(): int64
+	if (UserDomNode__sinit ~= 0) then
+		return 0
+	end
+	UserDomNode__sinit = 1
+	Object__clinit()
+	return 0
+end
+function UserDomNode__initFields(this: int64): int64
+	return 0
+end
+function UserDomNode__init_1(this: int64, p_dataMappingInterface: int64): int64
+	local l_dataMappingInterface: int64 = p_dataMappingInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserDomNode__initFields(this)
+	UserDomNode__uset_dataMappingInterface(this, l_dataMappingInterface)
+	return 0
+end
+function UserDomNode__new_1(p_dataMappingInterface: int64): int64
+	UserDomNode__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserDomNode local jv_t1: int64 = jsize_UserDomNode in jnew(jv_t0, jv_t1) end)
+	UserDomNode__init_1(this, p_dataMappingInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserDomNode__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_EMPTY_STRING: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_toHashMap_0(UserDomNode__uget_dataMappingInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_EMPTY_STRING)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, jgetf_ENCRYPTION(EntryData__s_getInstance_0()), l_EMPTY_STRING)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, UserData__sget_PASSWORD(), l_EMPTY_STRING)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ModDomHelper__s_createNameValueNodes_3__hOSO(l_document, UserData__sget_NAME(), l_hashMap)
+end
+function UserDomNode__m_toXmlDoc_0(this: int64): int64
+	return 0
+end
+function UserDomNode__m_view_0(this: int64): int64
+	return 0
+end
+

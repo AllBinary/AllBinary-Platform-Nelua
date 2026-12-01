@@ -1,0 +1,116 @@
+-- jpackage org.allbinary.input.event
+-- jclass VirtualKeyboardEventHandler extends BasicEventHandler
+-- jfield VirtualKeyboardEventHandler SHOW_EVENT HIDE_EVENT
+global VirtualKeyboardEventHandler__sinit: int64 = 0
+global VirtualKeyboardEventHandler__sv_gameKeyEventHandler: int64 = 0
+function VirtualKeyboardEventHandler__sget_gameKeyEventHandler(): int64
+	VirtualKeyboardEventHandler__clinit()
+	return VirtualKeyboardEventHandler__sv_gameKeyEventHandler
+end
+function VirtualKeyboardEventHandler__sset_gameKeyEventHandler(v: int64): int64
+	VirtualKeyboardEventHandler__clinit()
+	VirtualKeyboardEventHandler__sv_gameKeyEventHandler = v
+	return v
+end
+function VirtualKeyboardEventHandler__clinit(): int64
+	if (VirtualKeyboardEventHandler__sinit ~= 0) then
+		return 0
+	end
+	VirtualKeyboardEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	VirtualKeyboardEventHandler__sv_gameKeyEventHandler = VirtualKeyboardEventHandler__new_0()
+	return 0
+end
+function VirtualKeyboardEventHandler__initFields(this: int64): int64
+	VirtualKeyboardEventHandler__uset_SHOW_EVENT(this, VirtualKeyboardEvent__new_1(jgetf_TRUE(BooleanFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VirtualKeyboardEventHandler__uset_HIDE_EVENT(this, VirtualKeyboardEvent__new_1(jgetf_FALSE(BooleanFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VirtualKeyboardEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VirtualKeyboardEventHandler__initFields(this)
+	return 0
+end
+function VirtualKeyboardEventHandler__new_0(): int64
+	VirtualKeyboardEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VirtualKeyboardEventHandler local jv_t1: int64 = jsize_VirtualKeyboardEventHandler in jnew(jv_t0, jv_t1) end)
+	VirtualKeyboardEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VirtualKeyboardEventHandler__s_getInstance_0(): int64
+	VirtualKeyboardEventHandler__clinit()
+	return VirtualKeyboardEventHandler__sget_gameKeyEventHandler()
+end
+function VirtualKeyboardEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_virtualKeyboardEventListenerInterface: int64 = l_eventListenerInterface
+	jm_onVirtualKeyboardEvent_1__hO(l_virtualKeyboardEventListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VirtualKeyboardEventHandler__m_open_0(this: int64): int64
+	while true do
+		Thread__s_sleep_1__hI(120)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_fireEvent_1__hO(this, VirtualKeyboardEventHandler__uget_SHOW_EVENT(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = VirtualKeyboardEventHandler__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(VirtualKeyboardEventHandler__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("open") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VirtualKeyboardEventHandler__m_close_0(this: int64): int64
+	while true do
+		Thread__s_sleep_1__hI(120)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_fireEvent_1__hO(this, VirtualKeyboardEventHandler__uget_HIDE_EVENT(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = VirtualKeyboardEventHandler__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(VirtualKeyboardEventHandler__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CLOSE(VirtualKeyboardEventHandler__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

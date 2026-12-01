@@ -1,0 +1,158 @@
+-- jpackage org.allbinary.game.score.remote
+-- jclass XmlRpcRemoteHighScoresClient extends XmlRpcAbeClient
+-- jfield XmlRpcRemoteHighScoresClient logUtil page
+global XmlRpcRemoteHighScoresClient__sinit: int64 = 0
+function XmlRpcRemoteHighScoresClient__clinit(): int64
+	if (XmlRpcRemoteHighScoresClient__sinit ~= 0) then
+		return 0
+	end
+	XmlRpcRemoteHighScoresClient__sinit = 1
+	XmlRpcAbeClient__clinit()
+	return 0
+end
+function XmlRpcRemoteHighScoresClient__initFields(this: int64): int64
+	XmlRpcRemoteHighScoresClient__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function XmlRpcRemoteHighScoresClient__init_3(this: int64, p_clientInfo: int64, p_page: int64, p_remoteMethod: int64): int64
+	local l_clientInfo: int64 = p_clientInfo
+	local l_page: int64 = p_page
+	local l_remoteMethod: int64 = p_remoteMethod
+	XmlRpcAbeClient__init_2(this, l_clientInfo, l_remoteMethod)
+	if (jexc ~= 0) then
+		return 0
+	end
+	XmlRpcRemoteHighScoresClient__initFields(this)
+	XmlRpcRemoteHighScoresClient__uset_page(this, l_page)
+	jm_setServer_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function XmlRpcRemoteHighScoresClient__new_3(p_clientInfo: int64, p_page: int64, p_remoteMethod: int64): int64
+	XmlRpcRemoteHighScoresClient__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_XmlRpcRemoteHighScoresClient local jv_t1: int64 = jsize_XmlRpcRemoteHighScoresClient in jnew(jv_t0, jv_t1) end)
+	XmlRpcRemoteHighScoresClient__init_3(this, p_clientInfo, p_page, p_remoteMethod)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function XmlRpcRemoteHighScoresClient__m_get_2__pOO(this: int64, p_anyType: int64, p_cryptInterface: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_cryptInterface: int64 = p_cryptInterface
+	while true do
+		local l_param: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_serverUrl: int64 = (do local jv_t0: int64 = XmlRpcRemoteHighScoresClient__u_getClientInfo_0(this) local jv_t1: int64 = jm_getServer_0(this) in jm_getLicenseServer_1__hI(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_index: int64 = String__m_lastIndexOfChar_1(l_serverUrl, 47)
+		if (jexc ~= 0) then
+			break
+		end
+		l_serverUrl = (do local jv_t2: int64 = jm_substring_2__hII(l_serverUrl, 0, ji((l_index + 1))) local jv_t3: int64 = XmlRpcRemoteHighScoresClient__uget_page(this) in jr_concat(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hU(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_TRYING(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendint_1__hI(l_stringBuffer, jm_getServer_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hU(l_stringBuffer, XmlRpcRemoteHighScoresClient__uget_SEP(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, l_serverUrl)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = XmlRpcRemoteHighScoresClient__uget_logUtil(this) local jv_t5: int64 = jm_toString_0(l_stringBuffer) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_xmlRpcClient: int64 = XmlRpcClient__new_1(l_serverUrl)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setClient_1__hO(this, l_xmlRpcClient)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t8: int64 = l_xmlRpcClient local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t10: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_setBasicAuthentication_2__hSS(jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_hashtable: int64 = l_anyType
+		do local jv_t13: int64 = XmlRpcRemoteHighScoresClient__uget_logUtil(this) local jv_t14: int64 = (do local jv_t11: int64 = jr_strOf(XmlRpcRemoteHighScoresClient__uget_CLIENT_INFO(this)) local jv_t12: int64 = jm_toString_0(l_hashtable) in jr_concat(jv_t11, jv_t12) end) local jv_t15: int64 = this local jv_t16: int64 = jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hO(l_param, l_hashtable)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_executeWithCrypt_3__hUOO(l_xmlRpcClient, jm_getRemoteMethod_0(this), l_param, l_cryptInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t19: int64 = XmlRpcRemoteHighScoresClient__uget_logUtil(this) local jv_t20: int64 = (do local jv_t17: int64 = jr_strOf(XmlRpcRemoteHighScoresClient__uget_RESULT(this)) local jv_t18: int64 = jm_toString_0(l_result) in jr_concat(jv_t17, jv_t18) end) local jv_t21: int64 = this local jv_t22: int64 = jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t19, jv_t20, jv_t21, jv_t22) end
+		if (jexc ~= 0) then
+			break
+		end
+		XmlRpcRemoteHighScoresClient__uset_isOnline(this, 1)
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_IOException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t25: int64 = XmlRpcRemoteHighScoresClient__uget_logUtil(this) local jv_t26: int64 = (do local jv_t23: int64 = jr_strOf(XmlRpcRemoteHighScoresClient__uget_TRYING_OTHER_SERVERS(this)) local jv_t24: int64 = jm_getStackTrace_1__hU(ExceptionUtil__s_getInstance_0(), l_e) in jr_concat(jv_t23, jv_t24) end) local jv_t27: int64 = this local jv_t28: int64 = jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)) local jv_t29: int64 = l_e jm_put_4__hSOSU(jv_t25, jv_t26, jv_t27, jv_t28, jv_t29) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot((do local jv_t30: int64 = jm_getMessage_0(l_e) local jv_t31: int64 = XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED(this) in jm_startsWith_1__hU(jv_t30, jv_t31) end))) then
+			return jm_tryAnother_1__hO(this, l_anyType)
+		else
+			jthrow(Exception__new_1(XmlRpcRemoteHighScoresClient__uget_HOST_NOT_RESOLVED_MSG(this)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif ((jexc ~= 0) and (jr_catch(jcid_XmlRpcException))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		do local jv_t32: int64 = XmlRpcRemoteHighScoresClient__uget_logUtil(this) local jv_t33: int64 = XmlRpcRemoteHighScoresClient__uget_SERVER_REPORTED_ERROR(this) local jv_t34: int64 = this local jv_t35: int64 = jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)) local jv_t36: int64 = l_e_d1 jm_put_4__hUOSU(jv_t32, jv_t33, jv_t34, jv_t35, jv_t36) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_tryAnother_1__hO(this, l_anyType)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d2: int64 = jexc
+		jexc = 0
+		do local jv_t37: int64 = XmlRpcRemoteHighScoresClient__uget_logUtil(this) local jv_t38: int64 = XmlRpcRemoteHighScoresClient__uget_UNKNOWN_ERROR(this) local jv_t39: int64 = this local jv_t40: int64 = jgetf_GET(XmlRpcRemoteHighScoresClient__uget_commonStrings(this)) local jv_t41: int64 = l_e_d2 jm_put_4__hUOSU(jv_t37, jv_t38, jv_t39, jv_t40, jv_t41) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_tryAnother_1__hO(this, l_anyType)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

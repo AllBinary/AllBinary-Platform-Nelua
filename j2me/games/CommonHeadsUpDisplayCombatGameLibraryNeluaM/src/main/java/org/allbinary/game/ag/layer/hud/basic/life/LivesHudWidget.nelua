@@ -1,0 +1,134 @@
+-- jpackage org.allbinary.game.ag.layer.hud.basic.life
+-- jclass LivesHudWidget extends BasicHud implements PaintableInterface
+-- jfield LivesHudWidget lifeInterface xArray animationInterface
+global LivesHudWidget__sinit: int64 = 0
+function LivesHudWidget__clinit(): int64
+	if (LivesHudWidget__sinit ~= 0) then
+		return 0
+	end
+	LivesHudWidget__sinit = 1
+	BasicHud__clinit()
+	return 0
+end
+function LivesHudWidget__initFields(this: int64): int64
+	return 0
+end
+function LivesHudWidget__init_4(this: int64, p_animationInterface: int64, p_lifeInterface: int64, p_location: int64, p_direction: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	local l_lifeInterface: int64 = p_lifeInterface
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	BasicHud__init_4(this, l_location, l_direction, 2, jgetf_WHITE(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LivesHudWidget__initFields(this)
+	LivesHudWidget__uset_lifeInterface(this, l_lifeInterface)
+	local l_size: int64 = jm_getMaxlives_0(jm_getLifeInterface_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LivesHudWidget__uset_xArray(this, jr_newArray(l_size))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LivesHudWidget__uset_animationInterface(this, l_animationInterface)
+	LivesHudWidget__uset_updateMaxWidth(this, ji((jm_getMaxlives_0(LivesHudWidget__uget_lifeInterface(this)) * 16)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LivesHudWidget__uset_updateMaxHeight(this, 16)
+	return 0
+end
+function LivesHudWidget__new_4(p_animationInterface: int64, p_lifeInterface: int64, p_location: int64, p_direction: int64): int64
+	LivesHudWidget__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LivesHudWidget local jv_t1: int64 = jsize_LivesHudWidget in jnew(jv_t0, jv_t1) end)
+	LivesHudWidget__init_4(this, p_animationInterface, p_lifeInterface, p_location, p_direction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LivesHudWidget__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	BasicHud__m_updateMeasurement_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_maxLives: int64 = jm_getMaxlives_0(jm_getLifeInterface_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69809: boolean = true
+		while true do
+			if (not jfirst_N69809) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69809 = false
+			if (not (l_index < l_maxLives)) then
+				break
+			end
+			do local jv_t0: int64 = LivesHudWidget__uget_xArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = ji((jm_getX_0(this) + (ji((l_index * 16))))) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LivesHudWidget__m_onDisplayChangeEvent_1__pO(this: int64, p_displayChangeEvent: int64): int64
+	local l_displayChangeEvent: int64 = p_displayChangeEvent
+	BasicHud__m_onDisplayChangeEvent_1__hO(this, l_displayChangeEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LivesHudWidget__uset_myFontProcessor(this, LivesHudWidget__uget_updateMyFontProcessor(this))
+	return 0
+end
+function LivesHudWidget__m_setX_1__pI(this: int64, p_x: int64): int64
+	local l_x: int64 = p_x
+	BasicHud__m_setX_1__hI(this, l_x)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LivesHudWidget__uset_myFontProcessor(this, LivesHudWidget__uget_updateMyFontProcessor(this))
+	return 0
+end
+function LivesHudWidget__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(LivesHudWidget__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = jm_get_0(jm_getLifeInterface_0(this))
+		local jfirst_N70275: boolean = true
+		while true do
+			jfirst_N70275 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			do local jv_t0: int64 = LivesHudWidget__uget_animationInterface(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = jr_aget(LivesHudWidget__uget_xArray(this), l_index) local jv_t3: int64 = jm_getY_0(this) jm_paintXY_3__hOII(jv_t0, jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LivesHudWidget__m_paintThreed_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+function LivesHudWidget__m_getLifeInterface_0(this: int64): int64
+	return LivesHudWidget__uget_lifeInterface(this)
+end
+

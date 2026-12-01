@@ -1,0 +1,118 @@
+-- jpackage org.allbinary.game.ag.ai.tactical
+-- jclass BasicRandomAI extends BasicAI
+-- jfield BasicRandomAI i_random inputProbability visitor keyArray myRandomFactory
+global BasicRandomAI__sinit: int64 = 0
+function BasicRandomAI__clinit(): int64
+	if (BasicRandomAI__sinit ~= 0) then
+		return 0
+	end
+	BasicRandomAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function BasicRandomAI__initFields(this: int64): int64
+	BasicRandomAI__uset_i_random(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = this local jv_t9: int64 = (do local jv_t0: int64 = Canvas__sget_UP() local jv_t1: int64 = Canvas__sget_DOWN() local jv_t2: int64 = Canvas__sget_LEFT() local jv_t3: int64 = Canvas__sget_RIGHT() local jv_t4: int64 = Canvas__sget_KEY_NUM1() local jv_t5: int64 = Canvas__sget_KEY_NUM7() local jv_t6: int64 = Canvas__sget_KEY_NUM9() local ja_t7: [7]int64 = {jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6} in jr_arrayOfN((@*[0]int64)(&ja_t7), 7) end) BasicRandomAI__uset_keyArray(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicRandomAI__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicRandomAI__init_4(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64, p_inputProbability: int64, p_visitor: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	local l_inputProbability: int64 = p_inputProbability
+	local l_visitor: int64 = p_visitor
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicRandomAI__initFields(this)
+	BasicRandomAI__uset_inputProbability(this, l_inputProbability)
+	BasicRandomAI__uset_visitor(this, l_visitor)
+	return 0
+end
+function BasicRandomAI__new_4(p_ownerLayerInterface: int64, p_gameInput: int64, p_inputProbability: int64, p_visitor: int64): int64
+	BasicRandomAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicRandomAI local jv_t1: int64 = jsize_BasicRandomAI in jnew(jv_t0, jv_t1) end)
+	BasicRandomAI__init_4(this, p_ownerLayerInterface, p_gameInput, p_inputProbability, p_visitor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicRandomAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	if jt((do local jv_t0: int64 = jm_getTimeDelayHelper_0(BasicRandomAI__uget_inputProbability(this)) local jv_t1: int64 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+		BasicRandomAI__uset_i_random(this, (do local jv_t2: int64 = BasicRandomAI__uget_myRandomFactory(this) local jv_t3: int64 = jm_getMax_0(BasicRandomAI__uget_inputProbability(this)) in jm_getAbsoluteNextInt_1__hI(jv_t2, jv_t3) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_repeat: int64 = 0
+		local l_repeatLikelyhoodIntegerArray: int64 = jm_getRepeatLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if ((jm_getLastKey_0(this) ~= (-1)) and (do local jl_t4: int64 = jm_intValue_0(jr_aget(l_repeatLikelyhoodIntegerArray, jm_getLastKey_0(this))) in (jl_t4 >= BasicRandomAI__uget_i_random(this)) end)) then
+			l_repeat = 1
+		end
+		if jt(jnot(l_repeat)) then
+			local l_likelyhoodIntegerArray: int64 = jm_getLikelyhoodIntegerArray_0(BasicRandomAI__uget_inputProbability(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			BasicRandomAI__uset_i_random(this, (do local jv_t5: int64 = BasicRandomAI__uget_myRandomFactory(this) local jv_t6: int64 = jm_getMax_0(BasicRandomAI__uget_inputProbability(this)) in jm_getAbsoluteNextInt_1__hI(jv_t5, jv_t6) end))
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_size: int64 = jr_alen(BasicRandomAI__uget_keyArray(this))
+			local l_likelyhoodIntegerKeyArray: int64 = 0
+			do
+				local l_index: int64 = 0
+				local jfirst_N78216: boolean = true
+				while true do
+					if (not jfirst_N78216) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N78216 = false
+					if (not (l_index < l_size)) then
+						break
+					end
+					local l_key: int64 = jr_aget(BasicRandomAI__uget_keyArray(this), l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					l_likelyhoodIntegerKeyArray = jr_aget(l_likelyhoodIntegerArray, l_key)
+					if (jexc ~= 0) then
+						break
+					end
+					if ((jr_alen(l_likelyhoodIntegerArray) >= l_key) and (jr_aget(l_likelyhoodIntegerKeyArray, 0) ~= 0)) then
+						if ((do local jl_t7: int64 = BasicRandomAI__uget_i_random(this) in (jl_t7 >= jm_intValue_0(jr_aget(l_likelyhoodIntegerKeyArray, 0))) end) and (do local jl_t8: int64 = BasicRandomAI__uget_i_random(this) in (jl_t8 < jm_intValue_0(jr_aget(l_likelyhoodIntegerKeyArray, 1))) end)) then
+							jm_setLastKey_1__hI(this, l_key)
+							if (jexc ~= 0) then
+								break
+							end
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_visit_1__hO(BasicRandomAI__uget_visitor(this), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

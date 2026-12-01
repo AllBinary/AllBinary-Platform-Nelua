@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.game.input
+-- jclass PCGameInputMapping extends PersistentInputMapping
+global PCGameInputMapping__sinit: int64 = 0
+function PCGameInputMapping__clinit(): int64
+	if (PCGameInputMapping__sinit ~= 0) then
+		return 0
+	end
+	PCGameInputMapping__sinit = 1
+	PersistentInputMapping__clinit()
+	return 0
+end
+function PCGameInputMapping__initFields(this: int64): int64
+	return 0
+end
+function PCGameInputMapping__init_0(this: int64): int64
+	PersistentInputMapping__init_1(this, jgetf_SAVED_INPUT_CONFIGURATION_RECORD_ID(GamePersistanceStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PCGameInputMapping__initFields(this)
+	return 0
+end
+function PCGameInputMapping__new_0(): int64
+	PCGameInputMapping__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PCGameInputMapping local jv_t1: int64 = jsize_PCGameInputMapping in jnew(jv_t0, jv_t1) end)
+	PCGameInputMapping__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PCGameInputMapping__m_init_1__pO(this: int64, p_abeClientInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	do local jv_t0: int64 = PCGameInputMapping__uget_logUtil(this) local jv_t1: int64 = jgetf_START(PCGameInputMapping__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(PCGameInputMapping__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	PCKeyFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	PersistentInputMapping__m_init_1__hO(this, l_abeClientInformation)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jm_getTotalMapped_0(this) == 0) or jt(jm_isDefaultNew_0(this))) then
+		do local jv_t4: int64 = jm_getInputMapping_0(this) local jv_t5: int64 = jm_getDefault_0(this) jm_addMapping_1__hU(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_save_1__hO(this, l_abeClientInformation)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function PCGameInputMapping__m_isDelete_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	if (l_input == jgetf_DEL(PCKeyFactory__s_getInstance_0())) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function PCGameInputMapping__m_isSystemInput_1__pO(this: int64, p_input: int64): int64
+	local l_input: int64 = p_input
+	return 0
+end
+

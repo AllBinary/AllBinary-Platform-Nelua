@@ -1,0 +1,68 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FileFactory extends Object
+global FileFactory__sinit: int64 = 0
+global FileFactory__sv_instance: int64 = 0
+function FileFactory__sget_instance(): int64
+	FileFactory__clinit()
+	return FileFactory__sv_instance
+end
+function FileFactory__sset_instance(v: int64): int64
+	FileFactory__clinit()
+	FileFactory__sv_instance = v
+	return v
+end
+function FileFactory__clinit(): int64
+	if (FileFactory__sinit ~= 0) then
+		return 0
+	end
+	FileFactory__sinit = 1
+	Object__clinit()
+	FileFactory__sv_instance = FileFactory__new_0()
+	return 0
+end
+function FileFactory__initFields(this: int64): int64
+	return 0
+end
+function FileFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FileFactory__initFields(this)
+end
+function FileFactory__new_0(): int64
+	FileFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileFactory local jv_t1: int64 = jsize_FileFactory in jnew(jv_t0, jv_t1) end)
+	FileFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileFactory__s_getInstance_0(): int64
+	FileFactory__clinit()
+	return FileFactory__sget_instance()
+end
+function FileFactory__m_getInstance_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	return AbFile__s_createAbFileFromRawPath_1__hS(l_filePath)
+end
+function FileFactory__m_getInstance_2__pOS(this: int64, p_file: int64, p_childFilePath: int64): int64
+	local l_file: int64 = p_file
+	local l_childFilePath: int64 = p_childFilePath
+	return AbFile__s_createAbFileWithChild_2__hOS(l_file, l_childFilePath)
+end
+function FileFactory__m_isFile_1__pS(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	local l_file: int64 = AbFile__s_createAbFile_1__hS(l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_exists_0(l_file)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+

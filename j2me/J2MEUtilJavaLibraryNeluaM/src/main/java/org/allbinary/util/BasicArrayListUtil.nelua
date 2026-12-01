@@ -1,0 +1,220 @@
+-- jpackage org.allbinary.util
+-- jclass BasicArrayListUtil extends Object
+-- jfield BasicArrayListUtil NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
+global BasicArrayListUtil__sinit: int64 = 0
+global BasicArrayListUtil__sv_instance: int64 = 0
+function BasicArrayListUtil__sget_instance(): int64
+	BasicArrayListUtil__clinit()
+	return BasicArrayListUtil__sv_instance
+end
+function BasicArrayListUtil__sset_instance(v: int64): int64
+	BasicArrayListUtil__clinit()
+	BasicArrayListUtil__sv_instance = v
+	return v
+end
+function BasicArrayListUtil__clinit(): int64
+	if (BasicArrayListUtil__sinit ~= 0) then
+		return 0
+	end
+	BasicArrayListUtil__sinit = 1
+	Object__clinit()
+	BasicArrayListUtil__sv_instance = BasicArrayListUtil__new_0()
+	return 0
+end
+function BasicArrayListUtil__initFields(this: int64): int64
+	BasicArrayListUtil__uset_NULL_ARRAY_OF_ARRAY(this, jr_newArray2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayListUtil__uset_myRandomFactory(this, MyRandomFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayListUtil__uset_immutableInstance(this, ImmutableBasicArrayList__new_2(jr_str("Immutable"), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicArrayListUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasicArrayListUtil__initFields(this)
+end
+function BasicArrayListUtil__new_0(): int64
+	BasicArrayListUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicArrayListUtil local jv_t1: int64 = jsize_BasicArrayListUtil in jnew(jv_t0, jv_t1) end)
+	BasicArrayListUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicArrayListUtil__s_getInstance_0(): int64
+	BasicArrayListUtil__clinit()
+	return BasicArrayListUtil__sget_instance()
+end
+function BasicArrayListUtil__m_getRandom_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_i_random: int64 = jm_getRandomIndex_1__hO(this, l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jr_aget(jgetf_objectArray(l_list), l_i_random)
+end
+function BasicArrayListUtil__m_getRandomIndex_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	return (do local jv_t0: int64 = BasicArrayListUtil__uget_myRandomFactory(this) local jv_t1: int64 = jm_size_0(l_list) in jm_getAbsoluteNextInt_1__hI(jv_t0, jv_t1) end)
+end
+function BasicArrayListUtil__m_reverse_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_lastMinusOneIndex: int64 = ji((jm_size_0(l_list) - 2))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_temp: int64 = 0
+	local l_size: int64 = jidiv(l_lastMinusOneIndex, 2)
+	local l_secondSwapIndex: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N68114: boolean = true
+		while true do
+			if (not jfirst_N68114) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68114 = false
+			if (not (l_index <= l_size)) then
+				break
+			end
+			l_secondSwapIndex = ji((l_lastMinusOneIndex - l_index))
+			l_temp = jm_removeAt_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addAt_2__hIU(l_list, l_index, jm_removeAt_1__hI(l_list, l_secondSwapIndex))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addAt_2__hIO(l_list, ji((l_secondSwapIndex + 1)), l_temp)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicArrayListUtil__m_log_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_S_LABEL: int64 = jr_str(" s: ")
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_TOTAL_LABEL(CommonLabels__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_size - 1))
+		local jfirst_N68640: boolean = true
+		while true do
+			if (not jfirst_N68640) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N68640 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			local l_usedList: int64 = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_S_LABEL)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_usedList))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function BasicArrayListUtil__m_getImmutableInstance_0(this: int64): int64
+	return BasicArrayListUtil__uget_immutableInstance(this)
+end
+function BasicArrayListUtil__s_main_1__pA(p_args: int64): int64
+	BasicArrayListUtil__clinit()
+	local l_args: int64 = p_args
+	local l_commonPhoneStrings: int64 = CommonPhoneStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_ONE(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_TWO(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_THREE(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_FOUR(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_FIVE(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_SIX(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_SEVEN(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_EIGHT(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_list, jgetf_NINE(l_commonPhoneStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_reverse_1__hO(BasicArrayListUtil__s_getInstance_0(), l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_println(jm_toString_0(l_list))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

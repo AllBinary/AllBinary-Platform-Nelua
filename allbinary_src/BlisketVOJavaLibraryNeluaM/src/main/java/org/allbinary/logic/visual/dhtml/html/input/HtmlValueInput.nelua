@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.logic.visual.dhtml.html.input
+-- jclass HtmlValueInput extends HtmlInput
+-- jfield HtmlValueInput value VALUE
+global HtmlValueInput__sinit: int64 = 0
+function HtmlValueInput__clinit(): int64
+	if (HtmlValueInput__sinit ~= 0) then
+		return 0
+	end
+	HtmlValueInput__sinit = 1
+	HtmlInput__clinit()
+	return 0
+end
+function HtmlValueInput__initFields(this: int64): int64
+	HtmlValueInput__uset_VALUE(this, jr_str("VALUE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlValueInput__init_5(this: int64, p_before: int64, p_type: int64, p_name: int64, p_value: int64, p_after: int64): int64
+	local l_before: int64 = p_before
+	local l_type: int64 = p_type
+	local l_name: int64 = p_name
+	local l_value: int64 = p_value
+	local l_after: int64 = p_after
+	HtmlInput__init_4(this, l_before, l_type, l_name, l_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlValueInput__initFields(this)
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlValueInput__uset_value(this, jgetf_EMPTY_STRING(l_stringUtil))
+	HtmlValueInput__u_addAttribute_2__hSS(this, HtmlValueInput__uget_VALUE(this), l_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlValueInput__new_5(p_before: int64, p_type: int64, p_name: int64, p_value: int64, p_after: int64): int64
+	HtmlValueInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HtmlValueInput local jv_t1: int64 = jsize_HtmlValueInput in jnew(jv_t0, jv_t1) end)
+	HtmlValueInput__init_5(this, p_before, p_type, p_name, p_value, p_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

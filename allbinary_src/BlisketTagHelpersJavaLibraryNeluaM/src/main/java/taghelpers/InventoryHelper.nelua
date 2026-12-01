@@ -1,0 +1,169 @@
+-- jpackage taghelpers
+-- jclass InventoryHelper extends TagHelper
+-- jfield InventoryHelper logUtil basicItemData weblisketSession response request streetAddress id searchRequest
+global InventoryHelper__sinit: int64 = 0
+function InventoryHelper__clinit(): int64
+	if (InventoryHelper__sinit ~= 0) then
+		return 0
+	end
+	InventoryHelper__sinit = 1
+	TagHelper__clinit()
+	return 0
+end
+function InventoryHelper__initFields(this: int64): int64
+	InventoryHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryHelper__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryHelper__init_2(this: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	TagHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryHelper__initFields(this)
+	InventoryHelper__uset_response(this, jm_getResponse_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryHelper__uset_request(this, jm_getRequest_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_storeName: int64 = jm_get_1__hS(l_propertiesHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_xslFile: int64 = jm_get_1__hS(l_propertiesHashMap, jgetf_TEMPLATEFILENAME(TransformInfoData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_storeName ~= 0) then
+		local l_storeFrontInterface: int64 = StoreFrontFactory__s_getInstance_1__hS(l_storeName)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_contentType: int64 = (do local jv_t0: int64 = AcceptableResponseGenerator__s_getInstance_0() local jv_t1: int64 = InventoryHelper__uget_request(this) in jm_get_1__hO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_searchParams: int64 = SearchParams__new_1(InventoryHelper__uget_request(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		InventoryHelper__uset_searchRequest(this, SearchRequest__new_6(l_storeFrontInterface, l_searchParams, l_xslFile, l_contentType, l_propertiesHashMap, l_pageContext))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryHelper__new_2(p_propertiesHashMap: int64, p_pageContext: int64): int64
+	InventoryHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryHelper local jv_t1: int64 = jsize_InventoryHelper in jnew(jv_t0, jv_t1) end)
+	InventoryHelper__init_2(this, p_propertiesHashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryHelper__m_getFormData_0(this: int64): int64
+	InventoryHelper__uset_id(this, (do local jv_t0: int64 = InventoryHelper__uget_request(this) local jv_t1: int64 = jgetf_ID(InventoryHelper__uget_basicItemData(this)) in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryHelper__m_viewSummary_0(this: int64): int64
+	while true do
+		local l_inventoryViewSearchInterface: int64 = InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_getProduct_1__hS(l_inventoryViewSearchInterface, InventoryHelper__uget_id(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), jr_str("Successfull Inventory View Summary"), this, jr_str("viewSummary()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to View Summary")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = InventoryHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("viewSummary()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_concat((do local jv_t9: int64 = jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")) local jv_t10: int64 = jr_strOf(l_e) in jr_concat(jv_t9, jv_t10) end), jr_str("<br>"))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryHelper__m_search_0(this: int64): int64
+	while true do
+		local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_keywords: int64 = (do local jv_t0: int64 = jm_get_0(jm_getParams_0(InventoryHelper__uget_searchRequest(this))) local jv_t1: int64 = jgetf_KEYWORDS(InventoryHelper__uget_basicItemData(this)) in jm_get_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if ((l_keywords == 0) or (jm_compareTo_1__hS(l_keywords, jgetf_EMPTY_STRING(l_stringUtil)) == 0)) then
+			return jr_str("Please enter a keyword in the search field above the Search button.")
+		end
+		local l_inventoryViewSearchInterface: int64 = InventoryViewFactory__s_getInstance_1__hO(InventoryHelper__uget_searchRequest(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_result: int64 = jm_searchSingleDynamicPage_0(l_inventoryViewSearchInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(InventoryHelper__uget_logUtil(this), jr_str("Successful Inventory Dynamic Search"), this, jr_str("searchSingleDynamicPage()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to search Inventory by keyword")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = InventoryHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(InventoryHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("searchSingleDynamicPage()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_concat((do local jv_t11: int64 = jr_concat(jr_concat(l_error, jr_str("<br>")), jr_str("Exception: ")) local jv_t12: int64 = jr_strOf(l_e) in jr_concat(jv_t11, jv_t12) end), jr_str("<br>"))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

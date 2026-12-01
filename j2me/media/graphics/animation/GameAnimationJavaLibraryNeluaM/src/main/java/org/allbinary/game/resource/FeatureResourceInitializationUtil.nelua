@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.game.resource
+-- jclass FeatureResourceInitializationUtil extends Object
+-- jfield FeatureResourceInitializationUtil logUtil
+global FeatureResourceInitializationUtil__sinit: int64 = 0
+global FeatureResourceInitializationUtil__sv_instance: int64 = 0
+function FeatureResourceInitializationUtil__sget_instance(): int64
+	FeatureResourceInitializationUtil__clinit()
+	return FeatureResourceInitializationUtil__sv_instance
+end
+function FeatureResourceInitializationUtil__sset_instance(v: int64): int64
+	FeatureResourceInitializationUtil__clinit()
+	FeatureResourceInitializationUtil__sv_instance = v
+	return v
+end
+function FeatureResourceInitializationUtil__clinit(): int64
+	if (FeatureResourceInitializationUtil__sinit ~= 0) then
+		return 0
+	end
+	FeatureResourceInitializationUtil__sinit = 1
+	Object__clinit()
+	FeatureResourceInitializationUtil__sv_instance = FeatureResourceInitializationUtil__new_0()
+	return 0
+end
+function FeatureResourceInitializationUtil__initFields(this: int64): int64
+	FeatureResourceInitializationUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FeatureResourceInitializationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FeatureResourceInitializationUtil__initFields(this)
+end
+function FeatureResourceInitializationUtil__new_0(): int64
+	FeatureResourceInitializationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FeatureResourceInitializationUtil local jv_t1: int64 = jsize_FeatureResourceInitializationUtil in jnew(jv_t0, jv_t1) end)
+	FeatureResourceInitializationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FeatureResourceInitializationUtil__s_getInstance_0(): int64
+	FeatureResourceInitializationUtil__clinit()
+	return FeatureResourceInitializationUtil__sget_instance()
+end
+function FeatureResourceInitializationUtil__m_init_1__pI(this: int64, p_level: int64): int64
+	local l_level: int64 = p_level
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = FeatureResourceInitializationUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_START(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_featuredResourceFactory: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_1__hI(l_featuredResourceFactory, l_level)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_1__hI(FeaturedResourceRelativeRelationshipFactory__s_getInstance_0(), l_level)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

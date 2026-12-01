@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.physics.movement
+-- jclass DelayedConstantVelocityMovement extends BasicConstantVelocityMovement
+-- jfield DelayedConstantVelocityMovement timeDelayHelper
+global DelayedConstantVelocityMovement__sinit: int64 = 0
+function DelayedConstantVelocityMovement__clinit(): int64
+	if (DelayedConstantVelocityMovement__sinit ~= 0) then
+		return 0
+	end
+	DelayedConstantVelocityMovement__sinit = 1
+	BasicConstantVelocityMovement__clinit()
+	return 0
+end
+function DelayedConstantVelocityMovement__initFields(this: int64): int64
+	DelayedConstantVelocityMovement__uset_timeDelayHelper(this, TimeDelayHelper__new_1(60))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DelayedConstantVelocityMovement__init_2(this: int64, p_basicDecimal: int64, p_velocityProperties: int64): int64
+	local l_basicDecimal: int64 = p_basicDecimal
+	local l_velocityProperties: int64 = p_velocityProperties
+	BasicConstantVelocityMovement__init_2(this, l_basicDecimal, l_velocityProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DelayedConstantVelocityMovement__initFields(this)
+	return 0
+end
+function DelayedConstantVelocityMovement__new_2(p_basicDecimal: int64, p_velocityProperties: int64): int64
+	DelayedConstantVelocityMovement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DelayedConstantVelocityMovement local jv_t1: int64 = jsize_DelayedConstantVelocityMovement in jnew(jv_t0, jv_t1) end)
+	DelayedConstantVelocityMovement__init_2(this, p_basicDecimal, p_velocityProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DelayedConstantVelocityMovement__m_init_3__pOII(this: int64, p_speedBasicDecimal: int64, p_angle: int64, p_otherAngle: int64): int64
+	local l_speedBasicDecimal: int64 = p_speedBasicDecimal
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	return 0
+end
+function DelayedConstantVelocityMovement__m_process_1__pO(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	if jt((do local jv_t0: int64 = DelayedConstantVelocityMovement__uget_timeDelayHelper(this) local jv_t1: int64 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+		BasicConstantVelocityMovement__m_process_1__hO(this, l_layer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

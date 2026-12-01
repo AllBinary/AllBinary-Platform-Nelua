@@ -1,0 +1,134 @@
+-- jpackage org.allbinary.input
+-- jclass TouchJ2ME extends Object
+-- jfield TouchJ2ME logUtil DEVICE_ID motionRecognizer
+global TouchJ2ME__sinit: int64 = 0
+function TouchJ2ME__clinit(): int64
+	if (TouchJ2ME__sinit ~= 0) then
+		return 0
+	end
+	TouchJ2ME__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TouchJ2ME__initFields(this: int64): int64
+	TouchJ2ME__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchJ2ME__uset_DEVICE_ID(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchJ2ME__uset_motionRecognizer(this, AllMotionRecognizer__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchJ2ME__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchJ2ME__initFields(this)
+	local l_motionGesturesHandler: int64 = jm_getMotionGesturesHandler_0(jm_getMotionGestureRecognizer_0(TouchJ2ME__uget_motionRecognizer(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerInterface_1__hO(l_motionGesturesHandler, GameMotionGestureListener__new_1(MotionGestureReceiveInterfaceFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchJ2ME__new_0(): int64
+	TouchJ2ME__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchJ2ME local jv_t1: int64 = jsize_TouchJ2ME in jnew(jv_t0, jv_t1) end)
+	TouchJ2ME__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchJ2ME__m_pointerDragged_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	while true do
+		do local jv_t0: int64 = TouchJ2ME__uget_motionRecognizer(this) local jv_t1: int64 = l_x local jv_t2: int64 = l_y local jv_t3: int64 = TouchJ2ME__uget_DEVICE_ID(this) jm_processDraggedMotionEvent_4__hIIII(jv_t0, jv_t1, jv_t2, jv_t3, 0) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = TouchJ2ME__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jr_str("pointerDragged") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchJ2ME__m_pointerPressed_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	while true do
+		do local jv_t0: int64 = TouchJ2ME__uget_motionRecognizer(this) local jv_t1: int64 = l_x local jv_t2: int64 = l_y local jv_t3: int64 = TouchJ2ME__uget_DEVICE_ID(this) jm_processStartMotionEvent_4__hIIII(jv_t0, jv_t1, jv_t2, jv_t3, 0) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = TouchJ2ME__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jr_str("pointerPressed") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchJ2ME__m_pointerReleased_2__pII(this: int64, p_x: int64, p_y: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	while true do
+		do local jv_t0: int64 = TouchJ2ME__uget_motionRecognizer(this) local jv_t1: int64 = l_x local jv_t2: int64 = l_y local jv_t3: int64 = TouchJ2ME__uget_DEVICE_ID(this) jm_processEndMotionEvent_4__hIIII(jv_t0, jv_t1, jv_t2, jv_t3, 0) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = TouchJ2ME__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jr_str("pointerReleased") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

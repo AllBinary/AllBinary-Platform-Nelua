@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.input.motion.gesture
+-- jclass MotionGestureInput extends Input
+global MotionGestureInput__sinit: int64 = 0
+function MotionGestureInput__clinit(): int64
+	if (MotionGestureInput__sinit ~= 0) then
+		return 0
+	end
+	MotionGestureInput__sinit = 1
+	Input__clinit()
+	return 0
+end
+function MotionGestureInput__initFields(this: int64): int64
+	return 0
+end
+function MotionGestureInput__init_2(this: int64, p_id: int64, p_name: int64): int64
+	local l_id: int64 = p_id
+	local l_name: int64 = p_name
+	Input__init_2(this, l_id, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MotionGestureInput__initFields(this)
+	local l_inputFactory: int64 = InputFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_2__hIO(l_inputFactory, jm_getId_0(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MotionGestureInput__new_2(p_id: int64, p_name: int64): int64
+	MotionGestureInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MotionGestureInput local jv_t1: int64 = jsize_MotionGestureInput in jnew(jv_t0, jv_t1) end)
+	MotionGestureInput__init_2(this, p_id, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

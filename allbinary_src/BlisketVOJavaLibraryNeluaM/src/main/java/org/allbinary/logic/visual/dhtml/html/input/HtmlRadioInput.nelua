@@ -1,0 +1,48 @@
+-- jpackage org.allbinary.logic.visual.dhtml.html.input
+-- jclass HtmlRadioInput extends HtmlValueInput
+-- jfield HtmlRadioInput CHECKED
+global HtmlRadioInput__sinit: int64 = 0
+function HtmlRadioInput__clinit(): int64
+	if (HtmlRadioInput__sinit ~= 0) then
+		return 0
+	end
+	HtmlRadioInput__sinit = 1
+	HtmlValueInput__clinit()
+	return 0
+end
+function HtmlRadioInput__initFields(this: int64): int64
+	HtmlRadioInput__uset_CHECKED(this, jr_str("checked"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HtmlRadioInput__init_4(this: int64, p_before: int64, p_name: int64, p_value: int64, p_after: int64): int64
+	local l_before: int64 = p_before
+	local l_name: int64 = p_name
+	local l_value: int64 = p_value
+	local l_after: int64 = p_after
+	HtmlValueInput__init_5(this, l_before, jgetf_RADIO(HtmlInputData__s_getInstance_0()), l_name, l_value, l_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HtmlRadioInput__initFields(this)
+	return 0
+end
+function HtmlRadioInput__new_4(p_before: int64, p_name: int64, p_value: int64, p_after: int64): int64
+	HtmlRadioInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HtmlRadioInput local jv_t1: int64 = jsize_HtmlRadioInput in jnew(jv_t0, jv_t1) end)
+	HtmlRadioInput__init_4(this, p_before, p_name, p_value, p_after)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HtmlRadioInput__m_setSelected_0(this: int64): int64
+	do local jv_t0: int64 = this local jv_t1: int64 = HtmlRadioInput__uget_CHECKED(this) local jv_t2: int64 = jgetf_TRUE_STRING(BooleanFactory__s_getInstance_0()) HtmlValueInput__m_addAttribute_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

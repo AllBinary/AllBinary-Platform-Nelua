@@ -1,0 +1,315 @@
+-- jpackage org.allbinary.input.automation.actions.script.condition.processors.input
+-- jclass MouseActionScriptInput extends BasicProfileActionScriptInput implements MouseActionScriptInputInterface
+-- jfield MouseActionScriptInput logUtil point buttons mouseActionScriptInputJPanel
+global MouseActionScriptInput__sinit: int64 = 0
+global MouseActionScriptInput__sv_NAME: int64 = 0
+function MouseActionScriptInput__sget_NAME(): int64
+	MouseActionScriptInput__clinit()
+	return MouseActionScriptInput__sv_NAME
+end
+function MouseActionScriptInput__sset_NAME(v: int64): int64
+	MouseActionScriptInput__clinit()
+	MouseActionScriptInput__sv_NAME = v
+	return v
+end
+function MouseActionScriptInput__clinit(): int64
+	if (MouseActionScriptInput__sinit ~= 0) then
+		return 0
+	end
+	MouseActionScriptInput__sinit = 1
+	BasicProfileActionScriptInput__clinit()
+	MouseActionScriptInput__sv_NAME = jr_str("Mouse")
+	return 0
+end
+function MouseActionScriptInput__initFields(this: int64): int64
+	MouseActionScriptInput__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInput__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	BasicProfileActionScriptInput__init_2(this, MouseActionScriptInput__uget_NAME(this), l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInput__initFields(this)
+	do local jv_t0: int64 = MouseActionScriptInput__uget_logUtil(this) local jv_t1: int64 = jgetf_START(MouseActionScriptInput__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(MouseActionScriptInput__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInput__uset_point(this, Point__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_actionNode: int64 = (do local jv_t4: int64 = MouseActionScriptInputData__sget_NAME() local jv_t5: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_actionNode ~= 0) then
+		local l_nodeList: int64 = jm_getChildNodes_0(l_actionNode)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N70923: boolean = true
+			while true do
+				if (not jfirst_N70923) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N70923 = false
+				if (not (l_index < jm_getLength_0(l_nodeList))) then
+					break
+				end
+				local l_childNode: int64 = jm_item_1__hI(l_nodeList, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if ((do local jv_t6: int64 = jm_getNodeName_0(l_childNode) local jv_t7: int64 = MouseActionScriptInputData__sget_BUTTONS() in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+					local l_buttons: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_childNode)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_setButtonClicks_1__hI(this, jm_intValue_0(Integer__s_valueOfString_1(l_buttons)))
+					if (jexc ~= 0) then
+						break
+					end
+				elseif ((do local jv_t8: int64 = jm_getNodeName_0(l_childNode) local jv_t9: int64 = MouseActionScriptInputData__sget_MOVE() in jm_compareTo_1__hS(jv_t8, jv_t9) end) == 0) then
+					local l_mouseXNode: int64 = (do local jv_t10: int64 = MouseActionScriptInputData__sget_MOVE_X() local jv_t11: int64 = jm_getChildNodes_0(l_childNode) in DomSearchHelper__s_getNode_2__hSU(jv_t10, jv_t11) end)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_mouseXString: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_mouseXNode)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_mouseXInteger: int64 = Integer__s_valueOfString_1(l_mouseXString)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_mouseYNode: int64 = (do local jv_t12: int64 = MouseActionScriptInputData__sget_MOVE_Y() local jv_t13: int64 = jm_getChildNodes_0(l_childNode) in DomSearchHelper__s_getNode_2__hSU(jv_t12, jv_t13) end)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_mouseYString: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_mouseYNode)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_mouseYInteger: int64 = Integer__s_valueOfString_1(l_mouseYString)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_newPoint: int64 = (do local jv_t14: int64 = jm_intValue_0(l_mouseXInteger) local jv_t15: int64 = jm_intValue_0(l_mouseYInteger) in Point__new_2(jv_t14, jv_t15) end)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_setPoint_1__hO(this, l_newPoint)
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					jthrow(Exception__new_1(jr_str("Action Script Input Unknown Node")))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("Action Script Input Node Null")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setAllowsChildren_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInput__uset_mouseActionScriptInputJPanel(this, MouseActionScriptInputJPanel__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInput__new_1(p_node: int64): int64
+	MouseActionScriptInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseActionScriptInput local jv_t1: int64 = jsize_MouseActionScriptInput in jnew(jv_t0, jv_t1) end)
+	MouseActionScriptInput__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseActionScriptInput__init_0(this: int64): int64
+	BasicProfileActionScriptInput__init_1(this, MouseActionScriptInput__uget_NAME(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInput__initFields(this)
+	MouseActionScriptInput__uset_point(this, Point__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setAllowsChildren_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MouseActionScriptInput__uset_mouseActionScriptInputJPanel(this, MouseActionScriptInputJPanel__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInput__new_0(): int64
+	MouseActionScriptInput__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MouseActionScriptInput local jv_t1: int64 = jsize_MouseActionScriptInput in jnew(jv_t0, jv_t1) end)
+	MouseActionScriptInput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MouseActionScriptInput__m_setPoint_1__pO(this: int64, p_point: int64): int64
+	local l_point: int64 = p_point
+	MouseActionScriptInput__uset_point(this, l_point)
+	return 0
+end
+function MouseActionScriptInput__m_getPoint_0(this: int64): int64
+	return MouseActionScriptInput__uget_point(this)
+end
+function MouseActionScriptInput__m_getButtonClicks_0(this: int64): int64
+	return MouseActionScriptInput__uget_buttons(this)
+end
+function MouseActionScriptInput__m_setButtonClicks_1__pI(this: int64, p_buttons: int64): int64
+	local l_buttons: int64 = p_buttons
+	MouseActionScriptInput__uset_buttons(this, l_buttons)
+	return 0
+end
+function MouseActionScriptInput__m_showDialog_0(this: int64): int64
+	jm_setVisible_1__hZ(jm_getMouseActionJDialog_0(MouseActionScriptInput__uget_mouseActionScriptInputJPanel(this)), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInput__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = MouseActionScriptInputData__sget_BUTTONS() local jv_t2: int64 = jr_strOfLong(jm_getButtonClicks_0(this)) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = MouseActionScriptInput__uget_logUtil(this) local jv_t4: int64 = jr_concat(jr_str("HashMap: "), jm_toString_0(l_hashMap)) local jv_t5: int64 = this local jv_t6: int64 = jr_str("toHashMap()") jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function MouseActionScriptInput__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = BasicProfileActionScriptInput__m_toXmlNode_1__hO(this, l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_mouseNode: int64 = (do local jv_t0: int64 = l_document local jv_t1: int64 = MouseActionScriptInputData__sget_NAME() local jv_t2: int64 = jm_toHashMap_0(this) in ModDomHelper__s_createNodeWithValueNodes_3__hOSO(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hO(l_node, l_mouseNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = MouseActionScriptInputData__sget_MOVE_X() local jv_t5: int64 = jr_strOfLong(jgetf_x(jm_getPoint_0(this))) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = MouseActionScriptInputData__sget_MOVE_Y() local jv_t8: int64 = jr_strOfLong(jgetf_y(jm_getPoint_0(this))) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hU(l_mouseNode, ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, MouseActionScriptInputData__sget_MOVE(), l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+function MouseActionScriptInput__m_process_1__pO(this: int64, p_frame: int64): int64
+	local l_frame: int64 = p_frame
+	MouseInputAutomationProcessor__s_process_1__hO(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MouseActionScriptInput__m_log_0(this: int64): int64
+	local l_buttonStringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_buttonStringBuffer, jr_str("1: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_booleanFactory: int64 = BooleanFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((do local jl_t0: int64 = jm_getButtonClicks_0(this) in (jl_t0 & InputEvent__sget_BUTTON1_MASK()) end) ~= 0) then
+		jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_append_1__hS(l_buttonStringBuffer, jr_str(" 2: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((do local jl_t1: int64 = jm_getButtonClicks_0(this) in (jl_t1 & InputEvent__sget_BUTTON2_MASK()) end) ~= 0) then
+		jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_append_1__hS(l_buttonStringBuffer, jr_str(" 3: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((do local jl_t2: int64 = jm_getButtonClicks_0(this) in (jl_t2 & InputEvent__sget_BUTTON3_MASK()) end) ~= 0) then
+		jm_append_1__hS(l_buttonStringBuffer, jgetf_TRUE_STRING(l_booleanFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_append_1__hS(l_buttonStringBuffer, jgetf_FALSE_STRING(l_booleanFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t7: int64 = MouseActionScriptInput__uget_logUtil(this) local jv_t8: int64 = (do local jv_t5: int64 = jr_concat((do local jv_t3: int64 = jr_concat(jr_concat(jr_str("Input Type: "), jm_getName_0(jm_getInputRobotInterface_0(this))), jr_str(" Point: ")) local jv_t4: int64 = jr_strOf(jm_getPoint_0(this)) in jr_concat(jv_t3, jv_t4) end), jr_str(" Buttons Clicked: ")) local jv_t6: int64 = jm_toString_0(l_buttonStringBuffer) in jr_concat(jv_t5, jv_t6) end) local jv_t9: int64 = this local jv_t10: int64 = jr_str("log") jm_putF_3__hSOS(jv_t7, jv_t8, jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

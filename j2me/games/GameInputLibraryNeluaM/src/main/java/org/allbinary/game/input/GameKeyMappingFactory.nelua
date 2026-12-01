@@ -1,0 +1,170 @@
+-- jpackage org.allbinary.game.input
+-- jclass GameKeyMappingFactory extends Object
+-- jfield GameKeyMappingFactory intKeyToGameKey
+global GameKeyMappingFactory__sinit: int64 = 0
+global GameKeyMappingFactory__sv_instance: int64 = 0
+function GameKeyMappingFactory__sget_instance(): int64
+	GameKeyMappingFactory__clinit()
+	return GameKeyMappingFactory__sv_instance
+end
+function GameKeyMappingFactory__sset_instance(v: int64): int64
+	GameKeyMappingFactory__clinit()
+	GameKeyMappingFactory__sv_instance = v
+	return v
+end
+function GameKeyMappingFactory__clinit(): int64
+	if (GameKeyMappingFactory__sinit ~= 0) then
+		return 0
+	end
+	GameKeyMappingFactory__sinit = 1
+	Object__clinit()
+	GameKeyMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function GameKeyMappingFactory__initFields(this: int64): int64
+	GameKeyMappingFactory__uset_intKeyToGameKey(this, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyMappingFactory__s_getInstance_0(): int64
+	GameKeyMappingFactory__clinit()
+	if (do local jl_t0: int64 = GameKeyMappingFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		GameKeyMappingFactory__sset_instance(GameKeyMappingFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GameKeyMappingFactory__sget_instance()
+end
+function GameKeyMappingFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameKeyMappingFactory__initFields(this)
+	local l_gameKeyFactory: int64 = GameKeyFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_NONE(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_UP(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_DOWN(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_LEFT(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_RIGHT(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_POUND(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_STAR(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM0(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM1(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM2(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM3(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM4(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM5(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM6(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM7(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM8(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_KEY_NUM9(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_GAME_A(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_GAME_B(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_GAME_C(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_GAME_D(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_FIRE(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_LEVEL_DOWN(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameKey_1__hU(this, jgetf_LEVEL_UP(l_gameKeyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameKeyMappingFactory__new_0(): int64
+	GameKeyMappingFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameKeyMappingFactory local jv_t1: int64 = jsize_GameKeyMappingFactory in jnew(jv_t0, jv_t1) end)
+	GameKeyMappingFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameKeyMappingFactory__m_getGameKey_1__pI(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	return jr_aget(GameKeyMappingFactory__uget_intKeyToGameKey(this), l_key)
+end
+function GameKeyMappingFactory__m_setGameKey_1__pO(this: int64, p_gameKey: int64): int64
+	local l_gameKey: int64 = p_gameKey
+	do local jv_t0: int64 = GameKeyMappingFactory__uget_intKeyToGameKey(this) local jv_t1: int64 = jm_getId_0(l_gameKey) local jv_t2: int64 = l_gameKey jr_aset(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

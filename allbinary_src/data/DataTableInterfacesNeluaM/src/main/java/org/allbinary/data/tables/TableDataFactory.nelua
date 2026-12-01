@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.data.tables
+-- jclass TableDataFactory extends Object
+-- jfield TableDataFactory INTEGER_MAX_VALUE_STRING ZERO_STRING
+global TableDataFactory__sinit: int64 = 0
+global TableDataFactory__sv_instance: int64 = 0
+function TableDataFactory__sget_instance(): int64
+	TableDataFactory__clinit()
+	return TableDataFactory__sv_instance
+end
+function TableDataFactory__sset_instance(v: int64): int64
+	TableDataFactory__clinit()
+	TableDataFactory__sv_instance = v
+	return v
+end
+function TableDataFactory__clinit(): int64
+	if (TableDataFactory__sinit ~= 0) then
+		return 0
+	end
+	TableDataFactory__sinit = 1
+	Object__clinit()
+	TableDataFactory__sv_instance = TableDataFactory__new_0()
+	return 0
+end
+function TableDataFactory__initFields(this: int64): int64
+	TableDataFactory__uset_INTEGER_MAX_VALUE_STRING(this, jr_strOfLong(Integer__sget_MAX_VALUE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TableDataFactory__uset_ZERO_STRING(this, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TableDataFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TableDataFactory__initFields(this)
+end
+function TableDataFactory__new_0(): int64
+	TableDataFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TableDataFactory local jv_t1: int64 = jsize_TableDataFactory in jnew(jv_t0, jv_t1) end)
+	TableDataFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TableDataFactory__s_getInstance_0(): int64
+	TableDataFactory__clinit()
+	return TableDataFactory__sget_instance()
+end
+

@@ -1,0 +1,110 @@
+-- jpackage org.allbinary.media.image.comparison.pixel
+-- jclass PixelDeltaFactory extends Object
+-- jfield PixelDeltaFactory logUtil
+global PixelDeltaFactory__sinit: int64 = 0
+global PixelDeltaFactory__sv_cacheInterface: int64 = 0
+function PixelDeltaFactory__sget_cacheInterface(): int64
+	PixelDeltaFactory__clinit()
+	return PixelDeltaFactory__sv_cacheInterface
+end
+function PixelDeltaFactory__sset_cacheInterface(v: int64): int64
+	PixelDeltaFactory__clinit()
+	PixelDeltaFactory__sv_cacheInterface = v
+	return v
+end
+function PixelDeltaFactory__clinit(): int64
+	if (PixelDeltaFactory__sinit ~= 0) then
+		return 0
+	end
+	PixelDeltaFactory__sinit = 1
+	Object__clinit()
+	PixelDeltaFactory__sv_cacheInterface = 0
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_STATIC_BLOCK: int64 = jr_str("Static Block")
+	local l_instance: int64 = jr_str("PixelDeltaFactory")
+	while true do
+		jm_putF_3__hSSS(l_logUtil, jgetf_START(l_commonStrings), l_instance, l_STATIC_BLOCK)
+		if (jexc ~= 0) then
+			break
+		end
+		PixelDeltaFactory__sset_cacheInterface((do local jv_t0: int64 = jgetf_CACHE(CacheTypeFactory__s_getInstance_0()) local jv_t1: int64 = jgetf_THIRTY_MINUTES_TEN_THOUSAND_MAX(CachePolicyFactory__s_getInstance_0()) in CacheInterfaceFactory__s_getInstance_2__hUU(jv_t0, jv_t1) end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_putF_3__hSSS(l_logUtil, jgetf_END(l_commonStrings), l_instance, l_STATIC_BLOCK)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), l_instance, l_STATIC_BLOCK, l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PixelDeltaFactory__initFields(this: int64): int64
+	PixelDeltaFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PixelDeltaFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PixelDeltaFactory__initFields(this)
+	return 0
+end
+function PixelDeltaFactory__new_0(): int64
+	PixelDeltaFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PixelDeltaFactory local jv_t1: int64 = jsize_PixelDeltaFactory in jnew(jv_t0, jv_t1) end)
+	PixelDeltaFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PixelDeltaFactory__s_getInstance_4__pIIII(p_x: int64, p_y: int64, p_rgb1: int64, p_rgb2: int64): int64
+	PixelDeltaFactory__clinit()
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_rgb1: int64 = p_rgb1
+	local l_rgb2: int64 = p_rgb2
+	local l_point: int64 = jm_createXY_2__hII(PointFactory__s_getInstance_0(), l_x, l_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_colorDelta: int64 = ColorDeltaFactory__s_getInstance_2__hII(l_rgb1, l_rgb2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pixelDelta: int64 = (do local jv_t0: int64 = PixelDeltaFactory__sget_cacheInterface() local jv_t1: int64 = PixelDelta__s_getKey_2__hOO(l_point, l_colorDelta) in jm_get_1__hU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_pixelDelta == 0) then
+		l_pixelDelta = PixelDelta__new_2(l_point, l_colorDelta)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_pixelDelta
+end
+

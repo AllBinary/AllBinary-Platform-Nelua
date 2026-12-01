@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.business.context.modules.storefront.statistics.orders.history
+-- jclass StoreFrontOrdersHistoryStatisticsData extends Object
+-- jfield StoreFrontOrdersHistoryStatisticsData NAME NUMBEROFORDERS SUBTOTAL SHIPPINGCOST TAXES TOTAL
+global StoreFrontOrdersHistoryStatisticsData__sinit: int64 = 0
+global StoreFrontOrdersHistoryStatisticsData__sv_instance: int64 = 0
+function StoreFrontOrdersHistoryStatisticsData__sget_instance(): int64
+	StoreFrontOrdersHistoryStatisticsData__clinit()
+	return StoreFrontOrdersHistoryStatisticsData__sv_instance
+end
+function StoreFrontOrdersHistoryStatisticsData__sset_instance(v: int64): int64
+	StoreFrontOrdersHistoryStatisticsData__clinit()
+	StoreFrontOrdersHistoryStatisticsData__sv_instance = v
+	return v
+end
+function StoreFrontOrdersHistoryStatisticsData__clinit(): int64
+	if (StoreFrontOrdersHistoryStatisticsData__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__sinit = 1
+	Object__clinit()
+	StoreFrontOrdersHistoryStatisticsData__sv_instance = StoreFrontOrdersHistoryStatisticsData__new_0()
+	return 0
+end
+function StoreFrontOrdersHistoryStatisticsData__initFields(this: int64): int64
+	StoreFrontOrdersHistoryStatisticsData__uset_NAME(this, jr_str("STOREFRONT_ORDERS_HISTORY_STATISTICS_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__uset_NUMBEROFORDERS(this, jr_str("STOREFRONT_ORDERS_HISTORY_STATISTICS_NUMBER_OF_ORDERS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__uset_SUBTOTAL(this, jr_str("STOREFRONT_ORDERS_HISTORY_STATISTICS_SUBTOTAL"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__uset_SHIPPINGCOST(this, jr_str("STOREFRONT_ORDERS_HISTORY_STATISTICS_SHIPPINGCOST"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__uset_TAXES(this, jr_str("STOREFRONT_ORDERS_HISTORY_STATISTICS_TAXES"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__uset_TOTAL(this, jr_str("STOREFRONT_ORDERS_HISTORY_STATISTICS_TOTAL"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontOrdersHistoryStatisticsData__s_getInstance_0(): int64
+	StoreFrontOrdersHistoryStatisticsData__clinit()
+	return StoreFrontOrdersHistoryStatisticsData__sget_instance()
+end
+function StoreFrontOrdersHistoryStatisticsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersHistoryStatisticsData__initFields(this)
+	return 0
+end
+function StoreFrontOrdersHistoryStatisticsData__new_0(): int64
+	StoreFrontOrdersHistoryStatisticsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontOrdersHistoryStatisticsData local jv_t1: int64 = jsize_StoreFrontOrdersHistoryStatisticsData in jnew(jv_t0, jv_t1) end)
+	StoreFrontOrdersHistoryStatisticsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

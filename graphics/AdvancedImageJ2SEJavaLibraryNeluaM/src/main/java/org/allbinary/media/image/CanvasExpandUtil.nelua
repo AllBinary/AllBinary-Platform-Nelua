@@ -1,0 +1,104 @@
+-- jpackage org.allbinary.media.image
+-- jclass CanvasExpandUtil extends Object
+-- jfield CanvasExpandUtil logUtil stringUtil
+global CanvasExpandUtil__sinit: int64 = 0
+global CanvasExpandUtil__sv_instance: int64 = 0
+function CanvasExpandUtil__sget_instance(): int64
+	CanvasExpandUtil__clinit()
+	return CanvasExpandUtil__sv_instance
+end
+function CanvasExpandUtil__sset_instance(v: int64): int64
+	CanvasExpandUtil__clinit()
+	CanvasExpandUtil__sv_instance = v
+	return v
+end
+function CanvasExpandUtil__clinit(): int64
+	if (CanvasExpandUtil__sinit ~= 0) then
+		return 0
+	end
+	CanvasExpandUtil__sinit = 1
+	Object__clinit()
+	CanvasExpandUtil__sv_instance = CanvasExpandUtil__new_0()
+	return 0
+end
+function CanvasExpandUtil__initFields(this: int64): int64
+	CanvasExpandUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CanvasExpandUtil__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CanvasExpandUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CanvasExpandUtil__initFields(this)
+end
+function CanvasExpandUtil__new_0(): int64
+	CanvasExpandUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CanvasExpandUtil local jv_t1: int64 = jsize_CanvasExpandUtil in jnew(jv_t0, jv_t1) end)
+	CanvasExpandUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CanvasExpandUtil__s_getInstance_0(): int64
+	CanvasExpandUtil__clinit()
+	return CanvasExpandUtil__sget_instance()
+end
+function CanvasExpandUtil__m_process_4__pOIIO(this: int64, p_imageProcessorInput: int64, p_increaseX: int64, p_increaseY: int64, p_visitor: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	local l_increaseX: int64 = p_increaseX
+	local l_increaseY: int64 = p_increaseY
+	local l_visitor: int64 = p_visitor
+	local l_imageUtil: int64 = ImageUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(l_imageProcessorInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_subBufferedImageArray: int64 = jr_newArray(jr_alen(l_bufferedImageArray))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_bufferedImageArray)
+	local l_bufferedImage: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N69664: boolean = true
+		while true do
+			if (not jfirst_N69664) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69664 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_bufferedImage = jr_aget(l_bufferedImageArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_subBufferedImageArray, l_index, (do local jv_t0: int64 = l_imageUtil local jv_t1: int64 = l_bufferedImage local jv_t2: int64 = ji((jm_getWidth_0(l_bufferedImage) + l_increaseX)) local jv_t3: int64 = ji((jm_getHeight_0(l_bufferedImage) + l_increaseY)) in jm_createBufferedImage_4__hOIIZ(jv_t0, jv_t1, jv_t2, jv_t3, 0) end))
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t4: int64 = l_visitor local jv_t5: int64 = jr_aget(l_subBufferedImageArray, l_index) local jv_t6: int64 = jgetf_EMPTY_STRING(CanvasExpandUtil__uget_stringUtil(this)) local jv_t7: int64 = l_index jm_visit_3__hOSI(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

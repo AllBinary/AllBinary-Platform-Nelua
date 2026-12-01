@@ -1,0 +1,147 @@
+-- jpackage org.allbinary.logic.communication.log.config
+-- jclass LogConfig extends Object
+-- jfield LogConfig isEnabled name description path fileName
+global LogConfig__sinit: int64 = 0
+function LogConfig__clinit(): int64
+	if (LogConfig__sinit ~= 0) then
+		return 0
+	end
+	LogConfig__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LogConfig__initFields(this: int64): int64
+	return 0
+end
+function LogConfig__init_4(this: int64, p_aName: int64, p_aDescription: int64, p_aPath: int64, p_aFileName: int64): int64
+	local l_aName: int64 = p_aName
+	local l_aDescription: int64 = p_aDescription
+	local l_aPath: int64 = p_aPath
+	local l_aFileName: int64 = p_aFileName
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogConfig__initFields(this)
+	LogConfig__uset_isEnabled(this, 0)
+	LogConfig__uset_name(this, l_aName)
+	LogConfig__uset_description(this, l_aDescription)
+	LogConfig__uset_path(this, l_aPath)
+	LogConfig__uset_fileName(this, l_aFileName)
+	return 0
+end
+function LogConfig__new_4(p_aName: int64, p_aDescription: int64, p_aPath: int64, p_aFileName: int64): int64
+	LogConfig__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogConfig local jv_t1: int64 = jsize_LogConfig in jnew(jv_t0, jv_t1) end)
+	LogConfig__init_4(this, p_aName, p_aDescription, p_aPath, p_aFileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogConfig__init_1(this: int64, p_node: int64): int64
+	local l_node: int64 = p_node
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogConfig__initFields(this)
+	local l_enabledValueNode: int64 = (do local jv_t0: int64 = jgetf_ENABLE(EntryData__s_getInstance_0()) local jv_t1: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_isEnabledString: int64 = DomNodeHelper__s_getTextNodeValue_1__hO(l_enabledValueNode)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogConfig__uset_isEnabled(this, jm_getFromString_1__hS(BooleanUtil__s_getInstance_0(), l_isEnabledString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_logConfigData: int64 = LogConfigData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nameValueNode: int64 = (do local jv_t2: int64 = jgetf_NAME(l_logConfigData) local jv_t3: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogConfig__uset_name(this, DomNodeHelper__s_getTextNodeValue_1__hO(l_nameValueNode))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_descriptionValueNode: int64 = (do local jv_t4: int64 = jgetf_DESCRIPTION(l_logConfigData) local jv_t5: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogConfig__uset_description(this, DomNodeHelper__s_getTextNodeValue_1__hO(l_descriptionValueNode))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fileValueNode: int64 = (do local jv_t6: int64 = jgetf_FILE(l_logConfigData) local jv_t7: int64 = jm_getChildNodes_0(l_node) in DomSearchHelper__s_getNode_2__hSU(jv_t6, jv_t7) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogConfig__uset_fileName(this, DomNodeHelper__s_getTextNodeValue_1__hO(l_fileValueNode))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogConfig__new_1(p_node: int64): int64
+	LogConfig__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogConfig local jv_t1: int64 = jsize_LogConfig in jnew(jv_t0, jv_t1) end)
+	LogConfig__init_1(this, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogConfig__m_getName_0(this: int64): int64
+	return LogConfig__uget_name(this)
+end
+function LogConfig__m_isEnabled_0(this: int64): int64
+	return LogConfig__uget_isEnabled(this)
+end
+function LogConfig__m_enable_0(this: int64): int64
+	LogConfig__uset_isEnabled(this, 1)
+	return 0
+end
+function LogConfig__m_disable_0(this: int64): int64
+	LogConfig__uset_isEnabled(this, 0)
+	return 0
+end
+function LogConfig__m_getDescription_0(this: int64): int64
+	return LogConfig__uget_description(this)
+end
+function LogConfig__m_getFileName_0(this: int64): int64
+	return LogConfig__uget_fileName(this)
+end
+function LogConfig__m_setName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	LogConfig__uset_name(this, l_value)
+	return 0
+end
+function LogConfig__m_setDescription_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	LogConfig__uset_description(this, l_value)
+	return 0
+end
+function LogConfig__m_setPath_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	LogConfig__uset_path(this, l_value)
+	return 0
+end
+function LogConfig__m_setFileName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	LogConfig__uset_fileName(this, l_value)
+	return 0
+end
+function LogConfig__m_getTypeVector_0(this: int64): int64
+	local l_logKeyVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_logKeyVector
+end
+

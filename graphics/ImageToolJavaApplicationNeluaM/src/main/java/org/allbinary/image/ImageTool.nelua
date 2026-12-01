@@ -1,0 +1,101 @@
+-- jpackage org.allbinary.image
+-- jclass ImageTool extends Object
+-- jfield ImageTool logUtil
+global ImageTool__sinit: int64 = 0
+function ImageTool__clinit(): int64
+	if (ImageTool__sinit ~= 0) then
+		return 0
+	end
+	ImageTool__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ImageTool__initFields(this: int64): int64
+	ImageTool__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageTool__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageTool__initFields(this)
+	return 0
+end
+function ImageTool__new_0(): int64
+	ImageTool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageTool local jv_t1: int64 = jsize_ImageTool in jnew(jv_t0, jv_t1) end)
+	ImageTool__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageTool__s_main_1__pA(p_args: int64): int64
+	ImageTool__clinit()
+	local l_args: int64 = p_args
+	EventQueue__s_invokeLater_1__hO(ImageTool_1__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageTool_1 extends ARunnable
+-- jfield ImageTool_1 jouter
+-- jouter ImageTool_1 ImageTool
+function ImageTool_1__clinit(): int64
+	return 0
+end
+function ImageTool_1__initFields(this: int64): int64
+	return 0
+end
+function ImageTool_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageTool_1 local jv_t1: int64 = jsize_ImageTool_1 in jnew(jv_t0, jv_t1) end)
+	ImageTool_1__uset_jouter(this, p_jouter)
+	ARunnable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageTool_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageTool_1__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_START(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setVisible_1__hZ(ImageToolJFrame__new_0(), 1)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(l_commonStrings) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

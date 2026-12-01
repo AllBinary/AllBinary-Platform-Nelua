@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.graphics.color
+-- jclass ColorChangeEventHandler extends BasicEventHandler
+global ColorChangeEventHandler__sinit: int64 = 0
+global ColorChangeEventHandler__sv_eventHandler: int64 = 0
+function ColorChangeEventHandler__sget_eventHandler(): int64
+	ColorChangeEventHandler__clinit()
+	return ColorChangeEventHandler__sv_eventHandler
+end
+function ColorChangeEventHandler__sset_eventHandler(v: int64): int64
+	ColorChangeEventHandler__clinit()
+	ColorChangeEventHandler__sv_eventHandler = v
+	return v
+end
+function ColorChangeEventHandler__clinit(): int64
+	if (ColorChangeEventHandler__sinit ~= 0) then
+		return 0
+	end
+	ColorChangeEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	ColorChangeEventHandler__sv_eventHandler = ColorChangeEventHandler__new_0()
+	return 0
+end
+function ColorChangeEventHandler__initFields(this: int64): int64
+	return 0
+end
+function ColorChangeEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorChangeEventHandler__initFields(this)
+	return 0
+end
+function ColorChangeEventHandler__new_0(): int64
+	ColorChangeEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorChangeEventHandler local jv_t1: int64 = jsize_ColorChangeEventHandler in jnew(jv_t0, jv_t1) end)
+	ColorChangeEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorChangeEventHandler__s_getInstance_0(): int64
+	ColorChangeEventHandler__clinit()
+	return ColorChangeEventHandler__sget_eventHandler()
+end
+

@@ -1,0 +1,192 @@
+-- jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions.script
+-- jclass GenericProfileActionScriptJPanel extends JPanel implements JTreeInterface
+-- jfield GenericProfileActionScriptJPanel logUtil commonStrings defaultMutableTreeNode genericProfileActionScript actionScriptJTree jScrollPane1
+global GenericProfileActionScriptJPanel__sinit: int64 = 0
+function GenericProfileActionScriptJPanel__clinit(): int64
+	if (GenericProfileActionScriptJPanel__sinit ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function GenericProfileActionScriptJPanel__initFields(this: int64): int64
+	GenericProfileActionScriptJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__uset_defaultMutableTreeNode(this, DefaultMutableTreeNode__new_1(jr_str("Root")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionScriptJPanel__init_0(this: int64): int64
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__initFields(this)
+	do local jv_t0: int64 = GenericProfileActionScriptJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GenericProfileActionScriptJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(GenericProfileActionScriptJPanel__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionScriptJPanel__new_0(): int64
+	GenericProfileActionScriptJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionScriptJPanel local jv_t1: int64 = jsize_GenericProfileActionScriptJPanel in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionScriptJPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionScriptJPanel__m_updateJTree_0(this: int64): int64
+	local l_defaultTreeModel: int64 = DefaultTreeModel__new_1(jm_getGenericProfileActionScript_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setModel_1__hO(jm_getActionScriptJTree_0(this), l_defaultTreeModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_repaint_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(GenericProfileActionScriptJPanel__uget_logUtil(this), jr_str("Updated UI"), this, jr_str("updateJTree"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionScriptJPanel__m_getGenericProfileActionScript_0(this: int64): int64
+	return GenericProfileActionScriptJPanel__uget_genericProfileActionScript(this)
+end
+function GenericProfileActionScriptJPanel__m_setGenericProfileActionScript_1__pO(this: int64, p_genericProfileActionScript: int64): int64
+	local l_genericProfileActionScript: int64 = p_genericProfileActionScript
+	GenericProfileActionScriptJPanel__uset_genericProfileActionScript(this, l_genericProfileActionScript)
+	return 0
+end
+function GenericProfileActionScriptJPanel__m_getActionScriptJTree_0(this: int64): int64
+	return GenericProfileActionScriptJPanel__uget_actionScriptJTree(this)
+end
+function GenericProfileActionScriptJPanel__m_setActionScriptJTree_1__pO(this: int64, p_actionScriptJTree: int64): int64
+	local l_actionScriptJTree: int64 = p_actionScriptJTree
+	GenericProfileActionScriptJPanel__uset_actionScriptJTree(this, l_actionScriptJTree)
+	return 0
+end
+function GenericProfileActionScriptJPanel__m_initComponents_0(this: int64): int64
+	GenericProfileActionScriptJPanel__uset_jScrollPane1(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__uset_actionScriptJTree(this, JTree__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__u_setLayout_1__hO(this, GridLayout__new_2(1, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GenericProfileActionScriptJPanel__uget_actionScriptJTree(this) local jv_t1: int64 = Dimension__new_2(500, 500) jm_setPreferredSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = GenericProfileActionScriptJPanel__uget_actionScriptJTree(this) local jv_t3: int64 = GenericProfileActionScriptJPanel_1__new_1(this) jm_addMouseListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = GenericProfileActionScriptJPanel__uget_jScrollPane1(this) local jv_t5: int64 = GenericProfileActionScriptJPanel__uget_actionScriptJTree(this) jm_setViewportView_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel__u_add_1__hO(this, GenericProfileActionScriptJPanel__uget_jScrollPane1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseReleased_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	local l_button: int64 = jm_getButton_0(l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_button == MouseEvent__sget_BUTTON3()) then
+		local l_treePath: int64 = jm_getSelectionPath_0(jm_getActionScriptJTree_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_treePath ~= 0) then
+			local l_anyType: int64 = jm_getLastPathComponent_0(l_treePath)
+			if (jexc ~= 0) then
+				return 0
+			end
+			if (do local jv_t0: int64 = jclass(l_anyType) local jv_t1: int64 = jcid_CustomTreeNodeInterface in jisa(jv_t0, jv_t1) end) then
+				local l_customTreeNodeInterface: int64 = l_anyType
+				local l_jPopupMenu: int64 = jm_getJPopupMenu_0(l_customTreeNodeInterface)
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t2: int64 = l_jPopupMenu local jv_t3: int64 = jm_getSource_0(l_evt) local jv_t4: int64 = jm_getX_0(l_evt) local jv_t5: int64 = jm_getY_0(l_evt) jm_show_3__hOUU(jv_t2, jv_t3, jv_t4, jv_t5) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+function GenericProfileActionScriptJPanel__m_actionScriptJTreeMouseClicked_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+-- jclass GenericProfileActionScriptJPanel_1 extends MouseAdapter
+-- jfield GenericProfileActionScriptJPanel_1 jouter
+-- jouter GenericProfileActionScriptJPanel_1 GenericProfileActionScriptJPanel
+function GenericProfileActionScriptJPanel_1__clinit(): int64
+	return 0
+end
+function GenericProfileActionScriptJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionScriptJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionScriptJPanel_1 local jv_t1: int64 = jsize_GenericProfileActionScriptJPanel_1 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionScriptJPanel_1__uset_jouter(this, p_jouter)
+	MouseAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionScriptJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionScriptJPanel_1__m_mouseClicked_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseClicked_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionScriptJPanel_1__m_mouseReleased_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionScriptJPanel_1__u_actionScriptJTreeMouseReleased_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

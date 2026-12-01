@@ -1,0 +1,61 @@
+-- jpackage tags.generic
+-- jclass GenericViewTag extends TransformTag
+-- jfield GenericViewTag logUtil output file
+global GenericViewTag__sinit: int64 = 0
+function GenericViewTag__clinit(): int64
+	if (GenericViewTag__sinit ~= 0) then
+		return 0
+	end
+	GenericViewTag__sinit = 1
+	TransformTag__clinit()
+	return 0
+end
+function GenericViewTag__initFields(this: int64): int64
+	GenericViewTag__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericViewTag__init_0(this: int64): int64
+	TransformTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericViewTag__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_JSPTAG(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = GenericViewTag__uget_logUtil(this) local jv_t3: int64 = jgetf_START(GenericViewTag__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(GenericViewTag__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GenericViewTag__new_0(): int64
+	GenericViewTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericViewTag local jv_t1: int64 = jsize_GenericViewTag in jnew(jv_t0, jv_t1) end)
+	GenericViewTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericViewTag__m_setOutput_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	GenericViewTag__uset_output(this, l_value)
+	do local jv_t0: int64 = jm_getPropertiesHashMap_0(this) local jv_t1: int64 = jgetf_NAME(InputOutputTypeData__s_getInstance_0()) local jv_t2: int64 = GenericViewTag__uget_output(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericViewTag__m_setFile_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	GenericViewTag__uset_file(this, l_value)
+	do local jv_t0: int64 = jm_getPropertiesHashMap_0(this) local jv_t1: int64 = jgetf_FILE(InputOutputTypeData__s_getInstance_0()) local jv_t2: int64 = GenericViewTag__uget_file(this) jm_put_2__hUS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

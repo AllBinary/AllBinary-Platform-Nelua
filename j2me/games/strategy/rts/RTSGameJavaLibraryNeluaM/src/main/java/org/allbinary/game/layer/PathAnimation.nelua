@@ -1,0 +1,182 @@
+-- jpackage org.allbinary.game.layer
+-- jclass PathAnimation extends Animation
+-- jfield PathAnimation logUtil linePathAnimation pathFindingLayer allBinaryGameLayerManagerP startColor middleColor endColor
+global PathAnimation__sinit: int64 = 0
+function PathAnimation__clinit(): int64
+	if (PathAnimation__sinit ~= 0) then
+		return 0
+	end
+	PathAnimation__sinit = 1
+	Animation__clinit()
+	return 0
+end
+function PathAnimation__initFields(this: int64): int64
+	PathAnimation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathAnimation__uset_allBinaryGameLayerManagerP(this, AllBinaryGameLayerManager__s_getNullInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathAnimation__uset_startColor(this, jgetf_RED(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathAnimation__uset_middleColor(this, jgetf_BLUE(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathAnimation__uset_endColor(this, jgetf_GREEN(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PathAnimation__init_2(this: int64, p_pathFindingLayer: int64, p_linePathAnimation: int64): int64
+	local l_pathFindingLayer: int64 = p_pathFindingLayer
+	local l_linePathAnimation: int64 = p_linePathAnimation
+	Animation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathAnimation__initFields(this)
+	PathAnimation__uset_pathFindingLayer(this, l_pathFindingLayer)
+	PathAnimation__uset_linePathAnimation(this, l_linePathAnimation)
+	return 0
+end
+function PathAnimation__new_2(p_pathFindingLayer: int64, p_linePathAnimation: int64): int64
+	PathAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathAnimation local jv_t1: int64 = jsize_PathAnimation in jnew(jv_t0, jv_t1) end)
+	PathAnimation__init_2(this, p_pathFindingLayer, p_linePathAnimation)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PathAnimation__m_setAllBinaryGameLayerManager_1__pO(this: int64, p_allBinaryGameLayerManager: int64): int64
+	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+	PathAnimation__uset_allBinaryGameLayerManagerP(this, l_allBinaryGameLayerManager)
+	return 0
+end
+function PathAnimation__m_nextFrame_0(this: int64): int64
+	return 0
+end
+function PathAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	while true do
+		local l_waypointBehaviorBase: int64 = jm_getWaypointBehavior_0(PathAnimation__uget_pathFindingLayer(this))
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_waypointBehaviorBase ~= 0) then
+			local l_geographicMapCellHistory: int64 = jm_getCurrentGeographicMapCellHistory_0(l_waypointBehaviorBase)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_list: int64 = jm_getTracked_0(l_geographicMapCellHistory)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jm_size_0(l_list)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_size > 0) then
+				local l_geographicMapCompositeInterface: int64 = PathAnimation__uget_allBinaryGameLayerManagerP(this)
+				local l_geographicMapInterface: int64 = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_tiledLayer: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_geographicMapCellPosition: int64 = SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION()
+				local l_nextPoint: int64 = 0
+				local l_point: int64 = 0
+				local l_start: int64 = ji((l_size - 2))
+				do
+					local l_index: int64 = 0
+					local jfirst_N76923: boolean = true
+					while true do
+						if (not jfirst_N76923) then
+							l_index = ji((l_index + 1))
+						end
+						jfirst_N76923 = false
+						if (not (l_index < ji((l_size - 1)))) then
+							break
+						end
+						if (l_index == l_start) then
+							jm_setBasicColorP_1__hO(this, PathAnimation__uget_startColor(this))
+							if (jexc ~= 0) then
+								break
+							end
+							do local jv_t0: int64 = PathAnimation__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = jm_getBasicColorP_0(this) local jv_t3: int64 = jm_getColor_0(this) jm_setBasicColorP3_3__hOUI(jv_t0, jv_t1, jv_t2, jv_t3) end
+							if (jexc ~= 0) then
+								break
+							end
+						elseif jt(jm_isVisited_1__hO(l_geographicMapCellHistory, l_geographicMapCellPosition)) then
+							jm_setBasicColorP_1__hO(this, PathAnimation__uget_endColor(this))
+							if (jexc ~= 0) then
+								break
+							end
+							do local jv_t4: int64 = PathAnimation__uget_basicSetColorUtil(this) local jv_t5: int64 = l_graphics local jv_t6: int64 = jm_getBasicColorP_0(this) local jv_t7: int64 = jm_getColor_0(this) jm_setBasicColorP3_3__hOUI(jv_t4, jv_t5, jv_t6, jv_t7) end
+							if (jexc ~= 0) then
+								break
+							end
+						else
+							jm_setBasicColorP_1__hO(this, PathAnimation__uget_middleColor(this))
+							if (jexc ~= 0) then
+								break
+							end
+							do local jv_t8: int64 = PathAnimation__uget_basicSetColorUtil(this) local jv_t9: int64 = l_graphics local jv_t10: int64 = jm_getBasicColorP_0(this) local jv_t11: int64 = jm_getColor_0(this) jm_setBasicColorP3_3__hOUI(jv_t8, jv_t9, jv_t10, jv_t11) end
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						l_geographicMapCellPosition = jm_get_1__hI(l_list, l_index)
+						if (jexc ~= 0) then
+							break
+						end
+						l_point = jm_getMidPoint_0(l_geographicMapCellPosition)
+						if (jexc ~= 0) then
+							break
+						end
+						l_geographicMapCellPosition = jm_get_1__hI(l_list, ji((l_index + 1)))
+						if (jexc ~= 0) then
+							break
+						end
+						l_nextPoint = jm_getMidPoint_0(l_geographicMapCellPosition)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_paint_4__hOOOO(PathAnimation__uget_linePathAnimation(this), l_graphics, l_point, l_nextPoint, l_tiledLayer)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t12: int64 = PathAnimation__uget_logUtil(this) local jv_t13: int64 = jr_str("Cleared Target") local jv_t14: int64 = this local jv_t15: int64 = jgetf_PAINT(CanvasStrings__s_getInstance_0()) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

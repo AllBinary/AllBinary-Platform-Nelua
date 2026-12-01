@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.media.audio
+-- jclass BaseSoundsFactory extends Object implements SoundsFactoryInterface
+-- jfield BaseSoundsFactory initialized
+global BaseSoundsFactory__sinit: int64 = 0
+function BaseSoundsFactory__clinit(): int64
+	if (BaseSoundsFactory__sinit ~= 0) then
+		return 0
+	end
+	BaseSoundsFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BaseSoundsFactory__initFields(this: int64): int64
+	return 0
+end
+function BaseSoundsFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BaseSoundsFactory__initFields(this)
+end
+function BaseSoundsFactory__new_0(): int64
+	BaseSoundsFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BaseSoundsFactory local jv_t1: int64 = jsize_BaseSoundsFactory in jnew(jv_t0, jv_t1) end)
+	BaseSoundsFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BaseSoundsFactory__m_init_0(this: int64): int64
+	return 0
+end
+function BaseSoundsFactory__m_getSoundInterfaceArray_0(this: int64): int64
+	return jr_newArray(0)
+end
+function BaseSoundsFactory__m_setInitialized_1__pZ(this: int64, p_initialized: int64): int64
+	local l_initialized: int64 = p_initialized
+	BaseSoundsFactory__uset_initialized(this, l_initialized)
+	return 0
+end
+function BaseSoundsFactory__m_isInitialized_0(this: int64): int64
+	return BaseSoundsFactory__uget_initialized(this)
+end
+

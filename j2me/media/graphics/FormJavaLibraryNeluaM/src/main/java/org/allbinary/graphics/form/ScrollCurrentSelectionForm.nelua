@@ -1,0 +1,355 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass ScrollCurrentSelectionForm extends ScrollSelectionForm implements UpdateMyFontInterface
+-- jfield ScrollCurrentSelectionForm moveForSmallScreen updateMyFontProcessor myFontProcessor processor preItemIndexDx dx dy maxWidth
+global ScrollCurrentSelectionForm__sinit: int64 = 0
+function ScrollCurrentSelectionForm__clinit(): int64
+	if (ScrollCurrentSelectionForm__sinit ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__sinit = 1
+	ScrollSelectionForm__clinit()
+	return 0
+end
+function ScrollCurrentSelectionForm__initFields(this: int64): int64
+	ScrollCurrentSelectionForm__uset_updateMyFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_myFontProcessor(this, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_processor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_preItemIndexDx(this, ItemIndexDx__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_maxWidth(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollCurrentSelectionForm__init_8(this: int64, p_title: int64, p_items: int64, p_formPaintableFactory: int64, p_border: int64, p_adjustedExtraBorder: int64, p_moveForSmallScreen: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_title: int64 = p_title
+	local l_items: int64 = p_items
+	local l_formPaintableFactory: int64 = p_formPaintableFactory
+	local l_border: int64 = p_border
+	local l_adjustedExtraBorder: int64 = p_adjustedExtraBorder
+	local l_moveForSmallScreen: int64 = p_moveForSmallScreen
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	ScrollSelectionForm__init_7(this, l_title, l_items, l_formPaintableFactory, l_border, l_adjustedExtraBorder, l_backgroundBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__initFields(this)
+	ScrollCurrentSelectionForm__uset_moveForSmallScreen(this, l_moveForSmallScreen)
+	return 0
+end
+function ScrollCurrentSelectionForm__new_8(p_title: int64, p_items: int64, p_formPaintableFactory: int64, p_border: int64, p_adjustedExtraBorder: int64, p_moveForSmallScreen: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	ScrollCurrentSelectionForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScrollCurrentSelectionForm local jv_t1: int64 = jsize_ScrollCurrentSelectionForm in jnew(jv_t0, jv_t1) end)
+	ScrollCurrentSelectionForm__init_8(this, p_title, p_items, p_formPaintableFactory, p_border, p_adjustedExtraBorder, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScrollCurrentSelectionForm__m_init_2__pOO(this: int64, p_rectangle: int64, p_formType: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	local l_formType: int64 = p_formType
+	ScrollSelectionForm__m_init_2__hOO(this, l_rectangle, l_formType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_formTypeFactory: int64 = FormTypeFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_formType == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) then
+		ScrollCurrentSelectionForm__uset_processor(this, TempHorizontalFormProcessor__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		ScrollCurrentSelectionForm__uset_preItemIndexDx(this, TempHorizontalItemIndexDx__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_formType == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) then
+		ScrollCurrentSelectionForm__uset_processor(this, HorizontalFormProcessor__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		ScrollCurrentSelectionForm__uset_preItemIndexDx(this, HorizontalItemIndexDx__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_formType == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) then
+		ScrollCurrentSelectionForm__uset_processor(this, VerticalFormProcessor__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		ScrollCurrentSelectionForm__uset_preItemIndexDx(this, VerticalItemIndexDx__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_formType == jgetf_NULL_FORM_TYPE(l_formTypeFactory)) then
+	else
+		do local jv_t0: int64 = ScrollCurrentSelectionForm__uget_logUtil(this) local jv_t1: int64 = jgetf_UNK(l_formTypeFactory) local jv_t2: int64 = this local jv_t3: int64 = jgetf_INIT(ScrollCurrentSelectionForm__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	ScrollCurrentSelectionForm__uset_myFontProcessor(this, ScrollCurrentSelectionForm__uget_updateMyFontProcessor(this))
+	return 0
+end
+function ScrollCurrentSelectionForm__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	ScrollCurrentSelectionForm__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScrollCurrentSelectionForm__m_processTempHorizontalForm_0(this: int64): int64
+	ScrollCurrentSelectionForm__uset_dx(this, ji((do local jl_t0: int64 = ji((ScrollCurrentSelectionForm__uget_x(this) - 30)) in (jl_t0 + (jishr(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this)), 1))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_dy(this, ScrollCurrentSelectionForm__uget_y(this))
+	return 0
+end
+function ScrollCurrentSelectionForm__m_processHorizontalForm_0(this: int64): int64
+	local l_size: int64 = jm_size_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalWidth: int64 = 0
+	local l_item: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N75084: boolean = true
+		while true do
+			if (not jfirst_N75084) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75084 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_item = jm_get_1__hI(this, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_totalWidth = ji((l_totalWidth + ji((do local jl_t0: int64 = jm_getMinimumWidth_0(l_item) in (jl_t0 + ScrollCurrentSelectionForm__uget_border(this)) end))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_dx(this, ji((ji((do local jl_t1: int64 = ScrollCurrentSelectionForm__uget_x(this) in (jl_t1 + (jishr(jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this)), 1))) end)) - (jishr(l_totalWidth, 1)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_dy(this, ji((do local jl_t2: int64 = ScrollCurrentSelectionForm__uget_y(this) in (jl_t2 + (jishr(jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this)), 1))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) then
+		local l_maxTitleHeight: int64 = 175
+		if (ScrollCurrentSelectionForm__uget_dy(this) < l_maxTitleHeight) then
+			ScrollCurrentSelectionForm__uset_dy(this, l_maxTitleHeight)
+		end
+	end
+	return 0
+end
+function ScrollCurrentSelectionForm__m_processVerticalForm_0(this: int64): int64
+	local l_totalHeight: int64 = 0
+	local l_size: int64 = jm_size_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_item2: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N75641: boolean = true
+		while true do
+			if (not jfirst_N75641) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N75641 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_item2 = jm_get_1__hI(this, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t0: int64 = ScrollCurrentSelectionForm__uget_maxWidth(this) in (jl_t0 < jm_getMinimumWidth_0(l_item2)) end) then
+				ScrollCurrentSelectionForm__uset_maxWidth(this, jm_getMinimumWidth_0(l_item2))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			l_totalHeight = ji((l_totalHeight + ji((do local jl_t1: int64 = jm_getMinimumHeight_0(l_item2) in (jl_t1 + ScrollCurrentSelectionForm__uget_border(this)) end))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollCurrentSelectionForm__uset_dx(this, (jidiv((ji((do local jl_t2: int64 = jm_getWidth_0(ScrollCurrentSelectionForm__uget_rectangle(this)) in (jl_t2 - ScrollCurrentSelectionForm__uget_maxWidth(this)) end))), 2)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(this) > 0) then
+		ScrollCurrentSelectionForm__uset_dy(this, ji((do local jl_t3: int64 = ScrollCurrentSelectionForm__uget_y(this) in (jl_t3 + (jidiv((ji((jm_getHeight_0(ScrollCurrentSelectionForm__uget_rectangle(this)) - l_totalHeight))), 2))) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(ScrollCurrentSelectionForm__uget_moveForSmallScreen(this)) then
+			local l_maxTitleHeight: int64 = 175
+			if (ScrollCurrentSelectionForm__uget_dy(this) < l_maxTitleHeight) then
+				ScrollCurrentSelectionForm__uset_dy(this, l_maxTitleHeight)
+			end
+		end
+	else
+		ScrollCurrentSelectionForm__uset_dy(this, ScrollCurrentSelectionForm__uget_y(this))
+	end
+	return 0
+end
+function ScrollCurrentSelectionForm__m_getXTempHorizontalForm_4__pIOII(this: int64, p_index: int64, p_item: int64, p_dx: int64, p_dy: int64): int64
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	return jm_getDiffX_1__hO(this, l_item)
+end
+function ScrollCurrentSelectionForm__m_getXHorizontalForm_4__pIOII(this: int64, p_index: int64, p_item: int64, p_dx: int64, p_dy: int64): int64
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	return 0
+end
+function ScrollCurrentSelectionForm__m_getXVerticalForm_4__pIOII(this: int64, p_index: int64, p_item: int64, p_dx: int64, p_dy: int64): int64
+	local l_index: int64 = p_index
+	local l_item: int64 = p_item
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	return ji((do local jl_t0: int64 = jm_getDiffX_1__hO(this, l_item) in (jl_t0 + ScrollCurrentSelectionForm__uget_halfBorder(this)) end))
+end
+function ScrollCurrentSelectionForm__m_getDiffX_1__pO(this: int64, p_item: int64): int64
+	local l_item: int64 = p_item
+	return (jishr((ji((do local jl_t0: int64 = ScrollCurrentSelectionForm__uget_maxWidth(this) in (jl_t0 - jm_getMinimumWidth_0(l_item)) end))), 1))
+end
+function ScrollCurrentSelectionForm__m_getDx_0(this: int64): int64
+	return ScrollCurrentSelectionForm__uget_dx(this)
+end
+function ScrollCurrentSelectionForm__m_getDy_0(this: int64): int64
+	return ScrollCurrentSelectionForm__uget_dy(this)
+end
+function ScrollCurrentSelectionForm__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	while true do
+		jm_process_0(ScrollCurrentSelectionForm__uget_processor(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_delta: int64 = 0
+		local l_deltaX: int64 = jm_getDx_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_deltaY: int64 = jm_getDy_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_formTypeFactory: int64 = FormTypeFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_item: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N77097: boolean = true
+			while true do
+				if (not jfirst_N77097) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N77097 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_item = jm_get_1__hI(this, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_diffX: int64 = (do local jv_t0: int64 = ScrollCurrentSelectionForm__uget_preItemIndexDx(this) local jv_t1: int64 = l_index local jv_t2: int64 = l_item local jv_t3: int64 = ScrollCurrentSelectionForm__uget_dx(this) local jv_t4: int64 = ScrollCurrentSelectionForm__uget_dy(this) in jm_getDx_4__hIOII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_index == jm_getSelectedIndex_0(this)) then
+					l_delta = jm_paintItem_5__hOIOII(this, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_paint_4__hOIII(ScrollCurrentSelectionForm__uget_paintable(this), l_graphics, l_index, ji((l_deltaX + l_diffX)), l_deltaY)
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					l_delta = jm_paintUnselectedItem_5__hOIOII(this, l_graphics, l_index, l_item, ji((l_deltaX + l_diffX)), l_deltaY)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_paint_4__hOIII(ScrollCurrentSelectionForm__uget_paintable(this), l_graphics, l_index, ji((l_deltaX + l_diffX)), l_deltaY)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				if (do local jl_t5: int64 = ScrollCurrentSelectionForm__uget_formType(this) in (jl_t5 == jgetf_TEMP_HORIZONTAL_FORM(l_formTypeFactory)) end) then
+				elseif (do local jl_t6: int64 = ScrollCurrentSelectionForm__uget_formType(this) in (jl_t6 == jgetf_HORIZONTAL_FORM(l_formTypeFactory)) end) then
+					l_deltaX = l_delta
+				elseif (do local jl_t7: int64 = ScrollCurrentSelectionForm__uget_formType(this) in (jl_t7 == jgetf_VERTICAL_CENTER_FORM(l_formTypeFactory)) end) then
+					l_deltaY = l_delta
+				else
+					jthrow(Exception__new_1(jgetf_UNK(l_formTypeFactory)))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = ScrollCurrentSelectionForm__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(ScrollCurrentSelectionForm__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_PAINT(ScrollCurrentSelectionForm__uget_canvasStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

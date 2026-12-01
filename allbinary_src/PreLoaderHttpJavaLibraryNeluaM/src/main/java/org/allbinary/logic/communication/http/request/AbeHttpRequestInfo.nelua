@@ -1,0 +1,199 @@
+-- jpackage org.allbinary.logic.communication.http.request
+-- jclass AbeHttpRequestInfo extends Object
+-- jfield AbeHttpRequestInfo NAME abeHttpRequestInfoData commonSeps httpUserAgent remoteAddress remoteHost remoteHostByAddr remotePort requestedFilePath
+global AbeHttpRequestInfo__sinit: int64 = 0
+function AbeHttpRequestInfo__clinit(): int64
+	if (AbeHttpRequestInfo__sinit ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AbeHttpRequestInfo__initFields(this: int64): int64
+	AbeHttpRequestInfo__uset_NAME(this, jr_str("AbeHttpRequestInfo"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_abeHttpRequestInfoData(this, AbeHttpRequestInfoData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeHttpRequestInfo__init_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__initFields(this)
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_httpUserAgent(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_HTTP_USER_AGENT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remoteAddress(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remoteHost(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_HOST(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remoteHostByAddr(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_HOST_BY_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remotePort(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REMOTE_PORT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_requestedFilePath(this, jm_getNonNull_1__hO(l_stringUtil, jm_get_1__hS(l_hashMap, jgetf_REQUEST_FILE_PATH(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeHttpRequestInfo__new_1(p_hashMap: int64): int64
+	AbeHttpRequestInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeHttpRequestInfo local jv_t1: int64 = jsize_AbeHttpRequestInfo in jnew(jv_t0, jv_t1) end)
+	AbeHttpRequestInfo__init_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeHttpRequestInfo__init_b_1(this: int64, p_httpServletRequest: int64): int64
+	local l_httpServletRequest: int64 = p_httpServletRequest
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__initFields(this)
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_httpUserAgent(this, jgetf_EMPTY_STRING(l_stringUtil))
+	local l_enumuration: int64 = jm_getHeaderNames_0(l_httpServletRequest)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while jt(jm_hasMoreElements_0(l_enumuration)) do
+		local l_key: int64 = jm_nextElement_0(l_enumuration)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_value: int64 = jm_getHeader_1__hS(l_httpServletRequest, l_key)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_indexOf_1__hS(l_key, jr_str("user")) >= 0) then
+			AbeHttpRequestInfo__uset_httpUserAgent(this, jr_concat(jr_concat(jr_concat(jr_str("key: "), l_key), jr_str(" value: ")), l_value))
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remoteHostByAddr(this, jgetf_EMPTY_STRING(l_stringUtil))
+	AbeHttpRequestInfo__uset_remoteAddress(this, jm_getRemoteAddr_0(l_httpServletRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remoteHost(this, jm_getRemoteHost_0(l_httpServletRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_requestedFilePath(this, jm_getServletPath_0(l_httpServletRequest))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeHttpRequestInfo__uset_remotePort(this, jr_strOfLong(jm_getRemotePort_0(l_httpServletRequest)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeHttpRequestInfo__new_b_1(p_httpServletRequest: int64): int64
+	AbeHttpRequestInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeHttpRequestInfo local jv_t1: int64 = jsize_AbeHttpRequestInfo in jnew(jv_t0, jv_t1) end)
+	AbeHttpRequestInfo__init_b_1(this, p_httpServletRequest)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeHttpRequestInfo__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jgetf_HTTP_USER_AGENT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) local jv_t2: int64 = AbeHttpRequestInfo__uget_httpUserAgent(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jgetf_REMOTE_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) local jv_t5: int64 = AbeHttpRequestInfo__uget_remoteAddress(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = jgetf_REMOTE_HOST(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) local jv_t8: int64 = AbeHttpRequestInfo__uget_remoteHost(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = jgetf_REMOTE_HOST_BY_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) local jv_t11: int64 = AbeHttpRequestInfo__uget_remoteHostByAddr(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_hashMap local jv_t13: int64 = jgetf_REMOTE_PORT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) local jv_t14: int64 = AbeHttpRequestInfo__uget_remotePort(this) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_hashMap local jv_t16: int64 = jgetf_REQUEST_FILE_PATH(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) local jv_t17: int64 = AbeHttpRequestInfo__uget_requestedFilePath(this) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function AbeHttpRequestInfo__m_toVector_0(this: int64): int64
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, AbeHttpRequestInfo__uget_httpUserAgent(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, AbeHttpRequestInfo__uget_remoteAddress(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, AbeHttpRequestInfo__uget_remoteHost(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, AbeHttpRequestInfo__uget_remoteHostByAddr(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, AbeHttpRequestInfo__uget_remotePort(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, AbeHttpRequestInfo__uget_requestedFilePath(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_vector
+end
+function AbeHttpRequestInfo__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t48: int64 = (do local jv_t46: int64 = (do local jv_t44: int64 = (do local jv_t42: int64 = (do local jv_t40: int64 = (do local jv_t38: int64 = (do local jv_t36: int64 = (do local jv_t34: int64 = (do local jv_t32: int64 = (do local jv_t30: int64 = (do local jv_t28: int64 = (do local jv_t26: int64 = (do local jv_t24: int64 = (do local jv_t22: int64 = (do local jv_t20: int64 = (do local jv_t18: int64 = (do local jv_t16: int64 = (do local jv_t14: int64 = (do local jv_t12: int64 = (do local jv_t10: int64 = (do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = AbeHttpRequestInfo__uget_NAME(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_HTTP_USER_AGENT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = AbeHttpRequestInfo__uget_httpUserAgent(this) in jm_append_1__hS(jv_t8, jv_t9) end) local jv_t11: int64 = jgetf_SPACE(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t10, jv_t11) end) local jv_t13: int64 = jgetf_REMOTE_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) in jm_append_1__hS(jv_t12, jv_t13) end) local jv_t15: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t14, jv_t15) end) local jv_t17: int64 = AbeHttpRequestInfo__uget_remoteAddress(this) in jm_append_1__hS(jv_t16, jv_t17) end) local jv_t19: int64 = jgetf_SPACE(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t18, jv_t19) end) local jv_t21: int64 = jgetf_REMOTE_HOST(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) in jm_append_1__hS(jv_t20, jv_t21) end) local jv_t23: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t22, jv_t23) end) local jv_t25: int64 = AbeHttpRequestInfo__uget_remoteHost(this) in jm_append_1__hS(jv_t24, jv_t25) end) local jv_t27: int64 = jgetf_SPACE(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t26, jv_t27) end) local jv_t29: int64 = jgetf_REMOTE_HOST_BY_ADDRESS(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) in jm_append_1__hS(jv_t28, jv_t29) end) local jv_t31: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t30, jv_t31) end) local jv_t33: int64 = AbeHttpRequestInfo__uget_remoteHostByAddr(this) in jm_append_1__hS(jv_t32, jv_t33) end) local jv_t35: int64 = jgetf_SPACE(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t34, jv_t35) end) local jv_t37: int64 = jgetf_REMOTE_PORT(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) in jm_append_1__hS(jv_t36, jv_t37) end) local jv_t39: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t38, jv_t39) end) local jv_t41: int64 = AbeHttpRequestInfo__uget_remotePort(this) in jm_append_1__hS(jv_t40, jv_t41) end) local jv_t43: int64 = jgetf_SPACE(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t42, jv_t43) end) local jv_t45: int64 = jgetf_REQUEST_FILE_PATH(AbeHttpRequestInfo__uget_abeHttpRequestInfoData(this)) in jm_append_1__hS(jv_t44, jv_t45) end) local jv_t47: int64 = jgetf_COLON_SEP(AbeHttpRequestInfo__uget_commonSeps(this)) in jm_append_1__hS(jv_t46, jv_t47) end) local jv_t49: int64 = AbeHttpRequestInfo__uget_requestedFilePath(this) in jm_append_1__hS(jv_t48, jv_t49) end))
+end
+

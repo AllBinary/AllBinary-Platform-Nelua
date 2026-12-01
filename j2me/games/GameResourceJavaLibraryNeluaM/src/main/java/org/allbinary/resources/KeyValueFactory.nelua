@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.resources
+-- jclass KeyValueFactory extends Object
+-- jfield KeyValueFactory MAP
+global KeyValueFactory__sinit: int64 = 0
+global KeyValueFactory__sv_instance: int64 = 0
+function KeyValueFactory__sget_instance(): int64
+	KeyValueFactory__clinit()
+	return KeyValueFactory__sv_instance
+end
+function KeyValueFactory__sset_instance(v: int64): int64
+	KeyValueFactory__clinit()
+	KeyValueFactory__sv_instance = v
+	return v
+end
+function KeyValueFactory__clinit(): int64
+	if (KeyValueFactory__sinit ~= 0) then
+		return 0
+	end
+	KeyValueFactory__sinit = 1
+	Object__clinit()
+	KeyValueFactory__sv_instance = KeyValueFactory__new_0()
+	return 0
+end
+function KeyValueFactory__initFields(this: int64): int64
+	KeyValueFactory__uset_MAP(this, jm_createHashtable_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeyValueFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return KeyValueFactory__initFields(this)
+end
+function KeyValueFactory__new_0(): int64
+	KeyValueFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeyValueFactory local jv_t1: int64 = jsize_KeyValueFactory in jnew(jv_t0, jv_t1) end)
+	KeyValueFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeyValueFactory__s_getInstance_0(): int64
+	KeyValueFactory__clinit()
+	return KeyValueFactory__sget_instance()
+end
+function KeyValueFactory__m_get_1__pS(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	if jt(jnot(jm_containsKey_1__hO(KeyValueFactory__uget_MAP(this), l_key))) then
+		return l_key
+	end
+	return jm_get_1__hO(KeyValueFactory__uget_MAP(this), l_key)
+end
+

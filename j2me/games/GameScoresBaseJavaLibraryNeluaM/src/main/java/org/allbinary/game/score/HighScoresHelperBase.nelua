@@ -1,0 +1,87 @@
+-- jpackage org.allbinary.game.score
+-- jclass HighScoresHelperBase extends Object implements HighScoresHelperBaseInterface
+-- jfield HighScoresHelperBase logUtil highScoresArrayP
+global HighScoresHelperBase__sinit: int64 = 0
+function HighScoresHelperBase__clinit(): int64
+	if (HighScoresHelperBase__sinit ~= 0) then
+		return 0
+	end
+	HighScoresHelperBase__sinit = 1
+	Object__clinit()
+	return 0
+end
+function HighScoresHelperBase__initFields(this: int64): int64
+	HighScoresHelperBase__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresHelperBase__uset_highScoresArrayP(this, jgetf_highScoresArray(LastFetchHighScoresFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresHelperBase__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HighScoresHelperBase__initFields(this)
+end
+function HighScoresHelperBase__new_0(): int64
+	HighScoresHelperBase__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoresHelperBase local jv_t1: int64 = jsize_HighScoresHelperBase in jnew(jv_t0, jv_t1) end)
+	HighScoresHelperBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoresHelperBase__m_setHighScoresArray_1__pA(this: int64, p_highScoresArrayP: int64): int64
+	local l_highScoresArrayP: int64 = p_highScoresArrayP
+	if (l_highScoresArrayP ~= 0) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = HighScoresHelperBase__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START(l_commonStrings) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jr_alen(l_highScoresArrayP) in jm_appendint_1__hI(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("setHighScoresArray") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t8: int64 = HighScoresHelperBase__uget_logUtil(this) local jv_t9: int64 = jgetf_START(l_commonStrings_d1) local jv_t10: int64 = this local jv_t11: int64 = jr_str("setHighScoresArray") jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	HighScoresHelperBase__uset_highScoresArrayP(this, l_highScoresArrayP)
+	return 0
+end
+function HighScoresHelperBase__m_getNextHighScores_0(this: int64): int64
+	return NullHighScoresSingletonFactory__s_getInstance_0()
+end
+function HighScoresHelperBase__m_isAnyHighScores_0(this: int64): int64
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresHelperBase__m_setSelectedHighScores_1__pO(this: int64, p_selectedHighScores: int64): int64
+	local l_selectedHighScores: int64 = p_selectedHighScores
+	return 0
+end
+function HighScoresHelperBase__m_getSelectedHighScores_0(this: int64): int64
+	return NullHighScoresSingletonFactory__s_getInstance_0()
+end
+function HighScoresHelperBase__m_getHighScoresArray_0(this: int64): int64
+	return HighScoresHelperBase__uget_highScoresArrayP(this)
+end
+function HighScoresHelperBase__m_selectHighScores_0(this: int64): int64
+	return 0
+end
+

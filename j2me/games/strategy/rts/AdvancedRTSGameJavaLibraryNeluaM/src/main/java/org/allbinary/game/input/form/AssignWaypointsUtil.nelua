@@ -1,0 +1,128 @@
+-- jpackage org.allbinary.game.input.form
+-- jclass AssignWaypointsUtil extends Object
+-- jfield AssignWaypointsUtil logUtil WAYPOINT_EVENT
+global AssignWaypointsUtil__sinit: int64 = 0
+global AssignWaypointsUtil__sv_instance: int64 = 0
+function AssignWaypointsUtil__sget_instance(): int64
+	AssignWaypointsUtil__clinit()
+	return AssignWaypointsUtil__sv_instance
+end
+function AssignWaypointsUtil__sset_instance(v: int64): int64
+	AssignWaypointsUtil__clinit()
+	AssignWaypointsUtil__sv_instance = v
+	return v
+end
+function AssignWaypointsUtil__clinit(): int64
+	if (AssignWaypointsUtil__sinit ~= 0) then
+		return 0
+	end
+	AssignWaypointsUtil__sinit = 1
+	Object__clinit()
+	AssignWaypointsUtil__sv_instance = AssignWaypointsUtil__new_0()
+	return 0
+end
+function AssignWaypointsUtil__initFields(this: int64): int64
+	AssignWaypointsUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AssignWaypointsUtil__uset_WAYPOINT_EVENT(this, RTSLayerEvent__new_1(NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AssignWaypointsUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AssignWaypointsUtil__initFields(this)
+end
+function AssignWaypointsUtil__new_0(): int64
+	AssignWaypointsUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AssignWaypointsUtil local jv_t1: int64 = jsize_AssignWaypointsUtil in jnew(jv_t0, jv_t1) end)
+	AssignWaypointsUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AssignWaypointsUtil__s_getInstance_0(): int64
+	AssignWaypointsUtil__clinit()
+	return AssignWaypointsUtil__sget_instance()
+end
+function AssignWaypointsUtil__m_set_2__pOO(this: int64, p_unitLayer: int64, p_ownerAdvancedRTSGameLayer: int64): int64
+	local l_unitLayer: int64 = p_unitLayer
+	local l_ownerAdvancedRTSGameLayer: int64 = p_ownerAdvancedRTSGameLayer
+	while true do
+		local l_list: int64 = jm_getOwnedWaypointList_0(jm_getWaypointBehavior_0(l_ownerAdvancedRTSGameLayer))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_unitWaypointBehavior: int64 = jm_getWaypointBehavior_0(l_unitLayer)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = ji((jm_size_0(l_list) - 1))
+			local jfirst_N79143: boolean = true
+			while true do
+				if (not jfirst_N79143) then
+					l_index = ji((l_index - 1))
+				end
+				jfirst_N79143 = false
+				if (not (l_index >= 0)) then
+					break
+				end
+				local l_ownedWaypointLayer: int64 = jm_get_1__hI(l_list, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(this), l_ownedWaypointLayer)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_onWaypointEvent_1__hO(l_unitWaypointBehavior, AssignWaypointsUtil__uget_WAYPOINT_EVENT(this))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_waypointLayer: int64 = jm_getWaypointLayer_0(PrimaryWaypointHelper__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_waypointLayer ~= NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER()) then
+			jm_setRtsLayer_1__hO(AssignWaypointsUtil__uget_WAYPOINT_EVENT(this), l_waypointLayer)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_onWaypointEvent_1__hO(l_unitWaypointBehavior, AssignWaypointsUtil__uget_WAYPOINT_EVENT(this))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = AssignWaypointsUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jr_str("set") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

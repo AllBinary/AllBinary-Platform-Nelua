@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass LastKeyAIVisitor extends Visitor
+-- jfield LastKeyAIVisitor logUtil TRUE
+global LastKeyAIVisitor__sinit: int64 = 0
+function LastKeyAIVisitor__clinit(): int64
+	if (LastKeyAIVisitor__sinit ~= 0) then
+		return 0
+	end
+	LastKeyAIVisitor__sinit = 1
+	Visitor__clinit()
+	return 0
+end
+function LastKeyAIVisitor__initFields(this: int64): int64
+	LastKeyAIVisitor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LastKeyAIVisitor__uset_TRUE(this, jgetf_TRUE(BooleanFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LastKeyAIVisitor__init_0(this: int64): int64
+	Visitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LastKeyAIVisitor__initFields(this)
+	return 0
+end
+function LastKeyAIVisitor__new_0(): int64
+	LastKeyAIVisitor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LastKeyAIVisitor local jv_t1: int64 = jsize_LastKeyAIVisitor in jnew(jv_t0, jv_t1) end)
+	LastKeyAIVisitor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LastKeyAIVisitor__m_visit_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	while true do
+		local l_basicAI: int64 = l_anyType
+		local l_key: int64 = jm_getLastKey_0(l_basicAI)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_key ~= (-1)) then
+			jm_processKeyAI_1__hI(l_basicAI, l_key)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = LastKeyAIVisitor__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_VISIT(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LastKeyAIVisitor__uget_TRUE(this)
+end
+

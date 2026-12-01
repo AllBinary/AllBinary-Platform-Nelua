@@ -1,0 +1,128 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageRotationUtil extends Object
+-- jfield ImageRotationUtil imageJ2SERotationUtil
+global ImageRotationUtil__sinit: int64 = 0
+global ImageRotationUtil__sv_instance: int64 = 0
+function ImageRotationUtil__sget_instance(): int64
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sv_instance
+end
+function ImageRotationUtil__sset_instance(v: int64): int64
+	ImageRotationUtil__clinit()
+	ImageRotationUtil__sv_instance = v
+	return v
+end
+function ImageRotationUtil__clinit(): int64
+	if (ImageRotationUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageRotationUtil__sinit = 1
+	Object__clinit()
+	ImageRotationUtil__sv_instance = ImageRotationUtil__new_0()
+	return 0
+end
+function ImageRotationUtil__initFields(this: int64): int64
+	ImageRotationUtil__uset_imageJ2SERotationUtil(this, ImageJ2SERotationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageRotationUtil__s_getInstance_0(): int64
+	ImageRotationUtil__clinit()
+	return ImageRotationUtil__sget_instance()
+end
+function ImageRotationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageRotationUtil__initFields(this)
+	return 0
+end
+function ImageRotationUtil__new_0(): int64
+	ImageRotationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageRotationUtil local jv_t1: int64 = jsize_ImageRotationUtil in jnew(jv_t0, jv_t1) end)
+	ImageRotationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageRotationUtil__m_rotateImage_3__pOOI(this: int64, p_originalImage: int64, p_image: int64, p_totalAngle: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_image: int64 = p_image
+	local l_totalAngle: int64 = p_totalAngle
+	if jt(jm_isMutable_0(l_image)) then
+		local l_j2seImage: int64 = l_image
+		local l_newBufferedImage: int64 = jm_getImage_0(l_j2seImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_originalAwtImage: int64 = 0
+		if jt(jm_isMutable_0(l_originalImage)) then
+			local l_originalJ2SEImage: int64 = l_originalImage
+			l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			local l_originalJ2SEImage_d1: int64 = l_originalImage
+			l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage_d1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_rotateImage_3__hOOI(ImageRotationUtil__uget_imageJ2SERotationUtil(this), l_originalAwtImage, l_newBufferedImage, l_totalAngle)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		PreLogUtil__s_putOE_4__hSOSO(jr_str("Not Mutable"), this, jr_str("getRotatedImage"), Exception__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageRotationUtil__m_createRotatedImage_2__pOI(this: int64, p_originalImage: int64, p_rotationInDegrees: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_rotationInDegrees: int64 = p_rotationInDegrees
+	local l_image: int64 = (do local jv_t0: int64 = ImageCreationUtil__s_getInstance_0() local jv_t1: int64 = jm_getWidth_0(l_originalImage) local jv_t2: int64 = jm_getHeight_0(l_originalImage) in jm_createImageWH_2__hII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isMutable_0(l_image)) then
+		local l_originalAwtImage: int64 = 0
+		if jt(jm_isMutable_0(l_originalImage)) then
+			local l_originalJ2SEImage: int64 = l_originalImage
+			l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			local l_originalJ2SEImage_d1: int64 = l_originalImage
+			l_originalAwtImage = jm_getImage_0(l_originalJ2SEImage_d1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		local l_j2seImage: int64 = l_image
+		local l_newBufferedImage: int64 = jm_getImage_0(l_j2seImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_bufferedImage: int64 = jm_createRotatedImage_3__hOOI(ImageRotationUtil__uget_imageJ2SERotationUtil(this), l_originalAwtImage, l_newBufferedImage, l_rotationInDegrees)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image
+	else
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

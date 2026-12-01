@@ -1,0 +1,343 @@
+-- jpackage org.allbinary.media.audio.music
+-- jclass BaseMusicService extends Service
+-- jfield BaseMusicService logUtil commonStrings commonStateStrings ALREADY_PLAYING WAITING_FOR_MUSIC_TO_END player songId leftVolume rightVolume
+global BaseMusicService__sinit: int64 = 0
+function BaseMusicService__clinit(): int64
+	if (BaseMusicService__sinit ~= 0) then
+		return 0
+	end
+	BaseMusicService__sinit = 1
+	Service__clinit()
+	return 0
+end
+function BaseMusicService__initFields(this: int64): int64
+	BaseMusicService__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_commonStateStrings(this, CommonStateStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_ALREADY_PLAYING(this, jr_str("This is one song per music service"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_WAITING_FOR_MUSIC_TO_END(this, jr_str("Waiting for music to end"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_player(this, NullAndroidCanvas__sget_NULL_MEDIA_PLAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_songId(this, (-1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_leftVolume(this, (-1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__uset_rightVolume(this, (-1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseMusicService__init_0(this: int64): int64
+	Service__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BaseMusicService__initFields(this)
+end
+function BaseMusicService__new_0(): int64
+	BaseMusicService__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BaseMusicService local jv_t1: int64 = jsize_BaseMusicService in jnew(jv_t0, jv_t1) end)
+	BaseMusicService__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BaseMusicService__m_onBind_1__pO(this: int64, p_intent: int64): int64
+	local l_intent: int64 = p_intent
+	do local jv_t0: int64 = BaseMusicService__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_BIND(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseMusicService__m_onCreate_0(this: int64): int64
+	do local jv_t0: int64 = BaseMusicService__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CREATE(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseMusicService__m_onDestroy_0(this: int64): int64
+	do local jv_t0: int64 = BaseMusicService__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_DESTROY(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t4: int64 = BaseMusicService__uget_player(this) in (jl_t4 ~= NullAndroidCanvas__sget_NULL_MEDIA_PLAYER()) end) then
+		do local jv_t5: int64 = BaseMusicService__uget_logUtil(this) local jv_t6: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_PAUSE(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_stop_0(BaseMusicService__uget_player(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_reset_0(BaseMusicService__uget_player(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_release_0(BaseMusicService__uget_player(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BaseMusicService__m_pause_0(this: int64): int64
+	if (do local jl_t0: int64 = BaseMusicService__uget_player(this) in (jl_t0 ~= NullAndroidCanvas__sget_NULL_MEDIA_PLAYER()) end) then
+		do local jv_t1: int64 = BaseMusicService__uget_logUtil(this) local jv_t2: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t3: int64 = this local jv_t4: int64 = jgetf_PAUSE(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_pause_0(BaseMusicService__uget_player(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BaseMusicService__m_resume_0(this: int64): int64
+	if ((do local jl_t0: int64 = BaseMusicService__uget_player(this) in (jl_t0 ~= NullAndroidCanvas__sget_NULL_MEDIA_PLAYER()) end) and jt(jnot(jm_isPlaying_0(BaseMusicService__uget_player(this))))) then
+		do local jv_t1: int64 = BaseMusicService__uget_logUtil(this) local jv_t2: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t3: int64 = this local jv_t4: int64 = jgetf_RESUME(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_start_0(BaseMusicService__uget_player(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BaseMusicService__m_start_0(this: int64): int64
+	BaseMusicService__uset_player(this, MediaPlayer__s_create_2__hOI(this, BaseMusicService__uget_songId(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BaseMusicService__uget_player(this) local jv_t1: int64 = jd2f(jd((jf((jd2f(jl2d(BaseMusicService__uget_leftVolume(this))))) / jf(jd(100.0))))) local jv_t2: int64 = jd2f(jd((jf((jd2f(jl2d(BaseMusicService__uget_rightVolume(this))))) / jf(jd(100.0))))) jm_setVolume_2__hDD(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLooping_1__hZ(BaseMusicService__uget_player(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_start_0(BaseMusicService__uget_player(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseMusicService__m_onStart_2__pOI(this: int64, p_intent: int64, p_startid: int64): int64
+	local l_intent: int64 = p_intent
+	local l_startid: int64 = p_startid
+	jm_onStartCommandIntent_1__hO(this, l_intent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BaseMusicService__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_START(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseMusicService__m_onStartCommand_3__pOII(this: int64, p_intent: int64, p_flags: int64, p_startId: int64): int64
+	local l_intent: int64 = p_intent
+	local l_flags: int64 = p_flags
+	local l_startId: int64 = p_startId
+	jm_onStartCommandIntent_1__hO(this, l_intent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Service__sget_START_STICKY()
+end
+function BaseMusicService__m_onStartCommandIntent_1__pO(this: int64, p_intent: int64): int64
+	local l_intent: int64 = p_intent
+	do local jv_t0: int64 = BaseMusicService__uget_logUtil(this) local jv_t1: int64 = jgetf_START(BaseMusicService__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_musicStrings: int64 = MusicStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_intent ~= 0) then
+		local l_command: int64 = jm_getIntExtra_2__hSI(l_intent, jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)), (-1))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = BaseMusicService__uget_logUtil(this) local jv_t7: int64 = (do local jv_t4: int64 = jgetf_COMMAND_LABEL(CommonLabels__s_getInstance_0()) local jv_t5: int64 = jr_strOfLong(l_command) in jr_concat(jv_t4, jv_t5) end) local jv_t8: int64 = this local jv_t9: int64 = jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_command == 1) then
+			jm_pause_0(this)
+			if (jexc ~= 0) then
+				return 0
+			end
+			return 0
+		elseif (l_command == 2) then
+			jm_resume_0(this)
+			if (jexc ~= 0) then
+				return 0
+			end
+			return 0
+		else
+			BaseMusicService__uset_songId(this, jm_getIntExtra_2__hSI(l_intent, jgetf_SONG_EXTRA(l_musicStrings), (-1)))
+			if (jexc ~= 0) then
+				return 0
+			end
+			BaseMusicService__uset_leftVolume(this, jm_getIntExtra_2__hSI(l_intent, jgetf_LEFT_VOLUME(l_musicStrings), (-1)))
+			if (jexc ~= 0) then
+				return 0
+			end
+			BaseMusicService__uset_rightVolume(this, jm_getIntExtra_2__hSI(l_intent, jgetf_RIGHT_VOLUME(l_musicStrings), (-1)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		jthrow(RuntimeException__new_1(jr_str("Started service without intent")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (BaseMusicService__uget_songId(this) ~= (-1)) then
+		System__s_gc_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if ((do local jl_t10: int64 = BaseMusicService__uget_player(this) in (jl_t10 ~= NullAndroidCanvas__sget_NULL_MEDIA_PLAYER()) end) and jt(jm_isPlaying_0(BaseMusicService__uget_player(this)))) then
+			local l_player: int64 = BaseMusicService__uget_player(this)
+			do local jv_t11: int64 = BaseMusicService__uget_logUtil(this) local jv_t12: int64 = BaseMusicService__uget_ALREADY_PLAYING(this) local jv_t13: int64 = this local jv_t14: int64 = jgetf_ON_START_COMMAND(BaseMusicService__uget_commonStateStrings(this)) jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_runnable: int64 = MusicRunnable__new_3(this, l_player, l_intent)
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_thread: int64 = Thread__new_1(l_runnable)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_start_0(l_thread)
+			if (jexc ~= 0) then
+				return 0
+			end
+			return 0
+		end
+		jm_start_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+-- jclass MusicRunnable extends Service
+-- jfield MusicRunnable baseMusicService player intent
+-- jouter MusicRunnable BaseMusicService
+global MusicRunnable__sinit: int64 = 0
+function MusicRunnable__clinit(): int64
+	if (MusicRunnable__sinit ~= 0) then
+		return 0
+	end
+	MusicRunnable__sinit = 1
+	Service__clinit()
+	return 0
+end
+function MusicRunnable__initFields(this: int64): int64
+	return 0
+end
+function BaseMusicService__init_3(this: int64, p_baseMusicService: int64, p_player: int64, p_intent: int64): int64
+	local l_baseMusicService: int64 = p_baseMusicService
+	local l_player: int64 = p_player
+	local l_intent: int64 = p_intent
+	Service__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseMusicService__initFields(this)
+	BaseMusicService__uset_baseMusicService(this, l_baseMusicService)
+	BaseMusicService__uset_player(this, l_player)
+	BaseMusicService__uset_intent(this, l_intent)
+	return 0
+end
+function BaseMusicService__new_3(p_baseMusicService: int64, p_player: int64, p_intent: int64): int64
+	BaseMusicService__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BaseMusicService local jv_t1: int64 = jsize_BaseMusicService in jnew(jv_t0, jv_t1) end)
+	BaseMusicService__init_3(this, p_baseMusicService, p_player, p_intent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BaseMusicService__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStateStrings: int64 = CommonStateStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		while jt(jm_isPlaying_0(BaseMusicService__uget_player(this))) do
+			do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_WAITING_FOR_MUSIC_TO_END(BaseMusicService__uget_baseMusicService(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_ON_START_COMMAND(l_commonStateStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+			Thread__s_sleep_1__hI(1200)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = BaseMusicService__uget_baseMusicService(this) local jv_t5: int64 = BaseMusicService__uget_intent(this) jm_onStartCommandIntent_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = l_logUtil local jv_t7: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t8: int64 = this local jv_t9: int64 = jgetf_ON_START_COMMAND(l_commonStateStrings) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

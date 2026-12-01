@@ -1,0 +1,500 @@
+-- jpackage org.allbinary.input.automation.module.actions.script.condition.processors.output
+-- jclass ImageActionScriptOutputJPanel extends JPanel
+-- jfield ImageActionScriptOutputJPanel logUtil commonStrings capturedImageActionScriptOutputInterface capturedImageActionJButton capturedImageActionJDialog displayJCheckBox itemTypesJList jLabel1 jScrollPane1 okJButton saveJCheckBox titleJLabel
+global ImageActionScriptOutputJPanel__sinit: int64 = 0
+function ImageActionScriptOutputJPanel__clinit(): int64
+	if (ImageActionScriptOutputJPanel__sinit ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function ImageActionScriptOutputJPanel__initFields(this: int64): int64
+	ImageActionScriptOutputJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__init_1(this: int64, p_capturedImageActionScriptOutputInterface: int64): int64
+	local l_capturedImageActionScriptOutputInterface: int64 = p_capturedImageActionScriptOutputInterface
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__initFields(this)
+	do local jv_t0: int64 = ImageActionScriptOutputJPanel__uget_logUtil(this) local jv_t1: int64 = jgetf_START(ImageActionScriptOutputJPanel__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(ImageActionScriptOutputJPanel__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_capturedImageActionScriptOutputInterface(this, l_capturedImageActionScriptOutputInterface)
+	jm_set_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__new_1(p_capturedImageActionScriptOutputInterface: int64): int64
+	ImageActionScriptOutputJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageActionScriptOutputJPanel local jv_t1: int64 = jsize_ImageActionScriptOutputJPanel in jnew(jv_t0, jv_t1) end)
+	ImageActionScriptOutputJPanel__init_1(this, p_capturedImageActionScriptOutputInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageActionScriptOutputJPanel__m_set_0(this: int64): int64
+	jm_setImageTypeJlistModel_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageTypes: int64 = jm_getImageTypes_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = jm_getVector_0(l_imageTypes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_selectedArray: int64 = jr_newArray(jm_size_0(l_vector))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69214: boolean = true
+		while true do
+			if (not jfirst_N69214) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69214 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_imageType: int64 = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = l_selectedArray local jv_t1: int64 = jr_postinc(&l_index) local jv_t2: int64 = jm_getIndex_0(l_imageType) jr_aset(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelectedIndices_1__hA(ImageActionScriptOutputJPanel__uget_itemTypesJList(this), l_selectedArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isSaved_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this))) then
+		jm_setSelected_1__hZ(ImageActionScriptOutputJPanel__uget_saveJCheckBox(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jm_isSaved_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this))) then
+		jm_setSelected_1__hZ(ImageActionScriptOutputJPanel__uget_displayJCheckBox(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_log_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_update_0(this: int64): int64
+	local l_anyType: int64 = jm_getSelectedValues_0(ImageActionScriptOutputJPanel__uget_itemTypesJList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageTypes: int64 = ImageTypes__s_valueOf_1__hA(l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setImageTypes_1__hO(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this), l_imageTypes)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isSelected_0(ImageActionScriptOutputJPanel__uget_saveJCheckBox(this))) then
+		jm_setSaved_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setSaved_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jm_isSelected_0(ImageActionScriptOutputJPanel__uget_displayJCheckBox(this))) then
+		jm_setDisplay_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setDisplay_1__hZ(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_log_0(ImageActionScriptOutputJPanel__uget_capturedImageActionScriptOutputInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_setImageTypeJlistModel_0(this: int64): int64
+	local l_defaultListModel: int64 = DefaultListModel__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = InputImageType__s_getAllAsVector_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70115: boolean = true
+		while true do
+			if (not jfirst_N70115) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70115 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_imageType: int64 = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addElement_1__hS(l_defaultListModel, jm_getName_0(l_imageType))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setModel_1__hO(ImageActionScriptOutputJPanel__uget_itemTypesJList(this), l_defaultListModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_getCapturedImageActionJDialog_0(this: int64): int64
+	return ImageActionScriptOutputJPanel__uget_capturedImageActionJDialog(this)
+end
+function ImageActionScriptOutputJPanel__m_setCapturedImageActionJDialog_1__pO(this: int64, p_capturedImageActionJDialog: int64): int64
+	local l_capturedImageActionJDialog: int64 = p_capturedImageActionJDialog
+	ImageActionScriptOutputJPanel__uset_capturedImageActionJDialog(this, l_capturedImageActionJDialog)
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_initComponents_0(this: int64): int64
+	ImageActionScriptOutputJPanel__uset_capturedImageActionJDialog(this, JDialog__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_titleJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_okJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_saveJCheckBox(this, JCheckBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_displayJCheckBox(this, JCheckBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_jScrollPane1(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_itemTypesJList(this, JList__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_capturedImageActionJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__uset_jLabel1(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ImageActionScriptOutputJPanel__uget_capturedImageActionJDialog(this) local jv_t1: int64 = Dimension__new_2(250, 250) jm_setMinimumSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageActionScriptOutputJPanel__uget_titleJLabel(this), jr_str("Image Output Options"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageActionScriptOutputJPanel__uget_okJButton(this), jr_str("OK"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = ImageActionScriptOutputJPanel__uget_okJButton(this) local jv_t3: int64 = ImageActionScriptOutputJPanel_1__new_1(this) jm_addActionListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageActionScriptOutputJPanel__uget_saveJCheckBox(this), jr_str("Save To File"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = ImageActionScriptOutputJPanel__uget_saveJCheckBox(this) local jv_t5: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = ImageActionScriptOutputJPanel__uget_saveJCheckBox(this) local jv_t7: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageActionScriptOutputJPanel__uget_displayJCheckBox(this), jr_str("Display"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = ImageActionScriptOutputJPanel__uget_displayJCheckBox(this) local jv_t9: int64 = BorderFactory__s_createEmptyBorder_4__hIIII(0, 0, 0, 0) jm_setBorder_1__hU(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = ImageActionScriptOutputJPanel__uget_displayJCheckBox(this) local jv_t11: int64 = Insets__new_4(0, 0, 0, 0) jm_setMargin_1__hO(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = ImageActionScriptOutputJPanel__uget_displayJCheckBox(this) local jv_t13: int64 = ImageActionScriptOutputJPanel_2__new_1(this) jm_addActionListener_1__hO(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = ImageActionScriptOutputJPanel__uget_itemTypesJList(this) local jv_t15: int64 = ImageActionScriptOutputJPanel_3__new_1(this) jm_setModel_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = ImageActionScriptOutputJPanel__uget_jScrollPane1(this) local jv_t17: int64 = ImageActionScriptOutputJPanel__uget_itemTypesJList(this) jm_setViewportView_1__hO(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_capturedImageActionJDialogLayout: int64 = GroupLayout__new_1(jm_getContentPane_0(ImageActionScriptOutputJPanel__uget_capturedImageActionJDialog(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(jm_getContentPane_0(ImageActionScriptOutputJPanel__uget_capturedImageActionJDialog(this)), l_capturedImageActionJDialogLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_capturedImageActionJDialogLayout, (do local jv_t45: int64 = jm_createParallelGroup_1__hU(l_capturedImageActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t46: int64 = jm_addContainerGap_0((do local jv_t43: int64 = jm_createSequentialGroup_0(l_capturedImageActionJDialogLayout) local jv_t44: int64 = (do local jv_t41: int64 = (do local jv_t35: int64 = (do local jv_t20: int64 = jm_createParallelGroup_1__hU(l_capturedImageActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t21: int64 = (do local jv_t18: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_capturedImageActionJDialogLayout), 61, 61, 61) local jv_t19: int64 = ImageActionScriptOutputJPanel__uget_titleJLabel(this) in jm_addComponent_1__hO(jv_t18, jv_t19) end) in jm_addGroup_1__hU(jv_t20, jv_t21) end) local jv_t36: int64 = (do local jv_t33: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_capturedImageActionJDialogLayout)) local jv_t34: int64 = (do local jv_t31: int64 = (do local jv_t27: int64 = jm_createParallelGroup_1__hU(l_capturedImageActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t28: int64 = (do local jv_t24: int64 = (do local jv_t22: int64 = jm_createParallelGroup_1__hU(l_capturedImageActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t23: int64 = ImageActionScriptOutputJPanel__uget_displayJCheckBox(this) in jm_addComponent_1__hO(jv_t22, jv_t23) end) local jv_t25: int64 = ImageActionScriptOutputJPanel__uget_saveJCheckBox(this) local jv_t26: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) in jm_addComponent_2__hOU(jv_t24, jv_t25, jv_t26) end) in jm_addGroup_1__hU(jv_t27, jv_t28) end) local jv_t32: int64 = (do local jv_t29: int64 = jm_addGap_3__hIII(jm_createSequentialGroup_0(l_capturedImageActionJDialogLayout), 84, 84, 84) local jv_t30: int64 = ImageActionScriptOutputJPanel__uget_okJButton(this) in jm_addComponent_1__hO(jv_t29, jv_t30) end) in jm_addGroup_1__hU(jv_t31, jv_t32) end) in jm_addGroup_1__hU(jv_t33, jv_t34) end) in jm_addGroup_1__hU(jv_t35, jv_t36) end) local jv_t42: int64 = (do local jv_t37: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_capturedImageActionJDialogLayout)) local jv_t38: int64 = ImageActionScriptOutputJPanel__uget_jScrollPane1(this) local jv_t39: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t40: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t37, jv_t38, jv_t39, 216, jv_t40) end) in jm_addGroup_1__hU(jv_t41, jv_t42) end) in jm_addGroup_1__hU(jv_t43, jv_t44) end)) in jm_addGroup_1__hU(jv_t45, jv_t46) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_capturedImageActionJDialogLayout, (do local jv_t63: int64 = jm_createParallelGroup_1__hU(l_capturedImageActionJDialogLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t64: int64 = jm_addContainerGap_0((do local jv_t61: int64 = jm_addGap_3__hIII((do local jv_t59: int64 = (do local jv_t57: int64 = (do local jv_t55: int64 = (do local jv_t53: int64 = (do local jv_t49: int64 = jm_addGap_3__hIII((do local jv_t47: int64 = jm_createSequentialGroup_0(l_capturedImageActionJDialogLayout) local jv_t48: int64 = ImageActionScriptOutputJPanel__uget_titleJLabel(this) in jm_addComponent_1__hO(jv_t47, jv_t48) end), 5, 5, 5) local jv_t50: int64 = ImageActionScriptOutputJPanel__uget_jScrollPane1(this) local jv_t51: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t52: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t49, jv_t50, jv_t51, 105, jv_t52) end) local jv_t54: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t53, jv_t54) end) local jv_t56: int64 = ImageActionScriptOutputJPanel__uget_saveJCheckBox(this) in jm_addComponent_1__hO(jv_t55, jv_t56) end) local jv_t58: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t57, jv_t58) end) local jv_t60: int64 = ImageActionScriptOutputJPanel__uget_displayJCheckBox(this) in jm_addComponent_1__hO(jv_t59, jv_t60) end), 9, 9, 9) local jv_t62: int64 = ImageActionScriptOutputJPanel__uget_okJButton(this) in jm_addComponent_1__hO(jv_t61, jv_t62) end)) in jm_addGroup_1__hU(jv_t63, jv_t64) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel__u_setMinimumSize_1__hO(this, Dimension__new_2(100, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageActionScriptOutputJPanel__uget_capturedImageActionJButton(this), jr_str("Edit"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t65: int64 = ImageActionScriptOutputJPanel__uget_capturedImageActionJButton(this) local jv_t66: int64 = ImageActionScriptOutputJPanel_4__new_1(this) jm_addActionListener_1__hO(jv_t65, jv_t66) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageActionScriptOutputJPanel__uget_jLabel1(this), jr_str("Capture Image:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t75: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t76: int64 = (do local jv_t73: int64 = (do local jv_t69: int64 = (do local jv_t67: int64 = jm_createSequentialGroup_0(l_layout) local jv_t68: int64 = ImageActionScriptOutputJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t67, jv_t68) end) local jv_t70: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t71: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t72: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUUI(jv_t69, jv_t70, jv_t71, jv_t72) end) local jv_t74: int64 = ImageActionScriptOutputJPanel__uget_capturedImageActionJButton(this) in jm_addComponent_1__hO(jv_t73, jv_t74) end) in jm_addGroup_1__hU(jv_t75, jv_t76) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t81: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t82: int64 = (do local jv_t79: int64 = (do local jv_t77: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t78: int64 = ImageActionScriptOutputJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t77, jv_t78) end) local jv_t80: int64 = ImageActionScriptOutputJPanel__uget_capturedImageActionJButton(this) in jm_addComponent_1__hO(jv_t79, jv_t80) end) in jm_addGroup_1__hU(jv_t81, jv_t82) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_displayJCheckBoxActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_okJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVisible_1__hZ(jm_getCapturedImageActionJDialog_0(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel__m_capturedImageActionJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_setVisible_1__hZ(jm_getCapturedImageActionJDialog_0(this), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageActionScriptOutputJPanel_1 extends ActionListener
+-- jfield ImageActionScriptOutputJPanel_1 jouter
+-- jouter ImageActionScriptOutputJPanel_1 ImageActionScriptOutputJPanel
+function ImageActionScriptOutputJPanel_1__clinit(): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageActionScriptOutputJPanel_1 local jv_t1: int64 = jsize_ImageActionScriptOutputJPanel_1 in jnew(jv_t0, jv_t1) end)
+	ImageActionScriptOutputJPanel_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageActionScriptOutputJPanel_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageActionScriptOutputJPanel_1__u_okJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageActionScriptOutputJPanel_2 extends ActionListener
+-- jfield ImageActionScriptOutputJPanel_2 jouter
+-- jouter ImageActionScriptOutputJPanel_2 ImageActionScriptOutputJPanel
+function ImageActionScriptOutputJPanel_2__clinit(): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageActionScriptOutputJPanel_2 local jv_t1: int64 = jsize_ImageActionScriptOutputJPanel_2 in jnew(jv_t0, jv_t1) end)
+	ImageActionScriptOutputJPanel_2__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageActionScriptOutputJPanel_2__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageActionScriptOutputJPanel_2__u_displayJCheckBoxActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageActionScriptOutputJPanel_3 extends AbstractListModel
+-- jfield ImageActionScriptOutputJPanel_3 jouter strings
+-- jouter ImageActionScriptOutputJPanel_3 ImageActionScriptOutputJPanel
+function ImageActionScriptOutputJPanel_3__clinit(): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_3__initFields(this: int64): int64
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [5]int64 = {jr_str("Item 1"), jr_str("Item 2"), jr_str("Item 3"), jr_str("Item 4"), jr_str("Item 5")} in jr_arrayOfN((@*[0]int64)(&ja_t0), 5) end) ImageActionScriptOutputJPanel_3__uset_strings(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageActionScriptOutputJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageActionScriptOutputJPanel_3 local jv_t1: int64 = jsize_ImageActionScriptOutputJPanel_3 in jnew(jv_t0, jv_t1) end)
+	ImageActionScriptOutputJPanel_3__uset_jouter(this, p_jouter)
+	AbstractListModel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageActionScriptOutputJPanel_3__m_getSize_0(this: int64): int64
+	return jr_alen(l_strings)
+end
+function ImageActionScriptOutputJPanel_3__m_getElementAt_1__pI(this: int64, p_i: int64): int64
+	local l_i: int64 = p_i
+	return jr_aget(l_strings, l_i)
+end
+-- jclass ImageActionScriptOutputJPanel_4 extends ActionListener
+-- jfield ImageActionScriptOutputJPanel_4 jouter
+-- jouter ImageActionScriptOutputJPanel_4 ImageActionScriptOutputJPanel
+function ImageActionScriptOutputJPanel_4__clinit(): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function ImageActionScriptOutputJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageActionScriptOutputJPanel_4 local jv_t1: int64 = jsize_ImageActionScriptOutputJPanel_4 in jnew(jv_t0, jv_t1) end)
+	ImageActionScriptOutputJPanel_4__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageActionScriptOutputJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageActionScriptOutputJPanel_4__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageActionScriptOutputJPanel_4__u_capturedImageActionJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.media
+-- jclass ScaleProperties extends Object
+-- jfield ScaleProperties scaleX scaleY scaleWidth scaleHeight shouldScale
+global ScaleProperties__sinit: int64 = 0
+global ScaleProperties__sv_instance: int64 = 0
+function ScaleProperties__sget_instance(): int64
+	ScaleProperties__clinit()
+	return ScaleProperties__sv_instance
+end
+function ScaleProperties__sset_instance(v: int64): int64
+	ScaleProperties__clinit()
+	ScaleProperties__sv_instance = v
+	return v
+end
+function ScaleProperties__clinit(): int64
+	if (ScaleProperties__sinit ~= 0) then
+		return 0
+	end
+	ScaleProperties__sinit = 1
+	Object__clinit()
+	ScaleProperties__sv_instance = ScaleProperties__new_0()
+	return 0
+end
+function ScaleProperties__initFields(this: int64): int64
+	return 0
+end
+function ScaleProperties__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScaleProperties__initFields(this)
+end
+function ScaleProperties__new_0(): int64
+	ScaleProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScaleProperties local jv_t1: int64 = jsize_ScaleProperties in jnew(jv_t0, jv_t1) end)
+	ScaleProperties__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScaleProperties__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t10: int64 = jm_append_1__hS((do local jv_t8: int64 = jm_append_1__hS((do local jv_t6: int64 = jm_append_1__hS((do local jv_t4: int64 = jm_append_1__hS((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_COLON_SEP(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = ScaleProperties__uget_shouldScale(this) in jm_appendboolean_1__hZ(jv_t2, jv_t3) end), jr_str("scaleX: ")) local jv_t5: int64 = ScaleProperties__uget_scaleX(this) in jm_appendfloat_1__hD(jv_t4, jv_t5) end), jr_str("scaleY: ")) local jv_t7: int64 = ScaleProperties__uget_scaleY(this) in jm_appendfloat_1__hD(jv_t6, jv_t7) end), jr_str("scaleWidth: ")) local jv_t9: int64 = ScaleProperties__uget_scaleWidth(this) in jm_appendint_1__hI(jv_t8, jv_t9) end), jr_str("scaleHeight: ")) local jv_t11: int64 = ScaleProperties__uget_scaleHeight(this) in jm_appendint_1__hI(jv_t10, jv_t11) end))
+end
+

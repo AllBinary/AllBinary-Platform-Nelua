@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.game.ag.life
+-- jclass HealthIncludingLifeBar extends Paintable implements HealthListenerInterface
+-- jfield HealthIncludingLifeBar animationInterface life healthInterface allbinaryLayer
+global HealthIncludingLifeBar__sinit: int64 = 0
+function HealthIncludingLifeBar__clinit(): int64
+	if (HealthIncludingLifeBar__sinit ~= 0) then
+		return 0
+	end
+	HealthIncludingLifeBar__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function HealthIncludingLifeBar__initFields(this: int64): int64
+	return 0
+end
+function HealthIncludingLifeBar__s_createHealthIncludingLifeBar_5__pOOOII(p_layerInterface: int64, p_life: int64, p_healthInterface: int64, p_location: int64, p_direction: int64): int64
+	HealthIncludingLifeBar__clinit()
+	local l_layerInterface: int64 = p_layerInterface
+	local l_life: int64 = p_life
+	local l_healthInterface: int64 = p_healthInterface
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	return HealthIncludingLifeBar__new_5(l_layerInterface, l_life, l_healthInterface, HealthBarTwodAnimation__new_2(l_layerInterface, l_location), l_direction)
+end
+function HealthIncludingLifeBar__init_5(this: int64, p_layerInterface: int64, p_life: int64, p_healthInterface: int64, p_animationInterface: int64, p_direction: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_life: int64 = p_life
+	local l_healthInterface: int64 = p_healthInterface
+	local l_animationInterface: int64 = p_animationInterface
+	local l_direction: int64 = p_direction
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthIncludingLifeBar__initFields(this)
+	HealthIncludingLifeBar__uset_allbinaryLayer(this, l_layerInterface)
+	HealthIncludingLifeBar__uset_animationInterface(this, l_animationInterface)
+	HealthIncludingLifeBar__uset_life(this, l_life)
+	HealthIncludingLifeBar__uset_healthInterface(this, l_healthInterface)
+	jm_addListener_1__hO(HealthIncludingLifeBar__uget_healthInterface(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_onHealthChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthIncludingLifeBar__new_5(p_layerInterface: int64, p_life: int64, p_healthInterface: int64, p_animationInterface: int64, p_direction: int64): int64
+	HealthIncludingLifeBar__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HealthIncludingLifeBar local jv_t1: int64 = jsize_HealthIncludingLifeBar in jnew(jv_t0, jv_t1) end)
+	HealthIncludingLifeBar__init_5(this, p_layerInterface, p_life, p_healthInterface, p_animationInterface, p_direction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HealthIncludingLifeBar__m_onHealthChange_0(this: int64): int64
+	do local jv_t7: int64 = HealthIncludingLifeBar__uget_animationInterface(this) local jv_t8: int64 = (do local jv_t5: int64 = (ji((do local jl_t2: int64 = (ji((do local jl_t1: int64 = jm_getHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) in (jl_t1 + (ji((do local jl_t0: int64 = jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) in (jl_t0 * jm_get_0(HealthIncludingLifeBar__uget_life(this))) end)))) end))) in (jl_t2 * jm_getWidth_0(HealthIncludingLifeBar__uget_allbinaryLayer(this))) end))) local jv_t6: int64 = (ji((do local jl_t4: int64 = jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) in (jl_t4 + (ji((do local jl_t3: int64 = jm_getMaxHealth_0(HealthIncludingLifeBar__uget_healthInterface(this)) in (jl_t3 * jm_getStartLives_0(HealthIncludingLifeBar__uget_life(this))) end)))) end))) in jidiv(jv_t5, jv_t6) end) jm_onHealthChange_1__hI(jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthIncludingLifeBar__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paintXY_3__hOII(HealthIncludingLifeBar__uget_animationInterface(this), l_graphics, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthIncludingLifeBar__m_paintThreed_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paintThreedXYZ_4__hOIII(HealthIncludingLifeBar__uget_animationInterface(this), l_graphics, 0, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

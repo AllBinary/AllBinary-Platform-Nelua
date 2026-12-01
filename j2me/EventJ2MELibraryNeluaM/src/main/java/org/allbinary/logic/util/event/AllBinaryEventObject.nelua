@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.logic.util.event
+-- jclass AllBinaryEventObject extends Object
+-- jfield AllBinaryEventObject source
+global AllBinaryEventObject__sinit: int64 = 0
+global AllBinaryEventObject__sv_NULL_EVENT: int64 = 0
+function AllBinaryEventObject__sget_NULL_EVENT(): int64
+	AllBinaryEventObject__clinit()
+	return AllBinaryEventObject__sv_NULL_EVENT
+end
+function AllBinaryEventObject__sset_NULL_EVENT(v: int64): int64
+	AllBinaryEventObject__clinit()
+	AllBinaryEventObject__sv_NULL_EVENT = v
+	return v
+end
+function AllBinaryEventObject__clinit(): int64
+	if (AllBinaryEventObject__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryEventObject__sinit = 1
+	Object__clinit()
+	AllBinaryEventObject__sv_NULL_EVENT = AllBinaryEventObject__new_1(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()))
+	return 0
+end
+function AllBinaryEventObject__initFields(this: int64): int64
+	return 0
+end
+function AllBinaryEventObject__init_1(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryEventObject__initFields(this)
+	AllBinaryEventObject__uset_source(this, l_anyType)
+	return 0
+end
+function AllBinaryEventObject__new_1(p_anyType: int64): int64
+	AllBinaryEventObject__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryEventObject local jv_t1: int64 = jsize_AllBinaryEventObject in jnew(jv_t0, jv_t1) end)
+	AllBinaryEventObject__init_1(this, p_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryEventObject__m_getSource_0(this: int64): int64
+	return AllBinaryEventObject__uget_source(this)
+end
+function AllBinaryEventObject__m_setSource_1__pO(this: int64, p_source: int64): int64
+	local l_source: int64 = p_source
+	AllBinaryEventObject__uset_source(this, l_source)
+	return 0
+end
+

@@ -1,0 +1,133 @@
+-- jpackage org.allbinary.osgi.service
+-- jclass InputAutomationServiceConsumer extends Object
+-- jfield InputAutomationServiceConsumer logUtil commonStrings osgiServiceUtil registryName bundleContext osgiServiceVisitorInterface
+global InputAutomationServiceConsumer__sinit: int64 = 0
+function InputAutomationServiceConsumer__clinit(): int64
+	if (InputAutomationServiceConsumer__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationServiceConsumer__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InputAutomationServiceConsumer__initFields(this: int64): int64
+	InputAutomationServiceConsumer__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationServiceConsumer__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationServiceConsumer__uset_osgiServiceUtil(this, OSGIServiceUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationServiceConsumer__init_3(this: int64, p_registryName: int64, p_bundleContext: int64, p_osgiServiceVisitorInterface: int64): int64
+	local l_registryName: int64 = p_registryName
+	local l_bundleContext: int64 = p_bundleContext
+	local l_osgiServiceVisitorInterface: int64 = p_osgiServiceVisitorInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationServiceConsumer__initFields(this)
+	jm_setRegistryName_1__hS(this, l_registryName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setBundleContext_1__hO(this, l_bundleContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setOsgiServiceVisitorInterface_1__hO(this, l_osgiServiceVisitorInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationServiceConsumer__new_3(p_registryName: int64, p_bundleContext: int64, p_osgiServiceVisitorInterface: int64): int64
+	InputAutomationServiceConsumer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationServiceConsumer local jv_t1: int64 = jsize_InputAutomationServiceConsumer in jnew(jv_t0, jv_t1) end)
+	InputAutomationServiceConsumer__init_3(this, p_registryName, p_bundleContext, p_osgiServiceVisitorInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationServiceConsumer__m_process_0(this: int64): int64
+	do local jv_t0: int64 = InputAutomationServiceConsumer__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationServiceConsumer__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = (do local jv_t4: int64 = InputAutomationServiceConsumer__uget_osgiServiceUtil(this) local jv_t5: int64 = jm_getBundleContext_0(this) local jv_t6: int64 = jm_getServiceReferences_0(this) in jm_getServicesObjectVector_2__hOA(jv_t4, jv_t5, jv_t6) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = InputAutomationServiceConsumer__uget_logUtil(this) local jv_t8: int64 = jr_concat(jr_concat(jr_str("Processing "), jr_strOfLong(jm_size_0(l_vector))), jr_str(" Services")) local jv_t9: int64 = this local jv_t10: int64 = jgetf_PROCESS(InputAutomationServiceConsumer__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t7, jv_t8, jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_osgiServiceInterface: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N68744: boolean = true
+		while true do
+			if (not jfirst_N68744) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68744 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_osgiServiceInterface = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jnot(jm_visit_1__hO(InputAutomationServiceConsumer__u_getOsgiServiceVisitorInterface_0(this), l_osgiServiceInterface))) then
+				jthrow(Exception__new_1(jr_concat(jr_str("Unable to process service: "), jr_strOf(l_osgiServiceInterface))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationServiceConsumer__m_getServiceReferences_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getBundleContext_0(this) local jv_t1: int64 = jm_getRegistryName_0(this) in jm_getServiceReferences_2__hON(jv_t0, jv_t1, 0) end)
+end
+function InputAutomationServiceConsumer__m_getBundleContext_0(this: int64): int64
+	return InputAutomationServiceConsumer__uget_bundleContext(this)
+end
+function InputAutomationServiceConsumer__m_setBundleContext_1__pO(this: int64, p_aBundleContext: int64): int64
+	local l_aBundleContext: int64 = p_aBundleContext
+	InputAutomationServiceConsumer__uset_bundleContext(this, l_aBundleContext)
+	return 0
+end
+function InputAutomationServiceConsumer__m_getRegistryName_0(this: int64): int64
+	return InputAutomationServiceConsumer__uget_registryName(this)
+end
+function InputAutomationServiceConsumer__m_setRegistryName_1__pS(this: int64, p_registryName: int64): int64
+	local l_registryName: int64 = p_registryName
+	InputAutomationServiceConsumer__uset_registryName(this, l_registryName)
+	return 0
+end
+function InputAutomationServiceConsumer__m_getOsgiServiceVisitorInterface_0(this: int64): int64
+	return InputAutomationServiceConsumer__uget_osgiServiceVisitorInterface(this)
+end
+function InputAutomationServiceConsumer__m_setOsgiServiceVisitorInterface_1__pO(this: int64, p_osgiServiceVisitorInterface: int64): int64
+	local l_osgiServiceVisitorInterface: int64 = p_osgiServiceVisitorInterface
+	InputAutomationServiceConsumer__uset_osgiServiceVisitorInterface(this, l_osgiServiceVisitorInterface)
+	return 0
+end
+

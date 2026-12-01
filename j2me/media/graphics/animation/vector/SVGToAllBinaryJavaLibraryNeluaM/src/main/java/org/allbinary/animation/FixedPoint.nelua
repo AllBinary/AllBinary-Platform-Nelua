@@ -1,0 +1,73 @@
+-- jpackage org.allbinary.animation
+-- jclass FixedPoint extends Object
+-- jfield FixedPoint ONE
+global FixedPoint__sinit: int64 = 0
+global FixedPoint__sv_instance: int64 = 0
+function FixedPoint__sget_instance(): int64
+	FixedPoint__clinit()
+	return FixedPoint__sv_instance
+end
+function FixedPoint__sset_instance(v: int64): int64
+	FixedPoint__clinit()
+	FixedPoint__sv_instance = v
+	return v
+end
+function FixedPoint__clinit(): int64
+	if (FixedPoint__sinit ~= 0) then
+		return 0
+	end
+	FixedPoint__sinit = 1
+	Object__clinit()
+	FixedPoint__sv_instance = FixedPoint__new_0()
+	return 0
+end
+function FixedPoint__initFields(this: int64): int64
+	FixedPoint__uset_ONE(this, jishl(1, 16))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FixedPoint__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return FixedPoint__initFields(this)
+end
+function FixedPoint__new_0(): int64
+	FixedPoint__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FixedPoint local jv_t1: int64 = jsize_FixedPoint in jnew(jv_t0, jv_t1) end)
+	FixedPoint__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FixedPoint__s_getInstance_0(): int64
+	FixedPoint__clinit()
+	return FixedPoint__sget_instance()
+end
+function FixedPoint__m_toFixed_1__pD(this: int64, p_val: int64): int64
+	local l_val: int64 = p_val
+	return jr_d2i((jd((jf(l_val) * jf(jd(65536.0))))))
+end
+function FixedPoint__m_toFixed_1__pD(this: int64, p_val: int64): int64
+	local l_val: int64 = p_val
+	return jr_d2i((jd2f(jd((jf(l_val) * jf(jd(65536.0)))))))
+end
+function FixedPoint__m_mul_2__pII(this: int64, p_a: int64, p_b: int64): int64
+	local l_a: int64 = p_a
+	local l_b: int64 = p_b
+	return ji((jlshr((jlmul(l_a, l_b)), 16)))
+end
+function FixedPoint__m_div_2__pII(this: int64, p_a: int64, p_b: int64): int64
+	local l_a: int64 = p_a
+	local l_b: int64 = p_b
+	return ji((jldiv((jlshl((l_a), 16)), l_b)))
+end
+function FixedPoint__m_toInt_1__pI(this: int64, p_fixed: int64): int64
+	local l_fixed: int64 = p_fixed
+	return jishr(l_fixed, 16)
+end
+

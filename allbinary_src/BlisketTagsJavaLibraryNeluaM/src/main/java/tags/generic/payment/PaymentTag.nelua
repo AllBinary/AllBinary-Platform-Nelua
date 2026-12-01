@@ -1,0 +1,85 @@
+-- jpackage tags.generic.payment
+-- jclass PaymentTag extends StoreValidationTransformTag
+global PaymentTag__sinit: int64 = 0
+function PaymentTag__clinit(): int64
+	if (PaymentTag__sinit ~= 0) then
+		return 0
+	end
+	PaymentTag__sinit = 1
+	StoreValidationTransformTag__clinit()
+	return 0
+end
+function PaymentTag__initFields(this: int64): int64
+	return 0
+end
+function PaymentTag__init_0(this: int64): int64
+	StoreValidationTransformTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentTag__initFields(this)
+	return 0
+end
+function PaymentTag__new_0(): int64
+	PaymentTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentTag local jv_t1: int64 = jsize_PaymentTag in jnew(jv_t0, jv_t1) end)
+	PaymentTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentTag__m_doStartTag_0(this: int64): int64
+	while true do
+		jm_setName_1__hS(this, jr_str("Basic Payment View"))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setObjectFile_1__hS(this, jr_str("views.generic.payment.ValidationView"))
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_getCommand_0(this) ~= 0) then
+			if ((((do local jv_t0: int64 = jm_getCommand_0(this) local jv_t1: int64 = PaymentData__sget_VIEW() in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0) or ((do local jv_t2: int64 = jm_getCommand_0(this) local jv_t3: int64 = PaymentData__sget_CHANGE() in jm_compareTo_1__hS(jv_t2, jv_t3) end) == 0)) or ((do local jv_t4: int64 = jm_getCommand_0(this) local jv_t5: int64 = PaymentData__sget_ADDNEW() in jm_compareTo_1__hS(jv_t4, jv_t5) end) == 0)) then
+			elseif ((do local jv_t6: int64 = jm_getCommand_0(this) local jv_t7: int64 = jgetf_INSERT(PaymentTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+			elseif ((do local jv_t8: int64 = jm_getCommand_0(this) local jv_t9: int64 = jgetf_DELETE(PaymentTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t8, jv_t9) end) == 0) then
+				return PaymentTag__uget_EVAL_BODY_INCLUDE(this)
+			elseif ((do local jv_t10: int64 = jm_getCommand_0(this) local jv_t11: int64 = PaymentData__sget_SELECT() in jm_compareTo_1__hS(jv_t10, jv_t11) end) == 0) then
+				return PaymentTag__uget_EVAL_BODY_INCLUDE(this)
+			else
+				jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0(this)))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return StoreValidationTransformTag__m_doStartTag_0(this)
+		end
+		jthrow(Exception__new_1(jr_str("Command Null")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_LicensingException))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagLicensingRedirect_2__hUU(PaymentTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return PaymentTag__uget_SKIP_BODY(this)
+	elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e_d1: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(PaymentTag__uget_pageContext(this), l_e_d1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return PaymentTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

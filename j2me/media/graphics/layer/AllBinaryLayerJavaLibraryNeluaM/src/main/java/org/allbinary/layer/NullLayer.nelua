@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.layer
+-- jclass NullLayer extends Layer
+global NullLayer__sinit: int64 = 0
+global NullLayer__sv_instance: int64 = 0
+function NullLayer__sget_instance(): int64
+	NullLayer__clinit()
+	return NullLayer__sv_instance
+end
+function NullLayer__sset_instance(v: int64): int64
+	NullLayer__clinit()
+	NullLayer__sv_instance = v
+	return v
+end
+function NullLayer__clinit(): int64
+	if (NullLayer__sinit ~= 0) then
+		return 0
+	end
+	NullLayer__sinit = 1
+	Layer__clinit()
+	NullLayer__sv_instance = NullLayer__new_0()
+	return 0
+end
+function NullLayer__initFields(this: int64): int64
+	return 0
+end
+function NullLayer__s_getInstance_0(): int64
+	NullLayer__clinit()
+	return NullLayer__sget_instance()
+end
+function NullLayer__init_0(this: int64): int64
+	Layer__init_2(this, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NullLayer__initFields(this)
+	return 0
+end
+function NullLayer__new_0(): int64
+	NullLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullLayer local jv_t1: int64 = jsize_NullLayer in jnew(jv_t0, jv_t1) end)
+	NullLayer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullLayer__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+

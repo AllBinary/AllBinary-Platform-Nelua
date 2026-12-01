@@ -1,0 +1,39 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass PreGameLockableFormPaintableFactory extends ItemPaintableFactory
+-- jfield PreGameLockableFormPaintableFactory lockedIndex
+global PreGameLockableFormPaintableFactory__sinit: int64 = 0
+function PreGameLockableFormPaintableFactory__clinit(): int64
+	if (PreGameLockableFormPaintableFactory__sinit ~= 0) then
+		return 0
+	end
+	PreGameLockableFormPaintableFactory__sinit = 1
+	ItemPaintableFactory__clinit()
+	return 0
+end
+function PreGameLockableFormPaintableFactory__initFields(this: int64): int64
+	return 0
+end
+function PreGameLockableFormPaintableFactory__init_1(this: int64, p_lockedIndex: int64): int64
+	local l_lockedIndex: int64 = p_lockedIndex
+	ItemPaintableFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreGameLockableFormPaintableFactory__initFields(this)
+	PreGameLockableFormPaintableFactory__uset_lockedIndex(this, l_lockedIndex)
+	return 0
+end
+function PreGameLockableFormPaintableFactory__new_1(p_lockedIndex: int64): int64
+	PreGameLockableFormPaintableFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreGameLockableFormPaintableFactory local jv_t1: int64 = jsize_PreGameLockableFormPaintableFactory in jnew(jv_t0, jv_t1) end)
+	PreGameLockableFormPaintableFactory__init_1(this, p_lockedIndex)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreGameLockableFormPaintableFactory__m_getInstanceItemPaintable_1__pO(this: int64, p_paintableForm: int64): int64
+	local l_paintableForm: int64 = p_paintableForm
+	return PreGameLockablePaintable__new_2(l_paintableForm, PreGameLockableFormPaintableFactory__uget_lockedIndex(this))
+end
+

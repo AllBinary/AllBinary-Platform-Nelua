@@ -1,0 +1,107 @@
+-- jpackage org.allbinary
+-- jclass TsUtil extends Object
+global TsUtil__sinit: int64 = 0
+global TsUtil__sv_instance: int64 = 0
+function TsUtil__sget_instance(): int64
+	TsUtil__clinit()
+	return TsUtil__sv_instance
+end
+function TsUtil__sset_instance(v: int64): int64
+	TsUtil__clinit()
+	TsUtil__sv_instance = v
+	return v
+end
+function TsUtil__clinit(): int64
+	if (TsUtil__sinit ~= 0) then
+		return 0
+	end
+	TsUtil__sinit = 1
+	Object__clinit()
+	TsUtil__sv_instance = TsUtil__new_0()
+	return 0
+end
+function TsUtil__initFields(this: int64): int64
+	return 0
+end
+function TsUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TsUtil__initFields(this)
+end
+function TsUtil__new_0(): int64
+	TsUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TsUtil local jv_t1: int64 = jsize_TsUtil in jnew(jv_t0, jv_t1) end)
+	TsUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TsUtil__s_getInstance_0(): int64
+	TsUtil__clinit()
+	return TsUtil__sget_instance()
+end
+function TsUtil__m_hashCode_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	return jm_hashCode_0(l_anyType)
+end
+function TsUtil__m_waitFor_2__pOL(this: int64, p_any: int64, p_timeoutMillis: int64): int64
+	local l_any: int64 = p_any
+	local l_timeoutMillis: int64 = p_timeoutMillis
+	local l_anyType: int64 = l_any
+	jm_wait_1__hL(l_anyType, l_timeoutMillis)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TsUtil__m_getRecord_2__pOI(this: int64, p_anyType: int64, p_recordId: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_recordId: int64 = p_recordId
+	return jr_newArray(0)
+end
+function TsUtil__m_compareTo_2__pSS(this: int64, p_a: int64, p_b: int64): int64
+	local l_a: int64 = p_a
+	local l_b: int64 = p_b
+	return jm_compareTo_1__hS(l_a, l_b)
+end
+function TsUtil__m_equalIgnoreCase_2__pSS(this: int64, p_a: int64, p_b: int64): int64
+	local l_a: int64 = p_a
+	local l_b: int64 = p_b
+	return jm_equalsIgnoreCase_1__hS(l_a, l_b)
+end
+function TsUtil__m_equalsNotstring_2__pOO(this: int64, p_anyType: int64, p_object2: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_object2: int64 = p_object2
+	return jm_equals_1__hO(l_anyType, l_object2)
+end
+function TsUtil__m_toNumberFromChar_1__pC(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return l_value
+end
+function TsUtil__m_toNumber_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	return l_value
+end
+function TsUtil__m_getByteArray_1__pS(this: int64, p_string: int64): int64
+	local l_string: int64 = p_string
+	return jm_getBytes_0(l_string)
+end
+function TsUtil__m_isItemListener_1__pO(this: int64, p_owner: int64): int64
+	local l_owner: int64 = p_owner
+	return 0
+end
+function TsUtil__m_printAvailableMethods_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	return 0
+end
+function TsUtil__m_gc_0(this: int64): int64
+	System__s_gc_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

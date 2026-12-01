@@ -1,0 +1,101 @@
+-- jpackage org.allbinary.logic.system.security.crypt.jcehelper
+-- jclass KeySpecFactory extends Object
+-- jfield KeySpecFactory DES DESEDE BLOWFISH
+global KeySpecFactory__sinit: int64 = 0
+global KeySpecFactory__sv_instance: int64 = 0
+function KeySpecFactory__sget_instance(): int64
+	KeySpecFactory__clinit()
+	return KeySpecFactory__sv_instance
+end
+function KeySpecFactory__sset_instance(v: int64): int64
+	KeySpecFactory__clinit()
+	KeySpecFactory__sv_instance = v
+	return v
+end
+function KeySpecFactory__clinit(): int64
+	if (KeySpecFactory__sinit ~= 0) then
+		return 0
+	end
+	KeySpecFactory__sinit = 1
+	Object__clinit()
+	KeySpecFactory__sv_instance = KeySpecFactory__new_0()
+	return 0
+end
+function KeySpecFactory__initFields(this: int64): int64
+	KeySpecFactory__uset_DES(this, jr_str("DES"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeySpecFactory__uset_DESEDE(this, jr_str("DESede"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeySpecFactory__uset_BLOWFISH(this, jr_str("Blowfish"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeySpecFactory__s_getInstance_0(): int64
+	KeySpecFactory__clinit()
+	return KeySpecFactory__sget_instance()
+end
+function KeySpecFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeySpecFactory__initFields(this)
+	return 0
+end
+function KeySpecFactory__new_0(): int64
+	KeySpecFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeySpecFactory local jv_t1: int64 = jsize_KeySpecFactory in jnew(jv_t0, jv_t1) end)
+	KeySpecFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeySpecFactory__m_getInstance_2__pSA(this: int64, p_algorithm: int64, p_keyData: int64): int64
+	local l_algorithm: int64 = p_algorithm
+	local l_keyData: int64 = p_keyData
+	while true do
+		local l_tsUtil: int64 = TsUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DES(this)) == 0) then
+			return DESKeySpec__new_1(l_keyData)
+		elseif (jm_compareTo_2__hSS(l_tsUtil, l_algorithm, KeySpecFactory__uget_DESEDE(this)) == 0) then
+			return DESedeKeySpec__new_1(l_keyData)
+		else
+			jthrow(RuntimeException__new_0())
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t1: int64 = this local jv_t2: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t3: int64 = l_e PreLogUtil__s_putOE_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(RuntimeException__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

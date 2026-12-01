@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.media.audio
+-- jclass AllBinaryMediaManagerShutdown extends Object
+global AllBinaryMediaManagerShutdown__sinit: int64 = 0
+global AllBinaryMediaManagerShutdown__sv_instance: int64 = 0
+function AllBinaryMediaManagerShutdown__sget_instance(): int64
+	AllBinaryMediaManagerShutdown__clinit()
+	return AllBinaryMediaManagerShutdown__sv_instance
+end
+function AllBinaryMediaManagerShutdown__sset_instance(v: int64): int64
+	AllBinaryMediaManagerShutdown__clinit()
+	AllBinaryMediaManagerShutdown__sv_instance = v
+	return v
+end
+function AllBinaryMediaManagerShutdown__clinit(): int64
+	if (AllBinaryMediaManagerShutdown__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryMediaManagerShutdown__sinit = 1
+	Object__clinit()
+	AllBinaryMediaManagerShutdown__sv_instance = AllBinaryMediaManagerShutdown__new_0()
+	return 0
+end
+function AllBinaryMediaManagerShutdown__initFields(this: int64): int64
+	return 0
+end
+function AllBinaryMediaManagerShutdown__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AllBinaryMediaManagerShutdown__initFields(this)
+end
+function AllBinaryMediaManagerShutdown__new_0(): int64
+	AllBinaryMediaManagerShutdown__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryMediaManagerShutdown local jv_t1: int64 = jsize_AllBinaryMediaManagerShutdown in jnew(jv_t0, jv_t1) end)
+	AllBinaryMediaManagerShutdown__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryMediaManagerShutdown__s_shutdown_1__pO(p_soundsFactoryInterface: int64): int64
+	AllBinaryMediaManagerShutdown__clinit()
+	local l_soundsFactoryInterface: int64 = p_soundsFactoryInterface
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(l_logUtil, jr_str("No Media Shutdown for Android Process"), AllBinaryMediaManagerShutdown__sget_instance(), jr_str("shutdown"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

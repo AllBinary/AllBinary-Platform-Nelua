@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.game.layer.building.event
+-- jclass LocalPlayerBuildingEventHandler extends BasicEventHandler
+global LocalPlayerBuildingEventHandler__sinit: int64 = 0
+global LocalPlayerBuildingEventHandler__sv_eventHandler: int64 = 0
+function LocalPlayerBuildingEventHandler__sget_eventHandler(): int64
+	LocalPlayerBuildingEventHandler__clinit()
+	return LocalPlayerBuildingEventHandler__sv_eventHandler
+end
+function LocalPlayerBuildingEventHandler__sset_eventHandler(v: int64): int64
+	LocalPlayerBuildingEventHandler__clinit()
+	LocalPlayerBuildingEventHandler__sv_eventHandler = v
+	return v
+end
+function LocalPlayerBuildingEventHandler__clinit(): int64
+	if (LocalPlayerBuildingEventHandler__sinit ~= 0) then
+		return 0
+	end
+	LocalPlayerBuildingEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	LocalPlayerBuildingEventHandler__sv_eventHandler = LocalPlayerBuildingEventHandler__new_0()
+	return 0
+end
+function LocalPlayerBuildingEventHandler__initFields(this: int64): int64
+	return 0
+end
+function LocalPlayerBuildingEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LocalPlayerBuildingEventHandler__initFields(this)
+	return 0
+end
+function LocalPlayerBuildingEventHandler__new_0(): int64
+	LocalPlayerBuildingEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LocalPlayerBuildingEventHandler local jv_t1: int64 = jsize_LocalPlayerBuildingEventHandler in jnew(jv_t0, jv_t1) end)
+	LocalPlayerBuildingEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LocalPlayerBuildingEventHandler__s_getInstance_0(): int64
+	LocalPlayerBuildingEventHandler__clinit()
+	return LocalPlayerBuildingEventHandler__sget_eventHandler()
+end
+function LocalPlayerBuildingEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_buildingEventListenerInterface: int64 = (l_eventListenerInterface)
+	jm_onBuildingEvent_1__hO(l_buildingEventListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

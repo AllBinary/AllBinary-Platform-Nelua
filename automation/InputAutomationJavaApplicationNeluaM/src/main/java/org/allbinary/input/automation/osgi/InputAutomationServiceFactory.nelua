@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.input.automation.osgi
+-- jclass InputAutomationServiceFactory extends Object implements ServiceFactory
+-- jfield InputAutomationServiceFactory logUtil commonStrings
+global InputAutomationServiceFactory__sinit: int64 = 0
+global InputAutomationServiceFactory__sv_inputAutomationServiceFactory: int64 = 0
+function InputAutomationServiceFactory__sget_inputAutomationServiceFactory(): int64
+	InputAutomationServiceFactory__clinit()
+	return InputAutomationServiceFactory__sv_inputAutomationServiceFactory
+end
+function InputAutomationServiceFactory__sset_inputAutomationServiceFactory(v: int64): int64
+	InputAutomationServiceFactory__clinit()
+	InputAutomationServiceFactory__sv_inputAutomationServiceFactory = v
+	return v
+end
+function InputAutomationServiceFactory__clinit(): int64
+	if (InputAutomationServiceFactory__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationServiceFactory__sinit = 1
+	Object__clinit()
+	InputAutomationServiceFactory__sv_inputAutomationServiceFactory = InputAutomationServiceFactory__new_0()
+	return 0
+end
+function InputAutomationServiceFactory__initFields(this: int64): int64
+	InputAutomationServiceFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationServiceFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationServiceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationServiceFactory__initFields(this)
+	return 0
+end
+function InputAutomationServiceFactory__new_0(): int64
+	InputAutomationServiceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationServiceFactory local jv_t1: int64 = jsize_InputAutomationServiceFactory in jnew(jv_t0, jv_t1) end)
+	InputAutomationServiceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationServiceFactory__s_getInstance_0(): int64
+	InputAutomationServiceFactory__clinit()
+	return InputAutomationServiceFactory__sget_inputAutomationServiceFactory()
+end
+function InputAutomationServiceFactory__m_getService_2__pOO(this: int64, p_bundle: int64, p_registration: int64): int64
+	local l_bundle: int64 = p_bundle
+	local l_registration: int64 = p_registration
+	do local jv_t0: int64 = InputAutomationServiceFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(InputAutomationServiceFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getService") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InputAutomationJFrame__s_getInstance_0()
+end
+function InputAutomationServiceFactory__m_ungetService_3__pOOO(this: int64, p_bundle: int64, p_registration: int64, p_service: int64): int64
+	local l_bundle: int64 = p_bundle
+	local l_registration: int64 = p_registration
+	local l_service: int64 = p_service
+	return 0
+end
+

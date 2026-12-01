@@ -1,0 +1,170 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass ImmediateCommandFormInputProcessor extends CommandFormInputProcessor
+-- jfield ImmediateCommandFormInputProcessor timeHelper gameCommandCanvas
+global ImmediateCommandFormInputProcessor__sinit: int64 = 0
+function ImmediateCommandFormInputProcessor__clinit(): int64
+	if (ImmediateCommandFormInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	ImmediateCommandFormInputProcessor__sinit = 1
+	CommandFormInputProcessor__clinit()
+	return 0
+end
+function ImmediateCommandFormInputProcessor__initFields(this: int64): int64
+	ImmediateCommandFormInputProcessor__uset_timeHelper(this, TimeDelayHelper__new_1(25))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImmediateCommandFormInputProcessor__init_4(this: int64, p_gameKeyEventList: int64, p_playerInputId: int64, p_gameCommandCanvas: int64, p_form: int64): int64
+	local l_gameKeyEventList: int64 = p_gameKeyEventList
+	local l_playerInputId: int64 = p_playerInputId
+	local l_gameCommandCanvas: int64 = p_gameCommandCanvas
+	local l_form: int64 = p_form
+	CommandFormInputProcessor__init_4(this, l_gameKeyEventList, l_playerInputId, l_gameCommandCanvas, l_form)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImmediateCommandFormInputProcessor__initFields(this)
+	ImmediateCommandFormInputProcessor__uset_gameCommandCanvas(this, l_gameCommandCanvas)
+	return 0
+end
+function ImmediateCommandFormInputProcessor__new_4(p_gameKeyEventList: int64, p_playerInputId: int64, p_gameCommandCanvas: int64, p_form: int64): int64
+	ImmediateCommandFormInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImmediateCommandFormInputProcessor local jv_t1: int64 = jsize_ImmediateCommandFormInputProcessor in jnew(jv_t0, jv_t1) end)
+	ImmediateCommandFormInputProcessor__init_4(this, p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImmediateCommandFormInputProcessor__m_onPressGameKeyEvent_1__pO(this: int64, p_gameKeyEvent: int64): int64
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	while true do
+		CommandFormInputProcessor__m_onPressGameKeyEvent_1__hO(this, l_gameKeyEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper(this))) then
+			jm_processInputList_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas(this)) local jv_t1: int64 = jm_getCanvas_0(this) jm_onChangeRepaint_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = ImmediateCommandFormInputProcessor__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_ON_PRESS_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImmediateCommandFormInputProcessor__m_onDownGameKeyEvent_1__pO(this: int64, p_gameKeyEvent: int64): int64
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	while true do
+		CommandFormInputProcessor__m_onDownGameKeyEvent_1__hO(this, l_gameKeyEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper(this))) then
+			jm_processInputList_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas(this)) local jv_t1: int64 = jm_getCanvas_0(this) jm_onChangeRepaint_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = ImmediateCommandFormInputProcessor__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_ON_DOWN_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImmediateCommandFormInputProcessor__m_onUpGameKeyEvent_1__pO(this: int64, p_gameKeyEvent: int64): int64
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	while true do
+		CommandFormInputProcessor__m_onUpGameKeyEvent_1__hO(this, l_gameKeyEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper(this))) then
+			jm_processInputList_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas(this)) local jv_t1: int64 = jm_getCanvas_0(this) jm_onChangeRepaint_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = ImmediateCommandFormInputProcessor__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_ON_UP_GAME_KEY(ImmediateCommandFormInputProcessor__uget_gameInputStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImmediateCommandFormInputProcessor__m_onMotionGestureEvent_1__pO(this: int64, p_motionGestureEvent: int64): int64
+	local l_motionGestureEvent: int64 = p_motionGestureEvent
+	while true do
+		CommandFormInputProcessor__m_onMotionGestureEvent_1__hO(this, l_motionGestureEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isTimeTNT_0(ImmediateCommandFormInputProcessor__uget_timeHelper(this))) then
+			jm_processInputList_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = jgetf_repaintBehavior(ImmediateCommandFormInputProcessor__uget_gameCommandCanvas(this)) local jv_t1: int64 = jm_getCanvas_0(this) jm_onChangeRepaint_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = ImmediateCommandFormInputProcessor__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(ImmediateCommandFormInputProcessor__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("onMotionGestureEvent") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,130 @@
+-- jpackage org.allbinary.bundle.logic.preloader
+-- jclass AllBinaryPreloaderActivator extends Object implements BundleActivator
+-- jfield AllBinaryPreloaderActivator logUtil commonStrings
+global AllBinaryPreloaderActivator__sinit: int64 = 0
+global AllBinaryPreloaderActivator__sv_context: int64 = 0
+function AllBinaryPreloaderActivator__sget_context(): int64
+	AllBinaryPreloaderActivator__clinit()
+	return AllBinaryPreloaderActivator__sv_context
+end
+function AllBinaryPreloaderActivator__sset_context(v: int64): int64
+	AllBinaryPreloaderActivator__clinit()
+	AllBinaryPreloaderActivator__sv_context = v
+	return v
+end
+global AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME: int64 = 0
+function AllBinaryPreloaderActivator__sget_CRYPT_REGISTRY_NAME(): int64
+	AllBinaryPreloaderActivator__clinit()
+	return AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME
+end
+function AllBinaryPreloaderActivator__sset_CRYPT_REGISTRY_NAME(v: int64): int64
+	AllBinaryPreloaderActivator__clinit()
+	AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME = v
+	return v
+end
+function AllBinaryPreloaderActivator__clinit(): int64
+	if (AllBinaryPreloaderActivator__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryPreloaderActivator__sinit = 1
+	Object__clinit()
+	AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME = jr_str("bundle.abcs.logic.system.loader.CryptService")
+	return 0
+end
+function AllBinaryPreloaderActivator__initFields(this: int64): int64
+	AllBinaryPreloaderActivator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryPreloaderActivator__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryPreloaderActivator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryPreloaderActivator__initFields(this)
+	return 0
+end
+function AllBinaryPreloaderActivator__new_0(): int64
+	AllBinaryPreloaderActivator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryPreloaderActivator local jv_t1: int64 = jsize_AllBinaryPreloaderActivator in jnew(jv_t0, jv_t1) end)
+	AllBinaryPreloaderActivator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryPreloaderActivator__s_getBundleContext_0(): int64
+	AllBinaryPreloaderActivator__clinit()
+	return AllBinaryPreloaderActivator__sget_context()
+end
+function AllBinaryPreloaderActivator__m_start_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	while true do
+		do local jv_t0: int64 = AllBinaryPreloaderActivator__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AllBinaryPreloaderActivator__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("start") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		AllBinaryPreloaderActivator__sset_context(l_context)
+		jm_registerAsService_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = AllBinaryPreloaderActivator__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(AllBinaryPreloaderActivator__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("start") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryPreloaderActivator__m_registerAsService_0(this: int64): int64
+	local l_properties: int64 = jm_createHashtable_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_serviceRegistration: int64 = (do local jv_t0: int64 = AllBinaryPreloaderActivator__sget_context() local jv_t1: int64 = AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME(this) local jv_t2: int64 = CryptServiceFactory__new_0() local jv_t3: int64 = l_properties in jm_registerService_3__hSOO(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_serviceReference: int64 = jm_getReference_0(l_serviceRegistration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_serviceReference = (do local jv_t4: int64 = AllBinaryPreloaderActivator__sget_context() local jv_t5: int64 = AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME(this) in jm_getServiceReference_1__hS(jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_serviceReference == 0) then
+		jthrow(Exception__new_1(jr_str("No Such Service Reference")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryPreloaderActivator__m_stop_1__pO(this: int64, p_context: int64): int64
+	local l_context: int64 = p_context
+	do local jv_t0: int64 = AllBinaryPreloaderActivator__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AllBinaryPreloaderActivator__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("stop") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

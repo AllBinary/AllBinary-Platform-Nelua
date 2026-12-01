@@ -1,0 +1,345 @@
+-- jpackage org.allbinary.input.automation.module.generic.configuration.profile.actions
+-- jclass GenericProfileActionJPanel extends JPanel
+-- jfield GenericProfileActionJPanel logUtil genericProfileAction genericProfileActionScriptJPanel blankProfileActionScriptJPanel genericProfileActionScriptJScrollPane ifJLabel newAlwaysJButton newColorAtJButton newTimeIntervalJButton
+global GenericProfileActionJPanel__sinit: int64 = 0
+function GenericProfileActionJPanel__clinit(): int64
+	if (GenericProfileActionJPanel__sinit ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function GenericProfileActionJPanel__initFields(this: int64): int64
+	GenericProfileActionJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionJPanel__init_0(this: int64): int64
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionJPanel__new_0(): int64
+	GenericProfileActionJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionJPanel local jv_t1: int64 = jsize_GenericProfileActionJPanel in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionJPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionJPanel__m_updateProfileActionUI_0(this: int64): int64
+	jm_removeAll_0(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_genericProfileActionScriptJPanel: int64 = GenericProfileActionScriptJPanel__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_set_1__hO(JTreeInterfaceFactory__s_getInstance_0(), l_genericProfileActionScriptJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGenericProfileActionScriptJPanel_1__hO(this, l_genericProfileActionScriptJPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_getGenericProfileActionScriptJPanel_0(this) local jv_t1: int64 = jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this)) jm_setGenericProfileActionScript_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateJTree_0(jm_getGenericProfileActionScriptJPanel_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = jm_getLayout_0(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t4: int64 = (do local jv_t2: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t3: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t2, 0, 395, jv_t3) end) local jv_t5: int64 = jm_getGenericProfileActionScriptJPanel_0(this) local jv_t6: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t7: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t8: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t11: int64 = (do local jv_t9: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t10: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t9, 0, 256, jv_t10) end) local jv_t12: int64 = jm_getGenericProfileActionScriptJPanel_0(this) local jv_t13: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t14: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t15: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this), jr_str("Updated UI"), this, jr_str("updateUI"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionJPanel__m_getGenericProfileAction_0(this: int64): int64
+	return GenericProfileActionJPanel__uget_genericProfileAction(this)
+end
+function GenericProfileActionJPanel__m_setGenericProfileAction_1__pO(this: int64, p_genericProfileAction: int64): int64
+	local l_genericProfileAction: int64 = p_genericProfileAction
+	GenericProfileActionJPanel__uset_genericProfileAction(this, l_genericProfileAction)
+	return 0
+end
+function GenericProfileActionJPanel__m_getGenericProfileActionScriptJPanel_0(this: int64): int64
+	return GenericProfileActionJPanel__uget_genericProfileActionScriptJPanel(this)
+end
+function GenericProfileActionJPanel__m_setGenericProfileActionScriptJPanel_1__pO(this: int64, p_genericProfileActionScriptJPanel: int64): int64
+	local l_genericProfileActionScriptJPanel: int64 = p_genericProfileActionScriptJPanel
+	GenericProfileActionJPanel__uset_genericProfileActionScriptJPanel(this, l_genericProfileActionScriptJPanel)
+	return 0
+end
+function GenericProfileActionJPanel__m_initComponents_0(this: int64): int64
+	GenericProfileActionJPanel__uset_genericProfileActionScriptJScrollPane(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__uset_blankProfileActionScriptJPanel(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__uset_ifJLabel(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__uset_newColorAtJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__uset_newTimeIntervalJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__uset_newAlwaysJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__u_setMinimumSize_1__hO(this, Dimension__new_2(440, 275))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel__u_setPreferredSize_1__hO(this, Dimension__new_2(440, 275))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this) local jv_t1: int64 = Dimension__new_2(474, 270) jm_setPreferredSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this) local jv_t3: int64 = Dimension__new_2(400, 200) jm_setMinimumSize_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_blankProfileActionScriptJPanelLayout: int64 = GroupLayout__new_1(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this), l_blankProfileActionScriptJPanelLayout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_blankProfileActionScriptJPanelLayout, (do local jv_t4: int64 = jm_createParallelGroup_1__hU(l_blankProfileActionScriptJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t5: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t4, 0, 9996, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_blankProfileActionScriptJPanelLayout, (do local jv_t6: int64 = jm_createParallelGroup_1__hU(l_blankProfileActionScriptJPanelLayout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t7: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t6, 0, 9967, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this) local jv_t9: int64 = GenericProfileActionJPanel__uget_blankProfileActionScriptJPanel(this) jm_setViewportView_1__hO(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionJPanel__uget_ifJLabel(this), jr_str("Conditions:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionJPanel__uget_newColorAtJButton(this), jr_str("Color Range At"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = GenericProfileActionJPanel__uget_newColorAtJButton(this) local jv_t11: int64 = GenericProfileActionJPanel_1__new_1(this) jm_addActionListener_1__hO(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionJPanel__uget_newTimeIntervalJButton(this), jr_str("Time Interval"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = GenericProfileActionJPanel__uget_newTimeIntervalJButton(this) local jv_t13: int64 = GenericProfileActionJPanel_2__new_1(this) jm_addActionListener_1__hO(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(GenericProfileActionJPanel__uget_newAlwaysJButton(this), jr_str("Always On/Off"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = GenericProfileActionJPanel__uget_newAlwaysJButton(this) local jv_t15: int64 = GenericProfileActionJPanel_3__new_1(this) jm_addActionListener_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t34: int64 = (do local jv_t32: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t33: int64 = (do local jv_t30: int64 = (do local jv_t28: int64 = (do local jv_t26: int64 = (do local jv_t24: int64 = (do local jv_t22: int64 = (do local jv_t20: int64 = (do local jv_t18: int64 = (do local jv_t16: int64 = jm_createSequentialGroup_0(l_layout) local jv_t17: int64 = GenericProfileActionJPanel__uget_ifJLabel(this) in jm_addComponent_1__hO(jv_t16, jv_t17) end) local jv_t19: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t18, jv_t19) end) local jv_t21: int64 = GenericProfileActionJPanel__uget_newColorAtJButton(this) in jm_addComponent_1__hO(jv_t20, jv_t21) end) local jv_t23: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t22, jv_t23) end) local jv_t25: int64 = GenericProfileActionJPanel__uget_newTimeIntervalJButton(this) in jm_addComponent_1__hO(jv_t24, jv_t25) end) local jv_t27: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t26, jv_t27) end) local jv_t29: int64 = GenericProfileActionJPanel__uget_newAlwaysJButton(this) in jm_addComponent_1__hO(jv_t28, jv_t29) end) local jv_t31: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hII(jv_t30, 61, jv_t31) end) in jm_addGroup_1__hU(jv_t32, jv_t33) end) local jv_t35: int64 = GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this) local jv_t36: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t37: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t34, jv_t35, jv_t36, 440, jv_t37) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t56: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t57: int64 = (do local jv_t52: int64 = (do local jv_t50: int64 = (do local jv_t48: int64 = jm_createSequentialGroup_0(l_layout) local jv_t49: int64 = (do local jv_t46: int64 = (do local jv_t44: int64 = (do local jv_t42: int64 = (do local jv_t38: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t39: int64 = GenericProfileActionJPanel__uget_ifJLabel(this) local jv_t40: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t41: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t38, jv_t39, jv_t40, 14, jv_t41) end) local jv_t43: int64 = GenericProfileActionJPanel__uget_newColorAtJButton(this) in jm_addComponent_1__hO(jv_t42, jv_t43) end) local jv_t45: int64 = GenericProfileActionJPanel__uget_newTimeIntervalJButton(this) in jm_addComponent_1__hO(jv_t44, jv_t45) end) local jv_t47: int64 = GenericProfileActionJPanel__uget_newAlwaysJButton(this) in jm_addComponent_1__hO(jv_t46, jv_t47) end) in jm_addGroup_1__hU(jv_t48, jv_t49) end) local jv_t51: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t50, jv_t51) end) local jv_t53: int64 = GenericProfileActionJPanel__uget_genericProfileActionScriptJScrollPane(this) local jv_t54: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t55: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t52, jv_t53, jv_t54, 246, jv_t55) end) in jm_addGroup_1__hU(jv_t56, jv_t57) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionJPanel__m_newTimeIntervalJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this), jr_str("New Time Interval Action Condition"), this, jr_str("newTimeIntervalJButtonActionPerformed"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this)) local jv_t1: int64 = TimeIntervalActionScriptCondition__new_0() jm_addCondition_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateProfileActionUI_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionJPanel__m_newAlwaysJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this), jr_str("New EveryTime Action Condition"), this, jr_str("newEveryTimeJButtonActionPerformed"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this)) local jv_t1: int64 = AlwaysActionScriptCondition__new_0() jm_addCondition_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateProfileActionUI_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GenericProfileActionJPanel__m_newColorAtJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_putF_3__hSOS(GenericProfileActionJPanel__uget_logUtil(this), jr_str("New Color At Action Condition"), this, jr_str("newColorAtJButtonActionPerformed"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jm_getGenericProfileActionScript_0(jm_getGenericProfileAction_0(this)) local jv_t1: int64 = ColorAtActionScriptCondition__new_0() jm_addCondition_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateProfileActionUI_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionJPanel_1 extends ActionListener
+-- jfield GenericProfileActionJPanel_1 jouter
+-- jouter GenericProfileActionJPanel_1 GenericProfileActionJPanel
+function GenericProfileActionJPanel_1__clinit(): int64
+	return 0
+end
+function GenericProfileActionJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionJPanel_1 local jv_t1: int64 = jsize_GenericProfileActionJPanel_1 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionJPanel_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionJPanel_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionJPanel_1__u_newColorAtJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionJPanel_2 extends ActionListener
+-- jfield GenericProfileActionJPanel_2 jouter
+-- jouter GenericProfileActionJPanel_2 GenericProfileActionJPanel
+function GenericProfileActionJPanel_2__clinit(): int64
+	return 0
+end
+function GenericProfileActionJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionJPanel_2 local jv_t1: int64 = jsize_GenericProfileActionJPanel_2 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionJPanel_2__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionJPanel_2__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionJPanel_2__u_newTimeIntervalJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass GenericProfileActionJPanel_3 extends ActionListener
+-- jfield GenericProfileActionJPanel_3 jouter
+-- jouter GenericProfileActionJPanel_3 GenericProfileActionJPanel
+function GenericProfileActionJPanel_3__clinit(): int64
+	return 0
+end
+function GenericProfileActionJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function GenericProfileActionJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_GenericProfileActionJPanel_3 local jv_t1: int64 = jsize_GenericProfileActionJPanel_3 in jnew(jv_t0, jv_t1) end)
+	GenericProfileActionJPanel_3__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GenericProfileActionJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GenericProfileActionJPanel_3__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	GenericProfileActionJPanel_3__u_newAlwaysJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

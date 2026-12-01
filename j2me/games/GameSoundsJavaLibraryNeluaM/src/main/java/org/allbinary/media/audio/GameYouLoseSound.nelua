@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.media.audio
+-- jclass GameYouLoseSound extends CompositeSound
+global GameYouLoseSound__sinit: int64 = 0
+global GameYouLoseSound__sv_soundInterface: int64 = 0
+function GameYouLoseSound__sget_soundInterface(): int64
+	GameYouLoseSound__clinit()
+	return GameYouLoseSound__sv_soundInterface
+end
+function GameYouLoseSound__sset_soundInterface(v: int64): int64
+	GameYouLoseSound__clinit()
+	GameYouLoseSound__sv_soundInterface = v
+	return v
+end
+function GameYouLoseSound__clinit(): int64
+	if (GameYouLoseSound__sinit ~= 0) then
+		return 0
+	end
+	GameYouLoseSound__sinit = 1
+	CompositeSound__clinit()
+	GameYouLoseSound__sv_soundInterface = GameYouLoseSound__new_0()
+	return 0
+end
+function GameYouLoseSound__initFields(this: int64): int64
+	return 0
+end
+function GameYouLoseSound__init_0(this: int64): int64
+	CompositeSound__init_1(this, jr_str("resource:/wav/youlose.wav"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameYouLoseSound__initFields(this)
+	return 0
+end
+function GameYouLoseSound__new_0(): int64
+	GameYouLoseSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameYouLoseSound local jv_t1: int64 = jsize_GameYouLoseSound in jnew(jv_t0, jv_t1) end)
+	GameYouLoseSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameYouLoseSound__s_getInstance_0(): int64
+	GameYouLoseSound__clinit()
+	return GameYouLoseSound__sget_soundInterface()
+end
+

@@ -1,0 +1,109 @@
+-- jpackage org.allbinary.data
+-- jclass CamelCaseUtil extends Object
+-- jfield CamelCaseUtil commonSeps
+global CamelCaseUtil__sinit: int64 = 0
+global CamelCaseUtil__sv_instance: int64 = 0
+function CamelCaseUtil__sget_instance(): int64
+	CamelCaseUtil__clinit()
+	return CamelCaseUtil__sv_instance
+end
+function CamelCaseUtil__sset_instance(v: int64): int64
+	CamelCaseUtil__clinit()
+	CamelCaseUtil__sv_instance = v
+	return v
+end
+function CamelCaseUtil__clinit(): int64
+	if (CamelCaseUtil__sinit ~= 0) then
+		return 0
+	end
+	CamelCaseUtil__sinit = 1
+	Object__clinit()
+	CamelCaseUtil__sv_instance = CamelCaseUtil__new_0()
+	return 0
+end
+function CamelCaseUtil__initFields(this: int64): int64
+	CamelCaseUtil__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CamelCaseUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CamelCaseUtil__initFields(this)
+end
+function CamelCaseUtil__new_0(): int64
+	CamelCaseUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CamelCaseUtil local jv_t1: int64 = jsize_CamelCaseUtil in jnew(jv_t0, jv_t1) end)
+	CamelCaseUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CamelCaseUtil__s_getInstance_0(): int64
+	CamelCaseUtil__clinit()
+	return CamelCaseUtil__sget_instance()
+end
+function CamelCaseUtil__m_getAsCamelCase_2__pSO(this: int64, p_string: int64, p_stringBuilder: int64): int64
+	local l_string: int64 = p_string
+	local l_stringBuilder: int64 = p_stringBuilder
+	local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_tokenizer: int64 = Tokenizer__new_1(jgetf_UNDERSCORE(CamelCaseUtil__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getTokensFromString_2__hSO(l_tokenizer, l_string, l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_word: int64 = 0
+	do
+		local l_i: int64 = 0
+		local jfirst_N68086: boolean = true
+		while true do
+			if (not jfirst_N68086) then
+				l_i = ji((l_i + 1))
+			end
+			jfirst_N68086 = false
+			if (not (l_i < l_size)) then
+				break
+			end
+			l_word = jm_get_1__hI(l_list, l_i)
+			if (jexc ~= 0) then
+				break
+			end
+			l_word = (do if jt(jm_isEmpty_1__hS(l_stringValidationUtil, l_word)) then in l_word else in jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = Character__s_toUpperCase_1__hC(jm_charAt_1__hI(l_word, 0)) in jm_appendchar_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toLowerCase_0(jm_substring_1__hI(l_word, 1)) in jm_append_1__hS(jv_t2, jv_t3) end)) end end)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuilder, l_word)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuilder)
+end
+

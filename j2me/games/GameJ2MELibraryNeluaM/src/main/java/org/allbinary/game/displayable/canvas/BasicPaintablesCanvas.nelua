@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass BasicPaintablesCanvas extends GameCommandCanvas
+-- jfield BasicPaintablesCanvas paintableArray colorFillPaintable
+global BasicPaintablesCanvas__sinit: int64 = 0
+function BasicPaintablesCanvas__clinit(): int64
+	if (BasicPaintablesCanvas__sinit ~= 0) then
+		return 0
+	end
+	BasicPaintablesCanvas__sinit = 1
+	GameCommandCanvas__clinit()
+	return 0
+end
+function BasicPaintablesCanvas__initFields(this: int64): int64
+	return 0
+end
+function BasicPaintablesCanvas__init_4(this: int64, p_cmdListener: int64, p_name: int64, p_allBinaryGameLayerManager: int64, p_paintableArray: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	local l_name: int64 = p_name
+	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+	local l_paintableArray: int64 = p_paintableArray
+	do local jv_t0: int64 = this local jv_t1: int64 = l_cmdListener local jv_t2: int64 = l_name local jv_t3: int64 = jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager) local jv_t4: int64 = jm_getForegroundBasicColor_0(l_allBinaryGameLayerManager) GameCommandCanvas__init_4(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicPaintablesCanvas__initFields(this)
+	BasicPaintablesCanvas__uset_paintableArray(this, l_paintableArray)
+	BasicPaintablesCanvas__uset_colorFillPaintable(this, (do local jv_t5: int64 = ColorFillPaintableFactory__s_getInstance_0() local jv_t6: int64 = jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager) in jm_getInstance_2__hUZ(jv_t5, jv_t6, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicPaintablesCanvas__new_4(p_cmdListener: int64, p_name: int64, p_allBinaryGameLayerManager: int64, p_paintableArray: int64): int64
+	BasicPaintablesCanvas__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicPaintablesCanvas local jv_t1: int64 = jsize_BasicPaintablesCanvas in jnew(jv_t0, jv_t1) end)
+	BasicPaintablesCanvas__init_4(this, p_cmdListener, p_name, p_allBinaryGameLayerManager, p_paintableArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicPaintablesCanvas__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(BasicPaintablesCanvas__uget_colorFillPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setColor_1__hU(l_graphics, BasicPaintablesCanvas__uget_foregroundColor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jr_alen(BasicPaintablesCanvas__uget_paintableArray(this)) - 1))
+		local jfirst_N78999: boolean = true
+		while true do
+			if (not jfirst_N78999) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N78999 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_paint_1__hO(jr_aget(BasicPaintablesCanvas__uget_paintableArray(this), l_index), l_graphics)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__m_paint_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

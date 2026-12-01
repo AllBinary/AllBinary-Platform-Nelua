@@ -1,0 +1,129 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.gateway
+-- jclass PaymentGatewayInterfaceFactory extends Object implements PaymentGatewayInterfaceFactoryInterface
+-- jfield PaymentGatewayInterfaceFactory logUtil
+global PaymentGatewayInterfaceFactory__sinit: int64 = 0
+function PaymentGatewayInterfaceFactory__clinit(): int64
+	if (PaymentGatewayInterfaceFactory__sinit ~= 0) then
+		return 0
+	end
+	PaymentGatewayInterfaceFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function PaymentGatewayInterfaceFactory__initFields(this: int64): int64
+	PaymentGatewayInterfaceFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayInterfaceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGatewayInterfaceFactory__initFields(this)
+	return 0
+end
+function PaymentGatewayInterfaceFactory__new_0(): int64
+	PaymentGatewayInterfaceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentGatewayInterfaceFactory local jv_t1: int64 = jsize_PaymentGatewayInterfaceFactory in jnew(jv_t0, jv_t1) end)
+	PaymentGatewayInterfaceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentGatewayInterfaceFactory__m_getInstance_1__pO(this: int64, p_httpServletRequest: int64): int64
+	local l_httpServletRequest: int64 = p_httpServletRequest
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PaymentGatewayInterfaceFactory__uget_logUtil(this) local jv_t3: int64 = jr_str("Getting") local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_getInstance_1__hU(this, jm_toHashMap_0(RequestParams__new_1(l_httpServletRequest)))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = PaymentGatewayInterfaceFactory__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t10: int64 = this local jv_t11: int64 = jr_str("getInstance(HttpServletRequest)") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewayInterfaceFactory__m_getInstance_1__pO(this: int64, p_paymentType: int64): int64
+	local l_paymentType: int64 = p_paymentType
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jm_toString_0(PaymentGatewayData__sget_NAME()) local jv_t2: int64 = jm_getName_0(l_paymentType) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getInstance_1__hO(this, l_hashMap)
+end
+function PaymentGatewayInterfaceFactory__m_getInstance_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_gatewayName: int64 = jm_get_1__hS(l_hashMap, jm_toString_0(PaymentGatewayData__sget_NAME()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_paymentType: int64 = jm_get_1__hS(BasicPaymentTypeUtil__s_getInstance_0(), l_gatewayName)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PAYMENT(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t4: int64 = PaymentGatewayInterfaceFactory__uget_logUtil(this) local jv_t5: int64 = (do local jv_t2: int64 = jr_concat(jr_concat(jr_str("Getting PaymentGatewayInterface for PaymentType: "), jm_getName_0(l_paymentType)), jr_str(" with: ")) local jv_t3: int64 = jr_strOf(l_hashMap) in jr_concat(jv_t2, jv_t3) end) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_paymentGatewayInterfaceFactoryInterface: int64 = jm_getPaymentGatewayInterfaceFactoryInterface_0(l_paymentType)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_getInstance_1__hO(l_paymentGatewayInterfaceFactoryInterface, l_hashMap)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_PAYMENTERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = PaymentGatewayInterfaceFactory__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t12: int64 = this local jv_t13: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

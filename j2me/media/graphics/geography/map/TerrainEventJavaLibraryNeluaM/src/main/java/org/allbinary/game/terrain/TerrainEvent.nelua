@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.game.terrain
+-- jclass TerrainEvent extends AllBinaryEventObject
+-- jfield TerrainEvent basicTerrainInfo
+global TerrainEvent__sinit: int64 = 0
+function TerrainEvent__clinit(): int64
+	if (TerrainEvent__sinit ~= 0) then
+		return 0
+	end
+	TerrainEvent__sinit = 1
+	AllBinaryEventObject__clinit()
+	return 0
+end
+function TerrainEvent__initFields(this: int64): int64
+	TerrainEvent__uset_basicTerrainInfo(this, BasicTerrainInfo__sget_NULL_BASIC_TERRAIN_INFO())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TerrainEvent__init_1(this: int64, p_basicTerrainInfo: int64): int64
+	local l_basicTerrainInfo: int64 = p_basicTerrainInfo
+	AllBinaryEventObject__init_1(this, l_basicTerrainInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TerrainEvent__initFields(this)
+	jm_setBasicTerrainInfo_1__hO(this, TerrainEvent__uget_basicTerrainInfo(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TerrainEvent__new_1(p_basicTerrainInfo: int64): int64
+	TerrainEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TerrainEvent local jv_t1: int64 = jsize_TerrainEvent in jnew(jv_t0, jv_t1) end)
+	TerrainEvent__init_1(this, p_basicTerrainInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TerrainEvent__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("TerrainEvent: \x0a"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("LayerInterface: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_0(TerrainEvent__uget_basicTerrainInfo(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function TerrainEvent__m_getBasicTerrainInfo_0(this: int64): int64
+	return TerrainEvent__uget_basicTerrainInfo(this)
+end
+function TerrainEvent__m_setBasicTerrainInfo_1__pO(this: int64, p_basicTerrainInfo: int64): int64
+	local l_basicTerrainInfo: int64 = p_basicTerrainInfo
+	TerrainEvent__uset_basicTerrainInfo(this, l_basicTerrainInfo)
+	return 0
+end
+function TerrainEvent__m_setBasicTerrainInfoForCircularStaticPool_1__pO(this: int64, p_basicTerrainInfo: int64): int64
+	local l_basicTerrainInfo: int64 = p_basicTerrainInfo
+	TerrainEvent__uset_basicTerrainInfo(this, l_basicTerrainInfo)
+	return 0
+end
+

@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.game.collision
+-- jclass CollisionTypeFactory extends Object
+-- jfield CollisionTypeFactory NONE DAMAGE PICKUP COLLISION
+global CollisionTypeFactory__sinit: int64 = 0
+global CollisionTypeFactory__sv_SINGLETON: int64 = 0
+function CollisionTypeFactory__sget_SINGLETON(): int64
+	CollisionTypeFactory__clinit()
+	return CollisionTypeFactory__sv_SINGLETON
+end
+function CollisionTypeFactory__sset_SINGLETON(v: int64): int64
+	CollisionTypeFactory__clinit()
+	CollisionTypeFactory__sv_SINGLETON = v
+	return v
+end
+function CollisionTypeFactory__clinit(): int64
+	if (CollisionTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	CollisionTypeFactory__sinit = 1
+	Object__clinit()
+	CollisionTypeFactory__sv_SINGLETON = CollisionTypeFactory__new_0()
+	return 0
+end
+function CollisionTypeFactory__initFields(this: int64): int64
+	CollisionTypeFactory__uset_NONE(this, CollisionType__new_1(jr_str("None")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollisionTypeFactory__uset_DAMAGE(this, CollisionType__new_1(jr_str("Damage")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollisionTypeFactory__uset_PICKUP(this, CollisionType__new_1(jr_str("Pickup")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollisionTypeFactory__uset_COLLISION(this, CollisionType__new_1(jr_str("Collision")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CollisionTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CollisionTypeFactory__initFields(this)
+end
+function CollisionTypeFactory__new_0(): int64
+	CollisionTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollisionTypeFactory local jv_t1: int64 = jsize_CollisionTypeFactory in jnew(jv_t0, jv_t1) end)
+	CollisionTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollisionTypeFactory__s_getInstance_0(): int64
+	CollisionTypeFactory__clinit()
+	return CollisionTypeFactory__sget_SINGLETON()
+end
+

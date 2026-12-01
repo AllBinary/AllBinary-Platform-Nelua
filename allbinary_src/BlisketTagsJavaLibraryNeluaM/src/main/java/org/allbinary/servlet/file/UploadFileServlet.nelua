@@ -1,0 +1,253 @@
+-- jpackage org.allbinary.servlet.file
+-- jclass UploadFileServlet extends HttpServlet
+-- jfield UploadFileServlet logUtil commonStrings requestHashMap fileName
+global UploadFileServlet__sinit: int64 = 0
+function UploadFileServlet__clinit(): int64
+	if (UploadFileServlet__sinit ~= 0) then
+		return 0
+	end
+	UploadFileServlet__sinit = 1
+	HttpServlet__clinit()
+	return 0
+end
+function UploadFileServlet__initFields(this: int64): int64
+	UploadFileServlet__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UploadFileServlet__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UploadFileServlet__init_0(this: int64): int64
+	HttpServlet__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return UploadFileServlet__initFields(this)
+end
+function UploadFileServlet__new_0(): int64
+	UploadFileServlet__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UploadFileServlet local jv_t1: int64 = jsize_UploadFileServlet in jnew(jv_t0, jv_t1) end)
+	UploadFileServlet__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UploadFileServlet__m_processRequest_2__pOO(this: int64, p_request: int64, p_response: int64): int64
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	local l_isError: int64 = 0
+	local l_inputStream: int64 = 0
+	while true do
+		jm_init_1__hO(BlisketServletUtil__s_getInstance_0(), l_request)
+		if (jexc ~= 0) then
+			break
+		end
+		UploadFileServlet__uset_requestHashMap(this, jm_toHashMap_0(MultipartRequestParams__new_1(l_request)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_filePath: int64 = (do local jv_t0: int64 = UploadFileServlet__uget_requestHashMap(this) local jv_t1: int64 = jgetf_UPLOAD_TO_FILE_PATH(FileUploadData__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_filePath == 0) then
+			l_isError = 1
+			jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+			if (jexc ~= 0) then
+				break
+			end
+			return 0
+		end
+		local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_authenticationHelper: int64 = jm_getInstance_2__hOO(AuthenticationHelperFactory__new_0(), l_hashMap, l_request)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isAuthenticated_0(l_authenticationHelper)) then
+			if jt(jm_isAuthorized_2__hOS(AuthenticationHelperUtil__s_getInstance_0(), l_authenticationHelper, l_filePath)) then
+				jm_saveFile_1__hS(this, l_filePath)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setContentType_1__hS(l_response, jr_str("text/plain"))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t2: int64 = jm_getOutputStream_0(l_response) local jv_t3: int64 = jm_getBytes_0(jr_str("OK!")) jm_write_1__hU(jv_t2, jv_t3) end
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				l_isError = 1
+				jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str("You are not Authorized"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		else
+			l_isError = 1
+			jm_sendError_2__hUS(l_response, HttpServletResponse__sget_SC_UNAUTHORIZED(), jr_str("Please Login"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = UploadFileServlet__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(UploadFileServlet__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("processRequest()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		l_isError = 1
+		jm_sendError_1__hU(l_response, HttpServletResponse__sget_SC_NOT_FOUND())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N73397: int64 = jexc
+		jexc = 0
+		if jt(jnot(l_isError)) then
+			do local jv_t11: int64 = StreamUtil__s_getInstance_0() local jv_t12: int64 = jm_getOutputStream_0(l_response) jm_close_1__hU(jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if jt(jnot(jm_close_1__hO(StreamUtil__s_getInstance_0(), l_inputStream))) then
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73397
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UploadFileServlet__m_saveFile_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	local l_fileOutputStream: int64 = 0
+	while true do
+		local l_fileItem: int64 = (do local jv_t0: int64 = UploadFileServlet__uget_requestHashMap(this) local jv_t1: int64 = jgetf_FILE_DATA(FileUploadData__s_getInstance_0()) in jm_get_1__hS(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if ((l_fileItem ~= 0) and (jm_getSize_0(l_fileItem) > 1)) then
+			UploadFileServlet__uset_fileName(this, (do local jv_t2: int64 = HttpRequestUtil__s_getInstance_0() local jv_t3: int64 = jm_getName_0(l_fileItem) in jm_generateFileName_1__hS(jv_t2, jv_t3) end))
+			if (jexc ~= 0) then
+				break
+			end
+			if (jt(jm_endsWith_1__hS(l_filePath, jr_str("/"))) or jt(jm_endsWith_1__hS(l_filePath, jr_str("\\")))) then
+				l_filePath = jr_concat(l_filePath, UploadFileServlet__uget_fileName(this))
+			end
+			local l_file: int64 = AbFile__s_createAbFile_1__hS(jr_concat(URLGLOBALS__s_getWebappPath_0(), l_filePath))
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_HTTPREQUEST(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+				local l_stringBuffer: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Uploaded File: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, UploadFileServlet__uget_fileName(this))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" New File: "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getPath_0(l_file))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t6: int64 = UploadFileServlet__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(l_stringBuffer) local jv_t8: int64 = this local jv_t9: int64 = jr_str("saveFile()") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			HttpFileUploadUtil__s_log_1__hO(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_byteArray: int64 = jm_get_0(l_fileItem)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isFile_0(l_file)) then
+				jm_delete_0(l_file)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_createNewFile_0(l_file)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			l_fileOutputStream = AbFileOutputStream__s_createFromAbFile_1__hO(l_file)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_write_1__hA(l_fileOutputStream, l_byteArray)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	do
+		local jsave_N74590: int64 = jexc
+		jexc = 0
+		if (l_fileOutputStream ~= 0) then
+			jm_close_0(l_fileOutputStream)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N74590
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UploadFileServlet__m_doGet_2__pOO(this: int64, p_request: int64, p_response: int64): int64
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	jm_processRequest_2__hOO(this, l_request, l_response)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UploadFileServlet__m_doPost_2__pOO(this: int64, p_request: int64, p_response: int64): int64
+	local l_request: int64 = p_request
+	local l_response: int64 = p_response
+	jm_processRequest_2__hOO(this, l_request, l_response)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UploadFileServlet__m_getServletInfo_0(this: int64): int64
+	return jr_str("Upload Cloud Files")
+end
+

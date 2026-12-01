@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.media.graphics.geography.pathfinding
+-- jclass PathFindingNodeCostInfoFactory extends PathFindingNodeCostInfoFactoryBase
+global PathFindingNodeCostInfoFactory__sinit: int64 = 0
+function PathFindingNodeCostInfoFactory__clinit(): int64
+	if (PathFindingNodeCostInfoFactory__sinit ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoFactory__sinit = 1
+	PathFindingNodeCostInfoFactoryBase__clinit()
+	return 0
+end
+function PathFindingNodeCostInfoFactory__initFields(this: int64): int64
+	return 0
+end
+function PathFindingNodeCostInfoFactory__init_1(this: int64, p_max: int64): int64
+	local l_max: int64 = p_max
+	PathFindingNodeCostInfoFactoryBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathFindingNodeCostInfoFactory__initFields(this)
+	return 0
+end
+function PathFindingNodeCostInfoFactory__new_1(p_max: int64): int64
+	PathFindingNodeCostInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathFindingNodeCostInfoFactory local jv_t1: int64 = jsize_PathFindingNodeCostInfoFactory in jnew(jv_t0, jv_t1) end)
+	PathFindingNodeCostInfoFactory__init_1(this, p_max)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PathFindingNodeCostInfoFactory__m_create_5__pOOOLL(this: int64, p_geographicMapInterface: int64, p_goingToGeographicMapCellPosition: int64, p_geographicMapCellPosition: int64, p_costFromStart: int64, p_costToEnd: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_goingToGeographicMapCellPosition: int64 = p_goingToGeographicMapCellPosition
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_costFromStart: int64 = p_costFromStart
+	local l_costToEnd: int64 = p_costToEnd
+	return 0
+end
+function PathFindingNodeCostInfoFactory__m_getTotalCost_3__pOOO(this: int64, p_geographicMapInterface: int64, p_comingFromGeographicMapCellPosition: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_comingFromGeographicMapCellPosition: int64 = p_comingFromGeographicMapCellPosition
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_geographicMapCellType: int64 = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_comingFromGeographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellType2: int64 = jm_getCellTypeAt_1__hO(l_geographicMapInterface, l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_raceTrackGeographicMapCellType: int64 = l_geographicMapCellType
+	local l_raceTrackGeographicMapCellType2: int64 = l_geographicMapCellType2
+	return (do local jv_t0: int64 = jm_getTravelCost_0(l_raceTrackGeographicMapCellType) local jv_t1: int64 = jm_getTravelCost_0(l_raceTrackGeographicMapCellType2) in jladd(jv_t0, jv_t1) end)
+end
+

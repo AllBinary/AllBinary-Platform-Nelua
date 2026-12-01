@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.logic.util.event
+-- jclass NullEventListener extends Object implements EventListenerInterface
+global NullEventListener__sinit: int64 = 0
+global NullEventListener__sv_NULL_EVENT_LISTENER: int64 = 0
+function NullEventListener__sget_NULL_EVENT_LISTENER(): int64
+	NullEventListener__clinit()
+	return NullEventListener__sv_NULL_EVENT_LISTENER
+end
+function NullEventListener__sset_NULL_EVENT_LISTENER(v: int64): int64
+	NullEventListener__clinit()
+	NullEventListener__sv_NULL_EVENT_LISTENER = v
+	return v
+end
+function NullEventListener__clinit(): int64
+	if (NullEventListener__sinit ~= 0) then
+		return 0
+	end
+	NullEventListener__sinit = 1
+	Object__clinit()
+	NullEventListener__sv_NULL_EVENT_LISTENER = NullEventListener__new_0()
+	return 0
+end
+function NullEventListener__initFields(this: int64): int64
+	return 0
+end
+function NullEventListener__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullEventListener__initFields(this)
+end
+function NullEventListener__new_0(): int64
+	NullEventListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullEventListener local jv_t1: int64 = jsize_NullEventListener in jnew(jv_t0, jv_t1) end)
+	NullEventListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullEventListener__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	return 0
+end
+

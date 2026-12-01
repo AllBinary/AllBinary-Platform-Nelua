@@ -1,0 +1,95 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass InGameMenuBehavior extends BaseMenuBehavior
+global InGameMenuBehavior__sinit: int64 = 0
+global InGameMenuBehavior__sv_instanceC: int64 = 0
+function InGameMenuBehavior__sget_instanceC(): int64
+	InGameMenuBehavior__clinit()
+	return InGameMenuBehavior__sv_instanceC
+end
+function InGameMenuBehavior__sset_instanceC(v: int64): int64
+	InGameMenuBehavior__clinit()
+	InGameMenuBehavior__sv_instanceC = v
+	return v
+end
+function InGameMenuBehavior__clinit(): int64
+	if (InGameMenuBehavior__sinit ~= 0) then
+		return 0
+	end
+	InGameMenuBehavior__sinit = 1
+	BaseMenuBehavior__clinit()
+	InGameMenuBehavior__sv_instanceC = InGameMenuBehavior__new_0()
+	return 0
+end
+function InGameMenuBehavior__initFields(this: int64): int64
+	return 0
+end
+function InGameMenuBehavior__init_0(this: int64): int64
+	BaseMenuBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InGameMenuBehavior__initFields(this)
+end
+function InGameMenuBehavior__new_0(): int64
+	InGameMenuBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InGameMenuBehavior local jv_t1: int64 = jsize_InGameMenuBehavior in jnew(jv_t0, jv_t1) end)
+	InGameMenuBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InGameMenuBehavior__s_getInstance_0(): int64
+	InGameMenuBehavior__clinit()
+	return InGameMenuBehavior__sget_instanceC()
+end
+function InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO(this: int64, p_allBinaryGameCanvas: int64, p_displayChangeEvent: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	local l_displayChangeEvent: int64 = p_displayChangeEvent
+	jm_updateMenuFromEvent_1__hO(l_allBinaryGameCanvas, l_displayChangeEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameMenuBehavior__m_initSpecialPaint_1__pO(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	jm_setNonBotPaintableP_1__hO(l_allBinaryGameCanvas, GameCanvasNonBotPaintable__new_1(l_allBinaryGameCanvas))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameMenuBehavior__m_initMenu_1__pO(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	jm_initMenu2_0(l_allBinaryGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameMenuBehavior__m_updateMenu_1__pO(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	jm_initMenu2_0(l_allBinaryGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameMenuBehavior__m_popupMenu_1__pO(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	jm_popupMenu2_0(l_allBinaryGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InGameMenuBehavior__m_closeMenu_1__pO(this: int64, p_allBinaryGameCanvas: int64): int64
+	local l_allBinaryGameCanvas: int64 = p_allBinaryGameCanvas
+	jm_closeMenu2_0(l_allBinaryGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,133 @@
+-- jpackage org.allbinary.game.ag.ai.tactical
+-- jclass HorizontalManeuverAI extends BasicAI
+-- jfield HorizontalManeuverAI currentRelativeAngle currentSpeed
+global HorizontalManeuverAI__sinit: int64 = 0
+function HorizontalManeuverAI__clinit(): int64
+	if (HorizontalManeuverAI__sinit ~= 0) then
+		return 0
+	end
+	HorizontalManeuverAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function HorizontalManeuverAI__initFields(this: int64): int64
+	HorizontalManeuverAI__uset_currentRelativeAngle(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HorizontalManeuverAI__init_2(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HorizontalManeuverAI__initFields(this)
+	HorizontalManeuverAI__uset_currentSpeed(this, 5)
+	return 0
+end
+function HorizontalManeuverAI__new_2(p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	HorizontalManeuverAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HorizontalManeuverAI local jv_t1: int64 = jsize_HorizontalManeuverAI in jnew(jv_t0, jv_t1) end)
+	HorizontalManeuverAI__init_2(this, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HorizontalManeuverAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_ownerLayerInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_x: int64 = jm_getXP_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (ji((do local jl_t0: int64 = jm_getXP_0(l_ownerLayerInterface) in (jl_t0 - HorizontalManeuverAI__uget_currentSpeed(this)) end)) <= 0) then
+		jm_reverse_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_drop_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t2: int64 = ji((do local jl_t1: int64 = jm_getX2_0(l_ownerLayerInterface) in (jl_t1 + HorizontalManeuverAI__uget_currentSpeed(this)) end)) in (jl_t2 > jm_getLastWidth_0(DisplayInfoSingleton__s_getInstance_0())) end) then
+		jm_reverse_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_accelerate_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_drop_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (HorizontalManeuverAI__uget_currentRelativeAngle(this) == 0) then
+		l_x = ji((l_x + HorizontalManeuverAI__uget_currentSpeed(this)))
+	elseif (HorizontalManeuverAI__uget_currentRelativeAngle(this) == 180) then
+		l_x = ji((l_x - HorizontalManeuverAI__uget_currentSpeed(this)))
+	end
+	do local jv_t3: int64 = l_ownerLayerInterface local jv_t4: int64 = l_x local jv_t5: int64 = jm_getYP_0(l_ownerLayerInterface) local jv_t6: int64 = jm_getZP_0(l_ownerLayerInterface) jm_setPosition_3__hIII(jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (HorizontalManeuverAI__uget_currentRelativeAngle(this) == 0) then
+		BasicAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (HorizontalManeuverAI__uget_currentRelativeAngle(this) == 180) then
+		BasicAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_POUND())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function HorizontalManeuverAI__m_reverse_0(this: int64): int64
+	if (HorizontalManeuverAI__uget_currentRelativeAngle(this) == 180) then
+		HorizontalManeuverAI__uset_currentRelativeAngle(this, 0)
+	elseif (HorizontalManeuverAI__uget_currentRelativeAngle(this) == 0) then
+		HorizontalManeuverAI__uset_currentRelativeAngle(this, 180)
+	end
+	return 0
+end
+function HorizontalManeuverAI__m_accelerate_0(this: int64): int64
+	if (HorizontalManeuverAI__uget_currentSpeed(this) < 20) then
+		HorizontalManeuverAI__uset_currentSpeed(this, ji((HorizontalManeuverAI__uget_currentSpeed(this) + 1)))
+	end
+	return 0
+end
+function HorizontalManeuverAI__m_drop_0(this: int64): int64
+	local l_ownerLayerInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = jm_getYP_0(l_ownerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t1: int64 = ji((do local jl_t0: int64 = jm_getY2_0(l_ownerLayerInterface) in (jl_t0 + jm_getHeight_0(l_ownerLayerInterface)) end)) in (jl_t1 > jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0())) end) then
+		l_y = 0
+	else
+		l_y = ji((l_y + ji((jm_getHeight_0(l_ownerLayerInterface) + 1))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t2: int64 = l_ownerLayerInterface local jv_t3: int64 = jm_getXP_0(l_ownerLayerInterface) local jv_t4: int64 = l_y local jv_t5: int64 = jm_getZP_0(l_ownerLayerInterface) jm_setPosition_3__hIII(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

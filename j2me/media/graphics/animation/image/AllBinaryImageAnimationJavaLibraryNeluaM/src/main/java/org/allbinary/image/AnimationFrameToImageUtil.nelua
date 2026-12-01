@@ -1,0 +1,92 @@
+-- jpackage org.allbinary.image
+-- jclass AnimationFrameToImageUtil extends Object
+global AnimationFrameToImageUtil__sinit: int64 = 0
+global AnimationFrameToImageUtil__sv_instance: int64 = 0
+function AnimationFrameToImageUtil__sget_instance(): int64
+	AnimationFrameToImageUtil__clinit()
+	return AnimationFrameToImageUtil__sv_instance
+end
+function AnimationFrameToImageUtil__sset_instance(v: int64): int64
+	AnimationFrameToImageUtil__clinit()
+	AnimationFrameToImageUtil__sv_instance = v
+	return v
+end
+function AnimationFrameToImageUtil__clinit(): int64
+	if (AnimationFrameToImageUtil__sinit ~= 0) then
+		return 0
+	end
+	AnimationFrameToImageUtil__sinit = 1
+	Object__clinit()
+	AnimationFrameToImageUtil__sv_instance = AnimationFrameToImageUtil__new_0()
+	return 0
+end
+function AnimationFrameToImageUtil__initFields(this: int64): int64
+	return 0
+end
+function AnimationFrameToImageUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AnimationFrameToImageUtil__initFields(this)
+end
+function AnimationFrameToImageUtil__new_0(): int64
+	AnimationFrameToImageUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AnimationFrameToImageUtil local jv_t1: int64 = jsize_AnimationFrameToImageUtil in jnew(jv_t0, jv_t1) end)
+	AnimationFrameToImageUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AnimationFrameToImageUtil__s_getInstance_0(): int64
+	AnimationFrameToImageUtil__clinit()
+	return AnimationFrameToImageUtil__sget_instance()
+end
+function AnimationFrameToImageUtil__m_getInstanceTranslate_3__pIIO(this: int64, p_width: int64, p_height: int64, p_animationInterface: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_animationInterface: int64 = p_animationInterface
+	local l_image: int64 = (do local jv_t0: int64 = GameFeatureImageCacheFactory__s_getInstance_0() local jv_t1: int64 = jr_classNameOf(AnimationFrameToImageUtil__sget_instance()) local jv_t2: int64 = (jishr((ji((l_width * 3))), 1)) local jv_t3: int64 = (jishr((ji((l_height * 3))), 1)) in jm_get_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphics: int64 = jm_getGraphics_0(l_image)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_tranlateX: int64 = (jishr(l_width, 2))
+	local l_tranlateY: int64 = (jishr(l_height, 2))
+	jm_translate_2__hII(l_graphics, l_tranlateX, l_tranlateY)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paintXY_3__hOII(l_animationInterface, l_graphics, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_translate_2__hII(l_graphics, ji((0 - l_tranlateX)), ji((0 - l_tranlateY)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_image
+end
+function AnimationFrameToImageUtil__m_getInstanceWH_3__pIIO(this: int64, p_width: int64, p_height: int64, p_animationInterface: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_animationInterface: int64 = p_animationInterface
+	local l_image: int64 = (do local jv_t0: int64 = GameFeatureImageCacheFactory__s_getInstance_0() local jv_t1: int64 = jr_classNameOf(AnimationFrameToImageUtil__sget_instance()) local jv_t2: int64 = l_width local jv_t3: int64 = l_height in jm_get_3__hSII(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphics: int64 = jm_getGraphics_0(l_image)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paintXY_3__hOII(l_animationInterface, l_graphics, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_image
+end
+

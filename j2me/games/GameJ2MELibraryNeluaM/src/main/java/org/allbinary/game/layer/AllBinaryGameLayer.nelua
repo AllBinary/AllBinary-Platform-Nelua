@@ -1,0 +1,179 @@
+-- jpackage org.allbinary.game.layer
+-- jclass AllBinaryGameLayer extends AllBinaryLayer implements ViewPositionEventListenerInterface OpenGLSurfaceChangedInterface
+-- jfield AllBinaryGameLayer commonStrings basicSetColorUtil RED paintable gameKeyEventList
+global AllBinaryGameLayer__sinit: int64 = 0
+function AllBinaryGameLayer__clinit(): int64
+	if (AllBinaryGameLayer__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__sinit = 1
+	AllBinaryLayer__clinit()
+	return 0
+end
+function AllBinaryGameLayer__initFields(this: int64): int64
+	AllBinaryGameLayer__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__uset_basicSetColorUtil(this, BasicColorSetUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__uset_RED(this, jgetf_RED(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__uset_paintable(this, AllBinaryGameLayer__s_createPaintable_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__uset_gameKeyEventList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__s_createPaintable_0(): int64
+	AllBinaryGameLayer__clinit()
+	if jt(SWTUtil__sget_isSWT()) then
+		return SWTBlackPaintable__new_0()
+	end
+	return NullPaintable__s_getInstance_0()
+end
+function AllBinaryGameLayer__init_3(this: int64, p_name: int64, p_layerInfo: int64, p_viewPosition: int64): int64
+	local l_name: int64 = p_name
+	local l_layerInfo: int64 = p_layerInfo
+	local l_viewPosition: int64 = p_viewPosition
+	AllBinaryLayer__init_3(this, l_name, l_layerInfo, l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameLayer__initFields(this)
+	return 0
+end
+function AllBinaryGameLayer__new_3(p_name: int64, p_layerInfo: int64, p_viewPosition: int64): int64
+	AllBinaryGameLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryGameLayer local jv_t1: int64 = jsize_AllBinaryGameLayer in jnew(jv_t0, jv_t1) end)
+	AllBinaryGameLayer__init_3(this, p_name, p_layerInfo, p_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryGameLayer__m_set_1__pO(this: int64, p_gl: int64): int64
+	local l_gl: int64 = p_gl
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryGameLayer__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_move_0(this: int64): int64
+	return 0
+end
+function AllBinaryGameLayer__m_getGameKeyEventList_0(this: int64): int64
+	return AllBinaryGameLayer__uget_gameKeyEventList(this)
+end
+function AllBinaryGameLayer__m_processInput_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryGameLayer__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_processTick_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(AllBinaryGameLayer__uget_commonStrings(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_onViewPositionChangeEvent_0(this: int64): int64
+	jm_onChangeEvent_1__hU(this, AllBinaryGameLayer__uget_viewPositionEvent(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_onChangeEvent_1__pO(this: int64, p_layerManagerEvent: int64): int64
+	local l_layerManagerEvent: int64 = p_layerManagerEvent
+	if jt(GameLayerUtil__s_isOnScreen_1__hO(this)) then
+		jm_setVisible_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setVisible_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_paintFirst_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(AllBinaryGameLayer__uget_paintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_paintDebug_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_viewPosition: int64 = jm_getViewPosition_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_viewX: int64 = jm_getX_0(l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_viewY: int64 = jm_getY_0(l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryGameLayer__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = AllBinaryGameLayer__uget_RED(this) jm_setBasicColorP_2__hOO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_graphics local jv_t4: int64 = l_viewX local jv_t5: int64 = l_viewY local jv_t6: int64 = jm_getWidth_0(this) local jv_t7: int64 = jm_getHeight_0(this) jm_drawRect_4__hIIII(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_setWidth_1__pI(this: int64, p_width: int64): int64
+	local l_width: int64 = p_width
+	AllBinaryLayer__m_setLayerWidth_1__hI(this, l_width)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHalfWidth_1__hI(this, jishr(l_width, 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameLayer__m_setHeight_1__pI(this: int64, p_height: int64): int64
+	local l_height: int64 = p_height
+	AllBinaryLayer__m_setLayerHeight_1__hI(this, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHalfHeight_1__hI(this, jishr(l_height, 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

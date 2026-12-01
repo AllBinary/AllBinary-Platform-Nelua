@@ -1,0 +1,157 @@
+-- jpackage org.allbinary.game.combat.damage
+-- jclass AnimationDamageFloaters extends DamageFloaters
+-- jfield AnimationDamageFloaters logUtil layerInterface animationInterfaceArray circularIndexUtil dx dy
+global AnimationDamageFloaters__sinit: int64 = 0
+function AnimationDamageFloaters__clinit(): int64
+	if (AnimationDamageFloaters__sinit ~= 0) then
+		return 0
+	end
+	AnimationDamageFloaters__sinit = 1
+	DamageFloaters__clinit()
+	return 0
+end
+function AnimationDamageFloaters__initFields(this: int64): int64
+	AnimationDamageFloaters__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AnimationDamageFloaters__init_4(this: int64, p_layerInterface: int64, p_animationInterfaceArray: int64, p_dx: int64, p_dy: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_animationInterfaceArray: int64 = p_animationInterfaceArray
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	DamageFloaters__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnimationDamageFloaters__initFields(this)
+	AnimationDamageFloaters__uset_animationInterfaceArray(this, l_animationInterfaceArray)
+	do
+		local l_index: int64 = ji((jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this)) - 1))
+		local jfirst_N71420: boolean = true
+		while true do
+			if (not jfirst_N71420) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N71420 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			do local jv_t0: int64 = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index) local jv_t1: int64 = ji((jm_getSize_0(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index)) - 1)) jm_setFrame_1__hI(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnimationDamageFloaters__uset_layerInterface(this, l_layerInterface)
+	AnimationDamageFloaters__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnimationDamageFloaters__uset_dx(this, l_dx)
+	AnimationDamageFloaters__uset_dy(this, l_dy)
+	return 0
+end
+function AnimationDamageFloaters__new_4(p_layerInterface: int64, p_animationInterfaceArray: int64, p_dx: int64, p_dy: int64): int64
+	AnimationDamageFloaters__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AnimationDamageFloaters local jv_t1: int64 = jsize_AnimationDamageFloaters in jnew(jv_t0, jv_t1) end)
+	AnimationDamageFloaters__init_4(this, p_layerInterface, p_animationInterfaceArray, p_dx, p_dy)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AnimationDamageFloaters__m_add_1__pI(this: int64, p_damage: int64): int64
+	local l_damage: int64 = p_damage
+	local l_i: int64 = jm_getIndex_0(AnimationDamageFloaters__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setFrame_1__hI(jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_i), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_next_0(AnimationDamageFloaters__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AnimationDamageFloaters__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	while true do
+		local l_viewPosition: int64 = jm_getViewPosition_0(AnimationDamageFloaters__uget_layerInterface(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_x: int64 = jm_getX_0(l_viewPosition)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_y: int64 = jm_getY_0(l_viewPosition)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N72148: boolean = true
+			while true do
+				if (not jfirst_N72148) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N72148 = false
+				if (not (l_index < jr_alen(AnimationDamageFloaters__uget_animationInterfaceArray(this)))) then
+					break
+				end
+				local l_animationInterface: int64 = jr_aget(AnimationDamageFloaters__uget_animationInterfaceArray(this), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (do local jl_t0: int64 = jm_getFrame_0(l_animationInterface) in (jl_t0 < ji((jm_getAnimationSize_0(l_animationInterface) - 1))) end) then
+					local l_delta: int64 = ji((jm_getFrame_0(l_animationInterface) * 20))
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t1: int64 = l_animationInterface local jv_t2: int64 = l_graphics local jv_t3: int64 = ji((l_x + AnimationDamageFloaters__uget_dx(this))) local jv_t4: int64 = ji((ji((l_y - l_delta)) + AnimationDamageFloaters__uget_dy(this))) jm_paintXY_3__hOII(jv_t1, jv_t2, jv_t3, jv_t4) end
+					if (jexc ~= 0) then
+						break
+					end
+					jm_nextFrame_0(l_animationInterface)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_canvasStrings: int64 = CanvasStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t5: int64 = AnimationDamageFloaters__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t7: int64 = this local jv_t8: int64 = jgetf_PAINT(l_canvasStrings) local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,177 @@
+-- jpackage views.generic.inventory
+-- jclass InventorySearch extends Object implements InventoryViewSearchInterface
+-- jfield InventorySearch logUtil commonStrings basicItemData searchRequest
+global InventorySearch__sinit: int64 = 0
+function InventorySearch__clinit(): int64
+	if (InventorySearch__sinit ~= 0) then
+		return 0
+	end
+	InventorySearch__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InventorySearch__initFields(this: int64): int64
+	InventorySearch__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventorySearch__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventorySearch__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventorySearch__init_1(this: int64, p_searchRequest: int64): int64
+	local l_searchRequest: int64 = p_searchRequest
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventorySearch__initFields(this)
+	InventorySearch__uset_searchRequest(this, l_searchRequest)
+	return 0
+end
+function InventorySearch__new_1(p_searchRequest: int64): int64
+	InventorySearch__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventorySearch local jv_t1: int64 = jsize_InventorySearch in jnew(jv_t0, jv_t1) end)
+	InventorySearch__init_1(this, p_searchRequest)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventorySearch__m_searchSingleStaticPage_0(this: int64): int64
+	while true do
+		local l_storeFront: int64 = jm_getStoreFront_0(InventorySearch__uget_searchRequest(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_searchParams: int64 = jm_getParams_0(InventorySearch__uget_searchRequest(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_columnValueHashMap: int64 = jm_get_0(l_searchParams)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_file: int64 = (do local jv_t2: int64 = StaticPagesEntity__new_0() local jv_t3: int64 = jm_getName_0(l_storeFront) local jv_t4: int64 = (do local jv_t0: int64 = Replace__new_2(jr_str("-"), jgetf_SPACE(CommonSeps__s_getInstance_0())) local jv_t1: int64 = jm_get_1__hS(l_columnValueHashMap, jgetf_KEYWORDS(InventorySearch__uget_basicItemData(this))) in jm_all_1__hO(jv_t0, jv_t1) end) in jm_getFile_2__hSS(jv_t2, jv_t3, jv_t4) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_file)) then
+			return 0
+		else
+			local l_stringBuffer: int64 = StringMaker__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getCurrentHostName_0(l_storeFront))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getCurrentHostNamePath_0(l_storeFront))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getStaticPath_0(l_storeFront))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_file)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_getEndPage_0(jm_getParams_0(InventorySearch__uget_searchRequest(this))))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jgetf_DEFAULT(InputOutputTypeData__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_filePath: int64 = (do local jv_t5: int64 = Replace__new_2(jgetf_SPACE(CommonSeps__s_getInstance_0()), jr_str("%20")) local jv_t6: int64 = jm_toString_0(l_stringBuffer) in jm_all_1__hS(jv_t5, jv_t6) end)
+			if (jexc ~= 0) then
+				break
+			end
+			return l_filePath
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_PRODUCTSEARCHLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = InventorySearch__uget_logUtil(this) local jv_t10: int64 = jgetf_FAILURE(InventorySearch__uget_commonStrings(this)) local jv_t11: int64 = this local jv_t12: int64 = jr_str("searchSingleStaticPage") local jv_t13: int64 = l_e jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Static")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventorySearch__m_searchSingleDynamicPage_0(this: int64): int64
+	while true do
+		local l_str: int64 = jm_search_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return jr_aget(l_str, jm_intValue_0(jm_getStartPageInt_0(jm_getParams_0(InventorySearch__uget_searchRequest(this)))))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRODUCTSEARCHLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InventorySearch__uget_logUtil(this) local jv_t3: int64 = jgetf_FAILURE(InventorySearch__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("searchSingleDynamicPage") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(Exception__new_1(jr_str("Failed retrieve Single Product Page Dynamically")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventorySearch__m_search_0(this: int64): int64
+	local l_abeClientInformation: int64 = ServiceClientInformationInterfaceFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_inventorySearchUtil: int64 = InventorySearchUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vector: int64 = jm_getBasicItemIdColumn_1__hO(l_inventorySearchUtil, InventorySearch__uget_searchRequest(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_search_3__hOOO(l_inventorySearchUtil, l_abeClientInformation, InventorySearch__uget_searchRequest(this), l_vector)
+end
+function InventorySearch__m_getProduct_1__pS(this: int64, p_product: int64): int64
+	local l_product: int64 = p_product
+	local l_abeClientInformation: int64 = ServiceClientInformationInterfaceFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t0: int64 = InventorySearchProductUtil__s_getInstance_0() local jv_t1: int64 = l_abeClientInformation local jv_t2: int64 = InventorySearch__uget_searchRequest(this) local jv_t3: int64 = l_product in jm_getProduct_3__hOOS(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+

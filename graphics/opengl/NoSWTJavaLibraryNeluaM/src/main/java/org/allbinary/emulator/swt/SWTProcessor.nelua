@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.emulator.swt
+-- jclass SWTProcessor extends Object
+-- jfield SWTProcessor runnable
+global SWTProcessor__sinit: int64 = 0
+global SWTProcessor__sv_instance: int64 = 0
+function SWTProcessor__sget_instance(): int64
+	SWTProcessor__clinit()
+	return SWTProcessor__sv_instance
+end
+function SWTProcessor__sset_instance(v: int64): int64
+	SWTProcessor__clinit()
+	SWTProcessor__sv_instance = v
+	return v
+end
+function SWTProcessor__clinit(): int64
+	if (SWTProcessor__sinit ~= 0) then
+		return 0
+	end
+	SWTProcessor__sinit = 1
+	Object__clinit()
+	SWTProcessor__sv_instance = SWTProcessor__new_0()
+	return 0
+end
+function SWTProcessor__initFields(this: int64): int64
+	SWTProcessor__uset_runnable(this, NullRunnable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SWTProcessor__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SWTProcessor__initFields(this)
+end
+function SWTProcessor__new_0(): int64
+	SWTProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SWTProcessor local jv_t1: int64 = jsize_SWTProcessor in jnew(jv_t0, jv_t1) end)
+	SWTProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SWTProcessor__s_getInstance_0(): int64
+	SWTProcessor__clinit()
+	return SWTProcessor__sget_instance()
+end
+function SWTProcessor__m_process_1__pO(this: int64, p_display: int64): int64
+	local l_display: int64 = p_display
+	jm_sleep_0(l_display)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

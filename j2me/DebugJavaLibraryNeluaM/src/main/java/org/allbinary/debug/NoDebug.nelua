@@ -1,0 +1,61 @@
+-- jpackage org.allbinary.debug
+-- jclass NoDebug extends Object implements DebugInterface
+global NoDebug__sinit: int64 = 0
+global NoDebug__sv_SINGLETON: int64 = 0
+function NoDebug__sget_SINGLETON(): int64
+	NoDebug__clinit()
+	return NoDebug__sv_SINGLETON
+end
+function NoDebug__sset_SINGLETON(v: int64): int64
+	NoDebug__clinit()
+	NoDebug__sv_SINGLETON = v
+	return v
+end
+function NoDebug__clinit(): int64
+	if (NoDebug__sinit ~= 0) then
+		return 0
+	end
+	NoDebug__sinit = 1
+	Object__clinit()
+	NoDebug__sv_SINGLETON = NoDebug__new_0()
+	return 0
+end
+function NoDebug__initFields(this: int64): int64
+	return 0
+end
+function NoDebug__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NoDebug__initFields(this)
+end
+function NoDebug__new_0(): int64
+	NoDebug__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoDebug local jv_t1: int64 = jsize_NoDebug in jnew(jv_t0, jv_t1) end)
+	NoDebug__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoDebug__s_getInstance_0(): int64
+	NoDebug__clinit()
+	return NoDebug__sget_SINGLETON()
+end
+function NoDebug__m_start_0(this: int64): int64
+	return 0
+end
+function NoDebug__m_stop_0(this: int64): int64
+	return 0
+end
+function NoDebug__m_getMaxTime_0(this: int64): int64
+	return 10000
+end
+function NoDebug__m_getStartTime_0(this: int64): int64
+	return 0
+end
+function NoDebug__m_isRunning_0(this: int64): int64
+	return 0
+end
+

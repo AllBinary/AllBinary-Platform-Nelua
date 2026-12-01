@@ -1,0 +1,83 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass CommonButtons extends Object
+-- jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+global CommonButtons__sinit: int64 = 0
+global CommonButtons__sv_instance: int64 = 0
+function CommonButtons__sget_instance(): int64
+	CommonButtons__clinit()
+	return CommonButtons__sv_instance
+end
+function CommonButtons__sset_instance(v: int64): int64
+	CommonButtons__clinit()
+	CommonButtons__sv_instance = v
+	return v
+end
+function CommonButtons__clinit(): int64
+	if (CommonButtons__sinit ~= 0) then
+		return 0
+	end
+	CommonButtons__sinit = 1
+	Object__clinit()
+	CommonButtons__sv_instance = CommonButtons__new_0()
+	return 0
+end
+function CommonButtons__initFields(this: int64): int64
+	return 0
+end
+function CommonButtons__s_getInstance_0(): int64
+	CommonButtons__clinit()
+	return CommonButtons__sget_instance()
+end
+function CommonButtons__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommonButtons__initFields(this)
+	local l_displayInfo: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonButtonSize: int64 = 128
+	while (l_commonButtonSize > 64) do
+		local l_totalColumns: int64 = jidiv(jm_getLastWidth_0(l_displayInfo), l_commonButtonSize)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_totalRows: int64 = jidiv(jm_getLastHeight_0(l_displayInfo), l_commonButtonSize)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_max: int64 = l_totalColumns
+		if (l_totalRows > l_max) then
+			l_max = l_totalRows
+		end
+		if (l_max > 9) then
+			break
+		end
+		l_commonButtonSize = jishr(l_commonButtonSize, 1)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommonButtons__uset_STANDARD_BUTTON_SIZE(this, l_commonButtonSize)
+	CommonButtons__uset_NORMAL_BUTTON(this, (do local jv_t0: int64 = jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()) local jv_t1: int64 = CommonButtons__uget_STANDARD_BUTTON_SIZE(this) local jv_t2: int64 = CommonButtons__uget_STANDARD_BUTTON_SIZE(this) in Rectangle__new_3(jv_t0, jv_t1, jv_t2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommonButtons__uset_LARGE_BUTTON(this, (do local jv_t3: int64 = jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()) local jv_t4: int64 = jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1) local jv_t5: int64 = jishl(CommonButtons__uget_STANDARD_BUTTON_SIZE(this), 1) in Rectangle__new_3(jv_t3, jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommonButtons__new_0(): int64
+	CommonButtons__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommonButtons local jv_t1: int64 = jsize_CommonButtons in jnew(jv_t0, jv_t1) end)
+	CommonButtons__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

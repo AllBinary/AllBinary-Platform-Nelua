@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.media.image.search
+-- jclass ImageComparisonSearchResultsEvent extends AllBinaryEventObject
+-- jfield ImageComparisonSearchResultsEvent imageComparisonSearch
+global ImageComparisonSearchResultsEvent__sinit: int64 = 0
+function ImageComparisonSearchResultsEvent__clinit(): int64
+	if (ImageComparisonSearchResultsEvent__sinit ~= 0) then
+		return 0
+	end
+	ImageComparisonSearchResultsEvent__sinit = 1
+	AllBinaryEventObject__clinit()
+	return 0
+end
+function ImageComparisonSearchResultsEvent__initFields(this: int64): int64
+	return 0
+end
+function ImageComparisonSearchResultsEvent__init_2(this: int64, p_anyType: int64, p_imageComparisonSearch: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_imageComparisonSearch: int64 = p_imageComparisonSearch
+	AllBinaryEventObject__init_1(this, l_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonSearchResultsEvent__initFields(this)
+	jm_setImageComparisonSearch_1__hO(this, l_imageComparisonSearch)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageComparisonSearchResultsEvent__new_2(p_anyType: int64, p_imageComparisonSearch: int64): int64
+	ImageComparisonSearchResultsEvent__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageComparisonSearchResultsEvent local jv_t1: int64 = jsize_ImageComparisonSearchResultsEvent in jnew(jv_t0, jv_t1) end)
+	ImageComparisonSearchResultsEvent__init_2(this, p_anyType, p_imageComparisonSearch)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageComparisonSearchResultsEvent__m_getImageComparisonSearch_0(this: int64): int64
+	return ImageComparisonSearchResultsEvent__uget_imageComparisonSearch(this)
+end
+function ImageComparisonSearchResultsEvent__m_setImageComparisonSearch_1__pO(this: int64, p_imageComparisonSearch: int64): int64
+	local l_imageComparisonSearch: int64 = p_imageComparisonSearch
+	ImageComparisonSearchResultsEvent__uset_imageComparisonSearch(this, l_imageComparisonSearch)
+	return 0
+end
+

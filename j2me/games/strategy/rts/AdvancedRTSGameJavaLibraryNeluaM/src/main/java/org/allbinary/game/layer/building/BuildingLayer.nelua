@@ -1,0 +1,612 @@
+-- jpackage org.allbinary.game.layer.building
+-- jclass BuildingLayer extends AdvancedRTSGameLayer implements RotationAnimationInterfaceCompositeInterface TrackingEventListenerInterface
+-- jfield BuildingLayer buildingLevelCost productivity efficiency efficiencyPerLevel trackingEvent damageFloaters damageFloatersPaintableInterface healthBar pathsHashtable local timeDelayHelper
+global BuildingLayer__sinit: int64 = 0
+function BuildingLayer__clinit(): int64
+	if (BuildingLayer__sinit ~= 0) then
+		return 0
+	end
+	BuildingLayer__sinit = 1
+	AdvancedRTSGameLayer__clinit()
+	return 0
+end
+function BuildingLayer__initFields(this: int64): int64
+	BuildingLayer__uset_timeDelayHelper(this, TimeDelayHelper__new_1(3000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__s_createSimulated_0(): int64
+	BuildingLayer__clinit()
+	local l_nullAnimationInterfaceFactoryInterface: int64 = NullAnimationFactory__s_getFactoryInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nullIndexedAnimationInterfaceFactoryInterface: int64 = NullIndexedAnimationFactory__s_getFactoryInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t0: int64 = RemoteInfo__sget_REMOTE_INFO() local jv_t1: int64 = SimulatedBuildingPropertiesFactory__s_getInstance_0() local jv_t2: int64 = AdvancedRTSProperties__s_createPropertiesSimulated_0() local jv_t3: int64 = jgetf_NULL_GROUP_ARRAY(GroupFactory__s_getInstance_0()) local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t6: int64 = Health__sget_NULL_HEALTH() local jv_t7: int64 = NullRTSFormInputFactory__s_getInstance_0() local jv_t8: int64 = l_nullAnimationInterfaceFactoryInterface local jv_t9: int64 = l_nullIndexedAnimationInterfaceFactoryInterface local jv_t10: int64 = l_nullAnimationInterfaceFactoryInterface local jv_t11: int64 = l_nullAnimationInterfaceFactoryInterface local jv_t12: int64 = l_nullIndexedAnimationInterfaceFactoryInterface local jv_t13: int64 = NullIndexedAnimationFactory__s_getFactoryInstance_0() local jv_t14: int64 = RectangleFactory__sget_SINGLETON() in BuildingLayer__new_17(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, 0, 0) end)
+end
+function BuildingLayer__init_17(this: int64, p_remoteInfo: int64, p_buildingPropertiesFactory: int64, p_advancedRTSProperties: int64, p_groupInterface: int64, p_rootName: int64, p_name: int64, p_healthInterface: int64, p_rtsFormInput: int64, p_animationInterfaceFactoryInterface: int64, p_emptyAnimationInterfaceFactoryInterface: int64, p_baseAnimationInterfaceFactoryInterface: int64, p_buildAnimationInterfaceFactoryInterface: int64, p_verticleBuildAnimationInterfaceFactoryInterface: int64, p_proceduralAnimationInterfaceFactoryInterface: int64, p_rectangle: int64, p_x: int64, p_y: int64): int64
+	local l_remoteInfo: int64 = p_remoteInfo
+	local l_buildingPropertiesFactory: int64 = p_buildingPropertiesFactory
+	local l_advancedRTSProperties: int64 = p_advancedRTSProperties
+	local l_groupInterface: int64 = p_groupInterface
+	local l_rootName: int64 = p_rootName
+	local l_name: int64 = p_name
+	local l_healthInterface: int64 = p_healthInterface
+	local l_rtsFormInput: int64 = p_rtsFormInput
+	local l_animationInterfaceFactoryInterface: int64 = p_animationInterfaceFactoryInterface
+	local l_emptyAnimationInterfaceFactoryInterface: int64 = p_emptyAnimationInterfaceFactoryInterface
+	local l_baseAnimationInterfaceFactoryInterface: int64 = p_baseAnimationInterfaceFactoryInterface
+	local l_buildAnimationInterfaceFactoryInterface: int64 = p_buildAnimationInterfaceFactoryInterface
+	local l_verticleBuildAnimationInterfaceFactoryInterface: int64 = p_verticleBuildAnimationInterfaceFactoryInterface
+	local l_proceduralAnimationInterfaceFactoryInterface: int64 = p_proceduralAnimationInterfaceFactoryInterface
+	local l_rectangle: int64 = p_rectangle
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do local jv_t0: int64 = this local jv_t1: int64 = l_remoteInfo local jv_t2: int64 = NullPathFindingLayer__sget_NULL_PATH_FINDING_LAYER() local jv_t3: int64 = l_advancedRTSProperties local jv_t4: int64 = l_groupInterface local jv_t5: int64 = l_rootName local jv_t6: int64 = l_name local jv_t7: int64 = l_healthInterface local jv_t8: int64 = l_rtsFormInput local jv_t9: int64 = l_animationInterfaceFactoryInterface local jv_t10: int64 = l_emptyAnimationInterfaceFactoryInterface local jv_t11: int64 = l_baseAnimationInterfaceFactoryInterface local jv_t12: int64 = l_buildAnimationInterfaceFactoryInterface local jv_t13: int64 = l_verticleBuildAnimationInterfaceFactoryInterface local jv_t14: int64 = l_proceduralAnimationInterfaceFactoryInterface local jv_t15: int64 = l_rectangle local jv_t16: int64 = l_x local jv_t17: int64 = l_y local jv_t18: int64 = TileLayerPositionIntoViewPosition__new_0() AdvancedRTSGameLayer__init_18(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, jv_t15, jv_t16, jv_t17, jv_t18) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__initFields(this)
+	jm_setCollidableInferface_1__hO(this, CollidableRTSBehavior__new_1(1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t19: int64 = jm_getWaypointBehavior_0(this) local jv_t20: int64 = Waypoint__new_2(this, SelectSound__s_getInstance_0()) jm_setWaypoint_1__hO(jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__uset_damageFloaters(this, jm_getDamageFloaters_1__hO(l_buildingPropertiesFactory, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__uset_damageFloatersPaintableInterface(this, jgetf_damageFloatersPaintableInterface(l_buildingPropertiesFactory))
+	BuildingLayer__uset_healthBar(this, jm_getHealthBar_1__hO(l_buildingPropertiesFactory, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__uset_pathsHashtable(this, jm_getHashtable_0(l_buildingPropertiesFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMaxLevel_1__hI(this, 30)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProductivity_1__hI(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEfficiency_1__hI(this, jm_calculateEfficiency_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__uset_efficiencyPerLevel(this, jm_getEfficiencyPerLevel_1__hO(l_buildingPropertiesFactory, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__uset_efficiency(this, BuildingLayer__uget_efficiencyPerLevel(this))
+	jm_generateMoveOutOfBuildAreaPaths_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BuildingLayer__uset_trackingEvent(this, jm_getTrackingEvent_1__hO(l_buildingPropertiesFactory, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__new_17(p_remoteInfo: int64, p_buildingPropertiesFactory: int64, p_advancedRTSProperties: int64, p_groupInterface: int64, p_rootName: int64, p_name: int64, p_healthInterface: int64, p_rtsFormInput: int64, p_animationInterfaceFactoryInterface: int64, p_emptyAnimationInterfaceFactoryInterface: int64, p_baseAnimationInterfaceFactoryInterface: int64, p_buildAnimationInterfaceFactoryInterface: int64, p_verticleBuildAnimationInterfaceFactoryInterface: int64, p_proceduralAnimationInterfaceFactoryInterface: int64, p_rectangle: int64, p_x: int64, p_y: int64): int64
+	BuildingLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BuildingLayer local jv_t1: int64 = jsize_BuildingLayer in jnew(jv_t0, jv_t1) end)
+	BuildingLayer__init_17(this, p_remoteInfo, p_buildingPropertiesFactory, p_advancedRTSProperties, p_groupInterface, p_rootName, p_name, p_healthInterface, p_rtsFormInput, p_animationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BuildingLayer__m_initVisibility_1__pO(this: int64, p_rtsPlayerLayerInterface: int64): int64
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	local l_advancedRTSPlayerLayerInterface: int64 = l_rtsPlayerLayerInterface
+	if jt(jm_isLocalPlayer_0(l_advancedRTSPlayerLayerInterface)) then
+		BuildingLayer__uset_local(this, 1)
+		jm_addVisibility_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		BuildingLayer__uset_local(this, 0)
+	end
+	AdvancedRTSGameLayer__m_initVisibility_1__hO(this, l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_construct_1__pO(this: int64, p_rtsPlayerLayerInterface: int64): int64
+	local l_rtsPlayerLayerInterface: int64 = p_rtsPlayerLayerInterface
+	AdvancedRTSGameLayer__m_construct_1__hO(this, l_rtsPlayerLayerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerInterface_1__hO(TrackingEventHandler__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_onMovement_1__pO(this: int64, p_trackingEvent: int64): int64
+	local l_trackingEvent: int64 = p_trackingEvent
+	while true do
+		local l_layerInterface: int64 = jm_getLayerInterface_0(l_trackingEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		if (do local jl_t0: int64 = jr_aget(jm_getGroupInterface_0(l_layerInterface), 0) in (jl_t0 ~= jr_aget(jm_getGroupInterface_0(this), 0)) end) then
+			jm_onMovementFound_1__hO(l_layerInterface, BuildingLayer__uget_trackingEvent(this))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t1: int64 = BuildingLayer__uget_logUtil(this) local jv_t2: int64 = jgetf_EXCEPTION(BuildingLayer__uget_commonStrings(this)) local jv_t3: int64 = this local jv_t4: int64 = jr_str("onMovement") local jv_t5: int64 = l_e jm_put_4__hSOSU(jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_processBuiltTick_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	if jt(jm_isDamaged_0(jm_getHealthInterface_0(this))) then
+		jm_setAnimationInterface_1__hU(this, BuildingLayer__uget_destroyAnimationInterface(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) then
+		if jt(jm_isReadyForExplosion_0(this)) then
+			local l_currentFrame: int64 = jm_getFrame_0(BuildingLayer__uget_destroyAnimationInterface(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_size: int64 = ji((jm_getSize_0(BuildingLayer__uget_destroyAnimationInterface(this)) - 1))
+			if (jexc ~= 0) then
+				return 0
+			end
+			if ((l_currentFrame == l_size) and jt(jnot(jm_isTimeTNT_0(BuildingLayer__uget_timeDelayHelper(this))))) then
+				if jt(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) then
+					jm_setDestroyed_1__hZ(this, 1)
+					if (jexc ~= 0) then
+						return 0
+					end
+				end
+			else
+				jm_nextFrame_0(BuildingLayer__uget_destroyAnimationInterface(this))
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		else
+			jm_setAnimationInterface_1__hU(this, BuildingLayer__uget_destroyAnimationInterface(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = ExplosionBasicSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_onSmallShakeEvent_0(BuildingLayer__uget_shakeListener(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = BuildingLayer__uget_vibration(this) local jv_t3: int64 = BuildingLayer__uget_duration(this) jm_vibrate_3__hUII(jv_t2, jv_t3, 0, 0) end
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setStartTimeTNT_0(BuildingLayer__uget_timeDelayHelper(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setReadyForExplosion_1__hZ(this, 1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+		AdvancedRTSGameLayer__m_processBuiltTick_1__hO(this, l_allBinaryLayerManager)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_nextFrame_0(BuildingLayer__uget_indexedButShouldBeRotationAnimationInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_calculateEfficiency_0(this: int64): int64
+	return BuildingLayer__uget_efficiencyPerLevel(this)
+end
+function BuildingLayer__m_getCost_0(this: int64): int64
+	local l_total: int64 = (do local jv_t1: int64 = RTSLayerUtil__s_getInstance_0() local jv_t2: int64 = (ji((do local jl_t0: int64 = jm_getLevel_0(this) in (jl_t0 * jm_getBuildingLevelCost_0(this)) end))) in jm_getCostExponential_1__hL(jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ji(l_total)
+end
+function BuildingLayer__m_getDowngradeCost_0(this: int64): int64
+	local l_downgradeCost: int64 = (do local jv_t1: int64 = RTSLayerUtil__s_getInstance_0() local jv_t2: int64 = (ji((do local jl_t0: int64 = (ji((jm_getLevel_0(this) - 1))) in (jl_t0 * jm_getBuildingLevelCost_0(this)) end))) in jm_getCostExponential_1__hL(jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = BuildingLayer__uget_logUtil(this) local jv_t4: int64 = jr_concat(jr_str("Cost: "), jr_strOfLong(l_downgradeCost)) local jv_t5: int64 = this local jv_t6: int64 = jr_str("getDowngradeCost") jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jidiv(ji((ji(l_downgradeCost) * 9)), 10)
+end
+function BuildingLayer__m_getUpgradeCost_0(this: int64): int64
+	local l_upgradeCost: int64 = (do local jv_t1: int64 = RTSLayerUtil__s_getInstance_0() local jv_t2: int64 = (ji((do local jl_t0: int64 = (ji((jm_getLevel_0(this) + 1))) in (jl_t0 * jm_getBuildingLevelCost_0(this)) end))) in jm_getCostExponential_1__hL(jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ji(l_upgradeCost)
+end
+function BuildingLayer__m_downgrade_0(this: int64): int64
+	AdvancedRTSGameLayer__m_downgrade_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProductivity_1__hI(this, ji((jm_getProductivity_0(this) - 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEfficiency_1__hI(this, ji((do local jl_t0: int64 = jm_getEfficiency_0(this) in (jl_t0 - jm_calculateEfficiency_0(this)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = jm_getHealthInterface_0(this) local jv_t3: int64 = ji((do local jl_t1: int64 = jm_getMaxHealth_0(jm_getHealthInterface_0(this)) in (jl_t1 - (ji(((ji((jm_getLevel_0(this) + 1))) * 100)))) end)) jm_setMaxHealth_1__hI(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_upgrade_0(this: int64): int64
+	AdvancedRTSGameLayer__m_upgrade_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProductivity_1__hI(this, ji((jm_getProductivity_0(this) + 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEfficiency_1__hI(this, ji((do local jl_t0: int64 = jm_getEfficiency_0(this) in (jl_t0 + jm_calculateEfficiency_0(this)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = jm_getHealthInterface_0(this) local jv_t3: int64 = ji((do local jl_t1: int64 = jm_getMaxHealth_0(jm_getHealthInterface_0(this)) in (jl_t1 + (ji((jm_getLevel_0(this) * 100)))) end)) jm_setMaxHealth_1__hI(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_getBuildingLevelCost_0(this: int64): int64
+	return BuildingLayer__uget_buildingLevelCost(this)
+end
+function BuildingLayer__m_setBuildingLevelCost_1__pI(this: int64, p_buildingLevelCost: int64): int64
+	local l_buildingLevelCost: int64 = p_buildingLevelCost
+	BuildingLayer__uset_buildingLevelCost(this, l_buildingLevelCost)
+	return 0
+end
+function BuildingLayer__m_getProductivity_0(this: int64): int64
+	return BuildingLayer__uget_productivity(this)
+end
+function BuildingLayer__m_setProductivity_1__pI(this: int64, p_productivity: int64): int64
+	local l_productivity: int64 = p_productivity
+	BuildingLayer__uset_productivity(this, l_productivity)
+	return 0
+end
+function BuildingLayer__m_getEfficiency_0(this: int64): int64
+	return BuildingLayer__uget_efficiency(this)
+end
+function BuildingLayer__m_setEfficiency_1__pI(this: int64, p_efficiency: int64): int64
+	local l_efficiency: int64 = p_efficiency
+	BuildingLayer__uset_efficiency(this, l_efficiency)
+	return 0
+end
+function BuildingLayer__m_generateMoveOutOfBuildAreaPaths_0(this: int64): int64
+	local l_occupyList: int64 = jm_getOccupyingGeographicMapCellPositionList_0(BuildingLayer__uget_geographicMapCellPositionAreaBase(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_surroundList: int64 = jm_getSurroundingGeographicMapCellPositionList_0(BuildingLayer__uget_geographicMapCellPositionAreaBase(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_NO_DIRECTION: int64 = jgetf_NO_DIRECTION(DirectionFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapDirectionUtil: int64 = GeographicMapDirectionUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pathsList: int64 = 0
+	local l_occupyGeographicMapCellPosition: int64 = 0
+	local l_surroundGeographicMapCellPosition: int64 = 0
+	local l_list: int64 = 0
+	do
+		local l_index2: int64 = ji((jm_size_0(l_occupyList) - 1))
+		local jfirst_N90315: boolean = true
+		while true do
+			if (not jfirst_N90315) then
+				l_index2 = ji((l_index2 - 1))
+			end
+			jfirst_N90315 = false
+			if (not (l_index2 >= 0)) then
+				break
+			end
+			l_pathsList = BasicArrayListD__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			l_occupyGeographicMapCellPosition = jm_get_1__hI(l_occupyList, l_index2)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_index: int64 = ji((jm_size_0(l_surroundList) - 1))
+				local jfirst_N90408: boolean = true
+				while true do
+					if (not jfirst_N90408) then
+						l_index = ji((l_index - 1))
+					end
+					jfirst_N90408 = false
+					if (not (l_index >= 0)) then
+						break
+					end
+					l_surroundGeographicMapCellPosition = jm_get_1__hI(l_surroundList, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					if (jm_getEightDirectionFromCellPositionToAdjacentCellPosition_2__hOO(l_geographicMapDirectionUtil, l_surroundGeographicMapCellPosition, l_occupyGeographicMapCellPosition) ~= l_NO_DIRECTION) then
+						l_list = BasicArrayListS__new_1(1)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_add_1__hO(l_list, l_surroundGeographicMapCellPosition)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_add_1__hO(l_pathsList, l_list)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_put_2__hOO(BuildingLayer__uget_pathsHashtable(this), l_occupyGeographicMapCellPosition, l_pathsList)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_getMoveOutOfBuildAreaPath_1__pO(this: int64, p_geographicMapCellPosition: int64): int64
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	local l_pathsList: int64 = jm_get_1__hO(BuildingLayer__uget_pathsHashtable(this), l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_pathsList
+end
+function BuildingLayer__m_getEndGeographicMapCellPositionList_0(this: int64): int64
+	return jm_getSurroundingGeographicMapCellPositionList_0(BuildingLayer__uget_geographicMapCellPositionAreaBase(this))
+end
+function BuildingLayer__m_shouldHandleStartSameAsEnd_0(this: int64): int64
+	return 0
+end
+function BuildingLayer__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	if jt(jm_isVisible_0(this)) then
+		AdvancedRTSGameLayer__m_paint_1__hO(this, l_graphics)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_paint_1__hO(BuildingLayer__uget_damageFloatersPaintableInterface(this), l_graphics)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_paint_1__hO(BuildingLayer__uget_healthBar(this), l_graphics)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BuildingLayer__m_damage_2__pII(this: int64, p_damage: int64, p_damageType: int64): int64
+	local l_damage: int64 = p_damage
+	local l_damageType: int64 = p_damageType
+	AdvancedRTSGameLayer__m_damage_2__hII(this, l_damage, l_damageType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hI(BuildingLayer__uget_damageFloaters(this), l_damage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_damage > 0) then
+		jm_damage_1__hI(jm_getHealthInterface_0(this), l_damage)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BuildingLayer__m_getDamage_1__pI(this: int64, p_damageType: int64): int64
+	local l_damageType: int64 = p_damageType
+	return 0
+end
+function BuildingLayer__m_addVisibility_0(this: int64): int64
+	local l_geographicMapCellPositionArea: int64 = BuildingLayer__uget_geographicMapCellPositionAreaBase(this)
+	local l_occupyList: int64 = jm_getOccupyingGeographicMapCellPositionList_0(l_geographicMapCellPositionArea)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addStationaryCellPositions_1__hO(VisibleCellPositionsSingleton__s_getInstance_0(), l_occupyList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_surroundList: int64 = jm_getSurroundingGeographicMapCellPositionList_0(l_geographicMapCellPositionArea)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addStationaryCellPositions_1__hO(VisibleCellPositionsSingleton__s_getInstance_0(), l_surroundList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_removeVisibility_0(this: int64): int64
+	local l_occupyList: int64 = jm_getOccupyingGeographicMapCellPositionList_0(BuildingLayer__uget_geographicMapCellPositionAreaBase(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeStationaryCellPositions_1__hO(VisibleCellPositionsSingleton__s_getInstance_0(), l_occupyList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_surroundList: int64 = jm_getSurroundingGeographicMapCellPositionList_0(BuildingLayer__uget_geographicMapCellPositionAreaBase(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeStationaryCellPositions_1__hO(VisibleCellPositionsSingleton__s_getInstance_0(), l_surroundList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BuildingLayer__m_setDestroyed_1__pZ(this: int64, p_destroyed: int64): int64
+	local l_destroyed: int64 = p_destroyed
+	AdvancedRTSGameLayer__m_setDestroyed_1__hZ(this, l_destroyed)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isDestroyed_0(this)) then
+		jm_removeAll_1__hO(DropCellPositionHistory__s_getInstance_0(), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_removeListener_1__hO(TrackingEventHandler__s_getInstance_0(), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(BuildingLayer__uget_local(this)) then
+			jm_removeVisibility_0(this)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if jt(jnot(jm_isAlive_0(jm_getHealthInterface_0(this)))) then
+			local l_damage: int64 = jm_getMaxHealth_0(jm_getHealthInterface_0(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+			if (l_damage > 10) then
+				do local jv_t0: int64 = SecondaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = ExplosionBasicSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+				if (jexc ~= 0) then
+					return 0
+				end
+				if (l_damage < 100) then
+					jm_onSmallShakeEvent_0(BuildingLayer__uget_shakeListener(this))
+					if (jexc ~= 0) then
+						return 0
+					end
+					do local jv_t2: int64 = BuildingLayer__uget_vibration(this) local jv_t3: int64 = BuildingLayer__uget_duration(this) jm_vibrate_3__hUII(jv_t2, jv_t3, 0, 0) end
+					if (jexc ~= 0) then
+						return 0
+					end
+				elseif (l_damage < 1000) then
+					jm_onMediumShakeEvent_0(BuildingLayer__uget_shakeListener(this))
+					if (jexc ~= 0) then
+						return 0
+					end
+					do local jv_t4: int64 = BuildingLayer__uget_vibration(this) local jv_t5: int64 = ji((BuildingLayer__uget_duration(this) * 2)) jm_vibrate_3__hUII(jv_t4, jv_t5, 0, 0) end
+					if (jexc ~= 0) then
+						return 0
+					end
+				elseif (l_damage < 3000) then
+					jm_onLargeShakeEvent_0(BuildingLayer__uget_shakeListener(this))
+					if (jexc ~= 0) then
+						return 0
+					end
+					do local jv_t6: int64 = BuildingLayer__uget_vibration(this) local jv_t7: int64 = ji((BuildingLayer__uget_duration(this) * 4)) jm_vibrate_3__hUII(jv_t6, jv_t7, 0, 0) end
+					if (jexc ~= 0) then
+						return 0
+					end
+				end
+			end
+		end
+	end
+	return 0
+end
+function BuildingLayer__m_createHudPaintable_0(this: int64): int64
+	local l_buildingInfoHudPaintable: int64 = BuildingInfoHudPaintable__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setBasicColorP_1__hU(l_buildingInfoHudPaintable, jm_getForegroundBasicColor_0(BuildingLayer__uget_allBinaryGameLayerManagerP(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRtsLayer_1__hO(l_buildingInfoHudPaintable, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_buildingInfoHudPaintable
+end
+function BuildingLayer__m_getHudPaintable_0(this: int64): int64
+	local l_buildingInfoHudPaintable: int64 = BuildingInfoHudPaintable__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_buildingInfoHudPaintable
+end
+function BuildingLayer__m_getType_0(this: int64): int64
+	return BuildingLayer__s_getStaticType_0()
+end
+function BuildingLayer__s_getStaticType_0(): int64
+	BuildingLayer__clinit()
+	return 2
+end
+function BuildingLayer__m_getRotationAnimationInterface_0(this: int64): int64
+	return AdvancedRTSGameLayer__m_getRotationAnimationInterface_0(this)
+end
+function BuildingLayer__m_setFrame_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	AdvancedRTSGameLayer__m_setFrame_1__hI(this, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

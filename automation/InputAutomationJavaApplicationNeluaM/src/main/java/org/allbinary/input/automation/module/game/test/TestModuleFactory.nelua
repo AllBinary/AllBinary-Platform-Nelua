@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.input.automation.module.game.test
+-- jclass TestModuleFactory extends AbstractInputAutomationFactory
+-- jfield TestModuleFactory blankModuleConfigurationJPanel
+global TestModuleFactory__sinit: int64 = 0
+global TestModuleFactory__sv_NAME: int64 = 0
+function TestModuleFactory__sget_NAME(): int64
+	TestModuleFactory__clinit()
+	return TestModuleFactory__sv_NAME
+end
+function TestModuleFactory__sset_NAME(v: int64): int64
+	TestModuleFactory__clinit()
+	TestModuleFactory__sv_NAME = v
+	return v
+end
+function TestModuleFactory__clinit(): int64
+	if (TestModuleFactory__sinit ~= 0) then
+		return 0
+	end
+	TestModuleFactory__sinit = 1
+	AbstractInputAutomationFactory__clinit()
+	TestModuleFactory__sv_NAME = jr_concat(jr_str("Test New Game"), InputAutomationModuleData__sget_MODULE_NAME_END())
+	return 0
+end
+function TestModuleFactory__initFields(this: int64): int64
+	return 0
+end
+function TestModuleFactory__init_0(this: int64): int64
+	do local jv_t0: int64 = this local jv_t1: int64 = TestModuleFactory__uget_NAME(this) local jv_t2: int64 = BlankModuleConfigurationJPanel__new_0() AbstractInputAutomationFactory__init_2(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	TestModuleFactory__initFields(this)
+	return 0
+end
+function TestModuleFactory__new_0(): int64
+	TestModuleFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TestModuleFactory local jv_t1: int64 = jsize_TestModuleFactory in jnew(jv_t0, jv_t1) end)
+	TestModuleFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TestModuleFactory__m_getName_0(this: int64): int64
+	return TestModuleFactory__sget_NAME()
+end
+function TestModuleFactory__m_getConfigurationJPanel_0(this: int64): int64
+	return TestModuleFactory__uget_blankModuleConfigurationJPanel(this)
+end
+function TestModuleFactory__m_getInstance_0(this: int64): int64
+	return 0
+end
+

@@ -1,0 +1,223 @@
+-- jpackage org.allbinary.game.resource
+-- jclass FeaturedResourceFactory extends Object
+-- jfield FeaturedResourceFactory logUtil list commonStrings ANIMATION_FEATURES IMAGE_LABEL IMAGE_GRAPHICS_ARRAY IMAGE_GRAPHICS_ROTATION SPRITE_QUARTER SPRITE_FULL IS_LOADING_LEVEL_LABEL IS_FEATURE GAME_FEATURE_CONTROLLED
+global FeaturedResourceFactory__sinit: int64 = 0
+function FeaturedResourceFactory__clinit(): int64
+	if (FeaturedResourceFactory__sinit ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function FeaturedResourceFactory__initFields(this: int64): int64
+	FeaturedResourceFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_ANIMATION_FEATURES(this, jr_str("Animation Features: Vector: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_IMAGE_LABEL(this, jr_str(" Image: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_IMAGE_GRAPHICS_ARRAY(this, jr_str("Image Array: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_IMAGE_GRAPHICS_ROTATION(this, jr_str("Image Rotate: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_SPRITE_QUARTER(this, jr_str(" Sprite Quarter: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_SPRITE_FULL(this, jr_str(" Sprite Full: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_IS_LOADING_LEVEL_LABEL(this, jr_str(" isLoadingLevel "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_IS_FEATURE(this, jr_str(" isFeature: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__uset_GAME_FEATURE_CONTROLLED(this, jr_str("GameFeatureControlledInterface: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FeaturedResourceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceFactory__initFields(this)
+	return 0
+end
+function FeaturedResourceFactory__new_0(): int64
+	FeaturedResourceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FeaturedResourceFactory local jv_t1: int64 = jsize_FeaturedResourceFactory in jnew(jv_t0, jv_t1) end)
+	FeaturedResourceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FeaturedResourceFactory__m_init_1__pI(this: int64, p_level: int64): int64
+	local l_level: int64 = p_level
+	local l_size: int64 = jm_size_0(FeaturedResourceFactory__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N68986: boolean = true
+		while true do
+			if (not jfirst_N68986) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68986 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_featureInterface: int64 = jr_aget(jgetf_objectArray(FeaturedResourceFactory__uget_list(this)), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_isLoadingLevel: int64 = jm_isLoadingLevel_1__hI(l_featureInterface, l_level)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_isFeature: int64 = jm_isFeature_0(l_featureInterface)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t12: int64 = FeaturedResourceFactory__uget_logUtil(this) local jv_t13: int64 = jm_toString_0(jm_appendboolean_1__hZ((do local jv_t10: int64 = jm_appendboolean_1__hZ((do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = FeaturedResourceFactory__uget_GAME_FEATURE_CONTROLLED(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_0(l_featureInterface) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = FeaturedResourceFactory__uget_IS_LOADING_LEVEL_LABEL(this) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jm_getLevelString_1__hI(ResourceLoadingLevelFactory__s_getInstance_0(), l_level) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jgetf_COLON_SEP(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t8, jv_t9) end), l_isLoadingLevel) local jv_t11: int64 = FeaturedResourceFactory__uget_IS_FEATURE(this) in jm_append_1__hS(jv_t10, jv_t11) end), l_isFeature)) local jv_t14: int64 = this local jv_t15: int64 = jgetf_INIT(FeaturedResourceFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				break
+			end
+			if (jt(l_isLoadingLevel) and jt(l_isFeature)) then
+				jm_init_1__hI(l_featureInterface, l_level)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_graphicsFeatureFactory: int64 = GraphicsFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, FeaturedResourceFactory__uget_ANIMATION_FEATURES(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hU(l_features, jgetf_VECTOR_GRAPHICS(l_graphicsFeatureFactory)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, FeaturedResourceFactory__uget_IMAGE_LABEL(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hU(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = FeaturedResourceFactory__uget_logUtil(this) local jv_t17: int64 = jm_toString_0(l_stringBuffer) local jv_t18: int64 = this local jv_t19: int64 = jgetf_INIT(FeaturedResourceFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t16, jv_t17, jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_IMAGE_GRAPHICS(l_graphicsFeatureFactory))) then
+		jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, FeaturedResourceFactory__uget_IMAGE_GRAPHICS_ARRAY(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hU(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, FeaturedResourceFactory__uget_IMAGE_GRAPHICS_ROTATION(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hU(l_features, jgetf_IMAGE_TO_ARRAY_GRAPHICS(l_graphicsFeatureFactory)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, FeaturedResourceFactory__uget_SPRITE_QUARTER(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hU(l_features, jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS(l_graphicsFeatureFactory)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, FeaturedResourceFactory__uget_SPRITE_FULL(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hU(l_features, jgetf_SPRITE_FULL_GRAPHICS(l_graphicsFeatureFactory)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t20: int64 = FeaturedResourceFactory__uget_logUtil(this) local jv_t21: int64 = jm_toString_0(l_stringBuffer) local jv_t22: int64 = this local jv_t23: int64 = jgetf_INIT(FeaturedResourceFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function FeaturedResourceFactory__m_clear_0(this: int64): int64
+	jm_clear_0(FeaturedResourceFactory__uget_list(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FeaturedResourceFactory__m_add_1__pO(this: int64, p_featureInterface: int64): int64
+	local l_featureInterface: int64 = p_featureInterface
+	do local jv_t4: int64 = FeaturedResourceFactory__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_LABEL(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_featureInterface) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ADD(FeaturedResourceFactory__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hO(FeaturedResourceFactory__uget_list(this), l_featureInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FeaturedResourceFactory__m_getList_0(this: int64): int64
+	return FeaturedResourceFactory__uget_list(this)
+end
+

@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.media.audio
+-- jclass FireworksSound extends CompositeSound
+global FireworksSound__sinit: int64 = 0
+global FireworksSound__sv_soundInterface: int64 = 0
+function FireworksSound__sget_soundInterface(): int64
+	FireworksSound__clinit()
+	return FireworksSound__sv_soundInterface
+end
+function FireworksSound__sset_soundInterface(v: int64): int64
+	FireworksSound__clinit()
+	FireworksSound__sv_soundInterface = v
+	return v
+end
+function FireworksSound__clinit(): int64
+	if (FireworksSound__sinit ~= 0) then
+		return 0
+	end
+	FireworksSound__sinit = 1
+	CompositeSound__clinit()
+	FireworksSound__sv_soundInterface = FireworksSound__new_0()
+	return 0
+end
+function FireworksSound__initFields(this: int64): int64
+	return 0
+end
+function FireworksSound__init_0(this: int64): int64
+	CompositeSound__init_1(this, jr_str("resource:/wav/fireworks.wav"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FireworksSound__initFields(this)
+	return 0
+end
+function FireworksSound__new_0(): int64
+	FireworksSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FireworksSound local jv_t1: int64 = jsize_FireworksSound in jnew(jv_t0, jv_t1) end)
+	FireworksSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FireworksSound__s_getInstance_0(): int64
+	FireworksSound__clinit()
+	return FireworksSound__sget_soundInterface()
+end
+

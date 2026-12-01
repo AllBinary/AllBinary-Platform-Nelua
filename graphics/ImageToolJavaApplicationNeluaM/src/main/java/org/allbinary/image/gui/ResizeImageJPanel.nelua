@@ -1,0 +1,796 @@
+-- jpackage org.allbinary.image.gui
+-- jclass ResizeImageJPanel extends JPanel implements ImageProcessorInputCompositeInterface
+-- jfield ResizeImageJPanel logUtil commonStrings imageProcessorInput aboveJButton adjustFor16AboveJButton adjustFor16BelowJButton floatPercentJTextField jComboBox1 jLabel1 jLabel2 jLabel3 jTextField1 jTextField2 updateJButton
+global ResizeImageJPanel__sinit: int64 = 0
+function ResizeImageJPanel__clinit(): int64
+	if (ResizeImageJPanel__sinit ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function ResizeImageJPanel__initFields(this: int64): int64
+	ResizeImageJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__init_1(this: int64, p_imageProcessorInput: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__initFields(this)
+	ResizeImageJPanel__u_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_imageProcessorInput(this, l_imageProcessorInput)
+	local l_numberStringArray: int64 = jr_newArray(101)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(l_numberStringArray, 0, jr_strOfLong((-1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 1
+		local jfirst_N72797: boolean = true
+		while true do
+			if (not jfirst_N72797) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72797 = false
+			if (not (l_index < 100)) then
+				break
+			end
+			jr_aset(l_numberStringArray, l_index, jr_strOfLong(l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ResizeImageJPanel__uget_jComboBox1(this) local jv_t1: int64 = DefaultComboBoxModel__new_1(l_numberStringArray) jm_setModel_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_araster: int64 = jm_getAlphaRaster_0(jr_aget(jm_getBufferedImageArray_0(ResizeImageJPanel__uget_imageProcessorInput(this)), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_araster == 0) then
+		jr_println(jr_str("there is no Alpha channel!!!!!!!!!"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jr_println(jr_str("Alpha channel found !"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ResizeImageJPanel__new_1(p_imageProcessorInput: int64): int64
+	ResizeImageJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel local jv_t1: int64 = jsize_ResizeImageJPanel in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel__init_1(this, p_imageProcessorInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel__m_process_0(this: int64): int64
+	jm_start_0(ResizeImageJPanel_1__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_update_0(this: int64): int64
+	jm_start_0(ResizeImageJPanel_2__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_updateFor16Above_0(this: int64): int64
+	jm_start_0(ResizeImageJPanel_3__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_updateFor16Below_0(this: int64): int64
+	jm_start_0(ResizeImageJPanel_4__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_getImageProcessorInput_0(this: int64): int64
+	return ResizeImageJPanel__uget_imageProcessorInput(this)
+end
+function ResizeImageJPanel__m_setImageProcessorInput_1__pO(this: int64, p_imageProcessorInput: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	ResizeImageJPanel__uset_imageProcessorInput(this, l_imageProcessorInput)
+	return 0
+end
+function ResizeImageJPanel__m_initComponents_0(this: int64): int64
+	ResizeImageJPanel__uset_jLabel1(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_jComboBox1(this, JComboBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_aboveJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_jTextField1(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_jLabel2(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_jLabel3(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_jTextField2(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_updateJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_floatPercentJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_adjustFor16AboveJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel__uset_adjustFor16BelowJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_jLabel1(this), jr_str("Percent:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = ResizeImageJPanel__uget_jComboBox1(this) local jv_t2: int64 = DefaultComboBoxModel__new_1((do local ja_t0: [4]int64 = {jr_str("Item 1"), jr_str("Item 2"), jr_str("Item 3"), jr_str("Item 4")} in jr_arrayOfN((@*[0]int64)(&ja_t0), 4) end)) jm_setModel_1__hO(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_aboveJButton(this), jr_str("Process"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = ResizeImageJPanel__uget_aboveJButton(this) local jv_t4: int64 = ResizeImageJPanel_5__new_1(this) jm_addActionListener_1__hO(jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_jLabel2(this), jr_str("Width:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_jLabel3(this), jr_str("Height:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_updateJButton(this), jr_str("Update"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = ResizeImageJPanel__uget_updateJButton(this) local jv_t6: int64 = ResizeImageJPanel_6__new_1(this) jm_addActionListener_1__hO(jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_floatPercentJTextField(this), jr_str("-1.000000"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = ResizeImageJPanel__uget_floatPercentJTextField(this) local jv_t8: int64 = Dimension__new_2(120, 22) jm_setMinimumSize_1__hO(jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_adjustFor16AboveJButton(this), jr_str("Adjust for 16 Above"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this) local jv_t10: int64 = ResizeImageJPanel_7__new_1(this) jm_addActionListener_1__hO(jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ResizeImageJPanel__uget_adjustFor16BelowJButton(this), jr_str("Adjust for 16 Below"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t11: int64 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this) local jv_t12: int64 = ResizeImageJPanel_8__new_1(this) jm_addActionListener_1__hO(jv_t11, jv_t12) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t59: int64 = (do local jv_t49: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t50: int64 = (do local jv_t46: int64 = (do local jv_t44: int64 = (do local jv_t33: int64 = (do local jv_t31: int64 = (do local jv_t21: int64 = (do local jv_t19: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)) local jv_t20: int64 = (do local jv_t17: int64 = (do local jv_t15: int64 = (do local jv_t13: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t14: int64 = ResizeImageJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t13, jv_t14) end) local jv_t16: int64 = ResizeImageJPanel__uget_jLabel2(this) in jm_addComponent_1__hO(jv_t15, jv_t16) end) local jv_t18: int64 = ResizeImageJPanel__uget_jLabel3(this) in jm_addComponent_1__hO(jv_t17, jv_t18) end) in jm_addGroup_1__hU(jv_t19, jv_t20) end) local jv_t22: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t21, jv_t22) end) local jv_t32: int64 = (do local jv_t29: int64 = (do local jv_t27: int64 = (do local jv_t23: int64 = jm_createParallelGroup_2__hUZ(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment()), 0) local jv_t24: int64 = ResizeImageJPanel__uget_jComboBox1(this) local jv_t25: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t26: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOIUI(jv_t23, jv_t24, 0, jv_t25, jv_t26) end) local jv_t28: int64 = ResizeImageJPanel__uget_jTextField1(this) in jm_addComponent_1__hO(jv_t27, jv_t28) end) local jv_t30: int64 = ResizeImageJPanel__uget_jTextField2(this) in jm_addComponent_1__hO(jv_t29, jv_t30) end) in jm_addGroup_1__hU(jv_t31, jv_t32) end) local jv_t34: int64 = jgetf_UNRELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t33, jv_t34) end) local jv_t45: int64 = (do local jv_t42: int64 = (do local jv_t40: int64 = (do local jv_t35: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t36: int64 = ResizeImageJPanel__uget_floatPercentJTextField(this) local jv_t37: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t38: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t39: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t35, jv_t36, jv_t37, jv_t38, jv_t39) end) local jv_t41: int64 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this) in jm_addComponent_1__hO(jv_t40, jv_t41) end) local jv_t43: int64 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this) in jm_addComponent_1__hO(jv_t42, jv_t43) end) in jm_addGroup_1__hU(jv_t44, jv_t45) end) local jv_t47: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t48: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hUI(jv_t46, jv_t47, jv_t48) end) in jm_addGroup_1__hU(jv_t49, jv_t50) end) local jv_t60: int64 = (do local jv_t57: int64 = (do local jv_t55: int64 = (do local jv_t53: int64 = (do local jv_t51: int64 = jm_createSequentialGroup_0(l_layout) local jv_t52: int64 = ResizeImageJPanel__uget_updateJButton(this) in jm_addComponent_1__hO(jv_t51, jv_t52) end) local jv_t54: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t53, jv_t54) end) local jv_t56: int64 = ResizeImageJPanel__uget_aboveJButton(this) in jm_addComponent_1__hO(jv_t55, jv_t56) end) local jv_t58: int64 = Short__sget_MAX_VALUE() in jm_addGap_3__hIII(jv_t57, 0, 250, jv_t58) end) in jm_addGroup_1__hU(jv_t59, jv_t60) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t109: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t110: int64 = (do local jv_t107: int64 = (do local jv_t105: int64 = jm_addGap_3__hIII((do local jv_t99: int64 = (do local jv_t88: int64 = (do local jv_t86: int64 = (do local jv_t75: int64 = (do local jv_t73: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)) local jv_t74: int64 = (do local jv_t68: int64 = (do local jv_t63: int64 = (do local jv_t61: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t62: int64 = ResizeImageJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t61, jv_t62) end) local jv_t64: int64 = ResizeImageJPanel__uget_jComboBox1(this) local jv_t65: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t66: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t67: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t63, jv_t64, jv_t65, jv_t66, jv_t67) end) local jv_t69: int64 = ResizeImageJPanel__uget_floatPercentJTextField(this) local jv_t70: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t71: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t72: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t68, jv_t69, jv_t70, jv_t71, jv_t72) end) in jm_addGroup_1__hU(jv_t73, jv_t74) end) local jv_t76: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t75, jv_t76) end) local jv_t87: int64 = (do local jv_t84: int64 = (do local jv_t82: int64 = (do local jv_t77: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t78: int64 = ResizeImageJPanel__uget_jTextField1(this) local jv_t79: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t80: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t81: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t77, jv_t78, jv_t79, jv_t80, jv_t81) end) local jv_t83: int64 = ResizeImageJPanel__uget_jLabel2(this) in jm_addComponent_1__hO(jv_t82, jv_t83) end) local jv_t85: int64 = ResizeImageJPanel__uget_adjustFor16AboveJButton(this) in jm_addComponent_1__hO(jv_t84, jv_t85) end) in jm_addGroup_1__hU(jv_t86, jv_t87) end) local jv_t89: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t88, jv_t89) end) local jv_t100: int64 = (do local jv_t97: int64 = (do local jv_t92: int64 = (do local jv_t90: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t91: int64 = ResizeImageJPanel__uget_jLabel3(this) in jm_addComponent_1__hO(jv_t90, jv_t91) end) local jv_t93: int64 = ResizeImageJPanel__uget_jTextField2(this) local jv_t94: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t95: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t96: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t92, jv_t93, jv_t94, jv_t95, jv_t96) end) local jv_t98: int64 = ResizeImageJPanel__uget_adjustFor16BelowJButton(this) in jm_addComponent_1__hO(jv_t97, jv_t98) end) in jm_addGroup_1__hU(jv_t99, jv_t100) end), 18, 18, 18) local jv_t106: int64 = (do local jv_t103: int64 = (do local jv_t101: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t102: int64 = ResizeImageJPanel__uget_aboveJButton(this) in jm_addComponent_1__hO(jv_t101, jv_t102) end) local jv_t104: int64 = ResizeImageJPanel__uget_updateJButton(this) in jm_addComponent_1__hO(jv_t103, jv_t104) end) in jm_addGroup_1__hU(jv_t105, jv_t106) end) local jv_t108: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hII(jv_t107, 175, jv_t108) end) in jm_addGroup_1__hU(jv_t109, jv_t110) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_aboveJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_process_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_updateJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_adjustFor16AboveJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateFor16Above_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResizeImageJPanel__m_adjustFor16BelowJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateFor16Below_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_1 extends Thread
+-- jfield ResizeImageJPanel_1 jouter
+-- jouter ResizeImageJPanel_1 ResizeImageJPanel
+function ResizeImageJPanel_1__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_1 local jv_t1: int64 = jsize_ResizeImageJPanel_1 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_1__uset_jouter(this, p_jouter)
+	Thread__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_1__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_imageUtil: int64 = ImageUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_percent: int64 = Integer__s_valueOf_1__hO(jm_getSelectedItem_0(ResizeImageJPanel_1__uget_jComboBox1(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_percentAsFloat: int64 = Float__s_parseFloat_1__hU(jm_getText_0(ResizeImageJPanel_1__uget_floatPercentJTextField(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_imageProcessorInput: int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_1__uget_jouter(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_files: int64 = jm_getFiles_0(l_imageProcessorInput)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_generatedBufferedImageArray: int64 = 0
+		if (jm_intValue_0(l_percentAsFloat) ~= (-1)) then
+			l_generatedBufferedImageArray = jm_createBufferedImage2_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percentAsFloat, 1)
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jm_intValue_0(l_percent) ~= (-1)) then
+			l_generatedBufferedImageArray = jm_createBufferedImageForResize_3__hUOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_percent, 1)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			local l_width: int64 = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField1(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_height: int64 = Integer__s_valueOf_1__hO(jm_getText_0(ResizeImageJPanel_1__uget_jTextField2(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			l_generatedBufferedImageArray = jm_createBufferedImage3_4__hUOOZ(l_imageUtil, jm_getBufferedImageArray_0(l_imageProcessorInput), l_width, l_height, 1)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_araster: int64 = jm_getAlphaRaster_0(jr_aget(l_generatedBufferedImageArray, 0))
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_araster == 0) then
+			jr_println(jr_str("No Alpha Channel In Result"))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jr_println(jr_str("Found Alpha Channel In Result"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_imagePersistanceUtil: int64 = ImagePersistanceUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N74331: boolean = true
+			while true do
+				if (not jfirst_N74331) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N74331 = false
+				if (not (l_index < jr_alen(l_generatedBufferedImageArray))) then
+					break
+				end
+				do local jv_t0: int64 = l_imagePersistanceUtil local jv_t1: int64 = FileWrapperUtil__s_wrapFile_1__hO(jr_aget(l_files, l_index)) local jv_t2: int64 = jr_aget(l_generatedBufferedImageArray, l_index) jm_saveWithBatik_2__hUO(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_repaint_0(jm_getParent_0(ResizeImageJPanel_1__uget_jouter(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t3: int64 = l_logUtil local jv_t4: int64 = jgetf_EXCEPTION(ResizeImageJPanel_1__uget_commonStrings(this)) local jv_t5: int64 = this local jv_t6: int64 = jgetf_RUN(ResizeImageJPanel_1__uget_commonStrings(this)) local jv_t7: int64 = l_e jm_put_4__hSOSU(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_2 extends Thread
+-- jfield ResizeImageJPanel_2 jouter
+-- jouter ResizeImageJPanel_2 ResizeImageJPanel
+function ResizeImageJPanel_2__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_2 local jv_t1: int64 = jsize_ResizeImageJPanel_2 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_2__uset_jouter(this, p_jouter)
+	Thread__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_2__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_imageProcessorInput: int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_2__uget_jouter(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(l_imageProcessorInput)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImage: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N74955: boolean = true
+			while true do
+				if (not jfirst_N74955) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N74955 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_bufferedImage = jr_aget(l_bufferedImageArray, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t0: int64 = ResizeImageJPanel_2__uget_jTextField1(this) local jv_t1: int64 = jr_strOfLong(jm_getWidth_0(l_bufferedImage)) jm_setText_1__hS(jv_t0, jv_t1) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t2: int64 = ResizeImageJPanel_2__uget_jTextField2(this) local jv_t3: int64 = jr_strOfLong(jm_getHeight_0(l_bufferedImage)) jm_setText_1__hS(jv_t2, jv_t3) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_repaint_0(jm_getParent_0(ResizeImageJPanel_2__uget_jouter(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_EXCEPTION(ResizeImageJPanel_2__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(ResizeImageJPanel_2__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_3 extends Thread
+-- jfield ResizeImageJPanel_3 jouter
+-- jouter ResizeImageJPanel_3 ResizeImageJPanel
+function ResizeImageJPanel_3__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_3 local jv_t1: int64 = jsize_ResizeImageJPanel_3 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_3__uset_jouter(this, p_jouter)
+	Thread__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_3__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_imageProcessorInput: int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_3__uget_jouter(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(l_imageProcessorInput)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImage: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N75654: boolean = true
+			while true do
+				if (not jfirst_N75654) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N75654 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_bufferedImage = jr_aget(l_bufferedImageArray, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t0: int64 = ResizeImageJPanel_3__uget_jTextField1(this) local jv_t1: int64 = jr_strOfLong(ji((jidiv(jm_getWidth_0(l_bufferedImage), 16) * 16))) jm_setText_1__hS(jv_t0, jv_t1) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t2: int64 = ResizeImageJPanel_3__uget_jTextField2(this) local jv_t3: int64 = jr_strOfLong(ji((jidiv(jm_getHeight_0(l_bufferedImage), 16) * 16))) jm_setText_1__hS(jv_t2, jv_t3) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_repaint_0(jm_getParent_0(ResizeImageJPanel_3__uget_jouter(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_EXCEPTION(ResizeImageJPanel_3__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(ResizeImageJPanel_3__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_4 extends Thread
+-- jfield ResizeImageJPanel_4 jouter
+-- jouter ResizeImageJPanel_4 ResizeImageJPanel
+function ResizeImageJPanel_4__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_4 local jv_t1: int64 = jsize_ResizeImageJPanel_4 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_4__uset_jouter(this, p_jouter)
+	Thread__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_4__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_imageProcessorInput: int64 = jm_getImageProcessorInput_0(ResizeImageJPanel_4__uget_jouter(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(jm_getBufferedImageArray_0(l_imageProcessorInput))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(l_imageProcessorInput)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImage: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N76389: boolean = true
+			while true do
+				if (not jfirst_N76389) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N76389 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_bufferedImage = jr_aget(l_bufferedImageArray, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t0: int64 = ResizeImageJPanel_4__uget_jTextField1(this) local jv_t1: int64 = jr_strOfLong(ji(((ji(((jidiv(jm_getWidth_0(l_bufferedImage), 16)) + 1))) * 16))) jm_setText_1__hS(jv_t0, jv_t1) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t2: int64 = ResizeImageJPanel_4__uget_jTextField2(this) local jv_t3: int64 = jr_strOfLong(ji(((ji(((jidiv(jm_getHeight_0(l_bufferedImage), 16)) + 1))) * 16))) jm_setText_1__hS(jv_t2, jv_t3) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_repaint_0(jm_getParent_0(ResizeImageJPanel_4__uget_jouter(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_EXCEPTION(ResizeImageJPanel_4__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(ResizeImageJPanel_4__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_5 extends ActionListener
+-- jfield ResizeImageJPanel_5 jouter
+-- jouter ResizeImageJPanel_5 ResizeImageJPanel
+function ResizeImageJPanel_5__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_5__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_5__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_5 local jv_t1: int64 = jsize_ResizeImageJPanel_5 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_5__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_5__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_5__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ResizeImageJPanel_5__u_aboveJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_6 extends ActionListener
+-- jfield ResizeImageJPanel_6 jouter
+-- jouter ResizeImageJPanel_6 ResizeImageJPanel
+function ResizeImageJPanel_6__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_6__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_6__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_6 local jv_t1: int64 = jsize_ResizeImageJPanel_6 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_6__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_6__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_6__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ResizeImageJPanel_6__u_updateJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_7 extends ActionListener
+-- jfield ResizeImageJPanel_7 jouter
+-- jouter ResizeImageJPanel_7 ResizeImageJPanel
+function ResizeImageJPanel_7__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_7__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_7__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_7 local jv_t1: int64 = jsize_ResizeImageJPanel_7 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_7__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_7__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_7__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ResizeImageJPanel_7__u_adjustFor16AboveJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ResizeImageJPanel_8 extends ActionListener
+-- jfield ResizeImageJPanel_8 jouter
+-- jouter ResizeImageJPanel_8 ResizeImageJPanel
+function ResizeImageJPanel_8__clinit(): int64
+	return 0
+end
+function ResizeImageJPanel_8__initFields(this: int64): int64
+	return 0
+end
+function ResizeImageJPanel_8__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ResizeImageJPanel_8 local jv_t1: int64 = jsize_ResizeImageJPanel_8 in jnew(jv_t0, jv_t1) end)
+	ResizeImageJPanel_8__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResizeImageJPanel_8__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResizeImageJPanel_8__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ResizeImageJPanel_8__u_adjustFor16BelowJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

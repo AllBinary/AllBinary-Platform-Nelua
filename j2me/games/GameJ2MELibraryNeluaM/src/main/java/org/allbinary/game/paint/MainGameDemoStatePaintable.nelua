@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.game.paint
+-- jclass MainGameDemoStatePaintable extends Paintable
+-- jfield MainGameDemoStatePaintable ownershipPaintableInterface menuPaintableInterface
+global MainGameDemoStatePaintable__sinit: int64 = 0
+function MainGameDemoStatePaintable__clinit(): int64
+	if (MainGameDemoStatePaintable__sinit ~= 0) then
+		return 0
+	end
+	MainGameDemoStatePaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function MainGameDemoStatePaintable__initFields(this: int64): int64
+	return 0
+end
+function MainGameDemoStatePaintable__init_2(this: int64, p_ownershipPaintableInterface: int64, p_menuPaintableInterface: int64): int64
+	local l_ownershipPaintableInterface: int64 = p_ownershipPaintableInterface
+	local l_menuPaintableInterface: int64 = p_menuPaintableInterface
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MainGameDemoStatePaintable__initFields(this)
+	MainGameDemoStatePaintable__uset_ownershipPaintableInterface(this, l_ownershipPaintableInterface)
+	MainGameDemoStatePaintable__uset_menuPaintableInterface(this, l_menuPaintableInterface)
+	return 0
+end
+function MainGameDemoStatePaintable__new_2(p_ownershipPaintableInterface: int64, p_menuPaintableInterface: int64): int64
+	MainGameDemoStatePaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MainGameDemoStatePaintable local jv_t1: int64 = jsize_MainGameDemoStatePaintable in jnew(jv_t0, jv_t1) end)
+	MainGameDemoStatePaintable__init_2(this, p_ownershipPaintableInterface, p_menuPaintableInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MainGameDemoStatePaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(MainGameDemoStatePaintable__uget_menuPaintableInterface(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(MainGameDemoStatePaintable__uget_ownershipPaintableInterface(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MainGameDemoStatePaintable__m_getOwnershipPaintableInterface_0(this: int64): int64
+	return MainGameDemoStatePaintable__uget_ownershipPaintableInterface(this)
+end
+function MainGameDemoStatePaintable__m_getMenuPaintableInterface_0(this: int64): int64
+	return MainGameDemoStatePaintable__uget_menuPaintableInterface(this)
+end
+

@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.item.special
+-- jclass SpecialItemData extends Object
+global SpecialItemData__sinit: int64 = 0
+global SpecialItemData__sv_START_TIME: int64 = 0
+function SpecialItemData__sget_START_TIME(): int64
+	SpecialItemData__clinit()
+	return SpecialItemData__sv_START_TIME
+end
+function SpecialItemData__sset_START_TIME(v: int64): int64
+	SpecialItemData__clinit()
+	SpecialItemData__sv_START_TIME = v
+	return v
+end
+global SpecialItemData__sv_END_TIME: int64 = 0
+function SpecialItemData__sget_END_TIME(): int64
+	SpecialItemData__clinit()
+	return SpecialItemData__sv_END_TIME
+end
+function SpecialItemData__sset_END_TIME(v: int64): int64
+	SpecialItemData__clinit()
+	SpecialItemData__sv_END_TIME = v
+	return v
+end
+function SpecialItemData__clinit(): int64
+	if (SpecialItemData__sinit ~= 0) then
+		return 0
+	end
+	SpecialItemData__sinit = 1
+	Object__clinit()
+	SpecialItemData__sv_START_TIME = jr_str("SPECIALITEM_START_TIME")
+	SpecialItemData__sv_END_TIME = jr_str("SPECIALITEM_END_TIME")
+	return 0
+end
+function SpecialItemData__initFields(this: int64): int64
+	return 0
+end
+function SpecialItemData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SpecialItemData__initFields(this)
+end
+function SpecialItemData__new_0(): int64
+	SpecialItemData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SpecialItemData local jv_t1: int64 = jsize_SpecialItemData in jnew(jv_t0, jv_t1) end)
+	SpecialItemData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

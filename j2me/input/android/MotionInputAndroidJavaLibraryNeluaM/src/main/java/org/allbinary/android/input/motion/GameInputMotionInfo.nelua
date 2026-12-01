@@ -1,0 +1,37 @@
+-- jpackage org.allbinary.android.input.motion
+-- jclass GameInputMotionInfo extends Object
+-- jfield GameInputMotionInfo MAX_API MAX_POINTERS
+global GameInputMotionInfo__sinit: int64 = 0
+function GameInputMotionInfo__clinit(): int64
+	if (GameInputMotionInfo__sinit ~= 0) then
+		return 0
+	end
+	GameInputMotionInfo__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GameInputMotionInfo__initFields(this: int64): int64
+	return 0
+end
+function GameInputMotionInfo__init_2(this: int64, p_maxApi: int64, p_maxPointers: int64): int64
+	local l_maxApi: int64 = p_maxApi
+	local l_maxPointers: int64 = p_maxPointers
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMotionInfo__initFields(this)
+	GameInputMotionInfo__uset_MAX_API(this, l_maxApi)
+	GameInputMotionInfo__uset_MAX_POINTERS(this, l_maxPointers)
+	return 0
+end
+function GameInputMotionInfo__new_2(p_maxApi: int64, p_maxPointers: int64): int64
+	GameInputMotionInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputMotionInfo local jv_t1: int64 = jsize_GameInputMotionInfo in jnew(jv_t0, jv_t1) end)
+	GameInputMotionInfo__init_2(this, p_maxApi, p_maxPointers)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

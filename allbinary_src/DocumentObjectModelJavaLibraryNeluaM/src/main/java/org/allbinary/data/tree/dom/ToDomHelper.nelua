@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.data.tree.dom
+-- jclass ToDomHelper extends Object
+global ToDomHelper__sinit: int64 = 0
+function ToDomHelper__clinit(): int64
+	if (ToDomHelper__sinit ~= 0) then
+		return 0
+	end
+	ToDomHelper__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ToDomHelper__initFields(this: int64): int64
+	return 0
+end
+function ToDomHelper__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ToDomHelper__initFields(this)
+	return 0
+end
+function ToDomHelper__new_0(): int64
+	ToDomHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ToDomHelper local jv_t1: int64 = jsize_ToDomHelper in jnew(jv_t0, jv_t1) end)
+	ToDomHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ToDomHelper__s_convertNull_1__pS(p_value: int64): int64
+	ToDomHelper__clinit()
+	local l_value: int64 = p_value
+	if (l_value == 0) then
+		l_value = jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_value
+end
+

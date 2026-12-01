@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.logic.visual.transform.info.template
+-- jclass TransformInfoTemplateData extends Object
+-- jfield TransformInfoTemplateData UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+global TransformInfoTemplateData__sinit: int64 = 0
+global TransformInfoTemplateData__sv_instance: int64 = 0
+function TransformInfoTemplateData__sget_instance(): int64
+	TransformInfoTemplateData__clinit()
+	return TransformInfoTemplateData__sv_instance
+end
+function TransformInfoTemplateData__sset_instance(v: int64): int64
+	TransformInfoTemplateData__clinit()
+	TransformInfoTemplateData__sv_instance = v
+	return v
+end
+function TransformInfoTemplateData__clinit(): int64
+	if (TransformInfoTemplateData__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoTemplateData__sinit = 1
+	Object__clinit()
+	TransformInfoTemplateData__sv_instance = TransformInfoTemplateData__new_0()
+	return 0
+end
+function TransformInfoTemplateData__initFields(this: int64): int64
+	TransformInfoTemplateData__uset_UNCRYPTED_EXTENSION(this, jr_str("xsl"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoTemplateData__uset_ENCRYPTED_EXTENSION(this, jr_str("abv"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoTemplateData__s_getInstance_0(): int64
+	TransformInfoTemplateData__clinit()
+	return TransformInfoTemplateData__sget_instance()
+end
+function TransformInfoTemplateData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoTemplateData__initFields(this)
+	return 0
+end
+function TransformInfoTemplateData__new_0(): int64
+	TransformInfoTemplateData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoTemplateData local jv_t1: int64 = jsize_TransformInfoTemplateData in jnew(jv_t0, jv_t1) end)
+	TransformInfoTemplateData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

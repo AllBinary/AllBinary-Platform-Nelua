@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.input.gyro
+-- jclass NoGyroSensor extends AllBinaryOrientationSensor implements AllBinarySensorListener
+global NoGyroSensor__sinit: int64 = 0
+function NoGyroSensor__clinit(): int64
+	if (NoGyroSensor__sinit ~= 0) then
+		return 0
+	end
+	NoGyroSensor__sinit = 1
+	AllBinaryOrientationSensor__clinit()
+	return 0
+end
+function NoGyroSensor__initFields(this: int64): int64
+	return 0
+end
+function NoGyroSensor__init_0(this: int64): int64
+	AllBinaryOrientationSensor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoGyroSensor__initFields(this)
+	do local jv_t0: int64 = NoGyroSensor__uget_logUtil(this) local jv_t1: int64 = jgetf_START(NoGyroSensor__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(NoGyroSensor__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NoGyroSensor__new_0(): int64
+	NoGyroSensor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoGyroSensor local jv_t1: int64 = jsize_NoGyroSensor in jnew(jv_t0, jv_t1) end)
+	NoGyroSensor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoGyroSensor__m_getOrientation_0(this: int64): int64
+	return Orientation__sget_NONE()
+end
+function NoGyroSensor__m_onSensorChange_0(this: int64): int64
+	return 0
+end
+

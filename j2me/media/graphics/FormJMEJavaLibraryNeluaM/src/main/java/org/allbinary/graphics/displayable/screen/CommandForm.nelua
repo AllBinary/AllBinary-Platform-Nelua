@@ -1,0 +1,159 @@
+-- jpackage org.allbinary.graphics.displayable.screen
+-- jclass CommandForm extends Form implements MyCommandInterface MenuListener
+-- jfield CommandForm logUtil commonStrings repaintProcessor commandStack
+global CommandForm__sinit: int64 = 0
+global CommandForm__sv_NULL_COMMAND_FORM: int64 = 0
+function CommandForm__sget_NULL_COMMAND_FORM(): int64
+	CommandForm__clinit()
+	return CommandForm__sv_NULL_COMMAND_FORM
+end
+function CommandForm__sset_NULL_COMMAND_FORM(v: int64): int64
+	CommandForm__clinit()
+	CommandForm__sv_NULL_COMMAND_FORM = v
+	return v
+end
+function CommandForm__clinit(): int64
+	if (CommandForm__sinit ~= 0) then
+		return 0
+	end
+	CommandForm__sinit = 1
+	Form__clinit()
+	CommandForm__sv_NULL_COMMAND_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function CommandForm__initFields(this: int64): int64
+	CommandForm__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandForm__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandForm__uset_repaintProcessor(this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandForm__s_getNullCommandForm_0(): int64
+	CommandForm__clinit()
+	if (do local jl_t0: int64 = CommandForm__sget_NULL_COMMAND_FORM() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		CommandForm__sset_NULL_COMMAND_FORM((do local jv_t1: int64 = NullCommandListener__sget_NULL_COMMAND_LISTENER() local jv_t2: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t3: int64 = jgetf_BLACK(BasicColorFactory__s_getInstance_0()) local jv_t4: int64 = jgetf_WHITE(BasicColorFactory__s_getInstance_0()) in CommandForm__new_4(jv_t1, jv_t2, jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return CommandForm__sget_NULL_COMMAND_FORM()
+end
+function CommandForm__init_4(this: int64, p_commandListener: int64, p_formTitle: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_commandListener: int64 = p_commandListener
+	local l_formTitle: int64 = p_formTitle
+	local l_backgrounBasicColor: int64 = p_backgrounBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	Form__init_1(this, l_formTitle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandForm__initFields(this)
+	CommandForm__uset_commandStack(this, jm_createStack_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		jm_process_0(CommandForm__uget_repaintProcessor(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = CommandForm__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(CommandForm__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(CommandForm__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandForm__new_4(p_commandListener: int64, p_formTitle: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	CommandForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommandForm local jv_t1: int64 = jsize_CommandForm in jnew(jv_t0, jv_t1) end)
+	CommandForm__init_4(this, p_commandListener, p_formTitle, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CommandForm__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	return 0
+end
+function CommandForm__m_open_0(this: int64): int64
+	do local jv_t0: int64 = CommandForm__uget_logUtil(this) local jv_t1: int64 = jgetf_START(CommandForm__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("open") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandForm__m_close_0(this: int64): int64
+	do local jv_t0: int64 = CommandForm__uget_logUtil(this) local jv_t1: int64 = jgetf_START(CommandForm__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CLOSE(CommandForm__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandForm__m_update_0(this: int64): int64
+	jm_process_0(CommandForm__uget_repaintProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandForm__m_getSourceId_0(this: int64): int64
+	return 0
+end
+function CommandForm__m_addCommand_1__pO(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	jm_push_1__hO(CommandForm__uget_commandStack(this), l_command)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Form__m_addCommand_1__hO(this, l_command)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandForm__m_removeAllCommands_0(this: int64): int64
+	local l_size: int64 = jm_size_0(CommandForm__uget_commandStack(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N77903: boolean = true
+		while true do
+			if (not jfirst_N77903) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N77903 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			Form__m_removeCommand_1__hO(this, jm_pop_0(CommandForm__uget_commandStack(this)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

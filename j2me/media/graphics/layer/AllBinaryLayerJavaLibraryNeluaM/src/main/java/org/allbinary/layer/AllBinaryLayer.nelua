@@ -1,0 +1,321 @@
+-- jpackage org.allbinary.layer
+-- jclass AllBinaryLayer extends Layer implements LayerInterface
+-- jfield AllBinaryLayer viewPositionEvent halfWidth halfHeight name viewPosition
+global AllBinaryLayer__sinit: int64 = 0
+global AllBinaryLayer__sv_NULL_ALLBINARY_LAYER: int64 = 0
+function AllBinaryLayer__sget_NULL_ALLBINARY_LAYER(): int64
+	AllBinaryLayer__clinit()
+	return AllBinaryLayer__sv_NULL_ALLBINARY_LAYER
+end
+function AllBinaryLayer__sset_NULL_ALLBINARY_LAYER(v: int64): int64
+	AllBinaryLayer__clinit()
+	AllBinaryLayer__sv_NULL_ALLBINARY_LAYER = v
+	return v
+end
+global AllBinaryLayer__sv_TYPE: int64 = 0
+function AllBinaryLayer__sget_TYPE(): int64
+	AllBinaryLayer__clinit()
+	return AllBinaryLayer__sv_TYPE
+end
+function AllBinaryLayer__sset_TYPE(v: int64): int64
+	AllBinaryLayer__clinit()
+	AllBinaryLayer__sv_TYPE = v
+	return v
+end
+function AllBinaryLayer__clinit(): int64
+	if (AllBinaryLayer__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryLayer__sinit = 1
+	Layer__clinit()
+	AllBinaryLayer__sv_NULL_ALLBINARY_LAYER = (do local jv_t0: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t1: int64 = RectangleFactory__sget_SINGLETON() local jv_t2: int64 = ViewPositionBase__sget_NULL_VIEW_POSITION() in AllBinaryLayer__new_3(jv_t0, jv_t1, jv_t2) end)
+	AllBinaryLayer__sv_TYPE = jr_str("Type: ")
+	return 0
+end
+function AllBinaryLayer__initFields(this: int64): int64
+	AllBinaryLayer__uset_viewPositionEvent(this, ViewPositionEvent__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayer__uset_viewPosition(this, ViewPositionBase__sget_NULL_VIEW_POSITION())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__init_3(this: int64, p_name: int64, p_rectangle: int64, p_viewPosition: int64): int64
+	local l_name: int64 = p_name
+	local l_rectangle: int64 = p_rectangle
+	local l_viewPosition: int64 = p_viewPosition
+	do local jv_t0: int64 = this local jv_t1: int64 = jm_getWidth_0(l_rectangle) local jv_t2: int64 = jm_getHeight_0(l_rectangle) Layer__init_2(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayer__initFields(this)
+	local l_localName: int64 = 0
+	l_localName = jm_toString_0((do local jv_t5: int64 = (do local jv_t3: int64 = jm_append_1__hS(StringMaker__new_0(), l_name) local jv_t4: int64 = jgetf_COLON(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t3, jv_t4) end) local jv_t6: int64 = Integer__s_toHexString_1__hI(jm_hashCode_1__hO(TsUtil__s_getInstance_0(), this)) in jm_append_1__hS(jv_t5, jv_t6) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayer__uset_name(this, l_localName)
+	local l_point: int64 = jm_getPoint_0(l_rectangle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = this local jv_t8: int64 = jm_getX_0(l_point) local jv_t9: int64 = jm_getY_0(l_point) local jv_t10: int64 = jm_getZ_0(l_point) jm_setPosition_3__hIII(jv_t7, jv_t8, jv_t9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHalfWidth_1__hI(this, (jishr(jm_getWidth_0(this), 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHalfHeight_1__hI(this, (jishr(jm_getHeight_0(this), 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryLayer__uset_viewPosition(this, l_viewPosition)
+	jm_setAllbinaryLayer_1__hO(AllBinaryLayer__uget_viewPosition(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__new_3(p_name: int64, p_rectangle: int64, p_viewPosition: int64): int64
+	AllBinaryLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryLayer local jv_t1: int64 = jsize_AllBinaryLayer in jnew(jv_t0, jv_t1) end)
+	AllBinaryLayer__init_3(this, p_name, p_rectangle, p_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryLayer__m_setPosition_3__pIII(this: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	Layer__m_setPosition_3__hIII(this, l_x, l_y, l_z)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__m_moveDXYZ_3__pIII(this: int64, p_dx: int64, p_dy: int64, p_dz: int64): int64
+	local l_dx: int64 = p_dx
+	local l_dy: int64 = p_dy
+	local l_dz: int64 = p_dz
+	Layer__m_moveDXYZ_3__hIII(this, l_dx, l_dy, l_dz)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__m_getXP_0(this: int64): int64
+	return Layer__m_getXP_0(this)
+end
+function AllBinaryLayer__m_getYP_0(this: int64): int64
+	return Layer__m_getYP_0(this)
+end
+function AllBinaryLayer__m_getZP_0(this: int64): int64
+	return Layer__m_getZP_0(this)
+end
+function AllBinaryLayer__m_getWidth_0(this: int64): int64
+	return Layer__m_getWidth_0(this)
+end
+function AllBinaryLayer__m_getHeight_0(this: int64): int64
+	return Layer__m_getHeight_0(this)
+end
+function AllBinaryLayer__m_setVisible_1__pZ(this: int64, p_visible: int64): int64
+	local l_visible: int64 = p_visible
+	Layer__m_setVisible_1__hZ(this, l_visible)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__m_isVisible_0(this: int64): int64
+	return Layer__m_isVisible_0(this)
+end
+function AllBinaryLayer__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	Layer__m_paint_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__m_onChangeEvent_1__pO(this: int64, p_layerManagerEvent: int64): int64
+	local l_layerManagerEvent: int64 = p_layerManagerEvent
+	return 0
+end
+function AllBinaryLayer__m_paintThreed_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+function AllBinaryLayer__m_getX2_0(this: int64): int64
+	return ji((do local jl_t0: int64 = jm_getXP_0(this) in (jl_t0 + jm_getWidth_0(this)) end))
+end
+function AllBinaryLayer__m_getY2_0(this: int64): int64
+	return ji((do local jl_t0: int64 = jm_getYP_0(this) in (jl_t0 + jm_getHeight_0(this)) end))
+end
+function AllBinaryLayer__m_getZ2_0(this: int64): int64
+	return ji((do local jv_t0: int64 = jm_getZP_0(this) local jv_t1: int64 = jm_getDepth_0(this) in jladd(jv_t0, jv_t1) end))
+end
+function AllBinaryLayer__m_getName_0(this: int64): int64
+	return AllBinaryLayer__uget_name(this)
+end
+function AllBinaryLayer__m_setHalfWidth_1__pI(this: int64, p_halfWidth: int64): int64
+	local l_halfWidth: int64 = p_halfWidth
+	AllBinaryLayer__uset_halfWidth(this, l_halfWidth)
+	return 0
+end
+function AllBinaryLayer__m_getHalfWidth_0(this: int64): int64
+	return AllBinaryLayer__uget_halfWidth(this)
+end
+function AllBinaryLayer__m_setHalfHeight_1__pI(this: int64, p_halfHeight: int64): int64
+	local l_halfHeight: int64 = p_halfHeight
+	AllBinaryLayer__uset_halfHeight(this, l_halfHeight)
+	return 0
+end
+function AllBinaryLayer__m_getHalfHeight_0(this: int64): int64
+	return AllBinaryLayer__uget_halfHeight(this)
+end
+function AllBinaryLayer__m_getHalfDepth_0(this: int64): int64
+	return jidiv(ji(jm_getDepth_0(this)), 2)
+end
+function AllBinaryLayer__m_getViewPosition_0(this: int64): int64
+	return AllBinaryLayer__uget_viewPosition(this)
+end
+function AllBinaryLayer__m_setViewPosition_1__pO(this: int64, p_viewPosition: int64): int64
+	local l_viewPosition: int64 = p_viewPosition
+	AllBinaryLayer__uset_viewPosition(this, l_viewPosition)
+	return 0
+end
+function AllBinaryLayer__m_getGroupInterface_0(this: int64): int64
+	return jgetf_NONE_ARRAY(BasicGroupFactory__s_getInstance_0())
+end
+function AllBinaryLayer__m_implmentsTickableInterface_0(this: int64): int64
+	return 0
+end
+function AllBinaryLayer__m_implmentsGameInputInterface_0(this: int64): int64
+	return 0
+end
+function AllBinaryLayer__m_implmentsArtificialIntelligenceCompositeInterface_0(this: int64): int64
+	return 0
+end
+function AllBinaryLayer__m_implmentsCollidableInterface_0(this: int64): int64
+	return 0
+end
+function AllBinaryLayer__m_implementsThreedInterface_0(this: int64): int64
+	return jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())
+end
+function AllBinaryLayer__m_getType_0(this: int64): int64
+	return (-1)
+end
+function AllBinaryLayer__m_getMultiPlayerType_0(this: int64): int64
+	return (-1)
+end
+function AllBinaryLayer__m_toStringAppend_1__pO(this: int64, p_stringBuffer: int64): int64
+	local l_stringBuffer: int64 = p_stringBuffer
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_positionStrings: int64 = PositionStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COLON(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(AllBinaryLayer__sget_TYPE()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getType_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_X_LABEL(l_positionStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getXP_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_Y_LABEL(l_positionStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getYP_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_Z_LABEL(l_positionStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getZP_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(l_commonLabels))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getWidth_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(l_commonSeps))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(l_commonLabels))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_getHeight_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryLayer__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_toStringAppend_1__hO(this, l_stringBuffer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

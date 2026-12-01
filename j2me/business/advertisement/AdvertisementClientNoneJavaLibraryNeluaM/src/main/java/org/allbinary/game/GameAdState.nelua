@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.game
+-- jclass GameAdState extends GameAdStateBase implements VirtualKeyboardEventListenerInterface
+global GameAdState__sinit: int64 = 0
+function GameAdState__clinit(): int64
+	if (GameAdState__sinit ~= 0) then
+		return 0
+	end
+	GameAdState__sinit = 1
+	GameAdStateBase__clinit()
+	return 0
+end
+function GameAdState__initFields(this: int64): int64
+	return 0
+end
+function GameAdState__init_1(this: int64, p_adConfiguration: int64): int64
+	local l_adConfiguration: int64 = p_adConfiguration
+	GameAdStateBase__init_1(this, l_adConfiguration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameAdState__initFields(this)
+	jm_addListenerInterface_1__hO(VirtualKeyboardEventHandler__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameAdState__new_1(p_adConfiguration: int64): int64
+	GameAdState__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameAdState local jv_t1: int64 = jsize_GameAdState in jnew(jv_t0, jv_t1) end)
+	GameAdState__init_1(this, p_adConfiguration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameAdState__m_onVirtualKeyboardEvent_1__pO(this: int64, p_virtualKeyboardEvent: int64): int64
+	local l_virtualKeyboardEvent: int64 = p_virtualKeyboardEvent
+	return 0
+end
+function GameAdState__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	GameAdStateBase__m_onEvent_1__hO(this, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

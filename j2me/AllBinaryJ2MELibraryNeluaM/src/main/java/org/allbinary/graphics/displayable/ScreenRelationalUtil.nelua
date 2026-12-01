@@ -1,0 +1,93 @@
+-- jpackage org.allbinary.graphics.displayable
+-- jclass ScreenRelationalUtil extends Object
+global ScreenRelationalUtil__sinit: int64 = 0
+global ScreenRelationalUtil__sv_instance: int64 = 0
+function ScreenRelationalUtil__sget_instance(): int64
+	ScreenRelationalUtil__clinit()
+	return ScreenRelationalUtil__sv_instance
+end
+function ScreenRelationalUtil__sset_instance(v: int64): int64
+	ScreenRelationalUtil__clinit()
+	ScreenRelationalUtil__sv_instance = v
+	return v
+end
+function ScreenRelationalUtil__clinit(): int64
+	if (ScreenRelationalUtil__sinit ~= 0) then
+		return 0
+	end
+	ScreenRelationalUtil__sinit = 1
+	Object__clinit()
+	ScreenRelationalUtil__sv_instance = ScreenRelationalUtil__new_0()
+	return 0
+end
+function ScreenRelationalUtil__initFields(this: int64): int64
+	return 0
+end
+function ScreenRelationalUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScreenRelationalUtil__initFields(this)
+end
+function ScreenRelationalUtil__new_0(): int64
+	ScreenRelationalUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScreenRelationalUtil local jv_t1: int64 = jsize_ScreenRelationalUtil in jnew(jv_t0, jv_t1) end)
+	ScreenRelationalUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScreenRelationalUtil__s_getInstance_0(): int64
+	ScreenRelationalUtil__clinit()
+	return ScreenRelationalUtil__sget_instance()
+end
+function ScreenRelationalUtil__m_getScaleImage_1__pO(this: int64, p_image: int64): int64
+	local l_image: int64 = p_image
+	return (do local jv_t0: int64 = this local jv_t1: int64 = jm_getWidth_0(l_image) local jv_t2: int64 = jm_getHeight_0(l_image) in jm_getScaleWH_2__hII(jv_t0, jv_t1, jv_t2) end)
+end
+function ScreenRelationalUtil__m_getScaleWH_2__pII(this: int64, p_aWidth: int64, p_aHeight: int64): int64
+	local l_aWidth: int64 = p_aWidth
+	local l_aHeight: int64 = p_aHeight
+	return jm_getScaleWHA_3__hIII(this, l_aWidth, l_aHeight, 20)
+end
+function ScreenRelationalUtil__m_getScaleWHA_3__pIII(this: int64, p_aWidth: int64, p_aHeight: int64, p_add: int64): int64
+	local l_aWidth: int64 = p_aWidth
+	local l_aHeight: int64 = p_aHeight
+	local l_add: int64 = p_add
+	local l_displayInfoSingleton: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_last: int64 = jm_getLast_0(l_displayInfoSingleton)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_width: int64 = jd2f(jl2d(jr_aget(l_last, jgetf_WIDTH(l_displayInfoSingleton))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_height: int64 = jd2f(jl2d(jr_aget(l_last, jgetf_HEIGHT(l_displayInfoSingleton))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_largestSize: int64 = l_width
+	if (jf(l_largestSize) < jf(l_height)) then
+		l_largestSize = l_height
+	end
+	local l_scale: int64 = jd2f(jd((jf((l_largestSize)) / jf(jd2f(jl2d(l_aWidth))))))
+	return l_scale
+end
+function ScreenRelationalUtil__m_getScaledHeight_2__pII(this: int64, p_aWidth: int64, p_aHeight: int64): int64
+	local l_aWidth: int64 = p_aWidth
+	local l_aHeight: int64 = p_aHeight
+	return jr_d2i((jd2f(jd((jf(jm_getScaleWH_2__hII(this, l_aWidth, l_aHeight)) * jf(jd2f(jl2d(l_aHeight))))))))
+end
+function ScreenRelationalUtil__m_getScaledHeightAdd_3__pIII(this: int64, p_aWidth: int64, p_aHeight: int64, p_add: int64): int64
+	local l_aWidth: int64 = p_aWidth
+	local l_aHeight: int64 = p_aHeight
+	local l_add: int64 = p_add
+	return jr_d2i((jd2f(jd((jf(jm_getScaleWHA_3__hIII(this, l_aWidth, l_aHeight, l_add)) * jf(jd2f(jl2d(l_aHeight))))))))
+end
+

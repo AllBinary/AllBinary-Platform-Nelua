@@ -1,0 +1,136 @@
+-- jpackage org.allbinary.business.user.modules.admin.configuration
+-- jclass AdminConfiguration extends Object implements AdminConfigurationInterface
+-- jfield AdminConfiguration logUtil commonStrings contextConfigurationInterface
+global AdminConfiguration__sinit: int64 = 0
+function AdminConfiguration__clinit(): int64
+	if (AdminConfiguration__sinit ~= 0) then
+		return 0
+	end
+	AdminConfiguration__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AdminConfiguration__initFields(this: int64): int64
+	AdminConfiguration__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminConfiguration__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfiguration__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminConfiguration__initFields(this)
+	do local jv_t0: int64 = AdminConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AdminConfiguration__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminConfiguration__uset_contextConfigurationInterface(this, (do local jv_t4: int64 = ContextConfigurationInterfaceFactory__s_getInstance_0() local jv_t5: int64 = AdminConfigurationData__sget_CONTEXTNAME() in jm_getInstance_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfiguration__new_0(): int64
+	AdminConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdminConfiguration local jv_t1: int64 = jsize_AdminConfiguration in jnew(jv_t0, jv_t1) end)
+	AdminConfiguration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdminConfiguration__init_1(this: int64, p_request: int64): int64
+	local l_request: int64 = p_request
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminConfiguration__initFields(this)
+	do local jv_t0: int64 = AdminConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AdminConfiguration__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_1__hU(this, jm_toHashMap_0(RequestParams__new_1(l_request)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfiguration__new_1(p_request: int64): int64
+	AdminConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdminConfiguration local jv_t1: int64 = jsize_AdminConfiguration in jnew(jv_t0, jv_t1) end)
+	AdminConfiguration__init_1(this, p_request)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdminConfiguration__init_b_1(this: int64, p_storeHashMap: int64): int64
+	local l_storeHashMap: int64 = p_storeHashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdminConfiguration__initFields(this)
+	do local jv_t0: int64 = AdminConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AdminConfiguration__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(AdminConfiguration__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_1__hO(this, l_storeHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfiguration__new_b_1(p_storeHashMap: int64): int64
+	AdminConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdminConfiguration local jv_t1: int64 = jsize_AdminConfiguration in jnew(jv_t0, jv_t1) end)
+	AdminConfiguration__init_b_1(this, p_storeHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdminConfiguration__m_getFormData_1__pO(this: int64, p_storeHashMap: int64): int64
+	local l_storeHashMap: int64 = p_storeHashMap
+	do local jv_t0: int64 = AdminConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AdminConfiguration__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getFormData") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setContextConfigurationInterface_1__hO(this, ContextConfiguration__new_1(l_storeHashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfiguration__m_write_0(this: int64): int64
+	local l_contextConfigurationDomDocumentMapping: int64 = ContextConfigurationDomDocumentMapping__new_1(jm_getContextConfigurationInterface_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cryptFileWriter: int64 = (do local jv_t0: int64 = jgetf_UNCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0()) local jv_t1: int64 = jgetf_ENCRYPTED_EXTENSION(ContextConfigurationData__s_getInstance_0()) in CryptFileWriter__new_2(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = l_cryptFileWriter local jv_t3: int64 = ContextConfigurationPathUtil__s_getAbPath_1__hS(AdminConfigurationData__sget_CONTEXTNAME()) local jv_t4: int64 = jm_toXmlDoc_0(l_contextConfigurationDomDocumentMapping) jm_write_2__hUU(jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AdminConfiguration__m_getContextConfigurationInterface_0(this: int64): int64
+	return AdminConfiguration__uget_contextConfigurationInterface(this)
+end
+function AdminConfiguration__m_setContextConfigurationInterface_1__pO(this: int64, p_contextConfigurationInterface: int64): int64
+	local l_contextConfigurationInterface: int64 = p_contextConfigurationInterface
+	AdminConfiguration__uset_contextConfigurationInterface(this, l_contextConfigurationInterface)
+	return 0
+end
+

@@ -1,0 +1,166 @@
+-- jpackage org.allbinary.data.generator
+-- jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
+-- jfield UniqueIdGenerator logUtil newFile id
+global UniqueIdGenerator__sinit: int64 = 0
+global UniqueIdGenerator__sv_EXT: int64 = 0
+function UniqueIdGenerator__sget_EXT(): int64
+	UniqueIdGenerator__clinit()
+	return UniqueIdGenerator__sv_EXT
+end
+function UniqueIdGenerator__sset_EXT(v: int64): int64
+	UniqueIdGenerator__clinit()
+	UniqueIdGenerator__sv_EXT = v
+	return v
+end
+function UniqueIdGenerator__clinit(): int64
+	if (UniqueIdGenerator__sinit ~= 0) then
+		return 0
+	end
+	UniqueIdGenerator__sinit = 1
+	Object__clinit()
+	UniqueIdGenerator__sv_EXT = jr_str(".unq")
+	return 0
+end
+function UniqueIdGenerator__initFields(this: int64): int64
+	UniqueIdGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	UniqueIdGenerator__uset_id(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UniqueIdGenerator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UniqueIdGenerator__initFields(this)
+	return 0
+end
+function UniqueIdGenerator__new_0(): int64
+	UniqueIdGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UniqueIdGenerator local jv_t1: int64 = jsize_UniqueIdGenerator in jnew(jv_t0, jv_t1) end)
+	UniqueIdGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UniqueIdGenerator__m_initialize_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	while true do
+		jm_createNewFile_0(UniqueIdGenerator__uget_newFile(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idData: int64 = (do local jv_t0: int64 = DataOutputStreamFactory__s_getInstance_0() local jv_t1: int64 = UniqueIdGenerator__uget_newFile(this) in jm_getInstanceForAbFile_1__hO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeLong_1__hI(l_idData, l_value)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t4: int64 = UniqueIdGenerator__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t6: int64 = this local jv_t7: int64 = jr_str("initialize") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UniqueIdGenerator__m_setFile_2__pSS(this: int64, p_filePathName: int64, p_name: int64): int64
+	local l_filePathName: int64 = p_filePathName
+	local l_name: int64 = p_name
+	UniqueIdGenerator__uset_newFile(this, AbFile__s_createAbFile_1__hS(l_filePathName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UniqueIdGenerator__m_getNext_0(this: int64): int64
+	local l_idData: int64 = 0
+	local l_idOutData: int64 = 0
+	while true do
+		local l_idFile: int64 = AbFileInputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this))
+		if (jexc ~= 0) then
+			break
+		end
+		l_idData = AbDataInputStream__new_1(l_idFile)
+		if (jexc ~= 0) then
+			break
+		end
+		UniqueIdGenerator__uset_id(this, jm_readLong_0(l_idData))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idOutFile: int64 = AbFileOutputStream__s_createFromAbFile_1__hO(UniqueIdGenerator__uget_newFile(this))
+		if (jexc ~= 0) then
+			break
+		end
+		l_idOutData = AbDataOutputStream__new_1(l_idOutFile)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeLong_1__hL(l_idOutData, jladd(UniqueIdGenerator__uget_id(this), 1))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idLong: int64 = Long__new_1(UniqueIdGenerator__uget_id(this))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_idLong)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = UniqueIdGenerator__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jr_str("getNext") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error")
+	end
+	do
+		local jsave_N73346: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idData)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_idOutData)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N73346
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

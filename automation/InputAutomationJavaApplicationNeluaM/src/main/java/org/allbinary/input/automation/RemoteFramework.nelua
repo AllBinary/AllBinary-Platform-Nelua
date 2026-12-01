@@ -1,0 +1,14 @@
+-- jpackage org.allbinary.input.automation
+-- jinterface RemoteFramework
+-- jabstract RemoteFramework connect_1
+-- jabstract RemoteFramework disconnect_1
+-- jabstract RemoteFramework getSystemProperties_1
+global RemoteFramework__sinit: int64 = 0
+function RemoteFramework__clinit(): int64
+	if (RemoteFramework__sinit ~= 0) then
+		return 0
+	end
+	RemoteFramework__sinit = 1
+	return 0
+end
+

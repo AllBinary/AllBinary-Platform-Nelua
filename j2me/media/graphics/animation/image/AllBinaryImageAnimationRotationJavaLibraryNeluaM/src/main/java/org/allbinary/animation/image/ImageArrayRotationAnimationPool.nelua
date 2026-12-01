@@ -1,0 +1,62 @@
+-- jpackage org.allbinary.animation.image
+-- jclass ImageArrayRotationAnimationPool extends BasicArrayListResetablePool
+global ImageArrayRotationAnimationPool__sinit: int64 = 0
+global ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL: int64 = 0
+function ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL(): int64
+	ImageArrayRotationAnimationPool__clinit()
+	return ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL
+end
+function ImageArrayRotationAnimationPool__sset_IMAGE_ROTATION_ANIMATION_POOL(v: int64): int64
+	ImageArrayRotationAnimationPool__clinit()
+	ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL = v
+	return v
+end
+function ImageArrayRotationAnimationPool__clinit(): int64
+	if (ImageArrayRotationAnimationPool__sinit ~= 0) then
+		return 0
+	end
+	ImageArrayRotationAnimationPool__sinit = 1
+	BasicArrayListResetablePool__clinit()
+	ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL = ImageArrayRotationAnimationPool__new_1(ImageArrayRotationAnimationCacheableInterfaceFactory__new_0())
+	return 0
+end
+function ImageArrayRotationAnimationPool__initFields(this: int64): int64
+	return 0
+end
+function ImageArrayRotationAnimationPool__init_1(this: int64, p_cacheableInterfaceFactoryInterface: int64): int64
+	local l_cacheableInterfaceFactoryInterface: int64 = p_cacheableInterfaceFactoryInterface
+	BasicArrayListResetablePool__init_1(this, l_cacheableInterfaceFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageArrayRotationAnimationPool__initFields(this)
+	return 0
+end
+function ImageArrayRotationAnimationPool__new_1(p_cacheableInterfaceFactoryInterface: int64): int64
+	ImageArrayRotationAnimationPool__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageArrayRotationAnimationPool local jv_t1: int64 = jsize_ImageArrayRotationAnimationPool in jnew(jv_t0, jv_t1) end)
+	ImageArrayRotationAnimationPool__init_1(this, p_cacheableInterfaceFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageArrayRotationAnimationPool__s_getInstance_0(): int64
+	ImageArrayRotationAnimationPool__clinit()
+	return ImageArrayRotationAnimationPool__sget_IMAGE_ROTATION_ANIMATION_POOL()
+end
+function ImageArrayRotationAnimationPool__m_remove_1__pO(this: int64, p_key: int64): int64
+	local l_key: int64 = p_key
+	local l_cacheableInterface: int64 = BasicArrayListResetablePool__m_remove_1__hO(this, l_key)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_allBinaryImageRotationAnimationInfo: int64 = l_key
+	local l_imageArrayRotationAnimationCacheable: int64 = (l_cacheableInterface)
+	jm_setImageArray_1__hU(l_imageArrayRotationAnimationCacheable, jm_getImageArray_0(l_allBinaryImageRotationAnimationInfo))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_cacheableInterface
+end
+

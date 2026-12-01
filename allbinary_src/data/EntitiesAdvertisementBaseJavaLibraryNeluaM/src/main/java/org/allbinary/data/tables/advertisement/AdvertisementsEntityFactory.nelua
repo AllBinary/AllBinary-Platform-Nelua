@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.data.tables.advertisement
+-- jclass AdvertisementsEntityFactory extends Object
+global AdvertisementsEntityFactory__sinit: int64 = 0
+global AdvertisementsEntityFactory__sv_CLASSNAME: int64 = 0
+function AdvertisementsEntityFactory__sget_CLASSNAME(): int64
+	AdvertisementsEntityFactory__clinit()
+	return AdvertisementsEntityFactory__sv_CLASSNAME
+end
+function AdvertisementsEntityFactory__sset_CLASSNAME(v: int64): int64
+	AdvertisementsEntityFactory__clinit()
+	AdvertisementsEntityFactory__sv_CLASSNAME = v
+	return v
+end
+function AdvertisementsEntityFactory__clinit(): int64
+	if (AdvertisementsEntityFactory__sinit ~= 0) then
+		return 0
+	end
+	AdvertisementsEntityFactory__sinit = 1
+	Object__clinit()
+	AdvertisementsEntityFactory__sv_CLASSNAME = jr_str("org.allbinary.data.tables.AdvertisementEntity")
+	return 0
+end
+function AdvertisementsEntityFactory__initFields(this: int64): int64
+	return 0
+end
+function AdvertisementsEntityFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AdvertisementsEntityFactory__initFields(this)
+	return 0
+end
+function AdvertisementsEntityFactory__new_0(): int64
+	AdvertisementsEntityFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AdvertisementsEntityFactory local jv_t1: int64 = jsize_AdvertisementsEntityFactory in jnew(jv_t0, jv_t1) end)
+	AdvertisementsEntityFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AdvertisementsEntityFactory__s_getInstance_0(): int64
+	AdvertisementsEntityFactory__clinit()
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		return AdvertisementsEntity__new_0()
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_ENTITYFACTORYERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t2: int64 = l_logUtil local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = jr_str("AdvertisementEntityFactory") local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSSSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

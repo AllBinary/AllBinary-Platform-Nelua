@@ -1,0 +1,62 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass NoButtonsBuilder extends BaseTouchInput
+-- jfield NoButtonsBuilder logUtil
+global NoButtonsBuilder__sinit: int64 = 0
+function NoButtonsBuilder__clinit(): int64
+	if (NoButtonsBuilder__sinit ~= 0) then
+		return 0
+	end
+	NoButtonsBuilder__sinit = 1
+	BaseTouchInput__clinit()
+	return 0
+end
+function NoButtonsBuilder__initFields(this: int64): int64
+	NoButtonsBuilder__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NoButtonsBuilder__init_0(this: int64): int64
+	BaseTouchInput__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NoButtonsBuilder__initFields(this)
+end
+function NoButtonsBuilder__new_0(): int64
+	NoButtonsBuilder__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoButtonsBuilder local jv_t1: int64 = jsize_NoButtonsBuilder in jnew(jv_t0, jv_t1) end)
+	NoButtonsBuilder__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoButtonsBuilder__m_getList_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = NoButtonsBuilder__uget_logUtil(this) local jv_t1: int64 = jgetf_START(NoButtonsBuilder__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(NoButtonsBuilder__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		return l_list
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = NoButtonsBuilder__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(NoButtonsBuilder__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_GET_LIST(NoButtonsBuilder__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0())
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

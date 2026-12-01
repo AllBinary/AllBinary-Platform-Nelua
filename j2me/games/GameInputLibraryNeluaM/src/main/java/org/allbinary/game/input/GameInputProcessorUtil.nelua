@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.game.input
+-- jclass GameInputProcessorUtil extends Object
+global GameInputProcessorUtil__sinit: int64 = 0
+function GameInputProcessorUtil__clinit(): int64
+	if (GameInputProcessorUtil__sinit ~= 0) then
+		return 0
+	end
+	GameInputProcessorUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GameInputProcessorUtil__initFields(this: int64): int64
+	return 0
+end
+function GameInputProcessorUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GameInputProcessorUtil__initFields(this)
+end
+function GameInputProcessorUtil__new_0(): int64
+	GameInputProcessorUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputProcessorUtil local jv_t1: int64 = jsize_GameInputProcessorUtil in jnew(jv_t0, jv_t1) end)
+	GameInputProcessorUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameInputProcessorUtil__s_init_1__pA(p_inputProcessorArray: int64): int64
+	GameInputProcessorUtil__clinit()
+	local l_inputProcessorArray: int64 = p_inputProcessorArray
+	local l_noInputProcessor: int64 = GameInputProcessor__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_total: int64 = jgetf_MAX(InputFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N66597: boolean = true
+		while true do
+			if (not jfirst_N66597) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66597 = false
+			if (not (l_index < l_total)) then
+				break
+			end
+			local l_inputProcessorCanBeNull: int64 = jr_aget(l_inputProcessorArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_inputProcessorCanBeNull == 0) then
+				jr_aset(l_inputProcessorArray, l_index, l_noInputProcessor)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

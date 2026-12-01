@@ -1,0 +1,57 @@
+-- jpackage org.allbinary.logic
+-- jclass VectorUtil extends Object
+global VectorUtil__sinit: int64 = 0
+global VectorUtil__sv_instance: int64 = 0
+function VectorUtil__sget_instance(): int64
+	VectorUtil__clinit()
+	return VectorUtil__sv_instance
+end
+function VectorUtil__sset_instance(v: int64): int64
+	VectorUtil__clinit()
+	VectorUtil__sv_instance = v
+	return v
+end
+function VectorUtil__clinit(): int64
+	if (VectorUtil__sinit ~= 0) then
+		return 0
+	end
+	VectorUtil__sinit = 1
+	Object__clinit()
+	VectorUtil__sv_instance = VectorUtil__new_0()
+	return 0
+end
+function VectorUtil__initFields(this: int64): int64
+	return 0
+end
+function VectorUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return VectorUtil__initFields(this)
+end
+function VectorUtil__new_0(): int64
+	VectorUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VectorUtil local jv_t1: int64 = jsize_VectorUtil in jnew(jv_t0, jv_t1) end)
+	VectorUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VectorUtil__s_getInstance_0(): int64
+	VectorUtil__clinit()
+	return VectorUtil__sget_instance()
+end
+function VectorUtil__m_getSize_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_vector: int64 = l_anyType
+	return jm_size_0(l_vector)
+end
+function VectorUtil__m_elementAt_2__pOI(this: int64, p_anyType: int64, p_index: int64): int64
+	local l_anyType: int64 = p_anyType
+	local l_index: int64 = p_index
+	local l_vector: int64 = l_anyType
+	return jm_elementAt_1__hI(l_vector, l_index)
+end
+

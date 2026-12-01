@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.game.layer.weapon
+-- jclass TempExplosionWeaponLayer extends SimpleWeaponLayer
+-- jfield TempExplosionWeaponLayer weaponProperties timeDelayHelper
+global TempExplosionWeaponLayer__sinit: int64 = 0
+function TempExplosionWeaponLayer__clinit(): int64
+	if (TempExplosionWeaponLayer__sinit ~= 0) then
+		return 0
+	end
+	TempExplosionWeaponLayer__sinit = 1
+	SimpleWeaponLayer__clinit()
+	return 0
+end
+function TempExplosionWeaponLayer__initFields(this: int64): int64
+	TempExplosionWeaponLayer__uset_weaponProperties(this, WeaponProperties__new_5((-1), (-1), 0, 1000, jr_i16(0)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TempExplosionWeaponLayer__uset_timeDelayHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TempExplosionWeaponLayer__init_6(this: int64, p_name: int64, p_movement: int64, p_animationInterface: int64, p_rectangle: int64, p_viewPosition: int64, p_timeDelay: int64): int64
+	local l_name: int64 = p_name
+	local l_movement: int64 = p_movement
+	local l_animationInterface: int64 = p_animationInterface
+	local l_rectangle: int64 = p_rectangle
+	local l_viewPosition: int64 = p_viewPosition
+	local l_timeDelay: int64 = p_timeDelay
+	do local jv_t0: int64 = this local jv_t1: int64 = l_name local jv_t2: int64 = RemoteInfo__sget_REMOTE_INFO() local jv_t3: int64 = l_movement local jv_t4: int64 = l_animationInterface local jv_t5: int64 = SimpleWeaponLayer__s_createDestroyed_0() local jv_t6: int64 = l_rectangle local jv_t7: int64 = l_viewPosition SimpleWeaponLayer__init_8(jv_t0, jv_t1, jv_t2, (-1), jv_t3, jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	TempExplosionWeaponLayer__initFields(this)
+	jsetf_delay(TempExplosionWeaponLayer__uget_timeDelayHelper(this), l_timeDelay)
+	return 0
+end
+function TempExplosionWeaponLayer__new_6(p_name: int64, p_movement: int64, p_animationInterface: int64, p_rectangle: int64, p_viewPosition: int64, p_timeDelay: int64): int64
+	TempExplosionWeaponLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TempExplosionWeaponLayer local jv_t1: int64 = jsize_TempExplosionWeaponLayer in jnew(jv_t0, jv_t1) end)
+	TempExplosionWeaponLayer__init_6(this, p_name, p_movement, p_animationInterface, p_rectangle, p_viewPosition, p_timeDelay)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TempExplosionWeaponLayer__m_processTick_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	if jt((do local jv_t0: int64 = TempExplosionWeaponLayer__uget_timeDelayHelper(this) local jv_t1: int64 = jgetf_startTime(GameTickTimeDelayHelperFactory__s_getInstance_0()) in jm_isTime_1__hL(jv_t0, jv_t1) end)) then
+		jm_collide_2__hOO(jm_getCollidableInferface_0(this), this, this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		TempExplosionWeaponLayer__uset_totalDamage(this, ji((jm_getInitDamage_0(this) + 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	SimpleWeaponLayer__m_processTick_1__hO(this, l_allBinaryLayerManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

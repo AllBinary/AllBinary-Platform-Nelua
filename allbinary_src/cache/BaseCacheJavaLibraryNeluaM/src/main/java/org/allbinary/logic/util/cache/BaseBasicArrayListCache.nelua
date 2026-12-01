@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.logic.util.cache
+-- jclass BaseBasicArrayListCache extends Object
+-- jfield BaseBasicArrayListCache list
+global BaseBasicArrayListCache__sinit: int64 = 0
+function BaseBasicArrayListCache__clinit(): int64
+	if (BaseBasicArrayListCache__sinit ~= 0) then
+		return 0
+	end
+	BaseBasicArrayListCache__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BaseBasicArrayListCache__initFields(this: int64): int64
+	BaseBasicArrayListCache__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseBasicArrayListCache__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BaseBasicArrayListCache__initFields(this)
+end
+function BaseBasicArrayListCache__new_0(): int64
+	BaseBasicArrayListCache__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BaseBasicArrayListCache local jv_t1: int64 = jsize_BaseBasicArrayListCache in jnew(jv_t0, jv_t1) end)
+	BaseBasicArrayListCache__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BaseBasicArrayListCache__m_log_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("S: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_size_0(BaseBasicArrayListCache__uget_list(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

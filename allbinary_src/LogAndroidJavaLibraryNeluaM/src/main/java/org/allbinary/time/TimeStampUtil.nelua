@@ -1,0 +1,58 @@
+-- jpackage org.allbinary.time
+-- jclass TimeStampUtil extends Object
+global TimeStampUtil__sinit: int64 = 0
+global TimeStampUtil__sv_instance: int64 = 0
+function TimeStampUtil__sget_instance(): int64
+	TimeStampUtil__clinit()
+	return TimeStampUtil__sv_instance
+end
+function TimeStampUtil__sset_instance(v: int64): int64
+	TimeStampUtil__clinit()
+	TimeStampUtil__sv_instance = v
+	return v
+end
+function TimeStampUtil__clinit(): int64
+	if (TimeStampUtil__sinit ~= 0) then
+		return 0
+	end
+	TimeStampUtil__sinit = 1
+	Object__clinit()
+	TimeStampUtil__sv_instance = TimeStampUtil__new_0()
+	return 0
+end
+function TimeStampUtil__initFields(this: int64): int64
+	return 0
+end
+function TimeStampUtil__s_getInstance_0(): int64
+	TimeStampUtil__clinit()
+	return TimeStampUtil__sget_instance()
+end
+function TimeStampUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TimeStampUtil__initFields(this)
+	return 0
+end
+function TimeStampUtil__new_0(): int64
+	TimeStampUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TimeStampUtil local jv_t1: int64 = jsize_TimeStampUtil in jnew(jv_t0, jv_t1) end)
+	TimeStampUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TimeStampUtil__m_getAsString_0(this: int64): int64
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_date: int64 = jm_getTime_0(l_calendar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_date)
+end
+

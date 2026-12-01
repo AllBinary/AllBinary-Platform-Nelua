@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.business.user.modules.admin.store.customer
+-- jclass CustomerStoreAdminUser extends User
+global CustomerStoreAdminUser__sinit: int64 = 0
+function CustomerStoreAdminUser__clinit(): int64
+	if (CustomerStoreAdminUser__sinit ~= 0) then
+		return 0
+	end
+	CustomerStoreAdminUser__sinit = 1
+	User__clinit()
+	return 0
+end
+function CustomerStoreAdminUser__initFields(this: int64): int64
+	return 0
+end
+function CustomerStoreAdminUser__init_0(this: int64): int64
+	User__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomerStoreAdminUser__initFields(this)
+	return 0
+end
+function CustomerStoreAdminUser__new_0(): int64
+	CustomerStoreAdminUser__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomerStoreAdminUser local jv_t1: int64 = jsize_CustomerStoreAdminUser in jnew(jv_t0, jv_t1) end)
+	CustomerStoreAdminUser__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomerStoreAdminUser__init_1(this: int64, p_userHashMap: int64): int64
+	local l_userHashMap: int64 = p_userHashMap
+	User__init_1(this, l_userHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomerStoreAdminUser__initFields(this)
+	return 0
+end
+function CustomerStoreAdminUser__new_1(p_userHashMap: int64): int64
+	CustomerStoreAdminUser__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomerStoreAdminUser local jv_t1: int64 = jsize_CustomerStoreAdminUser in jnew(jv_t0, jv_t1) end)
+	CustomerStoreAdminUser__init_1(this, p_userHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CustomerStoreAdminUser__m_validateSession_1__pO(this: int64, p_weblisketSession: int64): int64
+	local l_weblisketSession: int64 = p_weblisketSession
+	User__m_validateSession_1__hO(this, l_weblisketSession)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateSession_1__hO(this, l_weblisketSession)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomerStoreAdminUser__m_updateSession_1__pO(this: int64, p_weblisketSession: int64): int64
+	local l_weblisketSession: int64 = p_weblisketSession
+	jm_setStoreName_1__hU(l_weblisketSession, jm_getPermissions_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

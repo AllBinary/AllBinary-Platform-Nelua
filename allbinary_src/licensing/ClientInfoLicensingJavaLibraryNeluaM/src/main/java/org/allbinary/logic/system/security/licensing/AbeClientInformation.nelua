@@ -1,0 +1,101 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass AbeClientInformation extends ClientInformation
+-- jfield AbeClientInformation logUtil
+global AbeClientInformation__sinit: int64 = 0
+function AbeClientInformation__clinit(): int64
+	if (AbeClientInformation__sinit ~= 0) then
+		return 0
+	end
+	AbeClientInformation__sinit = 1
+	ClientInformation__clinit()
+	return 0
+end
+function AbeClientInformation__initFields(this: int64): int64
+	AbeClientInformation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeClientInformation__init_4(this: int64, p_name: int64, p_version: int64, p_specialName: int64, p_shortName: int64): int64
+	local l_name: int64 = p_name
+	local l_version: int64 = p_version
+	local l_specialName: int64 = p_specialName
+	local l_shortName: int64 = p_shortName
+	ClientInformation__init_4(this, l_name, l_version, l_specialName, l_shortName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeClientInformation__initFields(this)
+	return 0
+end
+function AbeClientInformation__new_4(p_name: int64, p_version: int64, p_specialName: int64, p_shortName: int64): int64
+	AbeClientInformation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeClientInformation local jv_t1: int64 = jsize_AbeClientInformation in jnew(jv_t0, jv_t1) end)
+	AbeClientInformation__init_4(this, p_name, p_version, p_specialName, p_shortName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeClientInformation__m_init_0(this: int64): int64
+	while true do
+		jm_setOperatingSystemInterface_1__hU(this, jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_licenseInitInfo: int64 = jm_read_0(LicenseInitInfoUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setLicenseId_1__hS(this, jm_getLicenseId_0(l_licenseInitInfo))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setLicenseServers_1__hU(this, jm_getServerList_0(l_licenseInitInfo))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringValidationUtil: int64 = StringValidationUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isEmpty_1__hU(l_stringValidationUtil, jm_getLicenseId_0(this))) then
+			local l_NONE: int64 = jr_str("No License Id")
+			jm_setLicenseId_1__hS(this, l_NONE)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Special Name: ")) local jv_t1: int64 = jm_getSpecialName_0(this) in jm_append_1__hU(jv_t0, jv_t1) end)) local jv_t3: int64 = this local jv_t4: int64 = jgetf_CONSTRUCTOR(l_commonStrings) PreLogUtil__s_put_3__hSOS(jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_logUtil: int64 = LogUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_commonStrings_d1: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t5: int64 = l_logUtil local jv_t6: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_t7: int64 = this local jv_t8: int64 = jgetf_CONSTRUCTOR(l_commonStrings_d1) local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

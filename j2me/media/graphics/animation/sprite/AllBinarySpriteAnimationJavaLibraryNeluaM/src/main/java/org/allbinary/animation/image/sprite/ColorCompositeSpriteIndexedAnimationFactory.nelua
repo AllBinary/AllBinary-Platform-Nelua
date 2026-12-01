@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.animation.image.sprite
+-- jclass ColorCompositeSpriteIndexedAnimationFactory extends BaseImageAnimationFactory implements ProceduralAnimationInterfaceFactoryInterface
+-- jfield ColorCompositeSpriteIndexedAnimationFactory animationFactorySpriteScaleUtil basicColorArray
+global ColorCompositeSpriteIndexedAnimationFactory__sinit: int64 = 0
+function ColorCompositeSpriteIndexedAnimationFactory__clinit(): int64
+	if (ColorCompositeSpriteIndexedAnimationFactory__sinit ~= 0) then
+		return 0
+	end
+	ColorCompositeSpriteIndexedAnimationFactory__sinit = 1
+	BaseImageAnimationFactory__clinit()
+	return 0
+end
+function ColorCompositeSpriteIndexedAnimationFactory__initFields(this: int64): int64
+	ColorCompositeSpriteIndexedAnimationFactory__uset_animationFactorySpriteScaleUtil(this, AnimationFactorySpriteScaleUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorCompositeSpriteIndexedAnimationFactory__init_5(this: int64, p_image: int64, p_basicColorArray: int64, p_width: int64, p_height: int64, p_animationBehaviorFactory: int64): int64
+	local l_image: int64 = p_image
+	local l_basicColorArray: int64 = p_basicColorArray
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_animationBehaviorFactory: int64 = p_animationBehaviorFactory
+	BaseImageAnimationFactory__init_7(this, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), l_width, l_height, 0, 0, l_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorCompositeSpriteIndexedAnimationFactory__initFields(this)
+	ColorCompositeSpriteIndexedAnimationFactory__uset_basicColorArray(this, l_basicColorArray)
+	return 0
+end
+function ColorCompositeSpriteIndexedAnimationFactory__new_5(p_image: int64, p_basicColorArray: int64, p_width: int64, p_height: int64, p_animationBehaviorFactory: int64): int64
+	ColorCompositeSpriteIndexedAnimationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorCompositeSpriteIndexedAnimationFactory local jv_t1: int64 = jsize_ColorCompositeSpriteIndexedAnimationFactory in jnew(jv_t0, jv_t1) end)
+	ColorCompositeSpriteIndexedAnimationFactory__init_5(this, p_image, p_basicColorArray, p_width, p_height, p_animationBehaviorFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorCompositeSpriteIndexedAnimationFactory__m_getInstance_1__pI(this: int64, p_instanceId: int64): int64
+	local l_instanceId: int64 = p_instanceId
+	local l_sprite: int64 = (do local jv_t0: int64 = ColorCompositeSpriteIndexedAnimationFactory__uget_animationFactorySpriteScaleUtil(this) local jv_t1: int64 = jm_getImage_0(this) local jv_t2: int64 = jgetf_width(ColorCompositeSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t3: int64 = jgetf_height(ColorCompositeSpriteIndexedAnimationFactory__uget_animationFactoryInitializationVisitor(this)) local jv_t4: int64 = jgetf_scaleWidth(ColorCompositeSpriteIndexedAnimationFactory__uget_scaleProperties(this)) local jv_t5: int64 = jgetf_scaleHeight(ColorCompositeSpriteIndexedAnimationFactory__uget_scaleProperties(this)) in jm_createImage_5__hUIIII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t6: int64 = l_sprite local jv_t7: int64 = jm_getImage_0(this) local jv_t8: int64 = ColorCompositeSpriteIndexedAnimationFactory__uget_basicColorArray(this) local jv_t9: int64 = jm_getOrCreateInstance_0(ColorCompositeSpriteIndexedAnimationFactory__uget_animationBehaviorFactory(this)) in SpriteIndexedAnimation__new_4(jv_t6, jv_t7, jv_t8, jv_t9) end)
+end
+function ColorCompositeSpriteIndexedAnimationFactory__m_getInstanceAnimation_1__pO(this: int64, p_animationInterface: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	return jm_getInstance_1__hI(this, 0)
+end
+

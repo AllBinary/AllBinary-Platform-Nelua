@@ -1,0 +1,136 @@
+-- jpackage org.allbinary.business.category.hierarchy
+-- jclass CategoryHierarchy extends Object implements CategoryHierarchyInterface
+-- jfield CategoryHierarchy rootCategoryInterface parentCategoryInterface level
+global CategoryHierarchy__sinit: int64 = 0
+function CategoryHierarchy__clinit(): int64
+	if (CategoryHierarchy__sinit ~= 0) then
+		return 0
+	end
+	CategoryHierarchy__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CategoryHierarchy__initFields(this: int64): int64
+	return 0
+end
+function CategoryHierarchy__init_2(this: int64, p_rootCategoryInterface: int64, p_parentCategoryInterface: int64): int64
+	local l_rootCategoryInterface: int64 = p_rootCategoryInterface
+	local l_parentCategoryInterface: int64 = p_parentCategoryInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CategoryHierarchy__initFields(this)
+	CategoryHierarchy__uset_level(this, 0)
+	jm_setRoot_1__hO(this, l_rootCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setParent_1__hO(this, l_parentCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryHierarchy__new_2(p_rootCategoryInterface: int64, p_parentCategoryInterface: int64): int64
+	CategoryHierarchy__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CategoryHierarchy local jv_t1: int64 = jsize_CategoryHierarchy in jnew(jv_t0, jv_t1) end)
+	CategoryHierarchy__init_2(this, p_rootCategoryInterface, p_parentCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CategoryHierarchy__init_3(this: int64, p_rootCategoryInterface: int64, p_parentCategoryInterface: int64, p_level: int64): int64
+	local l_rootCategoryInterface: int64 = p_rootCategoryInterface
+	local l_parentCategoryInterface: int64 = p_parentCategoryInterface
+	local l_level: int64 = p_level
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CategoryHierarchy__initFields(this)
+	CategoryHierarchy__uset_level(this, l_level)
+	jm_setRoot_1__hO(this, l_rootCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setParent_1__hO(this, l_parentCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryHierarchy__new_3(p_rootCategoryInterface: int64, p_parentCategoryInterface: int64, p_level: int64): int64
+	CategoryHierarchy__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CategoryHierarchy local jv_t1: int64 = jsize_CategoryHierarchy in jnew(jv_t0, jv_t1) end)
+	CategoryHierarchy__init_3(this, p_rootCategoryInterface, p_parentCategoryInterface, p_level)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CategoryHierarchy__init_b_3(this: int64, p_rootCategoryInterface: int64, p_parentCategoryInterface: int64, p_categoryPropertiesHashMap: int64): int64
+	local l_rootCategoryInterface: int64 = p_rootCategoryInterface
+	local l_parentCategoryInterface: int64 = p_parentCategoryInterface
+	local l_categoryPropertiesHashMap: int64 = p_categoryPropertiesHashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CategoryHierarchy__initFields(this)
+	local l_levelString: int64 = (do local jv_t0: int64 = StringUtil__s_getInstance_0() local jv_t1: int64 = jm_get_1__hS(l_categoryPropertiesHashMap, jgetf_LEVEL(CategoryData__s_getInstance_0())) in jm_getNonNull_1__hO(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CategoryHierarchy__uset_level(this, jm_intValue_0(Integer__s_valueOfString_1(l_levelString)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRoot_1__hO(this, l_rootCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setParent_1__hO(this, l_parentCategoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CategoryHierarchy__new_b_3(p_rootCategoryInterface: int64, p_parentCategoryInterface: int64, p_categoryPropertiesHashMap: int64): int64
+	CategoryHierarchy__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CategoryHierarchy local jv_t1: int64 = jsize_CategoryHierarchy in jnew(jv_t0, jv_t1) end)
+	CategoryHierarchy__init_b_3(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CategoryHierarchy__m_getLevel_0(this: int64): int64
+	return CategoryHierarchy__uget_level(this)
+end
+function CategoryHierarchy__m_getLevelString_0(this: int64): int64
+	return jr_strOfLong(CategoryHierarchy__uget_level(this))
+end
+function CategoryHierarchy__m_setLevel_1__pI(this: int64, p_level: int64): int64
+	local l_level: int64 = p_level
+	CategoryHierarchy__uset_level(this, l_level)
+	return 0
+end
+function CategoryHierarchy__m_setParent_1__pO(this: int64, p_categoryInterface: int64): int64
+	local l_categoryInterface: int64 = p_categoryInterface
+	CategoryHierarchy__uset_parentCategoryInterface(this, l_categoryInterface)
+	return 0
+end
+function CategoryHierarchy__m_setRoot_1__pO(this: int64, p_categoryInterface: int64): int64
+	local l_categoryInterface: int64 = p_categoryInterface
+	CategoryHierarchy__uset_rootCategoryInterface(this, l_categoryInterface)
+	return 0
+end
+function CategoryHierarchy__m_getRoot_0(this: int64): int64
+	return CategoryHierarchy__uget_rootCategoryInterface(this)
+end
+function CategoryHierarchy__m_getParent_0(this: int64): int64
+	return CategoryHierarchy__uget_parentCategoryInterface(this)
+end
+

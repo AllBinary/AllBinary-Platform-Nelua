@@ -1,0 +1,232 @@
+-- jpackage org.allbinary.logic.math
+-- jclass BasicDecimal extends Object
+-- jfield BasicDecimal units scaled factor factorValue
+global BasicDecimal__sinit: int64 = 0
+global BasicDecimal__sv_ZERO_BIGDECIMAL: int64 = 0
+function BasicDecimal__sget_ZERO_BIGDECIMAL(): int64
+	BasicDecimal__clinit()
+	return BasicDecimal__sv_ZERO_BIGDECIMAL
+end
+function BasicDecimal__sset_ZERO_BIGDECIMAL(v: int64): int64
+	BasicDecimal__clinit()
+	BasicDecimal__sv_ZERO_BIGDECIMAL = v
+	return v
+end
+function BasicDecimal__clinit(): int64
+	if (BasicDecimal__sinit ~= 0) then
+		return 0
+	end
+	BasicDecimal__sinit = 1
+	Object__clinit()
+	BasicDecimal__sv_ZERO_BIGDECIMAL = BasicDecimal__new_1(0)
+	return 0
+end
+function BasicDecimal__initFields(this: int64): int64
+	BasicDecimal__uset_factor(this, jgetf_DEFAULT_SCALE_FACTOR(ScaleFactorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicDecimal__uset_factorValue(this, jgetf_DEFAULT_SCALE_VALUE(ScaleFactorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__s_createBigDecimal_1__pO(p_bigDecimal: int64): int64
+	BasicDecimal__clinit()
+	local l_bigDecimal: int64 = p_bigDecimal
+	return BasicDecimal__new_1(jm_getUnscaled_0(l_bigDecimal))
+end
+function BasicDecimal__init_1(this: int64, p_units: int64): int64
+	local l_units: int64 = p_units
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicDecimal__initFields(this)
+	BasicDecimal__uset_units(this, l_units)
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__new_1(p_units: int64): int64
+	BasicDecimal__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicDecimal local jv_t1: int64 = jsize_BasicDecimal in jnew(jv_t0, jv_t1) end)
+	BasicDecimal__init_1(this, p_units)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicDecimal__m_setint_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, l_value)
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_setlong_1__pL(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, l_value)
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_set_1__pO(this: int64, p_bigDecimal: int64): int64
+	local l_bigDecimal: int64 = p_bigDecimal
+	BasicDecimal__uset_units(this, jm_getUnscaled_0(l_bigDecimal))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_addint_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_addlong_1__pL(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jladd(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_add_1__pO(this: int64, p_bigDecimal: int64): int64
+	local l_bigDecimal: int64 = p_bigDecimal
+	BasicDecimal__uset_units(this, (do local jv_t0: int64 = BasicDecimal__uget_units(this) local jv_t1: int64 = jm_getUnscaled_0(l_bigDecimal) in jladd(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_subtractint_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_subtractlong_1__pL(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jlsub(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_subtract_1__pO(this: int64, p_bigDecimal: int64): int64
+	local l_bigDecimal: int64 = p_bigDecimal
+	BasicDecimal__uset_units(this, (do local jv_t0: int64 = BasicDecimal__uget_units(this) local jv_t1: int64 = jm_getUnscaled_0(l_bigDecimal) in jlsub(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_multiplyint_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_multiplylong_1__pL(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jlmul(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_multiply_1__pO(this: int64, p_bigDecimal: int64): int64
+	local l_bigDecimal: int64 = p_bigDecimal
+	BasicDecimal__uset_units(this, (do local jv_t0: int64 = BasicDecimal__uget_units(this) local jv_t1: int64 = jm_getUnscaled_0(l_bigDecimal) in jlmul(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_divideint_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_dividelong_1__pL(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	BasicDecimal__uset_units(this, jldiv(BasicDecimal__uget_units(this), l_value))
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_divide_1__pO(this: int64, p_bigDecimal: int64): int64
+	local l_bigDecimal: int64 = p_bigDecimal
+	BasicDecimal__uset_units(this, (do local jv_t0: int64 = BasicDecimal__uget_units(this) local jv_t1: int64 = jm_getUnscaled_0(l_bigDecimal) in jldiv(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateScaled_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicDecimal__m_getUnscaled_0(this: int64): int64
+	return BasicDecimal__uget_units(this)
+end
+function BasicDecimal__m_updateScaled_0(this: int64): int64
+	BasicDecimal__uset_scaled(this, ji((do local jv_t0: int64 = BasicDecimal__uget_units(this) local jv_t1: int64 = BasicDecimal__uget_factorValue(this) in jldiv(jv_t0, jv_t1) end)))
+	return 0
+end
+function BasicDecimal__m_getScaled_0(this: int64): int64
+	return BasicDecimal__uget_scaled(this)
+end
+function BasicDecimal__m_toString_0(this: int64): int64
+	return jr_strOfLong(BasicDecimal__uget_units(this))
+end
+function BasicDecimal__m_getScaledFactor_0(this: int64): int64
+	return BasicDecimal__uget_factor(this)
+end
+function BasicDecimal__m_getScaledFactorValue_0(this: int64): int64
+	return BasicDecimal__uget_factorValue(this)
+end
+

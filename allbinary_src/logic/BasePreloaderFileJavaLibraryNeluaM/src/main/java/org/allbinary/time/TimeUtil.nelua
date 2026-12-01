@@ -1,0 +1,182 @@
+-- jpackage org.allbinary.time
+-- jclass TimeUtil extends Object
+global TimeUtil__sinit: int64 = 0
+global TimeUtil__sv_instance: int64 = 0
+function TimeUtil__sget_instance(): int64
+	TimeUtil__clinit()
+	return TimeUtil__sv_instance
+end
+function TimeUtil__sset_instance(v: int64): int64
+	TimeUtil__clinit()
+	TimeUtil__sv_instance = v
+	return v
+end
+global TimeUtil__sv_calendar: int64 = 0
+function TimeUtil__sget_calendar(): int64
+	TimeUtil__clinit()
+	return TimeUtil__sv_calendar
+end
+function TimeUtil__sset_calendar(v: int64): int64
+	TimeUtil__clinit()
+	TimeUtil__sv_calendar = v
+	return v
+end
+function TimeUtil__clinit(): int64
+	if (TimeUtil__sinit ~= 0) then
+		return 0
+	end
+	TimeUtil__sinit = 1
+	Object__clinit()
+	TimeUtil__sv_instance = TimeUtil__new_0()
+	TimeUtil__sv_calendar = Calendar__s_getInstance_0()
+	return 0
+end
+function TimeUtil__initFields(this: int64): int64
+	return 0
+end
+function TimeUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TimeUtil__initFields(this)
+end
+function TimeUtil__new_0(): int64
+	TimeUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TimeUtil local jv_t1: int64 = jsize_TimeUtil in jnew(jv_t0, jv_t1) end)
+	TimeUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TimeUtil__s_getInstance_0(): int64
+	TimeUtil__clinit()
+	return TimeUtil__sget_instance()
+end
+function TimeUtil__m_setCalendar_5__pOSSSS(this: int64, p_calendar: int64, p_yearString: int64, p_monthString: int64, p_dayString: int64, p_hourString: int64): int64
+	local l_calendar: int64 = p_calendar
+	local l_yearString: int64 = p_yearString
+	local l_monthString: int64 = p_monthString
+	local l_dayString: int64 = p_dayString
+	local l_hourString: int64 = p_hourString
+	local l_year: int64 = jm_intValue_0(Integer__new_1(l_yearString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_month: int64 = jm_intValue_0(Integer__new_1(l_monthString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_day: int64 = jm_intValue_0(Integer__new_1(l_dayString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hour: int64 = jm_intValue_0(Integer__new_1(l_hourString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_set_5__hIIIII(l_calendar, l_year, l_month, l_day, l_hour, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TimeUtil__m_setCalendarWithTime_7__pOSSSSSS(this: int64, p_calendar: int64, p_yearString: int64, p_monthString: int64, p_dayString: int64, p_hourString: int64, p_minuteString: int64, p_secondString: int64): int64
+	local l_calendar: int64 = p_calendar
+	local l_yearString: int64 = p_yearString
+	local l_monthString: int64 = p_monthString
+	local l_dayString: int64 = p_dayString
+	local l_hourString: int64 = p_hourString
+	local l_minuteString: int64 = p_minuteString
+	local l_secondString: int64 = p_secondString
+	local l_year: int64 = jm_intValue_0(Integer__new_1(l_yearString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_month: int64 = jm_intValue_0(Integer__new_1(l_monthString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_day: int64 = jm_intValue_0(Integer__new_1(l_dayString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hour: int64 = jm_intValue_0(Integer__new_1(l_hourString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_minute: int64 = jm_intValue_0(Integer__new_1(l_minuteString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_second: int64 = jm_intValue_0(Integer__new_1(l_secondString))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_set_6__hIIIIII(l_calendar, l_year, l_month, l_day, l_hour, l_minute, l_second)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TimeUtil__m_setExpirationCalendar_7__pOSSSSSS(this: int64, p_calendar: int64, p_yearsString: int64, p_monthsString: int64, p_daysString: int64, p_hoursString: int64, p_minutesString: int64, p_secondsString: int64): int64
+	local l_calendar: int64 = p_calendar
+	local l_yearsString: int64 = p_yearsString
+	local l_monthsString: int64 = p_monthsString
+	local l_daysString: int64 = p_daysString
+	local l_hoursString: int64 = p_hoursString
+	local l_minutesString: int64 = p_minutesString
+	local l_secondsString: int64 = p_secondsString
+	local l_year: int64 = ji((do local jl_t0: int64 = jm_get_1__hI(l_calendar, Calendar__sget_YEAR()) in (jl_t0 + jm_intValue_0(Integer__new_1(l_yearsString))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_month: int64 = ji((do local jl_t1: int64 = jm_get_1__hI(l_calendar, Calendar__sget_MONTH()) in (jl_t1 + jm_intValue_0(Integer__new_1(l_monthsString))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_day: int64 = ji((do local jl_t2: int64 = jm_get_1__hI(l_calendar, Calendar__sget_DAY_OF_MONTH()) in (jl_t2 + jm_intValue_0(Integer__new_1(l_daysString))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hour: int64 = ji((do local jl_t3: int64 = jm_get_1__hI(l_calendar, Calendar__sget_HOUR()) in (jl_t3 + jm_intValue_0(Integer__new_1(l_hoursString))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_minute: int64 = ji((do local jl_t4: int64 = jm_get_1__hI(l_calendar, Calendar__sget_MINUTE()) in (jl_t4 + jm_intValue_0(Integer__new_1(l_minutesString))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_second: int64 = ji((do local jl_t5: int64 = jm_get_1__hI(l_calendar, Calendar__sget_SECOND()) in (jl_t5 + jm_intValue_0(Integer__new_1(l_secondsString))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_set_6__hIIIIII(l_calendar, l_year, l_month, l_day, l_hour, l_minute, l_second)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TimeUtil__m_getTotalTime_6__pSSSSSS(this: int64, p_yearString: int64, p_monthString: int64, p_dayString: int64, p_hourString: int64, p_minuteString: int64, p_secondString: int64): int64
+	local l_yearString: int64 = p_yearString
+	local l_monthString: int64 = p_monthString
+	local l_dayString: int64 = p_dayString
+	local l_hourString: int64 = p_hourString
+	local l_minuteString: int64 = p_minuteString
+	local l_secondString: int64 = p_secondString
+	local l_time: int64 = jm_getTimeInMillis_0(TimeUtil__sget_calendar())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setExpirationCalendar_7__hOSSSSSS(this, TimeUtil__sget_calendar(), l_yearString, l_monthString, l_dayString, l_hourString, l_minuteString, l_secondString)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_timeDelta: int64 = jm_getTimeInMillis_0(TimeUtil__sget_calendar())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jlsub(l_timeDelta, l_time)
+end
+

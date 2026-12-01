@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass LockableFeature extends Object
+-- jfield LockableFeature name
+global LockableFeature__sinit: int64 = 0
+function LockableFeature__clinit(): int64
+	if (LockableFeature__sinit ~= 0) then
+		return 0
+	end
+	LockableFeature__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LockableFeature__initFields(this: int64): int64
+	return 0
+end
+function LockableFeature__init_1(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LockableFeature__initFields(this)
+	LockableFeature__uset_name(this, l_name)
+	return 0
+end
+function LockableFeature__new_1(p_name: int64): int64
+	LockableFeature__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LockableFeature local jv_t1: int64 = jsize_LockableFeature in jnew(jv_t0, jv_t1) end)
+	LockableFeature__init_1(this, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LockableFeature__m_getName_0(this: int64): int64
+	return LockableFeature__uget_name(this)
+end
+

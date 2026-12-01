@@ -1,0 +1,490 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GameCommandCanvas extends MyCanvas implements MenuListener DisplayChangeEventListener UpdateMyFontInterface
+-- jfield GameCommandCanvas repaintProcessor gameInputStrings foregroundBasicColor backgroundBasicColor inputToGameKeyMapping gameKeyFactory gameKeyEventFactory downGameKeyEventHandler upGameKeyEventHandler repaintBehavior updateMyFontProcessor myFontProcessor foregroundColor backgroundColor menuInputProcessor menuPaintable menuForm isSingleKeyRepeatableProcessing fontHeight
+global GameCommandCanvas__sinit: int64 = 0
+global GameCommandCanvas__sv_id: int64 = 0
+function GameCommandCanvas__sget_id(): int64
+	GameCommandCanvas__clinit()
+	return GameCommandCanvas__sv_id
+end
+function GameCommandCanvas__sset_id(v: int64): int64
+	GameCommandCanvas__clinit()
+	GameCommandCanvas__sv_id = v
+	return v
+end
+function GameCommandCanvas__clinit(): int64
+	if (GameCommandCanvas__sinit ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__sinit = 1
+	MyCanvas__clinit()
+	GameCommandCanvas__sv_id = 0
+	return 0
+end
+function GameCommandCanvas__initFields(this: int64): int64
+	GameCommandCanvas__uset_repaintProcessor(this, jm_create_1__hO(ScreenRepaintProcessorFactory__s_getInstance_0(), this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_gameInputStrings(this, GameInputStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_inputToGameKeyMapping(this, jm_getInputMapping_0(jm_getPersistentInputMappingInstance_0(PlatformInputMappingFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_gameKeyFactory(this, GameKeyFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_gameKeyEventFactory(this, GameKeyEventFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_downGameKeyEventHandler(this, DownGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_upGameKeyEventHandler(this, UpGameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_updateMyFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_myFontProcessor(this, GameCommandCanvas__uget_updateMyFontProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_menuInputProcessor(this, NoMenuInputProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_menuPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_menuForm(this, PaintableForm__s_getNullPaintableForm_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_isSingleKeyRepeatableProcessing(this, (do local jv_t0: int64 = Features__s_getInstance_0() local jv_t1: int64 = jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_fontHeight(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__init_4(this: int64, p_cmdListener: int64, p_name: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	local l_name: int64 = p_name
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	MyCanvas__init_2(this, l_name, jgetf_EMPTY_CHILD_NAME_LIST(CanvasStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__initFields(this)
+	GameCommandCanvas__uset_repaintBehavior(this, RepaintBehavior__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_foregroundBasicColor(this, l_foregroundBasicColor)
+	GameCommandCanvas__uset_backgroundBasicColor(this, l_backgroundBasicColor)
+	GameCommandCanvas__uset_foregroundColor(this, jm_intValue_0(GameCommandCanvas__uget_foregroundBasicColor(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_backgroundColor(this, jm_intValue_0(GameCommandCanvas__uget_backgroundBasicColor(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initCommands_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_cmdListener ~= NullCommandListener__sget_NULL_COMMAND_LISTENER()) then
+		while true do
+			jm_initMenu_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_process_0(GameCommandCanvas__uget_repaintProcessor(this))
+			if (jexc ~= 0) then
+				break
+			end
+			break
+		end
+		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+			local l_e: int64 = jexc
+			jexc = 0
+			jthrow(RuntimeException__new_0())
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameCommandCanvas__new_4(p_cmdListener: int64, p_name: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	GameCommandCanvas__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameCommandCanvas local jv_t1: int64 = jsize_GameCommandCanvas in jnew(jv_t0, jv_t1) end)
+	GameCommandCanvas__init_4(this, p_cmdListener, p_name, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameCommandCanvas__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	while true do
+		local l_font: int64 = jm_getFont_0(l_graphics)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t11: int64 = jm_toString_0((do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_FD_WIDTH(GameCommandCanvas__uget_canvasStrings(this)) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = MyFontProcessor__s_defaultCharWidth_1__hO(l_font) in jm_appendint_1__hI(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_FD_HEIGHT(GameCommandCanvas__uget_canvasStrings(this)) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jm_getHeight_0(l_font) in jm_appendint_1__hI(jv_t8, jv_t9) end)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_UPDATE_MEASUREMENT(GameCommandCanvas__uget_canvasStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			break
+		end
+		GameCommandCanvas__uset_fontHeight(this, jm_getHeight_0(l_font))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_rectangle: int64 = jm_createRectangle_1__hI(this, jm_size_0(GameCommandCanvas__uget_menuForm(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t14: int64 = GameCommandCanvas__uget_menuForm(this) local jv_t15: int64 = l_rectangle local jv_t16: int64 = jgetf_VERTICAL_CENTER_FORM(FormTypeFactory__s_getInstance_0()) jm_init_2__hOU(jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_update_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t17: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t18: int64 = jgetf_EXCEPTION(GameCommandCanvas__uget_commonStrings(this)) local jv_t19: int64 = this local jv_t20: int64 = jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)) local jv_t21: int64 = l_e jm_put_4__hSOSU(jv_t17, jv_t18, jv_t19, jv_t20, jv_t21) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_onDisplayChangeEvent_1__pO(this: int64, p_displayChangeEvent: int64): int64
+	local l_displayChangeEvent: int64 = p_displayChangeEvent
+	do local jv_t4: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_0(DisplayInfoSingleton__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ON_DISPLAY_CHANGE_EVENT(GameCommandCanvas__uget_canvasStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_myFontProcessor(this, GameCommandCanvas__uget_updateMyFontProcessor(this))
+	return 0
+end
+function GameCommandCanvas__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(GameCommandsFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_initMenu_0(this: int64): int64
+	local l_form: int64 = jm_createForm_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__uset_menuForm(this, l_form)
+	if (l_form ~= ScrollSelectionFormNoneFactory__s_getInstance_0()) then
+		jm_setMenuInputProcessor_1__hO(this, ImmediateCommandFormInputProcessor__new_4(BasicArrayListD__new_0(), (-1), this, l_form))
+		if (jexc ~= 0) then
+			return 0
+		end
+		GameCommandCanvas__uset_menuPaintable(this, FormPaintable__new_1(l_form))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_onChangeRepaint_1__hO(GameCommandCanvas__uget_repaintBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_createForm_0(this: int64): int64
+	local l_items: int64 = (do local jv_t0: int64 = CommandTextItemArrayFactory__new_1(AllCommandsVisitor__new_0()) local jv_t1: int64 = jm_getCommandStack_0(this) local jv_t2: int64 = GameCommandCanvas__uget_backgroundBasicColor(this) local jv_t3: int64 = GameCommandCanvas__uget_foregroundBasicColor(this) in jm_getInstance_3__hUOO(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = jm_createRectangle_1__hI(this, jr_alen(l_items))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = l_items local jv_t6: int64 = l_rectangle local jv_t7: int64 = jgetf_VERTICAL_CENTER_FORM(FormTypeFactory__s_getInstance_0()) local jv_t8: int64 = GameCommandCanvas__uget_backgroundBasicColor(this) local jv_t9: int64 = GameCommandCanvas__uget_foregroundBasicColor(this) in CommandCurrentSelectionFormFactory__s_getInstance_8__hSAOUIZOO(jv_t4, jv_t5, jv_t6, jv_t7, 15, 0, jv_t8, jv_t9) end)
+end
+function GameCommandCanvas__m_createRectangle_1__pI(this: int64, p_size: int64): int64
+	local l_size: int64 = p_size
+	local l_height: int64 = ji((l_size * GameCommandCanvas__uget_fontHeight(this)))
+	local l_startY: int64 = ji(((jidiv(ji((jm_getLastHeight_0(GameCommandCanvas__uget_displayInfo(this)) * 2)), 3)) - l_height))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = (do local jv_t0: int64 = jm_createXY_2__hII(l_pointFactory, 30, l_startY) local jv_t1: int64 = ji((jm_getLastWidth_0(GameCommandCanvas__uget_displayInfo(this)) - 30)) local jv_t2: int64 = l_startY in Rectangle__new_3(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_rectangle
+end
+function GameCommandCanvas__m_open_0(this: int64): int64
+	do local jv_t0: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("open") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = BasicMotionGesturesHandler__s_getInstance_0() local jv_t5: int64 = jm_getMenuInputProcessor_0(this) jm_addListenerInterface_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = GameKeyEventHandler__s_getInstance_0() local jv_t7: int64 = jm_getMenuInputProcessor_0(this) jm_addListener_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerInterface_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_close_0(this: int64): int64
+	do local jv_t0: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameCommandCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CLOSE(GameCommandCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = BasicMotionGesturesHandler__s_getInstance_0() local jv_t5: int64 = jm_getMenuInputProcessor_0(this) jm_removeListener_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = GameKeyEventHandler__s_getInstance_0() local jv_t7: int64 = jm_getMenuInputProcessor_0(this) jm_removeListener_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeListener_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_update_0(this: int64): int64
+	jm_process_0(GameCommandCanvas__uget_repaintProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_getSourceId_0(this: int64): int64
+	return GameCommandCanvas__sget_id()
+end
+function GameCommandCanvas__m_keyPressed_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	jm_keyPressedByDevice_2__hII(this, l_keyCode, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_keyReleased_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	jm_keyReleasedByDevice_2__hII(this, l_keyCode, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_keyRepeated_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	jm_keyRepeatedByDevice_2__hII(this, l_keyCode, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_keyPressedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	do local jv_t2: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end), l_keyCode)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_KEY_PRESSED(GameCommandCanvas__uget_gameInputStrings(this)) jm_putF_3__hSOU(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addGameKeyEvent_3__hIIZ(this, l_keyCode, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_keyReleasedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	jm_removeGameKeyEvent_3__hIIZ(this, l_keyCode, l_deviceId, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_keyRepeatedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	if jt(GameCommandCanvas__uget_isSingleKeyRepeatableProcessing(this)) then
+		jm_addGameKeyEvent_3__hIIZ(this, l_keyCode, l_deviceId, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameCommandCanvas__m_addGameKeyEvent_3__pIIZ(this: int64, p_keyCode: int64, p_deviceId: int64, p_repeated: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	local l_repeated: int64 = p_repeated
+	while true do
+		local l_gameKey: int64 = jm_getInstanceForCanvas_2__hOI(GameCommandCanvas__uget_inputToGameKeyMapping(this), this, l_keyCode)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_gameKey ~= jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory(this))) then
+			local l_gameKeyEvent: int64 = jm_getInstanceForInput_2__hOO(GameCommandCanvas__uget_gameKeyEventFactory(this), this, l_gameKey)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(GameCommandCanvas__uget_downGameKeyEventHandler(this), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_downGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t2: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end), l_keyCode)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t7: int64 = jr_str("Key Event Error") local jv_t8: int64 = this local jv_t9: int64 = jgetf_ADD_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_removeGameKeyEvent_3__pIIZ(this: int64, p_keyCode: int64, p_deviceId: int64, p_repeated: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	local l_repeated: int64 = p_repeated
+	while true do
+		local l_gameKey: int64 = jm_getInstanceForCanvas_2__hOI(GameCommandCanvas__uget_inputToGameKeyMapping(this), this, l_keyCode)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_gameKey ~= jgetf_NONE(GameCommandCanvas__uget_gameKeyFactory(this))) then
+			local l_gameKeyEvent: int64 = jm_getInstanceForInput_2__hOO(GameCommandCanvas__uget_gameKeyEventFactory(this), this, l_gameKey)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(GameCommandCanvas__uget_upGameKeyEventHandler(this), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(GameCommandCanvas__uget_upGameKeyEventHandler(this), l_deviceId), l_gameKeyEvent)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t2: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_NO_KEY(GameCommandCanvas__uget_gameInputStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end), l_keyCode)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = GameCommandCanvas__uget_logUtil(this) local jv_t7: int64 = jr_str("Key Event Error") local jv_t8: int64 = this local jv_t9: int64 = jgetf_REMOVE_KEY_EVENT(GameCommandCanvas__uget_gameInputStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(GameCommandCanvas__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(GameCommandCanvas__uget_menuPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_repaint_1__hO(GameCommandCanvas__uget_repaintBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameCommandCanvas__m_setMenuInputProcessor_1__pO(this: int64, p_menuInputProcessor: int64): int64
+	local l_menuInputProcessor: int64 = p_menuInputProcessor
+	GameCommandCanvas__uset_menuInputProcessor(this, l_menuInputProcessor)
+	return 0
+end
+function GameCommandCanvas__m_getMenuInputProcessor_0(this: int64): int64
+	return GameCommandCanvas__uget_menuInputProcessor(this)
+end
+

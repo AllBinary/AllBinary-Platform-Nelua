@@ -1,0 +1,152 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style
+-- jclass StylesValidationFactory extends Object
+-- jfield StylesValidationFactory logUtil
+global StylesValidationFactory__sinit: int64 = 0
+global StylesValidationFactory__sv_instance: int64 = 0
+function StylesValidationFactory__sget_instance(): int64
+	StylesValidationFactory__clinit()
+	return StylesValidationFactory__sv_instance
+end
+function StylesValidationFactory__sset_instance(v: int64): int64
+	StylesValidationFactory__clinit()
+	StylesValidationFactory__sv_instance = v
+	return v
+end
+function StylesValidationFactory__clinit(): int64
+	if (StylesValidationFactory__sinit ~= 0) then
+		return 0
+	end
+	StylesValidationFactory__sinit = 1
+	Object__clinit()
+	StylesValidationFactory__sv_instance = StylesValidationFactory__new_0()
+	return 0
+end
+function StylesValidationFactory__initFields(this: int64): int64
+	StylesValidationFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StylesValidationFactory__s_getInstance_0(): int64
+	StylesValidationFactory__clinit()
+	return StylesValidationFactory__sget_instance()
+end
+function StylesValidationFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StylesValidationFactory__initFields(this)
+	return 0
+end
+function StylesValidationFactory__new_0(): int64
+	StylesValidationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StylesValidationFactory local jv_t1: int64 = jsize_StylesValidationFactory in jnew(jv_t0, jv_t1) end)
+	StylesValidationFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StylesValidationFactory__m_getInstance_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nodeList: int64 = jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(StylesData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = StylesValidationFactory__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Style Present: "), XmlDocumentHelper__s_toString_1__hO(l_document)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+		do local jv_t8: int64 = StylesValidationFactory__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("Styles Present: "), jr_strOf(jm_getLength_0(l_nodeList))) local jv_t10: int64 = this local jv_t11: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70095: boolean = true
+		while true do
+			if (not jfirst_N70095) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70095 = false
+			if (not (l_index < jm_getLength_0(l_nodeList))) then
+				break
+			end
+			local l_stylesNode: int64 = jm_item_1__hI(l_nodeList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_styleNodeList: int64 = (do local jv_t12: int64 = jgetf_NAME(StyleData__s_getInstance_0()) local jv_t13: int64 = jm_getChildNodes_0(l_stylesNode) in DomSearchHelper__s_getAllNodes_2__hSU(jv_t12, jv_t13) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t14: int64 = LogConfigTypes__sget_LOGGING() local jv_t15: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t14, jv_t15) end)) then
+				do local jv_t16: int64 = StylesValidationFactory__uget_logUtil(this) local jv_t17: int64 = jr_concat(jr_str("Number Of Style Nodes Present: "), jr_strOfLong(jm_size_0(l_styleNodeList))) local jv_t18: int64 = this local jv_t19: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t16, jv_t17, jv_t18, jv_t19) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do
+				local l_styleNodesIndex: int64 = 0
+				local jfirst_N70379: boolean = true
+				while true do
+					if (not jfirst_N70379) then
+						l_styleNodesIndex = ji((l_styleNodesIndex + 1))
+					end
+					jfirst_N70379 = false
+					if (not (l_styleNodesIndex < jm_size_0(l_styleNodeList))) then
+						break
+					end
+					local l_styleNode: int64 = jm_get_1__hI(l_styleNodeList, l_styleNodesIndex)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_cssElementStyleNodeList: int64 = (do local jv_t20: int64 = jgetf_NAME(CssElementData__s_getInstance_0()) local jv_t21: int64 = jm_getChildNodes_0(l_styleNode) in DomSearchHelper__s_getAllNodes_2__hSU(jv_t20, jv_t21) end)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t22: int64 = LogConfigTypes__sget_LOGGING() local jv_t23: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t22, jv_t23) end)) then
+						do local jv_t24: int64 = StylesValidationFactory__uget_logUtil(this) local jv_t25: int64 = jr_concat(jr_str("Number Of Element Nodes Present: "), jr_strOfLong(jm_size_0(l_cssElementStyleNodeList))) local jv_t26: int64 = this local jv_t27: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t24, jv_t25, jv_t26, jv_t27) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					return CssElementsValidationFactory__s_getInstance_1__hO(l_cssElementStyleNodeList)
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t28: int64 = LogConfigTypes__sget_LOGGING() local jv_t29: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t28, jv_t29) end)) then
+		do local jv_t30: int64 = StylesValidationFactory__uget_logUtil(this) local jv_t31: int64 = jr_str("No Style Present") local jv_t32: int64 = this local jv_t33: int64 = jgetf_GET_INSTANCE(l_commonStrings) jm_putF_3__hSOS(jv_t30, jv_t31, jv_t32, jv_t33) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return BasicArrayListD__new_0()
+end
+function StylesValidationFactory__s_getInstance_1__pO(p_hashMap: int64): int64
+	StylesValidationFactory__clinit()
+	local l_hashMap: int64 = p_hashMap
+	local l_stylesDocument: int64 = jm_get_1__hS(l_hashMap, NameSpaceRequestParamData__sget_DOCUMENT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getInstance_1__hO(StylesValidationFactory__s_getInstance_0(), l_stylesDocument)
+end
+

@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.logic.visual.transform.info
+-- jclass GeneratorTransformInfoData extends Object
+global GeneratorTransformInfoData__sinit: int64 = 0
+global GeneratorTransformInfoData__sv_NAME: int64 = 0
+function GeneratorTransformInfoData__sget_NAME(): int64
+	GeneratorTransformInfoData__clinit()
+	return GeneratorTransformInfoData__sv_NAME
+end
+function GeneratorTransformInfoData__sset_NAME(v: int64): int64
+	GeneratorTransformInfoData__clinit()
+	GeneratorTransformInfoData__sv_NAME = v
+	return v
+end
+function GeneratorTransformInfoData__clinit(): int64
+	if (GeneratorTransformInfoData__sinit ~= 0) then
+		return 0
+	end
+	GeneratorTransformInfoData__sinit = 1
+	Object__clinit()
+	GeneratorTransformInfoData__sv_NAME = jr_str("GENERATOR_TRANSFORM_INFO_NAME")
+	return 0
+end
+function GeneratorTransformInfoData__initFields(this: int64): int64
+	return 0
+end
+function GeneratorTransformInfoData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeneratorTransformInfoData__initFields(this)
+	return 0
+end
+function GeneratorTransformInfoData__new_0(): int64
+	GeneratorTransformInfoData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeneratorTransformInfoData local jv_t1: int64 = jsize_GeneratorTransformInfoData in jnew(jv_t0, jv_t1) end)
+	GeneratorTransformInfoData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,129 @@
+-- jpackage org.allbinary.logic.communication.java.vm.stats
+-- jclass JvmStatisticsMapping extends JvmStatistics implements TableMappingInterface
+global JvmStatisticsMapping__sinit: int64 = 0
+function JvmStatisticsMapping__clinit(): int64
+	if (JvmStatisticsMapping__sinit ~= 0) then
+		return 0
+	end
+	JvmStatisticsMapping__sinit = 1
+	JvmStatistics__clinit()
+	return 0
+end
+function JvmStatisticsMapping__initFields(this: int64): int64
+	return 0
+end
+function JvmStatisticsMapping__init_0(this: int64): int64
+	JvmStatistics__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	JvmStatisticsMapping__initFields(this)
+	return 0
+end
+function JvmStatisticsMapping__new_0(): int64
+	JvmStatisticsMapping__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_JvmStatisticsMapping local jv_t1: int64 = jsize_JvmStatisticsMapping in jnew(jv_t0, jv_t1) end)
+	JvmStatisticsMapping__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function JvmStatisticsMapping__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = JvmStatisticsData__sget_FREE_MEMORY_BYTES() local jv_t2: int64 = jm_getFreeMemoryBytesString_0(this) jm_put_2__hSU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = JvmStatisticsData__sget_FREE_MEMORY_KILOBYTES() local jv_t5: int64 = jm_getFreeMemoryKilobytesString_0(this) jm_put_2__hSU(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = JvmStatisticsData__sget_FREE_MEMORY_MEGABYTES() local jv_t8: int64 = jm_getFreeMemoryMegabytesString_0(this) jm_put_2__hSU(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = JvmStatisticsData__sget_MAX_MEMORY_BYTES() local jv_t11: int64 = jm_getMaxMemoryBytesString_0(this) jm_put_2__hSU(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_hashMap local jv_t13: int64 = JvmStatisticsData__sget_MAX_MEMORY_KILOBYTES() local jv_t14: int64 = jm_getMaxMemoryKilobytesString_0(this) jm_put_2__hSU(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_hashMap local jv_t16: int64 = JvmStatisticsData__sget_MAX_MEMORY_MEGABYTES() local jv_t17: int64 = jm_getMaxMemoryMegabytesString_0(this) jm_put_2__hSU(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_hashMap local jv_t19: int64 = JvmStatisticsData__sget_NUMBER_OF_THREADS() local jv_t20: int64 = jm_getNumberOfThreadsString_0(this) jm_put_2__hSU(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_hashMap local jv_t22: int64 = JvmStatisticsData__sget_TOTAL_MEMORY_BYTES() local jv_t23: int64 = jm_getTotalMemoryBytesString_0(this) jm_put_2__hSU(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_hashMap local jv_t25: int64 = JvmStatisticsData__sget_TOTAL_MEMORY_KILOBYTES() local jv_t26: int64 = jm_getTotalMemoryKilobytesString_0(this) jm_put_2__hSU(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t27: int64 = l_hashMap local jv_t28: int64 = JvmStatisticsData__sget_TOTAL_MEMORY_MEGABYTES() local jv_t29: int64 = jm_getTotalMemoryMegabytesString_0(this) jm_put_2__hSU(jv_t27, jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function JvmStatisticsMapping__m_getKey_0(this: int64): int64
+	return JvmStatisticsData__sget_NAME()
+end
+function JvmStatisticsMapping__m_toVector_0(this: int64): int64
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getFreeMemoryBytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getFreeMemoryKilobytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getFreeMemoryMegabytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getMaxMemoryBytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getMaxMemoryKilobytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getMaxMemoryMegabytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getNumberOfThreadsString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getTotalMemoryBytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getTotalMemoryKilobytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hU(l_vector, jm_getTotalMemoryMegabytesString_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_vector
+end
+

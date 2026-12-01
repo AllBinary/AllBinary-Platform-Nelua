@@ -1,0 +1,104 @@
+-- jpackage org.allbinary.osgi.service
+-- jclass OSGIServiceUtil extends Object
+-- jfield OSGIServiceUtil logUtil
+global OSGIServiceUtil__sinit: int64 = 0
+global OSGIServiceUtil__sv_instance: int64 = 0
+function OSGIServiceUtil__sget_instance(): int64
+	OSGIServiceUtil__clinit()
+	return OSGIServiceUtil__sv_instance
+end
+function OSGIServiceUtil__sset_instance(v: int64): int64
+	OSGIServiceUtil__clinit()
+	OSGIServiceUtil__sv_instance = v
+	return v
+end
+function OSGIServiceUtil__clinit(): int64
+	if (OSGIServiceUtil__sinit ~= 0) then
+		return 0
+	end
+	OSGIServiceUtil__sinit = 1
+	Object__clinit()
+	OSGIServiceUtil__sv_instance = OSGIServiceUtil__new_0()
+	return 0
+end
+function OSGIServiceUtil__initFields(this: int64): int64
+	OSGIServiceUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OSGIServiceUtil__s_getInstance_0(): int64
+	OSGIServiceUtil__clinit()
+	return OSGIServiceUtil__sget_instance()
+end
+function OSGIServiceUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OSGIServiceUtil__initFields(this)
+	return 0
+end
+function OSGIServiceUtil__new_0(): int64
+	OSGIServiceUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OSGIServiceUtil local jv_t1: int64 = jsize_OSGIServiceUtil in jnew(jv_t0, jv_t1) end)
+	OSGIServiceUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OSGIServiceUtil__m_getServicesObjectVector_2__pOA(this: int64, p_bundleContext: int64, p_serviceReferences: int64): int64
+	local l_bundleContext: int64 = p_bundleContext
+	local l_serviceReferences: int64 = p_serviceReferences
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_serviceReferences ~= 0) then
+		local l_size: int64 = jr_alen(l_serviceReferences)
+		do local jv_t0: int64 = OSGIServiceUtil__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Service References: "), jr_strOfLong(l_size)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getServicesObjectVector") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N68816: boolean = true
+			while true do
+				if (not jfirst_N68816) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N68816 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_serviceReference: int64 = jr_aget(l_serviceReferences, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_serviceReference ~= 0) then
+					local l_osgiServiceInterface: int64 = jm_getService_1__hO(l_bundleContext, l_serviceReference)
+					if (jexc ~= 0) then
+						break
+					end
+					if (l_osgiServiceInterface == 0) then
+						jthrow(Exception__new_1(jr_str("No Service For Reference")))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					jm_add_1__hO(l_vector, l_osgiServiceInterface)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_vector
+end
+

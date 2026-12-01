@@ -1,0 +1,158 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.types
+-- jclass BasicPaymentType extends Object
+-- jfield BasicPaymentType name value paymentGatewayInterfaceFactoryInterface paymentGatewayDomNodeFactoryInterface
+global BasicPaymentType__sinit: int64 = 0
+function BasicPaymentType__clinit(): int64
+	if (BasicPaymentType__sinit ~= 0) then
+		return 0
+	end
+	BasicPaymentType__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicPaymentType__initFields(this: int64): int64
+	return 0
+end
+function BasicPaymentType__init_1(this: int64, p_paymentMethod: int64): int64
+	local l_paymentMethod: int64 = p_paymentMethod
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicPaymentType__initFields(this)
+	jm_init_1__hS(this, l_paymentMethod)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicPaymentType__new_1(p_paymentMethod: int64): int64
+	BasicPaymentType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicPaymentType local jv_t1: int64 = jsize_BasicPaymentType in jnew(jv_t0, jv_t1) end)
+	BasicPaymentType__init_1(this, p_paymentMethod)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicPaymentType__init_3(this: int64, p_paymentMethod: int64, p_paymentGatewayInterfaceFactoryInterface: int64, p_paymentGatewayDomNodeFactoryInterface: int64): int64
+	local l_paymentMethod: int64 = p_paymentMethod
+	local l_paymentGatewayInterfaceFactoryInterface: int64 = p_paymentGatewayInterfaceFactoryInterface
+	local l_paymentGatewayDomNodeFactoryInterface: int64 = p_paymentGatewayDomNodeFactoryInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicPaymentType__initFields(this)
+	jm_init_1__hS(this, l_paymentMethod)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicPaymentType__uset_paymentGatewayInterfaceFactoryInterface(this, l_paymentGatewayInterfaceFactoryInterface)
+	BasicPaymentType__uset_paymentGatewayDomNodeFactoryInterface(this, l_paymentGatewayDomNodeFactoryInterface)
+	return 0
+end
+function BasicPaymentType__new_3(p_paymentMethod: int64, p_paymentGatewayInterfaceFactoryInterface: int64, p_paymentGatewayDomNodeFactoryInterface: int64): int64
+	BasicPaymentType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicPaymentType local jv_t1: int64 = jsize_BasicPaymentType in jnew(jv_t0, jv_t1) end)
+	BasicPaymentType__init_3(this, p_paymentMethod, p_paymentGatewayInterfaceFactoryInterface, p_paymentGatewayDomNodeFactoryInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicPaymentType__m_init_1__pS(this: int64, p_paymentMethod: int64): int64
+	local l_paymentMethod: int64 = p_paymentMethod
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_UNDERSCORE: int64 = jr_str("_")
+	jm_put_2__hSS(l_hashMap, jgetf_SPACE(CommonSeps__s_getInstance_0()), l_UNDERSCORE)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), l_UNDERSCORE)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_hashMap, jr_str("-"), l_UNDERSCORE)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_replace: int64 = Replace__new_1(l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicPaymentType__uset_name(this, jm_all_1__hS(l_replace, l_paymentMethod))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicPaymentType__uset_value(this, l_paymentMethod)
+	jm_add_1__hO(BasicPaymentTypeUtil__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicPaymentType__m_getName_0(this: int64): int64
+	return BasicPaymentType__uget_name(this)
+end
+function BasicPaymentType__m_getValue_0(this: int64): int64
+	return BasicPaymentType__uget_value(this)
+end
+function BasicPaymentType__m_getPaymentGatewayInterfaceFactoryInterface_0(this: int64): int64
+	if (BasicPaymentType__uget_paymentGatewayInterfaceFactoryInterface(this) == 0) then
+		jthrow(Exception__new_1(jr_str("PaymentGatewayInterfaceFactoryInterface is Null")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return BasicPaymentType__uget_paymentGatewayInterfaceFactoryInterface(this)
+end
+function BasicPaymentType__m_getPaymentGatewayDomNodeFactoryInterface_0(this: int64): int64
+	if (BasicPaymentType__uget_paymentGatewayDomNodeFactoryInterface(this) == 0) then
+		jthrow(Exception__new_1(jr_str("PaymentGatewayDomNodeFactoryInterface is Null")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return BasicPaymentType__uget_paymentGatewayDomNodeFactoryInterface(this)
+end
+function BasicPaymentType__m_getKey_0(this: int64): int64
+	return jm_getName_0(this)
+end
+function BasicPaymentType__m_toVector_0(this: int64): int64
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, BasicPaymentType__uget_name(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_vector, BasicPaymentType__uget_value(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_vector
+end
+function BasicPaymentType__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jm_toString_0(PaymentGatewayData__sget_NAME()) local jv_t2: int64 = BasicPaymentType__uget_name(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jm_toString_0(PaymentGatewayData__sget_VALUE()) local jv_t5: int64 = BasicPaymentType__uget_value(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function BasicPaymentType__m_toString_0(this: int64): int64
+	return BasicPaymentType__uget_name(this)
+end
+

@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.game.ag.layer.pickup.health
+-- jclass HealthResources extends Object
+-- jfield HealthResources RESOURCE
+global HealthResources__sinit: int64 = 0
+global HealthResources__sv_SINGLETON: int64 = 0
+function HealthResources__sget_SINGLETON(): int64
+	HealthResources__clinit()
+	return HealthResources__sv_SINGLETON
+end
+function HealthResources__sset_SINGLETON(v: int64): int64
+	HealthResources__clinit()
+	HealthResources__sv_SINGLETON = v
+	return v
+end
+function HealthResources__clinit(): int64
+	if (HealthResources__sinit ~= 0) then
+		return 0
+	end
+	HealthResources__sinit = 1
+	Object__clinit()
+	HealthResources__sv_SINGLETON = HealthResources__new_0()
+	return 0
+end
+function HealthResources__initFields(this: int64): int64
+	HealthResources__uset_RESOURCE(this, jr_str("health_drop_20_by_20.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HealthResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HealthResources__initFields(this)
+	return 0
+end
+function HealthResources__new_0(): int64
+	HealthResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HealthResources local jv_t1: int64 = jsize_HealthResources in jnew(jv_t0, jv_t1) end)
+	HealthResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HealthResources__s_getInstance_0(): int64
+	HealthResources__clinit()
+	return HealthResources__sget_SINGLETON()
+end
+

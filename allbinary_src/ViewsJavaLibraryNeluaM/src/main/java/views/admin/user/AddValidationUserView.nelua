@@ -1,0 +1,129 @@
+-- jpackage views.admin.user
+-- jclass AddValidationUserView extends HttpContextView implements ValidationComponentInterface
+-- jfield AddValidationUserView logUtil user
+global AddValidationUserView__sinit: int64 = 0
+function AddValidationUserView__clinit(): int64
+	if (AddValidationUserView__sinit ~= 0) then
+		return 0
+	end
+	AddValidationUserView__sinit = 1
+	HttpContextView__clinit()
+	return 0
+end
+function AddValidationUserView__initFields(this: int64): int64
+	AddValidationUserView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AddValidationUserView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpContextView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AddValidationUserView__initFields(this)
+	AddValidationUserView__uset_user(this, NewUserFactory__s_getInstance_1__hO(l_transformInfoInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AddValidationUserView__new_1(p_transformInfoInterface: int64): int64
+	AddValidationUserView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AddValidationUserView local jv_t1: int64 = jsize_AddValidationUserView in jnew(jv_t0, jv_t1) end)
+	AddValidationUserView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AddValidationUserView__m_isValid_0(this: int64): int64
+	while true do
+		if ((do local jv_t0: int64 = UserEntityFactory__s_getInstance_0() local jv_t1: int64 = jm_getUserName_0(AddValidationUserView__uget_user(this)) in jm_getUser_1__hS(jv_t0, jv_t1) end) ~= 0) then
+			if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+				do local jv_t4: int64 = AddValidationUserView__uget_logUtil(this) local jv_t5: int64 = jr_str("User already in existance.") local jv_t6: int64 = this local jv_t7: int64 = jgetf_IS_VALID(AddValidationUserView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return 0
+		end
+		if (jm_isValid_0(AddValidationUserView__uget_user(this)) == 0) then
+			return 0
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			do local jv_t10: int64 = AddValidationUserView__uget_logUtil(this) local jv_t11: int64 = jr_str("Failed to validate") local jv_t12: int64 = this local jv_t13: int64 = jgetf_IS_VALID(AddValidationUserView__uget_commonStrings(this)) local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AddValidationUserView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if ((do local jv_t0: int64 = UserEntityFactory__s_getInstance_0() local jv_t1: int64 = jm_getUserName_0(AddValidationUserView__uget_user(this)) in jm_getUser_1__hS(jv_t0, jv_t1) end) ~= 0) then
+			if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+				jm_putF_3__hSOS(AddValidationUserView__uget_logUtil(this), jr_str("User already exists"), this, jr_str("validationInfo()"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str("The User Name you selected is already in use.<br/>  Please select another User Name.<br />"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jm_isValid_0(AddValidationUserView__uget_user(this)) == 0) then
+			jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(AddValidationUserView__uget_user(this)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			jm_put_4__hSOSU(AddValidationUserView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AddValidationUserView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function AddValidationUserView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function AddValidationUserView__m_view_0(this: int64): int64
+	return jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this)
+end
+function AddValidationUserView__m_getTransformInfoInterface_0(this: int64): int64
+	return HttpContextView__m_getTransformInfoInterface_0(this)
+end
+

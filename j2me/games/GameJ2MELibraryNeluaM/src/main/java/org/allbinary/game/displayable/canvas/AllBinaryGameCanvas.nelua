@@ -1,0 +1,2715 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass AllBinaryGameCanvas extends RunnableCanvas implements AllBinaryGameCanvasInterface GameCanvasRunnableInterface MenuListener IntermissionCompositeInterface IntermissionEnableListenerInterface PopupMenuInterface DisplayChangeEventListener UpdateMyFontInterface
+-- jfield AllBinaryGameCanvas basicColorFactory basicSetColorUtil touchFeatureFactory openGLFeatureFactory touchButtonFactory gameAdStateFactory gameStrings gameInputStrings gameStateFactory gameTickTimeDelayHelper gameTickDisplayInfoSingleton gameRunnable gamePauseRunnable formUtil myFormUtil updateMyFontProcessor myFontProcessor gameSpecificPaintable sensorGameUpdateProcessor endGameInfo startIntermissionInterface endLevelIntermissionInterface gameLayerManager gameState gameOver initialized gameStateTimeHelper highScoresHelper highScoreSubmitted realHighScoresPaintable highScoresPaintable localPlayerGameInputList isCheating hashtable isSingleKeyRepeatableProcessing gameInitializationInterfaceFactoryInterface touchButtonsPaintable touchPaintable cheatProcessor gameInputProcessor endGameProcessor realEndGameProcessor startIntermissionProcessor realStartIntermissionProcessor endGamePaintable endGameStatePaintable nonBotPaintable intermissionPaintable startIntermissionPaintable mainStateProcessor processGameProcessor highScoresFactoryInterface startLevel mainMenuInputProcessor popupMenuInputProcessor menuInputProcessor menuForm formPaintable openMenuPaintable menuPaintable currentTouchInputFactory colorFillPaintable baseGameStatistics primaryPlayerQueue secondaryPlayerQueue BUILD_GAME gameTypeFactory screenCapture basicMotionGesturesHandler gameKeyEventHandler gameBehavior menuBehavior progressPaintable fontHeightP gameCanvasStartListener rawGameInputProcessor rawInputProcessor inputProcessor YIELD_SLEEP
+global AllBinaryGameCanvas__sinit: int64 = 0
+global AllBinaryGameCanvas__sv_id: int64 = 0
+function AllBinaryGameCanvas__sget_id(): int64
+	AllBinaryGameCanvas__clinit()
+	return AllBinaryGameCanvas__sv_id
+end
+function AllBinaryGameCanvas__sset_id(v: int64): int64
+	AllBinaryGameCanvas__clinit()
+	AllBinaryGameCanvas__sv_id = v
+	return v
+end
+global AllBinaryGameCanvas__sv_TYPE: int64 = 0
+function AllBinaryGameCanvas__sget_TYPE(): int64
+	AllBinaryGameCanvas__clinit()
+	return AllBinaryGameCanvas__sv_TYPE
+end
+function AllBinaryGameCanvas__sset_TYPE(v: int64): int64
+	AllBinaryGameCanvas__clinit()
+	AllBinaryGameCanvas__sv_TYPE = v
+	return v
+end
+function AllBinaryGameCanvas__clinit(): int64
+	if (AllBinaryGameCanvas__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__sinit = 1
+	RunnableCanvas__clinit()
+	AllBinaryGameCanvas__sv_id = 0
+	AllBinaryGameCanvas__sv_TYPE = 2
+	return 0
+end
+function AllBinaryGameCanvas__initFields(this: int64): int64
+	AllBinaryGameCanvas__uset_basicColorFactory(this, BasicColorFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_basicSetColorUtil(this, BasicColorSetUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_touchFeatureFactory(this, TouchFeatureFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_openGLFeatureFactory(this, OpenGLFeatureFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_touchButtonFactory(this, TouchButtonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameAdStateFactory(this, GameAdStateFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameStrings(this, GameStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameInputStrings(this, GameInputStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameStateFactory(this, GameStateFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameTickDisplayInfoSingleton(this, GameTickDisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameRunnable(this, GameCanvasRunnable__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gamePauseRunnable(this, GameCanvasPauseRunnable__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_formUtil(this, FormUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_myFormUtil(this, MyFormUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_updateMyFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_myFontProcessor(this, AllBinaryGameCanvas__uget_updateMyFontProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameSpecificPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_sensorGameUpdateProcessor(this, SingleSensorGameUpdateProcessor__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_endGameInfo(this, EndGameInfo__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_startIntermissionInterface(this, Intermission__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_endLevelIntermissionInterface(this, Intermission__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameLayerManager(this, AllBinaryGameLayerManager__s_getNullInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameState(this, jgetf_NO_GAME_STATE(AllBinaryGameCanvas__uget_gameStateFactory(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameStateTimeHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_realHighScoresPaintable(this, HighScoresPaintable__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_highScoresPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_localPlayerGameInputList(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_hashtable(this, jgetf_NULL_TABLE(AllBinaryGameCanvas__uget_stdUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameInitializationInterfaceFactoryInterface(this, BasicBuildGameInitializerFactory__sget_NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_touchButtonsPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_touchPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_cheatProcessor(this, NoPlayerGameInput__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameInputProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_endGameProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_realEndGameProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_startIntermissionProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_realStartIntermissionProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_endGamePaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_endGameStatePaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_nonBotPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_intermissionPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_startIntermissionPaintable(this, NullInitUpdatePaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_mainStateProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_processGameProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_mainMenuInputProcessor(this, NoMenuInputProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_popupMenuInputProcessor(this, NoMenuInputProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_menuInputProcessor(this, NoMenuInputProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_menuForm(this, ScrollSelectionForm__s_getNullScrollSelectionForm_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_formPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_openMenuPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_menuPaintable(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_currentTouchInputFactory(this, NoButtonsTouchInputFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_colorFillPaintable(this, (do local jv_t0: int64 = ColorFillPaintableFactory__s_getInstance_0() local jv_t1: int64 = jgetf_BLACK(AllBinaryGameCanvas__uget_basicColorFactory(this)) in jm_getInstance_2__hUZ(jv_t0, jv_t1, 1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_baseGameStatistics(this, GameStatisticsFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_primaryPlayerQueue(this, PrimaryPlayerQueueFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_secondaryPlayerQueue(this, SecondaryPlayerQueueFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_BUILD_GAME(this, jr_str("buildGame"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameTypeFactory(this, GameTypeFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_screenCapture(this, ScreenCaptureFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_basicMotionGesturesHandler(this, BasicMotionGesturesHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameKeyEventHandler(this, GameKeyEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_progressPaintable(this, ProgressCanvasFactory__s_getLazyInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameCanvasStartListener(this, NullDemoPaintable__sget_NULL_DEMO_PAINTABLE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_rawGameInputProcessor(this, GameCanvasInputProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_rawInputProcessor(this, FormInputProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_inputProcessor(this, jm_getRawGameInputProcessor_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_YIELD_SLEEP(this, 100)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__init_5(this: int64, p_commandListener: int64, p_gameLayerManager: int64, p_highScoresFactoryInterface: int64, p_gameInitializationInterfaceFactoryInterface: int64, p_buffered: int64): int64
+	local l_commandListener: int64 = p_commandListener
+	local l_gameLayerManager: int64 = p_gameLayerManager
+	local l_highScoresFactoryInterface: int64 = p_highScoresFactoryInterface
+	local l_gameInitializationInterfaceFactoryInterface: int64 = p_gameInitializationInterfaceFactoryInterface
+	local l_buffered: int64 = p_buffered
+	RunnableCanvas__init_3(this, l_commandListener, jgetf_EMPTY_CHILD_NAME_LIST(CanvasStrings__s_getInstance_0()), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__initFields(this)
+	AllBinaryGameCanvas__uset_highScoresHelper(this, jm_createHighScoresHelper_0(l_highScoresFactoryInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameInitializationInterfaceFactoryInterface(this, l_gameInitializationInterfaceFactoryInterface)
+	jm_init_2__hOZ(this, l_gameLayerManager, l_buffered)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_highScoresFactoryInterface(this, l_highScoresFactoryInterface)
+	if ((do local jl_t0: int64 = jm_getGameType_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))) in (jl_t0 == jgetf_BOT(AllBinaryGameCanvas__uget_gameTypeFactory(this))) end) or (do local jl_t1: int64 = jm_getGameType_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))) in (jl_t1 == jgetf_NONE(AllBinaryGameCanvas__uget_gameTypeFactory(this))) end)) then
+		AllBinaryGameCanvas__uset_gameBehavior(this, DemoGameBehavior__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		AllBinaryGameCanvas__uset_menuBehavior(this, BaseMenuBehavior__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		AllBinaryGameCanvas__uset_gameBehavior(this, BaseGameBehavior__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		AllBinaryGameCanvas__uset_menuBehavior(this, jm_getInGameMenuBehavior_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_initPopupMenu_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initMenu_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initSpecialPaint_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListenerInterface_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__new_5(p_commandListener: int64, p_gameLayerManager: int64, p_highScoresFactoryInterface: int64, p_gameInitializationInterfaceFactoryInterface: int64, p_buffered: int64): int64
+	AllBinaryGameCanvas__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryGameCanvas local jv_t1: int64 = jsize_AllBinaryGameCanvas in jnew(jv_t0, jv_t1) end)
+	AllBinaryGameCanvas__init_5(this, p_commandListener, p_gameLayerManager, p_highScoresFactoryInterface, p_gameInitializationInterfaceFactoryInterface, p_buffered)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryGameCanvas__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	while true do
+		local l_font: int64 = jm_getFont_0(l_graphics)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t11: int64 = jm_toString_0((do local jv_t8: int64 = (do local jv_t6: int64 = (do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_FD_WIDTH(AllBinaryGameCanvas__uget_canvasStrings(this)) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = MyFontProcessor__s_defaultCharWidth_1__hO(l_font) in jm_appendint_1__hI(jv_t4, jv_t5) end) local jv_t7: int64 = jgetf_FD_HEIGHT(AllBinaryGameCanvas__uget_canvasStrings(this)) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jm_getHeight_0(l_font) in jm_appendint_1__hI(jv_t8, jv_t9) end)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_UPDATE_MEASUREMENT(AllBinaryGameCanvas__uget_canvasStrings(this)) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			break
+		end
+		AllBinaryGameCanvas__uset_fontHeightP(this, jm_getHeight_0(l_font))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateMeasurement_1__hO(AllBinaryGameCanvas__uget_myFormUtil(this), l_graphics)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_popupMenuRectangle: int64 = jm_getPopupMenuRectangle_0(AllBinaryGameCanvas__uget_myFormUtil(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_basicPopupMenuPaintable: int64 = (jm_getOpenMenuPaintable_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_init_1__hO(l_basicPopupMenuPaintable, l_popupMenuRectangle)
+		if (jexc ~= 0) then
+			break
+		end
+		if (do local jl_t14: int64 = jm_getPopupMenuInputProcessor_0(this) in (jl_t14 ~= NoMenuInputProcessor__s_getInstance_0()) end) then
+			local l_popupMenuInputProcessor: int64 = (jm_getPopupMenuInputProcessor_0(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_init_1__hO(l_popupMenuInputProcessor, l_popupMenuRectangle)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		AllBinaryGameCanvas__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t15: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t16: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t17: int64 = this local jv_t18: int64 = jgetf_ON_DISPLAY_CHANGE_EVENT(AllBinaryGameCanvas__uget_canvasStrings(this)) local jv_t19: int64 = l_e jm_put_4__hSOSU(jv_t15, jv_t16, jv_t17, jv_t18, jv_t19) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_getInGameMenuBehavior_0(this: int64): int64
+	return InGameMenuBehavior__s_getInstance_0()
+end
+function AllBinaryGameCanvas__m_setCurrentThread_0(this: int64): int64
+	if jt(J2MEUtil__s_isHTML_0()) then
+		RunnableCanvas__m_setCurrentThreadFake_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		RunnableCanvas__m_setCurrentThread_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_onDisplayChangeEvent_1__pO(this: int64, p_displayChangeEvent: int64): int64
+	local l_displayChangeEvent: int64 = p_displayChangeEvent
+	while true do
+		do local jv_t4: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_0(DisplayInfoSingleton__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_UPDATE_MEASUREMENT(AllBinaryGameCanvas__uget_canvasStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			break
+		end
+		AllBinaryGameCanvas__uset_myFontProcessor(this, AllBinaryGameCanvas__uget_updateMyFontProcessor(this))
+		jm_onDisplayChangeEvent_2__hOO(AllBinaryGameCanvas__uget_menuBehavior(this), this, l_displayChangeEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_ON_DISPLAY_CHANGE_EVENT(AllBinaryGameCanvas__uget_canvasStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateMenuFromEvent_1__pO(this: int64, p_displayChangeEvent: int64): int64
+	local l_displayChangeEvent: int64 = p_displayChangeEvent
+	local l_formType: int64 = jm_getFormType_0(FormTypeFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = jm_createFormRectangle_0(AllBinaryGameCanvas__uget_formUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_2__hOO(AllBinaryGameCanvas__uget_menuForm(this), l_rectangle, l_formType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = AllBinaryGameCanvas__uget_currentTouchInputFactory(this) in (jl_t0 ~= NoButtonsTouchInputFactory__s_getInstance_0()) end) then
+		do local jv_t1: int64 = AllBinaryGameCanvas__uget_touchButtonFactory(this) local jv_t2: int64 = jm_isPaused_0(this) local jv_t3: int64 = jm_getList_0(AllBinaryGameCanvas__uget_currentTouchInputFactory(this)) jm_toggle_2__hZU(jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	AllBinaryGameCanvas__uset_myFontProcessor(this, AllBinaryGameCanvas__uget_updateMyFontProcessor(this))
+	return 0
+end
+function AllBinaryGameCanvas__m_processSleep_0(this: int64): int64
+	RunnableCanvas__m_processSleep_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(AllBinaryMediaManager__s_update_0()) then
+		if jt(jnot(jm_process_0(AllBinaryGameCanvas__uget_primaryPlayerQueue(this)))) then
+			jm_process_0(AllBinaryGameCanvas__uget_secondaryPlayerQueue(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jm_processInputList_0(AllBinaryGameCanvas__uget_menuInputProcessor(this)) ~= (-1)) then
+		jm_process_0(AllBinaryGameCanvas__uget_runnableCanvasRefreshHelper(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initPopupMenu_0(this: int64): int64
+	if (do local jl_t0: int64 = AllBinaryGameCanvas__uget_popupMenuInputProcessor(this) in (jl_t0 == NoMenuInputProcessor__s_getInstance_0()) end) then
+		local l_features: int64 = Features__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_popupMenuRectangle: int64 = jm_getPopupMenuRectangle_0(AllBinaryGameCanvas__uget_myFormUtil(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_isFeature_1__hU(l_features, jgetf_TOUCH_ENABLED(AllBinaryGameCanvas__uget_touchFeatureFactory(this)))) then
+			jm_setOpenMenuPaintable_1__hO(this, (do local jv_t1: int64 = l_popupMenuRectangle local jv_t2: int64 = jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t3: int64 = jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) in BasicPopupMenuPaintable__new_3(jv_t1, jv_t2, jv_t3) end))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setPopupMenuInputProcessor_1__hO(this, PopupMenuInputProcessor__new_4(BasicArrayListD__new_0(), (-1), this, l_popupMenuRectangle))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	else
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initMenu_0(this: int64): int64
+	while true do
+		jm_initMenu_1__hO(AllBinaryGameCanvas__uget_menuBehavior(this), this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("initMenu") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initMenu2_0(this: int64): int64
+	jm_closeMenu_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_formType: int64 = jm_getFormType_0(FormTypeFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameLimitedCommandTextItemArrayFactory: int64 = GameLimitedCommandTextItemArrayFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commandTextItemArrayFactory: int64 = jm_getCommandTextItemArrayFactory_0(l_gameLimitedCommandTextItemArrayFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_items: int64 = (do local jv_t0: int64 = l_commandTextItemArrayFactory local jv_t1: int64 = jm_getCommandStack_0(this) local jv_t2: int64 = jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t3: int64 = jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) in jm_getInstance_3__hUUU(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = jm_createFormRectangle_0(AllBinaryGameCanvas__uget_formUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMenuForm_1__hU(this, (do local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = l_items local jv_t6: int64 = l_rectangle local jv_t7: int64 = l_formType local jv_t8: int64 = jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t9: int64 = jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) in CommandCurrentSelectionFormFactory__s_getInstance_8__hSAOOIZUU(jv_t4, jv_t5, jv_t6, jv_t7, 25, 0, jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_scrollSelectionForm: int64 = jm_getMenuForm_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_TOUCH_ENABLED(AllBinaryGameCanvas__uget_touchFeatureFactory(this)))) then
+		AllBinaryGameCanvas__uset_mainMenuInputProcessor(this, (do local jv_t10: int64 = BasicArrayListD__new_0() local jv_t11: int64 = this local jv_t12: int64 = l_scrollSelectionForm local jv_t13: int64 = jm_getPopupMenuInputProcessor_0(this) in PopupCommandFormInputProcessor__new_5(jv_t10, (-1), jv_t11, jv_t12, jv_t13) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	jm_setMenuInputProcessor_1__hO(this, jm_getPopupMenuInputProcessor_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_scrollSelectionForm ~= ScrollSelectionFormNoneFactory__s_getInstance_0()) then
+		jm_setFormPaintable_1__hO(this, FormPaintable__new_1(l_scrollSelectionForm))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	jm_closeMenu_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateMenu_0(this: int64): int64
+	while true do
+		jm_updateMenu_1__hO(AllBinaryGameCanvas__uget_menuBehavior(this), this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("initMenu") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateMenu2_0(this: int64): int64
+	local l_scrollSelectionForm: int64 = jm_getMenuForm_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_deleteAll_0(l_scrollSelectionForm)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameLimitedCommandTextItemArrayFactory: int64 = GameLimitedCommandTextItemArrayFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commandTextItemArrayFactory: int64 = jm_getCommandTextItemArrayFactory_0(l_gameLimitedCommandTextItemArrayFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_items: int64 = (do local jv_t0: int64 = l_commandTextItemArrayFactory local jv_t1: int64 = jm_getCommandStack_0(this) local jv_t2: int64 = jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t3: int64 = jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) in jm_getInstance_3__hUUU(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_items)
+	do
+		local l_index: int64 = 0
+		local jfirst_N112075: boolean = true
+		while true do
+			if (not jfirst_N112075) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N112075 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jm_append_1(l_scrollSelectionForm, jr_strOf(jr_aget(l_items, l_index)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_formType: int64 = jm_getFormType_0(FormTypeFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_rectangle: int64 = jm_createFormRectangle_0(AllBinaryGameCanvas__uget_formUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_2__hOO(l_scrollSelectionForm, l_rectangle, l_formType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_pause_0(this: int64): int64
+	jm_pause_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_closeMenu_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RunnableCanvas__m_pause_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_touchButtonFactory(this) local jv_t1: int64 = jm_isPaused_0(this) local jv_t2: int64 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()) jm_toggle_2__hZU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_gc_0(AllBinaryGameCanvas__uget_tsUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_unPause_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_UNPAUSE(AllBinaryGameCanvas__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_closeMenu_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_gc_0(AllBinaryGameCanvas__uget_tsUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RunnableCanvas__m_unPause_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = AllBinaryGameCanvas__uget_touchButtonFactory(this) local jv_t5: int64 = jm_isPaused_0(this) local jv_t6: int64 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()) jm_toggle_2__hZU(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_unPause_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_isPausable_0(this: int64): int64
+	if (do local jl_t0: int64 = jm_getUsedRunnable_0(CurrentDisplayableFactory__s_getInstance_0()) in (jl_t0 == NullWaitGameRunnable__s_getInstance_0()) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_popupMenu_0(this: int64): int64
+	jm_popupMenu_1__hO(AllBinaryGameCanvas__uget_menuBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_popupMenu2_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_primaryPlayerQueue(this) local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMenuPaintable_1__hO(this, jm_getFormPaintable_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMenuInputProcessor_1__hO(this, AllBinaryGameCanvas__uget_mainMenuInputProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AllBinaryGameCanvas__uget_basicMotionGesturesHandler(this) local jv_t3: int64 = AllBinaryGameCanvas__uget_mainMenuInputProcessor(this) jm_addListenerInterface_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = AllBinaryGameCanvas__uget_gameKeyEventHandler(this) local jv_t5: int64 = AllBinaryGameCanvas__uget_mainMenuInputProcessor(this) jm_addListener_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_toggleMenu_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_TOGGLE_MENU(AllBinaryGameCanvas__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t4: int64 = jm_getMenuPaintable_0(this) in (jl_t4 == jm_getOpenMenuPaintable_0(this)) end) then
+		jm_pause_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateMenu_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_popupMenu_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (do local jl_t5: int64 = jm_getMenuPaintable_0(this) in (jl_t5 == jm_getFormPaintable_0(this)) end) then
+		do local jv_t6: int64 = AllBinaryGameCanvas__uget_primaryPlayerQueue(this) local jv_t7: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_unPause_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_closeMenu_0(this: int64): int64
+	jm_closeMenu_1__hO(AllBinaryGameCanvas__uget_menuBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_closeMenu2_0(this: int64): int64
+	jm_setMenuPaintable_1__hO(this, jm_getOpenMenuPaintable_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_basicMotionGesturesHandler(this) local jv_t1: int64 = AllBinaryGameCanvas__uget_mainMenuInputProcessor(this) jm_removeListener_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AllBinaryGameCanvas__uget_gameKeyEventHandler(this) local jv_t3: int64 = AllBinaryGameCanvas__uget_mainMenuInputProcessor(this) jm_removeListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMenuInputProcessor_1__hO(this, jm_getPopupMenuInputProcessor_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_open_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_basicMotionGesturesHandler(this) local jv_t1: int64 = AllBinaryGameCanvas__uget_menuInputProcessor(this) jm_addListenerInterface_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AllBinaryGameCanvas__uget_gameKeyEventHandler(this) local jv_t3: int64 = AllBinaryGameCanvas__uget_menuInputProcessor(this) jm_addListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_close_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_basicMotionGesturesHandler(this) local jv_t1: int64 = AllBinaryGameCanvas__uget_menuInputProcessor(this) jm_removeListener_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AllBinaryGameCanvas__uget_gameKeyEventHandler(this) local jv_t3: int64 = AllBinaryGameCanvas__uget_menuInputProcessor(this) jm_removeListener_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(AllBinaryGameCanvas__uget_primaryPlayerQueue(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(AllBinaryGameCanvas__uget_secondaryPlayerQueue(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_processorInit_0(this: int64): int64
+	jm_setMainStateProcessor_1__hU(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProcessGameProcessorInit_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_setProcessGameProcessorInit_0(this: int64): int64
+	jm_setProcessGameProcessor_1__hO(this, GameProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initSpecialPaint_0(this: int64): int64
+	jm_initSpecialPaint_1__hO(AllBinaryGameCanvas__uget_menuBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_init_2__pOZ(this: int64, p_gameLayerManager: int64, p_buffered: int64): int64
+	local l_gameLayerManager: int64 = p_gameLayerManager
+	local l_buffered: int64 = p_buffered
+	jm_setStartTimeTNT_0(AllBinaryGameCanvas__uget_gameStateTimeHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHighScoreSubmitted_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayerManager_1__hO(this, l_gameLayerManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(l_buffered)) then
+		local l_BUFF_MESSAGE: int64 = jr_str("XXX Not Buffering Causes Concurrency Issues XXX")
+		do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = l_BUFF_MESSAGE local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("Buffering is disabled")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setGameInputProcessor_1__hU(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_CHEATING(GameFeatureFactory__s_getInstance_0()))) then
+		AllBinaryGameCanvas__uset_isCheating(this, 1)
+		AllBinaryGameCanvas__uset_cheatProcessor(this, CheatGameInputProcessor__new_1(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t4: int64 = AllBinaryGameCanvas__uget_gameKeyEventHandler(this) local jv_t5: int64 = AllBinaryGameCanvas__uget_cheatProcessor(this) jm_addListener_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		AllBinaryGameCanvas__uset_isCheating(this, 0)
+		AllBinaryGameCanvas__uset_cheatProcessor(this, NoPlayerGameInput__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	AllBinaryGameCanvas__uset_realEndGameProcessor(this, EndGameProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEndGameProcessor_1__hU(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_realStartIntermissionProcessor(this, StartIntermissionProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_startIntermissionProcessor(this, Processor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEndGameStatePaintable_1__hO(this, EndGamePaintable__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEndGamePaintable_1__hU(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setIntermissionPaintable_1__hU(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setListener_1__hO(jm_getStartIntermissionInterface_0(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_notifyIntermission_1__pZ(this: int64, p_enable: int64): int64
+	local l_enable: int64 = p_enable
+	if jt(l_enable) then
+		AllBinaryGameCanvas__uset_startIntermissionProcessor(this, AllBinaryGameCanvas__uget_realStartIntermissionProcessor(this))
+	else
+		AllBinaryGameCanvas__uset_startIntermissionProcessor(this, Processor__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(l_enable) then
+		jm_setIntermissionPaintable_1__hO(this, jm_getStartIntermissionPaintable_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setIntermissionPaintable_1__hU(this, NullPaintable__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_mediaInit_0(this: int64): int64
+	ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(AllBinaryGameCanvas__uget_commonStrings(this)), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initConfigurable_1__pO(this: int64, p_abeClientInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("Setting Configurables"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = GameInitializationUtil__s_getInstance_0() local jv_t1: int64 = l_abeClientInformation local jv_t2: int64 = this local jv_t3: int64 = AllBinaryGameCanvas__uget_gameInitializationInterfaceFactoryInterface(this) jm_initGame_3__hOOO(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameFeatureFactory: int64 = GameFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_changedGameFeatureListener: int64 = ChangedGameFeatureListener__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isChangedFeature_1__hU(l_changedGameFeatureListener, jgetf_SOUND(l_gameFeatureFactory))) then
+		local l_features: int64 = Features__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Sound Changing To: ")) local jv_t5: int64 = jm_isFeature_1__hU(l_features, jgetf_SOUND(l_gameFeatureFactory)) in jm_appendboolean_1__hZ(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("initConfigurable") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_mediaInit_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_remove_1__hU(l_changedGameFeatureListener, jgetf_SOUND(l_gameFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_sensorFeatureFactory: int64 = SensorFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((jt(jm_isChangedFeature_1__hU(l_changedGameFeatureListener, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory))) or jt(jm_isChangedFeature_1__hU(l_changedGameFeatureListener, jgetf_NO_ORIENTATION(l_sensorFeatureFactory)))) or jt(jm_isChangedFeature_1__hU(l_changedGameFeatureListener, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory)))) then
+		jm_remove_1__hU(l_changedGameFeatureListener, jgetf_NO_ORIENTATION(l_sensorFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_remove_1__hU(l_changedGameFeatureListener, jgetf_ORIENTATION_SENSORS(l_sensorFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_remove_1__hU(l_changedGameFeatureListener, jgetf_SIMULATED_ORIENTATION_SENSORS(l_sensorFeatureFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_resourceLoadingLevelFactory: int64 = ResourceLoadingLevelFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_loadResourceLoadingLevel_1__hU(this, jgetf_LOAD_GAME(l_resourceLoadingLevelFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initApp_1__pO(this: int64, p_abeClientInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	jm_initConfigurable_1__hO(this, l_abeClientInformation)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_processorInit_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_sensorGameUpdateProcessor(this) local jv_t1: int64 = AllBinaryGameCanvas__uget_gameLayerManager(this) jm_process_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AllBinaryGameCanvas__uget_sensorGameUpdateProcessor(this) local jv_t3: int64 = AllBinaryGameCanvas__uget_gameLayerManager(this) jm_sendNotifications_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initTouch_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initTouch_0(this: int64): int64
+	local l_gameInitializedEvent: int64 = jgetf_EVENT(GameInitializationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_resourceLoadingLevelFactory: int64 = ResourceLoadingLevelFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setResourceLoadingLevel_1__hU(l_gameInitializedEvent, jgetf_LOAD_TOUCH(l_resourceLoadingLevelFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), l_gameInitializedEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_defaultList_0(AllBinaryGameCanvas__uget_touchButtonFactory(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateTouch_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_postInitTouch_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateCurrentTouchInputFactory_1__pO(this: int64, p_nextTouchInput: int64): int64
+	local l_nextTouchInput: int64 = p_nextTouchInput
+	if (l_nextTouchInput ~= AllBinaryGameCanvas__uget_currentTouchInputFactory(this)) then
+		AllBinaryGameCanvas__uset_currentTouchInputFactory(this, l_nextTouchInput)
+		do local jv_t0: int64 = jm_toString_0(AllBinaryGameCanvas__uget_currentTouchInputFactory(this)) local jv_t1: int64 = this local jv_t2: int64 = jgetf_UDPATE_CURRENT_TOUCH_INPUT_FACTORY(AllBinaryGameCanvas__uget_gameInputStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = AllBinaryGameCanvas__uget_touchButtonFactory(this) local jv_t4: int64 = jm_isPaused_0(this) local jv_t5: int64 = jm_getList_0(AllBinaryGameCanvas__uget_currentTouchInputFactory(this)) jm_toggle_2__hZU(jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateTouch_0(this: int64): int64
+	jm_updateTouch_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateTouch2_0(this: int64): int64
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(AllBinaryGameCanvas__uget_touchFeatureFactory(this)))) then
+		if (ji((do local jl_t0: int64 = jm_getCurrentLevel_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))) in (jl_t0 - jm_getStartLevel_0(this)) end)) == 1) then
+			jm_setTouchPaintableP_1__hU(this, NullPaintable__s_getInstance_0())
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_postInitTouch_0(this: int64): int64
+	jm_setTouchButtonsPaintable_1__hU(this, TouchButtonsPaintableFactory__s_getInstance_1__hU(jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateScreenButtonPaintable_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_addCommands_0(this: int64): int64
+	local l_gameCommandsFactory: int64 = GameCommandsFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_myCommandsFactory: int64 = MyCommandsFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = DebugFactory__s_getInstance_0() in (jl_t0 ~= NoDebug__s_getInstance_0()) end) then
+		jm_addCommand_1__hU(this, jgetf_START_TRACE(l_gameCommandsFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_addCommand_1__hU(this, jgetf_RESTART_COMMAND(l_gameCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_PAUSE_COMMAND(l_myCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_QUIT_COMMAND(l_gameCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_isOverScan: int64 = jm_isOverScan_0(jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(J2MEUtil__s_isHTML_0()) then
+	elseif jt(SWTUtil__sget_isSWT()) then
+	elseif jt(jnot(l_isOverScan)) then
+		if (jt(jm_isTouch_0(TouchScreenFactory__s_getInstance_0())) and jt(jm_isAny_0(InGameFeatures__new_0()))) then
+			jm_addCommand_1__hU(this, InGameOptionsForm__sget_DISPLAY())
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_addCommand_1__hU(this, jgetf_SAVE(l_gameCommandsFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_addCommand_1__hU(this, jgetf_DISPLAY_LOAD_FORM(l_gameCommandsFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_itemStateChanged_1__pO(this: int64, p_item: int64): int64
+	local l_item: int64 = p_item
+	while true do
+		local l_itemLabel: int64 = jm_getLabel_0(l_item)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_ITEM_LABEL(AllBinaryGameCanvas__uget_commonLabels(this)) in jm_append_1__hS(jv_t0, jv_t1) end), l_itemLabel)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("itemStateChanged") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		if (do local jv_t6: int64 = jclass(l_item) local jv_t7: int64 = jcid_ChoiceGroup in jisa(jv_t6, jv_t7) end) then
+			local l_gameFeatureUtil: int64 = GameFeatureUtil__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isExclusive_1__hS(l_gameFeatureUtil, l_itemLabel)) then
+				jm_updateExclusiveForChoiceGroup_1__hO(l_gameFeatureUtil, l_item)
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jm_updateMultiple_1__hO(l_gameFeatureUtil, l_item)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		do local jv_t8: int64 = AllBinaryGameCanvas__uget_sensorGameUpdateProcessor(this) local jv_t9: int64 = AllBinaryGameCanvas__uget_gameLayerManager(this) jm_process_1__hO(jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateTouch_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateScreenButtonPaintable_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = AllBinaryGameCanvas__uget_sensorGameUpdateProcessor(this) local jv_t11: int64 = AllBinaryGameCanvas__uget_gameLayerManager(this) jm_sendNotifications_1__hO(jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t12: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t13: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t14: int64 = this local jv_t15: int64 = jr_str("itemStateChanged") local jv_t16: int64 = l_e jm_put_4__hSOSU(jv_t12, jv_t13, jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateScreenButtonPaintable_0(this: int64): int64
+	jm_updateScreenButtonPaintable_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateScreenButtonPaintable2_0(this: int64): int64
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isFeature_1__hU(l_features, jgetf_AUTO_HIDE_SHOW_SCREEN_BUTTONS(AllBinaryGameCanvas__uget_touchFeatureFactory(this)))) then
+		jm_setTouchPaintableP_1__hO(this, jm_getTouchButtonsPaintable_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setStartLevel_1__hI(this, jm_getCurrentLevel_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt(jm_isFeature_1__hU(l_features, jgetf_SHOW_SCREEN_BUTTONS(AllBinaryGameCanvas__uget_touchFeatureFactory(this)))) then
+		jm_setTouchPaintableP_1__hO(this, jm_getTouchButtonsPaintable_0(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt(jm_isFeature_1__hU(l_features, jgetf_HIDE_SCREEN_BUTTONS(AllBinaryGameCanvas__uget_touchFeatureFactory(this)))) then
+		jm_setTouchPaintableP_1__hU(this, NullPaintable__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setTouchPaintableP_1__hU(this, NullPaintable__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_getLayerManager_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_gameLayerManager(this)
+end
+function AllBinaryGameCanvas__m_setLayerManager_1__pO(this: int64, p_layerManager: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	AllBinaryGameCanvas__uset_gameLayerManager(this, l_layerManager)
+	return 0
+end
+function AllBinaryGameCanvas__m_isGameOver_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_gameOver(this)
+end
+function AllBinaryGameCanvas__m_setGameOver_1__pZ(this: int64, p_gameOver: int64): int64
+	local l_gameOver: int64 = p_gameOver
+	AllBinaryGameCanvas__uset_gameOver(this, l_gameOver)
+	return 0
+end
+function AllBinaryGameCanvas__m_processGameOver_0(this: int64): int64
+	do local jv_t0: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t1: int64 = this local jv_t2: int64 = jgetf_SET_GAME_OVER(AllBinaryGameCanvas__uget_gameStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameOver_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removePauseCommand_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameState_1__hU(this, jgetf_SHOW_END_RESULT_GAME_STATE(AllBinaryGameCanvas__uget_gameStateFactory(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEndGamePaintable_1__hO(this, jm_getEndGameStatePaintable_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_isHighScoreSubmitted_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_highScoreSubmitted(this)
+end
+function AllBinaryGameCanvas__m_setHighScoreSubmitted_1__pZ(this: int64, p_highScoreSubmitted: int64): int64
+	local l_highScoreSubmitted: int64 = p_highScoreSubmitted
+	AllBinaryGameCanvas__uset_highScoreSubmitted(this, l_highScoreSubmitted)
+	if jt(l_highScoreSubmitted) then
+		do local jv_t0: int64 = AllBinaryGameCanvas__uget_highScoresHelper(this) local jv_t1: int64 = NullHighScoresSingletonFactory__s_getInstance_0() jm_setSelectedHighScores_1__hU(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t2: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_appendboolean_1__hZ(jm_append_1__hS(StringMaker__new_0(), jr_str("isHighScoreSubmitted: ")), l_highScoreSubmitted)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setHighScoreSubmitted") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_getGameState_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_gameState(this)
+end
+function AllBinaryGameCanvas__m_setGameState_1__pO(this: int64, p_gameState: int64): int64
+	local l_gameState: int64 = p_gameState
+	do local jv_t4: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_GAME_STATE(AllBinaryGameCanvas__uget_gameStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(AllBinaryGameCanvas__uget_stringUtil(this), l_gameState) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_SET_GAME_STATE(AllBinaryGameCanvas__uget_gameStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_gameState(this, l_gameState)
+	jm_setStartTimeTNT_0(AllBinaryGameCanvas__uget_gameStateTimeHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateEndGameProcessor_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateGameKeyEventProcessor_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameState_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateGameState_0(this: int64): int64
+	local l_gameAdState: int64 = jm_getCurrentInstance_0(AllBinaryGameCanvas__uget_gameAdStateFactory(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_gameAdState local jv_t1: int64 = AllBinaryGameCanvas__uget_gameState(this) local jv_t2: int64 = jm_getGameType_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))) jm_processAdState_2__hOU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t3: int64 = AllBinaryGameCanvas__uget_gameState(this) in (jl_t3 ~= jgetf_PLAYING_GAME_STATE(AllBinaryGameCanvas__uget_gameStateFactory(this))) end) then
+		jm_processPageAdState_0(l_gameAdState)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateGameKeyEventProcessor_0(this: int64): int64
+	if ((do local jl_t0: int64 = jm_getGameState_0(this) in (jl_t0 ~= jgetf_PLAYING_GAME_STATE(AllBinaryGameCanvas__uget_gameStateFactory(this))) end) or jt(AllBinaryGameCanvas__uget_isCheating(this))) then
+	else
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_removeAllGameKeyInputListenersOnBuild_0(this: int64): int64
+	jm_removeAllGameKeyInputListeners_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_removeAllGameKeyInputListeners_0(this: int64): int64
+	jm_removeAllGameKeyInputListeners_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0(this: int64): int64
+	jm_putF_3__hSOS(AllBinaryGameCanvas__uget_logUtil(this), jr_str("Remove PlayerInput Listeners"), this, jr_str("removeAllGameKeyInputListeners"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList(this)) - 1))
+		local jfirst_N120916: boolean = true
+		while true do
+			if (not jfirst_N120916) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N120916 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			local l_playerGameInput: int64 = jm_get_1__hI(AllBinaryGameCanvas__uget_localPlayerGameInputList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeKeyInputListener_1__hO(this, l_playerGameInput)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeNonAIInputGameKeyEvents_0(l_playerGameInput)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_removeKeyInputListener_1__pO(this: int64, p_playerGameInput: int64): int64
+	local l_playerGameInput: int64 = p_playerGameInput
+	jm_removeListener_1__hO(AllBinaryGameCanvas__uget_gameKeyEventHandler(this), l_playerGameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateEndGameProcessor_0(this: int64): int64
+	jm_updateEndGameProcessor_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateEndGameProcessor2_0(this: int64): int64
+	if ((do local jl_t0: int64 = jm_getGameState_0(this) in (jl_t0 == jgetf_SHOW_END_RESULT_GAME_STATE(AllBinaryGameCanvas__uget_gameStateFactory(this))) end) or (do local jl_t1: int64 = jm_getGameState_0(this) in (jl_t1 == jgetf_SHOW_HIGH_SCORE_GAME_STATE(AllBinaryGameCanvas__uget_gameStateFactory(this))) end)) then
+		jm_setEndGameProcessor_1__hO(this, AllBinaryGameCanvas__uget_realEndGameProcessor(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setEndGameProcessor_1__hU(this, Processor__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_buildGameInit_1__pZ(this: int64, p_isPortion: int64): int64
+	local l_isPortion: int64 = p_isPortion
+	return 0
+end
+function AllBinaryGameCanvas__m_cleanupGame_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CLEANUP(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, 10, jr_str("Cleaning Up"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(AllBinaryGameCanvas__uget_primaryPlayerQueue(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(AllBinaryGameCanvas__uget_secondaryPlayerQueue(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(GameLevelDisplayChangeEventListenersFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_loadResourceLoadingLevel_1__pO(this: int64, p_resourceLoadingLevel: int64): int64
+	local l_resourceLoadingLevel: int64 = p_resourceLoadingLevel
+	local l_gameInitializedEvent: int64 = jgetf_EVENT(GameInitializationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setResourceLoadingLevel_1__hO(l_gameInitializedEvent, l_resourceLoadingLevel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), l_gameInitializedEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_loadResources_1__pI(this: int64, p_level: int64): int64
+	local l_level: int64 = p_level
+	local l_gameInitializedEvent: int64 = jgetf_EVENT(GameInitializationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLevel_1__hI(l_gameInitializedEvent, l_level)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_fireEvent_1__hO(GameInitializedEventHandler__s_getInstance_0(), l_gameInitializedEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_updateColor_0(this: int64): int64
+	return 0
+end
+function AllBinaryGameCanvas__m_buildGame_1__pI(this: int64, p_portion: int64): int64
+	local l_portion: int64 = p_portion
+	jm_endRecording_0(AllBinaryGameCanvas__uget_screenCapture(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_startRecording_0(AllBinaryGameCanvas__uget_screenCapture(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, l_portion, jr_str("Generic Build"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllGameKeyInputListenersOnBuild_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateTouch_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, l_portion, jr_str("High Scores"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_highScoresFactoryInterface(this) local jv_t1: int64 = jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t2: int64 = AllBinaryGameCanvas__uget_highScoresHelper(this) jm_fetchHighScores_2__hUO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHighScoresPaintable_1__hU(this, NullPaintable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, l_portion, jr_str("Finishing."))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = jm_getEndGameInfoP_0(this) local jv_t4: int64 = jm_getGameInfo_0(jm_getLayerManager_0(this)) local jv_t5: int64 = this jm_update_2__hUO(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_isSingleKeyRepeatableProcessing(this, jm_isFeature_1__hU(l_features, jgetf_SINGLE_KEY_REPEAT_PRESS(InputFeatureFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setGameOver_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, l_portion, jr_str("Finishing.."))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateColor_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(jm_getStartIntermissionPaintable_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isRunningInAnotherThread_0(this))) then
+		return 0
+	end
+	jm_addNormalPortion_2__hIS(l_progressCanvas, l_portion, jr_str("Finishing..."))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jm_isMainCanvas_0(this)) or jt(jnot(jm_isInitialized_0(this)))) then
+		if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(MainFeatureFactory__s_getInstance_0()))) then
+			if (jm_getCustomCommandListener_0(this) ~= 0) then
+				jm_end_0(l_progressCanvas)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		else
+			jm_end_0(l_progressCanvas)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_setInitialized_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (do local jl_t6: int64 = jm_getCustomCommandListener_0(this) in (jl_t6 == NullCommandListener__sget_NULL_COMMAND_LISTENER()) end) then
+		do local jv_t7: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t8: int64 = jr_str("Show Game Paintable in DemoCanvas Thread") local jv_t9: int64 = this local jv_t10: int64 = AllBinaryGameCanvas__uget_BUILD_GAME(this) jm_putF_3__hSOS(jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_showGamePaintable_0(AllBinaryGameCanvas__uget_gameCanvasStartListener(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t11: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t12: int64 = jr_str("No GameCanvasStartListener") local jv_t13: int64 = this local jv_t14: int64 = AllBinaryGameCanvas__uget_BUILD_GAME(this) jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t15: int64 = AllBinaryGameCanvas__uget_colorFillPaintable(this) local jv_t16: int64 = jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) jm_setBasicColorP_1__hU(jv_t15, jv_t16) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_buildGame_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_buildGame2_0(this: int64): int64
+	do local jv_t4: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_ENABLE_PLAYER_GAME_INPUTS(AllBinaryGameCanvas__uget_gameInputStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList(this)) in jm_appendint_1__hI(jv_t2, jv_t3) end)) local jv_t5: int64 = this local jv_t6: int64 = AllBinaryGameCanvas__uget_BUILD_GAME(this) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_playerGameInput: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList(this)) - 1))
+		local jfirst_N123512: boolean = true
+		while true do
+			if (not jfirst_N123512) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N123512 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_playerGameInput = jm_get_1__hI(AllBinaryGameCanvas__uget_localPlayerGameInputList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t11: int64 = jm_toString_0((do local jv_t9: int64 = (do local jv_t7: int64 = StringMaker__new_0() local jv_t8: int64 = jgetf_ENABLE_PLAYER_GAME_INPUT(AllBinaryGameCanvas__uget_gameInputStrings(this)) in jm_append_1__hS(jv_t7, jv_t8) end) local jv_t10: int64 = jm_toString_0(l_playerGameInput) in jm_append_1__hS(jv_t9, jv_t10) end)) local jv_t12: int64 = this local jv_t13: int64 = AllBinaryGameCanvas__uget_BUILD_GAME(this) PreLogUtil__s_put_3__hSOS(jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeNonAIInputGameKeyEvents_0(l_playerGameInput)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addKeyInputListener_1__hO(this, l_playerGameInput)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_addKeyInputListener_1__pO(this: int64, p_playerGameInput: int64): int64
+	local l_playerGameInput: int64 = p_playerGameInput
+	do local jv_t0: int64 = GameKeyEventHandler__s_getInstance_0() local jv_t1: int64 = l_playerGameInput local jv_t2: int64 = jm_getPlayerInputId_0(l_playerGameInput) jm_addListenerForPlayer_2__hOI(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_setGameCanvasStartListener_1__pO(this: int64, p_gameCanvasStartListener: int64): int64
+	local l_gameCanvasStartListener: int64 = p_gameCanvasStartListener
+	AllBinaryGameCanvas__uset_gameCanvasStartListener(this, l_gameCanvasStartListener)
+	return 0
+end
+function AllBinaryGameCanvas__m_loadState_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_LOAD(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_hashtable: int64 = jm_getLoadStateHashtable_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((l_hashtable ~= 0) and (jm_size_0(l_hashtable) > 0)) then
+		local l_levelAsString: int64 = jm_get_1__hO(l_hashtable, GameInfo__sget_LEVEL_NAME())
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_level: int64 = jm_intValue_0(Integer__s_valueOfString_1(l_levelAsString))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_gameInfo: int64 = jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setCurrentLevel_1__hI(l_gameInfo, l_level)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_getLoadStateHashtable_0(this: int64): int64
+	do local jv_t6: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_LABEL(AllBinaryGameCanvas__uget_commonLabels(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t5: int64 = (do local jv_t2: int64 = AllBinaryGameCanvas__uget_stringUtil(this) local jv_t3: int64 = AllBinaryGameCanvas__uget_hashtable(this) in jm_toString_1__hO(jv_t2, jv_t3) end) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("getLoadStateHashtable") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AllBinaryGameCanvas__uget_hashtable(this)
+end
+function AllBinaryGameCanvas__m_setLoadStateHashtable_1__pO(this: int64, p_hashtable: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	do local jv_t4: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_LABEL(AllBinaryGameCanvas__uget_commonLabels(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(AllBinaryGameCanvas__uget_stringUtil(this), l_hashtable) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("setLoadStateHashtable") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryGameCanvas__uset_hashtable(this, l_hashtable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getCurrentStateHashtable_0(this: int64): int64
+	local l_hashtable: int64 = jm_createHashtable_0(AllBinaryGameCanvas__uget_stdUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_level: int64 = jm_getCurrentLevel_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashtable local jv_t1: int64 = jm_toString_0(GameInfo__sget_LEVEL_NAME()) local jv_t2: int64 = jr_strOfLong(l_level) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t6: int64 = jm_toString_0((do local jv_t3: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("End: ")) local jv_t4: int64 = jm_toString_1__hO(AllBinaryGameCanvas__uget_stringUtil(this), l_hashtable) in jm_append_1__hS(jv_t3, jv_t4) end)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("getCurrentStateHashtable") jm_putF_3__hSOS(jv_t5, jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashtable
+end
+function AllBinaryGameCanvas__m_paintGameOver_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(AllBinaryGameCanvas__uget_commonStrings(this)), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_draw_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_colorFillPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) jm_setBasicColorP_2__hOU(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_gameSpecificPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_clear_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_colorFillPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(AllBinaryGameCanvas__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_nextRefresh_0(AllBinaryGameCanvas__uget_baseGameStatistics(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_draw_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_menuPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_progressPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_paintThreed_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+function AllBinaryGameCanvas__m_processEndLevelIntermissionGameState_0(this: int64): int64
+	return 0
+end
+function AllBinaryGameCanvas__m_nonBotPaint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_endGamePaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_intermissionPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paintIntermission_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(AllBinaryGameCanvas__uget_touchPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_paintIntermission_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+function AllBinaryGameCanvas__m_keyPressed_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	jm_keyPressedByDevice_2__hII(this, l_keyCode, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_keyReleased_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	jm_keyReleasedByDevice_2__hII(this, l_keyCode, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_keyRepeated_1__pI(this: int64, p_keyCode: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	jm_keyRepeatedByDevice_2__hII(this, l_keyCode, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_keyPressedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	jm_keyPressedByDevice_2__hII(AllBinaryGameCanvas__uget_inputProcessor(this), l_keyCode, l_deviceId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_keyRepeatedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	if jt(AllBinaryGameCanvas__uget_isSingleKeyRepeatableProcessing(this)) then
+		jm_keyPressedByDevice_2__hII(AllBinaryGameCanvas__uget_inputProcessor(this), l_keyCode, l_deviceId)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_keyReleasedByDevice_2__pII(this: int64, p_keyCode: int64, p_deviceId: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	jm_keyReleasedByDevice_3__hOII(AllBinaryGameCanvas__uget_inputProcessor(this), this, l_keyCode, l_deviceId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_handleRawKey_3__pIIZ(this: int64, p_keyCode: int64, p_deviceId: int64, p_repeated: int64): int64
+	local l_keyCode: int64 = p_keyCode
+	local l_deviceId: int64 = p_deviceId
+	local l_repeated: int64 = p_repeated
+	return 0
+end
+function AllBinaryGameCanvas__m_endProgress_1__pZ(this: int64, p_isProgress: int64): int64
+	local l_isProgress: int64 = p_isProgress
+	local l_portion: int64 = 30
+	if (jt(l_isProgress) and jt(jm_isMainCanvas_0(this))) then
+		local l_myCommandsFactory: int64 = MyCommandsFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_start_0(l_progressCanvas)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = jm_getCustomCommandListener_0(this) local jv_t1: int64 = jgetf_SET_DISPLAYABLE(l_myCommandsFactory) local jv_t2: int64 = l_progressCanvas jm_commandAction_2__hUO(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_portion = 4
+	end
+	return l_portion
+end
+function AllBinaryGameCanvas__m_processPlayingGame_0(this: int64): int64
+	jm_update_0(AllBinaryGameCanvas__uget_cheatProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(jm_getInputSensor_0(AllBinaryGameCanvas__uget_sensorGameUpdateProcessor(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_process_0(AllBinaryGameCanvas__uget_gameInputProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_process_0(AllBinaryGameCanvas__uget_gameLayerManager(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_process_0(AllBinaryGameCanvas__uget_startIntermissionProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_threadInit_0(this: int64): int64
+	return 0
+end
+function AllBinaryGameCanvas__m_processGame_0(this: int64): int64
+	RunnableCanvas__m_process_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(AllBinaryMediaManager__s_update_0()) then
+		if jt(jnot(jm_process_0(AllBinaryGameCanvas__uget_primaryPlayerQueue(this)))) then
+			jm_process_0(AllBinaryGameCanvas__uget_secondaryPlayerQueue(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	jm_process_0(AllBinaryGameCanvas__uget_mainStateProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_processInputList_0(AllBinaryGameCanvas__uget_menuInputProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_process_0(AllBinaryGameCanvas__uget_endGameProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_nextFrame_0(AllBinaryGameCanvas__uget_baseGameStatistics(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_notifyDonePainting_0(this: int64): int64
+	do
+		jm_notifyObject_1__hO(AllBinaryGameCanvas__uget_threadObjectUtil(this), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_shouldWait_0(this: int64): int64
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(AndroidUtil__s_isAndroid_0()) then
+	elseif jt(jm_isFeature_1__hU(l_features, jgetf_OPENGL_2D(AllBinaryGameCanvas__uget_openGLFeatureFactory(this)))) then
+	else
+		if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL(AllBinaryGameCanvas__uget_openGLFeatureFactory(this)))) then
+			local l_openGLImageSpecificFactory: int64 = OpenGLImageSpecificFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			while jt(jgetf_updating(l_openGLImageSpecificFactory)) do
+				Thread__s_sleep_1__hL(AllBinaryGameCanvas__uget_YIELD_SLEEP(this))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jgetf_START_RUNNABLE(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_addNormalPortion_2__hIS(l_progressCanvas, 50, jr_str("Game Thread"))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setCurrentThread_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		if (do local jl_t4: int64 = jm_getCustomCommandListener_0(this) in (jl_t4 == NullCommandListener__sget_NULL_COMMAND_LISTENER()) end) then
+			Thread__s_sleep_1__hL(AllBinaryGameCanvas__uget_YIELD_SLEEP(this))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_shouldWait_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_threadInit_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		if (do local jl_t5: int64 = jm_getCustomCommandListener_0(this) in (jl_t5 == NullCommandListener__sget_NULL_COMMAND_LISTENER()) end) then
+			Thread__s_sleep_1__hL(AllBinaryGameCanvas__uget_YIELD_SLEEP(this))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_open_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_gameAdState: int64 = jm_getCurrentInstance_0(AllBinaryGameCanvas__uget_gameAdStateFactory(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_init_0(l_gameAdState)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setGameIsReady_1__hZ(l_gameAdState, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_run_1__hO(AllBinaryGameCanvas__uget_gameBehavior(this), this)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t6: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t7: int64 = jgetf_END_RUNNABLE(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t10: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_run2_0(this: int64): int64
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL_AS_GAME_THREAD(AllBinaryGameCanvas__uget_openGLFeatureFactory(this)))) or jt(J2MEUtil__s_isHTML_0())) then
+		if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL_AS_GAME_THREAD(AllBinaryGameCanvas__uget_openGLFeatureFactory(this)))) then
+			do local jv_t0: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t1: int64 = jm_getName_0(jgetf_OPENGL_AS_GAME_THREAD(AllBinaryGameCanvas__uget_openGLFeatureFactory(this))) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if jt(J2MEUtil__s_isHTML_0()) then
+			do local jv_t4: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t5: int64 = jgetf_HTML(GraphicsStrings__s_getInstance_0()) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		local l_currentDisplayableFactory: int64 = CurrentDisplayableFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setRunnable_1__hO(l_currentDisplayableFactory, AllBinaryGameCanvas__uget_gameRunnable(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setDisplayable_1__hO(l_currentDisplayableFactory, this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_onResume_0(OpenGLThreadUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(AllBinaryGameCanvas__uget_openGLFeatureFactory(this)))) then
+		do local jv_t8: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t9: int64 = jm_getName_0(jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(AllBinaryGameCanvas__uget_openGLFeatureFactory(this))) local jv_t10: int64 = this local jv_t11: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_onResume_0(OpenGLThreadUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		while jt(jm_isRunning_0(this)) do
+			jm_run3_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_end_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t12: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t13: int64 = jr_str("this thread") local jv_t14: int64 = this local jv_t15: int64 = jgetf_RUN(AllBinaryGameCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		while jt(jm_isRunning_0(this)) do
+			jm_run3_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_end_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_run3_0(this: int64): int64
+	do local jv_t0: int64 = AllBinaryGameCanvas__uget_loopTimeHelper(this) local jv_t1: int64 = jm_setStartTime_0(AllBinaryGameCanvas__uget_gameTickTimeDelayHelper(this)) jm_setStartTime_1__hL(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(AllBinaryGameCanvas__uget_gameTickDisplayInfoSingleton(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_processGame_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_processLoopSleep_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_setRunning_1__pZ(this: int64, p_running: int64): int64
+	local l_running: int64 = p_running
+	RunnableCanvas__m_setRunning_1__hZ(this, l_running)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_features: int64 = Features__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(l_running) then
+		else
+			if (jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL(AllBinaryGameCanvas__uget_openGLFeatureFactory(this)))) or jt(SWTUtil__sget_isSWT())) then
+				if (do local jl_t0: int64 = jm_getGameType_0(jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))) in (jl_t0 ~= jgetf_BOT(AllBinaryGameCanvas__uget_gameTypeFactory(this))) end) then
+					local l_currentDisplayableFactory: int64 = CurrentDisplayableFactory__s_getInstance_0()
+					if (jexc ~= 0) then
+						break
+					end
+					jm_clearRunnable_0(l_currentDisplayableFactory)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				jm_end_0(this)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t1: int64 = AllBinaryGameCanvas__uget_logUtil(this) local jv_t2: int64 = jgetf_EXCEPTION(AllBinaryGameCanvas__uget_commonStrings(this)) local jv_t3: int64 = this local jv_t4: int64 = AllBinaryGameCanvas__uget_SET_RUNNING(this) local jv_t5: int64 = l_e jm_put_4__hSOUU(jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_end_0(this: int64): int64
+	jm_endRecording_0(AllBinaryGameCanvas__uget_screenCapture(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = AllBinaryGameCanvas__uget_baseGameStatistics(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_toString_0(AllBinaryGameCanvas__uget_baseGameStatistics(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end)) jm_add_1__hS(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(AllBinaryGameCanvas__uget_baseGameStatistics(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = AllBinaryGameCanvas__uget_gameKeyEventHandler(this) local jv_t7: int64 = AllBinaryGameCanvas__uget_cheatProcessor(this) jm_removeListener_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_close_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllGameKeyInputListeners_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_endGameThread_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_endGameThread_0(this: int64): int64
+	jm_removeListener_1__hO(DisplayChangeEventHandler__s_getInstance_0(), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(GameLevelDisplayChangeEventListenersFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameAdState: int64 = jm_getCurrentInstance_0(AllBinaryGameCanvas__uget_gameAdStateFactory(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_notPlayingAdState_0(l_gameAdState)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_createHighScore_1__pL(this: int64, p_score: int64): int64
+	local l_score: int64 = p_score
+	local l_gameInfo: int64 = jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HighScore__new_4(0, jr_str("NONE"), (do local jv_t0: int64 = jm_getGameType_0(l_gameInfo) local jv_t1: int64 = jm_getGameMode_0(l_gameInfo) local jv_t2: int64 = jgetf_PLAYER_TYPE_ONE(PlayerTypesFactory__s_getInstance_0()) in GameInfo__new_5(jv_t0, jv_t1, jv_t2, 0, 0) end), l_score)
+end
+function AllBinaryGameCanvas__m_setHighScore_5__pOSLZZ(this: int64, p_abeClientInformation: int64, p_name: int64, p_score: int64, p_autoSubmit: int64, p_isLast: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_name: int64 = p_name
+	local l_score: int64 = p_score
+	local l_autoSubmit: int64 = p_autoSubmit
+	local l_isLast: int64 = p_isLast
+	jm_setHighScore_6__hOOSLZZ(AllBinaryGameCanvas__uget_gameBehavior(this), l_abeClientInformation, this, l_name, l_score, l_autoSubmit, l_isLast)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_setHighScore2_5__pOSLZZ(this: int64, p_abeClientInformation: int64, p_name: int64, p_score: int64, p_autoSubmit: int64, p_isLast: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_name: int64 = p_name
+	local l_score: int64 = p_score
+	local l_autoSubmit: int64 = p_autoSubmit
+	local l_isLast: int64 = p_isLast
+	local l_highScore: int64 = jm_createHighScore_1__hL(this, l_score)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_textBox: int64 = (do local jv_t0: int64 = AllBinaryGameCanvas__uget_highScoresFactoryInterface(this) local jv_t1: int64 = AllBinaryGameCanvas__uget_highScoresHelper(this) local jv_t2: int64 = l_abeClientInformation local jv_t3: int64 = jm_getGameInfo_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t4: int64 = jm_getCustomCommandListener_0(this) local jv_t5: int64 = l_name local jv_t6: int64 = l_highScore local jv_t7: int64 = jm_getBackgroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) local jv_t8: int64 = jm_getForegroundBasicColor_0(AllBinaryGameCanvas__uget_gameLayerManager(this)) in HighScoreTextBox__new_9(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_isLast) then
+		do local jv_t9: int64 = jm_getCustomCommandListener_0(this) local jv_t10: int64 = jgetf_SET_MENU_DISPLAYABLE(GameCommandsFactory__s_getInstance_0()) local jv_t11: int64 = l_textBox jm_commandAction_2__hUO(jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(l_autoSubmit) then
+		do local jv_t12: int64 = SecondaryThreadPool__s_getInstance_0() local jv_t13: int64 = SaveHighScoreRunnable__new_2(l_isLast, l_textBox) jm_runTask_1__hO(jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_getGameStateTimeHelper_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_gameStateTimeHelper(this)
+end
+function AllBinaryGameCanvas__m_setInitialized_1__pZ(this: int64, p_initialized: int64): int64
+	local l_initialized: int64 = p_initialized
+	AllBinaryGameCanvas__uset_initialized(this, l_initialized)
+	return 0
+end
+function AllBinaryGameCanvas__m_isInitialized_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_initialized(this)
+end
+function AllBinaryGameCanvas__m_getSourceId_0(this: int64): int64
+	return AllBinaryGameCanvas__sget_id()
+end
+function AllBinaryGameCanvas__m_setProgressPaintable_1__pO(this: int64, p_paintable: int64): int64
+	local l_paintable: int64 = p_paintable
+	AllBinaryGameCanvas__uset_progressPaintable(this, l_paintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getStartIntermissionInterface_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_startIntermissionInterface(this)
+end
+function AllBinaryGameCanvas__m_getEndLevelIntermissionInterface_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_endLevelIntermissionInterface(this)
+end
+function AllBinaryGameCanvas__m_setTouchPaintableP_1__pO(this: int64, p_paintable: int64): int64
+	local l_paintable: int64 = p_paintable
+	AllBinaryGameCanvas__uset_touchPaintable(this, l_paintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getTouchPaintableP_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_touchPaintable(this)
+end
+function AllBinaryGameCanvas__m_setEndGamePaintable_1__pO(this: int64, p_endGamePaintable: int64): int64
+	local l_endGamePaintable: int64 = p_endGamePaintable
+	AllBinaryGameCanvas__uset_endGamePaintable(this, l_endGamePaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getEndGamePaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_endGamePaintable(this)
+end
+function AllBinaryGameCanvas__m_setIntermissionPaintable_1__pO(this: int64, p_intermissionPaintable: int64): int64
+	local l_intermissionPaintable: int64 = p_intermissionPaintable
+	AllBinaryGameCanvas__uset_intermissionPaintable(this, l_intermissionPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getIntermissionPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_intermissionPaintable(this)
+end
+function AllBinaryGameCanvas__m_getEndGameInfoP_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_endGameInfo(this)
+end
+function AllBinaryGameCanvas__m_setHighScoresPaintable_1__pO(this: int64, p_highScoresPaintable: int64): int64
+	local l_highScoresPaintable: int64 = p_highScoresPaintable
+	AllBinaryGameCanvas__uset_highScoresPaintable(this, l_highScoresPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getHighScoresPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_highScoresPaintable(this)
+end
+function AllBinaryGameCanvas__m_getRealHighScoresPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_realHighScoresPaintable(this)
+end
+function AllBinaryGameCanvas__m_clearPlayerGameInputList_0(this: int64): int64
+	local l_playerGameInput: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(AllBinaryGameCanvas__uget_localPlayerGameInputList(this)) - 1))
+		local jfirst_N132911: boolean = true
+		while true do
+			if (not jfirst_N132911) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N132911 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_playerGameInput = jm_get_1__hI(AllBinaryGameCanvas__uget_localPlayerGameInputList(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_removeListener_1__hO(AllBinaryGameCanvas__uget_gameKeyEventHandler(this), l_playerGameInput)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_clear_0(AllBinaryGameCanvas__uget_localPlayerGameInputList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_addPlayerGameInput_1__pO(this: int64, p_playerGameInput: int64): int64
+	local l_playerGameInput: int64 = p_playerGameInput
+	jm_add_1__hO(AllBinaryGameCanvas__uget_localPlayerGameInputList(this), l_playerGameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_setMenuInputProcessor_1__pO(this: int64, p_menuInputProcessor: int64): int64
+	local l_menuInputProcessor: int64 = p_menuInputProcessor
+	AllBinaryGameCanvas__uset_menuInputProcessor(this, l_menuInputProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getMenuInputProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_menuInputProcessor(this)
+end
+function AllBinaryGameCanvas__m_getMenuForm_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_menuForm(this)
+end
+function AllBinaryGameCanvas__m_setMenuForm_1__pO(this: int64, p_menuForm: int64): int64
+	local l_menuForm: int64 = p_menuForm
+	AllBinaryGameCanvas__uset_menuForm(this, l_menuForm)
+	return 0
+end
+function AllBinaryGameCanvas__m_getStartLevel_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_startLevel(this)
+end
+function AllBinaryGameCanvas__m_setStartLevel_1__pI(this: int64, p_startLevel: int64): int64
+	local l_startLevel: int64 = p_startLevel
+	AllBinaryGameCanvas__uset_startLevel(this, l_startLevel)
+	return 0
+end
+function AllBinaryGameCanvas__m_setTouchButtonsPaintable_1__pO(this: int64, p_touchButtonsPaintable: int64): int64
+	local l_touchButtonsPaintable: int64 = p_touchButtonsPaintable
+	AllBinaryGameCanvas__uset_touchButtonsPaintable(this, l_touchButtonsPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getTouchButtonsPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_touchButtonsPaintable(this)
+end
+function AllBinaryGameCanvas__m_setGameInputProcessor_1__pO(this: int64, p_gameInputProcessor: int64): int64
+	local l_gameInputProcessor: int64 = p_gameInputProcessor
+	AllBinaryGameCanvas__uset_gameInputProcessor(this, l_gameInputProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getGameInputProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_gameInputProcessor(this)
+end
+function AllBinaryGameCanvas__m_setEndGameProcessor_1__pO(this: int64, p_endGameProcessor: int64): int64
+	local l_endGameProcessor: int64 = p_endGameProcessor
+	AllBinaryGameCanvas__uset_endGameProcessor(this, l_endGameProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getEndGameProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_endGameProcessor(this)
+end
+function AllBinaryGameCanvas__m_setEndGameStatePaintable_1__pO(this: int64, p_endGameStatePaintable: int64): int64
+	local l_endGameStatePaintable: int64 = p_endGameStatePaintable
+	AllBinaryGameCanvas__uset_endGameStatePaintable(this, l_endGameStatePaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getEndGameStatePaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_endGameStatePaintable(this)
+end
+function AllBinaryGameCanvas__m_setNonBotPaintableP_1__pO(this: int64, p_nonBotPaintable: int64): int64
+	local l_nonBotPaintable: int64 = p_nonBotPaintable
+	AllBinaryGameCanvas__uset_nonBotPaintable(this, l_nonBotPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getNonBotPaintableP_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_nonBotPaintable(this)
+end
+function AllBinaryGameCanvas__m_setStartIntermissionPaintable_1__pO(this: int64, p_startIntermissionPaintable: int64): int64
+	local l_startIntermissionPaintable: int64 = p_startIntermissionPaintable
+	AllBinaryGameCanvas__uset_startIntermissionPaintable(this, l_startIntermissionPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getStartIntermissionPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_startIntermissionPaintable(this)
+end
+function AllBinaryGameCanvas__m_setMainStateProcessor_1__pO(this: int64, p_mainStateProcessor: int64): int64
+	local l_mainStateProcessor: int64 = p_mainStateProcessor
+	AllBinaryGameCanvas__uset_mainStateProcessor(this, l_mainStateProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getMainStateProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_mainStateProcessor(this)
+end
+function AllBinaryGameCanvas__m_setProcessGameProcessor_1__pO(this: int64, p_processGameProcessor: int64): int64
+	local l_processGameProcessor: int64 = p_processGameProcessor
+	AllBinaryGameCanvas__uset_processGameProcessor(this, l_processGameProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getProcessGameProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_processGameProcessor(this)
+end
+function AllBinaryGameCanvas__m_setOpenMenuPaintable_1__pO(this: int64, p_openMenuPaintable: int64): int64
+	local l_openMenuPaintable: int64 = p_openMenuPaintable
+	AllBinaryGameCanvas__uset_openMenuPaintable(this, l_openMenuPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getOpenMenuPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_openMenuPaintable(this)
+end
+function AllBinaryGameCanvas__m_setPopupMenuInputProcessor_1__pO(this: int64, p_popupMenuInputProcessor: int64): int64
+	local l_popupMenuInputProcessor: int64 = p_popupMenuInputProcessor
+	AllBinaryGameCanvas__uset_popupMenuInputProcessor(this, l_popupMenuInputProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getPopupMenuInputProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_popupMenuInputProcessor(this)
+end
+function AllBinaryGameCanvas__m_getSensorGameUpdateProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_sensorGameUpdateProcessor(this)
+end
+function AllBinaryGameCanvas__m_getRawGameInputProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_rawGameInputProcessor(this)
+end
+function AllBinaryGameCanvas__m_getRawInputProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_rawInputProcessor(this)
+end
+function AllBinaryGameCanvas__m_setInputProcessor_1__pO(this: int64, p_inputProcessor: int64): int64
+	local l_inputProcessor: int64 = p_inputProcessor
+	AllBinaryGameCanvas__uset_inputProcessor(this, l_inputProcessor)
+	return 0
+end
+function AllBinaryGameCanvas__m_getInputProcessor_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_inputProcessor(this)
+end
+function AllBinaryGameCanvas__m_setMenuPaintable_1__pO(this: int64, p_menuPaintable: int64): int64
+	local l_menuPaintable: int64 = p_menuPaintable
+	AllBinaryGameCanvas__uset_menuPaintable(this, l_menuPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getMenuPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_menuPaintable(this)
+end
+function AllBinaryGameCanvas__m_setFormPaintable_1__pO(this: int64, p_formPaintable: int64): int64
+	local l_formPaintable: int64 = p_formPaintable
+	AllBinaryGameCanvas__uset_formPaintable(this, l_formPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getFormPaintable_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_formPaintable(this)
+end
+function AllBinaryGameCanvas__m_setGameSpecificPaintableP_1__pO(this: int64, p_gameSpecificPaintable: int64): int64
+	local l_gameSpecificPaintable: int64 = p_gameSpecificPaintable
+	AllBinaryGameCanvas__uset_gameSpecificPaintable(this, l_gameSpecificPaintable)
+	return 0
+end
+function AllBinaryGameCanvas__m_getGameSpecificPaintableP_0(this: int64): int64
+	return AllBinaryGameCanvas__uget_gameSpecificPaintable(this)
+end
+function AllBinaryGameCanvas__m_isSingleThread_0(this: int64): int64
+	return jb((jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) or jt(SWTUtil__sget_isSWT())))
+end
+function AllBinaryGameCanvas__m_isRunningInAnotherThread_0(this: int64): int64
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_openGLFeatureFactory: int64 = OpenGLFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isDefault_1__hU(l_features, jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory))) then
+		return 1
+	else
+		return jm_isRunning_0(this)
+	end
+	return 0
+end
+function AllBinaryGameCanvas__m_getType_0(this: int64): int64
+	return AllBinaryGameCanvas__sget_TYPE()
+end
+function AllBinaryGameCanvas__m_getTitle_0(this: int64): int64
+	return RunnableCanvas__m_getTitle_0(this)
+end
+function AllBinaryGameCanvas__m_isPaused_0(this: int64): int64
+	return RunnableCanvas__m_isPaused_0(this)
+end
+

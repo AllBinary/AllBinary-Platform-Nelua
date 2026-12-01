@@ -1,0 +1,141 @@
+-- jpackage org.allbinary.logic.io
+-- jclass StreamUtil extends Object
+-- jfield StreamUtil logUtil
+global StreamUtil__sinit: int64 = 0
+global StreamUtil__sv_instance: int64 = 0
+function StreamUtil__sget_instance(): int64
+	StreamUtil__clinit()
+	return StreamUtil__sv_instance
+end
+function StreamUtil__sset_instance(v: int64): int64
+	StreamUtil__clinit()
+	StreamUtil__sv_instance = v
+	return v
+end
+function StreamUtil__clinit(): int64
+	if (StreamUtil__sinit ~= 0) then
+		return 0
+	end
+	StreamUtil__sinit = 1
+	Object__clinit()
+	StreamUtil__sv_instance = StreamUtil__new_0()
+	return 0
+end
+function StreamUtil__initFields(this: int64): int64
+	StreamUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StreamUtil__s_getInstance_0(): int64
+	StreamUtil__clinit()
+	return StreamUtil__sget_instance()
+end
+function StreamUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StreamUtil__initFields(this)
+	return 0
+end
+function StreamUtil__new_0(): int64
+	StreamUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StreamUtil local jv_t1: int64 = jsize_StreamUtil in jnew(jv_t0, jv_t1) end)
+	StreamUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StreamUtil__m_get_3__pOOA(this: int64, p_inputStream: int64, p_outputStream: int64, p_buffer: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_outputStream: int64 = p_outputStream
+	local l_buffer: int64 = p_buffer
+	local l_len: int64 = 0
+	while jt(1) do
+		l_len = jm_read_3__hAII(l_inputStream, l_buffer, 0, jr_alen(l_buffer))
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_len ~= (-1)) then
+		else
+			break
+		end
+		jm_write_3__hAII(l_outputStream, l_buffer, 0, l_len)
+		if (jexc ~= 0) then
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_outputStream
+end
+function StreamUtil__m_getByteArray_3__pOOA(this: int64, p_inputStream: int64, p_outputStream2: int64, p_byteArray: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_outputStream2: int64 = p_outputStream2
+	local l_byteArray: int64 = p_byteArray
+	local l_outputStream: int64 = l_outputStream2
+	while true do
+		jm_get_3__hOOA(this, l_inputStream, l_outputStream, l_byteArray)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toByteArray_0(l_outputStream)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do
+		local jsave_N69233: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(this, l_outputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N69233
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StreamUtil__m_close_1__pO(this: int64, p_closeable: int64): int64
+	local l_closeable: int64 = p_closeable
+	while true do
+		if (l_closeable ~= 0) then
+			jm_close_0(l_closeable)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = StreamUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CLOSE(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

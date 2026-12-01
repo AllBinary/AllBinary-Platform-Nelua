@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.game.layer.waypoint.event
+-- jclass WaypointEventHandlerFactory extends Object
+global WaypointEventHandlerFactory__sinit: int64 = 0
+global WaypointEventHandlerFactory__sv_eventHandlerArray: int64 = 0
+function WaypointEventHandlerFactory__sget_eventHandlerArray(): int64
+	WaypointEventHandlerFactory__clinit()
+	return WaypointEventHandlerFactory__sv_eventHandlerArray
+end
+function WaypointEventHandlerFactory__sset_eventHandlerArray(v: int64): int64
+	WaypointEventHandlerFactory__clinit()
+	WaypointEventHandlerFactory__sv_eventHandlerArray = v
+	return v
+end
+function WaypointEventHandlerFactory__clinit(): int64
+	if (WaypointEventHandlerFactory__sinit ~= 0) then
+		return 0
+	end
+	WaypointEventHandlerFactory__sinit = 1
+	Object__clinit()
+	WaypointEventHandlerFactory__sv_eventHandlerArray = (do local jv_t0: int64 = WaypointEventHandler__new_0() local jv_t1: int64 = WaypointEventHandler__new_0() local jv_t2: int64 = WaypointEventHandler__new_0() local jv_t3: int64 = WaypointEventHandler__new_0() local jv_t4: int64 = WaypointEventHandler__new_0() local jv_t5: int64 = WaypointEventHandler__new_0() local jv_t6: int64 = WaypointEventHandler__new_0() local jv_t7: int64 = WaypointEventHandler__new_0() local jv_t8: int64 = WaypointEventHandler__new_0() local jv_t9: int64 = WaypointEventHandler__new_0() local ja_t10: [10]int64 = {jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9} in jr_arrayOfN((@*[0]int64)(&ja_t10), 10) end)
+	return 0
+end
+function WaypointEventHandlerFactory__initFields(this: int64): int64
+	return 0
+end
+function WaypointEventHandlerFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return WaypointEventHandlerFactory__initFields(this)
+end
+function WaypointEventHandlerFactory__new_0(): int64
+	WaypointEventHandlerFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WaypointEventHandlerFactory local jv_t1: int64 = jsize_WaypointEventHandlerFactory in jnew(jv_t0, jv_t1) end)
+	WaypointEventHandlerFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WaypointEventHandlerFactory__s_getInstance_1__pO(p_groupInterface: int64): int64
+	WaypointEventHandlerFactory__clinit()
+	local l_groupInterface: int64 = p_groupInterface
+	local l_groupId: int64 = jm_getGroupId_0(l_groupInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_groupId)
+end
+function WaypointEventHandlerFactory__s_removeAll_0(): int64
+	WaypointEventHandlerFactory__clinit()
+	do
+		local l_index: int64 = ji((jr_alen(WaypointEventHandlerFactory__sget_eventHandlerArray()) - 1))
+		local jfirst_N67895: boolean = true
+		while true do
+			if (not jfirst_N67895) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67895 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_removeAllListeners_0(jr_aget(WaypointEventHandlerFactory__sget_eventHandlerArray(), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,69 @@
+-- jpackage org.allbinary.business.time
+-- jclass Time extends Object
+-- jfield Time timeLong
+global Time__sinit: int64 = 0
+function Time__clinit(): int64
+	if (Time__sinit ~= 0) then
+		return 0
+	end
+	Time__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Time__initFields(this: int64): int64
+	return 0
+end
+function Time__init_1(this: int64, p_time: int64): int64
+	local l_time: int64 = p_time
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Time__initFields(this)
+	Time__uset_timeLong(this, Long__new_1(l_time))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Time__new_1(p_time: int64): int64
+	Time__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Time local jv_t1: int64 = jsize_Time in jnew(jv_t0, jv_t1) end)
+	Time__init_1(this, p_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Time__init_b_1(this: int64, p_time: int64): int64
+	local l_time: int64 = p_time
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Time__initFields(this)
+	Time__uset_timeLong(this, Long__new_1(l_time))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Time__new_b_1(p_time: int64): int64
+	Time__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Time local jv_t1: int64 = jsize_Time in jnew(jv_t0, jv_t1) end)
+	Time__init_b_1(this, p_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Time__m_getLong_0(this: int64): int64
+	return Time__uget_timeLong(this)
+end
+function Time__m_getlong_0(this: int64): int64
+	return jm_longValue_0(Time__uget_timeLong(this))
+end
+function Time__m_toString_0(this: int64): int64
+	return jm_toString_0(jm_getLong_0(this))
+end
+

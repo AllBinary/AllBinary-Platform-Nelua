@@ -1,0 +1,98 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass FullTouchButton extends TouchButton
+global FullTouchButton__sinit: int64 = 0
+function FullTouchButton__clinit(): int64
+	if (FullTouchButton__sinit ~= 0) then
+		return 0
+	end
+	FullTouchButton__sinit = 1
+	TouchButton__clinit()
+	return 0
+end
+function FullTouchButton__initFields(this: int64): int64
+	return 0
+end
+function FullTouchButton__s_createButton_6__pOOOOII(p_touchButtonInput: int64, p_touchButtonResource: int64, p_rawRectangle: int64, p_cellPosition: int64, p_xBorder: int64, p_yBorder: int64): int64
+	FullTouchButton__clinit()
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	local l_touchButtonResource: int64 = p_touchButtonResource
+	local l_rawRectangle: int64 = p_rawRectangle
+	local l_cellPosition: int64 = p_cellPosition
+	local l_xBorder: int64 = p_xBorder
+	local l_yBorder: int64 = p_yBorder
+	return (do local jv_t4: int64 = l_touchButtonInput local jv_t5: int64 = jm_getInstance_1__hI((do local jv_t0: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t1: int64 = jgetf_RESOURCE(l_touchButtonResource) in jm_get_1__hS(jv_t0, jv_t1) end), 0) local jv_t6: int64 = jm_getInstance_1__hI((do local jv_t2: int64 = FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0() local jv_t3: int64 = jgetf_HINT(l_touchButtonResource) in jm_get_1__hS(jv_t2, jv_t3) end), 0) local jv_t7: int64 = l_rawRectangle local jv_t8: int64 = l_cellPosition local jv_t9: int64 = l_xBorder local jv_t10: int64 = l_yBorder in FullTouchButton__new_7(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)
+end
+function FullTouchButton__init_7(this: int64, p_touchButtonInput: int64, p_animationInterface: int64, p_hintAnimationInterface: int64, p_rawRectangle: int64, p_cellPosition: int64, p_xBorder: int64, p_yBorder: int64): int64
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	local l_animationInterface: int64 = p_animationInterface
+	local l_hintAnimationInterface: int64 = p_hintAnimationInterface
+	local l_rawRectangle: int64 = p_rawRectangle
+	local l_cellPosition: int64 = p_cellPosition
+	local l_xBorder: int64 = p_xBorder
+	local l_yBorder: int64 = p_yBorder
+	TouchButton__init_7(this, l_touchButtonInput, l_animationInterface, l_hintAnimationInterface, l_rawRectangle, l_cellPosition, l_xBorder, l_yBorder)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FullTouchButton__initFields(this)
+	return 0
+end
+function FullTouchButton__new_7(p_touchButtonInput: int64, p_animationInterface: int64, p_hintAnimationInterface: int64, p_rawRectangle: int64, p_cellPosition: int64, p_xBorder: int64, p_yBorder: int64): int64
+	FullTouchButton__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FullTouchButton local jv_t1: int64 = jsize_FullTouchButton in jnew(jv_t0, jv_t1) end)
+	FullTouchButton__init_7(this, p_touchButtonInput, p_animationInterface, p_hintAnimationInterface, p_rawRectangle, p_cellPosition, p_xBorder, p_yBorder)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FullTouchButton__m_updateRectangle_0(this: int64): int64
+	while true do
+		local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_x: int64 = ji((do local jl_t0: int64 = jm_getWidth_0(FullTouchButton__uget_rawRectangle(this)) in (jl_t0 * jm_getColumn_0(FullTouchButton__uget_cellPositionP(this))) end))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_y: int64 = ji((do local jl_t1: int64 = jm_getHeight_0(FullTouchButton__uget_rawRectangle(this)) in (jl_t1 * jm_getRow_0(FullTouchButton__uget_cellPositionP(this))) end))
+		if (jexc ~= 0) then
+			break
+		end
+		FullTouchButton__uset_rectangleP(this, (do local jv_t4: int64 = jm_createXY_2__hII(l_pointFactory, l_x, l_y) local jv_t5: int64 = ji((do local jl_t2: int64 = jm_getWidth_0(FullTouchButton__uget_rawRectangle(this)) in (jl_t2 + (ji((2 * FullTouchButton__uget_xBorder(this))))) end)) local jv_t6: int64 = ji((do local jl_t3: int64 = jm_getHeight_0(FullTouchButton__uget_rawRectangle(this)) in (jl_t3 + (ji((2 * FullTouchButton__uget_yBorder(this))))) end)) in Rectangle__new_3(jv_t4, jv_t5, jv_t6) end))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_point: int64 = jm_getPoint_0(FullTouchButton__uget_rectangleP(this))
+		if (jexc ~= 0) then
+			break
+		end
+		FullTouchButton__uset_animationX(this, ji((do local jl_t7: int64 = jm_getX_0(l_point) in (jl_t7 + FullTouchButton__uget_xBorder(this)) end)))
+		if (jexc ~= 0) then
+			break
+		end
+		FullTouchButton__uset_animationY(this, ji((do local jl_t8: int64 = jm_getY_0(l_point) in (jl_t8 + FullTouchButton__uget_yBorder(this)) end)))
+		if (jexc ~= 0) then
+			break
+		end
+		FullTouchButton__uset_hintAnimationY(this, jishr(ji((do local jl_t9: int64 = FullTouchButton__uget_animationY(this) in (jl_t9 - jm_getHeight_0(FullTouchButton__uget_rectangleP(this))) end)), 1))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t10: int64 = FullTouchButton__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(FullTouchButton__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jr_str("updateRectangle") local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

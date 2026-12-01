@@ -1,0 +1,103 @@
+-- jpackage org.allbinary.android.input.motion
+-- jclass AnalogControllerHelper extends Object
+-- jfield AnalogControllerHelper reduceTimeFactor SCALE_VALUE rightTimeElapsedHelper leftTimeElapsedHelper downTimeElapsedHelper upTimeElapsedHelper
+global AnalogControllerHelper__sinit: int64 = 0
+function AnalogControllerHelper__clinit(): int64
+	if (AnalogControllerHelper__sinit ~= 0) then
+		return 0
+	end
+	AnalogControllerHelper__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AnalogControllerHelper__initFields(this: int64): int64
+	AnalogControllerHelper__uset_SCALE_VALUE(this, jgetf_SCALE_VALUE(AnalogControllerConfigurationFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnalogControllerHelper__uset_rightTimeElapsedHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnalogControllerHelper__uset_leftTimeElapsedHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnalogControllerHelper__uset_downTimeElapsedHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnalogControllerHelper__uset_upTimeElapsedHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AnalogControllerHelper__init_1(this: int64, p_reduceTimeFactor: int64): int64
+	local l_reduceTimeFactor: int64 = p_reduceTimeFactor
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AnalogControllerHelper__initFields(this)
+	AnalogControllerHelper__uset_reduceTimeFactor(this, l_reduceTimeFactor)
+	return 0
+end
+function AnalogControllerHelper__new_1(p_reduceTimeFactor: int64): int64
+	AnalogControllerHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AnalogControllerHelper local jv_t1: int64 = jsize_AnalogControllerHelper in jnew(jv_t0, jv_t1) end)
+	AnalogControllerHelper__init_1(this, p_reduceTimeFactor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AnalogControllerHelper__m_right_2__pOI(this: int64, p_collidableDestroyableDamageableLayer: int64, p_xAnalogValue: int64): int64
+	local l_collidableDestroyableDamageableLayer: int64 = p_collidableDestroyableDamageableLayer
+	local l_xAnalogValue: int64 = p_xAnalogValue
+	do local jv_t2: int64 = AnalogControllerHelper__uget_rightTimeElapsedHelper(this) local jv_t3: int64 = (do local jv_t0: int64 = (ji((AnalogControllerHelper__uget_SCALE_VALUE(this) - l_xAnalogValue))) local jv_t1: int64 = AnalogControllerHelper__uget_reduceTimeFactor(this) in jishr(jv_t0, jv_t1) end) jsetf_delay(jv_t2, jv_t3) end
+	if jt(jm_isTimeTNT_0(AnalogControllerHelper__uget_rightTimeElapsedHelper(this))) then
+		jm_right_0(l_collidableDestroyableDamageableLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AnalogControllerHelper__m_left_2__pOI(this: int64, p_collidableDestroyableDamageableLayer: int64, p_xAnalogValue: int64): int64
+	local l_collidableDestroyableDamageableLayer: int64 = p_collidableDestroyableDamageableLayer
+	local l_xAnalogValue: int64 = p_xAnalogValue
+	do local jv_t2: int64 = AnalogControllerHelper__uget_leftTimeElapsedHelper(this) local jv_t3: int64 = (do local jv_t0: int64 = (ji((AnalogControllerHelper__uget_SCALE_VALUE(this) + l_xAnalogValue))) local jv_t1: int64 = AnalogControllerHelper__uget_reduceTimeFactor(this) in jishr(jv_t0, jv_t1) end) jsetf_delay(jv_t2, jv_t3) end
+	if jt(jm_isTimeTNT_0(AnalogControllerHelper__uget_leftTimeElapsedHelper(this))) then
+		jm_left_0(l_collidableDestroyableDamageableLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AnalogControllerHelper__m_up_2__pOI(this: int64, p_collidableDestroyableDamageableLayer: int64, p_xAnalogValue: int64): int64
+	local l_collidableDestroyableDamageableLayer: int64 = p_collidableDestroyableDamageableLayer
+	local l_xAnalogValue: int64 = p_xAnalogValue
+	do local jv_t2: int64 = AnalogControllerHelper__uget_upTimeElapsedHelper(this) local jv_t3: int64 = (do local jv_t0: int64 = (ji((AnalogControllerHelper__uget_SCALE_VALUE(this) - l_xAnalogValue))) local jv_t1: int64 = AnalogControllerHelper__uget_reduceTimeFactor(this) in jishr(jv_t0, jv_t1) end) jsetf_delay(jv_t2, jv_t3) end
+	if jt(jm_isTimeTNT_0(AnalogControllerHelper__uget_upTimeElapsedHelper(this))) then
+		jm_up_0(l_collidableDestroyableDamageableLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AnalogControllerHelper__m_down_2__pOI(this: int64, p_collidableDestroyableDamageableLayer: int64, p_xAnalogValue: int64): int64
+	local l_collidableDestroyableDamageableLayer: int64 = p_collidableDestroyableDamageableLayer
+	local l_xAnalogValue: int64 = p_xAnalogValue
+	do local jv_t2: int64 = AnalogControllerHelper__uget_downTimeElapsedHelper(this) local jv_t3: int64 = (do local jv_t0: int64 = (ji((AnalogControllerHelper__uget_SCALE_VALUE(this) + l_xAnalogValue))) local jv_t1: int64 = AnalogControllerHelper__uget_reduceTimeFactor(this) in jishr(jv_t0, jv_t1) end) jsetf_delay(jv_t2, jv_t3) end
+	if jt(jm_isTimeTNT_0(AnalogControllerHelper__uget_downTimeElapsedHelper(this))) then
+		jm_down_0(l_collidableDestroyableDamageableLayer)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

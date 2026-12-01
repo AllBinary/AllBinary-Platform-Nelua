@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.game.view
+-- jclass TileLayerPositionIntoViewPositionUtil extends Object
+global TileLayerPositionIntoViewPositionUtil__sinit: int64 = 0
+function TileLayerPositionIntoViewPositionUtil__clinit(): int64
+	if (TileLayerPositionIntoViewPositionUtil__sinit ~= 0) then
+		return 0
+	end
+	TileLayerPositionIntoViewPositionUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TileLayerPositionIntoViewPositionUtil__initFields(this: int64): int64
+	return 0
+end
+function TileLayerPositionIntoViewPositionUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TileLayerPositionIntoViewPositionUtil__initFields(this)
+end
+function TileLayerPositionIntoViewPositionUtil__new_0(): int64
+	TileLayerPositionIntoViewPositionUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TileLayerPositionIntoViewPositionUtil local jv_t1: int64 = jsize_TileLayerPositionIntoViewPositionUtil in jnew(jv_t0, jv_t1) end)
+	TileLayerPositionIntoViewPositionUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TileLayerPositionIntoViewPositionUtil__s_init_2__pOO(p_gameCanvasInterface: int64, p_viewPosition: int64): int64
+	TileLayerPositionIntoViewPositionUtil__clinit()
+	local l_gameCanvasInterface: int64 = p_gameCanvasInterface
+	local l_viewPosition: int64 = p_viewPosition
+	local l_geographicMapCompositeInterface: int64 = jm_getLayerManager_0(l_gameCanvasInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapInterface: int64 = jr_aget(jm_getGeographicMapInterface_0(l_geographicMapCompositeInterface), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_tiledLayer: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTiledLayer_1__hO(l_viewPosition, l_tiledLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

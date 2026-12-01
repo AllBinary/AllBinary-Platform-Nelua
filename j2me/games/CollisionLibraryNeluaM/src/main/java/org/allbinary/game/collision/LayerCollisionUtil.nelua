@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.game.collision
+-- jclass LayerCollisionUtil extends Object
+-- jfield LayerCollisionUtil collisionProcessor
+global LayerCollisionUtil__sinit: int64 = 0
+global LayerCollisionUtil__sv_instance: int64 = 0
+function LayerCollisionUtil__sget_instance(): int64
+	LayerCollisionUtil__clinit()
+	return LayerCollisionUtil__sv_instance
+end
+function LayerCollisionUtil__sset_instance(v: int64): int64
+	LayerCollisionUtil__clinit()
+	LayerCollisionUtil__sv_instance = v
+	return v
+end
+function LayerCollisionUtil__clinit(): int64
+	if (LayerCollisionUtil__sinit ~= 0) then
+		return 0
+	end
+	LayerCollisionUtil__sinit = 1
+	Object__clinit()
+	LayerCollisionUtil__sv_instance = LayerCollisionUtil__new_0()
+	return 0
+end
+function LayerCollisionUtil__initFields(this: int64): int64
+	return 0
+end
+function LayerCollisionUtil__s_getInstance_0(): int64
+	LayerCollisionUtil__clinit()
+	return LayerCollisionUtil__sget_instance()
+end
+function LayerCollisionUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LayerCollisionUtil__initFields(this)
+	local l_features: int64 = Features__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameFeatureFactory: int64 = GameFeatureFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) and jt(jnot(jm_isFeature_1__hU(l_features, jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL(l_gameFeatureFactory))))) then
+		LayerCollisionUtil__uset_collisionProcessor(this, CollisionThreedProcessor__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		LayerCollisionUtil__uset_collisionProcessor(this, Collision2DProcessor__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function LayerCollisionUtil__new_0(): int64
+	LayerCollisionUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LayerCollisionUtil local jv_t1: int64 = jsize_LayerCollisionUtil in jnew(jv_t0, jv_t1) end)
+	LayerCollisionUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LayerCollisionUtil__m_isCollision_2__pOO(this: int64, p_myLayer: int64, p_myLayer2: int64): int64
+	local l_myLayer: int64 = p_myLayer
+	local l_myLayer2: int64 = p_myLayer2
+	return jm_isCollision_2__hOO(LayerCollisionUtil__uget_collisionProcessor(this), l_myLayer, l_myLayer2)
+end
+

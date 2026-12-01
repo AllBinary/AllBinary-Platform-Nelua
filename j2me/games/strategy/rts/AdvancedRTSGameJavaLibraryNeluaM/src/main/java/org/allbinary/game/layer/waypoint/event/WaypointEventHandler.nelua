@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.game.layer.waypoint.event
+-- jclass WaypointEventHandler extends BasicEventHandler
+global WaypointEventHandler__sinit: int64 = 0
+function WaypointEventHandler__clinit(): int64
+	if (WaypointEventHandler__sinit ~= 0) then
+		return 0
+	end
+	WaypointEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	return 0
+end
+function WaypointEventHandler__initFields(this: int64): int64
+	return 0
+end
+function WaypointEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointEventHandler__initFields(this)
+	return 0
+end
+function WaypointEventHandler__new_0(): int64
+	WaypointEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WaypointEventHandler local jv_t1: int64 = jsize_WaypointEventHandler in jnew(jv_t0, jv_t1) end)
+	WaypointEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WaypointEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	local l_waypointEventListenerInterface: int64 = (l_eventListenerInterface)
+	jm_onWaypointEvent_1__hO(l_waypointEventListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

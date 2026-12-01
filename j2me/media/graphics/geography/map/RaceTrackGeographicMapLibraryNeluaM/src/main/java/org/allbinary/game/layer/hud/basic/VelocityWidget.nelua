@@ -1,0 +1,147 @@
+-- jpackage org.allbinary.game.layer.hud.basic
+-- jclass VelocityWidget extends BasicHud
+-- jfield VelocityWidget KILOMETERS_PER_HOUR_STR totalChars velocity maxVelocity string totalDigits powerOfTenVelocity primitiveLongUtil offset offset2
+global VelocityWidget__sinit: int64 = 0
+function VelocityWidget__clinit(): int64
+	if (VelocityWidget__sinit ~= 0) then
+		return 0
+	end
+	VelocityWidget__sinit = 1
+	BasicHud__clinit()
+	return 0
+end
+function VelocityWidget__initFields(this: int64): int64
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [5]int64 = {32, 107, 109, 47, 104} in jr_arrayOfN((@*[0]int64)(&ja_t0), 5) end) VelocityWidget__uset_KILOMETERS_PER_HOUR_STR(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_totalChars(this, jr_alen(VelocityWidget__uget_KILOMETERS_PER_HOUR_STR(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_string(this, jgetf_ZERO(PrimitiveLongSingleton__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_totalDigits(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_offset(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_offset2(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityWidget__init_4(this: int64, p_powerOfTenVelocity: int64, p_location: int64, p_direction: int64, p_basicColor: int64): int64
+	local l_powerOfTenVelocity: int64 = p_powerOfTenVelocity
+	local l_location: int64 = p_location
+	local l_direction: int64 = p_direction
+	local l_basicColor: int64 = p_basicColor
+	BasicHud__init_4(this, l_location, l_direction, 2, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__initFields(this)
+	VelocityWidget__uset_powerOfTenVelocity(this, l_powerOfTenVelocity)
+	VelocityWidget__uset_maxVelocity(this, l_powerOfTenVelocity)
+	VelocityWidget__uset_velocity(this, 0)
+	VelocityWidget__uset_primitiveLongUtil(this, PrimitiveLongUtil__s_createPowerOfTen_1__hI(l_powerOfTenVelocity))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_updateMaxHeight(this, 14)
+	return 0
+end
+function VelocityWidget__new_4(p_powerOfTenVelocity: int64, p_location: int64, p_direction: int64, p_basicColor: int64): int64
+	VelocityWidget__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VelocityWidget local jv_t1: int64 = jsize_VelocityWidget in jnew(jv_t0, jv_t1) end)
+	VelocityWidget__init_4(this, p_powerOfTenVelocity, p_location, p_direction, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VelocityWidget__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_updateMaxWidth(this, ji((do local jl_t2: int64 = jm_getSize_0(l_font) in (jl_t2 * (ji((ji((5 + (do local jv_t0: int64 = MathUtil__s_getInstance_0() local jv_t1: int64 = VelocityWidget__uget_powerOfTenVelocity(this) in jm_getTotalDigits_1__hI(jv_t0, jv_t1) end))) + 1)))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicHud__m_updateMeasurement_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_offset(this, ji((do local jl_t3: int64 = MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, jm_getMaxDigits_0(VelocityWidget__uget_primitiveLongUtil(this))) in (jl_t3 + MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 2)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityWidget__uset_offset2(this, ji((do local jl_t5: int64 = ji((do local jl_t4: int64 = VelocityWidget__uget_offset(this) in (jl_t4 - MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, VelocityWidget__uget_totalDigits(this))) end)) in (jl_t5 - MyFontProcessor__s_defaultStringWidth_2__hOI(l_font, 2)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityWidget__m_get_0(this: int64): int64
+	return VelocityWidget__uget_velocity(this)
+end
+function VelocityWidget__m_add_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	jm_set_1__hI(this, ji((VelocityWidget__uget_velocity(this) + l_value)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityWidget__m_set_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	local l_lastVelocity: int64 = VelocityWidget__uget_velocity(this)
+	VelocityWidget__uset_velocity(this, l_value)
+	if (do local jl_t0: int64 = VelocityWidget__uget_velocity(this) in (jl_t0 > VelocityWidget__uget_maxVelocity(this)) end) then
+		VelocityWidget__uset_velocity(this, 0)
+	end
+	if (l_lastVelocity ~= VelocityWidget__uget_velocity(this)) then
+		VelocityWidget__uset_string(this, (do local jv_t1: int64 = VelocityWidget__uget_primitiveLongUtil(this) local jv_t2: int64 = ji((VelocityWidget__uget_velocity(this) * 18)) in jm_getCharArray_1__hI(jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_isAnyThreed_0(OpenGLFeatureUtil__s_getInstance_0())) then
+			VelocityWidget__uset_totalDigits(this, ji((jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil(this)) + 1)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			VelocityWidget__uset_totalDigits(this, jm_getCurrentTotalDigits_0(VelocityWidget__uget_primitiveLongUtil(this)))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		VelocityWidget__uset_myFontProcessor(this, VelocityWidget__uget_updateMyFontProcessor(this))
+	end
+	return 0
+end
+function VelocityWidget__m_reduce_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	jm_set_1__hI(this, ji((VelocityWidget__uget_velocity(this) - l_value)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityWidget__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	do local jv_t0: int64 = this local jv_t1: int64 = l_graphics local jv_t2: int64 = VelocityWidget__uget_string(this) local jv_t3: int64 = VelocityWidget__uget_totalDigits(this) local jv_t4: int64 = VelocityWidget__uget_KILOMETERS_PER_HOUR_STR(this) local jv_t5: int64 = VelocityWidget__uget_totalChars(this) local jv_t6: int64 = VelocityWidget__uget_offset2(this) local jv_t7: int64 = VelocityWidget__uget_offset(this) BasicHud__m_paintDXY_9__hOAIIAIIII(jv_t0, jv_t1, jv_t2, 0, jv_t3, jv_t4, 0, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

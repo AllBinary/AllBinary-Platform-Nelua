@@ -1,0 +1,381 @@
+-- jpackage org.allbinary.game.rand
+-- jclass MyRandomFactory extends Object
+-- jfield MyRandomFactory mathUtil rand
+global MyRandomFactory__sinit: int64 = 0
+global MyRandomFactory__sv_instance: int64 = 0
+function MyRandomFactory__sget_instance(): int64
+	MyRandomFactory__clinit()
+	return MyRandomFactory__sv_instance
+end
+function MyRandomFactory__sset_instance(v: int64): int64
+	MyRandomFactory__clinit()
+	MyRandomFactory__sv_instance = v
+	return v
+end
+function MyRandomFactory__clinit(): int64
+	if (MyRandomFactory__sinit ~= 0) then
+		return 0
+	end
+	MyRandomFactory__sinit = 1
+	Object__clinit()
+	MyRandomFactory__sv_instance = MyRandomFactory__new_0()
+	return 0
+end
+function MyRandomFactory__initFields(this: int64): int64
+	MyRandomFactory__uset_mathUtil(this, MathUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__s_getInstance_0(): int64
+	MyRandomFactory__clinit()
+	return MyRandomFactory__sget_instance()
+end
+function MyRandomFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MyRandomFactory__initFields(this)
+	MyRandomFactory__uset_rand(this, Random__new_1(System__s_currentTimeMillis_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__new_0(): int64
+	MyRandomFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MyRandomFactory local jv_t1: int64 = jsize_MyRandomFactory in jnew(jv_t0, jv_t1) end)
+	MyRandomFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MyRandomFactory__m_setSeed_1__pL(this: int64, p_seed: int64): int64
+	local l_seed: int64 = p_seed
+	MyRandomFactory__uset_rand(this, Random__new_1(l_seed))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__m_getNextInt_1__pI(this: int64, p_range: int64): int64
+	local l_range: int64 = p_range
+	local l_div: int64 = ji(((jidiv(Integer__sget_MAX_VALUE(), l_range)) + 1))
+	return (jidiv(jm_nextInt_0(MyRandomFactory__uget_rand(this)), l_div))
+end
+function MyRandomFactory__m_getAbsoluteNextInt_1__pI(this: int64, p_range: int64): int64
+	local l_range: int64 = p_range
+	return (do local jv_t0: int64 = MyRandomFactory__uget_mathUtil(this) local jv_t1: int64 = jm_getNextInt_1__hI(this, l_range) in jm_abs_1__hI(jv_t0, jv_t1) end)
+end
+function MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI(this: int64, p_range: int64): int64
+	local l_range: int64 = p_range
+	if (l_range == 0) then
+		return 0
+	else
+		return (do local jv_t0: int64 = MyRandomFactory__uget_mathUtil(this) local jv_t1: int64 = jm_getNextInt_1__hI(this, l_range) in jm_abs_1__hI(jv_t0, jv_t1) end)
+	end
+	return 0
+end
+function MyRandomFactory__m_shuffle_1__pA(this: int64, p_intArray: int64): int64
+	local l_intArray: int64 = p_intArray
+	jm_shuffleTotal_2__hAI(this, l_intArray, ji((jr_alen(l_intArray) * 7)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__m_shuffleTotal_2__pAI(this: int64, p_intArray: int64, p_shuffleTotal: int64): int64
+	local l_intArray: int64 = p_intArray
+	local l_shuffleTotal: int64 = p_shuffleTotal
+	local l_size: int64 = jr_alen(l_intArray)
+	local l_randomIndex: int64 = 0
+	local l_randomIndex2: int64 = 0
+	local l_value: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N68038: boolean = true
+		while true do
+			if (not jfirst_N68038) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68038 = false
+			if (not (l_index < l_shuffleTotal)) then
+				break
+			end
+			l_randomIndex = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+			l_randomIndex2 = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+			l_value = jr_aget(l_intArray, l_randomIndex)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray, l_randomIndex, jr_aget(l_intArray, l_randomIndex2))
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray, l_randomIndex2, l_value)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__m_shuffle2_2__pAA(this: int64, p_intArray: int64, p_intArray2: int64): int64
+	local l_intArray: int64 = p_intArray
+	local l_intArray2: int64 = p_intArray2
+	jm_shuffle2Total_3__hAAI(this, l_intArray, l_intArray2, ji((jr_alen(l_intArray) * 7)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__m_shuffle2Total_3__pAAI(this: int64, p_intArray: int64, p_intArray2: int64, p_shuffleTotal: int64): int64
+	local l_intArray: int64 = p_intArray
+	local l_intArray2: int64 = p_intArray2
+	local l_shuffleTotal: int64 = p_shuffleTotal
+	local l_size: int64 = jr_alen(l_intArray)
+	local l_randomIndex: int64 = 0
+	local l_randomIndex2: int64 = 0
+	local l_value: int64 = 0
+	local l_value2: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N68683: boolean = true
+		while true do
+			if (not jfirst_N68683) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68683 = false
+			if (not (l_index < l_shuffleTotal)) then
+				break
+			end
+			l_randomIndex = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+			l_randomIndex2 = jm_getAbsoluteNextIntAllowZero_1__hI(this, l_size)
+			if (jexc ~= 0) then
+				break
+			end
+			l_value = jr_aget(l_intArray, l_randomIndex)
+			if (jexc ~= 0) then
+				break
+			end
+			l_value2 = jr_aget(l_intArray2, l_randomIndex)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray, l_randomIndex, jr_aget(l_intArray, l_randomIndex2))
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray, l_randomIndex2, l_value)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray2, l_randomIndex, jr_aget(l_intArray2, l_randomIndex2))
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray2, l_randomIndex2, l_value2)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MyRandomFactory__s_main_1__pA(p_args: int64): int64
+	MyRandomFactory__clinit()
+	local l_args: int64 = p_args
+	local l_randomFactory: int64 = MyRandomFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuilder: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size2: int64 = 100
+	do
+		local l_index: int64 = 0
+		local jfirst_N69370: boolean = true
+		while true do
+			if (not jfirst_N69370) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69370 = false
+			if (not (l_index < l_size2)) then
+				break
+			end
+			do local jv_t0: int64 = jm_appendint_1__hI(l_stringBuilder, jm_getAbsoluteNextInt_1__hI(l_randomFactory, 3)) local jv_t1: int64 = jgetf_COMMA(l_commonSeps) jm_append_1__hS(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_println(jm_toString_0(l_stringBuilder))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_intArray: int64 = jr_newArray(52)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_intArray2: int64 = jr_newArray(52)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_intArray)
+	do
+		local l_index_d1: int64 = 0
+		local jfirst_N69761: boolean = true
+		while true do
+			if (not jfirst_N69761) then
+				l_index_d1 = ji((l_index_d1 + 1))
+			end
+			jfirst_N69761 = false
+			if (not (l_index_d1 < l_size)) then
+				break
+			end
+			jr_aset(l_intArray, l_index_d1, l_index_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_intArray2, l_index_d1, l_index_d1)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_shuffle2_2__hAA(l_randomFactory, l_intArray, l_intArray2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d2: int64 = 0
+		local jfirst_N69948: boolean = true
+		while true do
+			if (not jfirst_N69948) then
+				l_index_d2 = ji((l_index_d2 + 1))
+			end
+			jfirst_N69948 = false
+			if (not (l_index_d2 < l_size)) then
+				break
+			end
+			do local jv_t2: int64 = jm_appendint_1__hI(l_stringBuilder, jr_aget(l_intArray, l_index_d2)) local jv_t3: int64 = jgetf_COMMA(l_commonSeps) jm_append_1__hS(jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_println(jm_toString_0(l_stringBuilder))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuilder, 0, jm_length_0(l_stringBuilder))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d3: int64 = 0
+		local jfirst_N70182: boolean = true
+		while true do
+			if (not jfirst_N70182) then
+				l_index_d3 = ji((l_index_d3 + 1))
+			end
+			jfirst_N70182 = false
+			if (not (l_index_d3 < l_size)) then
+				break
+			end
+			do local jv_t4: int64 = jm_appendint_1__hI(l_stringBuilder, jr_aget(l_intArray2, l_index_d3)) local jv_t5: int64 = jgetf_COMMA(l_commonSeps) jm_append_1__hS(jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_println(jm_toString_0(l_stringBuilder))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_found: int64 = 0
+	do
+		local l_index_d4: int64 = 0
+		local jfirst_N70400: boolean = true
+		while true do
+			if (not jfirst_N70400) then
+				l_index_d4 = ji((l_index_d4 + 1))
+			end
+			jfirst_N70400 = false
+			if (not (l_index_d4 < l_size)) then
+				break
+			end
+			l_found = 0
+			do
+				local l_index2: int64 = 0
+				local jfirst_N70429: boolean = true
+				while true do
+					if (not jfirst_N70429) then
+						l_index2 = ji((l_index2 + 1))
+					end
+					jfirst_N70429 = false
+					if (not (l_index2 < l_size)) then
+						break
+					end
+					if (jr_aget(l_intArray, l_index2) == l_index_d4) then
+						l_found = 1
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jnot(l_found)) then
+				jthrow(RuntimeException__new_0())
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

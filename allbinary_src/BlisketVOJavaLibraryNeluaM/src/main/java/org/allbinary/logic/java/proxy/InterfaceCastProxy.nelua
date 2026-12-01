@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.logic.java.proxy
+-- jclass InterfaceCastProxy extends Object implements InvocationHandler
+-- jfield InterfaceCastProxy anyType
+global InterfaceCastProxy__sinit: int64 = 0
+function InterfaceCastProxy__clinit(): int64
+	if (InterfaceCastProxy__sinit ~= 0) then
+		return 0
+	end
+	InterfaceCastProxy__sinit = 1
+	Object__clinit()
+	return 0
+end
+function InterfaceCastProxy__initFields(this: int64): int64
+	return 0
+end
+function InterfaceCastProxy__init_1(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InterfaceCastProxy__initFields(this)
+	InterfaceCastProxy__uset_anyType(this, l_anyType)
+	return 0
+end
+function InterfaceCastProxy__new_1(p_anyType: int64): int64
+	InterfaceCastProxy__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InterfaceCastProxy local jv_t1: int64 = jsize_InterfaceCastProxy in jnew(jv_t0, jv_t1) end)
+	InterfaceCastProxy__init_1(this, p_anyType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InterfaceCastProxy__s_newInstance_1__pO(p_anyType: int64): int64
+	InterfaceCastProxy__clinit()
+	local l_anyType: int64 = p_anyType
+	return (do local jv_t0: int64 = jm_getClassLoader_0(jr_classNameOf(l_anyType)) local jv_t1: int64 = jm_getInterfaces_0(jr_classNameOf(l_anyType)) local jv_t2: int64 = InterfaceCastProxy__new_1(l_anyType) in Proxy__s_newProxyInstance_3__hUUO(jv_t0, jv_t1, jv_t2) end)
+end
+function InterfaceCastProxy__m_invoke_3__pOOA(this: int64, p_proxyObject: int64, p_proxyMethod: int64, p_proxyArgs: int64): int64
+	local l_proxyObject: int64 = p_proxyObject
+	local l_proxyMethod: int64 = p_proxyMethod
+	local l_proxyArgs: int64 = p_proxyArgs
+	local l_methodName: int64 = jm_getName_0(l_proxyMethod)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_realMethod: int64 = (do local jv_t0: int64 = jr_classNameOf(InterfaceCastProxy__uget_anyType(this)) local jv_t1: int64 = l_methodName local jv_t2: int64 = jm_getParameterTypes_0(l_proxyMethod) in jm_getMethod_2__hSU(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isAccessible_0(l_realMethod))) then
+		jm_setAccessible_1__hZ(l_realMethod, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_invoke_2__hOA(l_proxyMethod, InterfaceCastProxy__uget_anyType(this), l_proxyArgs)
+end
+

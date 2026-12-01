@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.game.midlet
+-- jclass SpecialDemoGameMidlet extends DemoGameMidlet
+global SpecialDemoGameMidlet__sinit: int64 = 0
+function SpecialDemoGameMidlet__clinit(): int64
+	if (SpecialDemoGameMidlet__sinit ~= 0) then
+		return 0
+	end
+	SpecialDemoGameMidlet__sinit = 1
+	DemoGameMidlet__clinit()
+	return 0
+end
+function SpecialDemoGameMidlet__initFields(this: int64): int64
+	return 0
+end
+function SpecialDemoGameMidlet__init_4(this: int64, p_clientInformationFactory: int64, p_licenseLoadingType: int64, p_demoSetupFactory: int64, p_licenseCheckRunnableFactory: int64): int64
+	local l_clientInformationFactory: int64 = p_clientInformationFactory
+	local l_licenseLoadingType: int64 = p_licenseLoadingType
+	local l_demoSetupFactory: int64 = p_demoSetupFactory
+	local l_licenseCheckRunnableFactory: int64 = p_licenseCheckRunnableFactory
+	DemoGameMidlet__init_1(this, l_clientInformationFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SpecialDemoGameMidlet__initFields(this)
+	return 0
+end
+function SpecialDemoGameMidlet__new_4(p_clientInformationFactory: int64, p_licenseLoadingType: int64, p_demoSetupFactory: int64, p_licenseCheckRunnableFactory: int64): int64
+	SpecialDemoGameMidlet__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SpecialDemoGameMidlet local jv_t1: int64 = jsize_SpecialDemoGameMidlet in jnew(jv_t0, jv_t1) end)
+	SpecialDemoGameMidlet__init_4(this, p_clientInformationFactory, p_licenseLoadingType, p_demoSetupFactory, p_licenseCheckRunnableFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SpecialDemoGameMidlet__m_initView_0(this: int64): int64
+	return 0
+end
+function SpecialDemoGameMidlet__m_preInit_0(this: int64): int64
+	jm_init_0(LicenseServerInitFileUtil__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

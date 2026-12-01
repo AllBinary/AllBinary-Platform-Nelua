@@ -1,0 +1,198 @@
+-- jpackage org.allbinary.media.image.comparison.motion
+-- jclass ConsolidateMotionRectangles extends MotionRectangles
+-- jfield ConsolidateMotionRectangles logUtil
+global ConsolidateMotionRectangles__sinit: int64 = 0
+global ConsolidateMotionRectangles__sv_NAME: int64 = 0
+function ConsolidateMotionRectangles__sget_NAME(): int64
+	ConsolidateMotionRectangles__clinit()
+	return ConsolidateMotionRectangles__sv_NAME
+end
+function ConsolidateMotionRectangles__sset_NAME(v: int64): int64
+	ConsolidateMotionRectangles__clinit()
+	ConsolidateMotionRectangles__sv_NAME = v
+	return v
+end
+function ConsolidateMotionRectangles__clinit(): int64
+	if (ConsolidateMotionRectangles__sinit ~= 0) then
+		return 0
+	end
+	ConsolidateMotionRectangles__sinit = 1
+	MotionRectangles__clinit()
+	ConsolidateMotionRectangles__sv_NAME = jr_str("consolidatedMotionRectangles_")
+	return 0
+end
+function ConsolidateMotionRectangles__initFields(this: int64): int64
+	ConsolidateMotionRectangles__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConsolidateMotionRectangles__init_1(this: int64, p_motionRectangles: int64): int64
+	local l_motionRectangles: int64 = p_motionRectangles
+	do local jv_t0: int64 = this local jv_t1: int64 = ConsolidateMotionRectangles__uget_NAME(this) local jv_t2: int64 = jm_getImageComparisonResult_0(l_motionRectangles) MotionRectangles__init_2(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	ConsolidateMotionRectangles__initFields(this)
+	local l_vector: int64 = jm_getVector_0(l_motionRectangles)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69119: boolean = true
+		while true do
+			if (not jfirst_N69119) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69119 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_motionRectangle: int64 = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hU(l_vector, jm_clone_0(l_motionRectangle))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_consolidateMotionRectangles_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConsolidateMotionRectangles__new_1(p_motionRectangles: int64): int64
+	ConsolidateMotionRectangles__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ConsolidateMotionRectangles local jv_t1: int64 = jsize_ConsolidateMotionRectangles in jnew(jv_t0, jv_t1) end)
+	ConsolidateMotionRectangles__init_1(this, p_motionRectangles)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ConsolidateMotionRectangles__m_consolidateMotionRectangles_0(this: int64): int64
+	local l_vector: int64 = jm_getVector_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ConsolidateMotionRectangles__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Start - Size Before: "), jr_strOfLong(jm_size_0(l_vector))) local jv_t2: int64 = this local jv_t3: int64 = jr_str("consolidateMotionRectangleConstraints") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_removeVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69561: boolean = true
+		while true do
+			if (not jfirst_N69561) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69561 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_motionRectangle: int64 = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			do
+				local l_i: int64 = ji((l_index + 1))
+				local jfirst_N69635: boolean = true
+				while true do
+					if (not jfirst_N69635) then
+						l_i = ji((l_i + 1))
+					end
+					jfirst_N69635 = false
+					if (not (l_i < jm_size_0(l_vector))) then
+						break
+					end
+					local l_motionRectangle2: int64 = jm_get_1__hI(l_vector, l_i)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_rectangle: int64 = jm_getRectangle_0(l_motionRectangle)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_rectangle2: int64 = jm_getRectangle_0(l_motionRectangle2)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_x2: int64 = ji((do local jl_t4: int64 = jgetf_x(l_rectangle) in (jl_t4 + jgetf_width(l_rectangle)) end))
+					local l_y2: int64 = ji((do local jl_t5: int64 = jgetf_y(l_rectangle) in (jl_t5 + jgetf_height(l_rectangle)) end))
+					local l_rightX: int64 = ji((do local jl_t6: int64 = jgetf_x(l_rectangle2) in (jl_t6 + jgetf_width(l_rectangle2)) end))
+					local l_bottomY: int64 = ji((do local jl_t7: int64 = jgetf_y(l_rectangle2) in (jl_t7 + jgetf_height(l_rectangle2)) end))
+					if ((((do local jl_t8: int64 = jgetf_x(l_rectangle) in (jl_t8 <= jgetf_x(l_rectangle2)) end) and (do local jl_t9: int64 = jgetf_y(l_rectangle) in (jl_t9 <= jgetf_y(l_rectangle2)) end)) and (l_x2 >= l_rightX)) and (l_y2 >= l_bottomY)) then
+						jm_add_1__hO(l_removeVector, l_motionRectangle2)
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_remove_1__hO(this, l_removeVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ConsolidateMotionRectangles__m_remove_1__pO(this: int64, p_removeVector: int64): int64
+	local l_removeVector: int64 = p_removeVector
+	local l_vector: int64 = jm_getVector_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_removeVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70515: boolean = true
+		while true do
+			if (not jfirst_N70515) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70515 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			jm_remove_1__hU(l_vector, jm_get_1__hI(l_removeVector, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

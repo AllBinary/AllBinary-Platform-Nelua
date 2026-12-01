@@ -1,0 +1,68 @@
+-- jpackage views.generic.address.billing
+-- jclass EditValidationView extends BillingAddressView implements ValidationComponentInterface
+-- jfield EditValidationView value
+global EditValidationView__sinit: int64 = 0
+function EditValidationView__clinit(): int64
+	if (EditValidationView__sinit ~= 0) then
+		return 0
+	end
+	EditValidationView__sinit = 1
+	BillingAddressView__clinit()
+	return 0
+end
+function EditValidationView__initFields(this: int64): int64
+	return 0
+end
+function EditValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	BillingAddressView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	EditValidationView__initFields(this)
+	EditValidationView__uset_value(this, (do local jv_t0: int64 = jm_getRequest_0(jm_getPageContext_0(this)) local jv_t1: int64 = StreetAddressData__sget_ID() in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function EditValidationView__new_1(p_transformInfoInterface: int64): int64
+	EditValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_EditValidationView local jv_t1: int64 = jsize_EditValidationView in jnew(jv_t0, jv_t1) end)
+	EditValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function EditValidationView__m_isValid_0(this: int64): int64
+	if (jm_getUserName_0(jm_getWeblisketSession_0(this)) ~= 0) then
+		return 0
+	end
+	local l_billingAddressesEntity: int64 = BillingAddressesEntity__new_1(jm_getUserName_0(jm_getWeblisketSession_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	EditValidationView__uset_streetAddress(this, jm_get_1__hO(l_billingAddressesEntity, Integer__new_1(EditValidationView__uget_value(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (EditValidationView__uget_streetAddress(this) == 0) then
+		return 0
+	end
+	return jm_isValid_0(EditValidationView__uget_streetAddress(this))
+end
+function EditValidationView__m_validationInfo_0(this: int64): int64
+	return jm_validationInfo_0(EditValidationView__uget_streetAddress(this))
+end
+function EditValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function EditValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function EditValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return BillingAddressView__m_getTransformInfoInterface_0(this)
+end
+

@@ -1,0 +1,41 @@
+-- jpackage org.allbinary.animation
+-- jclass IndexedAnimationBehavior extends AnimationBehavior
+-- jfield IndexedAnimationBehavior frameDelayTime loopTotal elapsedTime loopIndex
+global IndexedAnimationBehavior__sinit: int64 = 0
+function IndexedAnimationBehavior__clinit(): int64
+	if (IndexedAnimationBehavior__sinit ~= 0) then
+		return 0
+	end
+	IndexedAnimationBehavior__sinit = 1
+	AnimationBehavior__clinit()
+	return 0
+end
+function IndexedAnimationBehavior__initFields(this: int64): int64
+	return 0
+end
+function IndexedAnimationBehavior__init_2(this: int64, p_loopTotal: int64, p_frameDelayTime: int64): int64
+	local l_loopTotal: int64 = p_loopTotal
+	local l_frameDelayTime: int64 = p_frameDelayTime
+	AnimationBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	IndexedAnimationBehavior__initFields(this)
+	IndexedAnimationBehavior__uset_loopTotal(this, l_loopTotal)
+	IndexedAnimationBehavior__uset_frameDelayTime(this, l_frameDelayTime)
+	return 0
+end
+function IndexedAnimationBehavior__new_2(p_loopTotal: int64, p_frameDelayTime: int64): int64
+	IndexedAnimationBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_IndexedAnimationBehavior local jv_t1: int64 = jsize_IndexedAnimationBehavior in jnew(jv_t0, jv_t1) end)
+	IndexedAnimationBehavior__init_2(this, p_loopTotal, p_frameDelayTime)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function IndexedAnimationBehavior__m_reset_0(this: int64): int64
+	IndexedAnimationBehavior__uset_loopIndex(this, 0)
+	return 0
+end
+

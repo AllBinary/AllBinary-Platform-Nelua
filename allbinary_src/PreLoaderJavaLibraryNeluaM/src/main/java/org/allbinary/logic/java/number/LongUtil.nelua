@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.logic.java.number
+-- jclass LongUtil extends Object
+global LongUtil__sinit: int64 = 0
+function LongUtil__clinit(): int64
+	if (LongUtil__sinit ~= 0) then
+		return 0
+	end
+	LongUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LongUtil__initFields(this: int64): int64
+	return 0
+end
+function LongUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LongUtil__initFields(this)
+	return 0
+end
+function LongUtil__new_0(): int64
+	LongUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LongUtil local jv_t1: int64 = jsize_LongUtil in jnew(jv_t0, jv_t1) end)
+	LongUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LongUtil__s_fillIn_1__pS(p_end: int64): int64
+	LongUtil__clinit()
+	local l_end: int64 = p_end
+	local l_frameStringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_length_0(l_frameStringBuffer) in (jl_t0 < LongData__sget_MAX_LONG_LENGTH()) end) then
+		local l_commonPhoneStrings: int64 = CommonPhoneStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_size: int64 = ji((do local jl_t1: int64 = LongData__sget_MAX_LONG_LENGTH() in (jl_t1 - jm_length_0(l_frameStringBuffer)) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N66401: boolean = true
+			while true do
+				if (not jfirst_N66401) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N66401 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				jm_append_1__hS(l_frameStringBuffer, jgetf_ZERO(l_commonPhoneStrings))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_append_1__hS(l_frameStringBuffer, l_end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_frameStringBuffer)
+end
+

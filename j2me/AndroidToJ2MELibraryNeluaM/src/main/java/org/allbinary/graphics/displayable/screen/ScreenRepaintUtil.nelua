@@ -1,0 +1,41 @@
+-- jpackage org.allbinary.graphics.displayable.screen
+-- jclass ScreenRepaintUtil extends Object
+global ScreenRepaintUtil__sinit: int64 = 0
+function ScreenRepaintUtil__clinit(): int64
+	if (ScreenRepaintUtil__sinit ~= 0) then
+		return 0
+	end
+	ScreenRepaintUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ScreenRepaintUtil__initFields(this: int64): int64
+	return 0
+end
+function ScreenRepaintUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScreenRepaintUtil__initFields(this)
+end
+function ScreenRepaintUtil__new_0(): int64
+	ScreenRepaintUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScreenRepaintUtil local jv_t1: int64 = jsize_ScreenRepaintUtil in jnew(jv_t0, jv_t1) end)
+	ScreenRepaintUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScreenRepaintUtil__s_repaint_1__pO(p_displayable: int64): int64
+	ScreenRepaintUtil__clinit()
+	local l_displayable: int64 = p_displayable
+	local l_canvas: int64 = l_displayable
+	jm_repaint_0(l_canvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

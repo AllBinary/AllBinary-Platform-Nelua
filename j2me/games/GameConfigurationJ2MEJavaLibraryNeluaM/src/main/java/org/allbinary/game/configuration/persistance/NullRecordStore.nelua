@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.game.configuration.persistance
+-- jclass NullRecordStore extends RecordStore
+global NullRecordStore__sinit: int64 = 0
+global NullRecordStore__sv_NULL_RECORD_STORE: int64 = 0
+function NullRecordStore__sget_NULL_RECORD_STORE(): int64
+	NullRecordStore__clinit()
+	return NullRecordStore__sv_NULL_RECORD_STORE
+end
+function NullRecordStore__sset_NULL_RECORD_STORE(v: int64): int64
+	NullRecordStore__clinit()
+	NullRecordStore__sv_NULL_RECORD_STORE = v
+	return v
+end
+function NullRecordStore__clinit(): int64
+	if (NullRecordStore__sinit ~= 0) then
+		return 0
+	end
+	NullRecordStore__sinit = 1
+	RecordStore__clinit()
+	NullRecordStore__sv_NULL_RECORD_STORE = NullRecordStore__new_0()
+	return 0
+end
+function NullRecordStore__initFields(this: int64): int64
+	return 0
+end
+function NullRecordStore__init_0(this: int64): int64
+	RecordStore__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullRecordStore__initFields(this)
+end
+function NullRecordStore__new_0(): int64
+	NullRecordStore__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullRecordStore local jv_t1: int64 = jsize_NullRecordStore in jnew(jv_t0, jv_t1) end)
+	NullRecordStore__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

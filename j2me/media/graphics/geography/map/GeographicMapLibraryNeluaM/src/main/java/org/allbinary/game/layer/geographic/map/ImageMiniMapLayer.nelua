@@ -1,0 +1,70 @@
+-- jpackage org.allbinary.game.layer.geographic.map
+-- jclass ImageMiniMapLayer extends MiniMapLayer
+-- jfield ImageMiniMapLayer image anchor
+global ImageMiniMapLayer__sinit: int64 = 0
+function ImageMiniMapLayer__clinit(): int64
+	if (ImageMiniMapLayer__sinit ~= 0) then
+		return 0
+	end
+	ImageMiniMapLayer__sinit = 1
+	MiniMapLayer__clinit()
+	return 0
+end
+function ImageMiniMapLayer__initFields(this: int64): int64
+	ImageMiniMapLayer__uset_image(this, NullImage__sget_NULL_IMAGE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageMiniMapLayer__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageMiniMapLayer__init_2(this: int64, p_geographicMapInterface: int64, p_viewPosition: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_viewPosition: int64 = p_viewPosition
+	MiniMapLayer__init_2(this, l_geographicMapInterface, l_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageMiniMapLayer__initFields(this)
+	return 0
+end
+function ImageMiniMapLayer__new_2(p_geographicMapInterface: int64, p_viewPosition: int64): int64
+	ImageMiniMapLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageMiniMapLayer local jv_t1: int64 = jsize_ImageMiniMapLayer in jnew(jv_t0, jv_t1) end)
+	ImageMiniMapLayer__init_2(this, p_geographicMapInterface, p_viewPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageMiniMapLayer__m_init_0(this: int64): int64
+	local l_aWidth: int64 = jm_getWidth_0(ImageMiniMapLayer__uget_allBinaryTiledLayer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_aHeight: int64 = jm_getHeight_0(ImageMiniMapLayer__uget_allBinaryTiledLayer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageMiniMapLayer__uset_image(this, PaintableToImageUtil__s_getImage_3__hUII(ImageMiniMapLayer__uget_allBinaryTiledLayer(this), l_aWidth, l_aHeight))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageMiniMapLayer__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = ImageMiniMapLayer__uget_image(this) local jv_t2: int64 = ImageMiniMapLayer__uget_x(this) local jv_t3: int64 = ImageMiniMapLayer__uget_y(this) local jv_t4: int64 = ImageMiniMapLayer__uget_anchor(this) jm_drawImage_4__hOUUI(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paintDots_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

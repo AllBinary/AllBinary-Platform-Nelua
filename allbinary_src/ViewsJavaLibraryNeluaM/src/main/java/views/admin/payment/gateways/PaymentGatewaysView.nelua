@@ -1,0 +1,144 @@
+-- jpackage views.admin.payment.gateways
+-- jclass PaymentGatewaysView extends HttpStoreComponentView implements DomNodeInterface
+-- jfield PaymentGatewaysView logUtil paymentGatewayVector
+global PaymentGatewaysView__sinit: int64 = 0
+function PaymentGatewaysView__clinit(): int64
+	if (PaymentGatewaysView__sinit ~= 0) then
+		return 0
+	end
+	PaymentGatewaysView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function PaymentGatewaysView__initFields(this: int64): int64
+	PaymentGatewaysView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewaysView__init_2(this: int64, p_transformInfoInterface: int64, p_gatewayVector: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_gatewayVector: int64 = p_gatewayVector
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentGatewaysView__initFields(this)
+	PaymentGatewaysView__uset_paymentGatewayVector(this, l_gatewayVector)
+	return 0
+end
+function PaymentGatewaysView__new_2(p_transformInfoInterface: int64, p_gatewayVector: int64): int64
+	PaymentGatewaysView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentGatewaysView local jv_t1: int64 = jsize_PaymentGatewaysView in jnew(jv_t0, jv_t1) end)
+	PaymentGatewaysView__init_2(this, p_transformInfoInterface, p_gatewayVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaymentGatewaysView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		local l_storeName: int64 = jm_getStoreName_0(jm_getTransformInfoInterface_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_paymentGatewaysNode: int64 = jm_createElement_1__hU(l_document, PaymentGatewaysData__sget_NAME())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(PaymentGatewaysView__uget_paymentGatewayVector(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N71319: boolean = true
+			while true do
+				if (not jfirst_N71319) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71319 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_paymentType: int64 = jm_get_1__hI(PaymentGatewaysView__uget_paymentGatewayVector(this), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_hashMap: int64 = jm_toHashMap_0(l_paymentType)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jgetf_DEFAULT(EntryData__s_getInstance_0()) local jv_t2: int64 = jm_getName_0(jm_getBasicPaymentType_0(jm_getDefault_1__hS(PaymentTypeUtil__s_getInstance_0(), l_storeName))) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+				local l_paymentGatewayNode: int64 = ModDomHelper__s_createNodeWithValueNodes_3__hOSO(l_document, jm_toString_0(PaymentGatewayData__sget_NAME()), l_hashMap)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendChild_1__hO(l_paymentGatewaysNode, l_paymentGatewayNode)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_paymentGatewaysNode
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_XSLLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			do local jv_t5: int64 = PaymentGatewaysView__uget_logUtil(this) local jv_t6: int64 = jgetf_FAILURE(PaymentGatewaysView__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jr_str("toXmlNode") local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewaysView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentGatewaysView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to view payment gateways")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PaymentGatewaysView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(PaymentGatewaysView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

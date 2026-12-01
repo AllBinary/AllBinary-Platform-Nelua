@@ -1,0 +1,73 @@
+-- jpackage org.allbinary.logic.communication.smtp
+-- jclass AbEmail extends Object implements EmailInterface
+-- jfield AbEmail email
+global AbEmail__sinit: int64 = 0
+function AbEmail__clinit(): int64
+	if (AbEmail__sinit ~= 0) then
+		return 0
+	end
+	AbEmail__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AbEmail__initFields(this: int64): int64
+	return 0
+end
+function AbEmail__init_7(this: int64, p_server: int64, p_from: int64, p_to: int64, p_subject: int64, p_textBody: int64, p_htmlAttachment: int64, p_contentBase: int64): int64
+	local l_server: int64 = p_server
+	local l_from: int64 = p_from
+	local l_to: int64 = p_to
+	local l_subject: int64 = p_subject
+	local l_textBody: int64 = p_textBody
+	local l_htmlAttachment: int64 = p_htmlAttachment
+	local l_contentBase: int64 = p_contentBase
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbEmail__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGINGERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		AbEmail__uset_email(this, Email__new_8(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase, 1))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		AbEmail__uset_email(this, Email__new_7(l_from, l_to, l_subject, l_server, l_textBody, l_htmlAttachment, l_contentBase))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function AbEmail__new_7(p_server: int64, p_from: int64, p_to: int64, p_subject: int64, p_textBody: int64, p_htmlAttachment: int64, p_contentBase: int64): int64
+	AbEmail__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbEmail local jv_t1: int64 = jsize_AbEmail in jnew(jv_t0, jv_t1) end)
+	AbEmail__init_7(this, p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbEmail__m_getMimeMessage_0(this: int64): int64
+	return jm_getMimeMessage_0(AbEmail__uget_email(this))
+end
+function AbEmail__m_getDebugInfo_0(this: int64): int64
+	return jm_getDebugInfo_0(AbEmail__uget_email(this))
+end
+function AbEmail__m_log_0(this: int64): int64
+	return jm_log_0(AbEmail__uget_email(this))
+end
+function AbEmail__m_toHashMap_0(this: int64): int64
+	return jm_toHashMap_0(AbEmail__uget_email(this))
+end
+function AbEmail__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return jm_toXmlNode_1__hO(AbEmail__uget_email(this), l_document)
+end
+function AbEmail__m_getEmail_0(this: int64): int64
+	return AbEmail__uget_email(this)
+end
+function AbEmail__m_toXmlDoc_0(this: int64): int64
+	return jm_toXmlDoc_0(AbEmail__uget_email(this))
+end
+

@@ -1,0 +1,222 @@
+-- jpackage org.allbinary.game.configuration
+-- jclass GameDifficultyOptions extends CommandForm
+-- jfield GameDifficultyOptions meUtil list
+global GameDifficultyOptions__sinit: int64 = 0
+function GameDifficultyOptions__clinit(): int64
+	if (GameDifficultyOptions__sinit ~= 0) then
+		return 0
+	end
+	GameDifficultyOptions__sinit = 1
+	CommandForm__clinit()
+	return 0
+end
+function GameDifficultyOptions__initFields(this: int64): int64
+	GameDifficultyOptions__uset_meUtil(this, MIDPUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__init_5(this: int64, p_commandListener: int64, p_title: int64, p_list: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_commandListener: int64 = p_commandListener
+	local l_title: int64 = p_title
+	local l_list: int64 = p_list
+	local l_backgrounBasicColor: int64 = p_backgrounBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	CommandForm__init_4(this, l_commandListener, l_title, l_backgrounBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameDifficultyOptions__initFields(this)
+	do local jv_t0: int64 = GameDifficultyOptions__uget_logUtil(this) local jv_t1: int64 = jgetf_START(GameDifficultyOptions__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(GameDifficultyOptions__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameDifficultyOptions__uset_list(this, l_list)
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_initCommands_1__hO(this, l_commandListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_gameDifficultyFactory: int64 = GameDifficultyFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelectedId_1__hI(this, jm_getLevel_0(l_gameDifficultyFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__new_5(p_commandListener: int64, p_title: int64, p_list: int64, p_backgrounBasicColor: int64, p_foregroundBasicColor: int64): int64
+	GameDifficultyOptions__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameDifficultyOptions local jv_t1: int64 = jsize_GameDifficultyOptions in jnew(jv_t0, jv_t1) end)
+	GameDifficultyOptions__init_5(this, p_commandListener, p_title, p_list, p_backgrounBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameDifficultyOptions__m_open_0(this: int64): int64
+	CommandForm__m_open_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_close_0(this: int64): int64
+	CommandForm__m_close_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_save_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_save_0(this: int64): int64
+	local l_gameDifficultyFactory: int64 = GameDifficultyFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLevel_1__hI(l_gameDifficultyFactory, jm_getSelectedId_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	local l_gameCommandsFactory: int64 = GameCommandsFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hU(this, jgetf_CLOSE_AND_SHOW_GAME_CANVAS(l_gameCommandsFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_update_0(this: int64): int64
+	jm_deleteAll_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = this local jv_t1: int64 = GameDifficultyOptions__uget_list(this) local jv_t2: int64 = jr_str("Difficulty") local jv_t3: int64 = Choice__sget_EXCLUSIVE() jm_add_3__hOSI(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	CommandForm__m_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_add_3__pOSI(this: int64, p_list: int64, p_name: int64, p_option: int64): int64
+	local l_list: int64 = p_list
+	local l_name: int64 = p_name
+	local l_option: int64 = p_option
+	local l_choiceGroup: int64 = jm_getChoiceGroup_3__hOSI(this, l_list, l_name, l_option)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(l_list) > 0) then
+		jm_setSelectedIndex_2__hIZ(l_choiceGroup, 0, 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_appendItem_2__hOO(GameDifficultyOptions__uget_meUtil(this), this, l_choiceGroup)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_getChoiceGroup_3__pOSI(this: int64, p_list: int64, p_name: int64, p_option: int64): int64
+	local l_list: int64 = p_list
+	local l_name: int64 = p_name
+	local l_option: int64 = p_option
+	local l_METHOD_NAME: int64 = jr_str("addChoiceGroup")
+	local l_NAME: int64 = jr_str("Adding Choice: ")
+	local l_choiceGroup: int64 = (do local jv_t0: int64 = l_name local jv_t1: int64 = l_option local jv_t2: int64 = jm_getArrayInstance_0(StringUtil__s_getInstance_0()) local jv_t3: int64 = NullImage__sget_NULL_IMAGE_ARRAY() in ChoiceGroup__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_anyType: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N80069: boolean = true
+		while true do
+			if (not jfirst_N80069) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N80069 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_anyType = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t6: int64 = GameDifficultyOptions__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS(StringMaker__new_0(), l_NAME) local jv_t5: int64 = jm_toString_0(l_anyType) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = l_METHOD_NAME jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t10: int64 = l_choiceGroup local jv_t11: int64 = jm_toString_0(l_anyType) local jv_t12: int64 = NullImage__sget_NULL_IMAGE() jm_append_2__hSU(jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_choiceGroup
+end
+function GameDifficultyOptions__m_setSelectedId_1__pI(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	local l_choiceGroup: int64 = jm_get_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelectedIndex_2__hIZ(l_choiceGroup, l_id, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameDifficultyOptions__m_getSelectedId_0(this: int64): int64
+	local l_choiceGroup: int64 = jm_get_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getSelectedIndex_0(l_choiceGroup)
+end
+function GameDifficultyOptions__m_getSelectedText_0(this: int64): int64
+	local l_choiceGroup: int64 = jm_get_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_value: int64 = jm_intValue_0(Integer__s_valueOfString_1(jm_getString_1__hI(l_choiceGroup, jm_getSelectedIndex_0(l_choiceGroup))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_value
+end
+

@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.media.audio
+-- jclass NoSound extends Sound
+global NoSound__sinit: int64 = 0
+global NoSound__sv_instance: int64 = 0
+function NoSound__sget_instance(): int64
+	NoSound__clinit()
+	return NoSound__sv_instance
+end
+function NoSound__sset_instance(v: int64): int64
+	NoSound__clinit()
+	NoSound__sv_instance = v
+	return v
+end
+function NoSound__clinit(): int64
+	if (NoSound__sinit ~= 0) then
+		return 0
+	end
+	NoSound__sinit = 1
+	Sound__clinit()
+	NoSound__sv_instance = NoSound__new_0()
+	return 0
+end
+function NoSound__initFields(this: int64): int64
+	return 0
+end
+function NoSound__s_getInstance_0(): int64
+	NoSound__clinit()
+	return NoSound__sget_instance()
+end
+function NoSound__init_0(this: int64): int64
+	Sound__init_1(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoSound__initFields(this)
+	jm_setPlayerP_1__hU(this, NoPlayer__sget_NO_PLAYER())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NoSound__new_0(): int64
+	NoSound__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoSound local jv_t1: int64 = jsize_NoSound in jnew(jv_t0, jv_t1) end)
+	NoSound__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

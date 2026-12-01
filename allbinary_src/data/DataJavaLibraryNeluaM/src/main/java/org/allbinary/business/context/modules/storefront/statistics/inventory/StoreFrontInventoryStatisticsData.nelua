@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.business.context.modules.storefront.statistics.inventory
+-- jclass StoreFrontInventoryStatisticsData extends Object
+-- jfield StoreFrontInventoryStatisticsData NAME NUMBEROFITEMS TOTALVALUE
+global StoreFrontInventoryStatisticsData__sinit: int64 = 0
+global StoreFrontInventoryStatisticsData__sv_instance: int64 = 0
+function StoreFrontInventoryStatisticsData__sget_instance(): int64
+	StoreFrontInventoryStatisticsData__clinit()
+	return StoreFrontInventoryStatisticsData__sv_instance
+end
+function StoreFrontInventoryStatisticsData__sset_instance(v: int64): int64
+	StoreFrontInventoryStatisticsData__clinit()
+	StoreFrontInventoryStatisticsData__sv_instance = v
+	return v
+end
+function StoreFrontInventoryStatisticsData__clinit(): int64
+	if (StoreFrontInventoryStatisticsData__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontInventoryStatisticsData__sinit = 1
+	Object__clinit()
+	StoreFrontInventoryStatisticsData__sv_instance = StoreFrontInventoryStatisticsData__new_0()
+	return 0
+end
+function StoreFrontInventoryStatisticsData__initFields(this: int64): int64
+	StoreFrontInventoryStatisticsData__uset_NAME(this, jr_str("STOREFRONT_INVENTORY_STATISTICS_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontInventoryStatisticsData__uset_NUMBEROFITEMS(this, jr_str("STOREFRONT_INVENTORY_STATISTICS_NUMBER_OF_ITEMS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontInventoryStatisticsData__uset_TOTALVALUE(this, jr_str("STOREFRONT_INVENTORY_STATISTICS_TOTAL_VALUE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontInventoryStatisticsData__s_getInstance_0(): int64
+	StoreFrontInventoryStatisticsData__clinit()
+	return StoreFrontInventoryStatisticsData__sget_instance()
+end
+function StoreFrontInventoryStatisticsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontInventoryStatisticsData__initFields(this)
+	return 0
+end
+function StoreFrontInventoryStatisticsData__new_0(): int64
+	StoreFrontInventoryStatisticsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontInventoryStatisticsData local jv_t1: int64 = jsize_StoreFrontInventoryStatisticsData in jnew(jv_t0, jv_t1) end)
+	StoreFrontInventoryStatisticsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

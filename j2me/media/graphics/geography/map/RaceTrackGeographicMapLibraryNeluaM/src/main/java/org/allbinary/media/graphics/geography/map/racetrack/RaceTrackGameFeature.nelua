@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass RaceTrackGameFeature extends GameFeature
+global RaceTrackGameFeature__sinit: int64 = 0
+global RaceTrackGameFeature__sv_MINI_MAP: int64 = 0
+function RaceTrackGameFeature__sget_MINI_MAP(): int64
+	RaceTrackGameFeature__clinit()
+	return RaceTrackGameFeature__sv_MINI_MAP
+end
+function RaceTrackGameFeature__sset_MINI_MAP(v: int64): int64
+	RaceTrackGameFeature__clinit()
+	RaceTrackGameFeature__sv_MINI_MAP = v
+	return v
+end
+global RaceTrackGameFeature__sv_AUTO_FINISH_AI: int64 = 0
+function RaceTrackGameFeature__sget_AUTO_FINISH_AI(): int64
+	RaceTrackGameFeature__clinit()
+	return RaceTrackGameFeature__sv_AUTO_FINISH_AI
+end
+function RaceTrackGameFeature__sset_AUTO_FINISH_AI(v: int64): int64
+	RaceTrackGameFeature__clinit()
+	RaceTrackGameFeature__sv_AUTO_FINISH_AI = v
+	return v
+end
+function RaceTrackGameFeature__clinit(): int64
+	if (RaceTrackGameFeature__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackGameFeature__sinit = 1
+	GameFeature__clinit()
+	RaceTrackGameFeature__sv_MINI_MAP = RaceTrackGameFeature__new_1(jr_str("Mini Map"))
+	RaceTrackGameFeature__sv_AUTO_FINISH_AI = RaceTrackGameFeature__new_1(jr_str("Auto Finish AI"))
+	return 0
+end
+function RaceTrackGameFeature__initFields(this: int64): int64
+	return 0
+end
+function RaceTrackGameFeature__init_1(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	GameFeature__init_1(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackGameFeature__initFields(this)
+	return 0
+end
+function RaceTrackGameFeature__new_1(p_name: int64): int64
+	RaceTrackGameFeature__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTrackGameFeature local jv_t1: int64 = jsize_RaceTrackGameFeature in jnew(jv_t0, jv_t1) end)
+	RaceTrackGameFeature__init_1(this, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

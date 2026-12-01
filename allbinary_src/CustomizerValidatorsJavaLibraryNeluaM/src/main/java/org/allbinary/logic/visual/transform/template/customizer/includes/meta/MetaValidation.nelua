@@ -1,0 +1,157 @@
+-- jpackage org.allbinary.logic.visual.transform.template.customizer.includes.meta
+-- jclass MetaValidation extends Validation implements DomNodeInterface
+-- jfield MetaValidation logUtil label name httpEquiv content
+global MetaValidation__sinit: int64 = 0
+function MetaValidation__clinit(): int64
+	if (MetaValidation__sinit ~= 0) then
+		return 0
+	end
+	MetaValidation__sinit = 1
+	Validation__clinit()
+	return 0
+end
+function MetaValidation__initFields(this: int64): int64
+	MetaValidation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MetaValidation__init_4(this: int64, p_htmlMetaAttributeData: int64, p_label: int64, p_attributeValue: int64, p_contentValue: int64): int64
+	local l_htmlMetaAttributeData: int64 = p_htmlMetaAttributeData
+	local l_label: int64 = p_label
+	local l_attributeValue: int64 = p_attributeValue
+	local l_contentValue: int64 = p_contentValue
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MetaValidation__initFields(this)
+	MetaValidation__uset_label(this, l_label)
+	if jt(jm_equals_1__hU(l_htmlMetaAttributeData, jgetf_HTTP_EQUIV(HtmlMetaAttributeDataFactory__s_getInstance_0()))) then
+		MetaValidation__uset_httpEquiv(this, l_attributeValue)
+	elseif jt(jm_equals_1__hU(l_htmlMetaAttributeData, jgetf_NAME(HtmlMetaAttributeDataFactory__s_getInstance_0()))) then
+		MetaValidation__uset_name(this, l_attributeValue)
+	end
+	MetaValidation__uset_content(this, l_contentValue)
+	return 0
+end
+function MetaValidation__new_4(p_htmlMetaAttributeData: int64, p_label: int64, p_attributeValue: int64, p_contentValue: int64): int64
+	MetaValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MetaValidation local jv_t1: int64 = jsize_MetaValidation in jnew(jv_t0, jv_t1) end)
+	MetaValidation__init_4(this, p_htmlMetaAttributeData, p_label, p_attributeValue, p_contentValue)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MetaValidation__init_1(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MetaValidation__initFields(this)
+	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MetaValidation__new_1(p_document: int64): int64
+	MetaValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MetaValidation local jv_t1: int64 = jsize_MetaValidation in jnew(jv_t0, jv_t1) end)
+	MetaValidation__init_1(this, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MetaValidation__m_isValid_0(this: int64): int64
+	while true do
+		local l_valid: int64 = 1
+		return l_valid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = MetaValidation__uget_logUtil(this) local jv_t3: int64 = jr_str("Failed to validate form") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(MetaValidation__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MetaValidation__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(MetaValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MetaValidation__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function MetaValidation__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function MetaValidation__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_htmlMetaAttributeDataFactory: int64 = HtmlMetaAttributeDataFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = jm_toString_0(jgetf_LABEL(HtmlMetaData__s_getInstance_0())) local jv_t2: int64 = MetaValidation__uget_label(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = jm_toString_0(jgetf_NAME(l_htmlMetaAttributeDataFactory)) local jv_t5: int64 = MetaValidation__uget_name(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = jm_toString_0(jgetf_HTTP_EQUIV(l_htmlMetaAttributeDataFactory)) local jv_t8: int64 = MetaValidation__uget_httpEquiv(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_hashMap local jv_t10: int64 = jm_toString_0(jgetf_CONTENT(l_htmlMetaAttributeDataFactory)) local jv_t11: int64 = MetaValidation__uget_content(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+function MetaValidation__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = (do local jv_t0: int64 = l_document local jv_t1: int64 = jm_toString_0(jgetf_NAME(HtmlMetaData__s_getInstance_0())) local jv_t2: int64 = jm_toHashMap_0(this) in ModDomHelper__s_createNameValueNodes_3__hOSO(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

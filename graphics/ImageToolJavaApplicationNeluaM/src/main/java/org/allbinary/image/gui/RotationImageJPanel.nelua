@@ -1,0 +1,393 @@
+-- jpackage org.allbinary.image.gui
+-- jclass RotationImageJPanel extends JPanel implements ImageProcessedVisitor
+-- jfield RotationImageJPanel logUtil commonStrings imageStrings imageProcessorInput result generateJButton jLabel1 jLabel2 jLabel3 jPanel1 jPanel2 jPanel3 totalAngleJComboBox writeOverOriginalJCheckBox
+global RotationImageJPanel__sinit: int64 = 0
+function RotationImageJPanel__clinit(): int64
+	if (RotationImageJPanel__sinit ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function RotationImageJPanel__initFields(this: int64): int64
+	RotationImageJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_imageStrings(this, ImageStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RotationImageJPanel__init_1(this: int64, p_imageProcessorInput: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_imageProcessorInput(this, l_imageProcessorInput)
+	return 0
+end
+function RotationImageJPanel__new_1(p_imageProcessorInput: int64): int64
+	RotationImageJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RotationImageJPanel local jv_t1: int64 = jsize_RotationImageJPanel in jnew(jv_t0, jv_t1) end)
+	RotationImageJPanel__init_1(this, p_imageProcessorInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RotationImageJPanel__m_process_0(this: int64): int64
+	jm_start_0(RotationImageJPanel_1__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RotationImageJPanel__m_initComponents_0(this: int64): int64
+	RotationImageJPanel__uset_jPanel1(this, RotationImageJPanel_2__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_jPanel2(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_jLabel1(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_generateJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_totalAngleJComboBox(this, JComboBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_jLabel3(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_writeOverOriginalJCheckBox(this, JCheckBox__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_jPanel3(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel__uset_jLabel2(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_jPanel1Layout: int64 = GroupLayout__new_1(RotationImageJPanel__uget_jPanel1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(RotationImageJPanel__uget_jPanel1(this), l_jPanel1Layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_jPanel1Layout, (do local jv_t0: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t1: int64 = Short__sget_MAX_VALUE() in jm_add_3__hIII(jv_t0, 0, 436, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_jPanel1Layout, (do local jv_t2: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t3: int64 = Short__sget_MAX_VALUE() in jm_add_3__hIII(jv_t2, 0, 227, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(RotationImageJPanel__uget_generateJButton(this), jr_str("Generate"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = RotationImageJPanel__uget_generateJButton(this) local jv_t5: int64 = RotationImageJPanel_3__new_1(this) jm_addActionListener_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t11: int64 = RotationImageJPanel__uget_totalAngleJComboBox(this) local jv_t12: int64 = DefaultComboBoxModel__new_1((do local jv_t6: int64 = jgetf_UP(RotationImageJPanel__uget_commonStrings(this)) local jv_t7: int64 = jgetf_DOWN(RotationImageJPanel__uget_commonStrings(this)) local jv_t8: int64 = jr_str("-90") local jv_t9: int64 = jr_str("90") local ja_t10: [4]int64 = {jv_t6, jv_t7, jv_t8, jv_t9} in jr_arrayOfN((@*[0]int64)(&ja_t10), 4) end)) jm_setModel_1__hO(jv_t11, jv_t12) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t13: int64 = RotationImageJPanel__uget_totalAngleJComboBox(this) local jv_t14: int64 = RotationImageJPanel_4__new_1(this) jm_addActionListener_1__hO(jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(RotationImageJPanel__uget_jLabel3(this), jr_str("Total Angle:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(RotationImageJPanel__uget_writeOverOriginalJCheckBox(this), jr_str("Write Over Original"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_jPanel2Layout: int64 = GroupLayout__new_1(RotationImageJPanel__uget_jPanel2(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(RotationImageJPanel__uget_jPanel2(this), l_jPanel2Layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_jPanel2Layout, (do local jv_t39: int64 = jm_createParallelGroup_1__hU(l_jPanel2Layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t40: int64 = (do local jv_t36: int64 = (do local jv_t34: int64 = (do local jv_t32: int64 = (do local jv_t30: int64 = (do local jv_t28: int64 = (do local jv_t23: int64 = (do local jv_t21: int64 = (do local jv_t19: int64 = (do local jv_t17: int64 = (do local jv_t15: int64 = jm_add_3__hIII(jm_createSequentialGroup_0(l_jPanel2Layout), 8, 8, 8) local jv_t16: int64 = RotationImageJPanel__uget_jLabel1(this) in jm_add_1__hO(jv_t15, jv_t16) end) local jv_t18: int64 = jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop()))) in jm_addPreferredGap_1__hU(jv_t17, jv_t18) end) local jv_t20: int64 = RotationImageJPanel__uget_jLabel3(this) in jm_add_1__hO(jv_t19, jv_t20) end) local jv_t22: int64 = jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop()))) in jm_addPreferredGap_1__hU(jv_t21, jv_t22) end) local jv_t24: int64 = RotationImageJPanel__uget_totalAngleJComboBox(this) local jv_t25: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t26: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t27: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) in jm_add_4__hOUUU(jv_t23, jv_t24, jv_t25, jv_t26, jv_t27) end) local jv_t29: int64 = jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop()))) in jm_addPreferredGap_1__hU(jv_t28, jv_t29) end) local jv_t31: int64 = RotationImageJPanel__uget_writeOverOriginalJCheckBox(this) in jm_add_1__hO(jv_t30, jv_t31) end) local jv_t33: int64 = jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop()))) in jm_addPreferredGap_1__hU(jv_t32, jv_t33) end) local jv_t35: int64 = RotationImageJPanel__uget_generateJButton(this) in jm_add_1__hO(jv_t34, jv_t35) end) local jv_t37: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t38: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hUI(jv_t36, jv_t37, jv_t38) end) in jm_add_1__hU(jv_t39, jv_t40) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_jPanel2Layout, (do local jv_t54: int64 = jm_createParallelGroup_1__hU(l_jPanel2Layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t55: int64 = (do local jv_t52: int64 = (do local jv_t50: int64 = (do local jv_t45: int64 = (do local jv_t43: int64 = (do local jv_t41: int64 = jm_createParallelGroup_1__hI(l_jPanel2Layout, jgetf_BASELINE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t42: int64 = RotationImageJPanel__uget_jLabel1(this) in jm_add_1__hO(jv_t41, jv_t42) end) local jv_t44: int64 = RotationImageJPanel__uget_generateJButton(this) in jm_add_1__hO(jv_t43, jv_t44) end) local jv_t46: int64 = RotationImageJPanel__uget_totalAngleJComboBox(this) local jv_t47: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t48: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t49: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) in jm_add_4__hOUUU(jv_t45, jv_t46, jv_t47, jv_t48, jv_t49) end) local jv_t51: int64 = RotationImageJPanel__uget_jLabel3(this) in jm_add_1__hO(jv_t50, jv_t51) end) local jv_t53: int64 = RotationImageJPanel__uget_writeOverOriginalJCheckBox(this) in jm_add_1__hO(jv_t52, jv_t53) end) in jm_add_1__hU(jv_t54, jv_t55) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(RotationImageJPanel__uget_jLabel2(this), jr_str("Results:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_jPanel3Layout: int64 = GroupLayout__new_1(RotationImageJPanel__uget_jPanel3(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(RotationImageJPanel__uget_jPanel3(this), l_jPanel3Layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_jPanel3Layout, (do local jv_t60: int64 = jm_createParallelGroup_1__hU(l_jPanel3Layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t61: int64 = (do local jv_t58: int64 = (do local jv_t56: int64 = jm_createSequentialGroup_0(l_jPanel3Layout) local jv_t57: int64 = RotationImageJPanel__uget_jLabel2(this) in jm_add_1__hO(jv_t56, jv_t57) end) local jv_t59: int64 = Short__sget_MAX_VALUE() in jm_addContainerGap_2__hII(jv_t58, 377, jv_t59) end) in jm_add_1__hU(jv_t60, jv_t61) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_jPanel3Layout, (do local jv_t62: int64 = jm_createParallelGroup_1__hU(l_jPanel3Layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t63: int64 = RotationImageJPanel__uget_jLabel2(this) in jm_add_1__hO(jv_t62, jv_t63) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t77: int64 = (do local jv_t75: int64 = (do local jv_t64: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t65: int64 = jgetf_TRAILING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t66: int64 = RotationImageJPanel__uget_jPanel2(this) local jv_t67: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t68: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t69: int64 = Short__sget_MAX_VALUE() in jm_add_5__hUOUUI(jv_t64, jv_t65, jv_t66, jv_t67, jv_t68, jv_t69) end) local jv_t76: int64 = jm_addContainerGap_0((do local jv_t70: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_layout)) local jv_t71: int64 = RotationImageJPanel__uget_jPanel3(this) local jv_t72: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t73: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t74: int64 = Short__sget_MAX_VALUE() in jm_add_4__hOUUI(jv_t70, jv_t71, jv_t72, jv_t73, jv_t74) end)) in jm_add_1__hU(jv_t75, jv_t76) end) local jv_t78: int64 = RotationImageJPanel__uget_jPanel1(this) local jv_t79: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t80: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t81: int64 = Short__sget_MAX_VALUE() in jm_add_4__hOUUI(jv_t77, jv_t78, jv_t79, jv_t80, jv_t81) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t101: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop())))) local jv_t102: int64 = (do local jv_t96: int64 = (do local jv_t94: int64 = (do local jv_t89: int64 = (do local jv_t87: int64 = (do local jv_t82: int64 = jm_createSequentialGroup_0(l_layout) local jv_t83: int64 = RotationImageJPanel__uget_jPanel2(this) local jv_t84: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t85: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t86: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) in jm_add_4__hOUUU(jv_t82, jv_t83, jv_t84, jv_t85, jv_t86) end) local jv_t88: int64 = jgetf_UNRELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop()))) in jm_addPreferredGap_1__hU(jv_t87, jv_t88) end) local jv_t90: int64 = RotationImageJPanel__uget_jPanel3(this) local jv_t91: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t92: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t93: int64 = jgetf_PREFERRED_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) in jm_add_4__hOUUU(jv_t89, jv_t90, jv_t91, jv_t92, jv_t93) end) local jv_t95: int64 = jgetf_RELATED(jgetf_LayoutStyle(jgetf_layout(org__sget_jdesktop()))) in jm_addPreferredGap_1__hU(jv_t94, jv_t95) end) local jv_t97: int64 = RotationImageJPanel__uget_jPanel1(this) local jv_t98: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t99: int64 = jgetf_DEFAULT_SIZE(jgetf_GroupLayout(jgetf_layout(org__sget_jdesktop()))) local jv_t100: int64 = Short__sget_MAX_VALUE() in jm_add_4__hOUUI(jv_t96, jv_t97, jv_t98, jv_t99, jv_t100) end) in jm_add_1__hU(jv_t101, jv_t102) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RotationImageJPanel__m_generateJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_process_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RotationImageJPanel__m_totalAngleJComboBoxActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function RotationImageJPanel__m_getImageProcessorInput_0(this: int64): int64
+	return RotationImageJPanel__uget_imageProcessorInput(this)
+end
+function RotationImageJPanel__m_setImageProcessorInput_1__pO(this: int64, p_imageProcessorInput: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	RotationImageJPanel__uset_imageProcessorInput(this, l_imageProcessorInput)
+	return 0
+end
+function RotationImageJPanel__m_visit_3__pOSI(this: int64, p_generatedBufferedImage: int64, p_name: int64, p_index: int64): int64
+	local l_generatedBufferedImage: int64 = p_generatedBufferedImage
+	local l_name: int64 = p_name
+	local l_index: int64 = p_index
+	RotationImageJPanel__uset_result(this, l_generatedBufferedImage)
+	jm_repaint_0(jm_getParent_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_file: int64 = jr_aget(jm_getFiles_0(RotationImageJPanel__uget_imageProcessorInput(this)), l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jnot(jm_isSelected_0(RotationImageJPanel__uget_writeOverOriginalJCheckBox(this)))) then
+		local l_filePath: int64 = jm_getAbsolutePath_0(l_file)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_extensionIndex: int64 = jm_indexOf_1__hS(l_filePath, jgetf_PNG_EXTENSION(RotationImageJPanel__uget_imageStrings(this)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_filePath = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_substring_2__hII(l_filePath, 0, l_extensionIndex) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end), l_name) local jv_t5: int64 = jgetf_PNG_EXTENSION(RotationImageJPanel__uget_imageStrings(this)) in jm_append_1__hS(jv_t4, jv_t5) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_file = File__new_1(l_filePath)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_isWritten: int64 = (do local jv_t6: int64 = RotationImageJPanel__uget_result(this) local jv_t7: int64 = jgetf_PNG(RotationImageJPanel__uget_imageStrings(this)) local jv_t8: int64 = l_file in ImageIO__s_write_3__hOSO(jv_t6, jv_t7, jv_t8) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t11: int64 = RotationImageJPanel__uget_logUtil(this) local jv_t12: int64 = (do local jv_t9: int64 = jr_concat(jr_concat(jr_str("File: "), jr_strOf(l_file)), jr_str(" Wrote: ")) local jv_t10: int64 = jr_strOfBool(l_isWritten) in jr_concat(jv_t9, jv_t10) end) local jv_t13: int64 = this local jv_t14: int64 = jgetf_RUN(RotationImageJPanel__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass RotationImageJPanel_1 extends Thread
+-- jfield RotationImageJPanel_1 jouter
+-- jouter RotationImageJPanel_1 RotationImageJPanel
+function RotationImageJPanel_1__clinit(): int64
+	return 0
+end
+function RotationImageJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function RotationImageJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_RotationImageJPanel_1 local jv_t1: int64 = jsize_RotationImageJPanel_1 in jnew(jv_t0, jv_t1) end)
+	RotationImageJPanel_1__uset_jouter(this, p_jouter)
+	Thread__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RotationImageJPanel_1__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_angleAsString: int64 = jm_getSelectedItem_0(RotationImageJPanel_1__uget_totalAngleJComboBox(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = ImageArrayRotationUtil__s_getInstance_0() local jv_t1: int64 = jm_getImageProcessorInput_0(RotationImageJPanel_1__uget_jouter(this)) local jv_t2: int64 = l_angleAsString local jv_t3: int64 = RotationImageJPanel_1__uget_jouter(this) jm_process_3__hUSO(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t4: int64 = l_logUtil local jv_t5: int64 = jgetf_EXCEPTION(RotationImageJPanel_1__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(RotationImageJPanel_1__uget_commonStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass RotationImageJPanel_2 extends JPanel
+-- jfield RotationImageJPanel_2 jouter
+-- jouter RotationImageJPanel_2 RotationImageJPanel
+function RotationImageJPanel_2__clinit(): int64
+	return 0
+end
+function RotationImageJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function RotationImageJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_RotationImageJPanel_2 local jv_t1: int64 = jsize_RotationImageJPanel_2 in jnew(jv_t0, jv_t1) end)
+	RotationImageJPanel_2__uset_jouter(this, p_jouter)
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RotationImageJPanel_2__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	if (RotationImageJPanel_2__uget_result(this) ~= 0) then
+		do local jv_t0: int64 = l_graphics local jv_t1: int64 = RotationImageJPanel_2__uget_result(this) local jv_t2: int64 = jm_getWidth_1__hN(RotationImageJPanel_2__uget_result(this), 0) local jv_t3: int64 = jm_getHeight_1__hN(RotationImageJPanel_2__uget_result(this), 0) jm_drawImage_6__hUIIUUN(jv_t0, jv_t1, 0, 0, jv_t2, jv_t3, 0) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+-- jclass RotationImageJPanel_3 extends ActionListener
+-- jfield RotationImageJPanel_3 jouter
+-- jouter RotationImageJPanel_3 RotationImageJPanel
+function RotationImageJPanel_3__clinit(): int64
+	return 0
+end
+function RotationImageJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function RotationImageJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_RotationImageJPanel_3 local jv_t1: int64 = jsize_RotationImageJPanel_3 in jnew(jv_t0, jv_t1) end)
+	RotationImageJPanel_3__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RotationImageJPanel_3__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	RotationImageJPanel_3__u_generateJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass RotationImageJPanel_4 extends ActionListener
+-- jfield RotationImageJPanel_4 jouter
+-- jouter RotationImageJPanel_4 RotationImageJPanel
+function RotationImageJPanel_4__clinit(): int64
+	return 0
+end
+function RotationImageJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function RotationImageJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_RotationImageJPanel_4 local jv_t1: int64 = jsize_RotationImageJPanel_4 in jnew(jv_t0, jv_t1) end)
+	RotationImageJPanel_4__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RotationImageJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RotationImageJPanel_4__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	RotationImageJPanel_4__u_totalAngleJComboBoxActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

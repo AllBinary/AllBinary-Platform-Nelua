@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.logic.visual.transform.info.data
+-- jclass TransformInfoDataData extends Object
+-- jfield TransformInfoDataData UNCRYPTED_EXTENSION ENCRYPTED_EXTENSION
+global TransformInfoDataData__sinit: int64 = 0
+global TransformInfoDataData__sv_instance: int64 = 0
+function TransformInfoDataData__sget_instance(): int64
+	TransformInfoDataData__clinit()
+	return TransformInfoDataData__sv_instance
+end
+function TransformInfoDataData__sset_instance(v: int64): int64
+	TransformInfoDataData__clinit()
+	TransformInfoDataData__sv_instance = v
+	return v
+end
+function TransformInfoDataData__clinit(): int64
+	if (TransformInfoDataData__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoDataData__sinit = 1
+	Object__clinit()
+	TransformInfoDataData__sv_instance = TransformInfoDataData__new_0()
+	return 0
+end
+function TransformInfoDataData__initFields(this: int64): int64
+	TransformInfoDataData__uset_UNCRYPTED_EXTENSION(this, jgetf_UNCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoDataData__uset_ENCRYPTED_EXTENSION(this, jgetf_ENCRYPTED_EXTENSION(CommonDataFileStrings__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoDataData__s_getInstance_0(): int64
+	TransformInfoDataData__clinit()
+	return TransformInfoDataData__sget_instance()
+end
+function TransformInfoDataData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoDataData__initFields(this)
+	return 0
+end
+function TransformInfoDataData__new_0(): int64
+	TransformInfoDataData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoDataData local jv_t1: int64 = jsize_TransformInfoDataData in jnew(jv_t0, jv_t1) end)
+	TransformInfoDataData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

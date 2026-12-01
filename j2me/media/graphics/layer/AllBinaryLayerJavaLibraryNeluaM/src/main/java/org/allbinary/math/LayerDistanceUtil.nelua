@@ -1,0 +1,94 @@
+-- jpackage org.allbinary.math
+-- jclass LayerDistanceUtil extends Object
+-- jfield LayerDistanceUtil mathUtil
+global LayerDistanceUtil__sinit: int64 = 0
+global LayerDistanceUtil__sv_instance: int64 = 0
+function LayerDistanceUtil__sget_instance(): int64
+	LayerDistanceUtil__clinit()
+	return LayerDistanceUtil__sv_instance
+end
+function LayerDistanceUtil__sset_instance(v: int64): int64
+	LayerDistanceUtil__clinit()
+	LayerDistanceUtil__sv_instance = v
+	return v
+end
+function LayerDistanceUtil__clinit(): int64
+	if (LayerDistanceUtil__sinit ~= 0) then
+		return 0
+	end
+	LayerDistanceUtil__sinit = 1
+	Object__clinit()
+	LayerDistanceUtil__sv_instance = LayerDistanceUtil__new_0()
+	return 0
+end
+function LayerDistanceUtil__initFields(this: int64): int64
+	LayerDistanceUtil__uset_mathUtil(this, MathUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LayerDistanceUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LayerDistanceUtil__initFields(this)
+end
+function LayerDistanceUtil__new_0(): int64
+	LayerDistanceUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LayerDistanceUtil local jv_t1: int64 = jsize_LayerDistanceUtil in jnew(jv_t0, jv_t1) end)
+	LayerDistanceUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LayerDistanceUtil__s_getInstance_0(): int64
+	LayerDistanceUtil__clinit()
+	return LayerDistanceUtil__sget_instance()
+end
+function LayerDistanceUtil__m_getDistance_2__pOO(this: int64, p_layerInterface: int64, p_layerInterface2: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_layerInterface2: int64 = p_layerInterface2
+	local l_dx: int64 = ji((do local jl_t2: int64 = (ji((do local jl_t0: int64 = jm_getXP_0(l_layerInterface) in (jl_t0 + jm_getHalfWidth_0(l_layerInterface)) end))) in (jl_t2 - (ji((do local jl_t1: int64 = jm_getXP_0(l_layerInterface2) in (jl_t1 + jm_getHalfWidth_0(l_layerInterface2)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dy: int64 = ji((do local jl_t5: int64 = (ji((do local jl_t3: int64 = jm_getYP_0(l_layerInterface) in (jl_t3 + jm_getHalfHeight_0(l_layerInterface)) end))) in (jl_t5 - (ji((do local jl_t4: int64 = jm_getYP_0(l_layerInterface2) in (jl_t4 + jm_getHalfHeight_0(l_layerInterface2)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji(((ji((l_dx * l_dx))) + (ji((l_dy * l_dy))))))
+end
+function LayerDistanceUtil__m_getDistance3D_2__pOO(this: int64, p_layerInterface: int64, p_layerInterface2: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_layerInterface2: int64 = p_layerInterface2
+	local l_dx: int64 = ji((do local jl_t2: int64 = (ji((do local jl_t0: int64 = jm_getXP_0(l_layerInterface) in (jl_t0 + jm_getHalfWidth_0(l_layerInterface)) end))) in (jl_t2 - (ji((do local jl_t1: int64 = jm_getXP_0(l_layerInterface2) in (jl_t1 + jm_getHalfWidth_0(l_layerInterface2)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dy: int64 = ji((do local jl_t5: int64 = (ji((do local jl_t3: int64 = jm_getYP_0(l_layerInterface) in (jl_t3 + jm_getHalfHeight_0(l_layerInterface)) end))) in (jl_t5 - (ji((do local jl_t4: int64 = jm_getYP_0(l_layerInterface2) in (jl_t4 + jm_getHalfHeight_0(l_layerInterface2)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dz: int64 = ji((do local jl_t8: int64 = (ji((do local jl_t6: int64 = jm_getZP_0(l_layerInterface) in (jl_t6 + jm_getHalfDepth_0(l_layerInterface)) end))) in (jl_t8 - (ji((do local jl_t7: int64 = jm_getZP_0(l_layerInterface2) in (jl_t7 + jm_getHalfDepth_0(l_layerInterface2)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji((ji(((ji((l_dx * l_dx))) + (ji((l_dy * l_dy))))) + (ji((l_dz * l_dz))))))
+end
+function LayerDistanceUtil__m_getDistanceAt_2__pOO(this: int64, p_layerInterface: int64, p_point: int64): int64
+	local l_layerInterface: int64 = p_layerInterface
+	local l_point: int64 = p_point
+	local l_dx: int64 = ji((do local jl_t0: int64 = jm_getXP_0(l_layerInterface) in (jl_t0 - jm_getX_0(l_point)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dy: int64 = ji((do local jl_t1: int64 = jm_getYP_0(l_layerInterface) in (jl_t1 - jm_getY_0(l_point)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_sqrt_1__hI(LayerDistanceUtil__uget_mathUtil(this), ji(((ji((l_dx * l_dx))) + (ji((l_dy * l_dy))))))
+end
+

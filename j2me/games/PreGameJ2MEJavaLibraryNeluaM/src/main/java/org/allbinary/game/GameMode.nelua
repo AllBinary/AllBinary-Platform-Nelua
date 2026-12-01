@@ -1,0 +1,86 @@
+-- jpackage org.allbinary.game
+-- jclass GameMode extends Object
+-- jfield GameMode name
+global GameMode__sinit: int64 = 0
+global GameMode__sv_NONE: int64 = 0
+function GameMode__sget_NONE(): int64
+	GameMode__clinit()
+	return GameMode__sv_NONE
+end
+function GameMode__sset_NONE(v: int64): int64
+	GameMode__clinit()
+	GameMode__sv_NONE = v
+	return v
+end
+global GameMode__sv_SERVER: int64 = 0
+function GameMode__sget_SERVER(): int64
+	GameMode__clinit()
+	return GameMode__sv_SERVER
+end
+function GameMode__sset_SERVER(v: int64): int64
+	GameMode__clinit()
+	GameMode__sv_SERVER = v
+	return v
+end
+global GameMode__sv_CLIENT: int64 = 0
+function GameMode__sget_CLIENT(): int64
+	GameMode__clinit()
+	return GameMode__sv_CLIENT
+end
+function GameMode__sset_CLIENT(v: int64): int64
+	GameMode__clinit()
+	GameMode__sv_CLIENT = v
+	return v
+end
+function GameMode__clinit(): int64
+	if (GameMode__sinit ~= 0) then
+		return 0
+	end
+	GameMode__sinit = 1
+	Object__clinit()
+	GameMode__sv_NONE = GameMode__new_1(jgetf_NULL_STRING(StringUtil__s_getInstance_0()))
+	GameMode__sv_SERVER = GameMode__new_1(jr_str("Server"))
+	GameMode__sv_CLIENT = GameMode__new_1(jr_str("Client"))
+	return 0
+end
+function GameMode__initFields(this: int64): int64
+	GameMode__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMode__init_1(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMode__initFields(this)
+	jm_setName_1__hS(this, l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMode__new_1(p_name: int64): int64
+	GameMode__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameMode local jv_t1: int64 = jsize_GameMode in jnew(jv_t0, jv_t1) end)
+	GameMode__init_1(this, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameMode__m_setName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	GameMode__uset_name(this, l_name)
+	return 0
+end
+function GameMode__m_getName_0(this: int64): int64
+	return GameMode__uget_name(this)
+end
+function GameMode__m_toString_0(this: int64): int64
+	return jm_getName_0(this)
+end
+

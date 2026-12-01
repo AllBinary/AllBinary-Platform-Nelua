@@ -1,0 +1,49 @@
+-- jpackage org.allbinary
+-- jclass ThreedResources extends Object
+global ThreedResources__sinit: int64 = 0
+global ThreedResources__sv_threedResources: int64 = 0
+function ThreedResources__sget_threedResources(): int64
+	ThreedResources__clinit()
+	return ThreedResources__sv_threedResources
+end
+function ThreedResources__sset_threedResources(v: int64): int64
+	ThreedResources__clinit()
+	ThreedResources__sv_threedResources = v
+	return v
+end
+function ThreedResources__clinit(): int64
+	if (ThreedResources__sinit ~= 0) then
+		return 0
+	end
+	ThreedResources__sinit = 1
+	Object__clinit()
+	ThreedResources__sv_threedResources = ThreedResources__new_0()
+	return 0
+end
+function ThreedResources__initFields(this: int64): int64
+	return 0
+end
+function ThreedResources__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ThreedResources__initFields(this)
+end
+function ThreedResources__new_0(): int64
+	ThreedResources__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ThreedResources local jv_t1: int64 = jsize_ThreedResources in jnew(jv_t0, jv_t1) end)
+	ThreedResources__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ThreedResources__s_getThreedResources_0(): int64
+	ThreedResources__clinit()
+	return ThreedResources__sget_threedResources()
+end
+function ThreedResources__m_add_0(this: int64): int64
+	return 0
+end
+

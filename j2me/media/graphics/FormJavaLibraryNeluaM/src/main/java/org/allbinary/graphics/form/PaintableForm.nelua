@@ -1,0 +1,96 @@
+-- jpackage org.allbinary.graphics.form
+-- jclass PaintableForm extends ABCustomForm
+-- jfield PaintableForm canvasStrings rectangle x y formType
+global PaintableForm__sinit: int64 = 0
+global PaintableForm__sv_NULL_PAINTABLE_FORM: int64 = 0
+function PaintableForm__sget_NULL_PAINTABLE_FORM(): int64
+	PaintableForm__clinit()
+	return PaintableForm__sv_NULL_PAINTABLE_FORM
+end
+function PaintableForm__sset_NULL_PAINTABLE_FORM(v: int64): int64
+	PaintableForm__clinit()
+	PaintableForm__sv_NULL_PAINTABLE_FORM = v
+	return v
+end
+function PaintableForm__clinit(): int64
+	if (PaintableForm__sinit ~= 0) then
+		return 0
+	end
+	PaintableForm__sinit = 1
+	ABCustomForm__clinit()
+	PaintableForm__sv_NULL_PAINTABLE_FORM = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function PaintableForm__initFields(this: int64): int64
+	PaintableForm__uset_canvasStrings(this, CanvasStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaintableForm__uset_rectangle(this, RectangleFactory__sget_SINGLETON())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaintableForm__uset_formType(this, jgetf_NULL_FORM_TYPE(FormTypeFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaintableForm__s_getNullPaintableForm_0(): int64
+	PaintableForm__clinit()
+	if (do local jl_t0: int64 = PaintableForm__sget_NULL_PAINTABLE_FORM() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		PaintableForm__sset_NULL_PAINTABLE_FORM((do local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = jr_newArray(0) local jv_t3: int64 = jgetf_BLACK(BasicColorFactory__s_getInstance_0()) local jv_t4: int64 = jgetf_WHITE(BasicColorFactory__s_getInstance_0()) in PaintableForm__new_4(jv_t1, jv_t2, jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return PaintableForm__sget_NULL_PAINTABLE_FORM()
+end
+function PaintableForm__init_4(this: int64, p_title: int64, p_items: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_title: int64 = p_title
+	local l_items: int64 = p_items
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	ABCustomForm__init_4(this, l_title, l_items, l_backgroundBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaintableForm__initFields(this)
+	jm_setSelectedIndex_1__hI(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaintableForm__new_4(p_title: int64, p_items: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	PaintableForm__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaintableForm local jv_t1: int64 = jsize_PaintableForm in jnew(jv_t0, jv_t1) end)
+	PaintableForm__init_4(this, p_title, p_items, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PaintableForm__m_init_2__pOO(this: int64, p_rectangle: int64, p_formType: int64): int64
+	local l_rectangle: int64 = p_rectangle
+	local l_formType: int64 = p_formType
+	PaintableForm__uset_rectangle(this, l_rectangle)
+	local l_point: int64 = jm_getPoint_0(PaintableForm__uget_rectangle(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaintableForm__uset_x(this, jm_getX_0(l_point))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaintableForm__uset_y(this, jm_getY_0(l_point))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaintableForm__uset_formType(this, l_formType)
+	return 0
+end
+function PaintableForm__m_getWidth_0(this: int64): int64
+	return jm_getWidth_0(PaintableForm__uget_rectangle(this))
+end
+

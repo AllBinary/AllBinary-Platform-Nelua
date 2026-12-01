@@ -1,0 +1,158 @@
+-- jpackage org.allbinary.game.input.event
+-- jclass UpGameKeyEventHandler extends UpGameKeyEventHandlerBase
+-- jfield UpGameKeyEventHandler playerInputIdFactory
+global UpGameKeyEventHandler__sinit: int64 = 0
+global UpGameKeyEventHandler__sv_instance: int64 = 0
+function UpGameKeyEventHandler__sget_instance(): int64
+	UpGameKeyEventHandler__clinit()
+	return UpGameKeyEventHandler__sv_instance
+end
+function UpGameKeyEventHandler__sset_instance(v: int64): int64
+	UpGameKeyEventHandler__clinit()
+	UpGameKeyEventHandler__sv_instance = v
+	return v
+end
+global UpGameKeyEventHandler__sv_instanceArray: int64 = 0
+function UpGameKeyEventHandler__sget_instanceArray(): int64
+	UpGameKeyEventHandler__clinit()
+	return UpGameKeyEventHandler__sv_instanceArray
+end
+function UpGameKeyEventHandler__sset_instanceArray(v: int64): int64
+	UpGameKeyEventHandler__clinit()
+	UpGameKeyEventHandler__sv_instanceArray = v
+	return v
+end
+function UpGameKeyEventHandler__clinit(): int64
+	if (UpGameKeyEventHandler__sinit ~= 0) then
+		return 0
+	end
+	UpGameKeyEventHandler__sinit = 1
+	UpGameKeyEventHandlerBase__clinit()
+	UpGameKeyEventHandler__sv_instance = UpGameKeyEventHandler__new_0()
+	UpGameKeyEventHandler__sv_instanceArray = (do local jv_t0: int64 = UpGameKeyEventHandlerBase__new_0() local jv_t1: int64 = UpGameKeyEventHandlerBase__new_0() local jv_t2: int64 = UpGameKeyEventHandlerBase__new_0() local jv_t3: int64 = UpGameKeyEventHandlerBase__new_0() local jv_t4: int64 = UpGameKeyEventHandlerBase__new_0() local jv_t5: int64 = UpGameKeyEventHandlerBase__new_0() local ja_t6: [6]int64 = {jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5} in jr_arrayOfN((@*[0]int64)(&ja_t6), 6) end)
+	return 0
+end
+function UpGameKeyEventHandler__initFields(this: int64): int64
+	UpGameKeyEventHandler__uset_playerInputIdFactory(this, LocalPlayerInputIdFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpGameKeyEventHandler__s_getInstance_0(): int64
+	UpGameKeyEventHandler__clinit()
+	return UpGameKeyEventHandler__sget_instance()
+end
+function UpGameKeyEventHandler__m_getInstanceForDevice_1__pI(this: int64, p_deviceId: int64): int64
+	local l_deviceId: int64 = p_deviceId
+	local l_playerInputId: int64 = jm_getPlayerForDevice_1__hI(UpGameKeyEventHandler__uget_playerInputIdFactory(this), l_deviceId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jr_aget(UpGameKeyEventHandler__sget_instanceArray(), l_playerInputId)
+end
+function UpGameKeyEventHandler__m_getInstanceForPlayer_1__pI(this: int64, p_playerInputId: int64): int64
+	local l_playerInputId: int64 = p_playerInputId
+	return jr_aget(UpGameKeyEventHandler__sget_instanceArray(), l_playerInputId)
+end
+function UpGameKeyEventHandler__init_0(this: int64): int64
+	UpGameKeyEventHandlerBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UpGameKeyEventHandler__initFields(this)
+	return 0
+end
+function UpGameKeyEventHandler__new_0(): int64
+	UpGameKeyEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UpGameKeyEventHandler local jv_t1: int64 = jsize_UpGameKeyEventHandler in jnew(jv_t0, jv_t1) end)
+	UpGameKeyEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UpGameKeyEventHandler__m_removeAllListeners_0(this: int64): int64
+	UpGameKeyEventHandlerBase__m_removeAllListeners_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray()) - 1))
+		local jfirst_N67439: boolean = true
+		while true do
+			if (not jfirst_N67439) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67439 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_removeAllListeners_0(jr_aget(UpGameKeyEventHandler__sget_instanceArray(), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpGameKeyEventHandler__m_removeListenerSingleThreaded_1__pO(this: int64, p_eventListenerInterface: int64): int64
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	UpGameKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO(this, l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray()) - 1))
+		local jfirst_N67640: boolean = true
+		while true do
+			if (not jfirst_N67640) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67640 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_removeListenerSingleThreaded_1__hO(jr_aget(UpGameKeyEventHandler__sget_instanceArray(), l_index), l_eventListenerInterface)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UpGameKeyEventHandler__m_removeListener_1__pO(this: int64, p_eventListenerInterface: int64): int64
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	UpGameKeyEventHandlerBase__m_removeListener_1__hO(this, l_eventListenerInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((jr_alen(UpGameKeyEventHandler__sget_instanceArray()) - 1))
+		local jfirst_N67872: boolean = true
+		while true do
+			if (not jfirst_N67872) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67872 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			jm_removeListener_1__hO(jr_aget(UpGameKeyEventHandler__sget_instanceArray(), l_index), l_eventListenerInterface)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

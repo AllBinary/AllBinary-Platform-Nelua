@@ -1,0 +1,309 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.item.download
+-- jclass DownloadableItemValidation extends Validation
+-- jfield DownloadableItemValidation logUtil downloadableItem
+global DownloadableItemValidation__sinit: int64 = 0
+function DownloadableItemValidation__clinit(): int64
+	if (DownloadableItemValidation__sinit ~= 0) then
+		return 0
+	end
+	DownloadableItemValidation__sinit = 1
+	Validation__clinit()
+	return 0
+end
+function DownloadableItemValidation__initFields(this: int64): int64
+	DownloadableItemValidation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DownloadableItemValidation__init_1(this: int64, p_downloadableItem: int64): int64
+	local l_downloadableItem: int64 = p_downloadableItem
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DownloadableItemValidation__initFields(this)
+	DownloadableItemValidation__uset_downloadableItem(this, l_downloadableItem)
+	return 0
+end
+function DownloadableItemValidation__new_1(p_downloadableItem: int64): int64
+	DownloadableItemValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DownloadableItemValidation local jv_t1: int64 = jsize_DownloadableItemValidation in jnew(jv_t0, jv_t1) end)
+	DownloadableItemValidation__init_1(this, p_downloadableItem)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DownloadableItemValidation__m_isValid_0(this: int64): int64
+	while true do
+		if (((jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t0: int64 = jm_length_0(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t0 > AbSqlData__sget_MAXNUM()) end)) then
+			return 0
+		end
+		if ((jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) ~= 0) and jt(jnot((do local jv_t1: int64 = StringValidationUtil__s_getInstance_0() local jv_t2: int64 = jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) in jm_isNumber_1__hS(jv_t1, jv_t2) end)))) then
+			return 0
+		end
+		if (((jm_getSystem_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getSystem_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t3: int64 = jm_length_0(jm_getSystem_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t3 > AbSqlData__sget_MAXSTRING()) end)) then
+			return 0
+		end
+		if (((jm_getPlatform_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getPlatform_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t4: int64 = jm_length_0(jm_getPlatform_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t4 > AbSqlData__sget_MAXSTRING()) end)) then
+			return 0
+		end
+		if (((jm_getSpecialName_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getSpecialName_0(DownloadableItemValidation__uget_downloadableItem(this))) < 0)) or (do local jl_t5: int64 = jm_length_0(jm_getSpecialName_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t5 > AbSqlData__sget_MAXSTRING()) end)) then
+			return 0
+		end
+		if (((jm_getVersion_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getVersion_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t6: int64 = jm_length_0(jm_getVersion_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t6 > AbSqlData__sget_MAXSTRING()) end)) then
+			return 0
+		end
+		if (((jm_getChanges_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getChanges_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t7: int64 = jm_length_0(jm_getChanges_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t7 > AbSqlData__sget_MAXBLOB()) end)) then
+			return 0
+		end
+		if (jm_getSize_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) then
+			return 0
+		else
+			local l_size: int64 = jm_toString_0(jm_getSize_0(DownloadableItemValidation__uget_downloadableItem(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_length_0(l_size) < 1) or (do local jl_t8: int64 = jm_length_0(l_size) in (jl_t8 > AbSqlData__sget_MAXNUM()) end)) then
+				return 0
+			end
+		end
+		if (jm_getValidTime_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) then
+			return 0
+		else
+			local l_size_d1: int64 = jm_toString_0(jm_getValidTime_0(DownloadableItemValidation__uget_downloadableItem(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_length_0(l_size_d1) < 1) or (do local jl_t9: int64 = jm_length_0(l_size_d1) in (jl_t9 > AbSqlData__sget_MAXNUM()) end)) then
+				return 0
+			end
+		end
+		if (jm_getRetries_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) then
+			return 0
+		else
+			local l_size_d2: int64 = jm_toString_0(jm_getRetries_0(DownloadableItemValidation__uget_downloadableItem(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_length_0(l_size_d2) < 1) or (do local jl_t10: int64 = jm_length_0(l_size_d2) in (jl_t10 > AbSqlData__sget_MAXNUM()) end)) then
+				return 0
+			end
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t11: int64 = LogConfigTypes__sget_LOGGING() local jv_t12: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t11, jv_t12) end)) then
+			do local jv_t13: int64 = DownloadableItemValidation__uget_logUtil(this) local jv_t14: int64 = jr_str("Failed to validate form") local jv_t15: int64 = this local jv_t16: int64 = jgetf_IS_VALID(DownloadableItemValidation__uget_commonStrings(this)) local jv_t17: int64 = l_e jm_put_4__hSOSU(jv_t13, jv_t14, jv_t15, jv_t16, jv_t17) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DownloadableItemValidation__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if (((jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t0: int64 = jm_length_0(jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t0 > AbSqlData__sget_MAXNUM()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Id is invalid. Must be number < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXNUM())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 digits.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if ((jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) ~= 0) and jt(jnot((do local jv_t1: int64 = StringValidationUtil__s_getInstance_0() local jv_t2: int64 = jm_getId_0(DownloadableItemValidation__uget_downloadableItem(this)) in jm_isNumber_1__hS(jv_t1, jv_t2) end)))) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Id is invalid. Must be > 0.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((jm_getSystem_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getSystem_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t3: int64 = jm_length_0(jm_getSystem_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t3 > AbSqlData__sget_MAXSTRING()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("System value is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXSTRING())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters long.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((jm_getPlatform_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getPlatform_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t4: int64 = jm_length_0(jm_getPlatform_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t4 > AbSqlData__sget_MAXSTRING()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Platform value is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXSTRING())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters long.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((jm_getSpecialName_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getSpecialName_0(DownloadableItemValidation__uget_downloadableItem(this))) < 0)) or (do local jl_t5: int64 = jm_length_0(jm_getSpecialName_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t5 > AbSqlData__sget_MAXSTRING()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Special Name value is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXSTRING())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters long.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((jm_getVersion_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getVersion_0(DownloadableItemValidation__uget_downloadableItem(this))) < 1)) or (do local jl_t6: int64 = jm_length_0(jm_getVersion_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t6 > AbSqlData__sget_MAXSTRING()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Version value is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXSTRING())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 characters long.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((jm_getChanges_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) or (jm_length_0(jm_getChanges_0(DownloadableItemValidation__uget_downloadableItem(this))) < 0)) or (do local jl_t7: int64 = jm_length_0(jm_getChanges_0(DownloadableItemValidation__uget_downloadableItem(this))) in (jl_t7 > AbSqlData__sget_MAXBLOB()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Changes value is invalid. Must be < "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXBLOB())
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jr_str(" and >= 0 characters long.<br/>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jm_getSize_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) then
+			jm_append_1__hS(l_stringBuffer, jr_str("File Size is null"))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			local l_size: int64 = jm_toString_0(jm_getSize_0(DownloadableItemValidation__uget_downloadableItem(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_length_0(l_size) < 1) or (do local jl_t8: int64 = jm_length_0(l_size) in (jl_t8 > AbSqlData__sget_MAXNUM()) end)) then
+				jm_append_1__hS(l_stringBuffer, jr_str("File Size is invalid. Must be number < "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXNUM())
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 digits.<br/>"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jm_getValidTime_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Valid Time is null"))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			local l_size_d1: int64 = jm_toString_0(jm_getValidTime_0(DownloadableItemValidation__uget_downloadableItem(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_length_0(l_size_d1) < 1) or (do local jl_t9: int64 = jm_length_0(l_size_d1) in (jl_t9 > AbSqlData__sget_MAXNUM()) end)) then
+				jm_append_1__hS(l_stringBuffer, jr_str("Valid Time is invalid. Must be number < "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXNUM())
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 digits.<br/>"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jm_getRetries_0(DownloadableItemValidation__uget_downloadableItem(this)) == 0) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Retries is null"))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			local l_size_d2: int64 = jm_toString_0(jm_getRetries_0(DownloadableItemValidation__uget_downloadableItem(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if ((jm_length_0(l_size_d2) < 1) or (do local jl_t10: int64 = jm_length_0(l_size_d2) in (jl_t10 > AbSqlData__sget_MAXNUM()) end)) then
+				jm_append_1__hS(l_stringBuffer, jr_str("Retries is invalid. Must be number < "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendint_1__hI(l_stringBuffer, AbSqlData__sget_MAXNUM())
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" and > 0 digits.<br/>"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t11: int64 = LogConfigTypes__sget_LOGGING() local jv_t12: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t11, jv_t12) end)) then
+			jm_put_4__hSOSU(DownloadableItemValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DownloadableItemValidation__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function DownloadableItemValidation__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+

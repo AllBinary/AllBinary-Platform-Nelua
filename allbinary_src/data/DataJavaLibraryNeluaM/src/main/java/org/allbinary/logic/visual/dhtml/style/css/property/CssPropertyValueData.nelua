@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.css.property
+-- jclass CssPropertyValueData extends Object
+-- jfield CssPropertyValueData NAME
+global CssPropertyValueData__sinit: int64 = 0
+global CssPropertyValueData__sv_instance: int64 = 0
+function CssPropertyValueData__sget_instance(): int64
+	CssPropertyValueData__clinit()
+	return CssPropertyValueData__sv_instance
+end
+function CssPropertyValueData__sset_instance(v: int64): int64
+	CssPropertyValueData__clinit()
+	CssPropertyValueData__sv_instance = v
+	return v
+end
+function CssPropertyValueData__clinit(): int64
+	if (CssPropertyValueData__sinit ~= 0) then
+		return 0
+	end
+	CssPropertyValueData__sinit = 1
+	Object__clinit()
+	CssPropertyValueData__sv_instance = CssPropertyValueData__new_0()
+	return 0
+end
+function CssPropertyValueData__initFields(this: int64): int64
+	CssPropertyValueData__uset_NAME(this, jr_str("CSS_PROPERTY_VALUE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CssPropertyValueData__s_getInstance_0(): int64
+	CssPropertyValueData__clinit()
+	return CssPropertyValueData__sget_instance()
+end
+function CssPropertyValueData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssPropertyValueData__initFields(this)
+	return 0
+end
+function CssPropertyValueData__new_0(): int64
+	CssPropertyValueData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssPropertyValueData local jv_t1: int64 = jsize_CssPropertyValueData in jnew(jv_t0, jv_t1) end)
+	CssPropertyValueData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

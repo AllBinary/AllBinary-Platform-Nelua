@@ -1,0 +1,88 @@
+-- jpackage org.allbinary.animation.image
+-- jclass ScaleProcessor extends ScaleBaseProcessor
+-- jfield ScaleProcessor logUtil commonStrings imageScaleUtil
+global ScaleProcessor__sinit: int64 = 0
+global ScaleProcessor__sv_instanceC: int64 = 0
+function ScaleProcessor__sget_instanceC(): int64
+	ScaleProcessor__clinit()
+	return ScaleProcessor__sv_instanceC
+end
+function ScaleProcessor__sset_instanceC(v: int64): int64
+	ScaleProcessor__clinit()
+	ScaleProcessor__sv_instanceC = v
+	return v
+end
+function ScaleProcessor__clinit(): int64
+	if (ScaleProcessor__sinit ~= 0) then
+		return 0
+	end
+	ScaleProcessor__sinit = 1
+	ScaleBaseProcessor__clinit()
+	ScaleProcessor__sv_instanceC = ScaleProcessor__new_0()
+	return 0
+end
+function ScaleProcessor__initFields(this: int64): int64
+	ScaleProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScaleProcessor__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScaleProcessor__uset_imageScaleUtil(this, ImageScaleUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScaleProcessor__init_0(this: int64): int64
+	ScaleBaseProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScaleProcessor__initFields(this)
+end
+function ScaleProcessor__new_0(): int64
+	ScaleProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScaleProcessor local jv_t1: int64 = jsize_ScaleProcessor in jnew(jv_t0, jv_t1) end)
+	ScaleProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScaleProcessor__s_getInstance_0(): int64
+	ScaleProcessor__clinit()
+	return ScaleProcessor__sget_instanceC()
+end
+function ScaleProcessor__m_update_8__pOAAIDDDD(this: int64, p_originalImage: int64, p_originalImageArray: int64, p_ximageToShowArray: int64, p_unused: int64, p_scaleX: int64, p_scaleY: int64, p_maxScaleX: int64, p_maxScaleY: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_originalImageArray: int64 = p_originalImageArray
+	local l_ximageToShowArray: int64 = p_ximageToShowArray
+	local l_unused: int64 = p_unused
+	local l_scaleX: int64 = p_scaleX
+	local l_scaleY: int64 = p_scaleY
+	local l_maxScaleX: int64 = p_maxScaleX
+	local l_maxScaleY: int64 = p_maxScaleY
+	while true do
+		jm_scale2_8__hOAAIDDDD(ScaleProcessor__uget_imageScaleUtil(this), l_originalImage, l_originalImageArray, l_ximageToShowArray, l_unused, l_scaleX, l_scaleY, l_maxScaleX, l_maxScaleY)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = ScaleProcessor__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(ScaleProcessor__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_UPDATE(ScaleProcessor__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

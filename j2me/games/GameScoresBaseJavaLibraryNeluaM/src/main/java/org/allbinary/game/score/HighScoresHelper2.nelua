@@ -1,0 +1,97 @@
+-- jpackage org.allbinary.game.score
+-- jclass HighScoresHelper2 extends HighScoresHelperBase
+-- jfield HighScoresHelper2 circularIndexUtil selectedHighScores
+global HighScoresHelper2__sinit: int64 = 0
+function HighScoresHelper2__clinit(): int64
+	if (HighScoresHelper2__sinit ~= 0) then
+		return 0
+	end
+	HighScoresHelper2__sinit = 1
+	HighScoresHelperBase__clinit()
+	return 0
+end
+function HighScoresHelper2__initFields(this: int64): int64
+	HighScoresHelper2__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstanceAt_2__hII(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoresHelper2__uset_selectedHighScores(this, NullHighScoresSingletonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresHelper2__init_0(this: int64): int64
+	HighScoresHelperBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HighScoresHelper2__initFields(this)
+end
+function HighScoresHelper2__new_0(): int64
+	HighScoresHelper2__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoresHelper2 local jv_t1: int64 = jsize_HighScoresHelper2 in jnew(jv_t0, jv_t1) end)
+	HighScoresHelper2__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoresHelper2__m_setSelectedHighScores_1__pO(this: int64, p_selectedHighScores: int64): int64
+	local l_selectedHighScores: int64 = p_selectedHighScores
+	HighScoresHelper2__uset_selectedHighScores(this, l_selectedHighScores)
+	return 0
+end
+function HighScoresHelper2__m_getSelectedHighScores_0(this: int64): int64
+	return HighScoresHelper2__uget_selectedHighScores(this)
+end
+function HighScoresHelper2__m_setHighScoresArray_1__pA(this: int64, p_highScoresArrayP: int64): int64
+	local l_highScoresArrayP: int64 = p_highScoresArrayP
+	HighScoresHelperBase__m_setHighScoresArray_1__hA(this, l_highScoresArrayP)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = HighScoresHelper2__uget_circularIndexUtil(this) local jv_t1: int64 = jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)) jm_setSize_1__hI(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_selectHighScores_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoresHelper2__m_selectHighScores_0(this: int64): int64
+	if (jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)) == 0) then
+		jm_setSelectedHighScores_1__hU(this, NullHighScoresSingletonFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_highScores: int64 = (do local jv_t0: int64 = HighScoresHelper2__uget_highScoresArrayP(this) local jv_t1: int64 = jm_getIndex_0(HighScoresHelper2__uget_circularIndexUtil(this)) in jr_aget(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	while ((jm_getTotal_0(l_highScores) < 1) and (l_index < jr_alen(HighScoresHelper2__uget_highScoresArrayP(this)))) do
+		l_highScores = (do local jv_t2: int64 = HighScoresHelper2__uget_highScoresArrayP(this) local jv_t3: int64 = jm_next_0(HighScoresHelper2__uget_circularIndexUtil(this)) in jr_aget(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		l_index = ji((l_index + 1))
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setSelectedHighScores_1__hO(this, l_highScores)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

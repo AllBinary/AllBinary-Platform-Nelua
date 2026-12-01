@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.types
+-- jclass TransactionType extends Object
+-- jfield TransactionType name
+global TransactionType__sinit: int64 = 0
+function TransactionType__clinit(): int64
+	if (TransactionType__sinit ~= 0) then
+		return 0
+	end
+	TransactionType__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TransactionType__initFields(this: int64): int64
+	return 0
+end
+function TransactionType__init_1(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionType__initFields(this)
+	TransactionType__uset_name(this, l_name)
+	return 0
+end
+function TransactionType__new_1(p_name: int64): int64
+	TransactionType__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransactionType local jv_t1: int64 = jsize_TransactionType in jnew(jv_t0, jv_t1) end)
+	TransactionType__init_1(this, p_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransactionType__m_isEqual_1__pO(this: int64, p_transactionType: int64): int64
+	local l_transactionType: int64 = p_transactionType
+	if ((do local jv_t0: int64 = jm_toString_0(this) local jv_t1: int64 = jm_toString_0(l_transactionType) in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function TransactionType__m_toString_0(this: int64): int64
+	return TransactionType__uget_name(this)
+end
+

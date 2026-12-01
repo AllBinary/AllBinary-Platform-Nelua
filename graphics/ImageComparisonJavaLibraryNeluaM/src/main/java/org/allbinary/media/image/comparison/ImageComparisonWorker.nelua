@@ -1,0 +1,180 @@
+-- jpackage org.allbinary.media.image.comparison
+-- jclass ImageComparisonWorker extends BasicEventHandler implements CapturedImageWorkerResultsListener
+-- jfield ImageComparisonWorker logUtil commonStrings bufferedImageVector imageComparatorConstraintsInterface imageComparator running index2
+global ImageComparisonWorker__sinit: int64 = 0
+function ImageComparisonWorker__clinit(): int64
+	if (ImageComparisonWorker__sinit ~= 0) then
+		return 0
+	end
+	ImageComparisonWorker__sinit = 1
+	BasicEventHandler__clinit()
+	return 0
+end
+function ImageComparisonWorker__initFields(this: int64): int64
+	ImageComparisonWorker__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonWorker__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonWorker__uset_bufferedImageVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageComparisonWorker__init_1(this: int64, p_imageComparatorConstraintsInterface: int64): int64
+	local l_imageComparatorConstraintsInterface: int64 = p_imageComparatorConstraintsInterface
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageComparisonWorker__initFields(this)
+	ImageComparisonWorker__uset_imageComparatorConstraintsInterface(this, l_imageComparatorConstraintsInterface)
+	ImageComparisonWorker__uset_imageComparator(this, ImageComparator__new_1(l_imageComparatorConstraintsInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageComparisonWorker__new_1(p_imageComparatorConstraintsInterface: int64): int64
+	ImageComparisonWorker__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageComparisonWorker local jv_t1: int64 = jsize_ImageComparisonWorker in jnew(jv_t0, jv_t1) end)
+	ImageComparisonWorker__init_1(this, p_imageComparatorConstraintsInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageComparisonWorker__m_isRunning_0(this: int64): int64
+	return ImageComparisonWorker__uget_running(this)
+end
+function ImageComparisonWorker__m_setRunning_1__pZ(this: int64, p_running: int64): int64
+	local l_running: int64 = p_running
+	ImageComparisonWorker__uset_running(this, l_running)
+	return 0
+end
+function ImageComparisonWorker__m_onCaptureEvent_1__pO(this: int64, p_capturedImageWorkerResultsEvent: int64): int64
+	local l_capturedImageWorkerResultsEvent: int64 = p_capturedImageWorkerResultsEvent
+	jm_add_1__hO(ImageComparisonWorker__uget_bufferedImageVector(this), l_capturedImageWorkerResultsEvent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(ImageComparisonWorker__uget_bufferedImageVector(this)) > 1) then
+		jm_run_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageComparisonWorker__m_onEvent_1__pO(this: int64, p_allBinaryEventObject: int64): int64
+	local l_allBinaryEventObject: int64 = p_allBinaryEventObject
+	jm_onCaptureEvent_1__hO(this, l_allBinaryEventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageComparisonWorker__m_run_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = ImageComparisonWorker__uget_logUtil(this) local jv_t1: int64 = jgetf_START(ImageComparisonWorker__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_timeHelper: int64 = TimeDelayHelper__new_1(1000)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setStartTimeTNT_0(l_timeHelper)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t4: int64 = ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this) local jv_t5: int64 = ImageComparisonWorker__uget_index2(this) in jm_isFrameAllowed_1__hI(jv_t4, jv_t5) end)) then
+			local l_capturedImageWorkerResultsEvent: int64 = jr_newArray(2)
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_capturedImageWorkerResultsEvent, 0, jm_get_1__hI(ImageComparisonWorker__uget_bufferedImageVector(this), 0))
+			if (jexc ~= 0) then
+				break
+			end
+			jr_aset(l_capturedImageWorkerResultsEvent, 1, jm_get_1__hI(ImageComparisonWorker__uget_bufferedImageVector(this), 1))
+			if (jexc ~= 0) then
+				break
+			end
+			if (jt((do local jv_t6: int64 = ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this) local jv_t7: int64 = jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)) in jm_isImageValid_1__hU(jv_t6, jv_t7) end)) and jt((do local jv_t8: int64 = ImageComparisonWorker__uget_imageComparatorConstraintsInterface(this) local jv_t9: int64 = jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)) in jm_isImageValid_1__hU(jv_t8, jv_t9) end))) then
+				local l_imageComparisonResult: int64 = (do local jv_t10: int64 = ImageComparisonWorker__uget_imageComparator(this) local jv_t11: int64 = jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)) local jv_t12: int64 = jm_getBufferedImage_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)) local jv_t13: int64 = jm_getFrame_0(jr_aget(l_capturedImageWorkerResultsEvent, 0)) local jv_t14: int64 = jm_getFrame_0(jr_aget(l_capturedImageWorkerResultsEvent, 1)) in jm_compare_5__hUUUUI(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, 0) end)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_frame: int64 = jm_getFrame_0(jr_aget(l_capturedImageWorkerResultsEvent, 1))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_imageComparisonResultFrameCacheable: int64 = ImageComparisonResultFrameCacheable__new_2(l_imageComparisonResult, l_frame)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hO(ImageComparisonResultCacheSingleton__s_getInstance_0(), l_imageComparisonResultFrameCacheable)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_fireEvent_1__hO(this, ImageComparisonResultsEvent__new_2(this, l_imageComparisonResult))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t17: int64 = ImageComparisonWorker__uget_logUtil(this) local jv_t18: int64 = jm_toString_0(jm_appendlong_1__hO(jm_append_1__hS((do local jv_t15: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Image Comparison Result: ")) local jv_t16: int64 = jm_toString_0(l_imageComparisonResult) in jm_append_1__hS(jv_t15, jv_t16) end), jr_str(" for frame: ")), l_frame)) local jv_t19: int64 = this local jv_t20: int64 = jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t17, jv_t18, jv_t19, jv_t20) end
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				do local jv_t21: int64 = ImageComparisonWorker__uget_logUtil(this) local jv_t22: int64 = jr_str("An Image Was Not Valid: Image Worker Event Processing terminated") local jv_t23: int64 = this local jv_t24: int64 = jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t21, jv_t22, jv_t23, jv_t24) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		jm_removeAt_1(ImageComparisonWorker__uget_bufferedImageVector(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		ImageComparisonWorker__uset_index2(this, ji((ImageComparisonWorker__uget_index2(this) + 1)))
+		local l_message: int64 = jm_toString_0((do local jv_t29: int64 = (do local jv_t27: int64 = (do local jv_t25: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Frame: ")) local jv_t26: int64 = ImageComparisonWorker__uget_index2(this) in jm_appendint_1__hI(jv_t25, jv_t26) end) local jv_t28: int64 = jgetf_ELAPSED(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t27, jv_t28) end) local jv_t30: int64 = jm_getElapsedTNT_0(l_timeHelper) in jm_appendlong_1__hL(jv_t29, jv_t30) end))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t31: int64 = ImageComparisonWorker__uget_logUtil(this) local jv_t32: int64 = l_message local jv_t33: int64 = this local jv_t34: int64 = jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t31, jv_t32, jv_t33, jv_t34) end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setRunning_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t35: int64 = ImageComparisonWorker__uget_logUtil(this) local jv_t36: int64 = jgetf_END(ImageComparisonWorker__uget_commonStrings(this)) local jv_t37: int64 = this local jv_t38: int64 = jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t35, jv_t36, jv_t37, jv_t38) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t39: int64 = ImageComparisonWorker__uget_logUtil(this) local jv_t40: int64 = jgetf_EXCEPTION(ImageComparisonWorker__uget_commonStrings(this)) local jv_t41: int64 = this local jv_t42: int64 = jgetf_RUN(ImageComparisonWorker__uget_commonStrings(this)) local jv_t43: int64 = l_e jm_put_4__hSOSU(jv_t39, jv_t40, jv_t41, jv_t42, jv_t43) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

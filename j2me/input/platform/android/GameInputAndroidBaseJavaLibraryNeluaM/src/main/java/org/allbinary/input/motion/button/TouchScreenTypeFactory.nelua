@@ -1,0 +1,108 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchScreenTypeFactory extends Object
+global TouchScreenTypeFactory__sinit: int64 = 0
+global TouchScreenTypeFactory__sv_instance: int64 = 0
+function TouchScreenTypeFactory__sget_instance(): int64
+	TouchScreenTypeFactory__clinit()
+	return TouchScreenTypeFactory__sv_instance
+end
+function TouchScreenTypeFactory__sset_instance(v: int64): int64
+	TouchScreenTypeFactory__clinit()
+	TouchScreenTypeFactory__sv_instance = v
+	return v
+end
+function TouchScreenTypeFactory__clinit(): int64
+	if (TouchScreenTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	TouchScreenTypeFactory__sinit = 1
+	Object__clinit()
+	TouchScreenTypeFactory__sv_instance = TouchScreenTypeFactory__new_0()
+	return 0
+end
+function TouchScreenTypeFactory__initFields(this: int64): int64
+	return 0
+end
+function TouchScreenTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TouchScreenTypeFactory__initFields(this)
+end
+function TouchScreenTypeFactory__new_0(): int64
+	TouchScreenTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchScreenTypeFactory local jv_t1: int64 = jsize_TouchScreenTypeFactory in jnew(jv_t0, jv_t1) end)
+	TouchScreenTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchScreenTypeFactory__s_getInstance_0(): int64
+	TouchScreenTypeFactory__clinit()
+	return TouchScreenTypeFactory__sget_instance()
+end
+function TouchScreenTypeFactory__m_update_1__pO(this: int64, p_activity: int64): int64
+	local l_activity: int64 = p_activity
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchScreenFactory: int64 = TouchScreenFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchScreenTypesFactory: int64 = TouchScreenTypesFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_configuration: int64 = jm_getConfiguration_0(jm_getResources_0(l_activity))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchScreen: int64 = jgetf_touchscreen(l_configuration)
+	if (l_touchScreen == Configuration__sget_TOUCHSCREEN_FINGER()) then
+		jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_FINGER(l_touchScreenTypesFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot(jm_isTouch_0(l_touchScreenFactory))) then
+			PreLogUtil__s_put_3__hSOS(jr_str("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it"), this, jgetf_PROCESS(l_commonStrings))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setTouch_1__hZ(l_touchScreenFactory, 1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif (l_touchScreen == Configuration__sget_TOUCHSCREEN_STYLUS()) then
+		jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_STYLUS(l_touchScreenTypesFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jnot(jm_isTouch_0(l_touchScreenFactory))) then
+			PreLogUtil__s_put_3__hSOS(jr_str("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it"), this, jgetf_PROCESS(l_commonStrings))
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_setTouch_1__hZ(l_touchScreenFactory, 1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	elseif (l_touchScreen == Configuration__sget_TOUCHSCREEN_NOTOUCH()) then
+		jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_NOTOUCH(l_touchScreenTypesFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	elseif (l_touchScreen == Configuration__sget_TOUCHSCREEN_UNDEFINED()) then
+		jm_setTouchScreenType_1__hU(l_touchScreenFactory, jgetf_UNDEFINED(l_touchScreenTypesFactory))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

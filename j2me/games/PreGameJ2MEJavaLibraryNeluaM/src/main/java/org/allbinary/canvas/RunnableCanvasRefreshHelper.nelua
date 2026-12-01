@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.canvas
+-- jclass RunnableCanvasRefreshHelper extends Processor
+-- jfield RunnableCanvasRefreshHelper runnableCanvas
+global RunnableCanvasRefreshHelper__sinit: int64 = 0
+function RunnableCanvasRefreshHelper__clinit(): int64
+	if (RunnableCanvasRefreshHelper__sinit ~= 0) then
+		return 0
+	end
+	RunnableCanvasRefreshHelper__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function RunnableCanvasRefreshHelper__initFields(this: int64): int64
+	return 0
+end
+function RunnableCanvasRefreshHelper__init_1(this: int64, p_runnableCanvas: int64): int64
+	local l_runnableCanvas: int64 = p_runnableCanvas
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RunnableCanvasRefreshHelper__initFields(this)
+	RunnableCanvasRefreshHelper__uset_runnableCanvas(this, l_runnableCanvas)
+	return 0
+end
+function RunnableCanvasRefreshHelper__new_1(p_runnableCanvas: int64): int64
+	RunnableCanvasRefreshHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RunnableCanvasRefreshHelper local jv_t1: int64 = jsize_RunnableCanvasRefreshHelper in jnew(jv_t0, jv_t1) end)
+	RunnableCanvasRefreshHelper__init_1(this, p_runnableCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RunnableCanvasRefreshHelper__m_process_0(this: int64): int64
+	jm_repaint_0(RunnableCanvasRefreshHelper__uget_runnableCanvas(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

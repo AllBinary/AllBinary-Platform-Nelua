@@ -1,0 +1,57 @@
+-- jclass AppTest extends Object
+global AppTest__sinit: int64 = 0
+function AppTest__clinit(): int64
+	if (AppTest__sinit ~= 0) then
+		return 0
+	end
+	AppTest__sinit = 1
+	Object__clinit()
+	return 0
+end
+function AppTest__initFields(this: int64): int64
+	return 0
+end
+function AppTest__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AppTest__initFields(this)
+end
+function AppTest__new_0(): int64
+	AppTest__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AppTest local jv_t1: int64 = jsize_AppTest in jnew(jv_t0, jv_t1) end)
+	AppTest__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AppTest__m_testAddition_0(this: int64): int64
+	Assertions__s_assertEquals_2__hII(2, ji((1 + 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AppTest__m_testStringEquality_0(this: int64): int64
+	local l_expected: int64 = jr_str("Hello World!")
+	local l_actual: int64 = jr_str("Hello World!")
+	Assertions__s_assertEquals_2__hSS(l_expected, l_actual)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AppTest__m_testBooleanAssertions_0(this: int64): int64
+	Assertions__s_assertTrue_1__hZ(1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Assertions__s_assertFalse_1__hZ(0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

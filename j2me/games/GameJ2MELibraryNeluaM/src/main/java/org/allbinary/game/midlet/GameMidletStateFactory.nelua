@@ -1,0 +1,68 @@
+-- jpackage org.allbinary.game.midlet
+-- jclass GameMidletStateFactory extends Object
+-- jfield GameMidletStateFactory logUtil currentGameState
+global GameMidletStateFactory__sinit: int64 = 0
+global GameMidletStateFactory__sv_INSTANCE: int64 = 0
+function GameMidletStateFactory__sget_INSTANCE(): int64
+	GameMidletStateFactory__clinit()
+	return GameMidletStateFactory__sv_INSTANCE
+end
+function GameMidletStateFactory__sset_INSTANCE(v: int64): int64
+	GameMidletStateFactory__clinit()
+	GameMidletStateFactory__sv_INSTANCE = v
+	return v
+end
+function GameMidletStateFactory__clinit(): int64
+	if (GameMidletStateFactory__sinit ~= 0) then
+		return 0
+	end
+	GameMidletStateFactory__sinit = 1
+	Object__clinit()
+	GameMidletStateFactory__sv_INSTANCE = GameMidletStateFactory__new_0()
+	return 0
+end
+function GameMidletStateFactory__initFields(this: int64): int64
+	GameMidletStateFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidletStateFactory__uset_currentGameState(this, jgetf_NO_GAME_STATE(GameStateFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameMidletStateFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidletStateFactory__initFields(this)
+	return 0
+end
+function GameMidletStateFactory__new_0(): int64
+	GameMidletStateFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameMidletStateFactory local jv_t1: int64 = jsize_GameMidletStateFactory in jnew(jv_t0, jv_t1) end)
+	GameMidletStateFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameMidletStateFactory__s_getInstance_0(): int64
+	GameMidletStateFactory__clinit()
+	return GameMidletStateFactory__sget_INSTANCE()
+end
+function GameMidletStateFactory__m_getCurrentGameState_0(this: int64): int64
+	return GameMidletStateFactory__uget_currentGameState(this)
+end
+function GameMidletStateFactory__m_setCurrentGameState_1__pO(this: int64, p_currentGameState: int64): int64
+	local l_currentGameState: int64 = p_currentGameState
+	do local jv_t4: int64 = GameMidletStateFactory__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_CURRENT(CommonLabels__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" GameState: ")) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_currentGameState) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("setCurrentGameState") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameMidletStateFactory__uset_currentGameState(this, l_currentGameState)
+	return 0
+end
+

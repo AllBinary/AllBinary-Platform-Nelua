@@ -1,0 +1,236 @@
+-- jpackage org.allbinary.business.user.commerce.inventory.basket
+-- jclass Basket extends Object implements BasketInterface Serializable
+-- jfield Basket items
+global Basket__sinit: int64 = 0
+function Basket__clinit(): int64
+	if (Basket__sinit ~= 0) then
+		return 0
+	end
+	Basket__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Basket__initFields(this: int64): int64
+	Basket__uset_items(this, jm_createHashMap_0(StdUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Basket__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Basket__initFields(this)
+	return 0
+end
+function Basket__new_0(): int64
+	Basket__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Basket local jv_t1: int64 = jsize_Basket in jnew(jv_t0, jv_t1) end)
+	Basket__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Basket__m_addItem_2__pSS(this: int64, p_id: int64, p_num: int64): int64
+	local l_id: int64 = p_id
+	local l_num: int64 = p_num
+	if jt(jm_containsKey_1__hS(Basket__uget_items(this), l_id)) then
+		local l_oldNumStr: int64 = jr_newString1(jm_get_1__hS(Basket__uget_items(this), l_id))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_oldNumInt: int64 = Integer__s_valueOfString_1(l_oldNumStr)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_numInt: int64 = Integer__s_valueOfString_1(l_num)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_newNumInt: int64 = Integer__new_1(ji((do local jl_t0: int64 = jm_intValue_0(l_oldNumInt) in (jl_t0 + jm_intValue_0(l_numInt)) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t1: int64 = Basket__uget_items(this) local jv_t2: int64 = l_id local jv_t3: int64 = jm_toString_0(l_newNumInt) jm_put_2__hSS(jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function Basket__m_removeItem_1__pS(this: int64, p_id: int64): int64
+	local l_id: int64 = p_id
+	jm_remove_1__hS(Basket__uget_items(this), l_id)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Basket__m_adjustItem_2__pSS(this: int64, p_id: int64, p_num: int64): int64
+	local l_id: int64 = p_id
+	local l_num: int64 = p_num
+	if (jm_intValue_0(Integer__s_valueOfString_1(l_num)) > 0) then
+		jm_put_2__hSS(Basket__uget_items(this), l_id, l_num)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_remove_1__hS(Basket__uget_items(this), l_id)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function Basket__m_getTotalWeight_0(this: int64): int64
+	local l_itemsAndNumberInBasket: int64 = jm_getItems_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalWeight: int64 = Money__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(l_itemsAndNumberInBasket) > 0) then
+		local l_items: int64 = jm_keySet_0(l_itemsAndNumberInBasket)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_product: int64 = 0
+		local l_weightFloat: int64 = 0
+		local l_itemArray: int64 = jm_toArray_0(l_items)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_size: int64 = jr_alen(l_itemArray)
+		do
+			local l_index: int64 = 0
+			local jfirst_N73207: boolean = true
+			while true do
+				if (not jfirst_N73207) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73207 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_product = jr_newString1(jr_aget(l_itemArray, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				l_weightFloat = Float__new_1(jm_getWeight_1__hS(InventoryEntity__new_0(), l_product))
+				if (jexc ~= 0) then
+					break
+				end
+				l_weightFloat = Float__new_1(jd2f(jd((do local jl_t0: float64 = jf(jm_floatValue_0(Basket__u_getNumberOf_1__hS(this, l_product))) in (jl_t0 * jf(jm_floatValue_0(l_weightFloat))) end))))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_totalWeight, jm_toString_0(l_weightFloat))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_toString_0(l_totalWeight)
+end
+function Basket__m_getNumberOfItems_0(this: int64): int64
+	return Integer__new_1(jm_size_0(Basket__uget_items(this)))
+end
+function Basket__m_getIds_0(this: int64): int64
+	local l_set: int64 = jm_keySet_0(Basket__uget_items(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_set
+end
+function Basket__m_getItems_0(this: int64): int64
+	return Basket__uget_items(this)
+end
+function Basket__m_getNumberOf_1__pS(this: int64, p_product: int64): int64
+	local l_product: int64 = p_product
+	local l_numStr: int64 = jm_get_1__hS(Basket__uget_items(this), l_product)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Integer__s_valueOfString_1(l_numStr)
+end
+function Basket__m_getSubTotal_0(this: int64): int64
+	local l_itemsAndNumberInBasket: int64 = jm_getItems_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_subTotal: int64 = Money__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_size_0(l_itemsAndNumberInBasket) > 0) then
+		local l_items: int64 = jm_keySet_0(l_itemsAndNumberInBasket)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_inventoryEntityFactory: int64 = InventoryEntityFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_inventoryEntity: int64 = jm_getInventoryEntityInstance_0(l_inventoryEntityFactory)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_itemArray: int64 = jm_toArray_0(l_items)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_size: int64 = jr_alen(l_itemArray)
+		do
+			local l_index: int64 = 0
+			local jfirst_N74283: boolean = true
+			while true do
+				if (not jfirst_N74283) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N74283 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_product: int64 = jr_newString1(jr_aget(l_itemArray, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_itemInterface: int64 = jm_getItem_1__hS(l_inventoryEntity, l_product)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_productTotal: int64 = jm_getPrice_0(l_itemInterface)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_multiply_1__hI(l_productTotal, jm_intValue_0(Basket__u_getNumberOf_1__hS(this, l_product)))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hS(l_subTotal, jm_toString_0(l_productTotal))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_subTotal
+end
+

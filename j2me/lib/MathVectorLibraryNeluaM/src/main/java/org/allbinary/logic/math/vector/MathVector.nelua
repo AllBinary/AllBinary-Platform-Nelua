@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.logic.math.vector
+-- jclass MathVector extends Object implements MathVectorInterface
+-- jfield MathVector magnitudeBasicDecimal direction resultBasicDecimal
+global MathVector__sinit: int64 = 0
+function MathVector__clinit(): int64
+	if (MathVector__sinit ~= 0) then
+		return 0
+	end
+	MathVector__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MathVector__initFields(this: int64): int64
+	return 0
+end
+function MathVector__init_2(this: int64, p_magnitudeBasicDecimal: int64, p_direction: int64): int64
+	local l_magnitudeBasicDecimal: int64 = p_magnitudeBasicDecimal
+	local l_direction: int64 = p_direction
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MathVector__initFields(this)
+	MathVector__uset_magnitudeBasicDecimal(this, l_magnitudeBasicDecimal)
+	MathVector__uset_direction(this, l_direction)
+	return 0
+end
+function MathVector__new_2(p_magnitudeBasicDecimal: int64, p_direction: int64): int64
+	MathVector__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MathVector local jv_t1: int64 = jsize_MathVector in jnew(jv_t0, jv_t1) end)
+	MathVector__init_2(this, p_magnitudeBasicDecimal, p_direction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MathVector__m_getMagnitude_0(this: int64): int64
+	return MathVector__uget_magnitudeBasicDecimal(this)
+end
+function MathVector__m_getDirection_0(this: int64): int64
+	return MathVector__uget_direction(this)
+end
+function MathVector__m_getResult_0(this: int64): int64
+	return MathVector__uget_resultBasicDecimal(this)
+end
+

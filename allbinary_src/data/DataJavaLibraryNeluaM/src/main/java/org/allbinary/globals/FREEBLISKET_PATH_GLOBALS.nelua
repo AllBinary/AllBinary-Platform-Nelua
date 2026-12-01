@@ -1,0 +1,176 @@
+-- jpackage org.allbinary.globals
+-- jclass FREEBLISKET_PATH_GLOBALS extends Object
+-- jfield FREEBLISKET_PATH_GLOBALS INSTALLPATH XSLPATH TEMPLATEPATH STYLEPATH THEMEPATH DBINITPATH LINEDATAPATH CONFIGURATIONPATH USERCONFIGURATIONPATH CONTEXTCONFIGURATIONPATH LICENSEERRORPAGE ERRORPAGE
+global FREEBLISKET_PATH_GLOBALS__sinit: int64 = 0
+global FREEBLISKET_PATH_GLOBALS__sv_instance: int64 = 0
+function FREEBLISKET_PATH_GLOBALS__sget_instance(): int64
+	FREEBLISKET_PATH_GLOBALS__clinit()
+	return FREEBLISKET_PATH_GLOBALS__sv_instance
+end
+function FREEBLISKET_PATH_GLOBALS__sset_instance(v: int64): int64
+	FREEBLISKET_PATH_GLOBALS__clinit()
+	FREEBLISKET_PATH_GLOBALS__sv_instance = v
+	return v
+end
+function FREEBLISKET_PATH_GLOBALS__clinit(): int64
+	if (FREEBLISKET_PATH_GLOBALS__sinit ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__sinit = 1
+	Object__clinit()
+	FREEBLISKET_PATH_GLOBALS__sv_instance = FREEBLISKET_PATH_GLOBALS__new_0()
+	return 0
+end
+function FREEBLISKET_PATH_GLOBALS__initFields(this: int64): int64
+	FREEBLISKET_PATH_GLOBALS__uset_TEMPLATEPATH(this, jr_concat(jr_str("template"), jgetf_SEPARATOR(AbPathData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_STYLEPATH(this, (do local jv_t0: int64 = jr_concat(FREEBLISKET_PATH_GLOBALS__uget_TEMPLATEPATH(this), jr_str("style")) local jv_t1: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_THEMEPATH(this, (do local jv_t2: int64 = jr_concat(FREEBLISKET_PATH_GLOBALS__uget_STYLEPATH(this), jr_str("theme")) local jv_t3: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jr_concat(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_DBINITPATH(this, (do local jv_t4: int64 = jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str("db")) local jv_t5: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jr_concat(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_LINEDATAPATH(this, (do local jv_t6: int64 = jr_concat(jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()), jr_str("lineData")) local jv_t7: int64 = jgetf_SEPARATOR(AbPathData__s_getInstance_0()) in jr_concat(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_LICENSEERRORPAGE(this, jr_str("LicensingError.jsp"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_ERRORPAGE(this, jr_str("Error.jsp"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FREEBLISKET_PATH_GLOBALS__s_getInstance_0(): int64
+	FREEBLISKET_PATH_GLOBALS__clinit()
+	return FREEBLISKET_PATH_GLOBALS__sget_instance()
+end
+function FREEBLISKET_PATH_GLOBALS__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__initFields(this)
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("install"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_INSTALLPATH(this, jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_INIT_PATH(PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("views"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_XSLPATH(this, jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, FREEBLISKET_PATH_GLOBALS__uget_XSLPATH(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("configuration"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_CONFIGURATIONPATH(this, jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("user"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_USERCONFIGURATIONPATH(this, jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, FREEBLISKET_PATH_GLOBALS__uget_CONFIGURATIONPATH(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("context"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	FREEBLISKET_PATH_GLOBALS__uset_CONTEXTCONFIGURATIONPATH(this, jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_delete_2__hII(l_stringBuffer, 0, jm_length_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FREEBLISKET_PATH_GLOBALS__new_0(): int64
+	FREEBLISKET_PATH_GLOBALS__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FREEBLISKET_PATH_GLOBALS local jv_t1: int64 = jsize_FREEBLISKET_PATH_GLOBALS in jnew(jv_t0, jv_t1) end)
+	FREEBLISKET_PATH_GLOBALS__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

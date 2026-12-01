@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.input.automation
+-- jclass PointHelper extends Object
+global PointHelper__sinit: int64 = 0
+global PointHelper__sv_two: int64 = 0
+function PointHelper__sget_two(): int64
+	PointHelper__clinit()
+	return PointHelper__sv_two
+end
+function PointHelper__sset_two(v: int64): int64
+	PointHelper__clinit()
+	PointHelper__sv_two = v
+	return v
+end
+function PointHelper__clinit(): int64
+	if (PointHelper__sinit ~= 0) then
+		return 0
+	end
+	PointHelper__sinit = 1
+	Object__clinit()
+	PointHelper__sv_two = jd(2.0)
+	return 0
+end
+function PointHelper__initFields(this: int64): int64
+	return 0
+end
+function PointHelper__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PointHelper__initFields(this)
+	return 0
+end
+function PointHelper__new_0(): int64
+	PointHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PointHelper local jv_t1: int64 = jsize_PointHelper in jnew(jv_t0, jv_t1) end)
+	PointHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PointHelper__s_getCenterPoint_1__pO(p_rectangle: int64): int64
+	PointHelper__clinit()
+	local l_rectangle: int64 = p_rectangle
+	local l_x: int64 = jd((do local jl_t1: float64 = jf(jl2d(jm_getX_0(l_rectangle))) in (jl_t1 + jf(jd((do local jl_t0: float64 = jf(jl2d(jm_getWidth_0(l_rectangle))) in (jl_t0 / jf(PointHelper__sget_two())) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_y: int64 = jd((do local jl_t3: float64 = jf(jl2d(jm_getY_0(l_rectangle))) in (jl_t3 + jf(jd((do local jl_t2: float64 = jf(jl2d(jm_getHeight_0(l_rectangle))) in (jl_t2 / jf(PointHelper__sget_two())) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PointFactory__s_getInstance_2__hII(jr_d2i(l_x), jr_d2i(l_y))
+end
+

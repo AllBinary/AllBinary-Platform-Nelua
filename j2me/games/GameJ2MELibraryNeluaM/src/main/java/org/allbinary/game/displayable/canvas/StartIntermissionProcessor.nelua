@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass StartIntermissionProcessor extends Processor
+-- jfield StartIntermissionProcessor logUtil commonStrings gameCanvas WAIT
+global StartIntermissionProcessor__sinit: int64 = 0
+function StartIntermissionProcessor__clinit(): int64
+	if (StartIntermissionProcessor__sinit ~= 0) then
+		return 0
+	end
+	StartIntermissionProcessor__sinit = 1
+	Processor__clinit()
+	return 0
+end
+function StartIntermissionProcessor__initFields(this: int64): int64
+	StartIntermissionProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StartIntermissionProcessor__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StartIntermissionProcessor__uset_WAIT(this, 5000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StartIntermissionProcessor__init_1(this: int64, p_gameCanvas: int64): int64
+	local l_gameCanvas: int64 = p_gameCanvas
+	Processor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StartIntermissionProcessor__initFields(this)
+	StartIntermissionProcessor__uset_gameCanvas(this, l_gameCanvas)
+	return 0
+end
+function StartIntermissionProcessor__new_1(p_gameCanvas: int64): int64
+	StartIntermissionProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StartIntermissionProcessor local jv_t1: int64 = jsize_StartIntermissionProcessor in jnew(jv_t0, jv_t1) end)
+	StartIntermissionProcessor__init_1(this, p_gameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StartIntermissionProcessor__m_process_0(this: int64): int64
+	if jt((do local jv_t0: int64 = jm_getTimeDelayHelper_0(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this))) local jv_t1: int64 = StartIntermissionProcessor__uget_WAIT(this) in jm_isElapsedTNT_1__hL(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = StartIntermissionProcessor__uget_logUtil(this) local jv_t3: int64 = jr_str("Intermission End") local jv_t4: int64 = this local jv_t5: int64 = jgetf_PROCESS(StartIntermissionProcessor__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setEnabled_1__hZ(jm_getStartIntermissionInterface_0(StartIntermissionProcessor__uget_gameCanvas(this)), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

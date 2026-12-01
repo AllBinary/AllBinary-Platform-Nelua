@@ -1,0 +1,175 @@
+-- jpackage org.allbinary.logic.string.tokens
+-- jclass Tokenizer extends Object
+-- jfield Tokenizer sep endSep
+global Tokenizer__sinit: int64 = 0
+function Tokenizer__clinit(): int64
+	if (Tokenizer__sinit ~= 0) then
+		return 0
+	end
+	Tokenizer__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Tokenizer__initFields(this: int64): int64
+	Tokenizer__uset_endSep(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Tokenizer__init_1(this: int64, p_sep: int64): int64
+	local l_sep: int64 = p_sep
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Tokenizer__initFields(this)
+	if ((do local jv_t0: int64 = TsUtil__s_getInstance_0() local jv_t1: int64 = l_sep local jv_t2: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_compareTo_2__hSS(jv_t0, jv_t1, jv_t2) end) == 0) then
+		jthrow(Exception__new_1(jr_str("Sep provided is not valid")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	Tokenizer__uset_sep(this, l_sep)
+	return 0
+end
+function Tokenizer__new_1(p_sep: int64): int64
+	Tokenizer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Tokenizer local jv_t1: int64 = jsize_Tokenizer in jnew(jv_t0, jv_t1) end)
+	Tokenizer__init_1(this, p_sep)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Tokenizer__m_setSep_1__pS(this: int64, p_sep: int64): int64
+	local l_sep: int64 = p_sep
+	Tokenizer__uset_sep(this, l_sep)
+	return 0
+end
+function Tokenizer__m_setEndSep_1__pS(this: int64, p_endSep: int64): int64
+	local l_endSep: int64 = p_endSep
+	Tokenizer__uset_endSep(this, l_endSep)
+	return 0
+end
+function Tokenizer__m_getInsideSep_1__pS(this: int64, p_string: int64): int64
+	local l_string: int64 = p_string
+	local l_tokenList: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	local l_size: int64 = jm_length_0(l_string)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while (l_index < l_size) do
+		l_index = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_index ~= (-1)) then
+			local l_end: int64 = (do local jv_t0: int64 = l_string local jv_t1: int64 = Tokenizer__uget_endSep(this) local jv_t2: int64 = ji((l_index + jm_length_0(Tokenizer__uget_sep(this)))) in jm_indexOf_2__hSI(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_end ~= (-1)) then
+				jm_add_1__hS(l_tokenList, (do local jv_t3: int64 = l_string local jv_t4: int64 = ji((l_index + jm_length_0(Tokenizer__uget_sep(this)))) local jv_t5: int64 = ji((l_end - (ji((jm_length_0(Tokenizer__uget_endSep(this)) - 1))))) in jm_substring_2__hII(jv_t3, jv_t4, jv_t5) end))
+				if (jexc ~= 0) then
+					break
+				end
+				l_index = ji((l_end + jm_length_0(Tokenizer__uget_endSep(this))))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+			end
+		else
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_tokenList
+end
+function Tokenizer__m_getTokensFromString_2__pSO(this: int64, p_string: int64, p_tokenVector: int64): int64
+	local l_string: int64 = p_string
+	local l_tokenVector: int64 = p_tokenVector
+	local l_index: int64 = 0
+	local l_end: int64 = 0
+	while (l_index < jm_length_0(l_string)) do
+		l_end = jm_indexOf_2__hSI(l_string, Tokenizer__uget_sep(this), l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_end ~= (-1)) then
+			jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, l_end))
+			if (jexc ~= 0) then
+				break
+			end
+			l_index = ji((l_end + jm_length_0(Tokenizer__uget_sep(this))))
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_add_1__hS(l_tokenVector, jm_substring_2__hII(l_string, l_index, jm_length_0(l_string)))
+			if (jexc ~= 0) then
+				break
+			end
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_tokenVector
+end
+function Tokenizer__m_getTokens_1__pO(this: int64, p_stringVector: int64): int64
+	local l_stringVector: int64 = p_stringVector
+	local l_tokenHashtable: int64 = jm_createHashtable_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_string: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_end: int64 = 0
+	local l_size: int64 = jm_size_0(l_stringVector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69647: boolean = true
+		while true do
+			if (not jfirst_N69647) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69647 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_string = jr_aget(jgetf_objectArray(l_stringVector), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_end = jm_indexOf_1__hS(l_string, Tokenizer__uget_sep(this))
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_end >= 0) then
+				do local jv_t0: int64 = l_tokenHashtable local jv_t1: int64 = jm_substring_2__hII(l_string, 0, l_end) local jv_t2: int64 = jm_substring_2__hII(l_string, ji((l_end + 1)), jm_length_0(l_string)) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_tokenHashtable
+end
+

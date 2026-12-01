@@ -1,0 +1,90 @@
+-- jpackage org.allbinary.game.identification
+-- jclass Group extends Object implements GroupInterface
+-- jfield Group name teamId string
+global Group__sinit: int64 = 0
+function Group__clinit(): int64
+	if (Group__sinit ~= 0) then
+		return 0
+	end
+	Group__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Group__initFields(this: int64): int64
+	Group__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Group__uset_string(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Group__init_2(this: int64, p_teamName: int64, p_teamId: int64): int64
+	local l_teamName: int64 = p_teamName
+	local l_teamId: int64 = p_teamId
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Group__initFields(this)
+	Group__uset_teamId(this, l_teamId)
+	jm_setName_1__hS(this, l_teamName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Group__new_2(p_teamName: int64, p_teamId: int64): int64
+	Group__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Group local jv_t1: int64 = jsize_Group in jnew(jv_t0, jv_t1) end)
+	Group__init_2(this, p_teamName, p_teamId)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Group__m_getGroupName_0(this: int64): int64
+	return Group__uget_name(this)
+end
+function Group__m_setName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	Group__uset_name(this, l_name)
+	local l_groupCommonFactory: int64 = GroupCommonFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_GROUP_NAME_LABEL(l_groupCommonFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, Group__uget_name(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_ID_LABEL(l_groupCommonFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendshort_1__hI(l_stringBuffer, Group__uget_teamId(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	Group__uset_string(this, jm_toString_0(l_stringBuffer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Group__m_getGroupId_0(this: int64): int64
+	return Group__uget_teamId(this)
+end
+function Group__m_toString_0(this: int64): int64
+	return Group__uget_string(this)
+end
+

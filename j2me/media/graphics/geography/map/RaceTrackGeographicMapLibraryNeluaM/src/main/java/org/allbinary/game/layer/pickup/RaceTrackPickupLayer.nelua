@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.game.layer.pickup
+-- jclass RaceTrackPickupLayer extends PickupLayer
+-- jfield RaceTrackPickupLayer viewPositionEventHandler
+global RaceTrackPickupLayer__sinit: int64 = 0
+global RaceTrackPickupLayer__sv_NAME: int64 = 0
+function RaceTrackPickupLayer__sget_NAME(): int64
+	RaceTrackPickupLayer__clinit()
+	return RaceTrackPickupLayer__sv_NAME
+end
+function RaceTrackPickupLayer__sset_NAME(v: int64): int64
+	RaceTrackPickupLayer__clinit()
+	RaceTrackPickupLayer__sv_NAME = v
+	return v
+end
+function RaceTrackPickupLayer__clinit(): int64
+	if (RaceTrackPickupLayer__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackPickupLayer__sinit = 1
+	PickupLayer__clinit()
+	RaceTrackPickupLayer__sv_NAME = jr_str("RaceTrackPickupLayer")
+	return 0
+end
+function RaceTrackPickupLayer__initFields(this: int64): int64
+	RaceTrackPickupLayer__uset_viewPositionEventHandler(this, ViewPositionEventHandler__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTrackPickupLayer__init_0(this: int64): int64
+	do local jv_t0: int64 = this local jv_t1: int64 = RaceTrackPickupLayer__uget_NAME(this) local jv_t2: int64 = RemoteInfo__sget_REMOTE_INFO() local jv_t3: int64 = CountedPickedUpLayerInterfaceFactory__sget_NULL_COUNTED_PICKUP_LAYER_FACTORY() local jv_t4: int64 = jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0) local jv_t5: int64 = Rectangle__new_3(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 0, 0) local jv_t6: int64 = TileLayerPositionIntoViewPosition__new_0() PickupLayer__init_7(jv_t0, jv_t1, jv_t2, 0, jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackPickupLayer__initFields(this)
+	return 0
+end
+function RaceTrackPickupLayer__new_0(): int64
+	RaceTrackPickupLayer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTrackPickupLayer local jv_t1: int64 = jsize_RaceTrackPickupLayer in jnew(jv_t0, jv_t1) end)
+	RaceTrackPickupLayer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceTrackPickupLayer__m_setTiledLayer_1__pO(this: int64, p_tiledLayer: int64): int64
+	local l_tiledLayer: int64 = p_tiledLayer
+	local l_viewPosition: int64 = jm_getViewPosition_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTiledLayer_1__hO(l_viewPosition, l_tiledLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler(this), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTrackPickupLayer__m_setDestroyed_1__pZ(this: int64, p_destroyed: int64): int64
+	local l_destroyed: int64 = p_destroyed
+	PickupLayer__m_setDestroyed_1__hZ(this, l_destroyed)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isDestroyed_0(this)) then
+		jm_removeListener_1__hO(RaceTrackPickupLayer__uget_viewPositionEventHandler(this), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

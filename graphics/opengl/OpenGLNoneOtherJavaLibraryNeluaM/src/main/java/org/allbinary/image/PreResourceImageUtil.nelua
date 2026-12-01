@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.image
+-- jclass PreResourceImageUtil extends Object
+global PreResourceImageUtil__sinit: int64 = 0
+global PreResourceImageUtil__sv_instance: int64 = 0
+function PreResourceImageUtil__sget_instance(): int64
+	PreResourceImageUtil__clinit()
+	return PreResourceImageUtil__sv_instance
+end
+function PreResourceImageUtil__sset_instance(v: int64): int64
+	PreResourceImageUtil__clinit()
+	PreResourceImageUtil__sv_instance = v
+	return v
+end
+function PreResourceImageUtil__clinit(): int64
+	if (PreResourceImageUtil__sinit ~= 0) then
+		return 0
+	end
+	PreResourceImageUtil__sinit = 1
+	Object__clinit()
+	PreResourceImageUtil__sv_instance = PreResourceImageUtil__new_0()
+	return 0
+end
+function PreResourceImageUtil__initFields(this: int64): int64
+	return 0
+end
+function PreResourceImageUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PreResourceImageUtil__initFields(this)
+end
+function PreResourceImageUtil__new_0(): int64
+	PreResourceImageUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreResourceImageUtil local jv_t1: int64 = jsize_PreResourceImageUtil in jnew(jv_t0, jv_t1) end)
+	PreResourceImageUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreResourceImageUtil__s_getInstance_0(): int64
+	PreResourceImageUtil__clinit()
+	return PreResourceImageUtil__sget_instance()
+end
+function PreResourceImageUtil__m_encapsulate_1__pO(this: int64, p_image: int64): int64
+	local l_image: int64 = p_image
+	return l_image
+end
+function PreResourceImageUtil__m_updateGL_2__pOO(this: int64, p_gl: int64, p_image: int64): int64
+	local l_gl: int64 = p_gl
+	local l_image: int64 = p_image
+	return 0
+end
+function PreResourceImageUtil__m_update_2__pOO(this: int64, p_graphics: int64, p_image: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_image: int64 = p_image
+	return 0
+end
+

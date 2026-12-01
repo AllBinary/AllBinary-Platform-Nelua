@@ -1,0 +1,202 @@
+-- jpackage org.allbinary.configuration
+-- jclass ApplicationConfiguration extends Object
+-- jfield ApplicationConfiguration logUtil fullscreen showTitleBar progressBarView
+global ApplicationConfiguration__sinit: int64 = 0
+global ApplicationConfiguration__sv_instance: int64 = 0
+function ApplicationConfiguration__sget_instance(): int64
+	ApplicationConfiguration__clinit()
+	return ApplicationConfiguration__sv_instance
+end
+function ApplicationConfiguration__sset_instance(v: int64): int64
+	ApplicationConfiguration__clinit()
+	ApplicationConfiguration__sv_instance = v
+	return v
+end
+function ApplicationConfiguration__clinit(): int64
+	if (ApplicationConfiguration__sinit ~= 0) then
+		return 0
+	end
+	ApplicationConfiguration__sinit = 1
+	Object__clinit()
+	ApplicationConfiguration__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function ApplicationConfiguration__initFields(this: int64): int64
+	ApplicationConfiguration__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ApplicationConfiguration__uset_fullscreen(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ApplicationConfiguration__uset_showTitleBar(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ApplicationConfiguration__uset_progressBarView(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ApplicationConfiguration__s_getInstance_0(): int64
+	ApplicationConfiguration__clinit()
+	if (do local jl_t0: int64 = ApplicationConfiguration__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		ApplicationConfiguration__sset_instance(ApplicationConfiguration__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return ApplicationConfiguration__sget_instance()
+end
+function ApplicationConfiguration__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ApplicationConfiguration__initFields(this)
+	while true do
+		jm_read_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = ApplicationConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ApplicationConfiguration__new_0(): int64
+	ApplicationConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ApplicationConfiguration local jv_t1: int64 = jsize_ApplicationConfiguration in jnew(jv_t0, jv_t1) end)
+	ApplicationConfiguration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ApplicationConfiguration__m_read_0(this: int64): int64
+	jm_setFullscreen_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProgressBarView_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setShowTitleBar_1__hZ(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ApplicationConfiguration__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Read Configuration: "), jm_toString_0(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("read") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ApplicationConfiguration__m_write_0(this: int64): int64
+	return 0
+end
+function ApplicationConfiguration__m_update_1__pO(this: int64, p_gameFeature: int64): int64
+	local l_gameFeature: int64 = p_gameFeature
+	if (l_gameFeature == jgetf_FULL_SCREEN(MainFeatureFactory__s_getInstance_0())) then
+		local l_features: int64 = Features__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		if jt(jm_isFeature_1__hO(l_features, l_gameFeature)) then
+			if jt(jnot(jm_isFullscreen_0(this))) then
+				jm_setFullscreen_1__hZ(this, 1)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_write_0(this)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		else
+			if jt(jm_isFullscreen_0(this)) then
+				jm_setFullscreen_1__hZ(this, 0)
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_write_0(this)
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+function ApplicationConfiguration__m_setFullscreen_1__pZ(this: int64, p_fullscreen: int64): int64
+	local l_fullscreen: int64 = p_fullscreen
+	ApplicationConfiguration__uset_fullscreen(this, l_fullscreen)
+	return 0
+end
+function ApplicationConfiguration__m_isFullscreen_0(this: int64): int64
+	return ApplicationConfiguration__uget_fullscreen(this)
+end
+function ApplicationConfiguration__m_setShowTitleBar_1__pZ(this: int64, p_showTitleBar: int64): int64
+	local l_showTitleBar: int64 = p_showTitleBar
+	ApplicationConfiguration__uset_showTitleBar(this, l_showTitleBar)
+	return 0
+end
+function ApplicationConfiguration__m_isShowTitleBar_0(this: int64): int64
+	return ApplicationConfiguration__uget_showTitleBar(this)
+end
+function ApplicationConfiguration__m_setProgressBarView_1__pZ(this: int64, p_progressBarView: int64): int64
+	local l_progressBarView: int64 = p_progressBarView
+	ApplicationConfiguration__uset_progressBarView(this, l_progressBarView)
+	return 0
+end
+function ApplicationConfiguration__m_isProgressBarView_0(this: int64): int64
+	return ApplicationConfiguration__uget_progressBarView(this)
+end
+function ApplicationConfiguration__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("isFullscreen: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isFullscreen_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" isProgressBarView: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isProgressBarView_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" isShowTitleBar: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isShowTitleBar_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

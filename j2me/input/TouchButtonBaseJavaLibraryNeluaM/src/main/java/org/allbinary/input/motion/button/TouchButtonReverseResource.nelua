@@ -1,0 +1,47 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonReverseResource extends TouchButtonResource
+global TouchButtonReverseResource__sinit: int64 = 0
+global TouchButtonReverseResource__sv_instance: int64 = 0
+function TouchButtonReverseResource__sget_instance(): int64
+	TouchButtonReverseResource__clinit()
+	return TouchButtonReverseResource__sv_instance
+end
+function TouchButtonReverseResource__sset_instance(v: int64): int64
+	TouchButtonReverseResource__clinit()
+	TouchButtonReverseResource__sv_instance = v
+	return v
+end
+function TouchButtonReverseResource__clinit(): int64
+	if (TouchButtonReverseResource__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonReverseResource__sinit = 1
+	TouchButtonResource__clinit()
+	TouchButtonReverseResource__sv_instance = TouchButtonReverseResource__new_0()
+	return 0
+end
+function TouchButtonReverseResource__initFields(this: int64): int64
+	return 0
+end
+function TouchButtonReverseResource__s_getInstance_0(): int64
+	TouchButtonReverseResource__clinit()
+	return TouchButtonReverseResource__sget_instance()
+end
+function TouchButtonReverseResource__init_0(this: int64): int64
+	TouchButtonResource__init_2(this, jr_str("/touch_button_reverse_64_by_64.png"), jr_str("/touch_button_reverse_hint_64_by_64.png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonReverseResource__initFields(this)
+	return 0
+end
+function TouchButtonReverseResource__new_0(): int64
+	TouchButtonReverseResource__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonReverseResource local jv_t1: int64 = jsize_TouchButtonReverseResource in jnew(jv_t0, jv_t1) end)
+	TouchButtonReverseResource__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

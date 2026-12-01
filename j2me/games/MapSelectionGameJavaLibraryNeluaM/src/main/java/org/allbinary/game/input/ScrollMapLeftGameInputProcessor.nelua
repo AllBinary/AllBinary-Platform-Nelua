@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.game.input
+-- jclass ScrollMapLeftGameInputProcessor extends ScrollMapGameInputProcessor
+global ScrollMapLeftGameInputProcessor__sinit: int64 = 0
+function ScrollMapLeftGameInputProcessor__clinit(): int64
+	if (ScrollMapLeftGameInputProcessor__sinit ~= 0) then
+		return 0
+	end
+	ScrollMapLeftGameInputProcessor__sinit = 1
+	ScrollMapGameInputProcessor__clinit()
+	return 0
+end
+function ScrollMapLeftGameInputProcessor__initFields(this: int64): int64
+	return 0
+end
+function ScrollMapLeftGameInputProcessor__init_1(this: int64, p_scrollMapPlayerGameInput: int64): int64
+	local l_scrollMapPlayerGameInput: int64 = p_scrollMapPlayerGameInput
+	ScrollMapGameInputProcessor__init_1(this, l_scrollMapPlayerGameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScrollMapLeftGameInputProcessor__initFields(this)
+	return 0
+end
+function ScrollMapLeftGameInputProcessor__new_1(p_scrollMapPlayerGameInput: int64): int64
+	ScrollMapLeftGameInputProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScrollMapLeftGameInputProcessor local jv_t1: int64 = jsize_ScrollMapLeftGameInputProcessor in jnew(jv_t0, jv_t1) end)
+	ScrollMapLeftGameInputProcessor__init_1(this, p_scrollMapPlayerGameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScrollMapLeftGameInputProcessor__m_processEvent_2__pOO(this: int64, p_allbinaryLayerManager: int64, p_gameKeyEvent: int64): int64
+	local l_allbinaryLayerManager: int64 = p_allbinaryLayerManager
+	local l_gameKeyEvent: int64 = p_gameKeyEvent
+	jm_left_0(ScrollMapLeftGameInputProcessor__uget_scrollMapPlayerGameInput(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

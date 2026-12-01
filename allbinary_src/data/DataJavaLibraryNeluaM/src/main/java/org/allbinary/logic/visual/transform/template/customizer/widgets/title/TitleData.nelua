@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.logic.visual.transform.template.customizer.widgets.title
+-- jclass TitleData extends Object
+-- jfield TitleData NAME TEXT VIEWNAMEKEY MAXLEN
+global TitleData__sinit: int64 = 0
+global TitleData__sv_instance: int64 = 0
+function TitleData__sget_instance(): int64
+	TitleData__clinit()
+	return TitleData__sv_instance
+end
+function TitleData__sset_instance(v: int64): int64
+	TitleData__clinit()
+	TitleData__sv_instance = v
+	return v
+end
+function TitleData__clinit(): int64
+	if (TitleData__sinit ~= 0) then
+		return 0
+	end
+	TitleData__sinit = 1
+	Object__clinit()
+	TitleData__sv_instance = TitleData__new_0()
+	return 0
+end
+function TitleData__initFields(this: int64): int64
+	TitleData__uset_NAME(this, jr_str("TITLE_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleData__uset_TEXT(this, jr_str("TITLE_TEXT"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleData__uset_VIEWNAMEKEY(this, jr_str("Title"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleData__uset_MAXLEN(this, 255)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TitleData__s_getInstance_0(): int64
+	TitleData__clinit()
+	return TitleData__sget_instance()
+end
+function TitleData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TitleData__initFields(this)
+	return 0
+end
+function TitleData__new_0(): int64
+	TitleData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TitleData local jv_t1: int64 = jsize_TitleData in jnew(jv_t0, jv_t1) end)
+	TitleData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,328 @@
+-- jpackage org.allbinary.game.layer.waypoint
+-- jclass WaypointSelectedLogHelper extends WaypointLogHelper
+-- jfield WaypointSelectedLogHelper logUtil commonSeps stringUtil
+global WaypointSelectedLogHelper__sinit: int64 = 0
+global WaypointSelectedLogHelper__sv_instanceC: int64 = 0
+function WaypointSelectedLogHelper__sget_instanceC(): int64
+	WaypointSelectedLogHelper__clinit()
+	return WaypointSelectedLogHelper__sv_instanceC
+end
+function WaypointSelectedLogHelper__sset_instanceC(v: int64): int64
+	WaypointSelectedLogHelper__clinit()
+	WaypointSelectedLogHelper__sv_instanceC = v
+	return v
+end
+function WaypointSelectedLogHelper__clinit(): int64
+	if (WaypointSelectedLogHelper__sinit ~= 0) then
+		return 0
+	end
+	WaypointSelectedLogHelper__sinit = 1
+	WaypointLogHelper__clinit()
+	WaypointSelectedLogHelper__sv_instanceC = WaypointSelectedLogHelper__new_0()
+	return 0
+end
+function WaypointSelectedLogHelper__initFields(this: int64): int64
+	WaypointSelectedLogHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointSelectedLogHelper__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	WaypointSelectedLogHelper__uset_stringUtil(this, StringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__init_0(this: int64): int64
+	WaypointLogHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return WaypointSelectedLogHelper__initFields(this)
+end
+function WaypointSelectedLogHelper__new_0(): int64
+	WaypointSelectedLogHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WaypointSelectedLogHelper local jv_t1: int64 = jsize_WaypointSelectedLogHelper in jnew(jv_t0, jv_t1) end)
+	WaypointSelectedLogHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WaypointSelectedLogHelper__s_getInstance_0(): int64
+	WaypointSelectedLogHelper__clinit()
+	return WaypointSelectedLogHelper__sget_instanceC()
+end
+function WaypointSelectedLogHelper__m_onWaypointEvent_2__pOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_advancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_advancedRTSGameLayer: int64 = p_advancedRTSGameLayer
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" onWaypointEvent: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_advancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getParentLayer_0(l_advancedRTSGameLayer) ~= 0) then
+		jm_append_1__hS(l_stringBuffer, jr_str(" With Parent: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getParentLayer_0(l_advancedRTSGameLayer)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t0: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("onWaypointEvent") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_addWaypointFromBuilding_2__pOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_advancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_advancedRTSGameLayer: int64 = p_advancedRTSGameLayer
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Adding Waypoint: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_advancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getParentLayer_0(l_advancedRTSGameLayer) ~= 0) then
+		jm_append_1__hS(l_stringBuffer, jr_str(" With Parent: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_getName_0(jm_getParentLayer_0(l_advancedRTSGameLayer)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t0: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: onWaypointEvent") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_addWaypointFromBuildingList_3__pOOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_advancedRTSGameLayer: int64, p_list: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_advancedRTSGameLayer: int64 = p_advancedRTSGameLayer
+	local l_list: int64 = p_list
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Waypoints: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(WaypointSelectedLogHelper__uget_stringUtil(this), l_list))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: onWaypointEvent") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_insertWaypoint_4__pOIOS(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_index: int64, p_rtsLayer: int64, p_waypointName: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_index: int64 = p_index
+	local l_rtsLayer: int64 = p_rtsLayer
+	local l_waypointName: int64 = p_waypointName
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(WaypointSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_waypointName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Insert: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_rtsLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" for Waypoint: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: insertWaypoint") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_insertWaypointList_5__pOIOSO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_index: int64, p_rtsLayer: int64, p_waypointName: int64, p_list: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_index: int64 = p_index
+	local l_rtsLayer: int64 = p_rtsLayer
+	local l_waypointName: int64 = p_waypointName
+	local l_list: int64 = p_list
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(WaypointSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_waypointName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Insert: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_rtsLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Waypoints: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(WaypointSelectedLogHelper__uget_stringUtil(this), l_list))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: insertWaypoint") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_setRandomGeographicMapCellHistoryList_2__pOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_pathsList: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_pathsList: int64 = p_pathsList
+	local l_size: int64 = jm_size_0(l_pathsList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_associatedAdvancedRTSGameLayer))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(WaypointSelectedLogHelper__uget_commonSeps(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_START(CommonLabels__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" -> "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(WaypointSelectedLogHelper__uget_stringUtil(this), l_pathsList))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("selected: setRandomGeographicMapCellHistory") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_moveAwayFromBuilding_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" Trying to move away from building"))) local jv_t4: int64 = this local jv_t5: int64 = jr_str("selected: moveAwayFromBuilding") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_needToMove_2__pOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_unitWaypointBehavior: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_unitWaypointBehavior: int64 = p_unitWaypointBehavior
+	do local jv_t4: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getMovementLogicAsString_0(l_unitWaypointBehavior) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("needToMove") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_setRandomGeographicMapCellHistory_1__pO(this: int64, p_associatedAdvancedRTSGameLayer: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	do local jv_t2: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" pathsList is null"))) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setRandomGeographicMapCellHistory") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_setCurrentPathGeographicMapCellPosition_3__pOOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_existingCurrentPathGeographicMapCellPosition: int64, p_currentPathGeographicMapCellPosition: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_existingCurrentPathGeographicMapCellPosition: int64 = p_existingCurrentPathGeographicMapCellPosition
+	local l_currentPathGeographicMapCellPosition: int64 = p_currentPathGeographicMapCellPosition
+	if (l_existingCurrentPathGeographicMapCellPosition == 0) then
+		do local jv_t4: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" currentPathGeographicMapCellPosition: ")) local jv_t3: int64 = jm_toString_1__hO(WaypointSelectedLogHelper__uget_stringUtil(this), l_currentPathGeographicMapCellPosition) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("setCurrentPathGeographicMapCellPosition") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function WaypointSelectedLogHelper__m_setNextUnvisitedPathGeographicMapCellPosition_3__pOOO(this: int64, p_associatedAdvancedRTSGameLayer: int64, p_existingNextUnvisitedPathGeographicMapCellPosition: int64, p_nextUnvisitedPathGeographicMapCellPosition: int64): int64
+	local l_associatedAdvancedRTSGameLayer: int64 = p_associatedAdvancedRTSGameLayer
+	local l_existingNextUnvisitedPathGeographicMapCellPosition: int64 = p_existingNextUnvisitedPathGeographicMapCellPosition
+	local l_nextUnvisitedPathGeographicMapCellPosition: int64 = p_nextUnvisitedPathGeographicMapCellPosition
+	if (l_existingNextUnvisitedPathGeographicMapCellPosition ~= l_nextUnvisitedPathGeographicMapCellPosition) then
+		do local jv_t4: int64 = WaypointSelectedLogHelper__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_getName_0(l_associatedAdvancedRTSGameLayer) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str(" nextUnvisitedPathGeographicMapCellPosition: ")) local jv_t3: int64 = jm_toString_1__hO(WaypointSelectedLogHelper__uget_stringUtil(this), l_nextUnvisitedPathGeographicMapCellPosition) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("setNextUnvisitedPathGeographicMapCellPosition") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

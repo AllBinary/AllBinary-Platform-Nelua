@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.business.context.modules.storefront.statistics.users
+-- jclass StoreFrontUsersStatisticsData extends Object
+-- jfield StoreFrontUsersStatisticsData NAME NUMBEROFUSERS
+global StoreFrontUsersStatisticsData__sinit: int64 = 0
+global StoreFrontUsersStatisticsData__sv_instance: int64 = 0
+function StoreFrontUsersStatisticsData__sget_instance(): int64
+	StoreFrontUsersStatisticsData__clinit()
+	return StoreFrontUsersStatisticsData__sv_instance
+end
+function StoreFrontUsersStatisticsData__sset_instance(v: int64): int64
+	StoreFrontUsersStatisticsData__clinit()
+	StoreFrontUsersStatisticsData__sv_instance = v
+	return v
+end
+function StoreFrontUsersStatisticsData__clinit(): int64
+	if (StoreFrontUsersStatisticsData__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontUsersStatisticsData__sinit = 1
+	Object__clinit()
+	StoreFrontUsersStatisticsData__sv_instance = StoreFrontUsersStatisticsData__new_0()
+	return 0
+end
+function StoreFrontUsersStatisticsData__initFields(this: int64): int64
+	StoreFrontUsersStatisticsData__uset_NAME(this, jr_str("STOREFRONT_USERS_STATISTICS_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontUsersStatisticsData__uset_NUMBEROFUSERS(this, jr_str("STOREFRONT_USERS_STATISTICS_NUMBER_OF_USERS"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontUsersStatisticsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontUsersStatisticsData__initFields(this)
+	return 0
+end
+function StoreFrontUsersStatisticsData__new_0(): int64
+	StoreFrontUsersStatisticsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontUsersStatisticsData local jv_t1: int64 = jsize_StoreFrontUsersStatisticsData in jnew(jv_t0, jv_t1) end)
+	StoreFrontUsersStatisticsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StoreFrontUsersStatisticsData__s_getInstance_0(): int64
+	StoreFrontUsersStatisticsData__clinit()
+	return StoreFrontUsersStatisticsData__sget_instance()
+end
+

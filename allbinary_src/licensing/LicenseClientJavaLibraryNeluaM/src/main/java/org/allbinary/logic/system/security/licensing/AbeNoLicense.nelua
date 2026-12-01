@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass AbeNoLicense extends Object implements AbeLicenseInterface
+-- jfield AbeNoLicense serverVector
+global AbeNoLicense__sinit: int64 = 0
+global AbeNoLicense__sv_abeNoLicense: int64 = 0
+function AbeNoLicense__sget_abeNoLicense(): int64
+	AbeNoLicense__clinit()
+	return AbeNoLicense__sv_abeNoLicense
+end
+function AbeNoLicense__sset_abeNoLicense(v: int64): int64
+	AbeNoLicense__clinit()
+	AbeNoLicense__sv_abeNoLicense = v
+	return v
+end
+function AbeNoLicense__clinit(): int64
+	if (AbeNoLicense__sinit ~= 0) then
+		return 0
+	end
+	AbeNoLicense__sinit = 1
+	Object__clinit()
+	AbeNoLicense__sv_abeNoLicense = AbeNoLicense__new_0()
+	return 0
+end
+function AbeNoLicense__initFields(this: int64): int64
+	AbeNoLicense__uset_serverVector(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbeNoLicense__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbeNoLicense__initFields(this)
+	return 0
+end
+function AbeNoLicense__new_0(): int64
+	AbeNoLicense__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbeNoLicense local jv_t1: int64 = jsize_AbeNoLicense in jnew(jv_t0, jv_t1) end)
+	AbeNoLicense__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbeNoLicense__s_getInstance_0(): int64
+	AbeNoLicense__clinit()
+	return AbeNoLicense__sget_abeNoLicense()
+end
+function AbeNoLicense__m_hasKey_0(this: int64): int64
+	return 0
+end
+function AbeNoLicense__m_getKey_1__pS(this: int64, p_keyName: int64): int64
+	local l_keyName: int64 = p_keyName
+	return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+end
+function AbeNoLicense__m_getLicenseId_0(this: int64): int64
+	return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+end
+function AbeNoLicense__m_getSpecial_0(this: int64): int64
+	return jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+end
+function AbeNoLicense__m_getServers_0(this: int64): int64
+	return AbeNoLicense__uget_serverVector(this)
+end
+function AbeNoLicense__m_isValid_0(this: int64): int64
+	return 0
+end
+function AbeNoLicense__m_getLicenseType_0(this: int64): int64
+	return jgetf_UNKNOWN(LicenseTypeFactory__s_getInstance_0())
+end
+

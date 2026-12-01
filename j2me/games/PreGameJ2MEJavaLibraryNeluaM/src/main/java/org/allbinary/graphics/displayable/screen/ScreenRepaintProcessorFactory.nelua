@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.graphics.displayable.screen
+-- jclass ScreenRepaintProcessorFactory extends Object
+global ScreenRepaintProcessorFactory__sinit: int64 = 0
+global ScreenRepaintProcessorFactory__sv_instance: int64 = 0
+function ScreenRepaintProcessorFactory__sget_instance(): int64
+	ScreenRepaintProcessorFactory__clinit()
+	return ScreenRepaintProcessorFactory__sv_instance
+end
+function ScreenRepaintProcessorFactory__sset_instance(v: int64): int64
+	ScreenRepaintProcessorFactory__clinit()
+	ScreenRepaintProcessorFactory__sv_instance = v
+	return v
+end
+function ScreenRepaintProcessorFactory__clinit(): int64
+	if (ScreenRepaintProcessorFactory__sinit ~= 0) then
+		return 0
+	end
+	ScreenRepaintProcessorFactory__sinit = 1
+	Object__clinit()
+	ScreenRepaintProcessorFactory__sv_instance = ScreenRepaintProcessorFactory__new_0()
+	return 0
+end
+function ScreenRepaintProcessorFactory__initFields(this: int64): int64
+	return 0
+end
+function ScreenRepaintProcessorFactory__s_getInstance_0(): int64
+	ScreenRepaintProcessorFactory__clinit()
+	return ScreenRepaintProcessorFactory__sget_instance()
+end
+function ScreenRepaintProcessorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ScreenRepaintProcessorFactory__initFields(this)
+	return 0
+end
+function ScreenRepaintProcessorFactory__new_0(): int64
+	ScreenRepaintProcessorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScreenRepaintProcessorFactory local jv_t1: int64 = jsize_ScreenRepaintProcessorFactory in jnew(jv_t0, jv_t1) end)
+	ScreenRepaintProcessorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScreenRepaintProcessorFactory__m_create_1__pO(this: int64, p_displayable: int64): int64
+	local l_displayable: int64 = p_displayable
+	if jt(jnot(J2MEUtil__s_isJ2ME_0())) then
+		return ScreenRepaintProcessor__new_1(l_displayable)
+	else
+		return Processor__s_getInstance_0()
+	end
+	return 0
+end
+

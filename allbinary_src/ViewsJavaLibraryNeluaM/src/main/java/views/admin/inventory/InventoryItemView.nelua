@@ -1,0 +1,281 @@
+-- jpackage views.admin.inventory
+-- jclass InventoryItemView extends HttpStoreComponentView implements RequestMapInterface
+-- jfield InventoryItemView logUtil basicItemData request imageFileName mediaData itemInterface downloadableItemVector requestHashMap
+global InventoryItemView__sinit: int64 = 0
+global InventoryItemView__sv_TYPE_ID: int64 = 0
+function InventoryItemView__sget_TYPE_ID(): int64
+	InventoryItemView__clinit()
+	return InventoryItemView__sv_TYPE_ID
+end
+function InventoryItemView__sset_TYPE_ID(v: int64): int64
+	InventoryItemView__clinit()
+	InventoryItemView__sv_TYPE_ID = v
+	return v
+end
+function InventoryItemView__clinit(): int64
+	if (InventoryItemView__sinit ~= 0) then
+		return 0
+	end
+	InventoryItemView__sinit = 1
+	HttpStoreComponentView__clinit()
+	InventoryItemView__sv_TYPE_ID = 10
+	return 0
+end
+function InventoryItemView__initFields(this: int64): int64
+	InventoryItemView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryItemView__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryItemView__initFields(this)
+	InventoryItemView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__new_1(p_transformInfoInterface: int64): int64
+	InventoryItemView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryItemView local jv_t1: int64 = jsize_InventoryItemView in jnew(jv_t0, jv_t1) end)
+	InventoryItemView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryItemView__init_2(this: int64, p_transformInfoInterface: int64, p_empty: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_empty: int64 = p_empty
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryItemView__initFields(this)
+	InventoryItemView__uset_request(this, jm_getRequest_0(jm_getPageContext_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__new_2(p_transformInfoInterface: int64, p_empty: int64): int64
+	InventoryItemView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryItemView local jv_t1: int64 = jsize_InventoryItemView in jnew(jv_t0, jv_t1) end)
+	InventoryItemView__init_2(this, p_transformInfoInterface, p_empty)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryItemView__m_getTypeId_0(this: int64): int64
+	return InventoryItemView__sget_TYPE_ID()
+end
+function InventoryItemView__m_getFormData_0(this: int64): int64
+	jm_setRequestHashMap_1__hU(this, jm_toHashMap_0(MultipartRequestParams__new_1(InventoryItemView__uget_request(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_imageFileItemObject: int64 = (do local jv_t0: int64 = jm_getRequestHashMap_0(this) local jv_t1: int64 = jgetf_IMAGE(InventoryItemView__uget_basicItemData(this)) in jm_get_1__hS(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isValid_1__hO(HttpFileUploadUtil__s_getInstance_0(), l_imageFileItemObject)) then
+		local l_fileItem: int64 = l_imageFileItemObject
+		if ((l_fileItem ~= 0) and (jm_getSize_0(l_fileItem) > 1)) then
+			InventoryItemView__uset_imageFileName(this, (do local jv_t2: int64 = HttpRequestUtil__s_getInstance_0() local jv_t3: int64 = jm_getName_0(l_fileItem) in jm_generateFileName_1__hS(jv_t2, jv_t3) end))
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_pathData: int64 = AbPathData__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_pathUtil: int64 = PathUtil__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			InventoryItemView__uset_mediaData(this, MediaData__s_get_1__hS(jm_getExtension_1__hS(l_pathData, InventoryItemView__uget_imageFileName(this))))
+			if (jexc ~= 0) then
+				return 0
+			end
+			InventoryItemView__uset_imageFileName(this, jm_getWithoutExtension_1__hS(l_pathUtil, InventoryItemView__uget_imageFileName(this)))
+			if (jexc ~= 0) then
+				return 0
+			end
+			if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+				local l_stringBuffer: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Uploaded File Data: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, InventoryItemView__uget_imageFileName(this))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" Extension: "))
+				if (jexc ~= 0) then
+					return 0
+				end
+				jm_append_1__hS(l_stringBuffer, jm_getName_0(InventoryItemView__uget_mediaData(this)))
+				if (jexc ~= 0) then
+					return 0
+				end
+				do local jv_t6: int64 = InventoryItemView__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(l_stringBuffer) local jv_t8: int64 = this local jv_t9: int64 = jr_str("getFormData()") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	InventoryItemView__uset_itemInterface(this, BasicItem__new_1(jm_getRequestHashMap_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__m_addDomNodeInterfaces_0(this: int64): int64
+	local l_vector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_downloadableItem: int64 = 0
+	local l_size: int64 = jm_size_0(InventoryItemView__uget_downloadableItemVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N76517: boolean = true
+		while true do
+			if (not jfirst_N76517) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N76517 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_downloadableItem = jm_get_1__hI(InventoryItemView__uget_downloadableItemVector(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(l_vector, DownloadableItemView__new_1(l_downloadableItem))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addDomNodeInterface_1__hO(this, BasicItemView__new_2(InventoryItemView__uget_itemInterface(this), l_vector))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__m_getItemInterface_0(this: int64): int64
+	return InventoryItemView__uget_itemInterface(this)
+end
+function InventoryItemView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InventoryItemView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(InventoryItemView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__m_processImageFiles_0(this: int64): int64
+	local l_set: int64 = jm_keySet_0(jm_getRequestHashMap_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fieldNameArray: int64 = jm_toArray_0(l_set)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(l_fieldNameArray)
+	do
+		local l_index: int64 = 0
+		local jfirst_N77216: boolean = true
+		while true do
+			if (not jfirst_N77216) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N77216 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_fieldName: int64 = jr_aget(l_fieldNameArray, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_compareTo_1__hS(l_fieldName, jgetf_IMAGE(InventoryItemView__uget_basicItemData(this))) == 0) then
+				local l_storeFrontInterface: int64 = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getWeblisketSession_0(this)))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_inventoryUploadMediaUtil: int64 = InventoryUploadMediaUtil__new_2(l_storeFrontInterface, InventoryItemView__uget_itemInterface(this))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_fileItem: int64 = (do local jv_t0: int64 = jm_getRequestHashMap_0(this) local jv_t1: int64 = jgetf_IMAGE(InventoryItemView__uget_basicItemData(this)) in jm_get_1__hS(jv_t0, jv_t1) end)
+				if (jexc ~= 0) then
+					break
+				end
+				InventoryItemView__uset_itemInterface(this, (do local jv_t2: int64 = l_inventoryUploadMediaUtil local jv_t3: int64 = jm_get_0(l_fileItem) local jv_t4: int64 = InventoryItemView__uget_imageFileName(this) local jv_t5: int64 = InventoryItemView__uget_mediaData(this) in jm_saveFiles_3__hUSO(jv_t2, jv_t3, jv_t4, jv_t5) end))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryItemView__m_setRequestHashMap_1__pO(this: int64, p_requestHashMap: int64): int64
+	local l_requestHashMap: int64 = p_requestHashMap
+	InventoryItemView__uset_requestHashMap(this, l_requestHashMap)
+	return 0
+end
+function InventoryItemView__m_getRequestHashMap_0(this: int64): int64
+	return InventoryItemView__uget_requestHashMap(this)
+end
+

@@ -1,0 +1,126 @@
+-- jpackage org.allbinary.logic.visual.transform.info.dom
+-- jclass TransformInfoPropertiesDocument extends Object
+-- jfield TransformInfoPropertiesDocument logUtil document
+global TransformInfoPropertiesDocument__sinit: int64 = 0
+function TransformInfoPropertiesDocument__clinit(): int64
+	if (TransformInfoPropertiesDocument__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoPropertiesDocument__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TransformInfoPropertiesDocument__initFields(this: int64): int64
+	TransformInfoPropertiesDocument__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoPropertiesDocument__init_1(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoPropertiesDocument__initFields(this)
+	local l_xmlFile: int64 = AbFile__s_createAbFile_1__hS(l_filePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoPropertiesDocument__uset_document(this, DomDocumentFileHelper__s_createDocument_1__hO(l_xmlFile))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoPropertiesDocument__new_1(p_filePath: int64): int64
+	TransformInfoPropertiesDocument__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoPropertiesDocument local jv_t1: int64 = jsize_TransformInfoPropertiesDocument in jnew(jv_t0, jv_t1) end)
+	TransformInfoPropertiesDocument__init_1(this, p_filePath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformInfoPropertiesDocument__m_toTransformInfoPropertiesHashMap_0(this: int64): int64
+	while true do
+		local l_transformInfoPropertiesHashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_transformInfosNode: int64 = jm_item_1__hI((do local jv_t0: int64 = TransformInfoPropertiesDocument__uget_document(this) local jv_t1: int64 = jgetf_NAME(TransformInfosData__s_getInstance_0()) in jm_getElementsByTagName_1__hS(jv_t0, jv_t1) end), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_transformInfosChildNodeList: int64 = jm_getChildNodes_0(l_transformInfosNode)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_transformInfoNodeVector: int64 = DomSearchHelper__s_getAllNodes_2__hSO(jgetf_NAME(TransformInfoData__s_getInstance_0()), l_transformInfosChildNodeList)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = TransformInfoPropertiesDocument__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Size: "), jr_strOfLong(jm_size_0(l_transformInfoNodeVector))) local jv_t6: int64 = this local jv_t7: int64 = jr_str("toTransformInfoPropertiesHashMap()") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_size: int64 = jm_size_0(l_transformInfoNodeVector)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_node: int64 = 0
+		local l_transformInfoProperties: int64 = 0
+		do
+			local l_index: int64 = 0
+			local jfirst_N71845: boolean = true
+			while true do
+				if (not jfirst_N71845) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71845 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				l_node = jm_get_1__hI(l_transformInfoNodeVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				l_transformInfoProperties = jm_getInstance_1__hO(TransformInfoPropertiesFactory__s_getInstance_0(), l_node)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_put_2__hSO(l_transformInfoPropertiesHashMap, jm_getName_0(l_transformInfoProperties), l_transformInfoProperties)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_transformInfoPropertiesHashMap
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t8: int64 = LogConfigTypes__sget_LOGGING() local jv_t9: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t8, jv_t9) end)) then
+			local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+			if (jexc ~= 0) then
+				return 0
+			end
+			do local jv_t10: int64 = TransformInfoPropertiesDocument__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t12: int64 = this local jv_t13: int64 = jr_str("toTransformInfoPropertiesHashMap()") local jv_t14: int64 = l_e jm_put_4__hSOSU(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

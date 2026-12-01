@@ -1,0 +1,31 @@
+-- jpackage org.allbinary.logic.java
+-- jclass JNDIUtil extends Object
+global JNDIUtil__sinit: int64 = 0
+function JNDIUtil__clinit(): int64
+	if (JNDIUtil__sinit ~= 0) then
+		return 0
+	end
+	JNDIUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function JNDIUtil__initFields(this: int64): int64
+	return 0
+end
+function JNDIUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return JNDIUtil__initFields(this)
+end
+function JNDIUtil__new_0(): int64
+	JNDIUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_JNDIUtil local jv_t1: int64 = jsize_JNDIUtil in jnew(jv_t0, jv_t1) end)
+	JNDIUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

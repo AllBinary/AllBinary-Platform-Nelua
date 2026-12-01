@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.game.layer.pickup
+-- jclass IconLayerFactory extends Object
+global IconLayerFactory__sinit: int64 = 0
+function IconLayerFactory__clinit(): int64
+	if (IconLayerFactory__sinit ~= 0) then
+		return 0
+	end
+	IconLayerFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function IconLayerFactory__initFields(this: int64): int64
+	return 0
+end
+function IconLayerFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return IconLayerFactory__initFields(this)
+end
+function IconLayerFactory__new_0(): int64
+	IconLayerFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_IconLayerFactory local jv_t1: int64 = jsize_IconLayerFactory in jnew(jv_t0, jv_t1) end)
+	IconLayerFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function IconLayerFactory__s_getInstance_3__pOII(p_animationInterface: int64, p_width: int64, p_height: int64): int64
+	IconLayerFactory__clinit()
+	local l_animationInterface: int64 = p_animationInterface
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	return IconLayer__new_3(l_animationInterface, l_width, l_height)
+end
+

@@ -1,0 +1,78 @@
+-- jpackage org.allbinary.logic.system.security.licensing
+-- jclass LockedFeatureNotificationUtil extends Object
+-- jfield LockedFeatureNotificationUtil gameNotificationEvent
+global LockedFeatureNotificationUtil__sinit: int64 = 0
+global LockedFeatureNotificationUtil__sv_instance: int64 = 0
+function LockedFeatureNotificationUtil__sget_instance(): int64
+	LockedFeatureNotificationUtil__clinit()
+	return LockedFeatureNotificationUtil__sv_instance
+end
+function LockedFeatureNotificationUtil__sset_instance(v: int64): int64
+	LockedFeatureNotificationUtil__clinit()
+	LockedFeatureNotificationUtil__sv_instance = v
+	return v
+end
+function LockedFeatureNotificationUtil__clinit(): int64
+	if (LockedFeatureNotificationUtil__sinit ~= 0) then
+		return 0
+	end
+	LockedFeatureNotificationUtil__sinit = 1
+	Object__clinit()
+	LockedFeatureNotificationUtil__sv_instance = LockedFeatureNotificationUtil__new_0()
+	return 0
+end
+function LockedFeatureNotificationUtil__initFields(this: int64): int64
+	LockedFeatureNotificationUtil__uset_gameNotificationEvent(this, (do local jv_t0: int64 = this local jv_t1: int64 = jgetf_LOCKED(LicenseStrings__s_getInstance_0()) local jv_t2: int64 = jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 3) local jv_t3: int64 = jgetf_RED(BasicColorFactory__s_getInstance_0()) local jv_t4: int64 = jgetf_FALSE(BooleanFactory__s_getInstance_0()) in GameNotificationEvent__new_5(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LockedFeatureNotificationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LockedFeatureNotificationUtil__initFields(this)
+end
+function LockedFeatureNotificationUtil__new_0(): int64
+	LockedFeatureNotificationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LockedFeatureNotificationUtil local jv_t1: int64 = jsize_LockedFeatureNotificationUtil in jnew(jv_t0, jv_t1) end)
+	LockedFeatureNotificationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LockedFeatureNotificationUtil__s_getInstance_0(): int64
+	LockedFeatureNotificationUtil__clinit()
+	return LockedFeatureNotificationUtil__sget_instance()
+end
+function LockedFeatureNotificationUtil__m_fire_0(this: int64): int64
+	do local jv_t0: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = ErrorSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = GameNotificationEventHandler__s_getInstance_0() local jv_t3: int64 = LockedFeatureNotificationUtil__uget_gameNotificationEvent(this) jm_fireEvent_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LockedFeatureNotificationUtil__m_fireWithColor_1__pO(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	do local jv_t0: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = ErrorSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setBasicColorP_1__hO(LockedFeatureNotificationUtil__uget_gameNotificationEvent(this), l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = GameNotificationEventHandler__s_getInstance_0() local jv_t3: int64 = LockedFeatureNotificationUtil__uget_gameNotificationEvent(this) jm_fireEvent_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

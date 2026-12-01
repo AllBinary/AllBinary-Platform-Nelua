@@ -1,0 +1,400 @@
+-- jpackage org.allbinary.media.audio.music
+-- jclass MusicManager extends Object
+-- jfield MusicManager commonStrings commonSeps basicArrayListUtil gameTickTimeDelayHelper playerStateUtil timeDelayHelper playerListener PLAY SONG NEXT_SONG STOPPING ENDING WAITING_FOR_MEDIA_TO_END ALREADY_PLAYING ALREADY_ENDED songList currentSongSound nextSongSound reset noDuration stopped
+global MusicManager__sinit: int64 = 0
+function MusicManager__clinit(): int64
+	if (MusicManager__sinit ~= 0) then
+		return 0
+	end
+	MusicManager__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MusicManager__initFields(this: int64): int64
+	MusicManager__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_basicArrayListUtil(this, BasicArrayListUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_gameTickTimeDelayHelper(this, GameTickTimeDelayHelperFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_playerStateUtil(this, PlayerStateUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_timeDelayHelper(this, TimeDelayHelper__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_playerListener(this, MusicManagerPlayerListener__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_PLAY(this, jr_str("Play "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_SONG(this, jr_str(" for: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_NEXT_SONG(this, jr_concat(jgetf_NEXT(CommonLabels__s_getInstance_0()), jr_str(" Song: ")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_STOPPING(this, jr_str("Stopping Current Song: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_ENDING(this, jr_str("Ending Current Song: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_WAITING_FOR_MEDIA_TO_END(this, jr_str("Waiting for media to end"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_ALREADY_PLAYING(this, jr_str("Already Playing: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_ALREADY_ENDED(this, jr_str("Last Song already ended: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_currentSongSound(this, NoSound__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_nextSongSound(this, NoSound__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_stopped(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MusicManager__init_2(this: int64, p_musicServiceClass: int64, p_songList: int64): int64
+	local l_musicServiceClass: int64 = p_musicServiceClass
+	local l_songList: int64 = p_songList
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__initFields(this)
+	MusicManager__uset_songList(this, l_songList)
+	return 0
+end
+function MusicManager__new_2(p_musicServiceClass: int64, p_songList: int64): int64
+	MusicManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MusicManager local jv_t1: int64 = jsize_MusicManager in jnew(jv_t0, jv_t1) end)
+	MusicManager__init_2(this, p_musicServiceClass, p_songList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MusicManager__m_startNewSong_0(this: int64): int64
+	if (do local jl_t0: int64 = MusicManager__uget_nextSongSound(this) in (jl_t0 == NoSound__s_getInstance_0()) end) then
+		local l_randomSongSound: int64 = (do local jv_t1: int64 = MusicManager__uget_basicArrayListUtil(this) local jv_t2: int64 = MusicManager__uget_songList(this) in jm_getRandom_1__hO(jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_nextSong_3__hOII(this, l_randomSongSound, 0, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_process_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MusicManager__m_nextSong_3__pOII(this: int64, p_nextSongSound: int64, p_leftVolume: int64, p_rightVolume: int64): int64
+	local l_nextSongSound: int64 = p_nextSongSound
+	local l_leftVolume: int64 = p_leftVolume
+	local l_rightVolume: int64 = p_rightVolume
+	do local jv_t4: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = MusicManager__uget_NEXT_SONG(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getResource_0(l_nextSongSound) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t5: int64 = this local jv_t6: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_nextSongSound(this, l_nextSongSound)
+	jm_reset_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__uset_stopped(this, 0)
+	return 0
+end
+function MusicManager__m_reset_0(this: int64): int64
+	MusicManager__uset_reset(this, 1)
+	return 0
+end
+function MusicManager__m_process_0(this: int64): int64
+	while true do
+		if jt(MusicManager__uget_stopped(this)) then
+			return 0
+		end
+		if (jm_size_0(MusicManager__uget_songList(this)) == 0) then
+			return 0
+		end
+		if ((jt((do local jv_t0: int64 = MusicManager__uget_timeDelayHelper(this) local jv_t1: int64 = jgetf_startTime(MusicManager__uget_gameTickTimeDelayHelper(this)) in jm_isTime_1__hL(jv_t0, jv_t1) end)) and jt(jnot(MusicManager__uget_noDuration(this)))) or jt(MusicManager__uget_reset(this))) then
+			MusicManager__uset_reset(this, 0)
+			MusicManager__uset_noDuration(this, 0)
+			local l_endingCurrentSongSound: int64 = MusicManager__uget_currentSongSound(this)
+			local l_nextSongSound: int64 = MusicManager__uget_nextSongSound(this)
+			MusicManager__uset_nextSongSound(this, NoSound__s_getInstance_0())
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_nextSongSound == NoSound__s_getInstance_0()) then
+				MusicManager__uset_currentSongSound(this, (do local jv_t2: int64 = BasicArrayListUtil__s_getInstance_0() local jv_t3: int64 = MusicManager__uget_songList(this) in jm_getRandom_1__hO(jv_t2, jv_t3) end))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				MusicManager__uset_currentSongSound(this, l_nextSongSound)
+			end
+			local l_startingCurrentSongSound: int64 = MusicManager__uget_currentSongSound(this)
+			local l_duration: int64 = jm_getDuration_0(MusicManager__uget_currentSongSound(this))
+			if (jexc ~= 0) then
+				break
+			end
+			jsetf_delay(MusicManager__uget_timeDelayHelper(this), ji(l_duration))
+			if (l_duration <= 0) then
+				local l_NO_DURATION_FOR: int64 = jr_str("No Duration for: ")
+				do local jv_t6: int64 = jm_toString_0((do local jv_t4: int64 = jm_append_1__hS(StringMaker__new_0(), l_NO_DURATION_FOR) local jv_t5: int64 = jm_getResource_0(MusicManager__uget_currentSongSound(this)) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t6, jv_t7, jv_t8) end
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t9: int64 = jm_getPlayerP_0(MusicManager__uget_currentSongSound(this)) local jv_t10: int64 = MusicManager__uget_playerListener(this) jm_addPlayerListener_1__hO(jv_t9, jv_t10) end
+				if (jexc ~= 0) then
+					break
+				end
+				MusicManager__uset_noDuration(this, 1)
+			end
+			if (l_endingCurrentSongSound ~= NoSound__s_getInstance_0()) then
+				if ((l_endingCurrentSongSound == l_startingCurrentSongSound) and (do local jl_t11: int64 = jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)) in (jl_t11 == Player__sget_STARTED()) end)) then
+					do local jv_t16: int64 = jm_toString_0((do local jv_t14: int64 = (do local jv_t12: int64 = StringMaker__new_0() local jv_t13: int64 = MusicManager__uget_ALREADY_PLAYING(this) in jm_append_1__hS(jv_t12, jv_t13) end) local jv_t15: int64 = jm_getResource_0(l_endingCurrentSongSound) in jm_append_1__hS(jv_t14, jv_t15) end)) local jv_t17: int64 = this local jv_t18: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t16, jv_t17, jv_t18) end
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t25: int64 = jm_toString_0(jm_appendlong_1__hL((do local jv_t23: int64 = (do local jv_t21: int64 = (do local jv_t19: int64 = StringMaker__new_0() local jv_t20: int64 = MusicManager__uget_STOPPING(this) in jm_append_1__hS(jv_t19, jv_t20) end) local jv_t22: int64 = jm_getResource_0(l_endingCurrentSongSound) in jm_append_1__hS(jv_t21, jv_t22) end) local jv_t24: int64 = MusicManager__uget_SONG(this) in jm_append_1__hS(jv_t23, jv_t24) end), l_duration)) local jv_t26: int64 = this local jv_t27: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t25, jv_t26, jv_t27) end
+					if (jexc ~= 0) then
+						break
+					end
+					jm_stop_0(jm_getPlayerP_0(l_endingCurrentSongSound))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_waitForStateChange_2__hOO(this, l_endingCurrentSongSound, l_startingCurrentSongSound)
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					if (do local jl_t28: int64 = jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)) in (jl_t28 == Player__sget_STARTED()) end) then
+						do local jv_t35: int64 = jm_toString_0(jm_appendlong_1__hL((do local jv_t33: int64 = (do local jv_t31: int64 = (do local jv_t29: int64 = StringMaker__new_0() local jv_t30: int64 = MusicManager__uget_STOPPING(this) in jm_append_1__hS(jv_t29, jv_t30) end) local jv_t32: int64 = jm_getResource_0(l_endingCurrentSongSound) in jm_append_1__hS(jv_t31, jv_t32) end) local jv_t34: int64 = MusicManager__uget_SONG(this) in jm_append_1__hS(jv_t33, jv_t34) end), l_duration)) local jv_t36: int64 = this local jv_t37: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t35, jv_t36, jv_t37) end
+						if (jexc ~= 0) then
+							break
+						end
+						jm_stop_0(jm_getPlayerP_0(l_endingCurrentSongSound))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_waitForStateChange_2__hOO(this, l_endingCurrentSongSound, l_startingCurrentSongSound)
+						if (jexc ~= 0) then
+							break
+						end
+					else
+						do local jv_t44: int64 = jm_toString_0((do local jv_t42: int64 = (do local jv_t40: int64 = (do local jv_t38: int64 = StringMaker__new_0() local jv_t39: int64 = MusicManager__uget_ALREADY_ENDED(this) in jm_append_1__hS(jv_t38, jv_t39) end) local jv_t41: int64 = MusicManager__uget_PLAY(this) in jm_append_1__hS(jv_t40, jv_t41) end) local jv_t43: int64 = jm_getResource_0(l_startingCurrentSongSound) in jm_append_1__hS(jv_t42, jv_t43) end)) local jv_t45: int64 = this local jv_t46: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t44, jv_t45, jv_t46) end
+						if (jexc ~= 0) then
+							break
+						end
+						if jt(AvianUtil__s_isAvian_0()) then
+							jm_stop_0(jm_getPlayerP_0(l_endingCurrentSongSound))
+							if (jexc ~= 0) then
+								break
+							end
+							jm_stop_0(jm_getPlayerP_0(l_startingCurrentSongSound))
+							if (jexc ~= 0) then
+								break
+							end
+						end
+						jm_start_0(jm_getPlayerP_0(l_startingCurrentSongSound))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+				end
+			else
+				do local jv_t53: int64 = jm_toString_0(jm_appendlong_1__hL((do local jv_t51: int64 = (do local jv_t49: int64 = (do local jv_t47: int64 = StringMaker__new_0() local jv_t48: int64 = MusicManager__uget_PLAY(this) in jm_append_1__hS(jv_t47, jv_t48) end) local jv_t50: int64 = jm_getResource_0(MusicManager__uget_currentSongSound(this)) in jm_append_1__hS(jv_t49, jv_t50) end) local jv_t52: int64 = MusicManager__uget_SONG(this) in jm_append_1__hS(jv_t51, jv_t52) end), l_duration)) local jv_t54: int64 = this local jv_t55: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t53, jv_t54, jv_t55) end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_start_0(jm_getPlayerP_0(MusicManager__uget_currentSongSound(this)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_resource: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (do local jl_t56: int64 = MusicManager__uget_currentSongSound(this) in (jl_t56 ~= NoSound__s_getInstance_0()) end) then
+			l_resource = jm_getResource_0(MusicManager__uget_currentSongSound(this))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		do local jv_t57: int64 = jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings(this)), l_resource) local jv_t58: int64 = this local jv_t59: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) local jv_t60: int64 = l_e PreLogUtil__s_putOE_4__hSOSU(jv_t57, jv_t58, jv_t59, jv_t60) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MusicManager__m_waitForStateChange_2__pOO(this: int64, p_endingCurrentSongSound: int64, p_startingCurrentSongSound: int64): int64
+	local l_endingCurrentSongSound: int64 = p_endingCurrentSongSound
+	local l_startingCurrentSongSound: int64 = p_startingCurrentSongSound
+	while (do local jl_t0: int64 = jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)) in (jl_t0 == Player__sget_STARTED()) end) do
+		do local jv_t1: int64 = MusicManager__uget_WAITING_FOR_MEDIA_TO_END(this) local jv_t2: int64 = this local jv_t3: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		Thread__s_sleep_1__hI(100)
+		if (jexc ~= 0) then
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = jm_toString_0((do local jv_t12: int64 = (do local jv_t10: int64 = (do local jv_t8: int64 = (do local jv_t6: int64 = StringMaker__new_0() local jv_t7: int64 = (do local jv_t4: int64 = MusicManager__uget_playerStateUtil(this) local jv_t5: int64 = jm_getState_0(jm_getPlayerP_0(l_endingCurrentSongSound)) in jm_convert_1__hI(jv_t4, jv_t5) end) in jm_append_1__hS(jv_t6, jv_t7) end) local jv_t9: int64 = jgetf_SPACE(MusicManager__uget_commonSeps(this)) in jm_append_1__hS(jv_t8, jv_t9) end) local jv_t11: int64 = MusicManager__uget_PLAY(this) in jm_append_1__hS(jv_t10, jv_t11) end) local jv_t13: int64 = jm_getResource_0(l_startingCurrentSongSound) in jm_append_1__hS(jv_t12, jv_t13) end)) local jv_t15: int64 = this local jv_t16: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t14, jv_t15, jv_t16) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_start_0(jm_getPlayerP_0(l_startingCurrentSongSound))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function MusicManager__m_stop_0(this: int64): int64
+	while true do
+		local l_currentSongSound: int64 = MusicManager__uget_currentSongSound(this)
+		if (l_currentSongSound ~= NoSound__s_getInstance_0()) then
+			MusicManager__uset_stopped(this, 1)
+			do local jv_t4: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = MusicManager__uget_ENDING(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getResource_0(l_currentSongSound) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t5: int64 = this local jv_t6: int64 = jgetf_PROCESS(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				break
+			end
+			jm_stop_0(jm_getPlayerP_0(l_currentSongSound))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_setStartTime_1__hI(MusicManager__uget_timeDelayHelper(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t11: int64 = jm_toString_0((do local jv_t9: int64 = (do local jv_t7: int64 = StringMaker__new_0() local jv_t8: int64 = jgetf_END(MusicManager__uget_commonStrings(this)) in jm_append_1__hS(jv_t7, jv_t8) end) local jv_t10: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_currentSongSound) in jm_append_1__hS(jv_t9, jv_t10) end)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_END(MusicManager__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_resource: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (do local jl_t14: int64 = l_currentSongSound in (jl_t14 ~= NoSound__s_getInstance_0()) end) then
+			l_resource = jm_getResource_0(l_currentSongSound)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		do local jv_t15: int64 = jr_concat(jgetf_EXCEPTION_LABEL(MusicManager__uget_commonStrings(this)), l_resource) local jv_t16: int64 = this local jv_t17: int64 = jgetf_END(MusicManager__uget_commonStrings(this)) local jv_t18: int64 = l_e PreLogUtil__s_putOE_4__hSOSU(jv_t15, jv_t16, jv_t17, jv_t18) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass MusicManagerPlayerListener extends Object implements PlayerListener
+-- jfield MusicManagerPlayerListener jouter musicManager
+-- jouter MusicManagerPlayerListener MusicManager
+global MusicManagerPlayerListener__sinit: int64 = 0
+function MusicManagerPlayerListener__clinit(): int64
+	if (MusicManagerPlayerListener__sinit ~= 0) then
+		return 0
+	end
+	MusicManagerPlayerListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function MusicManagerPlayerListener__initFields(this: int64): int64
+	return 0
+end
+function MusicManager__init_1(this: int64, p_musicManager: int64): int64
+	local l_musicManager: int64 = p_musicManager
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MusicManager__initFields(this)
+	MusicManager__uset_musicManager(this, l_musicManager)
+	return 0
+end
+function MusicManager__new_1(p_musicManager: int64): int64
+	MusicManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MusicManager local jv_t1: int64 = jsize_MusicManager in jnew(jv_t0, jv_t1) end)
+	MusicManager__init_1(this, p_musicManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MusicManager__m_playerUpdate_3__pOSO(this: int64, p_player: int64, p_event: int64, p_eventData: int64): int64
+	local l_player: int64 = p_player
+	local l_event: int64 = p_event
+	local l_eventData: int64 = p_eventData
+	PreLogUtil__s_put_3__hSOS(l_event, this, jgetf_PROCESS(jgetf_commonStrings(MusicManager__uget_musicManager(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (((l_event == PlayerListener__sget_END_OF_MEDIA()) or (l_event == PlayerListener__sget_STOPPED())) or (l_event == PlayerListener__sget_CLOSED())) then
+		jm_reset_0(MusicManager__uget_musicManager(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

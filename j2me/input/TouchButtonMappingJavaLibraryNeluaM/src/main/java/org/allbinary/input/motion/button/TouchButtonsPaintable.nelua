@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonsPaintable extends Paintable
+-- jfield TouchButtonsPaintable foregroundBasicColor foregroundColor basicSetColorUtil touchButtonFactory
+global TouchButtonsPaintable__sinit: int64 = 0
+function TouchButtonsPaintable__clinit(): int64
+	if (TouchButtonsPaintable__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonsPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function TouchButtonsPaintable__initFields(this: int64): int64
+	TouchButtonsPaintable__uset_basicSetColorUtil(this, BasicColorSetUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonsPaintable__uset_touchButtonFactory(this, TouchButtonFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsPaintable__init_1(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonsPaintable__initFields(this)
+	TouchButtonsPaintable__uset_foregroundBasicColor(this, l_basicColor)
+	TouchButtonsPaintable__uset_foregroundColor(this, jm_intValue_0(l_basicColor))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsPaintable__new_1(p_basicColor: int64): int64
+	TouchButtonsPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonsPaintable local jv_t1: int64 = jsize_TouchButtonsPaintable in jnew(jv_t0, jv_t1) end)
+	TouchButtonsPaintable__init_1(this, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchButtonsPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_list: int64 = jm_getList_0(TouchButtonsPaintable__uget_touchButtonFactory(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = TouchButtonsPaintable__uget_basicSetColorUtil(this) local jv_t1: int64 = l_graphics local jv_t2: int64 = TouchButtonsPaintable__uget_foregroundBasicColor(this) local jv_t3: int64 = TouchButtonsPaintable__uget_foregroundColor(this) jm_setBasicColorP3_3__hOOI(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchButton: int64 = 0
+	do
+		local l_index: int64 = jm_size_0(l_list)
+		local jfirst_N68955: boolean = true
+		while true do
+			jfirst_N68955 = false
+			if (not (jr_predec(&l_index) >= 0)) then
+				break
+			end
+			l_touchButton = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_paint_1__hO(l_touchButton, l_graphics)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index_d1: int64 = jm_size_0(l_list)
+		local jfirst_N69114: boolean = true
+		while true do
+			jfirst_N69114 = false
+			if (not (jr_predec(&l_index_d1) >= 0)) then
+				break
+			end
+			l_touchButton = jr_aget(jgetf_objectArray(l_list), l_index_d1)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_paintHint_1__hO(l_touchButton, l_graphics)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass RaceTrackStartPointUtil extends Object
+global RaceTrackStartPointUtil__sinit: int64 = 0
+function RaceTrackStartPointUtil__clinit(): int64
+	if (RaceTrackStartPointUtil__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackStartPointUtil__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RaceTrackStartPointUtil__initFields(this: int64): int64
+	return 0
+end
+function RaceTrackStartPointUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RaceTrackStartPointUtil__initFields(this)
+end
+function RaceTrackStartPointUtil__new_0(): int64
+	RaceTrackStartPointUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTrackStartPointUtil local jv_t1: int64 = jsize_RaceTrackStartPointUtil in jnew(jv_t0, jv_t1) end)
+	RaceTrackStartPointUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceTrackStartPointUtil__s_get_3__pOOI(p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_index: int64): int64
+	RaceTrackStartPointUtil__clinit()
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_index: int64 = p_index
+	local l_list: int64 = jm_getStartPathFindingNodeList_0(l_pathFindingInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_startPathFindingNode: int64 = jm_get_1__hI(l_list, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_geographicMapCellPosition: int64 = jgetf_geographicMapCellPosition(l_startPathFindingNode)
+	local l_point: int64 = jm_getPoint_0(l_geographicMapCellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t1: int64 = PointFactory__s_getInstance_0() local jv_t2: int64 = jm_getX_0(l_point) local jv_t3: int64 = ji((do local jl_t0: int64 = jm_getY_0(l_point) in (jl_t0 + jm_getHalfCellHeight_0(jm_getAllBinaryTiledLayer_0(l_geographicMapInterface))) end)) in jm_createXY_2__hII(jv_t1, jv_t2, jv_t3) end)
+end
+

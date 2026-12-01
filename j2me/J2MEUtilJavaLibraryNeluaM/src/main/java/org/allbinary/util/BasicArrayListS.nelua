@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.util
+-- jclass BasicArrayListS extends BasicArrayList
+global BasicArrayListS__sinit: int64 = 0
+function BasicArrayListS__clinit(): int64
+	if (BasicArrayListS__sinit ~= 0) then
+		return 0
+	end
+	BasicArrayListS__sinit = 1
+	BasicArrayList__clinit()
+	return 0
+end
+function BasicArrayListS__initFields(this: int64): int64
+	return 0
+end
+function BasicArrayListS__init_1(this: int64, p_size: int64): int64
+	local l_size: int64 = p_size
+	BasicArrayList__init_1(this, jgetf_NULL_OBJECT_ARRAY(NullUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayListS__initFields(this)
+	if (l_size < 0) then
+		jthrow(IllegalArgumentException__new_1(jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Init Size Exception: ")), l_size))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	BasicArrayListS__uset_objectArray(this, jr_newArray(l_size))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicArrayListS__new_1(p_size: int64): int64
+	BasicArrayListS__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicArrayListS local jv_t1: int64 = jsize_BasicArrayListS in jnew(jv_t0, jv_t1) end)
+	BasicArrayListS__init_1(this, p_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

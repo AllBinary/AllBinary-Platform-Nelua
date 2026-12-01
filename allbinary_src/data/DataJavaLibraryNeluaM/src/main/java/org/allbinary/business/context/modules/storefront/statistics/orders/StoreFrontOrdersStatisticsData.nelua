@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.business.context.modules.storefront.statistics.orders
+-- jclass StoreFrontOrdersStatisticsData extends Object
+-- jfield StoreFrontOrdersStatisticsData NAME
+global StoreFrontOrdersStatisticsData__sinit: int64 = 0
+global StoreFrontOrdersStatisticsData__sv_instance: int64 = 0
+function StoreFrontOrdersStatisticsData__sget_instance(): int64
+	StoreFrontOrdersStatisticsData__clinit()
+	return StoreFrontOrdersStatisticsData__sv_instance
+end
+function StoreFrontOrdersStatisticsData__sset_instance(v: int64): int64
+	StoreFrontOrdersStatisticsData__clinit()
+	StoreFrontOrdersStatisticsData__sv_instance = v
+	return v
+end
+function StoreFrontOrdersStatisticsData__clinit(): int64
+	if (StoreFrontOrdersStatisticsData__sinit ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersStatisticsData__sinit = 1
+	Object__clinit()
+	StoreFrontOrdersStatisticsData__sv_instance = StoreFrontOrdersStatisticsData__new_0()
+	return 0
+end
+function StoreFrontOrdersStatisticsData__initFields(this: int64): int64
+	StoreFrontOrdersStatisticsData__uset_NAME(this, jr_str("STOREFRONT_ORDERS_STATISTICS_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StoreFrontOrdersStatisticsData__s_getInstance_0(): int64
+	StoreFrontOrdersStatisticsData__clinit()
+	return StoreFrontOrdersStatisticsData__sget_instance()
+end
+function StoreFrontOrdersStatisticsData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	StoreFrontOrdersStatisticsData__initFields(this)
+	return 0
+end
+function StoreFrontOrdersStatisticsData__new_0(): int64
+	StoreFrontOrdersStatisticsData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StoreFrontOrdersStatisticsData local jv_t1: int64 = jsize_StoreFrontOrdersStatisticsData in jnew(jv_t0, jv_t1) end)
+	StoreFrontOrdersStatisticsData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

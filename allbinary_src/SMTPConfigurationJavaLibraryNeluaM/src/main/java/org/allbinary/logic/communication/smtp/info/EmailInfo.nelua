@@ -1,0 +1,107 @@
+-- jpackage org.allbinary.logic.communication.smtp.info
+-- jclass EmailInfo extends Object
+-- jfield EmailInfo logUtil basicEmailInfo htmlAttachment contentBase
+global EmailInfo__sinit: int64 = 0
+function EmailInfo__clinit(): int64
+	if (EmailInfo__sinit ~= 0) then
+		return 0
+	end
+	EmailInfo__sinit = 1
+	Object__clinit()
+	return 0
+end
+function EmailInfo__initFields(this: int64): int64
+	EmailInfo__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function EmailInfo__init_1(this: int64, p_basicEmailInfo: int64): int64
+	local l_basicEmailInfo: int64 = p_basicEmailInfo
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	EmailInfo__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = EmailInfo__uget_logUtil(this) local jv_t3: int64 = jgetf_START(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_init_3__hONN(this, l_basicEmailInfo, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function EmailInfo__new_1(p_basicEmailInfo: int64): int64
+	EmailInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_EmailInfo local jv_t1: int64 = jsize_EmailInfo in jnew(jv_t0, jv_t1) end)
+	EmailInfo__init_1(this, p_basicEmailInfo)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function EmailInfo__init_3(this: int64, p_basicEmailInfo: int64, p_htmlAttachment: int64, p_contentBase: int64): int64
+	local l_basicEmailInfo: int64 = p_basicEmailInfo
+	local l_htmlAttachment: int64 = p_htmlAttachment
+	local l_contentBase: int64 = p_contentBase
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	EmailInfo__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = EmailInfo__uget_logUtil(this) local jv_t3: int64 = jgetf_START(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_init_3__hONN(this, l_basicEmailInfo, 0, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function EmailInfo__new_3(p_basicEmailInfo: int64, p_htmlAttachment: int64, p_contentBase: int64): int64
+	EmailInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_EmailInfo local jv_t1: int64 = jsize_EmailInfo in jnew(jv_t0, jv_t1) end)
+	EmailInfo__init_3(this, p_basicEmailInfo, p_htmlAttachment, p_contentBase)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function EmailInfo__m_init_3__pOSS(this: int64, p_basicEmailInfo: int64, p_htmlAttachment: int64, p_contentBase: int64): int64
+	local l_basicEmailInfo: int64 = p_basicEmailInfo
+	local l_htmlAttachment: int64 = p_htmlAttachment
+	local l_contentBase: int64 = p_contentBase
+	EmailInfo__uset_basicEmailInfo(this, l_basicEmailInfo)
+	EmailInfo__uset_htmlAttachment(this, l_htmlAttachment)
+	EmailInfo__uset_contentBase(this, l_contentBase)
+	return 0
+end
+function EmailInfo__m_getBasicEmailInfo_0(this: int64): int64
+	return EmailInfo__uget_basicEmailInfo(this)
+end
+function EmailInfo__m_getHtmlAttachment_0(this: int64): int64
+	return EmailInfo__uget_htmlAttachment(this)
+end
+function EmailInfo__m_getContentBase_0(this: int64): int64
+	return EmailInfo__uget_contentBase(this)
+end
+function EmailInfo__m_toString_0(this: int64): int64
+	return jr_concat(jr_str("Email Info: \x0a "), jm_toString_0(jm_getBasicEmailInfo_0(this)))
+end
+

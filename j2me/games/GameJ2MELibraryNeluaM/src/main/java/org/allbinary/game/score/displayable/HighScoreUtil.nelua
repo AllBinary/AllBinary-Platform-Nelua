@@ -1,0 +1,163 @@
+-- jpackage org.allbinary.game.score.displayable
+-- jclass HighScoreUtil extends Object implements HighScoresResultsListener
+-- jfield HighScoreUtil logUtil commonStrings highScoresFactoryInterface highScoresArray highScore abeClientInformation gameInfo highScoresHelper firstTime
+global HighScoreUtil__sinit: int64 = 0
+global HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND: int64 = 0
+function HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND(): int64
+	HighScoreUtil__clinit()
+	return HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND
+end
+function HighScoreUtil__sset_SUBMIT_TEXTBOX_COMMAND(v: int64): int64
+	HighScoreUtil__clinit()
+	HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = v
+	return v
+end
+function HighScoreUtil__clinit(): int64
+	if (HighScoreUtil__sinit ~= 0) then
+		return 0
+	end
+	HighScoreUtil__sinit = 1
+	Object__clinit()
+	HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = (do local jv_t0: int64 = jr_str("Submit") local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = Command__sget_SCREEN() in Command__new_4(jv_t0, jv_t1, jv_t2, 1) end)
+	return 0
+end
+function HighScoreUtil__initFields(this: int64): int64
+	HighScoreUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreUtil__uset_firstTime(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreUtil__init_7(this: int64, p_highScoresFactoryInterface: int64, p_highScoresHelper: int64, p_abeClientInformation: int64, p_gameInfo: int64, p_cmdListener: int64, p_name: int64, p_highScore: int64): int64
+	local l_highScoresFactoryInterface: int64 = p_highScoresFactoryInterface
+	local l_highScoresHelper: int64 = p_highScoresHelper
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_gameInfo: int64 = p_gameInfo
+	local l_cmdListener: int64 = p_cmdListener
+	local l_name: int64 = p_name
+	local l_highScore: int64 = p_highScore
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreUtil__initFields(this)
+	HighScoreUtil__uset_highScoresFactoryInterface(this, l_highScoresFactoryInterface)
+	HighScoreUtil__uset_highScoresHelper(this, l_highScoresHelper)
+	HighScoreUtil__uset_highScoresArray(this, jm_getHighScoresArray_0(HighScoreUtil__uget_highScoresHelper(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	HighScoreUtil__uset_highScore(this, l_highScore)
+	HighScoreUtil__uset_abeClientInformation(this, l_abeClientInformation)
+	HighScoreUtil__uset_gameInfo(this, l_gameInfo)
+	return 0
+end
+function HighScoreUtil__new_7(p_highScoresFactoryInterface: int64, p_highScoresHelper: int64, p_abeClientInformation: int64, p_gameInfo: int64, p_cmdListener: int64, p_name: int64, p_highScore: int64): int64
+	HighScoreUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HighScoreUtil local jv_t1: int64 = jsize_HighScoreUtil in jnew(jv_t0, jv_t1) end)
+	HighScoreUtil__init_7(this, p_highScoresFactoryInterface, p_highScoresHelper, p_abeClientInformation, p_gameInfo, p_cmdListener, p_name, p_highScore)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HighScoreUtil__m_setHighScoresArray_1__pA(this: int64, p_highScoresArray: int64): int64
+	local l_highScoresArray: int64 = p_highScoresArray
+	HighScoreUtil__uset_highScoresArray(this, l_highScoresArray)
+	HighScoreUtil__uset_firstTime(this, 0)
+	jm_saveHighScore_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreUtil__m_update_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	do local jv_t0: int64 = HighScoreNamePersistanceSingleton__s_getInstance_0() local jv_t1: int64 = HighScoreUtil__uget_abeClientInformation(this) local jv_t2: int64 = HighScoreUtil__uget_gameInfo(this) local jv_t3: int64 = l_name jm_save_3__hOOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setName_1__hS(HighScoreUtil__uget_highScore(this), l_name)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreUtil__m_saveHighScore_0(this: int64): int64
+	do local jv_t6: int64 = HighScoreUtil__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START(HighScoreUtil__uget_commonStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t5: int64 = (do local jv_t2: int64 = StringUtil__s_getInstance_0() local jv_t3: int64 = HighScoreUtil__uget_highScore(this) in jm_toString_1__hO(jv_t2, jv_t3) end) in jm_append_1__hS(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("saveHighScore") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jr_alen(HighScoreUtil__uget_highScoresArray(this))
+	if (jt(HighScoreUtil__uget_firstTime(this)) and (l_size == 0)) then
+		jm_putF_3__hSOS(HighScoreUtil__uget_logUtil(this), jr_str("Games canvas did not give us any HighScores"), this, jr_str("saveHighScore"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t10: int64 = HighScoreUtil__uget_highScoresFactoryInterface(this) local jv_t11: int64 = HighScoreUtil__uget_gameInfo(this) local jv_t12: int64 = this jm_fetchHighScores_2__hOO(jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	local l_highScores: int64 = 0
+	local l_highScoresAsString: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N80081: boolean = true
+		while true do
+			if (not jfirst_N80081) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N80081 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_highScores = jr_aget(HighScoreUtil__uget_highScoresArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_addHighScore_1__hO(l_highScores, HighScoreUtil__uget_highScore(this))
+			if (jexc ~= 0) then
+				break
+			end
+			l_highScoresAsString = jm_toString_0(l_highScores)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t13: int64 = HighScoreUtil__uget_logUtil(this) local jv_t14: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Added/Adding Score: ")), l_highScoresAsString)) local jv_t15: int64 = this local jv_t16: int64 = jr_str("saveHighScore") jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t17: int64 = HighScoreUtil__uget_highScoresHelper(this) local jv_t18: int64 = HighScoreUtil__uget_highScoresArray(this) jm_setHighScoresArray_1__hA(jv_t17, jv_t18) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HighScoreUtil__m_submit_1__pO(this: int64, p_myCanvas: int64): int64
+	local l_myCanvas: int64 = p_myCanvas
+	local l_commandListener: int64 = jm_getCustomCommandListener_0(l_myCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_commandAction_2__hOO(l_commandListener, HighScoreUtil__sget_SUBMIT_TEXTBOX_COMMAND(), l_myCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

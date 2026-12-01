@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.input.automation.module.generic.constraints
+-- jclass NoImageComparatorConstraints extends ImageComparatorConstraints
+global NoImageComparatorConstraints__sinit: int64 = 0
+function NoImageComparatorConstraints__clinit(): int64
+	if (NoImageComparatorConstraints__sinit ~= 0) then
+		return 0
+	end
+	NoImageComparatorConstraints__sinit = 1
+	ImageComparatorConstraints__clinit()
+	return 0
+end
+function NoImageComparatorConstraints__initFields(this: int64): int64
+	return 0
+end
+function NoImageComparatorConstraints__init_0(this: int64): int64
+	ImageComparatorConstraints__init_1(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NoImageComparatorConstraints__initFields(this)
+	jm_setMaxNonMatchingPixelDeltas_1__hI(this, Integer__sget_MAX_VALUE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NoImageComparatorConstraints__new_0(): int64
+	NoImageComparatorConstraints__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoImageComparatorConstraints local jv_t1: int64 = jsize_NoImageComparatorConstraints in jnew(jv_t0, jv_t1) end)
+	NoImageComparatorConstraints__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoImageComparatorConstraints__m_isColorAllowed_3__pIOO(this: int64, p_frame: int64, p_point: int64, p_color: int64): int64
+	local l_frame: int64 = p_frame
+	local l_point: int64 = p_point
+	local l_color: int64 = p_color
+	return 1
+end
+function NoImageComparatorConstraints__m_isImageValid_1__pO(this: int64, p_bufferedImage: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	return 1
+end
+

@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.business.user.modules.customer.subscriber
+-- jclass SubscriberUser extends User
+-- jfield SubscriberUser subscription
+global SubscriberUser__sinit: int64 = 0
+function SubscriberUser__clinit(): int64
+	if (SubscriberUser__sinit ~= 0) then
+		return 0
+	end
+	SubscriberUser__sinit = 1
+	User__clinit()
+	return 0
+end
+function SubscriberUser__initFields(this: int64): int64
+	return 0
+end
+function SubscriberUser__init_0(this: int64): int64
+	User__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SubscriberUser__initFields(this)
+	SubscriberUser__uset_subscription(this, Subscription__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SubscriberUser__new_0(): int64
+	SubscriberUser__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SubscriberUser local jv_t1: int64 = jsize_SubscriberUser in jnew(jv_t0, jv_t1) end)
+	SubscriberUser__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SubscriberUser__init_1(this: int64, p_userHashMap: int64): int64
+	local l_userHashMap: int64 = p_userHashMap
+	User__init_1(this, l_userHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SubscriberUser__initFields(this)
+	SubscriberUser__uset_subscription(this, Subscription__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SubscriberUser__new_1(p_userHashMap: int64): int64
+	SubscriberUser__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SubscriberUser local jv_t1: int64 = jsize_SubscriberUser in jnew(jv_t0, jv_t1) end)
+	SubscriberUser__init_1(this, p_userHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SubscriberUser__m_validateSession_1__pO(this: int64, p_weblisketSession: int64): int64
+	local l_weblisketSession: int64 = p_weblisketSession
+	User__m_validateSession_1__hO(this, l_weblisketSession)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateSession_1__hO(this, l_weblisketSession)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SubscriberUser__m_updateSession_1__pO(this: int64, p_weblisketSession: int64): int64
+	local l_weblisketSession: int64 = p_weblisketSession
+	jm_setStoreName_1__hU(l_weblisketSession, jm_getPermissions_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SubscriberUser__m_isSessionValid_0(this: int64): int64
+	return jm_isSubscribed_0(SubscriberUser__uget_subscription(this))
+end
+

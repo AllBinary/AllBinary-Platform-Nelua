@@ -1,0 +1,91 @@
+-- jpackage org.allbinary.logic.system.security
+-- jclass AbCryptUtil extends Object
+-- jfield AbCryptUtil streamUtil
+global AbCryptUtil__sinit: int64 = 0
+global AbCryptUtil__sv_instance: int64 = 0
+function AbCryptUtil__sget_instance(): int64
+	AbCryptUtil__clinit()
+	return AbCryptUtil__sv_instance
+end
+function AbCryptUtil__sset_instance(v: int64): int64
+	AbCryptUtil__clinit()
+	AbCryptUtil__sv_instance = v
+	return v
+end
+function AbCryptUtil__clinit(): int64
+	if (AbCryptUtil__sinit ~= 0) then
+		return 0
+	end
+	AbCryptUtil__sinit = 1
+	Object__clinit()
+	AbCryptUtil__sv_instance = AbCryptUtil__new_0()
+	return 0
+end
+function AbCryptUtil__initFields(this: int64): int64
+	AbCryptUtil__uset_streamUtil(this, StreamUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbCryptUtil__s_getInstance_0(): int64
+	AbCryptUtil__clinit()
+	return AbCryptUtil__sget_instance()
+end
+function AbCryptUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbCryptUtil__initFields(this)
+	return 0
+end
+function AbCryptUtil__new_0(): int64
+	AbCryptUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbCryptUtil local jv_t1: int64 = jsize_AbCryptUtil in jnew(jv_t0, jv_t1) end)
+	AbCryptUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbCryptUtil__m_decrypt_2__pOS(this: int64, p_inputStream: int64, p_key: int64): int64
+	local l_inputStream: int64 = p_inputStream
+	local l_key: int64 = p_key
+	local l_outputStream: int64 = 0
+	while true do
+		l_outputStream = (do local jv_t0: int64 = AbCryptUtil__uget_streamUtil(this) local jv_t1: int64 = l_inputStream local jv_t2: int64 = ByteArrayOutputStream__new_0() local jv_t3: int64 = jr_newArray(16384) in jm_get_3__hOOA(jv_t0, jv_t1, jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_abCrypt: int64 = AbCrypt__new_1(jgetf_DESEDE(KeySpecFactory__s_getInstance_0()))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_init_1__hS(l_abCrypt, l_key)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_decrypt_1__hU(l_abCrypt, jm_toByteArray_0(l_outputStream))
+	end
+	do
+		local jsave_N68465: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(AbCryptUtil__uget_streamUtil(this), l_outputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_close_1__hO(AbCryptUtil__uget_streamUtil(this), l_inputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N68465
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

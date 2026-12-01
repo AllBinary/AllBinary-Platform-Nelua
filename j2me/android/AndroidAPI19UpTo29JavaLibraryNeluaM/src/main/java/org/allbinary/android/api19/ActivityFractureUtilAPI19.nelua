@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.android.api19
+-- jclass ActivityFractureUtilAPI19 extends ActivityFractureUtilAPI5
+global ActivityFractureUtilAPI19__sinit: int64 = 0
+global ActivityFractureUtilAPI19__sv_instance19: int64 = 0
+function ActivityFractureUtilAPI19__sget_instance19(): int64
+	ActivityFractureUtilAPI19__clinit()
+	return ActivityFractureUtilAPI19__sv_instance19
+end
+function ActivityFractureUtilAPI19__sset_instance19(v: int64): int64
+	ActivityFractureUtilAPI19__clinit()
+	ActivityFractureUtilAPI19__sv_instance19 = v
+	return v
+end
+function ActivityFractureUtilAPI19__clinit(): int64
+	if (ActivityFractureUtilAPI19__sinit ~= 0) then
+		return 0
+	end
+	ActivityFractureUtilAPI19__sinit = 1
+	ActivityFractureUtilAPI5__clinit()
+	ActivityFractureUtilAPI19__sv_instance19 = ActivityFractureUtilAPI19__new_0()
+	return 0
+end
+function ActivityFractureUtilAPI19__initFields(this: int64): int64
+	return 0
+end
+function ActivityFractureUtilAPI19__init_0(this: int64): int64
+	ActivityFractureUtilAPI5__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ActivityFractureUtilAPI19__initFields(this)
+end
+function ActivityFractureUtilAPI19__new_0(): int64
+	ActivityFractureUtilAPI19__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ActivityFractureUtilAPI19 local jv_t1: int64 = jsize_ActivityFractureUtilAPI19 in jnew(jv_t0, jv_t1) end)
+	ActivityFractureUtilAPI19__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ActivityFractureUtilAPI19__s_getInstance_0(): int64
+	ActivityFractureUtilAPI19__clinit()
+	return ActivityFractureUtilAPI19__sget_instance19()
+end
+function ActivityFractureUtilAPI19__m_setFullScreen_1__pO(this: int64, p_activity: int64): int64
+	local l_activity: int64 = p_activity
+	local l_decorView: int64 = jm_getDecorView_0(jm_getWindow_0(l_activity))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_visibility: int64 = (do local jl_t1: int64 = (do local jl_t0: int64 = View__sget_SYSTEM_UI_FLAG_IMMERSIVE_STICKY() in (jl_t0 | View__sget_SYSTEM_UI_FLAG_HIDE_NAVIGATION()) end) in (jl_t1 | View__sget_SYSTEM_UI_FLAG_FULLSCREEN()) end)
+	jm_setSystemUiVisibility_1__hI(l_decorView, l_visibility)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,55 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageStrings extends Object
+-- jfield ImageStrings PNG PNG_EXTENSION
+global ImageStrings__sinit: int64 = 0
+global ImageStrings__sv_instance: int64 = 0
+function ImageStrings__sget_instance(): int64
+	ImageStrings__clinit()
+	return ImageStrings__sv_instance
+end
+function ImageStrings__sset_instance(v: int64): int64
+	ImageStrings__clinit()
+	ImageStrings__sv_instance = v
+	return v
+end
+function ImageStrings__clinit(): int64
+	if (ImageStrings__sinit ~= 0) then
+		return 0
+	end
+	ImageStrings__sinit = 1
+	Object__clinit()
+	ImageStrings__sv_instance = ImageStrings__new_0()
+	return 0
+end
+function ImageStrings__initFields(this: int64): int64
+	ImageStrings__uset_PNG(this, jr_str("PNG"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageStrings__uset_PNG_EXTENSION(this, jr_str(".png"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageStrings__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ImageStrings__initFields(this)
+end
+function ImageStrings__new_0(): int64
+	ImageStrings__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageStrings local jv_t1: int64 = jsize_ImageStrings in jnew(jv_t0, jv_t1) end)
+	ImageStrings__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageStrings__s_getInstance_0(): int64
+	ImageStrings__clinit()
+	return ImageStrings__sget_instance()
+end
+

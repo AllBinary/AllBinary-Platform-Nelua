@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.game.input
+-- jclass SelectRTSLayerVisitorFactory extends Object implements SelectRTSLayerVisitorFactoryInterface
+global SelectRTSLayerVisitorFactory__sinit: int64 = 0
+global SelectRTSLayerVisitorFactory__sv_instance: int64 = 0
+function SelectRTSLayerVisitorFactory__sget_instance(): int64
+	SelectRTSLayerVisitorFactory__clinit()
+	return SelectRTSLayerVisitorFactory__sv_instance
+end
+function SelectRTSLayerVisitorFactory__sset_instance(v: int64): int64
+	SelectRTSLayerVisitorFactory__clinit()
+	SelectRTSLayerVisitorFactory__sv_instance = v
+	return v
+end
+function SelectRTSLayerVisitorFactory__clinit(): int64
+	if (SelectRTSLayerVisitorFactory__sinit ~= 0) then
+		return 0
+	end
+	SelectRTSLayerVisitorFactory__sinit = 1
+	Object__clinit()
+	SelectRTSLayerVisitorFactory__sv_instance = SelectRTSLayerVisitorFactory__new_0()
+	return 0
+end
+function SelectRTSLayerVisitorFactory__initFields(this: int64): int64
+	return 0
+end
+function SelectRTSLayerVisitorFactory__s_getInstance_0(): int64
+	SelectRTSLayerVisitorFactory__clinit()
+	return SelectRTSLayerVisitorFactory__sget_instance()
+end
+function SelectRTSLayerVisitorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectRTSLayerVisitorFactory__initFields(this)
+	return 0
+end
+function SelectRTSLayerVisitorFactory__new_0(): int64
+	SelectRTSLayerVisitorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SelectRTSLayerVisitorFactory local jv_t1: int64 = jsize_SelectRTSLayerVisitorFactory in jnew(jv_t0, jv_t1) end)
+	SelectRTSLayerVisitorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SelectRTSLayerVisitorFactory__m_create_1__pO(this: int64, p_selectedRTSLayersPlayerGameInput: int64): int64
+	local l_selectedRTSLayersPlayerGameInput: int64 = p_selectedRTSLayersPlayerGameInput
+	return SelectRTSLayerVisitor__new_0()
+end
+

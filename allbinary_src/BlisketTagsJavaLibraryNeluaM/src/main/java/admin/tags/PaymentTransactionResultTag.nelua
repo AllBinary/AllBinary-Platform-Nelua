@@ -1,0 +1,40 @@
+-- jpackage admin.tags
+-- jclass PaymentTransactionResultTag extends TableTag
+global PaymentTransactionResultTag__sinit: int64 = 0
+function PaymentTransactionResultTag__clinit(): int64
+	if (PaymentTransactionResultTag__sinit ~= 0) then
+		return 0
+	end
+	PaymentTransactionResultTag__sinit = 1
+	TableTag__clinit()
+	return 0
+end
+function PaymentTransactionResultTag__initFields(this: int64): int64
+	return 0
+end
+function PaymentTransactionResultTag__init_0(this: int64): int64
+	TableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PaymentTransactionResultTag__initFields(this)
+	jm_setTagHelperFactory_1__hO(this, PaymentTransactionResultHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTagRequestHelperFactory_1__hO(this, PaymentTransactionResultHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PaymentTransactionResultTag__new_0(): int64
+	PaymentTransactionResultTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PaymentTransactionResultTag local jv_t1: int64 = jsize_PaymentTransactionResultTag in jnew(jv_t0, jv_t1) end)
+	PaymentTransactionResultTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

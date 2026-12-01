@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.logic.visual.transform.template.customizer
+-- jclass TransformTemplateCustomizerData extends Object
+global TransformTemplateCustomizerData__sinit: int64 = 0
+global TransformTemplateCustomizerData__sv_NAME: int64 = 0
+function TransformTemplateCustomizerData__sget_NAME(): int64
+	TransformTemplateCustomizerData__clinit()
+	return TransformTemplateCustomizerData__sv_NAME
+end
+function TransformTemplateCustomizerData__sset_NAME(v: int64): int64
+	TransformTemplateCustomizerData__clinit()
+	TransformTemplateCustomizerData__sv_NAME = v
+	return v
+end
+function TransformTemplateCustomizerData__clinit(): int64
+	if (TransformTemplateCustomizerData__sinit ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerData__sinit = 1
+	Object__clinit()
+	TransformTemplateCustomizerData__sv_NAME = jr_str("TEMPLATE_CUSTOMIZER_NAME")
+	return 0
+end
+function TransformTemplateCustomizerData__initFields(this: int64): int64
+	return 0
+end
+function TransformTemplateCustomizerData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformTemplateCustomizerData__initFields(this)
+	return 0
+end
+function TransformTemplateCustomizerData__new_0(): int64
+	TransformTemplateCustomizerData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformTemplateCustomizerData local jv_t1: int64 = jsize_TransformTemplateCustomizerData in jnew(jv_t0, jv_t1) end)
+	TransformTemplateCustomizerData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

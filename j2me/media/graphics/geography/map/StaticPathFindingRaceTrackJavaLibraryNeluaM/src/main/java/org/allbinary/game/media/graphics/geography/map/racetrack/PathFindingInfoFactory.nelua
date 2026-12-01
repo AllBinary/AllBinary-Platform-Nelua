@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+-- jclass PathFindingInfoFactory extends BasePathFindingInfoFactory
+global PathFindingInfoFactory__sinit: int64 = 0
+global PathFindingInfoFactory__sv_instance: int64 = 0
+function PathFindingInfoFactory__sget_instance(): int64
+	PathFindingInfoFactory__clinit()
+	return PathFindingInfoFactory__sv_instance
+end
+function PathFindingInfoFactory__sset_instance(v: int64): int64
+	PathFindingInfoFactory__clinit()
+	PathFindingInfoFactory__sv_instance = v
+	return v
+end
+function PathFindingInfoFactory__clinit(): int64
+	if (PathFindingInfoFactory__sinit ~= 0) then
+		return 0
+	end
+	PathFindingInfoFactory__sinit = 1
+	BasePathFindingInfoFactory__clinit()
+	PathFindingInfoFactory__sv_instance = PathFindingInfoFactory__new_0()
+	return 0
+end
+function PathFindingInfoFactory__initFields(this: int64): int64
+	return 0
+end
+function PathFindingInfoFactory__s_getInstance_0(): int64
+	PathFindingInfoFactory__clinit()
+	return PathFindingInfoFactory__sget_instance()
+end
+function PathFindingInfoFactory__init_0(this: int64): int64
+	BasePathFindingInfoFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PathFindingInfoFactory__initFields(this)
+	return 0
+end
+function PathFindingInfoFactory__new_0(): int64
+	PathFindingInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PathFindingInfoFactory local jv_t1: int64 = jsize_PathFindingInfoFactory in jnew(jv_t0, jv_t1) end)
+	PathFindingInfoFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA(this: int64, p_geographicMapInterface: int64, p_graphArray: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_graphArray: int64 = p_graphArray
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = jgetf_START(l_commonStrings) local jv_t1: int64 = this local jv_t2: int64 = jgetf_GET_INSTANCE(l_commonStrings) PreLogUtil__s_put_3__hSOS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pathFindingInfo: int64 = (do local jv_t3: int64 = PathFindingNodeCostInfoFactoryBase__new_0() local jv_t4: int64 = BasicArrayListS__new_1(1) local jv_t5: int64 = BasicArrayListS__new_1(1) in PathFindingInfo__new_3(jv_t3, jv_t4, jv_t5) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_3__hOOA(this, l_geographicMapInterface, l_pathFindingInfo, l_graphArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_pathFindingInfo
+end
+

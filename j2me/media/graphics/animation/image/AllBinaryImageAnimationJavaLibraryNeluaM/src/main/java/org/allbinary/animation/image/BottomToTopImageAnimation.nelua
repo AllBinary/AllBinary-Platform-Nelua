@@ -1,0 +1,98 @@
+-- jpackage org.allbinary.animation.image
+-- jclass BottomToTopImageAnimation extends ImageSegmentAnimation
+-- jfield BottomToTopImageAnimation startHeight currentHeight anchor
+global BottomToTopImageAnimation__sinit: int64 = 0
+function BottomToTopImageAnimation__clinit(): int64
+	if (BottomToTopImageAnimation__sinit ~= 0) then
+		return 0
+	end
+	BottomToTopImageAnimation__sinit = 1
+	ImageSegmentAnimation__clinit()
+	return 0
+end
+function BottomToTopImageAnimation__initFields(this: int64): int64
+	BottomToTopImageAnimation__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BottomToTopImageAnimation__init_2(this: int64, p_image: int64, p_animationBehavior: int64): int64
+	local l_image: int64 = p_image
+	local l_animationBehavior: int64 = p_animationBehavior
+	ImageSegmentAnimation__init_3(this, l_image, PrimitiveIntUtil__s_getArrayInstance_0(), l_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BottomToTopImageAnimation__initFields(this)
+	jm_setFrame_1__hI(this, ji((jm_getSize_0(this) - 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BottomToTopImageAnimation__new_2(p_image: int64, p_animationBehavior: int64): int64
+	BottomToTopImageAnimation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BottomToTopImageAnimation local jv_t1: int64 = jsize_BottomToTopImageAnimation in jnew(jv_t0, jv_t1) end)
+	BottomToTopImageAnimation__init_2(this, p_image, p_animationBehavior)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BottomToTopImageAnimation__m_nextFrame_0(this: int64): int64
+	ImageSegmentAnimation__m_previousFrame_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BottomToTopImageAnimation__m_previousFrame_0(this: int64): int64
+	ImageSegmentAnimation__m_nextFrame_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BottomToTopImageAnimation__m_setFrame_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	ImageSegmentAnimation__m_setFrame_1__hI(this, l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BottomToTopImageAnimation__m_update_0(this: int64): int64
+	BottomToTopImageAnimation__uset_startHeight(this, (do local jv_t1: int64 = ji((do local jl_t0: int64 = jm_getDrawHeight_0(this) in (jl_t0 * jm_getFrame_0(this)) end)) local jv_t2: int64 = jm_getSize_0(this) in jidiv(jv_t1, jv_t2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BottomToTopImageAnimation__uset_currentHeight(this, ji((do local jl_t3: int64 = jm_getDrawHeight_0(this) in (jl_t3 - BottomToTopImageAnimation__uget_startHeight(this)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BottomToTopImageAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = jm_getImage_0(this) local jv_t2: int64 = jm_getStartX_0(this) local jv_t3: int64 = BottomToTopImageAnimation__uget_startHeight(this) local jv_t4: int64 = jm_getDrawWidth_0(this) local jv_t5: int64 = BottomToTopImageAnimation__uget_currentHeight(this) local jv_t6: int64 = Sprite__sget_TRANS_NONE() local jv_t7: int64 = l_x local jv_t8: int64 = ji((l_y + BottomToTopImageAnimation__uget_startHeight(this))) local jv_t9: int64 = BottomToTopImageAnimation__uget_anchor(this) jm_drawRegion_9__hUIIIIIIII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

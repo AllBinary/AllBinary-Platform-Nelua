@@ -1,0 +1,54 @@
+-- jpackage org.allbinary.game.input
+-- jclass InputProcessorFactory extends Object
+-- jfield InputProcessorFactory inputProcessor
+global InputProcessorFactory__sinit: int64 = 0
+global InputProcessorFactory__sv_instance: int64 = 0
+function InputProcessorFactory__sget_instance(): int64
+	InputProcessorFactory__clinit()
+	return InputProcessorFactory__sv_instance
+end
+function InputProcessorFactory__sset_instance(v: int64): int64
+	InputProcessorFactory__clinit()
+	InputProcessorFactory__sv_instance = v
+	return v
+end
+function InputProcessorFactory__clinit(): int64
+	if (InputProcessorFactory__sinit ~= 0) then
+		return 0
+	end
+	InputProcessorFactory__sinit = 1
+	Object__clinit()
+	InputProcessorFactory__sv_instance = InputProcessorFactory__new_0()
+	return 0
+end
+function InputProcessorFactory__initFields(this: int64): int64
+	InputProcessorFactory__uset_inputProcessor(this, InputProcessor__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputProcessorFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InputProcessorFactory__initFields(this)
+end
+function InputProcessorFactory__new_0(): int64
+	InputProcessorFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputProcessorFactory local jv_t1: int64 = jsize_InputProcessorFactory in jnew(jv_t0, jv_t1) end)
+	InputProcessorFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputProcessorFactory__s_getInstance_0(): int64
+	InputProcessorFactory__clinit()
+	return InputProcessorFactory__sget_instance()
+end
+function InputProcessorFactory__m_getInputProcessor_0(this: int64): int64
+	return InputProcessorFactory__uget_inputProcessor(this)
+end
+

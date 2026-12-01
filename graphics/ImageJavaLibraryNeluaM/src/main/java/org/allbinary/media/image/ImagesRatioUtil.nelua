@@ -1,0 +1,288 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImagesRatioUtil extends Object
+-- jfield ImagesRatioUtil logUtil imageUtil
+global ImagesRatioUtil__sinit: int64 = 0
+global ImagesRatioUtil__sv_instance: int64 = 0
+function ImagesRatioUtil__sget_instance(): int64
+	ImagesRatioUtil__clinit()
+	return ImagesRatioUtil__sv_instance
+end
+function ImagesRatioUtil__sset_instance(v: int64): int64
+	ImagesRatioUtil__clinit()
+	ImagesRatioUtil__sv_instance = v
+	return v
+end
+function ImagesRatioUtil__clinit(): int64
+	if (ImagesRatioUtil__sinit ~= 0) then
+		return 0
+	end
+	ImagesRatioUtil__sinit = 1
+	Object__clinit()
+	ImagesRatioUtil__sv_instance = ImagesRatioUtil__new_0()
+	return 0
+end
+function ImagesRatioUtil__initFields(this: int64): int64
+	ImagesRatioUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImagesRatioUtil__uset_imageUtil(this, ImageUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImagesRatioUtil__s_getInstance_0(): int64
+	ImagesRatioUtil__clinit()
+	return ImagesRatioUtil__sget_instance()
+end
+function ImagesRatioUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImagesRatioUtil__initFields(this)
+	return 0
+end
+function ImagesRatioUtil__new_0(): int64
+	ImagesRatioUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImagesRatioUtil local jv_t1: int64 = jsize_ImagesRatioUtil in jnew(jv_t0, jv_t1) end)
+	ImagesRatioUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImagesRatioUtil__m_isEqual_2__pAI(this: int64, p_bufferedImageArray: int64, p_totalImages: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_totalImages: int64 = p_totalImages
+	local l_end: int64 = l_totalImages
+	if (jr_alen(l_bufferedImageArray) < l_totalImages) then
+		l_end = jr_alen(l_bufferedImageArray)
+	end
+	local l_ratio: int64 = (jd((do local jl_t0: float64 = jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, 0)))) in (jl_t0 / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, 0))))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 1
+		local jfirst_N69540: boolean = true
+		while true do
+			if (not jfirst_N69540) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69540 = false
+			if (not (l_index < l_end)) then
+				break
+			end
+			if (jf(l_ratio) ~= jf((jd((do local jl_t1: float64 = jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) in (jl_t1 / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))) end))))) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function ImagesRatioUtil__m_getAverage_2__pAI(this: int64, p_bufferedImageArray: int64, p_totalImages: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_totalImages: int64 = p_totalImages
+	local l_ratio: int64 = jd(0.0)
+	local l_end: int64 = l_totalImages
+	if (jr_alen(l_bufferedImageArray) < l_totalImages) then
+		l_end = jr_alen(l_bufferedImageArray)
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69929: boolean = true
+		while true do
+			if (not jfirst_N69929) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69929 = false
+			if (not (l_index < l_end)) then
+				break
+			end
+			l_ratio = jd((jf(l_ratio) + jf((jd((do local jl_t0: float64 = jf(jl2d(jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index)))) in (jl_t0 / jf(jl2d(jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))))) end))))))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (jd((jf(l_ratio) / jf(jl2d(l_end)))))
+end
+function ImagesRatioUtil__m_fudge_2__pOD(this: int64, p_bufferedImage: int64, p_ratio: int64): int64
+	local l_bufferedImage: int64 = p_bufferedImage
+	local l_ratio: int64 = p_ratio
+	local l_imageRatio: int64 = (jd((do local jl_t0: float64 = jf(jl2d(jm_getWidth_0(l_bufferedImage))) in (jl_t0 / jf(jl2d(jm_getHeight_0(l_bufferedImage)))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_point: int64 = Point__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newHeight: int64 = jm_getHeight_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newWidth: int64 = jm_getWidth_0(l_bufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jf(l_ratio) > jf(l_imageRatio)) then
+		l_newWidth = jr_d2i((jd((jf(jl2d(jm_getHeight_0(l_bufferedImage))) * jf(l_ratio)))))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jsetf_x(l_point, jidiv((ji((l_newWidth - jm_getWidth_0(l_bufferedImage)))), 2))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		l_newHeight = jr_d2i((jd((jf(jl2d(jm_getWidth_0(l_bufferedImage))) / jf(l_ratio)))))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jsetf_y(l_point, jidiv((ji((l_newHeight - jm_getHeight_0(l_bufferedImage)))), 2))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_commonLabels: int64 = CommonLabels__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t13: int64 = ImagesRatioUtil__uget_logUtil(this) local jv_t14: int64 = (do local jv_t11: int64 = jr_concat((do local jv_t9: int64 = jr_concat((do local jv_t7: int64 = (do local jv_t5: int64 = (do local jv_t3: int64 = jr_concat((do local jv_t1: int64 = jgetf_WIDTH_LABEL(l_commonLabels) local jv_t2: int64 = jr_strOfLong(jm_getWidth_0(l_bufferedImage)) in jr_concat(jv_t1, jv_t2) end), jr_str(" newWidth: ")) local jv_t4: int64 = jr_strOfLong(l_newWidth) in jr_concat(jv_t3, jv_t4) end) local jv_t6: int64 = jgetf_HEIGHT_LABEL(l_commonLabels) in jr_concat(jv_t5, jv_t6) end) local jv_t8: int64 = jr_strOfLong(jm_getHeight_0(l_bufferedImage)) in jr_concat(jv_t7, jv_t8) end), jr_str(" newHeight: ")) local jv_t10: int64 = jr_strOfLong(l_newHeight) in jr_concat(jv_t9, jv_t10) end), jr_str(" needed ratio: ")) local jv_t12: int64 = jr_strOfDouble((jd((jf(jl2d(l_newWidth)) / jf(jl2d(l_newHeight)))))) in jr_concat(jv_t11, jv_t12) end) local jv_t15: int64 = this local jv_t16: int64 = jr_str("fudge") jm_putF_3__hSOS(jv_t13, jv_t14, jv_t15, jv_t16) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newBufferedImage: int64 = jm_create_2__hII(ImagesRatioUtil__uget_imageUtil(this), l_newWidth, l_newHeight)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_g: int64 = jm_createGraphics_0(l_newBufferedImage)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jgetf_x(l_point) > 0) then
+		local l_firstColumnBufferedImage: int64 = jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, 1, jm_getHeight_0(l_bufferedImage))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_lastColumnBufferedImage: int64 = (do local jv_t17: int64 = l_bufferedImage local jv_t18: int64 = ji((jm_getWidth_0(l_bufferedImage) - 1)) local jv_t19: int64 = jm_getHeight_0(l_bufferedImage) in jm_getSubimage_4__hIIII(jv_t17, jv_t18, 0, 1, jv_t19) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(this), jr_str("Draw some columns to fill in gap"), this, jr_str("fudge"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N71318: boolean = true
+			while true do
+				if (not jfirst_N71318) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N71318 = false
+				if (not (l_index < jgetf_x(l_point))) then
+					break
+				end
+				jm_drawImage_4__hOIIN(l_g, l_firstColumnBufferedImage, l_index, 0, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_drawImage_4__hOIIN(l_g, l_lastColumnBufferedImage, ji((l_newWidth - l_index)), 0, 0)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jgetf_y(l_point) > 0) then
+		local l_firstRowBufferedImage: int64 = jm_getSubimage_4__hIIII(l_bufferedImage, 0, 0, jm_getWidth_0(l_bufferedImage), 1)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_lastRowBufferedImage: int64 = (do local jv_t20: int64 = l_bufferedImage local jv_t21: int64 = ji((jm_getHeight_0(l_bufferedImage) - 1)) local jv_t22: int64 = jm_getWidth_0(l_bufferedImage) in jm_getSubimage_4__hIIII(jv_t20, 0, jv_t21, jv_t22, 1) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_putF_3__hSOS(ImagesRatioUtil__uget_logUtil(this), jr_str("Draw some rows to fill in gap"), this, jr_str("fudge"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do
+			local l_index_d1: int64 = 0
+			local jfirst_N71759: boolean = true
+			while true do
+				if (not jfirst_N71759) then
+					l_index_d1 = ji((l_index_d1 + 1))
+				end
+				jfirst_N71759 = false
+				if (not (l_index_d1 < jgetf_y(l_point))) then
+					break
+				end
+				jm_drawImage_4__hOIIN(l_g, l_firstRowBufferedImage, 0, l_index_d1, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_drawImage_4__hOIIN(l_g, l_lastRowBufferedImage, 0, ji((l_newHeight - l_index_d1)), 0)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t23: int64 = l_g local jv_t24: int64 = l_bufferedImage local jv_t25: int64 = jgetf_x(l_point) local jv_t26: int64 = jgetf_y(l_point) local jv_t27: int64 = jm_getWidth_0(l_bufferedImage) local jv_t28: int64 = jm_getHeight_0(l_bufferedImage) jm_drawImage_6__hOIIIIN(jv_t23, jv_t24, jv_t25, jv_t26, jv_t27, jv_t28, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_newBufferedImage
+end
+function ImagesRatioUtil__m_fudge_3__pAID(this: int64, p_bufferedImageArray: int64, p_totalImages: int64, p_ratio: int64): int64
+	local l_bufferedImageArray: int64 = p_bufferedImageArray
+	local l_totalImages: int64 = p_totalImages
+	local l_ratio: int64 = p_ratio
+	local l_end: int64 = l_totalImages
+	if (jr_alen(l_bufferedImageArray) < l_totalImages) then
+		l_end = jr_alen(l_bufferedImageArray)
+	end
+	local l_fudgedBufferedImageArray: int64 = jr_newArray(l_end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N72304: boolean = true
+		while true do
+			if (not jfirst_N72304) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N72304 = false
+			if (not (l_index < l_end)) then
+				break
+			end
+			jr_aset(l_fudgedBufferedImageArray, l_index, ImagesRatioUtil__u_fudge_2__hOD(this, jr_aget(l_bufferedImageArray, l_index), l_ratio))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_fudgedBufferedImageArray
+end
+

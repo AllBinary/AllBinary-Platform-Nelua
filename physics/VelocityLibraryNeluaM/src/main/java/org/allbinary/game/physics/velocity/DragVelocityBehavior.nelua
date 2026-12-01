@@ -1,0 +1,116 @@
+-- jpackage org.allbinary.game.physics.velocity
+-- jclass DragVelocityBehavior extends VelocityBehaviorBase
+global DragVelocityBehavior__sinit: int64 = 0
+global DragVelocityBehavior__sv_instance: int64 = 0
+function DragVelocityBehavior__sget_instance(): int64
+	DragVelocityBehavior__clinit()
+	return DragVelocityBehavior__sv_instance
+end
+function DragVelocityBehavior__sset_instance(v: int64): int64
+	DragVelocityBehavior__clinit()
+	DragVelocityBehavior__sv_instance = v
+	return v
+end
+function DragVelocityBehavior__clinit(): int64
+	if (DragVelocityBehavior__sinit ~= 0) then
+		return 0
+	end
+	DragVelocityBehavior__sinit = 1
+	VelocityBehaviorBase__clinit()
+	DragVelocityBehavior__sv_instance = DragVelocityBehavior__new_0()
+	return 0
+end
+function DragVelocityBehavior__initFields(this: int64): int64
+	return 0
+end
+function DragVelocityBehavior__init_0(this: int64): int64
+	VelocityBehaviorBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return DragVelocityBehavior__initFields(this)
+end
+function DragVelocityBehavior__new_0(): int64
+	DragVelocityBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DragVelocityBehavior local jv_t1: int64 = jsize_DragVelocityBehavior in jnew(jv_t0, jv_t1) end)
+	DragVelocityBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DragVelocityBehavior__m_reduce_3__pOII(this: int64, p_velocityProperties: int64, p_nominator: int64, p_denominator: int64): int64
+	local l_velocityProperties: int64 = p_velocityProperties
+	local l_nominator: int64 = p_nominator
+	local l_denominator: int64 = p_denominator
+	if (jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties)) ~= 0) then
+		local l_basicDecimal: int64 = jm_getVelocityXBasicDecimalP_0(l_velocityProperties)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_multiplyint_1__hI(l_basicDecimal, l_nominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_divideint_1__hI(l_basicDecimal, l_denominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(l_velocityProperties)) ~= 0) then
+		local l_basicDecimal_d1: int64 = jm_getVelocityYBasicDecimalP_0(l_velocityProperties)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_multiplyint_1__hI(l_basicDecimal_d1, l_nominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_divideint_1__hI(l_basicDecimal_d1, l_denominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function DragVelocityBehavior__m_reduceX_3__pOII(this: int64, p_velocityProperties: int64, p_nominator: int64, p_denominator: int64): int64
+	local l_velocityProperties: int64 = p_velocityProperties
+	local l_nominator: int64 = p_nominator
+	local l_denominator: int64 = p_denominator
+	local l_basicDecimal: int64 = jm_getVelocityXBasicDecimalP_0(l_velocityProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_getUnscaled_0(l_basicDecimal) ~= 0) then
+		jm_multiplyint_1__hI(l_basicDecimal, l_nominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_divideint_1__hI(l_basicDecimal, l_denominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function DragVelocityBehavior__m_reduceY_3__pOII(this: int64, p_velocityProperties: int64, p_nominator: int64, p_denominator: int64): int64
+	local l_velocityProperties: int64 = p_velocityProperties
+	local l_nominator: int64 = p_nominator
+	local l_denominator: int64 = p_denominator
+	if (jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(l_velocityProperties)) ~= 0) then
+		local l_basicDecimal: int64 = jm_getVelocityYBasicDecimalP_0(l_velocityProperties)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_multiplyint_1__hI(l_basicDecimal, l_nominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_divideint_1__hI(l_basicDecimal, l_denominator)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

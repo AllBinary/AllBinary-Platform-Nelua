@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.media.audio
+-- jclass PrimaryPlayerQueueFactory extends Object
+global PrimaryPlayerQueueFactory__sinit: int64 = 0
+global PrimaryPlayerQueueFactory__sv_SINGLETON: int64 = 0
+function PrimaryPlayerQueueFactory__sget_SINGLETON(): int64
+	PrimaryPlayerQueueFactory__clinit()
+	return PrimaryPlayerQueueFactory__sv_SINGLETON
+end
+function PrimaryPlayerQueueFactory__sset_SINGLETON(v: int64): int64
+	PrimaryPlayerQueueFactory__clinit()
+	PrimaryPlayerQueueFactory__sv_SINGLETON = v
+	return v
+end
+function PrimaryPlayerQueueFactory__clinit(): int64
+	if (PrimaryPlayerQueueFactory__sinit ~= 0) then
+		return 0
+	end
+	PrimaryPlayerQueueFactory__sinit = 1
+	Object__clinit()
+	PrimaryPlayerQueueFactory__sv_SINGLETON = PlayerQueue__new_1(4)
+	return 0
+end
+function PrimaryPlayerQueueFactory__initFields(this: int64): int64
+	return 0
+end
+function PrimaryPlayerQueueFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PrimaryPlayerQueueFactory__initFields(this)
+end
+function PrimaryPlayerQueueFactory__new_0(): int64
+	PrimaryPlayerQueueFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PrimaryPlayerQueueFactory local jv_t1: int64 = jsize_PrimaryPlayerQueueFactory in jnew(jv_t0, jv_t1) end)
+	PrimaryPlayerQueueFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PrimaryPlayerQueueFactory__s_getInstance_0(): int64
+	PrimaryPlayerQueueFactory__clinit()
+	return PrimaryPlayerQueueFactory__sget_SINGLETON()
+end
+

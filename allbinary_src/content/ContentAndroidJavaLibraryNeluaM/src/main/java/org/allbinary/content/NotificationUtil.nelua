@@ -1,0 +1,110 @@
+-- jpackage org.allbinary.content
+-- jclass NotificationUtil extends Object
+-- jfield NotificationUtil logUtil notificationManager notificationBuilder
+global NotificationUtil__sinit: int64 = 0
+global NotificationUtil__sv_SINGLETON: int64 = 0
+function NotificationUtil__sget_SINGLETON(): int64
+	NotificationUtil__clinit()
+	return NotificationUtil__sv_SINGLETON
+end
+function NotificationUtil__sset_SINGLETON(v: int64): int64
+	NotificationUtil__clinit()
+	NotificationUtil__sv_SINGLETON = v
+	return v
+end
+function NotificationUtil__clinit(): int64
+	if (NotificationUtil__sinit ~= 0) then
+		return 0
+	end
+	NotificationUtil__sinit = 1
+	Object__clinit()
+	NotificationUtil__sv_SINGLETON = NotificationUtil__new_0()
+	return 0
+end
+function NotificationUtil__initFields(this: int64): int64
+	NotificationUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	NotificationUtil__uset_notificationManager(this, (do local jv_t0: int64 = jm_getContext_0(ResourceUtil__s_getInstance_0()) local jv_t1: int64 = Context__sget_NOTIFICATION_SERVICE() in jm_getSystemService_1__hU(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NotificationUtil__s_getInstance_0(): int64
+	NotificationUtil__clinit()
+	return NotificationUtil__sget_SINGLETON()
+end
+function NotificationUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NotificationUtil__initFields(this)
+	local l_SDK_VERSION: int64 = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_SDK_VERSION > 22) then
+		NotificationUtil__uset_notificationBuilder(this, NotificationBuilderAPI23__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		NotificationUtil__uset_notificationBuilder(this, NotificationBuilder__sget_NULL_NOTIFICATION_BUILDER())
+	end
+	return 0
+end
+function NotificationUtil__new_0(): int64
+	NotificationUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NotificationUtil local jv_t1: int64 = jsize_NotificationUtil in jnew(jv_t0, jv_t1) end)
+	NotificationUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NotificationUtil__m_notify_3__pOSS(this: int64, p_command: int64, p_resource: int64, p_message: int64): int64
+	local l_command: int64 = p_command
+	local l_resource: int64 = p_resource
+	local l_message: int64 = p_message
+	local l_context: int64 = jm_getContext_0(ResourceUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_intent: int64 = jm_getIntent_1__hO(CommandUriAction__s_getInstance_0(), l_command)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_integer: int64 = jm_getResourceId_1__hS(ResourceUtil__s_getInstance_0(), l_resource)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_FLAG_IMMUTABLE: int64 = jishl(1, 26)
+	local l_SDK_VERSION: int64 = jm_getVersion_0(AndroidInfoFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_pendingIntent: int64 = PendingIntent__s_getActivity_4__hOIOI(l_context, 0, l_intent, (do if (l_SDK_VERSION > 22) then in l_FLAG_IMMUTABLE else in 0 end end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (NotificationUtil__uget_notificationBuilder(this) == 0) then
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = NotificationUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_NOT_IMPLEMENTED(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	jm_build_5__hOOSOO(NotificationUtil__uget_notificationBuilder(this), l_context, l_command, l_message, l_integer, l_pendingIntent)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,167 @@
+-- jpackage org.allbinary.animation
+-- jclass VectorRotationGenerator extends Object
+-- jfield VectorRotationGenerator logUtil vectorAnimationUtil angleFactory
+global VectorRotationGenerator__sinit: int64 = 0
+global VectorRotationGenerator__sv_instance: int64 = 0
+function VectorRotationGenerator__sget_instance(): int64
+	VectorRotationGenerator__clinit()
+	return VectorRotationGenerator__sv_instance
+end
+function VectorRotationGenerator__sset_instance(v: int64): int64
+	VectorRotationGenerator__clinit()
+	VectorRotationGenerator__sv_instance = v
+	return v
+end
+function VectorRotationGenerator__clinit(): int64
+	if (VectorRotationGenerator__sinit ~= 0) then
+		return 0
+	end
+	VectorRotationGenerator__sinit = 1
+	Object__clinit()
+	VectorRotationGenerator__sv_instance = VectorRotationGenerator__new_0()
+	return 0
+end
+function VectorRotationGenerator__initFields(this: int64): int64
+	VectorRotationGenerator__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorRotationGenerator__uset_vectorAnimationUtil(this, VectorAnimationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorRotationGenerator__uset_angleFactory(this, AngleFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorRotationGenerator__s_getInstance_0(): int64
+	VectorRotationGenerator__clinit()
+	return VectorRotationGenerator__sget_instance()
+end
+function VectorRotationGenerator__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VectorRotationGenerator__initFields(this)
+	return 0
+end
+function VectorRotationGenerator__new_0(): int64
+	VectorRotationGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VectorRotationGenerator local jv_t1: int64 = jsize_VectorRotationGenerator in jnew(jv_t0, jv_t1) end)
+	VectorRotationGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VectorRotationGenerator__m_getInstance_1__pO(this: int64, p_vectorRotationInfo: int64): int64
+	local l_vectorRotationInfo: int64 = p_vectorRotationInfo
+	return (do local jv_t0: int64 = this local jv_t1: int64 = jm_getWidth_0(l_vectorRotationInfo) local jv_t2: int64 = jm_getHeight_0(l_vectorRotationInfo) local jv_t3: int64 = jm_getPoints_0(l_vectorRotationInfo) local jv_t4: int64 = jm_getTotalFrames_0(l_vectorRotationInfo) in jm_getInstanceFrames_4__hIIUI(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end)
+end
+function VectorRotationGenerator__m_getInstanceFrames_4__pIIAI(this: int64, p_width: int64, p_height: int64, p_points: int64, p_frames: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_points: int64 = p_points
+	local l_frames: int64 = p_frames
+	while true do
+		local l_totalAngle: int64 = jgetf_TOTAL_ANGLE(VectorRotationGenerator__uget_angleFactory(this))
+		local l_angleIncrement: int64 = jidiv(l_totalAngle, l_frames)
+		local l_pointsBasicArrayList: int64 = BasicArrayListS__new_1(jidiv(l_totalAngle, l_angleIncrement))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_pointBasicArrayList: int64 = BasicArrayListS__new_1(jr_alen(l_points))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jr_alen(l_points)
+		do
+			local l_index: int64 = 0
+			local jfirst_N69311: boolean = true
+			while true do
+				if (not jfirst_N69311) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N69311 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				jm_add_1__hU(l_pointBasicArrayList, (do local jv_t0: int64 = l_pointFactory local jv_t1: int64 = jr_aget(jr_aget(l_points, l_index), 0) local jv_t2: int64 = jr_aget(jr_aget(l_points, l_index), 1) in jm_createXY_2__hUU(jv_t0, jv_t1, jv_t2) end))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_index_d1: int64 = 0
+		while (l_index_d1 < l_totalAngle) do
+			jm_add_1__hO(l_pointsBasicArrayList, jm_getListAtAngle_4__hIIOU(this, l_width, l_height, l_pointBasicArrayList, jm_getAt_1__hI(VectorRotationGenerator__uget_angleFactory(this), l_index_d1)))
+			if (jexc ~= 0) then
+				break
+			end
+			l_index_d1 = ji((l_index_d1 + l_angleIncrement))
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_newPoints: int64 = (do local jv_t3: int64 = VectorRotationGenerator__uget_vectorAnimationUtil(this) local jv_t4: int64 = l_pointsBasicArrayList local jv_t5: int64 = jm_size_0(l_pointBasicArrayList) in jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI(jv_t3, jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_newPoints
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t6: int64 = VectorRotationGenerator__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t8: int64 = this local jv_t9: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return jgetf_NULL_INT_ARRAY_ARRAY_ARRAY(NullUtil__s_getInstance_0())
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VectorRotationGenerator__m_getListAtAngle_4__pIIOO(this: int64, p_width: int64, p_height: int64, p_pointBasicArrayList: int64, p_angle: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_pointBasicArrayList: int64 = p_pointBasicArrayList
+	local l_angle: int64 = p_angle
+	local l_graphicsPipe: int64 = BasicGraphicsPipeline__new_1(l_pointBasicArrayList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_createMatrix_0(l_graphicsPipe)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_translate_2__hII(l_graphicsPipe, ji((0 - (jishr(l_width, 1)))), ji((0 - (jishr(l_height, 1)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_rotateToAngle_1__hO(l_graphicsPipe, l_angle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_translate_2__hII(l_graphicsPipe, (jishr(l_width, 1)), (jishr(l_height, 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_getMatrix_0(l_graphicsPipe)
+end
+

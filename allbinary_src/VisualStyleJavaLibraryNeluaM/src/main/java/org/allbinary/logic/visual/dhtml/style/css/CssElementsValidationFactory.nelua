@@ -1,0 +1,84 @@
+-- jpackage org.allbinary.logic.visual.dhtml.style.css
+-- jclass CssElementsValidationFactory extends Object
+global CssElementsValidationFactory__sinit: int64 = 0
+function CssElementsValidationFactory__clinit(): int64
+	if (CssElementsValidationFactory__sinit ~= 0) then
+		return 0
+	end
+	CssElementsValidationFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CssElementsValidationFactory__initFields(this: int64): int64
+	return 0
+end
+function CssElementsValidationFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CssElementsValidationFactory__initFields(this)
+	return 0
+end
+function CssElementsValidationFactory__new_0(): int64
+	CssElementsValidationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CssElementsValidationFactory local jv_t1: int64 = jsize_CssElementsValidationFactory in jnew(jv_t0, jv_t1) end)
+	CssElementsValidationFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CssElementsValidationFactory__s_getInstance_1__pO(p_cssElementStyleNodeList: int64): int64
+	CssElementsValidationFactory__clinit()
+	local l_cssElementStyleNodeList: int64 = p_cssElementStyleNodeList
+	local l_styles: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_cssElementStyleNodeList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cssElementStyleNode: int64 = 0
+	local l_cssValidationInterface: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N68173: boolean = true
+		while true do
+			if (not jfirst_N68173) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N68173 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_cssElementStyleNode = jm_get_1__hI(l_cssElementStyleNodeList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_cssValidationInterface = CssElementValidationFactory__s_getInstance_1__hO(l_cssElementStyleNode)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(l_styles, l_cssValidationInterface)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_styles
+end
+function CssElementsValidationFactory__s_getInstance_1__pO(p_hashMap: int64): int64
+	CssElementsValidationFactory__clinit()
+	local l_hashMap: int64 = p_hashMap
+	local l_styles: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_styles
+end
+

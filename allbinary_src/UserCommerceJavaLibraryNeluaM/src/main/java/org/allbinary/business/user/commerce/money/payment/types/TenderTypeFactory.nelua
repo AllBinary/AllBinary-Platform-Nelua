@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.types
+-- jclass TenderTypeFactory extends Object
+-- jfield TenderTypeFactory CREDITCARD CHECK ACH
+global TenderTypeFactory__sinit: int64 = 0
+global TenderTypeFactory__sv_instance: int64 = 0
+function TenderTypeFactory__sget_instance(): int64
+	TenderTypeFactory__clinit()
+	return TenderTypeFactory__sv_instance
+end
+function TenderTypeFactory__sset_instance(v: int64): int64
+	TenderTypeFactory__clinit()
+	TenderTypeFactory__sv_instance = v
+	return v
+end
+function TenderTypeFactory__clinit(): int64
+	if (TenderTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	TenderTypeFactory__sinit = 1
+	Object__clinit()
+	TenderTypeFactory__sv_instance = TenderTypeFactory__new_0()
+	return 0
+end
+function TenderTypeFactory__initFields(this: int64): int64
+	TenderTypeFactory__uset_CREDITCARD(this, TenderType__new_1(jr_str("Credit Card")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TenderTypeFactory__uset_CHECK(this, TenderType__new_1(jr_str("Check")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TenderTypeFactory__uset_ACH(this, TenderType__new_1(jr_str("Ach")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TenderTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TenderTypeFactory__initFields(this)
+end
+function TenderTypeFactory__new_0(): int64
+	TenderTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TenderTypeFactory local jv_t1: int64 = jsize_TenderTypeFactory in jnew(jv_t0, jv_t1) end)
+	TenderTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TenderTypeFactory__s_getInstance_0(): int64
+	TenderTypeFactory__clinit()
+	return TenderTypeFactory__sget_instance()
+end
+

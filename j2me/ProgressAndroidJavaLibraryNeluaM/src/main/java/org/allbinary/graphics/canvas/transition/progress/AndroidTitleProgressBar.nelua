@@ -1,0 +1,485 @@
+-- jpackage org.allbinary.graphics.canvas.transition.progress
+-- jclass AndroidTitleProgressBar extends ProgressCanvas
+-- jfield AndroidTitleProgressBar showTitleProgressBarRunnable dismissTitleProgressBarRunnable progressDialogPortionSetProgressRunnable progressDialogSetProgressRunnable progressActivity portion
+global AndroidTitleProgressBar__sinit: int64 = 0
+function AndroidTitleProgressBar__clinit(): int64
+	if (AndroidTitleProgressBar__sinit ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__sinit = 1
+	ProgressCanvas__clinit()
+	return 0
+end
+function AndroidTitleProgressBar__initFields(this: int64): int64
+	AndroidTitleProgressBar__uset_showTitleProgressBarRunnable(this, ShowTitleProgressBarRunnable__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__uset_dismissTitleProgressBarRunnable(this, DismissTitleProgressBarRunnable__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__uset_progressDialogPortionSetProgressRunnable(this, TitleProgressBarPortionSetProgressRunnable__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__uset_progressDialogSetProgressRunnable(this, TitleProgressBarSetProgressRunnable__new_2(this, this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__uset_progressActivity(this, NullProgressActivity__sget_NULL_PROGRESS_ACTIVITY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__uset_portion(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__init_3(this: int64, p_title: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	local l_title: int64 = p_title
+	local l_backgroundBasicColor: int64 = p_backgroundBasicColor
+	local l_foregroundBasicColor: int64 = p_foregroundBasicColor
+	ProgressCanvas__init_3(this, l_title, l_backgroundBasicColor, l_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__initFields(this)
+	return 0
+end
+function AndroidTitleProgressBar__new_3(p_title: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
+	AndroidTitleProgressBar__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidTitleProgressBar local jv_t1: int64 = jsize_AndroidTitleProgressBar in jnew(jv_t0, jv_t1) end)
+	AndroidTitleProgressBar__init_3(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidTitleProgressBar__m_init_1__pO(this: int64, p_activity: int64): int64
+	local l_activity: int64 = p_activity
+	AndroidTitleProgressBar__uset_progressActivity(this, l_activity)
+	return 0
+end
+function AndroidTitleProgressBar__m_isInitialized_0(this: int64): int64
+	if (do local jl_t0: int64 = AndroidTitleProgressBar__uget_progressActivity(this) in (jl_t0 ~= NullProgressActivity__sget_NULL_PROGRESS_ACTIVITY()) end) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__m_start_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_START_METHOD_NAME(AndroidTitleProgressBar__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		ProgressCanvas__m_start_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = AndroidTitleProgressBar__uget_progressActivity(this) local jv_t5: int64 = AndroidTitleProgressBar__uget_showTitleProgressBarRunnable(this) jm_runOnUiThread_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_START_METHOD_NAME(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__m_end_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t1: int64 = jgetf_START(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_END_METHOD_NAME(AndroidTitleProgressBar__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t4: int64 = AndroidTitleProgressBar__uget_progressActivity(this) local jv_t5: int64 = AndroidTitleProgressBar__uget_dismissTitleProgressBarRunnable(this) jm_runOnUiThread_1__hO(jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		ProgressCanvas__m_end_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_END_METHOD_NAME(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__m_addPortion_3__pISI(this: int64, p_value: int64, p_text: int64, p_index: int64): int64
+	local l_value: int64 = p_value
+	local l_text: int64 = p_text
+	local l_index: int64 = p_index
+	while true do
+		ProgressCanvas__m_addPortion_3__hISI(this, l_value, l_text, l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		AndroidTitleProgressBar__uset_portion(this, l_value)
+		do local jv_t0: int64 = AndroidTitleProgressBar__uget_progressActivity(this) local jv_t1: int64 = AndroidTitleProgressBar__uget_progressDialogPortionSetProgressRunnable(this) jm_runOnUiThread_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = AndroidTitleProgressBar__uget_ADD_PORTION(this) local jv_t6: int64 = l_e jm_put_4__hSOUU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__m_addNormalPortion_2__pIS(this: int64, p_value: int64, p_text: int64): int64
+	local l_value: int64 = p_value
+	local l_text: int64 = p_text
+	while true do
+		ProgressCanvas__m_addNormalPortion_2__hIS(this, l_value, l_text)
+		if (jexc ~= 0) then
+			break
+		end
+		AndroidTitleProgressBar__uset_portion(this, l_value)
+		do local jv_t0: int64 = AndroidTitleProgressBar__uget_progressActivity(this) local jv_t1: int64 = AndroidTitleProgressBar__uget_progressDialogPortionSetProgressRunnable(this) jm_runOnUiThread_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = AndroidTitleProgressBar__uget_ADD_PORTION(this) local jv_t6: int64 = l_e jm_put_4__hSOUU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__m_setValue_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	while true do
+		ProgressCanvas__m_setValue_1__hI(this, l_value)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = AndroidTitleProgressBar__uget_progressActivity(this) local jv_t1: int64 = AndroidTitleProgressBar__uget_progressDialogSetProgressRunnable(this) jm_runOnUiThread_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = AndroidTitleProgressBar__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(AndroidTitleProgressBar__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("setValue") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidTitleProgressBar__m_waitUntilDisplayed_0(this: int64): int64
+	return 0
+end
+function AndroidTitleProgressBar__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	return 0
+end
+-- jclass TitleProgressBarSetProgressRunnable extends ProgressCanvas implements Runnable
+-- jfield TitleProgressBarSetProgressRunnable jouter androidTitleProgressBar
+-- jouter TitleProgressBarSetProgressRunnable AndroidTitleProgressBar
+global TitleProgressBarSetProgressRunnable__sinit: int64 = 0
+function TitleProgressBarSetProgressRunnable__clinit(): int64
+	if (TitleProgressBarSetProgressRunnable__sinit ~= 0) then
+		return 0
+	end
+	TitleProgressBarSetProgressRunnable__sinit = 1
+	ProgressCanvas__clinit()
+	return 0
+end
+function TitleProgressBarSetProgressRunnable__initFields(this: int64): int64
+	return 0
+end
+function AndroidTitleProgressBar__init_1(this: int64, p_androidTitleProgressBar: int64): int64
+	local l_androidTitleProgressBar: int64 = p_androidTitleProgressBar
+	ProgressCanvas__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__initFields(this)
+	AndroidTitleProgressBar__uset_androidTitleProgressBar(this, l_androidTitleProgressBar)
+	return 0
+end
+function AndroidTitleProgressBar__new_1(p_androidTitleProgressBar: int64): int64
+	AndroidTitleProgressBar__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidTitleProgressBar local jv_t1: int64 = jsize_AndroidTitleProgressBar in jnew(jv_t0, jv_t1) end)
+	AndroidTitleProgressBar__init_1(this, p_androidTitleProgressBar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidTitleProgressBar__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_value: int64 = jr_d2i(jm_getValue_0(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_onTitleProgressBarSetProgress_1__hI(jgetf_progressActivity(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)), l_value)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass TitleProgressBarPortionSetProgressRunnable extends ProgressCanvas implements Runnable
+-- jfield TitleProgressBarPortionSetProgressRunnable jouter androidTitleProgressBar
+-- jouter TitleProgressBarPortionSetProgressRunnable AndroidTitleProgressBar
+global TitleProgressBarPortionSetProgressRunnable__sinit: int64 = 0
+function TitleProgressBarPortionSetProgressRunnable__clinit(): int64
+	if (TitleProgressBarPortionSetProgressRunnable__sinit ~= 0) then
+		return 0
+	end
+	TitleProgressBarPortionSetProgressRunnable__sinit = 1
+	ProgressCanvas__clinit()
+	return 0
+end
+function TitleProgressBarPortionSetProgressRunnable__initFields(this: int64): int64
+	return 0
+end
+function AndroidTitleProgressBar__init_1(this: int64, p_androidTitleProgressBar: int64): int64
+	local l_androidTitleProgressBar: int64 = p_androidTitleProgressBar
+	ProgressCanvas__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__initFields(this)
+	AndroidTitleProgressBar__uset_androidTitleProgressBar(this, l_androidTitleProgressBar)
+	return 0
+end
+function AndroidTitleProgressBar__new_1(p_androidTitleProgressBar: int64): int64
+	AndroidTitleProgressBar__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidTitleProgressBar local jv_t1: int64 = jsize_AndroidTitleProgressBar in jnew(jv_t0, jv_t1) end)
+	AndroidTitleProgressBar__init_1(this, p_androidTitleProgressBar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidTitleProgressBar__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_value: int64 = ji((jd2f(jd((do local jl_t1: float64 = jf(jm_getValue_0(AndroidTitleProgressBar__uget_androidTitleProgressBar(this))) in (jl_t1 + jf(jd2f(jd((do local jl_t0: float64 = jf(jm_getMaxValue_0(AndroidTitleProgressBar__uget_androidTitleProgressBar(this))) in (jl_t0 / jf(jgetf_portion(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)))) end))))) end)))))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_onTitleProgressBarSetProgress_1__hI(jgetf_progressActivity(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)), l_value)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t2: int64 = l_logUtil local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_RUN(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ShowTitleProgressBarRunnable extends ProgressCanvas implements Runnable
+-- jfield ShowTitleProgressBarRunnable jouter androidTitleProgressBar
+-- jouter ShowTitleProgressBarRunnable AndroidTitleProgressBar
+global ShowTitleProgressBarRunnable__sinit: int64 = 0
+function ShowTitleProgressBarRunnable__clinit(): int64
+	if (ShowTitleProgressBarRunnable__sinit ~= 0) then
+		return 0
+	end
+	ShowTitleProgressBarRunnable__sinit = 1
+	ProgressCanvas__clinit()
+	return 0
+end
+function ShowTitleProgressBarRunnable__initFields(this: int64): int64
+	return 0
+end
+function AndroidTitleProgressBar__init_1(this: int64, p_androidTitleProgressBar: int64): int64
+	local l_androidTitleProgressBar: int64 = p_androidTitleProgressBar
+	ProgressCanvas__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__initFields(this)
+	AndroidTitleProgressBar__uset_androidTitleProgressBar(this, l_androidTitleProgressBar)
+	return 0
+end
+function AndroidTitleProgressBar__new_1(p_androidTitleProgressBar: int64): int64
+	AndroidTitleProgressBar__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidTitleProgressBar local jv_t1: int64 = jsize_AndroidTitleProgressBar in jnew(jv_t0, jv_t1) end)
+	AndroidTitleProgressBar__init_1(this, p_androidTitleProgressBar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidTitleProgressBar__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_maxValue: int64 = jr_d2i(jm_getMaxValue_0(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_onShowTitleProgressBar_2__hIZ(jgetf_progressActivity(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)), l_maxValue, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass DismissTitleProgressBarRunnable extends ProgressCanvas implements Runnable
+-- jfield DismissTitleProgressBarRunnable jouter androidTitleProgressBar
+-- jouter DismissTitleProgressBarRunnable AndroidTitleProgressBar
+global DismissTitleProgressBarRunnable__sinit: int64 = 0
+function DismissTitleProgressBarRunnable__clinit(): int64
+	if (DismissTitleProgressBarRunnable__sinit ~= 0) then
+		return 0
+	end
+	DismissTitleProgressBarRunnable__sinit = 1
+	ProgressCanvas__clinit()
+	return 0
+end
+function DismissTitleProgressBarRunnable__initFields(this: int64): int64
+	return 0
+end
+function AndroidTitleProgressBar__init_1(this: int64, p_androidTitleProgressBar: int64): int64
+	local l_androidTitleProgressBar: int64 = p_androidTitleProgressBar
+	ProgressCanvas__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidTitleProgressBar__initFields(this)
+	AndroidTitleProgressBar__uset_androidTitleProgressBar(this, l_androidTitleProgressBar)
+	return 0
+end
+function AndroidTitleProgressBar__new_1(p_androidTitleProgressBar: int64): int64
+	AndroidTitleProgressBar__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidTitleProgressBar local jv_t1: int64 = jsize_AndroidTitleProgressBar in jnew(jv_t0, jv_t1) end)
+	AndroidTitleProgressBar__init_1(this, p_androidTitleProgressBar)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidTitleProgressBar__m_run_0(this: int64): int64
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		jm_onDismissTitleProgressBar_0(jgetf_progressActivity(AndroidTitleProgressBar__uget_androidTitleProgressBar(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = l_logUtil local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

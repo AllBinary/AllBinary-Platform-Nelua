@@ -1,0 +1,172 @@
+-- jpackage org.allbinary.logic.system.security.licensing.registration
+-- jclass RegistrationConfiguration extends Object
+-- jfield RegistrationConfiguration logUtil registrationCode NAME FILE
+global RegistrationConfiguration__sinit: int64 = 0
+global RegistrationConfiguration__sv_SINGLETON: int64 = 0
+function RegistrationConfiguration__sget_SINGLETON(): int64
+	RegistrationConfiguration__clinit()
+	return RegistrationConfiguration__sv_SINGLETON
+end
+function RegistrationConfiguration__sset_SINGLETON(v: int64): int64
+	RegistrationConfiguration__clinit()
+	RegistrationConfiguration__sv_SINGLETON = v
+	return v
+end
+function RegistrationConfiguration__clinit(): int64
+	if (RegistrationConfiguration__sinit ~= 0) then
+		return 0
+	end
+	RegistrationConfiguration__sinit = 1
+	Object__clinit()
+	RegistrationConfiguration__sv_SINGLETON = RegistrationConfiguration__new_0()
+	return 0
+end
+function RegistrationConfiguration__initFields(this: int64): int64
+	RegistrationConfiguration__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	RegistrationConfiguration__uset_registrationCode(this, jr_str("No Registration Code"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RegistrationConfiguration__uset_NAME(this, jr_str("registrationid"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RegistrationConfiguration__uset_FILE(this, jr_str("Registration.dat"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RegistrationConfiguration__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RegistrationConfiguration__initFields(this)
+	while true do
+		if jt((do local jv_t0: int64 = FileFactory__s_getInstance_0() local jv_t1: int64 = RegistrationConfiguration__uget_FILE(this) in jm_isFile_1__hS(jv_t0, jv_t1) end)) then
+			jm_read_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			jm_write_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = RegistrationConfiguration__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(l_commonStrings) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RegistrationConfiguration__new_0(): int64
+	RegistrationConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RegistrationConfiguration local jv_t1: int64 = jsize_RegistrationConfiguration in jnew(jv_t0, jv_t1) end)
+	RegistrationConfiguration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RegistrationConfiguration__s_getInstance_0(): int64
+	RegistrationConfiguration__clinit()
+	return RegistrationConfiguration__sget_SINGLETON()
+end
+function RegistrationConfiguration__m_read_0(this: int64): int64
+	local l_fileInputStreamFactory: int64 = FileStreamFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_fileInputStream: int64 = (do local jv_t0: int64 = l_fileInputStreamFactory local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = RegistrationConfiguration__uget_FILE(this) in jm_getFileInputStreamInstance_2__hSS(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dataInputStream: int64 = DataInputStream__new_1(l_fileInputStream)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRegistrationCode_1__hS(this, jm_readUTF_0(l_dataInputStream))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreLogUtil__s_put_3__hSOS(jm_toString_0((do local jv_t3: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Read Configuration: ")) local jv_t4: int64 = jm_toString_0(this) in jm_append_1__hS(jv_t3, jv_t4) end)), this, jr_str("read"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RegistrationConfiguration__m_write_0(this: int64): int64
+	local l_dataOutputStream: int64 = 0
+	while true do
+		do local jv_t2: int64 = RegistrationConfiguration__uget_logUtil(this) local jv_t3: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Write Configuration: ")) local jv_t1: int64 = jm_toString_0(this) in jm_append_1__hS(jv_t0, jv_t1) end)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("write") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileInputStreamFactory: int64 = FileStreamFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fileOutputStream: int64 = (do local jv_t6: int64 = l_fileInputStreamFactory local jv_t7: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t8: int64 = RegistrationConfiguration__uget_FILE(this) in jm_getFileOutputStreamInstance_2__hSS(jv_t6, jv_t7, jv_t8) end)
+		if (jexc ~= 0) then
+			break
+		end
+		l_dataOutputStream = AbDataOutputStream__new_1(l_fileOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeUTF_1__hO(l_dataOutputStream, jm_getRegistrationCode_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_flush_0(l_dataOutputStream)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	do
+		local jsave_N71475: int64 = jexc
+		jexc = 0
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_dataOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N71475
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RegistrationConfiguration__m_toString_0(this: int64): int64
+	return jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Registration Code: ")) local jv_t1: int64 = jr_strOf(jm_getRegistrationCode_0(this)) in jm_append_1(jv_t0, jv_t1) end))
+end
+function RegistrationConfiguration__m_setRegistrationCode_1__pS(this: int64, p_registrationCode: int64): int64
+	local l_registrationCode: int64 = p_registrationCode
+	RegistrationConfiguration__uset_registrationCode(this, l_registrationCode)
+	return 0
+end
+function RegistrationConfiguration__m_getRegistrationCode_0(this: int64): int64
+	return RegistrationConfiguration__uget_registrationCode(this)
+end
+

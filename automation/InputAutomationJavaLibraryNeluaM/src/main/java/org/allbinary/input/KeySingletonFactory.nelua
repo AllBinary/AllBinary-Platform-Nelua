@@ -1,0 +1,119 @@
+-- jpackage org.allbinary.input
+-- jclass KeySingletonFactory extends Object
+-- jfield KeySingletonFactory logUtil
+global KeySingletonFactory__sinit: int64 = 0
+global KeySingletonFactory__sv_keyStringHashtable: int64 = 0
+function KeySingletonFactory__sget_keyStringHashtable(): int64
+	KeySingletonFactory__clinit()
+	return KeySingletonFactory__sv_keyStringHashtable
+end
+function KeySingletonFactory__sset_keyStringHashtable(v: int64): int64
+	KeySingletonFactory__clinit()
+	KeySingletonFactory__sv_keyStringHashtable = v
+	return v
+end
+global KeySingletonFactory__sv_keyArray: int64 = 0
+function KeySingletonFactory__sget_keyArray(): int64
+	KeySingletonFactory__clinit()
+	return KeySingletonFactory__sv_keyArray
+end
+function KeySingletonFactory__sset_keyArray(v: int64): int64
+	KeySingletonFactory__clinit()
+	KeySingletonFactory__sv_keyArray = v
+	return v
+end
+function KeySingletonFactory__clinit(): int64
+	if (KeySingletonFactory__sinit ~= 0) then
+		return 0
+	end
+	KeySingletonFactory__sinit = 1
+	Object__clinit()
+	KeySingletonFactory__sv_keyStringHashtable = jm_createHashtable_0(StdUtil__s_getInstance_0())
+	KeySingletonFactory__sv_keyArray = (do local jv_t0: int64 = AwtKeyEvent__sget_VK_0() local jv_t1: int64 = AwtKeyEvent__sget_VK_1() local jv_t2: int64 = AwtKeyEvent__sget_VK_2() local jv_t3: int64 = AwtKeyEvent__sget_VK_3() local jv_t4: int64 = AwtKeyEvent__sget_VK_4() local jv_t5: int64 = AwtKeyEvent__sget_VK_5() local jv_t6: int64 = AwtKeyEvent__sget_VK_6() local jv_t7: int64 = AwtKeyEvent__sget_VK_7() local jv_t8: int64 = AwtKeyEvent__sget_VK_8() local jv_t9: int64 = AwtKeyEvent__sget_VK_9() local jv_t10: int64 = AwtKeyEvent__sget_VK_A() local jv_t11: int64 = AwtKeyEvent__sget_VK_B() local jv_t12: int64 = AwtKeyEvent__sget_VK_C() local jv_t13: int64 = AwtKeyEvent__sget_VK_D() local jv_t14: int64 = AwtKeyEvent__sget_VK_E() local jv_t15: int64 = AwtKeyEvent__sget_VK_F() local jv_t16: int64 = AwtKeyEvent__sget_VK_G() local jv_t17: int64 = AwtKeyEvent__sget_VK_H() local jv_t18: int64 = AwtKeyEvent__sget_VK_I() local jv_t19: int64 = AwtKeyEvent__sget_VK_J() local jv_t20: int64 = AwtKeyEvent__sget_VK_K() local jv_t21: int64 = AwtKeyEvent__sget_VK_L() local jv_t22: int64 = AwtKeyEvent__sget_VK_M() local jv_t23: int64 = AwtKeyEvent__sget_VK_N() local jv_t24: int64 = AwtKeyEvent__sget_VK_O() local jv_t25: int64 = AwtKeyEvent__sget_VK_Q() local jv_t26: int64 = AwtKeyEvent__sget_VK_R() local jv_t27: int64 = AwtKeyEvent__sget_VK_S() local jv_t28: int64 = AwtKeyEvent__sget_VK_T() local jv_t29: int64 = AwtKeyEvent__sget_VK_U() local jv_t30: int64 = AwtKeyEvent__sget_VK_V() local jv_t31: int64 = AwtKeyEvent__sget_VK_W() local jv_t32: int64 = AwtKeyEvent__sget_VK_X() local jv_t33: int64 = AwtKeyEvent__sget_VK_Y() local jv_t34: int64 = AwtKeyEvent__sget_VK_Z() local jv_t35: int64 = AwtKeyEvent__sget_VK_NUMPAD0() local jv_t36: int64 = AwtKeyEvent__sget_VK_NUMPAD1() local jv_t37: int64 = AwtKeyEvent__sget_VK_NUMPAD2() local jv_t38: int64 = AwtKeyEvent__sget_VK_NUMPAD3() local jv_t39: int64 = AwtKeyEvent__sget_VK_NUMPAD4() local jv_t40: int64 = AwtKeyEvent__sget_VK_NUMPAD5() local jv_t41: int64 = AwtKeyEvent__sget_VK_NUMPAD6() local jv_t42: int64 = AwtKeyEvent__sget_VK_NUMPAD7() local jv_t43: int64 = AwtKeyEvent__sget_VK_NUMPAD8() local jv_t44: int64 = AwtKeyEvent__sget_VK_NUMPAD9() local jv_t45: int64 = AwtKeyEvent__sget_VK_NUM_LOCK() local jv_t46: int64 = AwtKeyEvent__sget_VK_F1() local jv_t47: int64 = AwtKeyEvent__sget_VK_F2() local jv_t48: int64 = AwtKeyEvent__sget_VK_F3() local jv_t49: int64 = AwtKeyEvent__sget_VK_F4() local jv_t50: int64 = AwtKeyEvent__sget_VK_F5() local jv_t51: int64 = AwtKeyEvent__sget_VK_F6() local jv_t52: int64 = AwtKeyEvent__sget_VK_F7() local jv_t53: int64 = AwtKeyEvent__sget_VK_F8() local jv_t54: int64 = AwtKeyEvent__sget_VK_F9() local jv_t55: int64 = AwtKeyEvent__sget_VK_F10() local jv_t56: int64 = AwtKeyEvent__sget_VK_F11() local jv_t57: int64 = AwtKeyEvent__sget_VK_F12() local jv_t58: int64 = AwtKeyEvent__sget_VK_F13() local jv_t59: int64 = AwtKeyEvent__sget_VK_F14() local jv_t60: int64 = AwtKeyEvent__sget_VK_F15() local jv_t61: int64 = AwtKeyEvent__sget_VK_F16() local jv_t62: int64 = AwtKeyEvent__sget_VK_F17() local jv_t63: int64 = AwtKeyEvent__sget_VK_F18() local jv_t64: int64 = AwtKeyEvent__sget_VK_F19() local jv_t65: int64 = AwtKeyEvent__sget_VK_F20() local jv_t66: int64 = AwtKeyEvent__sget_VK_F21() local jv_t67: int64 = AwtKeyEvent__sget_VK_F22() local jv_t68: int64 = AwtKeyEvent__sget_VK_F23() local jv_t69: int64 = AwtKeyEvent__sget_VK_F24() local jv_t70: int64 = AwtKeyEvent__sget_VK_ACCEPT() local jv_t71: int64 = AwtKeyEvent__sget_VK_ADD() local jv_t72: int64 = AwtKeyEvent__sget_VK_AGAIN() local jv_t73: int64 = AwtKeyEvent__sget_VK_ALL_CANDIDATES() local jv_t74: int64 = AwtKeyEvent__sget_VK_ALPHANUMERIC() local jv_t75: int64 = AwtKeyEvent__sget_VK_ALT() local jv_t76: int64 = AwtKeyEvent__sget_VK_ALT_GRAPH() local jv_t77: int64 = AwtKeyEvent__sget_VK_AMPERSAND() local jv_t78: int64 = AwtKeyEvent__sget_VK_ASTERISK() local jv_t79: int64 = AwtKeyEvent__sget_VK_AT() local jv_t80: int64 = AwtKeyEvent__sget_VK_BACK_QUOTE() local jv_t81: int64 = AwtKeyEvent__sget_VK_BACK_SLASH() local jv_t82: int64 = AwtKeyEvent__sget_VK_BACK_SPACE() local jv_t83: int64 = AwtKeyEvent__sget_VK_BEGIN() local jv_t84: int64 = AwtKeyEvent__sget_VK_BRACELEFT() local jv_t85: int64 = AwtKeyEvent__sget_VK_BRACERIGHT() local jv_t86: int64 = AwtKeyEvent__sget_VK_CANCEL() local jv_t87: int64 = AwtKeyEvent__sget_VK_CAPS_LOCK() local jv_t88: int64 = AwtKeyEvent__sget_VK_CIRCUMFLEX() local jv_t89: int64 = AwtKeyEvent__sget_VK_CLEAR() local jv_t90: int64 = AwtKeyEvent__sget_VK_CLOSE_BRACKET() local jv_t91: int64 = AwtKeyEvent__sget_VK_CODE_INPUT() local jv_t92: int64 = AwtKeyEvent__sget_VK_COLON() local jv_t93: int64 = AwtKeyEvent__sget_VK_COMMA() local jv_t94: int64 = AwtKeyEvent__sget_VK_COMPOSE() local jv_t95: int64 = AwtKeyEvent__sget_VK_CONTEXT_MENU() local jv_t96: int64 = AwtKeyEvent__sget_VK_CONTROL() local jv_t97: int64 = AwtKeyEvent__sget_VK_CONVERT() local jv_t98: int64 = AwtKeyEvent__sget_VK_COPY() local jv_t99: int64 = AwtKeyEvent__sget_VK_CUT() local jv_t100: int64 = AwtKeyEvent__sget_VK_DEAD_ABOVEDOT() local jv_t101: int64 = AwtKeyEvent__sget_VK_DEAD_ABOVERING() local jv_t102: int64 = AwtKeyEvent__sget_VK_DEAD_ACUTE() local jv_t103: int64 = AwtKeyEvent__sget_VK_DEAD_BREVE() local jv_t104: int64 = AwtKeyEvent__sget_VK_DEAD_CARON() local jv_t105: int64 = AwtKeyEvent__sget_VK_DEAD_CEDILLA() local jv_t106: int64 = AwtKeyEvent__sget_VK_DEAD_CIRCUMFLEX() local jv_t107: int64 = AwtKeyEvent__sget_VK_DEAD_DIAERESIS() local jv_t108: int64 = AwtKeyEvent__sget_VK_DEAD_DOUBLEACUTE() local jv_t109: int64 = AwtKeyEvent__sget_VK_DEAD_GRAVE() local jv_t110: int64 = AwtKeyEvent__sget_VK_DEAD_IOTA() local jv_t111: int64 = AwtKeyEvent__sget_VK_DEAD_MACRON() local jv_t112: int64 = AwtKeyEvent__sget_VK_DEAD_OGONEK() local jv_t113: int64 = AwtKeyEvent__sget_VK_DEAD_SEMIVOICED_SOUND() local jv_t114: int64 = AwtKeyEvent__sget_VK_DEAD_TILDE() local jv_t115: int64 = AwtKeyEvent__sget_VK_DEAD_VOICED_SOUND() local jv_t116: int64 = AwtKeyEvent__sget_VK_DECIMAL() local jv_t117: int64 = AwtKeyEvent__sget_VK_DELETE() local jv_t118: int64 = AwtKeyEvent__sget_VK_DIVIDE() local jv_t119: int64 = AwtKeyEvent__sget_VK_DOLLAR() local jv_t120: int64 = AwtKeyEvent__sget_VK_DOWN() local jv_t121: int64 = AwtKeyEvent__sget_VK_END() local jv_t122: int64 = AwtKeyEvent__sget_VK_ENTER() local jv_t123: int64 = AwtKeyEvent__sget_VK_EQUALS() local jv_t124: int64 = AwtKeyEvent__sget_VK_ESCAPE() local jv_t125: int64 = AwtKeyEvent__sget_VK_EURO_SIGN() local jv_t126: int64 = AwtKeyEvent__sget_VK_EXCLAMATION_MARK() local jv_t127: int64 = AwtKeyEvent__sget_VK_FINAL() local jv_t128: int64 = AwtKeyEvent__sget_VK_FIND() local jv_t129: int64 = AwtKeyEvent__sget_VK_FULL_WIDTH() local jv_t130: int64 = AwtKeyEvent__sget_VK_GREATER() local jv_t131: int64 = AwtKeyEvent__sget_VK_HALF_WIDTH() local jv_t132: int64 = AwtKeyEvent__sget_VK_HELP() local jv_t133: int64 = AwtKeyEvent__sget_VK_HIRAGANA() local jv_t134: int64 = AwtKeyEvent__sget_VK_HOME() local jv_t135: int64 = AwtKeyEvent__sget_VK_INPUT_METHOD_ON_OFF() local jv_t136: int64 = AwtKeyEvent__sget_VK_INSERT() local jv_t137: int64 = AwtKeyEvent__sget_VK_INVERTED_EXCLAMATION_MARK() local jv_t138: int64 = AwtKeyEvent__sget_VK_JAPANESE_HIRAGANA() local jv_t139: int64 = AwtKeyEvent__sget_VK_JAPANESE_KATAKANA() local jv_t140: int64 = AwtKeyEvent__sget_VK_JAPANESE_ROMAN() local jv_t141: int64 = AwtKeyEvent__sget_VK_KANA() local jv_t142: int64 = AwtKeyEvent__sget_VK_KANA_LOCK() local jv_t143: int64 = AwtKeyEvent__sget_VK_KANJI() local jv_t144: int64 = AwtKeyEvent__sget_VK_KATAKANA() local jv_t145: int64 = AwtKeyEvent__sget_VK_KP_DOWN() local jv_t146: int64 = AwtKeyEvent__sget_VK_KP_LEFT() local jv_t147: int64 = AwtKeyEvent__sget_VK_KP_RIGHT() local jv_t148: int64 = AwtKeyEvent__sget_VK_KP_UP() local jv_t149: int64 = AwtKeyEvent__sget_VK_LEFT() local jv_t150: int64 = AwtKeyEvent__sget_VK_LEFT_PARENTHESIS() local jv_t151: int64 = AwtKeyEvent__sget_VK_LESS() local jv_t152: int64 = AwtKeyEvent__sget_VK_META() local jv_t153: int64 = AwtKeyEvent__sget_VK_MINUS() local jv_t154: int64 = AwtKeyEvent__sget_VK_MODECHANGE() local jv_t155: int64 = AwtKeyEvent__sget_VK_MULTIPLY() local jv_t156: int64 = AwtKeyEvent__sget_VK_NONCONVERT() local jv_t157: int64 = AwtKeyEvent__sget_VK_NUMBER_SIGN() local jv_t158: int64 = AwtKeyEvent__sget_VK_OPEN_BRACKET() local jv_t159: int64 = AwtKeyEvent__sget_VK_PAGE_DOWN() local jv_t160: int64 = AwtKeyEvent__sget_VK_PAGE_UP() local jv_t161: int64 = AwtKeyEvent__sget_VK_PASTE() local jv_t162: int64 = AwtKeyEvent__sget_VK_PAUSE() local jv_t163: int64 = AwtKeyEvent__sget_VK_PERIOD() local jv_t164: int64 = AwtKeyEvent__sget_VK_PLUS() local jv_t165: int64 = AwtKeyEvent__sget_VK_PREVIOUS_CANDIDATE() local jv_t166: int64 = AwtKeyEvent__sget_VK_PRINTSCREEN() local jv_t167: int64 = AwtKeyEvent__sget_VK_PROPS() local jv_t168: int64 = AwtKeyEvent__sget_VK_QUOTE() local jv_t169: int64 = AwtKeyEvent__sget_VK_QUOTEDBL() local jv_t170: int64 = AwtKeyEvent__sget_VK_RIGHT() local jv_t171: int64 = AwtKeyEvent__sget_VK_RIGHT_PARENTHESIS() local jv_t172: int64 = AwtKeyEvent__sget_VK_SCROLL_LOCK() local jv_t173: int64 = AwtKeyEvent__sget_VK_SEMICOLON() local jv_t174: int64 = AwtKeyEvent__sget_VK_SEPARATER() local jv_t175: int64 = AwtKeyEvent__sget_VK_SEPARATOR() local jv_t176: int64 = AwtKeyEvent__sget_VK_SHIFT() local jv_t177: int64 = AwtKeyEvent__sget_VK_SLASH() local jv_t178: int64 = AwtKeyEvent__sget_VK_SPACE() local jv_t179: int64 = AwtKeyEvent__sget_VK_STOP() local jv_t180: int64 = AwtKeyEvent__sget_VK_SUBTRACT() local jv_t181: int64 = AwtKeyEvent__sget_VK_TAB() local jv_t182: int64 = AwtKeyEvent__sget_VK_UNDEFINED() local jv_t183: int64 = AwtKeyEvent__sget_VK_UNDERSCORE() local jv_t184: int64 = AwtKeyEvent__sget_VK_UNDO() local jv_t185: int64 = AwtKeyEvent__sget_VK_UP() local jv_t186: int64 = AwtKeyEvent__sget_VK_WINDOWS() local ja_t187: [187]int64 = {jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10, jv_t11, jv_t12, jv_t13, jv_t14, jv_t15, jv_t16, jv_t17, jv_t18, jv_t19, jv_t20, jv_t21, jv_t22, jv_t23, jv_t24, jv_t25, jv_t26, jv_t27, jv_t28, jv_t29, jv_t30, jv_t31, jv_t32, jv_t33, jv_t34, jv_t35, jv_t36, jv_t37, jv_t38, jv_t39, jv_t40, jv_t41, jv_t42, jv_t43, jv_t44, jv_t45, jv_t46, jv_t47, jv_t48, jv_t49, jv_t50, jv_t51, jv_t52, jv_t53, jv_t54, jv_t55, jv_t56, jv_t57, jv_t58, jv_t59, jv_t60, jv_t61, jv_t62, jv_t63, jv_t64, jv_t65, jv_t66, jv_t67, jv_t68, jv_t69, jv_t70, jv_t71, jv_t72, jv_t73, jv_t74, jv_t75, jv_t76, jv_t77, jv_t78, jv_t79, jv_t80, jv_t81, jv_t82, jv_t83, jv_t84, jv_t85, jv_t86, jv_t87, jv_t88, jv_t89, jv_t90, jv_t91, jv_t92, jv_t93, jv_t94, jv_t95, jv_t96, jv_t97, jv_t98, jv_t99, jv_t100, jv_t101, jv_t102, jv_t103, jv_t104, jv_t105, jv_t106, jv_t107, jv_t108, jv_t109, jv_t110, jv_t111, jv_t112, jv_t113, jv_t114, jv_t115, jv_t116, jv_t117, jv_t118, jv_t119, jv_t120, jv_t121, jv_t122, jv_t123, jv_t124, jv_t125, jv_t126, jv_t127, jv_t128, jv_t129, jv_t130, jv_t131, jv_t132, jv_t133, jv_t134, jv_t135, jv_t136, jv_t137, jv_t138, jv_t139, jv_t140, jv_t141, jv_t142, jv_t143, jv_t144, jv_t145, jv_t146, jv_t147, jv_t148, jv_t149, jv_t150, jv_t151, jv_t152, jv_t153, jv_t154, jv_t155, jv_t156, jv_t157, jv_t158, jv_t159, jv_t160, jv_t161, jv_t162, jv_t163, jv_t164, jv_t165, jv_t166, jv_t167, jv_t168, jv_t169, jv_t170, jv_t171, jv_t172, jv_t173, jv_t174, jv_t175, jv_t176, jv_t177, jv_t178, jv_t179, jv_t180, jv_t181, jv_t182, jv_t183, jv_t184, jv_t185, jv_t186} in jr_arrayOfN((@*[0]int64)(&ja_t187), 187) end)
+	local l_logUtil: int64 = LogUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_STATIC_BLOCK: int64 = jr_str("Static Block")
+	while true do
+		do
+			local l_index: int64 = 0
+			local jfirst_N72130: boolean = true
+			while true do
+				if (not jfirst_N72130) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N72130 = false
+				if (not (l_index < jr_alen(KeySingletonFactory__uget_keyArray(0)))) then
+					break
+				end
+				local l_keyAsString: int64 = AwtKeyEvent__s_getKeyText_1__hO(jr_aget(KeySingletonFactory__uget_keyArray(0), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t188: int64 = KeySingletonFactory__sget_keyStringHashtable() local jv_t189: int64 = l_keyAsString local jv_t190: int64 = jr_aget(KeySingletonFactory__uget_keyArray(0), l_index) jm_put_2__hSO(jv_t188, jv_t189, jv_t190) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_put_4__hSSSU(l_logUtil, jgetf_EXCEPTION(l_commonStrings), jr_str("KeySingleFactory"), l_STATIC_BLOCK, l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeySingletonFactory__initFields(this: int64): int64
+	KeySingletonFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function KeySingletonFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	KeySingletonFactory__initFields(this)
+	return 0
+end
+function KeySingletonFactory__new_0(): int64
+	KeySingletonFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_KeySingletonFactory local jv_t1: int64 = jsize_KeySingletonFactory in jnew(jv_t0, jv_t1) end)
+	KeySingletonFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function KeySingletonFactory__s_getHashtable_0(): int64
+	KeySingletonFactory__clinit()
+	return KeySingletonFactory__sget_keyStringHashtable()
+end
+function KeySingletonFactory__s_getInstance_1__pI(p_index: int64): int64
+	KeySingletonFactory__clinit()
+	local l_index: int64 = p_index
+	return Integer__s_valueOf_1__hI(l_index)
+end
+function KeySingletonFactory__s_getArray_0(): int64
+	KeySingletonFactory__clinit()
+	return KeySingletonFactory__sget_keyArray()
+end
+

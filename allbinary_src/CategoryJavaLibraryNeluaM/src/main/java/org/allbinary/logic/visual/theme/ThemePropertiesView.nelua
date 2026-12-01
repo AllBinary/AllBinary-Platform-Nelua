@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.logic.visual.theme
+-- jclass ThemePropertiesView extends Object implements DomNodeInterface
+-- jfield ThemePropertiesView themeInterface
+global ThemePropertiesView__sinit: int64 = 0
+function ThemePropertiesView__clinit(): int64
+	if (ThemePropertiesView__sinit ~= 0) then
+		return 0
+	end
+	ThemePropertiesView__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ThemePropertiesView__initFields(this: int64): int64
+	return 0
+end
+function ThemePropertiesView__init_1(this: int64, p_themeInterface: int64): int64
+	local l_themeInterface: int64 = p_themeInterface
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ThemePropertiesView__initFields(this)
+	ThemePropertiesView__uset_themeInterface(this, l_themeInterface)
+	return 0
+end
+function ThemePropertiesView__new_1(p_themeInterface: int64): int64
+	ThemePropertiesView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ThemePropertiesView local jv_t1: int64 = jsize_ThemePropertiesView in jnew(jv_t0, jv_t1) end)
+	ThemePropertiesView__init_1(this, p_themeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ThemePropertiesView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = (do local jv_t0: int64 = l_document local jv_t1: int64 = jgetf_NAME(ThemeData__s_getInstance_0()) local jv_t2: int64 = jm_toHashMap_0(ThemePropertiesView__uget_themeInterface(this)) in ModDomHelper__s_createNameValueNodes_3__hOSU(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

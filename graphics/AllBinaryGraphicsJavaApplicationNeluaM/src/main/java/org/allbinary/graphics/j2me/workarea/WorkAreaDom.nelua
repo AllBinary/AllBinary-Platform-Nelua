@@ -1,0 +1,115 @@
+-- jpackage org.allbinary.graphics.j2me.workarea
+-- jclass WorkAreaDom extends Object
+-- jfield WorkAreaDom name canvasNodeList
+global WorkAreaDom__sinit: int64 = 0
+global WorkAreaDom__sv_WORKAREA: int64 = 0
+function WorkAreaDom__sget_WORKAREA(): int64
+	WorkAreaDom__clinit()
+	return WorkAreaDom__sv_WORKAREA
+end
+function WorkAreaDom__sset_WORKAREA(v: int64): int64
+	WorkAreaDom__clinit()
+	WorkAreaDom__sv_WORKAREA = v
+	return v
+end
+global WorkAreaDom__sv_NAME: int64 = 0
+function WorkAreaDom__sget_NAME(): int64
+	WorkAreaDom__clinit()
+	return WorkAreaDom__sv_NAME
+end
+function WorkAreaDom__sset_NAME(v: int64): int64
+	WorkAreaDom__clinit()
+	WorkAreaDom__sv_NAME = v
+	return v
+end
+global WorkAreaDom__sv_FRAMES: int64 = 0
+function WorkAreaDom__sget_FRAMES(): int64
+	WorkAreaDom__clinit()
+	return WorkAreaDom__sv_FRAMES
+end
+function WorkAreaDom__sset_FRAMES(v: int64): int64
+	WorkAreaDom__clinit()
+	WorkAreaDom__sv_FRAMES = v
+	return v
+end
+function WorkAreaDom__clinit(): int64
+	if (WorkAreaDom__sinit ~= 0) then
+		return 0
+	end
+	WorkAreaDom__sinit = 1
+	Object__clinit()
+	WorkAreaDom__sv_WORKAREA = jr_str("workArea")
+	WorkAreaDom__sv_NAME = jr_str("name")
+	WorkAreaDom__sv_FRAMES = jr_str("frames")
+	return 0
+end
+function WorkAreaDom__initFields(this: int64): int64
+	return 0
+end
+function WorkAreaDom__init_1(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkAreaDom__initFields(this)
+	local l_workAreaNodeList: int64 = jm_getElementsByTagName_1__hS(l_document, WorkAreaDom__uget_WORKAREA(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_workAreaNodeList ~= 0) then
+		local l_numberOfworkAreas: int64 = jm_getLength_0(l_workAreaNodeList)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_numberOfworkAreas == 1) then
+			local l_numberOfNodes: int64 = jm_getLength_0(l_workAreaNodeList)
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_nameNode: int64 = (do local jv_t0: int64 = DomHelper__s_getInstance_0() local jv_t1: int64 = WorkAreaDom__uget_NAME(this) local jv_t2: int64 = jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0)) in jm_searchNodeList_2__hSU(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				return 0
+			end
+			local l_nameTextNode: int64 = jm_getFirstChild_0(l_nameNode)
+			if (jexc ~= 0) then
+				return 0
+			end
+			WorkAreaDom__uset_name(this, jm_getNodeValue_0(l_nameTextNode))
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			jthrow(Exception__new_1(jr_concat(jr_str("Wrong Number of WorkAreas: "), jr_strOfLong(l_numberOfworkAreas))))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		WorkAreaDom__uset_canvasNodeList(this, (do local jv_t3: int64 = DomHelper__s_getInstance_0() local jv_t4: int64 = WorkAreaDom__sget_FRAMES() local jv_t5: int64 = jm_getChildNodes_0(jm_item_1__hI(l_workAreaNodeList, 0)) in jm_getChildrenWithoutTextNodes_2__hSU(jv_t3, jv_t4, jv_t5) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jthrow(Exception__new_1(jr_str("workArea Node Not Found")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function WorkAreaDom__new_1(p_document: int64): int64
+	WorkAreaDom__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkAreaDom local jv_t1: int64 = jsize_WorkAreaDom in jnew(jv_t0, jv_t1) end)
+	WorkAreaDom__init_1(this, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkAreaDom__m_getName_0(this: int64): int64
+	return WorkAreaDom__uget_name(this)
+end
+function WorkAreaDom__m_getCanvasNodes_0(this: int64): int64
+	return WorkAreaDom__uget_canvasNodeList(this)
+end
+

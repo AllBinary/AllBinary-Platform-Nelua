@@ -1,0 +1,96 @@
+-- jpackage org.allbinary.input.motion.gesture.observer
+-- jclass ResolveCompleteMotionGestureListener extends Object implements CompleteMotionGestureListenerInterface
+-- jfield ResolveCompleteMotionGestureListener logUtil
+global ResolveCompleteMotionGestureListener__sinit: int64 = 0
+function ResolveCompleteMotionGestureListener__clinit(): int64
+	if (ResolveCompleteMotionGestureListener__sinit ~= 0) then
+		return 0
+	end
+	ResolveCompleteMotionGestureListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ResolveCompleteMotionGestureListener__initFields(this: int64): int64
+	ResolveCompleteMotionGestureListener__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResolveCompleteMotionGestureListener__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ResolveCompleteMotionGestureListener__initFields(this)
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ResolveCompleteMotionGestureListener__uget_logUtil(this) local jv_t1: int64 = jr_str("MotionGesture to CompleteMotionGesture Reciever") local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(l_commonStrings) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = CompleteMotionGestureInputEventHandler__s_getInstance_0() local jv_t5: int64 = GameKeyFromMotionGestureEventListener__new_0() jm_addListener_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ResolveCompleteMotionGestureListener__new_0(): int64
+	ResolveCompleteMotionGestureListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ResolveCompleteMotionGestureListener local jv_t1: int64 = jsize_ResolveCompleteMotionGestureListener in jnew(jv_t0, jv_t1) end)
+	ResolveCompleteMotionGestureListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ResolveCompleteMotionGestureListener__m_onMotionGestureCompleted_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_configuration: int64 = MotionGestureConfigurationFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commandActionsList: int64 = jm_getAssociateCommandActionsList_0(l_configuration)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_commandActionsList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_size - 1))
+		local jfirst_N69522: boolean = true
+		while true do
+			if (not jfirst_N69522) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N69522 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			local l_association: int64 = jr_aget(jgetf_objectArray(l_commandActionsList), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_isMotionGestureArrayEquals_1__hO(l_association, l_list) == 1) then
+				local l_completeMotionGestureInputEvent: int64 = jm_getCommandAction_0(l_association)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_fireEvent_1__hO(CompleteMotionGestureInputEventHandler__s_getInstance_0(), l_completeMotionGestureInputEvent)
+				if (jexc ~= 0) then
+					break
+				end
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

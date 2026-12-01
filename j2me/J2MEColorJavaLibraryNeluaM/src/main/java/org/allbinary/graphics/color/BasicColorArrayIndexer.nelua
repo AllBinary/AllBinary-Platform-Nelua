@@ -1,0 +1,52 @@
+-- jpackage org.allbinary.graphics.color
+-- jclass BasicColorArrayIndexer extends Object
+-- jfield BasicColorArrayIndexer basicColorArray circularIndexUtil
+global BasicColorArrayIndexer__sinit: int64 = 0
+function BasicColorArrayIndexer__clinit(): int64
+	if (BasicColorArrayIndexer__sinit ~= 0) then
+		return 0
+	end
+	BasicColorArrayIndexer__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasicColorArrayIndexer__initFields(this: int64): int64
+	return 0
+end
+function BasicColorArrayIndexer__init_1(this: int64, p_basicColorArray: int64): int64
+	local l_basicColorArray: int64 = p_basicColorArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicColorArrayIndexer__initFields(this)
+	BasicColorArrayIndexer__uset_basicColorArray(this, l_basicColorArray)
+	BasicColorArrayIndexer__uset_circularIndexUtil(this, CircularIndexUtil__s_createInstance_1__hI(jr_alen(BasicColorArrayIndexer__uget_basicColorArray(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicColorArrayIndexer__new_1(p_basicColorArray: int64): int64
+	BasicColorArrayIndexer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicColorArrayIndexer local jv_t1: int64 = jsize_BasicColorArrayIndexer in jnew(jv_t0, jv_t1) end)
+	BasicColorArrayIndexer__init_1(this, p_basicColorArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicColorArrayIndexer__m_next_0(this: int64): int64
+	jm_next_0(BasicColorArrayIndexer__uget_circularIndexUtil(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicColorArrayIndexer__m_get_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicColorArrayIndexer__uget_basicColorArray(this) local jv_t1: int64 = jm_getIndex_0(BasicColorArrayIndexer__uget_circularIndexUtil(this)) in jr_aget(jv_t0, jv_t1) end)
+end
+function BasicColorArrayIndexer__m_getBasicColorArray_0(this: int64): int64
+	return BasicColorArrayIndexer__uget_basicColorArray(this)
+end
+

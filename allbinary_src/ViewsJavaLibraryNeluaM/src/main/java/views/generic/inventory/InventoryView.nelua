@@ -1,0 +1,155 @@
+-- jpackage views.generic.inventory
+-- jclass InventoryView extends HttpStoreComponentView implements DomNodeInterface
+-- jfield InventoryView logUtil
+global InventoryView__sinit: int64 = 0
+function InventoryView__clinit(): int64
+	if (InventoryView__sinit ~= 0) then
+		return 0
+	end
+	InventoryView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function InventoryView__initFields(this: int64): int64
+	InventoryView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryView__initFields(this)
+	return 0
+end
+function InventoryView__new_1(p_transformInfoInterface: int64): int64
+	InventoryView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryView local jv_t1: int64 = jsize_InventoryView in jnew(jv_t0, jv_t1) end)
+	InventoryView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryView__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(InventoryView__uget_logUtil(this), jr_str("Starting"), this, jr_str("toXmlNode"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_inventoryEntityInterface: int64 = jm_getInventoryEntityInstance_0(InventoryEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_inventoryNode: int64 = jm_createElement_1__hS(l_document, InventoryData__sget_INVENTORY())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_itemVector: int64 = jm_getItems_1__hU(l_inventoryEntityInterface, StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(jm_getTransformInfoInterface_0(this))))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_appendChild_1__hU(l_inventoryNode, (do local jv_t2: int64 = l_document local jv_t3: int64 = SearchData__sget_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE() local jv_t4: int64 = jm_toString_0(Integer__new_1(jm_size_0(l_itemVector))) in ModDomHelper__s_createNameValueNodes_3__hOSS(jv_t2, jv_t3, jv_t4) end))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(l_itemVector)
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N75994: boolean = true
+			while true do
+				if (not jfirst_N75994) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N75994 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				local l_itemInterface: int64 = jm_get_1__hI(l_itemVector, l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_itemInterface ~= 0) then
+					local l_node: int64 = jm_toXmlNode_1__hO(BasicItemView__new_2(l_itemInterface, BasicArrayListD__new_0()), l_document)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_appendChild_1__hO(l_inventoryNode, l_node)
+					if (jexc ~= 0) then
+						break
+					end
+				else
+					jm_putF_3__hSOS(InventoryView__uget_logUtil(this), jr_str("Inventory"), this, jr_str("toXmlNode"))
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		return l_inventoryNode
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = InventoryView__uget_logUtil(this) local jv_t8: int64 = jgetf_FAILURE(InventoryView__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("toXmlNode") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryView__m_addDomNodeInterfaces_0(this: int64): int64
+	jm_addDomNodeInterface_1__hO(this, this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryView__m_view_0(this: int64): int64
+	while true do
+		jm_addDomNodeInterfaces_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return HttpStoreComponentView__m_view_0(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to view Inventory")
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InventoryView__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(InventoryView__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("view()") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,241 @@
+-- jpackage org.allbinary.business.user.commerce.money
+-- jclass Money extends Object
+-- jfield Money units DEFAULT_CURRENCY
+global Money__sinit: int64 = 0
+function Money__clinit(): int64
+	if (Money__sinit ~= 0) then
+		return 0
+	end
+	Money__sinit = 1
+	Object__clinit()
+	return 0
+end
+function Money__initFields(this: int64): int64
+	Money__uset_DEFAULT_CURRENCY(this, jr_str("USD"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__init_1(this: int64, p_money: int64): int64
+	local l_money: int64 = p_money
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Money__initFields(this)
+	Money__uset_units(this, Long__new_1(jm_getUnits_0(l_money)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__new_1(p_money: int64): int64
+	Money__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Money local jv_t1: int64 = jsize_Money in jnew(jv_t0, jv_t1) end)
+	Money__init_1(this, p_money)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Money__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Money__initFields(this)
+	Money__uset_units(this, Long__new_1(0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__new_0(): int64
+	Money__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Money local jv_t1: int64 = jsize_Money in jnew(jv_t0, jv_t1) end)
+	Money__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Money__init_b_1(this: int64, p_usDollarStr: int64): int64
+	local l_usDollarStr: int64 = p_usDollarStr
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Money__initFields(this)
+	if ((l_usDollarStr ~= 0) and jt(jm_isNumber_1__hS(StringValidationUtil__s_getInstance_0(), l_usDollarStr))) then
+		Money__uset_units(this, Long__new_1(Money__u_convertUsdToUnits_1__hS(this, l_usDollarStr)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function Money__new_b_1(p_usDollarStr: int64): int64
+	Money__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Money local jv_t1: int64 = jsize_Money in jnew(jv_t0, jv_t1) end)
+	Money__init_b_1(this, p_usDollarStr)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Money__init_c_1(this: int64, p_units: int64): int64
+	local l_units: int64 = p_units
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	Money__initFields(this)
+	Money__uset_units(this, Long__new_1(l_units))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__new_c_1(p_units: int64): int64
+	Money__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_Money local jv_t1: int64 = jsize_Money in jnew(jv_t0, jv_t1) end)
+	Money__init_c_1(this, p_units)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function Money__m_isValid_0(this: int64): int64
+	if (((Money__uget_units(this) ~= 0) and (jm_longValue_0(Money__uget_units(this)) > 0)) and (do local jl_t0: int64 = jm_longValue_0(Money__uget_units(this)) in (jl_t0 < Long__sget_MAX_VALUE()) end)) then
+		return 1
+	else
+		return 0
+	end
+	return 0
+end
+function Money__m_add_1__pO(this: int64, p_moreMoney: int64): int64
+	local l_moreMoney: int64 = p_moreMoney
+	jm_add_1__hS(this, jm_toString_0(l_moreMoney))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__m_add_1__pS(this: int64, p_usDollarStr: int64): int64
+	local l_usDollarStr: int64 = p_usDollarStr
+	Money__uset_units(this, Long__new_1((do local jv_t0: int64 = jm_longValue_0(Money__uget_units(this)) local jv_t1: int64 = Money__u_convertUsdToUnits_1__hS(this, l_usDollarStr) in jladd(jv_t0, jv_t1) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__m_subtract_1__pS(this: int64, p_usDollarStr: int64): int64
+	local l_usDollarStr: int64 = p_usDollarStr
+	Money__uset_units(this, Long__new_1((do local jv_t0: int64 = jm_longValue_0(Money__uget_units(this)) local jv_t1: int64 = Money__u_convertUsdToUnits_1__hS(this, l_usDollarStr) in jlsub(jv_t0, jv_t1) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__m_multiply_1__pO(this: int64, p_multiplier: int64): int64
+	local l_multiplier: int64 = p_multiplier
+	Money__uset_units(this, Long__new_1(jm_longValue_0(Float__new_1(jd2f(jd((do local jl_t0: float64 = jf(jd2f(jl2d(jm_longValue_0(Money__uget_units(this))))) in (jl_t0 * jf(jm_floatValue_0(l_multiplier))) end)))))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__m_multiply_1__pI(this: int64, p_multiplier: int64): int64
+	local l_multiplier: int64 = p_multiplier
+	Money__uset_units(this, Long__new_1(jlmul(jm_longValue_0(Money__uget_units(this)), l_multiplier)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function Money__m_convertUnitsTo_1__pS(this: int64, p_currency: int64): int64
+	local l_currency: int64 = p_currency
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (jm_compareTo_1__hS(l_currency, Money__uget_DEFAULT_CURRENCY(this)) == 0) then
+		local l_dollar: int64 = jldiv(jm_longValue_0(Money__uget_units(this)), 100)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_cents: int64 = jlsub(jm_longValue_0(Money__uget_units(this)), (jlmul(l_dollar, 100)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(Long__new_1(l_dollar)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (l_cents < 10) then
+			jm_append_1__hS(l_stringBuffer, jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()))
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(Long__new_1(l_cents)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function Money__m_convertUsdToUnits_1__pS(this: int64, p_usDollarStr: int64): int64
+	local l_usDollarStr: int64 = p_usDollarStr
+	local l_localUnit: int64 = 0
+	local l_index: int64 = jm_indexOf_1__hS(l_usDollarStr, jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_dollarStr: int64 = jgetf_EMPTY_STRING(l_stringUtil)
+	local l_centsStr: int64 = jgetf_EMPTY_STRING(l_stringUtil)
+	if (l_index < 1) then
+		l_dollarStr = jr_newString1(l_usDollarStr)
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_centsStr = jr_str("00")
+	else
+		l_dollarStr = jr_newString1(jm_substring_2__hII(l_usDollarStr, 0, l_index))
+		if (jexc ~= 0) then
+			return 0
+		end
+		l_centsStr = jr_newString1(jm_substring_1__hI(l_usDollarStr, ji((l_index + 1))))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	l_localUnit = jm_longValue_0(Long__new_1(jlmul(jm_longValue_0(Long__new_1(l_dollarStr)), 100)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	l_localUnit = jladd(l_localUnit, jm_longValue_0(Long__new_1(l_centsStr)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_localUnit
+end
+function Money__m_getUnits_0(this: int64): int64
+	return jm_longValue_0(Money__uget_units(this))
+end
+function Money__m_getUnitsLong_0(this: int64): int64
+	return Money__uget_units(this)
+end
+function Money__m_toString_0(this: int64): int64
+	return jr_newString1(Money__u_convertUnitsTo_1__hS(this, Money__uget_DEFAULT_CURRENCY(this)))
+end
+

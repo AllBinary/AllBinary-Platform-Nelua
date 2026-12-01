@@ -1,0 +1,66 @@
+-- jpackage org.allbinary.logic.math.vector
+-- jclass AxisMathVectorUtil extends Object
+-- jfield AxisMathVectorUtil noDecimalTrigTable
+global AxisMathVectorUtil__sinit: int64 = 0
+global AxisMathVectorUtil__sv_instance: int64 = 0
+function AxisMathVectorUtil__sget_instance(): int64
+	AxisMathVectorUtil__clinit()
+	return AxisMathVectorUtil__sv_instance
+end
+function AxisMathVectorUtil__sset_instance(v: int64): int64
+	AxisMathVectorUtil__clinit()
+	AxisMathVectorUtil__sv_instance = v
+	return v
+end
+function AxisMathVectorUtil__clinit(): int64
+	if (AxisMathVectorUtil__sinit ~= 0) then
+		return 0
+	end
+	AxisMathVectorUtil__sinit = 1
+	Object__clinit()
+	AxisMathVectorUtil__sv_instance = AxisMathVectorUtil__new_0()
+	return 0
+end
+function AxisMathVectorUtil__initFields(this: int64): int64
+	AxisMathVectorUtil__uset_noDecimalTrigTable(this, NoDecimalTrigTable__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AxisMathVectorUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AxisMathVectorUtil__initFields(this)
+end
+function AxisMathVectorUtil__new_0(): int64
+	AxisMathVectorUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AxisMathVectorUtil local jv_t1: int64 = jsize_AxisMathVectorUtil in jnew(jv_t0, jv_t1) end)
+	AxisMathVectorUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AxisMathVectorUtil__s_getInstance_0(): int64
+	AxisMathVectorUtil__clinit()
+	return AxisMathVectorUtil__sget_instance()
+end
+function AxisMathVectorUtil__m_calculateX_2__pLI(this: int64, p_magnitude: int64, p_angle: int64): int64
+	local l_magnitude: int64 = p_magnitude
+	local l_angle: int64 = p_angle
+	return jldiv(jlmul(l_magnitude, jm_cos_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_angle)), 10)
+end
+function AxisMathVectorUtil__m_calculateY_2__pLI(this: int64, p_magnitude: int64, p_angle: int64): int64
+	local l_magnitude: int64 = p_magnitude
+	local l_angle: int64 = p_angle
+	return jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_angle)), 10)
+end
+function AxisMathVectorUtil__m_calculateZ_2__pLI(this: int64, p_magnitude: int64, p_otherAngle: int64): int64
+	local l_magnitude: int64 = p_magnitude
+	local l_otherAngle: int64 = p_otherAngle
+	return jldiv(jlmul(l_magnitude, jm_sin_1__hI(AxisMathVectorUtil__uget_noDecimalTrigTable(this), l_otherAngle)), 10)
+end
+

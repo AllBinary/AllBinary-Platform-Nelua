@@ -1,0 +1,337 @@
+-- jpackage views.business.context.modules.storefront.customizer.template
+-- jclass InsertCustomizerValidationView extends HttpStoreComponentView implements ValidationComponentInterface
+-- jfield InsertCustomizerValidationView logUtil viewName
+global InsertCustomizerValidationView__sinit: int64 = 0
+function InsertCustomizerValidationView__clinit(): int64
+	if (InsertCustomizerValidationView__sinit ~= 0) then
+		return 0
+	end
+	InsertCustomizerValidationView__sinit = 1
+	HttpStoreComponentView__clinit()
+	return 0
+end
+function InsertCustomizerValidationView__initFields(this: int64): int64
+	InsertCustomizerValidationView__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertCustomizerValidationView__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	HttpStoreComponentView__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InsertCustomizerValidationView__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("View Name: "), jm_getName_0(l_transformInfoInterface)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(InsertCustomizerValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_requestHashMap: int64 = jm_toHashMap_0(RequestParams__new_1(jm_getPageContext_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InsertCustomizerValidationView__uset_viewName(this, jm_get_1__hS(l_requestHashMap, jgetf_NAME(TransformInfoData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertCustomizerValidationView__new_1(p_transformInfoInterface: int64): int64
+	InsertCustomizerValidationView__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InsertCustomizerValidationView local jv_t1: int64 = jsize_InsertCustomizerValidationView in jnew(jv_t0, jv_t1) end)
+	InsertCustomizerValidationView__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InsertCustomizerValidationView__m_isValid_0(this: int64): int64
+	while true do
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t3: int64 = jr_str("Started Validation") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_isValid: int64 = 1
+		if jt((do local jv_t6: int64 = StringValidationUtil__s_getInstance_0() local jv_t7: int64 = InsertCustomizerValidationView__uget_viewName(this) in jm_isEmpty_1__hS(jv_t6, jv_t7) end)) then
+			l_isValid = 0
+		else
+			local l_objectConfig: int64 = (do local jv_t8: int64 = jm_getTransformInfoInterface_0(this) local jv_t9: int64 = jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(this))) in NoTemplateTransformInfoObjectConfig__new_2(jv_t8, jv_t9) end)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_componentVector: int64 = jm_getGroupTransforms_0(l_objectConfig)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_size: int64 = jm_size_0(l_componentVector)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+				local l_stringBuffer: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str("Pointing "))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_appendint_1__hI(l_stringBuffer, jm_size_0(l_componentVector))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_stringBuffer, jr_str(" Components"))
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t12: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t13: int64 = jm_toString_0(l_stringBuffer) local jv_t14: int64 = this local jv_t15: int64 = jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t12, jv_t13, jv_t14, jv_t15) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			do
+				local l_index: int64 = 0
+				local jfirst_N73667: boolean = true
+				while true do
+					if (not jfirst_N73667) then
+						l_index = ji((l_index + 1))
+					end
+					jfirst_N73667 = false
+					if (not (l_index < l_size)) then
+						break
+					end
+					local l_transformInfo: int64 = jm_get_1__hI(l_componentVector, l_index)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_transformInfoName: int64 = jm_getName_0(l_transformInfo)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t16: int64 = LogConfigTypes__sget_LOGGING() local jv_t17: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t16, jv_t17) end)) then
+						do local jv_t18: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t19: int64 = jr_concat(jr_str("Setting Template Component with ViewName: "), l_transformInfoName) local jv_t20: int64 = this local jv_t21: int64 = jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t18, jv_t19, jv_t20, jv_t21) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					local l_componentInterface: int64 = (do local jv_t22: int64 = TransformFactory__s_getInstance_0() local jv_t23: int64 = InsertCustomizerValidationView__uget_abeClientInformation(this) local jv_t24: int64 = l_transformInfoName local jv_t25: int64 = jm_getTransformInfoInterface_0(this) in jm_getInstance_3__hUSO(jv_t22, jv_t23, jv_t24, jv_t25) end)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_templateViewObjectConfig: int64 = (do local jv_t26: int64 = jm_getTransformInfoInterface_0(l_componentInterface) local jv_t27: int64 = jm_toXmlDoc_0(jm_getObjectConfigInterface_0(jm_getTransformInfoInterface_0(l_componentInterface))) in InsertTemplateCustomizerTransformInfoObjectConfig__new_2(jv_t26, jv_t27) end)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_storeName: int64 = jm_getStoreName_0(jm_getTransformInfoInterface_0(this))
+					if (jexc ~= 0) then
+						break
+					end
+					local l_endIndex: int64 = ji((do local jl_t28: int64 = jm_indexOf_1__hS(InsertCustomizerValidationView__uget_viewName(this), l_storeName) in (jl_t28 + jm_length_0(l_storeName)) end))
+					if (jexc ~= 0) then
+						break
+					end
+					local l_storePrepend: int64 = jm_substring_2__hII(InsertCustomizerValidationView__uget_viewName(this), 0, l_endIndex)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_viewNamePostfix: int64 = (do local jv_t29: int64 = InsertCustomizerValidationView__uget_viewName(this) local jv_t30: int64 = l_endIndex local jv_t31: int64 = jm_length_0(InsertCustomizerValidationView__uget_viewName(this)) in jm_substring_2__hII(jv_t29, jv_t30, jv_t31) end)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_newViewNameStringBuffer: int64 = StringMaker__new_0()
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_newViewNameStringBuffer, l_storePrepend)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+					if (jexc ~= 0) then
+						break
+					end
+					local l_transformInfosData: int64 = TransformInfosData__s_getInstance_0()
+					if (jexc ~= 0) then
+						break
+					end
+					if (jm_indexOf_1__hS(l_transformInfoName, jgetf_SMALL_PREVIEW(l_transformInfosData)) >= 0) then
+						jm_append_1__hS(l_newViewNameStringBuffer, jgetf_SPACE(l_commonSeps))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_newViewNameStringBuffer, jgetf_SMALL_PREVIEW(l_transformInfosData))
+						if (jexc ~= 0) then
+							break
+						end
+					elseif (jm_indexOf_1__hS(l_transformInfoName, jgetf_PREVIEW(l_transformInfosData)) >= 0) then
+						jm_append_1__hS(l_newViewNameStringBuffer, jgetf_SPACE(l_commonSeps))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_newViewNameStringBuffer, jgetf_PREVIEW(l_transformInfosData))
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					jm_append_1__hS(l_newViewNameStringBuffer, jgetf_SPACE(l_commonSeps))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_newViewNameStringBuffer, l_viewNamePostfix)
+					if (jexc ~= 0) then
+						break
+					end
+					if (jm_indexOf_1__hS(l_transformInfoName, GeneratorTransformInfoData__sget_NAME()) >= 0) then
+						jm_append_1__hS(l_newViewNameStringBuffer, jgetf_SPACE(l_commonSeps))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_newViewNameStringBuffer, GeneratorTransformInfoData__sget_NAME())
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					local l_newViewName: int64 = jm_toString_0(l_newViewNameStringBuffer)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t32: int64 = LogConfigTypes__sget_LOGGING() local jv_t33: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t32, jv_t33) end)) then
+						local l_stringBuffer_d1: int64 = StringMaker__new_0()
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d1, jr_str("Template Component: "))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d1, l_transformInfoName)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d1, jr_str("\x0a Now Pointing To View Name: "))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d1, l_newViewName)
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t34: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t35: int64 = jm_toString_0(l_stringBuffer_d1) local jv_t36: int64 = this local jv_t37: int64 = jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t34, jv_t35, jv_t36, jv_t37) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					jm_set_1__hS(l_templateViewObjectConfig, l_newViewName)
+					if (jexc ~= 0) then
+						break
+					end
+					if jt((do local jv_t38: int64 = LogConfigTypes__sget_LOGGING() local jv_t39: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t38, jv_t39) end)) then
+						local l_stringBuffer_d2: int64 = StringMaker__new_0()
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d2, jr_str("Template Component: "))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d2, l_transformInfoName)
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d2, jr_str("\x0a with ObjectConfig: "))
+						if (jexc ~= 0) then
+							break
+						end
+						jm_append_1__hS(l_stringBuffer_d2, jm_toString_0(l_templateViewObjectConfig))
+						if (jexc ~= 0) then
+							break
+						end
+						do local jv_t40: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t41: int64 = jm_toString_0(l_stringBuffer_d2) local jv_t42: int64 = this local jv_t43: int64 = jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t40, jv_t41, jv_t42, jv_t43) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					jm_setObjectConfigInterface_1__hO(jm_getTransformInfoInterface_0(l_componentInterface), l_templateViewObjectConfig)
+					if (jexc ~= 0) then
+						break
+					end
+					local l_updatedTransformInfoHashMap: int64 = jm_toHashMap_0(jm_getTransformInfoInterface_0(l_componentInterface))
+					if (jexc ~= 0) then
+						break
+					end
+					jm_update_1__hO(TransformInfoEntityBuilder__s_getInstance_0(), l_updatedTransformInfoHashMap)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_isValid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t44: int64 = LogConfigTypes__sget_LOGGING() local jv_t45: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t44, jv_t45) end)) then
+			do local jv_t46: int64 = InsertCustomizerValidationView__uget_logUtil(this) local jv_t47: int64 = jr_str("Failed to validate") local jv_t48: int64 = this local jv_t49: int64 = jgetf_IS_VALID(InsertCustomizerValidationView__uget_commonStrings(this)) local jv_t50: int64 = l_e jm_put_4__hSOSU(jv_t46, jv_t47, jv_t48, jv_t49, jv_t50) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertCustomizerValidationView__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Error: Template Name Is Empty."))
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEWERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(InsertCustomizerValidationView__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Getting Validation Info")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InsertCustomizerValidationView__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function InsertCustomizerValidationView__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function InsertCustomizerValidationView__m_view_0(this: int64): int64
+	return jm_view_1__hO(ValidationOnlyTempUtil__s_getInstance_0(), this)
+end
+function InsertCustomizerValidationView__m_getTransformInfoInterface_0(this: int64): int64
+	return HttpStoreComponentView__m_getTransformInfoInterface_0(this)
+end
+

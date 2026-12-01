@@ -1,0 +1,88 @@
+-- jpackage org.allbinary.logic.control.search
+-- jclass SearchRequest extends AbContext
+-- jfield SearchRequest xslFile pageName contentType searchParams storeFront
+global SearchRequest__sinit: int64 = 0
+function SearchRequest__clinit(): int64
+	if (SearchRequest__sinit ~= 0) then
+		return 0
+	end
+	SearchRequest__sinit = 1
+	AbContext__clinit()
+	return 0
+end
+function SearchRequest__initFields(this: int64): int64
+	return 0
+end
+function SearchRequest__init_6(this: int64, p_storeFront: int64, p_searchParams: int64, p_xslFile: int64, p_contentType: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_storeFront: int64 = p_storeFront
+	local l_searchParams: int64 = p_searchParams
+	local l_xslFile: int64 = p_xslFile
+	local l_contentType: int64 = p_contentType
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	AbContext__init_2(this, l_propertiesHashMap, l_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SearchRequest__initFields(this)
+	SearchRequest__uset_storeFront(this, l_storeFront)
+	SearchRequest__uset_searchParams(this, l_searchParams)
+	SearchRequest__uset_xslFile(this, l_xslFile)
+	SearchRequest__uset_pageName(this, SearchRequest__uget_pageName(this))
+	SearchRequest__uset_contentType(this, l_contentType)
+	return 0
+end
+function SearchRequest__new_6(p_storeFront: int64, p_searchParams: int64, p_xslFile: int64, p_contentType: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	SearchRequest__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SearchRequest local jv_t1: int64 = jsize_SearchRequest in jnew(jv_t0, jv_t1) end)
+	SearchRequest__init_6(this, p_storeFront, p_searchParams, p_xslFile, p_contentType, p_propertiesHashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SearchRequest__m_setStoreFront_1__pO(this: int64, p_storeFront: int64): int64
+	local l_storeFront: int64 = p_storeFront
+	SearchRequest__uset_storeFront(this, l_storeFront)
+	return 0
+end
+function SearchRequest__m_setParams_1__pO(this: int64, p_searchParams: int64): int64
+	local l_searchParams: int64 = p_searchParams
+	SearchRequest__uset_searchParams(this, l_searchParams)
+	return 0
+end
+function SearchRequest__m_setXslFile_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	SearchRequest__uset_xslFile(this, l_value)
+	return 0
+end
+function SearchRequest__m_setFileBaseName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	SearchRequest__uset_pageName(this, l_value)
+	return 0
+end
+function SearchRequest__m_setContentType_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	SearchRequest__uset_contentType(this, l_value)
+	return 0
+end
+function SearchRequest__m_getStoreFront_0(this: int64): int64
+	return SearchRequest__uget_storeFront(this)
+end
+function SearchRequest__m_getParams_0(this: int64): int64
+	return SearchRequest__uget_searchParams(this)
+end
+function SearchRequest__m_getXslFile_0(this: int64): int64
+	return SearchRequest__uget_xslFile(this)
+end
+function SearchRequest__m_getFileBaseName_0(this: int64): int64
+	return SearchRequest__uget_pageName(this)
+end
+function SearchRequest__m_getContentType_0(this: int64): int64
+	return SearchRequest__uget_contentType(this)
+end
+function SearchRequest__m_getFileBaseNameNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return (do local jv_t0: int64 = l_document local jv_t1: int64 = SearchData__sget_FILENAME() local jv_t2: int64 = jm_getFileBaseName_0(this) in ModDomHelper__s_createNameValueNodes_3__hOSO(jv_t0, jv_t1, jv_t2) end)
+end
+

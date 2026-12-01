@@ -1,0 +1,233 @@
+-- jpackage org.allbinary.game.physics.velocity
+-- jclass VelocityProperties extends BasicVelocityProperties implements VelocityInterface
+-- jfield VelocityProperties maxForwardVelocity maxReverseVelocity
+global VelocityProperties__sinit: int64 = 0
+global VelocityProperties__sv_NULL_VELOCITY_PROPERTIES: int64 = 0
+function VelocityProperties__sget_NULL_VELOCITY_PROPERTIES(): int64
+	VelocityProperties__clinit()
+	return VelocityProperties__sv_NULL_VELOCITY_PROPERTIES
+end
+function VelocityProperties__sset_NULL_VELOCITY_PROPERTIES(v: int64): int64
+	VelocityProperties__clinit()
+	VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = v
+	return v
+end
+function VelocityProperties__clinit(): int64
+	if (VelocityProperties__sinit ~= 0) then
+		return 0
+	end
+	VelocityProperties__sinit = 1
+	BasicVelocityProperties__clinit()
+	VelocityProperties__sv_NULL_VELOCITY_PROPERTIES = VelocityProperties__new_2(0, 0)
+	return 0
+end
+function VelocityProperties__initFields(this: int64): int64
+	return 0
+end
+function VelocityProperties__init_2(this: int64, p_maxForwardVelocity: int64, p_maxReverseVelocity: int64): int64
+	local l_maxForwardVelocity: int64 = p_maxForwardVelocity
+	local l_maxReverseVelocity: int64 = p_maxReverseVelocity
+	BasicVelocityProperties__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	VelocityProperties__initFields(this)
+	jm_setMaxForwardVelocity_1__hI(this, l_maxForwardVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setMaxReverseVelocity_1__hI(this, l_maxReverseVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__new_2(p_maxForwardVelocity: int64, p_maxReverseVelocity: int64): int64
+	VelocityProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_VelocityProperties local jv_t1: int64 = jsize_VelocityProperties in jnew(jv_t0, jv_t1) end)
+	VelocityProperties__init_2(this, p_maxForwardVelocity, p_maxReverseVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function VelocityProperties__m_getMaxForwardVelocity_0(this: int64): int64
+	return VelocityProperties__uget_maxForwardVelocity(this)
+end
+function VelocityProperties__m_setMaxForwardVelocity_1__pI(this: int64, p_maxForwardVelocity: int64): int64
+	local l_maxForwardVelocity: int64 = p_maxForwardVelocity
+	VelocityProperties__uset_maxForwardVelocity(this, l_maxForwardVelocity)
+	return 0
+end
+function VelocityProperties__m_getMaxReverseVelocity_0(this: int64): int64
+	return VelocityProperties__uget_maxReverseVelocity(this)
+end
+function VelocityProperties__m_setMaxReverseVelocity_1__pI(this: int64, p_maxReverseVelocity: int64): int64
+	local l_maxReverseVelocity: int64 = p_maxReverseVelocity
+	VelocityProperties__uset_maxReverseVelocity(this, l_maxReverseVelocity)
+	return 0
+end
+function VelocityProperties__m_limitMaxXYForwardVelocity_0(this: int64): int64
+	jm_limitMaxXYVelocity_1__hI(this, jm_getMaxForwardVelocity_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxXYReverseVelocity_0(this: int64): int64
+	jm_limitMaxXYVelocity_1__hI(this, jm_getMaxReverseVelocity_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxYForwardVelocity_0(this: int64): int64
+	jm_limitMaxYVelocity_1__hI(this, jm_getMaxForwardVelocity_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxYReverseVelocity_0(this: int64): int64
+	jm_limitMaxYVelocity_1__hI(this, jm_getMaxReverseVelocity_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxXForwardVelocity_0(this: int64): int64
+	jm_limitMaxXVelocity_1__hI(this, jm_getMaxForwardVelocity_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxXReverseVelocity_0(this: int64): int64
+	jm_limitMaxXVelocity_1__hI(this, jm_getMaxReverseVelocity_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_isOverXYMaxForwardVelocity_0(this: int64): int64
+	return jm_isOverXYMaxVelocity_1__hI(this, jm_getMaxForwardVelocity_0(this))
+end
+function VelocityProperties__m_isOverXYMaxReverseVelocity_0(this: int64): int64
+	return jm_isOverXYMaxVelocity_1__hI(this, jm_getMaxReverseVelocity_0(this))
+end
+function VelocityProperties__m_limitXYToForwardAndReverseMaxVelocity_0(this: int64): int64
+	jm_limitMaxXYForwardVelocity_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_limitMaxXYReverseVelocity_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxXYVelocity_1__pI(this: int64, p_maxVelocity: int64): int64
+	local l_maxVelocity: int64 = p_maxVelocity
+	jm_limitMaxXVelocity_1__hI(this, l_maxVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_limitMaxYVelocity_1__hI(this, l_maxVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxPositiveYVelocity_1__pI(this: int64, p_maxVelocity: int64): int64
+	local l_maxVelocity: int64 = p_maxVelocity
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) > l_maxVelocity) then
+		jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this), l_maxVelocity)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxNegativeYVelocity_1__pI(this: int64, p_maxVelocity: int64): int64
+	local l_maxVelocity: int64 = p_maxVelocity
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) < ji((0 - l_maxVelocity))) then
+		jm_setint_1__hI(VelocityProperties__uget_velocityYBasicDecimal(this), ji((0 - l_maxVelocity)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxYVelocity_1__pI(this: int64, p_maxVelocity: int64): int64
+	local l_maxVelocity: int64 = p_maxVelocity
+	jm_limitMaxPositiveYVelocity_1__hI(this, l_maxVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_limitMaxNegativeYVelocity_1__hI(this, l_maxVelocity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_limitMaxXVelocity_1__pI(this: int64, p_maxVelocity: int64): int64
+	local l_maxVelocity: int64 = p_maxVelocity
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) > l_maxVelocity) then
+		jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this), l_maxVelocity)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) < ji((0 - l_maxVelocity))) then
+		jm_setint_1__hI(VelocityProperties__uget_velocityXBasicDecimal(this), ji((0 - l_maxVelocity)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function VelocityProperties__m_isOverXYMaxVelocity_1__pI(this: int64, p_maxVelocity: int64): int64
+	local l_maxVelocity: int64 = p_maxVelocity
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) > l_maxVelocity) then
+		return 1
+	end
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityXBasicDecimal(this)) < ji((0 - l_maxVelocity))) then
+		return 1
+	end
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) > l_maxVelocity) then
+		return 1
+	end
+	if (jm_getUnscaled_0(VelocityProperties__uget_velocityYBasicDecimal(this)) < ji((0 - l_maxVelocity))) then
+		return 1
+	end
+	return 0
+end
+function VelocityProperties__m_setVelocityi_3__pLII(this: int64, p_magnitude: int64, p_angle: int64, p_otherAngle: int64): int64
+	local l_magnitude: int64 = p_magnitude
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	BasicVelocityProperties__m_setVelocityi_3__hLII(this, l_magnitude, l_angle, l_otherAngle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_limitXYToForwardAndReverseMaxVelocity_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function VelocityProperties__m_addVelocityi_3__pLII(this: int64, p_magnitude: int64, p_angle: int64, p_otherAngle: int64): int64
+	local l_magnitude: int64 = p_magnitude
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	BasicVelocityProperties__m_addVelocityi_3__hLII(this, l_magnitude, l_angle, l_otherAngle)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_limitXYToForwardAndReverseMaxVelocity_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

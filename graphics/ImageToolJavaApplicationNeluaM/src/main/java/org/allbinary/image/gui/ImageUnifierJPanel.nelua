@@ -1,0 +1,1233 @@
+-- jpackage org.allbinary.image.gui
+-- jclass ImageUnifierJPanel extends JPanel implements ImageProcessorInputCompositeInterface
+-- jfield ImageUnifierJPanel logUtil commonStrings imageStrings imagesRatioUtil imageProcessorInput icon imageUnifierProperties result isImageFillIn avgRatioJTextField cellHeightJTextField cellRatioJTextField cellWidthJTextField columnsJTextField downJButton fudgeItJButton imageJList jButton1 jButton2 jButtonOrder jLabel1 jLabel2 jLabel3 jLabel4 jLabel5 jLabel6 jPanel1 jScrollPane1 jScrollPane2 rowsJTextField upJButton
+global ImageUnifierJPanel__sinit: int64 = 0
+function ImageUnifierJPanel__clinit(): int64
+	if (ImageUnifierJPanel__sinit ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__sinit = 1
+	JPanel__clinit()
+	return 0
+end
+function ImageUnifierJPanel__initFields(this: int64): int64
+	ImageUnifierJPanel__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_imageStrings(this, ImageStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_imagesRatioUtil(this, ImagesRatioUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_isImageFillIn(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__init_1(this: int64, p_imageProcessorInput: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	JPanel__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__initFields(this)
+	jm_initComponents_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setImageProcessorInput_1__hO(this, l_imageProcessorInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__new_1(p_imageProcessorInput: int64): int64
+	ImageUnifierJPanel__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel local jv_t1: int64 = jsize_ImageUnifierJPanel in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel__init_1(this, p_imageProcessorInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel__m_init_0(this: int64): int64
+	while true do
+		local l_imageProcessorInput: int64 = jm_getImageProcessorInput_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(l_imageProcessorInput)
+		if (jexc ~= 0) then
+			break
+		end
+		ImageUnifierJPanel__uset_icon(this, jr_newArray(jr_alen(l_bufferedImageArray)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_defaultListModel: int64 = DefaultListModel__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N72706: boolean = true
+			while true do
+				if (not jfirst_N72706) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N72706 = false
+				if (not (l_index < jr_alen(l_bufferedImageArray))) then
+					break
+				end
+				local l_width: int64 = jm_getWidth_0(jr_aget(l_bufferedImageArray, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_height: int64 = jm_getHeight_0(jr_aget(l_bufferedImageArray, l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				local l_newWidth: int64 = 52
+				local l_oldRatio: int64 = jd((jf(l_width) / jf(l_height)))
+				local l_newHeight: int64 = jr_d2i((jd((jf(jl2d(l_newWidth)) / jf(l_oldRatio)))))
+				local l_iconBufferedImage: int64 = (do local jv_t0: int64 = ImageUtil__s_getInstance_0() local jv_t1: int64 = jr_aget(l_bufferedImageArray, l_index) local jv_t2: int64 = l_newWidth local jv_t3: int64 = l_newHeight in jm_createBufferedImage_4__hOIIZ(jv_t0, jv_t1, jv_t2, jv_t3, 1) end)
+				if (jexc ~= 0) then
+					break
+				end
+				do local jv_t4: int64 = ImageUnifierJPanel__uget_icon(this) local jv_t5: int64 = l_index local jv_t6: int64 = ImageIconUnique__new_2(l_iconBufferedImage, l_index) jr_aset(jv_t4, jv_t5, jv_t6) end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_addElement_1__hO(l_defaultListModel, jr_aget(ImageUnifierJPanel__uget_icon(this), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setModel_1__hO(ImageUnifierJPanel__uget_imageJList(this), l_defaultListModel)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateOnPropertiesChange_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t7: int64 = ImageUnifierJPanel__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(ImageUnifierJPanel__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jgetf_INIT(ImageUnifierJPanel__uget_commonStrings(this)) local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_updateImage_0(this: int64): int64
+	while true do
+		local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(jm_getImageProcessorInput_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_tempBufferedImageArray: int64 = jr_newArray(jr_alen(l_bufferedImageArray))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N73585: boolean = true
+			while true do
+				if (not jfirst_N73585) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N73585 = false
+				if (not (l_index < jr_alen(l_bufferedImageArray))) then
+					break
+				end
+				local l_indexedImageIcon: int64 = jm_getElementAt_1__hI(jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this)), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_bufferedImage: int64 = (do local jv_t0: int64 = ImageUtil__s_getInstance_0() local jv_t1: int64 = jr_aget(l_bufferedImageArray, jm_getId_0(l_indexedImageIcon)) local jv_t2: int64 = jm_getWidth_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) local jv_t3: int64 = jm_getHeight_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) in jm_createBufferedImage_4__hOUUZ(jv_t0, jv_t1, jv_t2, jv_t3, 0) end)
+				if (jexc ~= 0) then
+					break
+				end
+				jr_aset(l_tempBufferedImageArray, l_index, l_bufferedImage)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_totalImages: int64 = (do local jv_t4: int64 = jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)) local jv_t5: int64 = jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)) in jlmul(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_averageRatio: int64 = jm_getAverage_2__hAI(ImageUnifierJPanel__uget_imagesRatioUtil(this), l_tempBufferedImageArray, l_totalImages)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_averageRatioString: int64 = jm_toString_0(Double__new_1(l_averageRatio))
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_length_0(l_averageRatioString) > 4) then
+			l_averageRatioString = jm_substring_2__hII(l_averageRatioString, 0, 4)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		jm_setText_1__hS(ImageUnifierJPanel__uget_avgRatioJTextField(this), l_averageRatioString)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setEnabled_1__hZ(ImageUnifierJPanel__uget_fudgeItJButton(this), 0)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_isEqual_2__hAI(ImageUnifierJPanel__uget_imagesRatioUtil(this), l_tempBufferedImageArray, l_totalImages))) then
+			if jt(ImageUnifierJPanel__uget_isImageFillIn(this)) then
+				jm_setEnabled_1__hZ(ImageUnifierJPanel__uget_fudgeItJButton(this), 1)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		jm_updateImage_1__hA(this, l_tempBufferedImageArray)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = ImageUnifierJPanel__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(ImageUnifierJPanel__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("updateImage") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_updateImageWithFudgedImages_0(this: int64): int64
+	while true do
+		local l_bufferedImageArray: int64 = jm_getBufferedImageArray_0(jm_getImageProcessorInput_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_tempBufferedImageArray: int64 = jr_newArray(jr_alen(l_bufferedImageArray))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N74663: boolean = true
+			while true do
+				if (not jfirst_N74663) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N74663 = false
+				if (not (l_index < jr_alen(l_bufferedImageArray))) then
+					break
+				end
+				local l_indexedImageIcon: int64 = jm_getElementAt_1__hI(jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this)), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_bufferedImage: int64 = (do local jv_t0: int64 = ImageUtil__s_getInstance_0() local jv_t1: int64 = jr_aget(l_bufferedImageArray, jm_getId_0(l_indexedImageIcon)) local jv_t2: int64 = jm_getWidth_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) local jv_t3: int64 = jm_getHeight_0(jm_getImageUnifierCell_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) in jm_createBufferedImage_4__hOUUZ(jv_t0, jv_t1, jv_t2, jv_t3, 0) end)
+				if (jexc ~= 0) then
+					break
+				end
+				jr_aset(l_tempBufferedImageArray, l_index, l_bufferedImage)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_totalImages: int64 = (do local jv_t4: int64 = jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)) local jv_t5: int64 = jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this)) in jlmul(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_averageRatio: int64 = jm_getAverage_2__hAI(ImageUnifierJPanel__uget_imagesRatioUtil(this), l_tempBufferedImageArray, l_totalImages)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_fudgedBufferedImageArray: int64 = jm_fudge_3__hAID(ImageUnifierJPanel__uget_imagesRatioUtil(this), l_tempBufferedImageArray, l_totalImages, l_averageRatio)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_updateImage_1__hA(this, l_fudgedBufferedImageArray)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = ImageUnifierJPanel__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(ImageUnifierJPanel__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("updateImageWithFudgedImages") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_updateImage_1__pA(this: int64, p_tempBufferedImageArray: int64): int64
+	local l_tempBufferedImageArray: int64 = p_tempBufferedImageArray
+	ImageUnifierJPanel__uset_result(this, (do local jv_t0: int64 = ImageUnifierUtil__s_getInstance_0() local jv_t1: int64 = l_tempBufferedImageArray local jv_t2: int64 = ImageUnifierJPanel__uget_imageUnifierProperties(this) in jm_getImage_2__hAO(jv_t0, jv_t1, jv_t2) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_image: int64 = ImageIcon__new_1(ImageUnifierJPanel__uget_result(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_label: int64 = JLabel__new_1(l_image)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hO(jm_getViewport_0(ImageUnifierJPanel__uget_jScrollPane2(this)), l_label)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_updateUI_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_updateOnPropertiesChange_0(this: int64): int64
+	if ((((jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField(this))) > 0) and (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField(this))) > 0)) and (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellWidthJTextField(this))) > 0)) and (jm_length_0(jm_getText_0(ImageUnifierJPanel__uget_cellHeightJTextField(this))) > 0)) then
+		ImageUnifierJPanel__uset_imageUnifierProperties(this, ImageUnifierProperties__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = ImageUnifierJPanel__uget_imageUnifierProperties(this) local jv_t1: int64 = Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_rowsJTextField(this))) jm_setRows_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = ImageUnifierJPanel__uget_imageUnifierProperties(this) local jv_t3: int64 = Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_columnsJTextField(this))) jm_setColumns_1__hO(jv_t2, jv_t3) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_imageUnifierCell: int64 = (do local jv_t4: int64 = Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_cellWidthJTextField(this))) local jv_t5: int64 = Integer__new_1(jm_getText_0(ImageUnifierJPanel__uget_cellHeightJTextField(this))) in ImageUnifierCell__new_2(jv_t4, jv_t5) end)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setImageUnifierCell_1__hO(ImageUnifierJPanel__uget_imageUnifierProperties(this), l_imageUnifierCell)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_cellRatio: int64 = (jd((do local jl_t6: float64 = jf(jl2d(jm_getWidth_0(l_imageUnifierCell))) in (jl_t6 / jf(jm_getHeight_0(l_imageUnifierCell))) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_cellRatioString: int64 = jm_toString_0(Double__new_1(l_cellRatio))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jm_length_0(l_cellRatioString) > 4) then
+			l_cellRatioString = jm_substring_2__hII(l_cellRatioString, 0, 4)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jm_setText_1__hS(ImageUnifierJPanel__uget_cellRatioJTextField(this), l_cellRatioString)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateImage_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_initComponents_0(this: int64): int64
+	local l_commonPhoneStrings: int64 = CommonPhoneStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jScrollPane1(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_imageJList(this, JList__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jScrollPane2(this, JScrollPane__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jPanel1(this, JPanel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jButton1(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_upJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_downJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_fudgeItJButton(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jLabel2(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_columnsJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jLabel1(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_rowsJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jLabel3(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_cellWidthJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jLabel4(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_cellHeightJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jLabel5(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_cellRatioJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jLabel6(this, JLabel__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_avgRatioJTextField(this, JTextField__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jButton2(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__uset_jButtonOrder(this, JButton__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__u_setMinimumSize_1__hO(this, Dimension__new_2(500, 375))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel__u_setPreferredSize_1__hO(this, Dimension__new_2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = ImageUnifierJPanel__uget_imageJList(this) local jv_t1: int64 = Dimension__new_2(50, 0) jm_setMinimumSize_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = ImageUnifierJPanel__uget_jScrollPane1(this) local jv_t3: int64 = ImageUnifierJPanel__uget_imageJList(this) jm_setViewportView_1__hO(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jButton1(this), jr_str("Save"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = ImageUnifierJPanel__uget_jButton1(this) local jv_t5: int64 = ImageUnifierJPanel_1__new_1(this) jm_addActionListener_1__hO(jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_upJButton(this), jr_str("Up"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = ImageUnifierJPanel__uget_upJButton(this) local jv_t7: int64 = ImageUnifierJPanel_2__new_1(this) jm_addActionListener_1__hO(jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_downJButton(this), jr_str("Down"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = ImageUnifierJPanel__uget_downJButton(this) local jv_t9: int64 = ImageUnifierJPanel_3__new_1(this) jm_addActionListener_1__hO(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_fudgeItJButton(this), jr_str("Fudge It!"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = ImageUnifierJPanel__uget_fudgeItJButton(this) local jv_t11: int64 = ImageUnifierJPanel_4__new_1(this) jm_addActionListener_1__hO(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jLabel2(this), jr_str("Columns:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = ImageUnifierJPanel__uget_columnsJTextField(this) local jv_t13: int64 = jgetf_TWO(l_commonPhoneStrings) jm_setText_1__hS(jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = ImageUnifierJPanel__uget_columnsJTextField(this) local jv_t15: int64 = ImageUnifierJPanel_5__new_1(this) jm_addActionListener_1__hO(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = ImageUnifierJPanel__uget_columnsJTextField(this) local jv_t17: int64 = ImageUnifierJPanel_6__new_1(this) jm_addPropertyChangeListener_1__hO(jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = ImageUnifierJPanel__uget_columnsJTextField(this) local jv_t19: int64 = ImageUnifierJPanel_7__new_1(this) jm_addKeyListener_1__hO(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jLabel1(this), jr_str("Rows:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t20: int64 = ImageUnifierJPanel__uget_rowsJTextField(this) local jv_t21: int64 = jgetf_TWO(l_commonPhoneStrings) jm_setText_1__hS(jv_t20, jv_t21) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t22: int64 = ImageUnifierJPanel__uget_rowsJTextField(this) local jv_t23: int64 = ImageUnifierJPanel_8__new_1(this) jm_addActionListener_1__hO(jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jLabel3(this), jr_str("Cell Width:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_cellWidthJTextField(this), jr_str("200"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = ImageUnifierJPanel__uget_cellWidthJTextField(this) local jv_t25: int64 = ImageUnifierJPanel_9__new_1(this) jm_addActionListener_1__hO(jv_t24, jv_t25) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jLabel4(this), jr_str("Cell Height:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_cellHeightJTextField(this), jr_str("150"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = ImageUnifierJPanel__uget_cellHeightJTextField(this) local jv_t27: int64 = ImageUnifierJPanel_10__new_1(this) jm_addActionListener_1__hO(jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jLabel5(this), jr_str("Cell Ratio:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEditable_1__hZ(ImageUnifierJPanel__uget_cellRatioJTextField(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jLabel6(this), jr_str("Avg Image Ratio:"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEditable_1__hZ(ImageUnifierJPanel__uget_avgRatioJTextField(this), 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t28: int64 = ImageUnifierJPanel__uget_jButton2(this) local jv_t29: int64 = jgetf_UPDATE(ImageUnifierJPanel__uget_commonStrings(this)) jm_setText_1__hS(jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = ImageUnifierJPanel__uget_jButton2(this) local jv_t31: int64 = ImageUnifierJPanel_11__new_1(this) jm_addActionListener_1__hO(jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setText_1__hS(ImageUnifierJPanel__uget_jButtonOrder(this), jr_str("Order"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t32: int64 = ImageUnifierJPanel__uget_jButtonOrder(this) local jv_t33: int64 = ImageUnifierJPanel_12__new_1(this) jm_addActionListener_1__hO(jv_t32, jv_t33) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_jPanel1Layout: int64 = GroupLayout__new_1(ImageUnifierJPanel__uget_jPanel1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(ImageUnifierJPanel__uget_jPanel1(this), l_jPanel1Layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_jPanel1Layout, (do local jv_t136: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t137: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t138: int64 = jm_addContainerGap_0((do local jv_t134: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_jPanel1Layout)) local jv_t135: int64 = (do local jv_t130: int64 = (do local jv_t127: int64 = (do local jv_t102: int64 = (do local jv_t97: int64 = (do local jv_t92: int64 = (do local jv_t87: int64 = (do local jv_t82: int64 = (do local jv_t77: int64 = (do local jv_t72: int64 = (do local jv_t69: int64 = (do local jv_t61: int64 = (do local jv_t51: int64 = (do local jv_t49: int64 = (do local jv_t34: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_TRAILING(GroupLayout__sget_Alignment())) local jv_t35: int64 = ImageUnifierJPanel__uget_jButton1(this) local jv_t36: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t37: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t34, jv_t35, jv_t36, 151, jv_t37) end) local jv_t50: int64 = (do local jv_t45: int64 = (do local jv_t42: int64 = (do local jv_t38: int64 = jm_createSequentialGroup_0(l_jPanel1Layout) local jv_t39: int64 = ImageUnifierJPanel__uget_upJButton(this) local jv_t40: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t41: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t38, jv_t39, jv_t40, 71, jv_t41) end) local jv_t43: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t44: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUII(jv_t42, jv_t43, 10, jv_t44) end) local jv_t46: int64 = ImageUnifierJPanel__uget_downJButton(this) local jv_t47: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t48: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t45, jv_t46, jv_t47, 70, jv_t48) end) in jm_addGroup_1__hU(jv_t49, jv_t50) end) local jv_t52: int64 = ImageUnifierJPanel__uget_fudgeItJButton(this) local jv_t53: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t54: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t55: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t51, jv_t52, jv_t53, jv_t54, 151, jv_t55) end) local jv_t62: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t63: int64 = (do local jv_t58: int64 = (do local jv_t56: int64 = jm_createSequentialGroup_0(l_jPanel1Layout) local jv_t57: int64 = ImageUnifierJPanel__uget_jLabel3(this) in jm_addComponent_1__hO(jv_t56, jv_t57) end) local jv_t59: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t60: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addPreferredGap_3__hUIU(jv_t58, jv_t59, 99, jv_t60) end) in jm_addGroup_2__hUU(jv_t61, jv_t62, jv_t63) end) local jv_t70: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t71: int64 = (do local jv_t66: int64 = (do local jv_t64: int64 = jm_createSequentialGroup_0(l_jPanel1Layout) local jv_t65: int64 = ImageUnifierJPanel__uget_jLabel4(this) in jm_addComponent_1__hO(jv_t64, jv_t65) end) local jv_t67: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t68: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addPreferredGap_3__hUIU(jv_t66, jv_t67, 96, jv_t68) end) in jm_addGroup_2__hUU(jv_t69, jv_t70, jv_t71) end) local jv_t73: int64 = ImageUnifierJPanel__uget_avgRatioJTextField(this) local jv_t74: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t75: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t76: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t72, jv_t73, jv_t74, jv_t75, 151, jv_t76) end) local jv_t78: int64 = ImageUnifierJPanel__uget_jLabel6(this) local jv_t79: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t80: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t81: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t77, jv_t78, jv_t79, jv_t80, 151, jv_t81) end) local jv_t83: int64 = ImageUnifierJPanel__uget_cellRatioJTextField(this) local jv_t84: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t85: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t86: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t82, jv_t83, jv_t84, jv_t85, 151, jv_t86) end) local jv_t88: int64 = ImageUnifierJPanel__uget_jLabel5(this) local jv_t89: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t90: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t91: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t87, jv_t88, jv_t89, jv_t90, 151, jv_t91) end) local jv_t93: int64 = ImageUnifierJPanel__uget_cellHeightJTextField(this) local jv_t94: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t95: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t96: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t92, jv_t93, jv_t94, jv_t95, 151, jv_t96) end) local jv_t98: int64 = ImageUnifierJPanel__uget_cellWidthJTextField(this) local jv_t99: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t100: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t101: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t97, jv_t98, jv_t99, jv_t100, 151, jv_t101) end) local jv_t103: int64 = ImageUnifierJPanel__uget_jButton2(this) local jv_t104: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t105: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t106: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t102, jv_t103, jv_t104, jv_t105, 151, jv_t106) end) local jv_t128: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t129: int64 = (do local jv_t125: int64 = (do local jv_t113: int64 = (do local jv_t111: int64 = jm_createSequentialGroup_0(l_jPanel1Layout) local jv_t112: int64 = (do local jv_t109: int64 = (do local jv_t107: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t108: int64 = ImageUnifierJPanel__uget_jLabel2(this) in jm_addComponent_1__hO(jv_t107, jv_t108) end) local jv_t110: int64 = ImageUnifierJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t109, jv_t110) end) in jm_addGroup_1__hU(jv_t111, jv_t112) end) local jv_t114: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t113, jv_t114) end) local jv_t126: int64 = (do local jv_t123: int64 = (do local jv_t115: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t116: int64 = ImageUnifierJPanel__uget_rowsJTextField(this) local jv_t117: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t118: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t115, jv_t116, jv_t117, 103, jv_t118) end) local jv_t124: int64 = jm_addGap_3__hIII((do local jv_t119: int64 = jm_createSequentialGroup_0(l_jPanel1Layout) local jv_t120: int64 = ImageUnifierJPanel__uget_columnsJTextField(this) local jv_t121: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t122: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t119, jv_t120, jv_t121, 102, jv_t122) end), 1, 1, 1) in jm_addGroup_1__hU(jv_t123, jv_t124) end) in jm_addGroup_1__hU(jv_t125, jv_t126) end) in jm_addGroup_2__hUU(jv_t127, jv_t128, jv_t129) end) local jv_t131: int64 = ImageUnifierJPanel__uget_jButtonOrder(this) local jv_t132: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t133: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t130, jv_t131, jv_t132, 151, jv_t133) end) in jm_addGroup_1__hU(jv_t134, jv_t135) end)) in jm_addGroup_2__hUU(jv_t136, jv_t137, jv_t138) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_jPanel1Layout, (do local jv_t227: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t228: int64 = jm_addGap_3__hIII((do local jv_t222: int64 = (do local jv_t220: int64 = (do local jv_t218: int64 = jm_addGap_3__hIII((do local jv_t213: int64 = (do local jv_t209: int64 = (do local jv_t207: int64 = (do local jv_t205: int64 = (do local jv_t203: int64 = (do local jv_t201: int64 = (do local jv_t196: int64 = (do local jv_t194: int64 = (do local jv_t192: int64 = (do local jv_t190: int64 = (do local jv_t185: int64 = (do local jv_t183: int64 = (do local jv_t181: int64 = (do local jv_t179: int64 = (do local jv_t177: int64 = (do local jv_t168: int64 = (do local jv_t166: int64 = (do local jv_t157: int64 = (do local jv_t155: int64 = (do local jv_t153: int64 = (do local jv_t151: int64 = (do local jv_t149: int64 = (do local jv_t147: int64 = (do local jv_t141: int64 = (do local jv_t139: int64 = jm_addContainerGap_0(jm_createSequentialGroup_0(l_jPanel1Layout)) local jv_t140: int64 = ImageUnifierJPanel__uget_jButton1(this) in jm_addComponent_1__hO(jv_t139, jv_t140) end) local jv_t142: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t141, jv_t142) end) local jv_t148: int64 = (do local jv_t145: int64 = (do local jv_t143: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t144: int64 = ImageUnifierJPanel__uget_upJButton(this) in jm_addComponent_1__hO(jv_t143, jv_t144) end) local jv_t146: int64 = ImageUnifierJPanel__uget_downJButton(this) in jm_addComponent_1__hO(jv_t145, jv_t146) end) in jm_addGroup_1__hU(jv_t147, jv_t148) end) local jv_t150: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t149, jv_t150) end) local jv_t152: int64 = ImageUnifierJPanel__uget_jButtonOrder(this) in jm_addComponent_1__hO(jv_t151, jv_t152) end) local jv_t154: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t153, jv_t154) end) local jv_t156: int64 = ImageUnifierJPanel__uget_fudgeItJButton(this) in jm_addComponent_1__hO(jv_t155, jv_t156) end) local jv_t158: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t157, jv_t158) end) local jv_t167: int64 = (do local jv_t161: int64 = (do local jv_t159: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t160: int64 = ImageUnifierJPanel__uget_jLabel2(this) in jm_addComponent_1__hO(jv_t159, jv_t160) end) local jv_t162: int64 = ImageUnifierJPanel__uget_columnsJTextField(this) local jv_t163: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t164: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t165: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t161, jv_t162, jv_t163, jv_t164, jv_t165) end) in jm_addGroup_1__hU(jv_t166, jv_t167) end) local jv_t169: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t168, jv_t169) end) local jv_t178: int64 = (do local jv_t172: int64 = (do local jv_t170: int64 = jm_createParallelGroup_1__hU(l_jPanel1Layout, jgetf_BASELINE(GroupLayout__sget_Alignment())) local jv_t171: int64 = ImageUnifierJPanel__uget_jLabel1(this) in jm_addComponent_1__hO(jv_t170, jv_t171) end) local jv_t173: int64 = ImageUnifierJPanel__uget_rowsJTextField(this) local jv_t174: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t175: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t176: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t172, jv_t173, jv_t174, jv_t175, jv_t176) end) in jm_addGroup_1__hU(jv_t177, jv_t178) end) local jv_t180: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t179, jv_t180) end) local jv_t182: int64 = ImageUnifierJPanel__uget_jLabel3(this) in jm_addComponent_1__hO(jv_t181, jv_t182) end) local jv_t184: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t183, jv_t184) end) local jv_t186: int64 = ImageUnifierJPanel__uget_cellWidthJTextField(this) local jv_t187: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t188: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t189: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t185, jv_t186, jv_t187, jv_t188, jv_t189) end) local jv_t191: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t190, jv_t191) end) local jv_t193: int64 = ImageUnifierJPanel__uget_jLabel4(this) in jm_addComponent_1__hO(jv_t192, jv_t193) end) local jv_t195: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t194, jv_t195) end) local jv_t197: int64 = ImageUnifierJPanel__uget_cellHeightJTextField(this) local jv_t198: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t199: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t200: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t196, jv_t197, jv_t198, jv_t199, jv_t200) end) local jv_t202: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t201, jv_t202) end) local jv_t204: int64 = ImageUnifierJPanel__uget_jButton2(this) in jm_addComponent_1__hO(jv_t203, jv_t204) end) local jv_t206: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t205, jv_t206) end) local jv_t208: int64 = ImageUnifierJPanel__uget_jLabel5(this) in jm_addComponent_1__hO(jv_t207, jv_t208) end) local jv_t210: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) local jv_t211: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t212: int64 = Short__sget_MAX_VALUE() in jm_addPreferredGap_3__hUUI(jv_t209, jv_t210, jv_t211, jv_t212) end) local jv_t214: int64 = ImageUnifierJPanel__uget_cellRatioJTextField(this) local jv_t215: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t216: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t217: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t213, jv_t214, jv_t215, jv_t216, jv_t217) end), 7, 7, 7) local jv_t219: int64 = ImageUnifierJPanel__uget_jLabel6(this) in jm_addComponent_1__hO(jv_t218, jv_t219) end) local jv_t221: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t220, jv_t221) end) local jv_t223: int64 = ImageUnifierJPanel__uget_avgRatioJTextField(this) local jv_t224: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t225: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t226: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t222, jv_t223, jv_t224, jv_t225, jv_t226) end), 66, 66, 66) in jm_addGroup_1__hU(jv_t227, jv_t228) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_layout: int64 = GroupLayout__new_1(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setLayout_1__hO(this, l_layout)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHorizontalGroup_1__hU(l_layout, (do local jv_t246: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t247: int64 = (do local jv_t242: int64 = (do local jv_t240: int64 = (do local jv_t235: int64 = (do local jv_t233: int64 = (do local jv_t229: int64 = jm_createSequentialGroup_0(l_layout) local jv_t230: int64 = ImageUnifierJPanel__uget_jScrollPane1(this) local jv_t231: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t232: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUIU(jv_t229, jv_t230, jv_t231, 84, jv_t232) end) local jv_t234: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t233, jv_t234) end) local jv_t236: int64 = ImageUnifierJPanel__uget_jPanel1(this) local jv_t237: int64 = GroupLayout__sget_PREFERRED_SIZE() local jv_t238: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t239: int64 = GroupLayout__sget_PREFERRED_SIZE() in jm_addComponent_4__hOUUU(jv_t235, jv_t236, jv_t237, jv_t238, jv_t239) end) local jv_t241: int64 = jgetf_RELATED(LayoutStyle__sget_ComponentPlacement()) in jm_addPreferredGap_1__hU(jv_t240, jv_t241) end) local jv_t243: int64 = ImageUnifierJPanel__uget_jScrollPane2(this) local jv_t244: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t245: int64 = Short__sget_MAX_VALUE() in jm_addComponent_4__hOUII(jv_t242, jv_t243, jv_t244, 527, jv_t245) end) in jm_addGroup_1__hU(jv_t246, jv_t247) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setVerticalGroup_1__hU(l_layout, (do local jv_t264: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_LEADING(GroupLayout__sget_Alignment())) local jv_t265: int64 = jgetf_TRAILING(GroupLayout__sget_Alignment()) local jv_t266: int64 = jm_addContainerGap_0((do local jv_t262: int64 = jm_createSequentialGroup_0(l_layout) local jv_t263: int64 = (do local jv_t257: int64 = (do local jv_t252: int64 = (do local jv_t248: int64 = jm_createParallelGroup_1__hU(l_layout, jgetf_TRAILING(GroupLayout__sget_Alignment())) local jv_t249: int64 = ImageUnifierJPanel__uget_jPanel1(this) local jv_t250: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t251: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUIII(jv_t248, jv_t249, jv_t250, 0, 445, jv_t251) end) local jv_t253: int64 = ImageUnifierJPanel__uget_jScrollPane2(this) local jv_t254: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t255: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t256: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t252, jv_t253, jv_t254, jv_t255, 445, jv_t256) end) local jv_t258: int64 = ImageUnifierJPanel__uget_jScrollPane1(this) local jv_t259: int64 = jgetf_LEADING(GroupLayout__sget_Alignment()) local jv_t260: int64 = GroupLayout__sget_DEFAULT_SIZE() local jv_t261: int64 = Short__sget_MAX_VALUE() in jm_addComponent_5__hOUUII(jv_t257, jv_t258, jv_t259, jv_t260, 445, jv_t261) end) in jm_addGroup_1__hU(jv_t262, jv_t263) end)) in jm_addGroup_2__hUU(jv_t264, jv_t265, jv_t266) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_jButton2ActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateOnPropertiesChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_columnsJTextFieldKeyPressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function ImageUnifierJPanel__m_columnsJTextFieldKeyTyped_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function ImageUnifierJPanel__m_columnsJTextFieldPropertyChange_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	return 0
+end
+function ImageUnifierJPanel__m_fudgeItJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateImageWithFudgedImages_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_cellHeightJTextFieldActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateOnPropertiesChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_cellWidthJTextFieldActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateOnPropertiesChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_columnsJTextFieldActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateOnPropertiesChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_rowsJTextFieldActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	jm_updateOnPropertiesChange_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_jButton1ActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	while true do
+		local l_fileArray: int64 = jm_getFiles_0(ImageUnifierJPanel__uget_imageProcessorInput(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_file: int64 = jr_aget(l_fileArray, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_filePath: int64 = jm_getAbsolutePath_0(l_file)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_extensionIndex: int64 = jm_indexOf_1__hS(l_filePath, jgetf_PNG_EXTENSION(ImageUnifierJPanel__uget_imageStrings(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		l_filePath = jm_toString_0((do local jv_t8: int64 = jm_append_1__hS((do local jv_t6: int64 = jm_append_1__hS((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_substring_2__hII(l_filePath, 0, l_extensionIndex) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = ji(jm_getColumns_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) in jm_appendint_1__hU(jv_t4, jv_t5) end), jr_str("_By_")) local jv_t7: int64 = ji(jm_getRows_0(ImageUnifierJPanel__uget_imageUnifierProperties(this))) in jm_appendint_1__hU(jv_t6, jv_t7) end), jr_str("_Unified")) local jv_t9: int64 = jgetf_PNG_EXTENSION(ImageUnifierJPanel__uget_imageStrings(this)) in jm_append_1__hS(jv_t8, jv_t9) end))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t10: int64 = ImageUnifierJPanel__uget_logUtil(this) local jv_t11: int64 = jr_concat(jr_str("New File Path: "), l_filePath) local jv_t12: int64 = this local jv_t13: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) jm_putF_3__hSOS(jv_t10, jv_t11, jv_t12, jv_t13) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_outputFile: int64 = File__new_1(l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t14: int64 = ImagePersistanceUtil__s_getInstance_0() local jv_t15: int64 = FileWrapperUtil__s_wrapFile_1__hO(l_outputFile) local jv_t16: int64 = ImageUnifierJPanel__uget_result(this) jm_saveWithBatik_2__hUO(jv_t14, jv_t15, jv_t16) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t17: int64 = ImageUnifierJPanel__uget_logUtil(this) local jv_t18: int64 = jgetf_EXCEPTION(ImageUnifierJPanel__uget_commonStrings(this)) local jv_t19: int64 = this local jv_t20: int64 = jr_str("jButton1ActionPerformed") local jv_t21: int64 = l_e jm_put_4__hSOSU(jv_t17, jv_t18, jv_t19, jv_t20, jv_t21) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_downJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	local l_index: int64 = jm_getSelectedIndex_0(ImageUnifierJPanel__uget_imageJList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_defaultListModel: int64 = jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if ((l_index >= 0) and (ji((l_index + 1)) < jm_size_0(l_defaultListModel))) then
+		local l_indexedImageIcon: int64 = jm_removeAt_1(l_defaultListModel, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_insertElementAt_2__hOI(l_defaultListModel, l_indexedImageIcon, ji((l_index + 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList(this), ji((l_index + 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateImage_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_upJButtonActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	local l_index: int64 = jm_getSelectedIndex_0(ImageUnifierJPanel__uget_imageJList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_index > 0) then
+		local l_defaultListModel: int64 = jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_indexedImageIcon: int64 = jm_removeAt_1(l_defaultListModel, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_insertElementAt_2__hOI(l_defaultListModel, l_indexedImageIcon, ji((l_index - 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList(this), ji((l_index - 1)))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateImage_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_jButtonOrderActionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	local l_defaultListModel: int64 = jm_getModel_0(ImageUnifierJPanel__uget_imageJList(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_defaultListModel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_last: int64 = ji((l_size - 1))
+	do
+		local l_index: int64 = l_last
+		local jfirst_N85838: boolean = true
+		while true do
+			if (not jfirst_N85838) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N85838 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			local l_indexedImageIcon: int64 = jm_removeAt_1(l_defaultListModel, l_last)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_insertElementAt_2__hOI(l_defaultListModel, l_indexedImageIcon, ji((l_last - l_index)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_size > 0) then
+		jm_setSelectedIndex_1__hI(ImageUnifierJPanel__uget_imageJList(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateImage_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function ImageUnifierJPanel__m_getImageProcessorInput_0(this: int64): int64
+	return ImageUnifierJPanel__uget_imageProcessorInput(this)
+end
+function ImageUnifierJPanel__m_setImageProcessorInput_1__pO(this: int64, p_imageProcessorInput: int64): int64
+	local l_imageProcessorInput: int64 = p_imageProcessorInput
+	ImageUnifierJPanel__uset_imageProcessorInput(this, l_imageProcessorInput)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_1 extends ActionListener
+-- jfield ImageUnifierJPanel_1 jouter
+-- jouter ImageUnifierJPanel_1 ImageUnifierJPanel
+function ImageUnifierJPanel_1__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_1__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_1__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_1 local jv_t1: int64 = jsize_ImageUnifierJPanel_1 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_1__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_1__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_1__u_jButton1ActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_2 extends ActionListener
+-- jfield ImageUnifierJPanel_2 jouter
+-- jouter ImageUnifierJPanel_2 ImageUnifierJPanel
+function ImageUnifierJPanel_2__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_2__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_2__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_2 local jv_t1: int64 = jsize_ImageUnifierJPanel_2 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_2__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_2__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_2__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_2__u_upJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_3 extends ActionListener
+-- jfield ImageUnifierJPanel_3 jouter
+-- jouter ImageUnifierJPanel_3 ImageUnifierJPanel
+function ImageUnifierJPanel_3__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_3__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_3__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_3 local jv_t1: int64 = jsize_ImageUnifierJPanel_3 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_3__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_3__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_3__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_3__u_downJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_4 extends ActionListener
+-- jfield ImageUnifierJPanel_4 jouter
+-- jouter ImageUnifierJPanel_4 ImageUnifierJPanel
+function ImageUnifierJPanel_4__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_4__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_4__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_4 local jv_t1: int64 = jsize_ImageUnifierJPanel_4 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_4__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_4__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_4__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_4__u_fudgeItJButtonActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_5 extends ActionListener
+-- jfield ImageUnifierJPanel_5 jouter
+-- jouter ImageUnifierJPanel_5 ImageUnifierJPanel
+function ImageUnifierJPanel_5__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_5__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_5__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_5 local jv_t1: int64 = jsize_ImageUnifierJPanel_5 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_5__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_5__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_5__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_5__u_columnsJTextFieldActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_6 extends PropertyChangeListener
+-- jfield ImageUnifierJPanel_6 jouter
+-- jouter ImageUnifierJPanel_6 ImageUnifierJPanel
+function ImageUnifierJPanel_6__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_6__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_6__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_6 local jv_t1: int64 = jsize_ImageUnifierJPanel_6 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_6__uset_jouter(this, p_jouter)
+	PropertyChangeListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_6__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_6__m_propertyChange_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_6__u_columnsJTextFieldPropertyChange_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_7 extends KeyAdapter
+-- jfield ImageUnifierJPanel_7 jouter
+-- jouter ImageUnifierJPanel_7 ImageUnifierJPanel
+function ImageUnifierJPanel_7__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_7__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_7__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_7 local jv_t1: int64 = jsize_ImageUnifierJPanel_7 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_7__uset_jouter(this, p_jouter)
+	KeyAdapter__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_7__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_7__m_keyPressed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_7__u_columnsJTextFieldKeyPressed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ImageUnifierJPanel_7__m_keyTyped_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_7__u_columnsJTextFieldKeyTyped_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_8 extends ActionListener
+-- jfield ImageUnifierJPanel_8 jouter
+-- jouter ImageUnifierJPanel_8 ImageUnifierJPanel
+function ImageUnifierJPanel_8__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_8__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_8__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_8 local jv_t1: int64 = jsize_ImageUnifierJPanel_8 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_8__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_8__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_8__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_8__u_rowsJTextFieldActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_9 extends ActionListener
+-- jfield ImageUnifierJPanel_9 jouter
+-- jouter ImageUnifierJPanel_9 ImageUnifierJPanel
+function ImageUnifierJPanel_9__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_9__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_9__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_9 local jv_t1: int64 = jsize_ImageUnifierJPanel_9 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_9__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_9__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_9__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_9__u_cellWidthJTextFieldActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_10 extends ActionListener
+-- jfield ImageUnifierJPanel_10 jouter
+-- jouter ImageUnifierJPanel_10 ImageUnifierJPanel
+function ImageUnifierJPanel_10__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_10__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_10__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_10 local jv_t1: int64 = jsize_ImageUnifierJPanel_10 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_10__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_10__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_10__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_10__u_cellHeightJTextFieldActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_11 extends ActionListener
+-- jfield ImageUnifierJPanel_11 jouter
+-- jouter ImageUnifierJPanel_11 ImageUnifierJPanel
+function ImageUnifierJPanel_11__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_11__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_11__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_11 local jv_t1: int64 = jsize_ImageUnifierJPanel_11 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_11__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_11__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_11__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_11__u_jButton2ActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass ImageUnifierJPanel_12 extends ActionListener
+-- jfield ImageUnifierJPanel_12 jouter
+-- jouter ImageUnifierJPanel_12 ImageUnifierJPanel
+function ImageUnifierJPanel_12__clinit(): int64
+	return 0
+end
+function ImageUnifierJPanel_12__initFields(this: int64): int64
+	return 0
+end
+function ImageUnifierJPanel_12__new_1(p_jouter: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageUnifierJPanel_12 local jv_t1: int64 = jsize_ImageUnifierJPanel_12 in jnew(jv_t0, jv_t1) end)
+	ImageUnifierJPanel_12__uset_jouter(this, p_jouter)
+	ActionListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageUnifierJPanel_12__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageUnifierJPanel_12__m_actionPerformed_1__pO(this: int64, p_evt: int64): int64
+	local l_evt: int64 = p_evt
+	ImageUnifierJPanel_12__u_jButtonOrderActionPerformed_1__hU(this, l_evt)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

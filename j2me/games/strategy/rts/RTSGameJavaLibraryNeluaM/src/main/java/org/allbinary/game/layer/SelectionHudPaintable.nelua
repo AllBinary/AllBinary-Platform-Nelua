@@ -1,0 +1,204 @@
+-- jpackage org.allbinary.game.layer
+-- jclass SelectionHudPaintable extends InitUpdatePaintable implements UpdateMyFontInterface
+-- jfield SelectionHudPaintable y primitiveLongUtil updateMyFontProcessor myFontProcessor x textX imageX basicColor color width height name animationInterface backgroundColor
+global SelectionHudPaintable__sinit: int64 = 0
+function SelectionHudPaintable__clinit(): int64
+	if (SelectionHudPaintable__sinit ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__sinit = 1
+	InitUpdatePaintable__clinit()
+	return 0
+end
+function SelectionHudPaintable__initFields(this: int64): int64
+	SelectionHudPaintable__uset_y(this, ji((jgetf_STANDARD_BUTTON_SIZE(CommonButtons__s_getInstance_0()) + 17)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_updateMyFontProcessor(this, UpdateMyFontProcessor__new_1(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_myFontProcessor(this, SelectionHudPaintable__uget_updateMyFontProcessor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_basicColor(this, jgetf_BLACK(BasicColorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_name(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_animationInterface(this, jm_getInstance_1__hI(NullAnimationFactory__s_getFactoryInstance_0(), 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_backgroundColor(this, jm_intValue_0(jgetf_GREY(BasicColorFactory__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SelectionHudPaintable__init_0(this: int64): int64
+	InitUpdatePaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__initFields(this)
+	jm_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_primitiveLongUtil(this, PrimitiveLongUtil__s_createPowerOfTen_1__hI(10000))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SelectionHudPaintable__new_0(): int64
+	SelectionHudPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SelectionHudPaintable local jv_t1: int64 = jsize_SelectionHudPaintable in jnew(jv_t0, jv_t1) end)
+	SelectionHudPaintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SelectionHudPaintable__m_updateMeasurement_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_commonButtons: int64 = CommonButtons__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_font: int64 = jm_getFont_0(l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHeight_1__hU(this, ji((do local jl_t0: int64 = jgetf_STANDARD_BUTTON_SIZE(l_commonButtons) in (jl_t0 + jm_getHeight_0(l_font)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_myFontProcessor(this, MyFontProcessor__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SelectionHudPaintable__m_update_0(this: int64): int64
+	local l_commonButtons: int64 = CommonButtons__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_touchButtonLocationHelper: int64 = TouchButtonLocationHelper__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_displayInfoSingleton: int64 = DisplayInfoSingleton__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_x(this, ji((do local jl_t0: int64 = jgetf_STANDARD_BUTTON_SIZE(l_commonButtons) in (jl_t0 + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_textX(this, ji((jm_getX_0(this) + 4)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_width(this, ji((do local jl_t1: int64 = jm_getLastWidth_0(l_displayInfoSingleton) in (jl_t1 - ji((jm_getX_0(this) * 2))) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_imageX(this, ji((ji((do local jl_t2: int64 = jm_getWidth_0(this) in (jl_t2 + jm_getColumnsRemainderHalf_0(l_touchButtonLocationHelper)) end)) - 10)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SelectionHudPaintable__uset_myFontProcessor(this, SelectionHudPaintable__uget_updateMyFontProcessor(this))
+	return 0
+end
+function SelectionHudPaintable__m_updateSelectionInfo_0(this: int64): int64
+	return 0
+end
+function SelectionHudPaintable__m_updateInfo_0(this: int64): int64
+	return 0
+end
+function SelectionHudPaintable__m_getPrimitiveLongUtil_0(this: int64): int64
+	return SelectionHudPaintable__uget_primitiveLongUtil(this)
+end
+function SelectionHudPaintable__m_setAnimationInterface_1__pO(this: int64, p_animationInterface: int64): int64
+	local l_animationInterface: int64 = p_animationInterface
+	SelectionHudPaintable__uset_animationInterface(this, l_animationInterface)
+	return 0
+end
+function SelectionHudPaintable__m_getAnimationInterface_0(this: int64): int64
+	return SelectionHudPaintable__uget_animationInterface(this)
+end
+function SelectionHudPaintable__m_setName_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	SelectionHudPaintable__uset_name(this, l_name)
+	return 0
+end
+function SelectionHudPaintable__m_getName_0(this: int64): int64
+	return SelectionHudPaintable__uget_name(this)
+end
+function SelectionHudPaintable__m_setBasicColorP_1__pO(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	SelectionHudPaintable__uset_basicColor(this, l_basicColor)
+	jm_setColor_1__hI(this, jm_intValue_0(l_basicColor))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SelectionHudPaintable__m_getBasicColorP_0(this: int64): int64
+	return SelectionHudPaintable__uget_basicColor(this)
+end
+function SelectionHudPaintable__m_setColor_1__pI(this: int64, p_color: int64): int64
+	local l_color: int64 = p_color
+	SelectionHudPaintable__uset_color(this, l_color)
+	return 0
+end
+function SelectionHudPaintable__m_getColor_0(this: int64): int64
+	return SelectionHudPaintable__uget_color(this)
+end
+function SelectionHudPaintable__m_getWidth_0(this: int64): int64
+	return SelectionHudPaintable__uget_width(this)
+end
+function SelectionHudPaintable__m_setHeight_1__pI(this: int64, p_height: int64): int64
+	local l_height: int64 = p_height
+	SelectionHudPaintable__uset_height(this, l_height)
+	return 0
+end
+function SelectionHudPaintable__m_getHeight_0(this: int64): int64
+	return SelectionHudPaintable__uget_height(this)
+end
+function SelectionHudPaintable__m_getX_0(this: int64): int64
+	return SelectionHudPaintable__uget_x(this)
+end
+function SelectionHudPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(SelectionHudPaintable__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setColor_1__hI(l_graphics, SelectionHudPaintable__uget_backgroundColor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = jm_getX_0(this) local jv_t2: int64 = SelectionHudPaintable__uget_y(this) local jv_t3: int64 = jm_getWidth_0(this) local jv_t4: int64 = jm_getHeight_0(this) jm_drawRect_4__hIIII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setColor_1__hI(l_graphics, jm_getColor_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = l_graphics local jv_t6: int64 = jm_getName_0(this) local jv_t7: int64 = SelectionHudPaintable__uget_textX(this) local jv_t8: int64 = SelectionHudPaintable__uget_y(this) jm_drawString_4__hSIII(jv_t5, jv_t6, jv_t7, jv_t8, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

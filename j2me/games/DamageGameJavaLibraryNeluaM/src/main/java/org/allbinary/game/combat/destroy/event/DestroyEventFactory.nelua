@@ -1,0 +1,38 @@
+-- jpackage org.allbinary.game.combat.destroy.event
+-- jclass DestroyEventFactory extends Object implements AllBinaryEventObjectFactoryInterface
+-- jfield DestroyEventFactory combatGameCanvas
+global DestroyEventFactory__sinit: int64 = 0
+function DestroyEventFactory__clinit(): int64
+	if (DestroyEventFactory__sinit ~= 0) then
+		return 0
+	end
+	DestroyEventFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function DestroyEventFactory__initFields(this: int64): int64
+	return 0
+end
+function DestroyEventFactory__init_1(this: int64, p_combatGameCanvas: int64): int64
+	local l_combatGameCanvas: int64 = p_combatGameCanvas
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DestroyEventFactory__initFields(this)
+	DestroyEventFactory__uset_combatGameCanvas(this, l_combatGameCanvas)
+	return 0
+end
+function DestroyEventFactory__new_1(p_combatGameCanvas: int64): int64
+	DestroyEventFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DestroyEventFactory local jv_t1: int64 = jsize_DestroyEventFactory in jnew(jv_t0, jv_t1) end)
+	DestroyEventFactory__init_1(this, p_combatGameCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DestroyEventFactory__m_getInstance_0(this: int64): int64
+	return DestroyedEvent__new_1(DestroyEventFactory__uget_combatGameCanvas(this))
+end
+

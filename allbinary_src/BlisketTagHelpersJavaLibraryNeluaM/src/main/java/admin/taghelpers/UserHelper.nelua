@@ -1,0 +1,336 @@
+-- jpackage admin.taghelpers
+-- jclass UserHelper extends Table
+-- jfield UserHelper logUtil hashMap pageContext request path portion
+global UserHelper__sinit: int64 = 0
+function UserHelper__clinit(): int64
+	if (UserHelper__sinit ~= 0) then
+		return 0
+	end
+	UserHelper__sinit = 1
+	Table__clinit()
+	return 0
+end
+function UserHelper__initFields(this: int64): int64
+	UserHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	Table__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserHelper__initFields(this)
+	UserHelper__uset_hashMap(this, l_hashMap)
+	UserHelper__uset_pageContext(this, l_pageContext)
+	UserHelper__uset_request(this, jm_getRequest_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserHelper__uset_path(this, (do local jv_t0: int64 = URLGLOBALS__s_getMainPath_0() local jv_t1: int64 = jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	UserHelper__uset_portion(this, Portion__new_1(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	UserHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_UserHelper local jv_t1: int64 = jsize_UserHelper in jnew(jv_t0, jv_t1) end)
+	UserHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function UserHelper__m_delete_0(this: int64): int64
+	while true do
+		local l_requestHashMap: int64 = jm_toHashMap_0(RequestParams__new_1(UserHelper__uget_request(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_userName: int64 = UserName__new_1(l_requestHashMap)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = UserEntityFactory__s_getInstance_0() local jv_t1: int64 = UserData__sget_USERNAME() local jv_t2: int64 = jm_get_0(l_userName) jm_deleteWhere_2__hSS(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Successfully Removed the user with "))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, UserData__sget_USERNAME())
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("="))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jm_get_0(l_userName))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str(" from to the user table"))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jm_toString_0(l_stringBuffer)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_concat(jr_concat(jr_str("Failed to remove user with "), UserData__sget_USERNAME()), jr_str(" from User table"))
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = UserHelper__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("delete()") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__m_insert_0(this: int64): int64
+	while true do
+		local l_userInterface: int64 = (do local jv_t0: int64 = UserHelper__uget_request(this) local jv_t1: int64 = UserHelper__uget_hashMap(this) in NewUserFactory__s_getInstance_2__hOO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_enable: int64 = (do local jv_t2: int64 = UserHelper__uget_hashMap(this) local jv_t3: int64 = jgetf_ENABLE(EntryData__s_getInstance_0()) in jm_get_1__hS(jv_t2, jv_t3) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_enable))) then
+			jm_setEnable_1__hS(l_userInterface, l_enable)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_values: int64 = jm_toVector_0(l_userInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_insert_1__hO(UserEntityFactory__s_getInstance_0(), l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_str("New User Successfully added to the Users Table")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("add()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to add User")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = UserHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jr_str("add()") local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__m_update_0(this: int64): int64
+	while true do
+		local l_user: int64 = (do local jv_t0: int64 = UserHelper__uget_request(this) local jv_t1: int64 = UserHelper__uget_hashMap(this) in NewUserFactory__s_getInstance_2__hOO(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_values: int64 = jm_toHashMap_0(l_user)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = UserEntityFactory__s_getInstance_0() local jv_t3: int64 = jm_getUserName_0(l_user) local jv_t4: int64 = l_values jm_update_2__hSO(jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_str("New User Successfully added to the Users Table")
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("update()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to add User")
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = UserHelper__uget_logUtil(this) local jv_t10: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t11: int64 = this local jv_t12: int64 = jr_str("update()") local jv_t13: int64 = l_e jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__m_drop_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_dropTable_0(UserEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = UserHelper__uget_logUtil(this) local jv_t3: int64 = l_success local jv_t4: int64 = this local jv_t5: int64 = jgetf_DROP(UserHelper__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to drop user table")
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = UserHelper__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_DROP(UserHelper__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__m_create_0(this: int64): int64
+	while true do
+		local l_success: int64 = jm_createTable_0(UserEntityFactory__s_getInstance_0())
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("create()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to create user table")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = UserHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("create()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__m_restore_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = UserEntityFactory__s_getInstance_0() local jv_t2: int64 = UserHelper__uget_portion(this) in jm_restoreTable_2__hUO(jv_t0, jv_t1, jv_t2) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+			jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("restore()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to restore backup")
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = UserHelper__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("restore()") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function UserHelper__m_backup_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Restore Successful")
+		local l_result: int64 = (do local jv_t0: int64 = AbSqlTableUtil__s_getInstance_0() local jv_t1: int64 = UserEntityFactory__s_getInstance_0() in jm_backupTable_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(UserHelper__uget_logUtil(this), l_success, this, jr_str("backup()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_result
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to make backup")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_TAGHELPERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = UserHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(UserHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("backup()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

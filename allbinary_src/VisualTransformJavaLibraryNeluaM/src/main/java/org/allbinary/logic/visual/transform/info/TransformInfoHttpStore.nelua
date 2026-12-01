@@ -1,0 +1,168 @@
+-- jpackage org.allbinary.logic.visual.transform.info
+-- jclass TransformInfoHttpStore extends TransformInfoHttp implements TransformInfoHttpStoreInterface
+-- jfield TransformInfoHttpStore logUtil
+global TransformInfoHttpStore__sinit: int64 = 0
+function TransformInfoHttpStore__clinit(): int64
+	if (TransformInfoHttpStore__sinit ~= 0) then
+		return 0
+	end
+	TransformInfoHttpStore__sinit = 1
+	TransformInfoHttp__clinit()
+	return 0
+end
+function TransformInfoHttpStore__initFields(this: int64): int64
+	TransformInfoHttpStore__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoHttpStore__init_2(this: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	TransformInfoHttp__init_3(this, l_propertiesHashMap, l_pageContext, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoHttpStore__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = TransformInfoHttpStore__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Properties HashMap: "), jm_toString_0(l_propertiesHashMap)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(TransformInfoHttpStore__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function TransformInfoHttpStore__new_2(p_propertiesHashMap: int64, p_pageContext: int64): int64
+	TransformInfoHttpStore__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoHttpStore local jv_t1: int64 = jsize_TransformInfoHttpStore in jnew(jv_t0, jv_t1) end)
+	TransformInfoHttpStore__init_2(this, p_propertiesHashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformInfoHttpStore__init_3(this: int64, p_databaseHashMap: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_databaseHashMap: int64 = p_databaseHashMap
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	TransformInfoHttp__init_3(this, l_databaseHashMap, l_propertiesHashMap, l_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoHttpStore__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("Database HashMap: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(l_databaseHashMap))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jr_str("\x0aProperties HashMap: "))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jm_toString_0(l_propertiesHashMap))
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t2: int64 = TransformInfoHttpStore__uget_logUtil(this) local jv_t3: int64 = jm_toString_0(l_stringBuffer) local jv_t4: int64 = this local jv_t5: int64 = jr_str("Constructor(HashMap, HashMap , PageContext)") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setStoreName_1__hO(this, jm_get_1__hS(l_databaseHashMap, jgetf_NAME(StoreFrontData__s_getInstance_0())))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoHttpStore__new_3(p_databaseHashMap: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	TransformInfoHttpStore__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoHttpStore local jv_t1: int64 = jsize_TransformInfoHttpStore in jnew(jv_t0, jv_t1) end)
+	TransformInfoHttpStore__init_3(this, p_databaseHashMap, p_propertiesHashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformInfoHttpStore__init_b_3(this: int64, p_storeFrontInterface: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	local l_storeFrontInterface: int64 = p_storeFrontInterface
+	local l_propertiesHashMap: int64 = p_propertiesHashMap
+	local l_pageContext: int64 = p_pageContext
+	TransformInfoHttp__init_2(this, l_propertiesHashMap, l_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransformInfoHttpStore__initFields(this)
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = TransformInfoHttpStore__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Properties HashMap: "), jm_toString_0(l_propertiesHashMap)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(TransformInfoHttpStore__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_setStoreName_1__hS(this, jm_getName_0(l_storeFrontInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoHttpStore__new_b_3(p_storeFrontInterface: int64, p_propertiesHashMap: int64, p_pageContext: int64): int64
+	TransformInfoHttpStore__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransformInfoHttpStore local jv_t1: int64 = jsize_TransformInfoHttpStore in jnew(jv_t0, jv_t1) end)
+	TransformInfoHttpStore__init_b_3(this, p_storeFrontInterface, p_propertiesHashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransformInfoHttpStore__m_getPath_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, URLGLOBALS__s_getMainPath_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getStoreName_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+function TransformInfoHttpStore__m_getTemplateFilePath_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getPath_0(this) local jv_t1: int64 = jm_getTemplateFile_0(this) in AbPath__new_2(jv_t0, jv_t1) end)
+end
+function TransformInfoHttpStore__m_getObjectConfigFilePath_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getPath_0(this) local jv_t1: int64 = jm_getObjectConfigFile_0(this) in AbPath__new_2(jv_t0, jv_t1) end)
+end
+function TransformInfoHttpStore__m_getDataFilePath_0(this: int64): int64
+	return (do local jv_t0: int64 = jm_getPath_0(this) local jv_t1: int64 = jm_getDataFile_0(this) in AbPath__new_2(jv_t0, jv_t1) end)
+end
+function TransformInfoHttpStore__m_setStoreName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	TransformInfoHttp__m_setStoreName_1__hS(this, l_value)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransformInfoHttpStore__m_getStoreName_0(this: int64): int64
+	return TransformInfoHttp__m_getStoreName_0(this)
+end
+

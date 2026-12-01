@@ -1,0 +1,178 @@
+-- jpackage org.allbinary.logic.io
+-- jclass SmallInsert extends Object
+-- jfield SmallInsert logUtil commonStrings fileName string
+global SmallInsert__sinit: int64 = 0
+function SmallInsert__clinit(): int64
+	if (SmallInsert__sinit ~= 0) then
+		return 0
+	end
+	SmallInsert__sinit = 1
+	Object__clinit()
+	return 0
+end
+function SmallInsert__initFields(this: int64): int64
+	SmallInsert__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallInsert__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallInsert__init_1(this: int64, p_fileName: int64): int64
+	local l_fileName: int64 = p_fileName
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallInsert__initFields(this)
+	SmallInsert__uset_fileName(this, l_fileName)
+	SmallInsert__uset_string(this, jm_readAsString_1__hS(AbFileSystem__s_getInstance_0(), l_fileName))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallInsert__new_1(p_fileName: int64): int64
+	SmallInsert__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SmallInsert local jv_t1: int64 = jsize_SmallInsert in jnew(jv_t0, jv_t1) end)
+	SmallInsert__init_1(this, p_fileName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SmallInsert__m_atBeginning_1__pS(this: int64, p_text: int64): int64
+	local l_text: int64 = p_text
+	while true do
+		local l_idFile: int64 = FileOutputStream__new_1(SmallInsert__uget_fileName(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idOutData: int64 = DataOutputStream__new_1(l_idFile)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeBytes_1__hS(l_idOutData, jr_concat(l_text, SmallInsert__uget_string(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = SmallInsert__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(SmallInsert__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("insertAtBeginning") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallInsert__m_after_2__pSS(this: int64, p_text: int64, p_after: int64): int64
+	local l_text: int64 = p_text
+	local l_after: int64 = p_after
+	while true do
+		local l_index: int64 = jm_indexOf_1__hS(SmallInsert__uget_string(this), l_after)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_index < 0) then
+			jr_println((do local jv_t0: int64 = jr_concat(jr_concat(jr_str("No such start: "), l_after), jr_str(" in: ")) local jv_t1: int64 = SmallInsert__uget_string(this) in jr_concat(jv_t0, jv_t1) end))
+			if (jexc ~= 0) then
+				break
+			end
+			return 0
+		end
+		l_index = ji((l_index + jm_length_0(l_after)))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_start: int64 = jm_substring_2__hII(SmallInsert__uget_string(this), 0, l_index)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_end: int64 = (do local jv_t2: int64 = SmallInsert__uget_string(this) local jv_t3: int64 = ji((l_index + 1)) local jv_t4: int64 = jm_length_0(SmallInsert__uget_string(this)) in jm_substring_2__hII(jv_t2, jv_t3, jv_t4) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idFile: int64 = FileOutputStream__new_1(SmallInsert__uget_fileName(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idOutData: int64 = DataOutputStream__new_1(l_idFile)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeBytes_1__hS(l_idOutData, jr_concat(jr_concat(l_start, l_text), l_end))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_close_0(l_idOutData)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_close_0(l_idFile)
+		if (jexc ~= 0) then
+			break
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = SmallInsert__uget_logUtil(this) local jv_t8: int64 = jgetf_EXCEPTION(SmallInsert__uget_commonStrings(this)) local jv_t9: int64 = this local jv_t10: int64 = jr_str("after") local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallInsert__m_atEnd_1__pS(this: int64, p_text: int64): int64
+	local l_text: int64 = p_text
+	while true do
+		local l_idFile: int64 = FileOutputStream__new_1(SmallInsert__uget_fileName(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_idOutData: int64 = DataOutputStream__new_1(l_idFile)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_writeBytes_1__hS(l_idOutData, jr_concat(SmallInsert__uget_string(this), l_text))
+		if (jexc ~= 0) then
+			break
+		end
+		return 1
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_IDLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = SmallInsert__uget_logUtil(this) local jv_t3: int64 = jgetf_EXCEPTION(SmallInsert__uget_commonStrings(this)) local jv_t4: int64 = this local jv_t5: int64 = jr_str("insertAtEnd") local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

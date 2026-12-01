@@ -1,0 +1,37 @@
+-- jpackage org.allbinary.input.magnetic.field
+-- jclass NoMagneticFieldSensor extends AllBinaryMagneticFieldSensor implements AllBinarySensorListener
+global NoMagneticFieldSensor__sinit: int64 = 0
+function NoMagneticFieldSensor__clinit(): int64
+	if (NoMagneticFieldSensor__sinit ~= 0) then
+		return 0
+	end
+	NoMagneticFieldSensor__sinit = 1
+	AllBinaryMagneticFieldSensor__clinit()
+	return 0
+end
+function NoMagneticFieldSensor__initFields(this: int64): int64
+	return 0
+end
+function NoMagneticFieldSensor__init_0(this: int64): int64
+	AllBinaryMagneticFieldSensor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NoMagneticFieldSensor__initFields(this)
+end
+function NoMagneticFieldSensor__new_0(): int64
+	NoMagneticFieldSensor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoMagneticFieldSensor local jv_t1: int64 = jsize_NoMagneticFieldSensor in jnew(jv_t0, jv_t1) end)
+	NoMagneticFieldSensor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NoMagneticFieldSensor__m_getOrientation_0(this: int64): int64
+	return Orientation__sget_NONE()
+end
+function NoMagneticFieldSensor__m_onSensorChange_0(this: int64): int64
+	return 0
+end
+

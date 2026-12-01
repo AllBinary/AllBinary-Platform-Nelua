@@ -1,0 +1,80 @@
+-- jpackage org.allbinary.logic.system
+-- jclass SoftwareInformation extends Object
+-- jfield SoftwareInformation name shortName version
+global SoftwareInformation__sinit: int64 = 0
+function SoftwareInformation__clinit(): int64
+	if (SoftwareInformation__sinit ~= 0) then
+		return 0
+	end
+	SoftwareInformation__sinit = 1
+	Object__clinit()
+	return 0
+end
+function SoftwareInformation__initFields(this: int64): int64
+	return 0
+end
+function SoftwareInformation__init_3(this: int64, p_name: int64, p_version: int64, p_shortName: int64): int64
+	local l_name: int64 = p_name
+	local l_version: int64 = p_version
+	local l_shortName: int64 = p_shortName
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SoftwareInformation__initFields(this)
+	SoftwareInformation__uset_name(this, l_name)
+	SoftwareInformation__uset_version(this, l_version)
+	SoftwareInformation__uset_shortName(this, jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), l_shortName) local jv_t1: int64 = KotlinUtil__s_getShortName_0() in jm_append_1__hS(jv_t0, jv_t1) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SoftwareInformation__new_3(p_name: int64, p_version: int64, p_shortName: int64): int64
+	SoftwareInformation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SoftwareInformation local jv_t1: int64 = jsize_SoftwareInformation in jnew(jv_t0, jv_t1) end)
+	SoftwareInformation__init_3(this, p_name, p_version, p_shortName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SoftwareInformation__m_getName_0(this: int64): int64
+	return SoftwareInformation__uget_name(this)
+end
+function SoftwareInformation__m_getVersion_0(this: int64): int64
+	return SoftwareInformation__uget_version(this)
+end
+function SoftwareInformation__m_toShortString_0(this: int64): int64
+	return SoftwareInformation__uget_shortName(this)
+end
+function SoftwareInformation__m_toString_0(this: int64): int64
+	local l_NAME: int64 = jr_str("Name: ")
+	local l_VERSION: int64 = jr_str("Version: ")
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_NAME)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(CommonSeps__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, l_VERSION)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1(l_stringBuffer, jr_strOf(jm_getVersion_0(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

@@ -1,0 +1,389 @@
+-- jpackage org.allbinary.business.user.quoterequest
+-- jclass QuoteRequest extends Object
+-- jfield QuoteRequest logUtil commonStrings id userName projectInfo userComments budget timeFrame comments
+global QuoteRequest__sinit: int64 = 0
+function QuoteRequest__clinit(): int64
+	if (QuoteRequest__sinit ~= 0) then
+		return 0
+	end
+	QuoteRequest__sinit = 1
+	Object__clinit()
+	return 0
+end
+function QuoteRequest__initFields(this: int64): int64
+	QuoteRequest__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequest__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteRequest__init_2(this: int64, p_userName: int64, p_request: int64): int64
+	local l_userName: int64 = p_userName
+	local l_request: int64 = p_request
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequest__initFields(this)
+	local l_quoteRequestData: int64 = QuoteRequestData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequest__uset_id(this, jm_getNext_0(QuoteRequestIdGenerator__new_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hS(this, l_userName)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProjectInfo_1__hO(this, jm_getParameter_1__hS(l_request, jgetf_PROJECT_INFO(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserComments_1__hO(this, jm_getParameter_1__hS(l_request, jgetf_CUSTOMER_COMMENTS(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setBudget_1__hO(this, jm_getParameter_1__hS(l_request, jgetf_BUDGET(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTimeFrame_1__hO(this, jm_getParameter_1__hS(l_request, jgetf_TIMEFRAME(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setComments_1__hO(this, jm_getParameter_1__hS(l_request, jgetf_COMMENTS(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = QuoteRequest__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Created with: "), jr_strOf(jm_toHashMap_0(this))) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(QuoteRequest__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function QuoteRequest__new_2(p_userName: int64, p_request: int64): int64
+	QuoteRequest__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_QuoteRequest local jv_t1: int64 = jsize_QuoteRequest in jnew(jv_t0, jv_t1) end)
+	QuoteRequest__init_2(this, p_userName, p_request)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function QuoteRequest__init_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequest__initFields(this)
+	local l_quoteRequestData: int64 = QuoteRequestData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	QuoteRequest__uset_id(this, jm_get_1__hS(l_hashMap, jgetf_ID(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserName_1__hO(this, jm_get_1__hS(l_hashMap, UserData__sget_USERNAME()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProjectInfo_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_PROJECT_INFO(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setUserComments_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_CUSTOMER_COMMENTS(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setBudget_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_BUDGET(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTimeFrame_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_TIMEFRAME(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setComments_1__hO(this, jm_get_1__hS(l_hashMap, jgetf_COMMENTS(l_quoteRequestData)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_TAGHELPER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		do local jv_t2: int64 = QuoteRequest__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Created with: "), jr_strOf(jm_toHashMap_0(this))) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(QuoteRequest__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function QuoteRequest__new_1(p_hashMap: int64): int64
+	QuoteRequest__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_QuoteRequest local jv_t1: int64 = jsize_QuoteRequest in jnew(jv_t0, jv_t1) end)
+	QuoteRequest__init_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function QuoteRequest__m_isValid_0(this: int64): int64
+	while true do
+		local l_valid: int64 = 1
+		if (((QuoteRequest__uget_userName(this) == 0) or (jm_length_0(QuoteRequest__uget_userName(this)) < 4)) or (jm_length_0(QuoteRequest__uget_userName(this)) > 250)) then
+			l_valid = 0
+		end
+		if (((QuoteRequest__uget_projectInfo(this) == 0) or (jm_length_0(QuoteRequest__uget_projectInfo(this)) < 0)) or (do local jl_t0: int64 = jm_length_0(QuoteRequest__uget_projectInfo(this)) in (jl_t0 > AbSqlData__sget_MAXBLOB()) end)) then
+			l_valid = 0
+		end
+		if (((QuoteRequest__uget_userComments(this) == 0) or (jm_length_0(QuoteRequest__uget_userComments(this)) < 0)) or (do local jl_t1: int64 = jm_length_0(QuoteRequest__uget_userComments(this)) in (jl_t1 > AbSqlData__sget_MAXBLOB()) end)) then
+			l_valid = 0
+		end
+		if (((QuoteRequest__uget_budget(this) == 0) or (jm_length_0(QuoteRequest__uget_budget(this)) < 0)) or (do local jl_t2: int64 = jm_length_0(QuoteRequest__uget_budget(this)) in (jl_t2 > AbSqlData__sget_MAXBLOB()) end)) then
+			l_valid = 0
+		end
+		if (((QuoteRequest__uget_timeFrame(this) == 0) or (jm_length_0(QuoteRequest__uget_timeFrame(this)) < 0)) or (do local jl_t3: int64 = jm_length_0(QuoteRequest__uget_timeFrame(this)) in (jl_t3 > AbSqlData__sget_MAXBLOB()) end)) then
+			l_valid = 0
+		end
+		if (((QuoteRequest__uget_comments(this) == 0) or (jm_length_0(QuoteRequest__uget_comments(this)) < 0)) or (do local jl_t4: int64 = jm_length_0(QuoteRequest__uget_comments(this)) in (jl_t4 > AbSqlData__sget_MAXBLOB()) end)) then
+			l_valid = 0
+		end
+		return l_valid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			do local jv_t7: int64 = QuoteRequest__uget_logUtil(this) local jv_t8: int64 = jr_str("Failed to validate form") local jv_t9: int64 = this local jv_t10: int64 = jgetf_IS_VALID(QuoteRequest__uget_commonStrings(this)) local jv_t11: int64 = l_e jm_put_4__hSOSU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteRequest__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if (((QuoteRequest__uget_userName(this) == 0) or (jm_length_0(QuoteRequest__uget_userName(this)) < 4)) or (jm_length_0(QuoteRequest__uget_userName(this)) > 250)) then
+			jm_append_1__hS(l_stringBuffer, jr_str("Please enter a User Name with more than 4 characters.<br>"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((QuoteRequest__uget_projectInfo(this) == 0) or (jm_length_0(QuoteRequest__uget_projectInfo(this)) < 0)) or (do local jl_t0: int64 = jm_length_0(QuoteRequest__uget_projectInfo(this)) in (jl_t0 > AbSqlData__sget_MAXBLOB()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter Project Info with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((QuoteRequest__uget_userComments(this) == 0) or (jm_length_0(QuoteRequest__uget_userComments(this)) < 0)) or (do local jl_t1: int64 = jm_length_0(QuoteRequest__uget_userComments(this)) in (jl_t1 > AbSqlData__sget_MAXBLOB()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter User Comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((QuoteRequest__uget_budget(this) == 0) or (jm_length_0(QuoteRequest__uget_budget(this)) < 0)) or (do local jl_t2: int64 = jm_length_0(QuoteRequest__uget_budget(this)) in (jl_t2 > AbSqlData__sget_MAXBLOB()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter Budget with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((QuoteRequest__uget_timeFrame(this) == 0) or (jm_length_0(QuoteRequest__uget_timeFrame(this)) < 0)) or (do local jl_t3: int64 = jm_length_0(QuoteRequest__uget_timeFrame(this)) in (jl_t3 > AbSqlData__sget_MAXBLOB()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter time frame with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (((QuoteRequest__uget_comments(this) == 0) or (jm_length_0(QuoteRequest__uget_comments(this)) < 0)) or (do local jl_t4: int64 = jm_length_0(QuoteRequest__uget_comments(this)) in (jl_t4 > AbSqlData__sget_MAXBLOB()) end)) then
+			jm_append_1__hS(l_stringBuffer, jr_concat(jr_concat(jr_str("Please enter comments with less than "), jr_strOfLong(AbSqlData__sget_MAXBLOB())), jr_str(" characters.<br>")))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			jm_put_4__hSOSU(QuoteRequest__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function QuoteRequest__m_toVector_0(this: int64): int64
+	local l_values: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_id(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_userName(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_projectInfo(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_userComments(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_budget(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_timeFrame(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, QuoteRequest__uget_comments(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hS(l_values, l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_values
+end
+function QuoteRequest__m_toHashMap_0(this: int64): int64
+	local l_quoteRequestData: int64 = QuoteRequestData__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_values: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_values local jv_t1: int64 = UserData__sget_USERNAME() local jv_t2: int64 = QuoteRequest__uget_userName(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_values local jv_t4: int64 = jgetf_PROJECT_INFO(l_quoteRequestData) local jv_t5: int64 = QuoteRequest__uget_projectInfo(this) jm_put_2__hSS(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_values local jv_t7: int64 = jgetf_CUSTOMER_COMMENTS(l_quoteRequestData) local jv_t8: int64 = QuoteRequest__uget_userComments(this) jm_put_2__hSS(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_values local jv_t10: int64 = jgetf_BUDGET(l_quoteRequestData) local jv_t11: int64 = QuoteRequest__uget_budget(this) jm_put_2__hSS(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_values local jv_t13: int64 = jgetf_TIMEFRAME(l_quoteRequestData) local jv_t14: int64 = QuoteRequest__uget_timeFrame(this) jm_put_2__hSS(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_values local jv_t16: int64 = jgetf_COMMENTS(l_quoteRequestData) local jv_t17: int64 = QuoteRequest__uget_comments(this) jm_put_2__hSS(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_values
+end
+function QuoteRequest__m_setUserName_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	QuoteRequest__uset_userName(this, l_value)
+	return 0
+end
+function QuoteRequest__m_setProjectInfo_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	QuoteRequest__uset_projectInfo(this, l_value)
+	return 0
+end
+function QuoteRequest__m_setUserComments_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	QuoteRequest__uset_userComments(this, l_value)
+	return 0
+end
+function QuoteRequest__m_setBudget_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	QuoteRequest__uset_budget(this, l_value)
+	return 0
+end
+function QuoteRequest__m_setTimeFrame_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	QuoteRequest__uset_timeFrame(this, l_value)
+	return 0
+end
+function QuoteRequest__m_setComments_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	QuoteRequest__uset_comments(this, l_value)
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (QuoteRequest__uget_comments(this) == 0) then
+		QuoteRequest__uset_comments(this, jgetf_EMPTY_STRING(l_stringUtil))
+	end
+	return 0
+end
+function QuoteRequest__m_getUserName_0(this: int64): int64
+	return QuoteRequest__uget_userName(this)
+end
+function QuoteRequest__m_getProjectInfo_0(this: int64): int64
+	return QuoteRequest__uget_projectInfo(this)
+end
+function QuoteRequest__m_getUserComments_0(this: int64): int64
+	return QuoteRequest__uget_userComments(this)
+end
+function QuoteRequest__m_getBudget_0(this: int64): int64
+	return QuoteRequest__uget_budget(this)
+end
+function QuoteRequest__m_getTimeFrame_0(this: int64): int64
+	return QuoteRequest__uget_timeFrame(this)
+end
+function QuoteRequest__m_getComments_0(this: int64): int64
+	return QuoteRequest__uget_comments(this)
+end
+

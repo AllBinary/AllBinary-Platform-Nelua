@@ -1,0 +1,182 @@
+-- jpackage org.allbinary.logic.visual.transform.template.customizer.page
+-- jclass PageValidation extends Validation implements DomNodeInterface
+-- jfield PageValidation logUtil title
+global PageValidation__sinit: int64 = 0
+function PageValidation__clinit(): int64
+	if (PageValidation__sinit ~= 0) then
+		return 0
+	end
+	PageValidation__sinit = 1
+	Validation__clinit()
+	return 0
+end
+function PageValidation__initFields(this: int64): int64
+	PageValidation__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__init_0(this: int64): int64
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PageValidation__initFields(this)
+	PageValidation__uset_title(this, TitleValidation__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__new_0(): int64
+	PageValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PageValidation local jv_t1: int64 = jsize_PageValidation in jnew(jv_t0, jv_t1) end)
+	PageValidation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PageValidation__init_1(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PageValidation__initFields(this)
+	local l_node: int64 = (do local jv_t0: int64 = jgetf_NAME(TitleData__s_getInstance_0()) local jv_t1: int64 = jm_getElementsByTagName_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0())) in DomSearchHelper__s_getNode_2__hSU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PageValidation__uset_title(this, TitleValidation__new_1(l_node))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__new_1(p_document: int64): int64
+	PageValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PageValidation local jv_t1: int64 = jsize_PageValidation in jnew(jv_t0, jv_t1) end)
+	PageValidation__init_1(this, p_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PageValidation__init_b_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Validation__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PageValidation__initFields(this)
+	jm_getFormData_1__hO(this, l_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__new_b_1(p_hashMap: int64): int64
+	PageValidation__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PageValidation local jv_t1: int64 = jsize_PageValidation in jnew(jv_t0, jv_t1) end)
+	PageValidation__init_b_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PageValidation__m_getFormData_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	PageValidation__uset_title(this, TitleValidation__new_1(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__m_isValid_0(this: int64): int64
+	while true do
+		local l_valid: int64 = 1
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = PageValidation__uget_logUtil(this) local jv_t3: int64 = jr_str("PageValidation") local jv_t4: int64 = this local jv_t5: int64 = jgetf_IS_VALID(PageValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this))))) then
+			l_valid = 0
+		end
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_VIEW(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			do local jv_t8: int64 = PageValidation__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("PageValidation: "), jr_strOf(l_valid)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_IS_VALID(PageValidation__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_valid
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t12: int64 = LogConfigTypes__sget_LOGGING() local jv_t13: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t12, jv_t13) end)) then
+			do local jv_t14: int64 = PageValidation__uget_logUtil(this) local jv_t15: int64 = jr_str("Failed to validate form") local jv_t16: int64 = this local jv_t17: int64 = jgetf_IS_VALID(PageValidation__uget_commonStrings(this)) local jv_t18: int64 = l_e jm_put_4__hSOSU(jv_t14, jv_t15, jv_t16, jv_t17, jv_t18) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__m_validationInfo_0(this: int64): int64
+	while true do
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jnot(jm_booleanValue_0(jm_isValid_0(PageValidation__uget_title(this))))) then
+			jm_append_1__hU(l_stringBuffer, jm_validationInfo_0(PageValidation__uget_title(this)))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return jm_toString_0(l_stringBuffer)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_put_4__hSOSU(PageValidation__uget_logUtil(this), jr_str("Failed to generate validation error info"), this, jr_str("validationInfo()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return jr_str("Error Validating Form")
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PageValidation__m_toValidationInfoDoc_0(this: int64): int64
+	return 0
+end
+function PageValidation__m_toValidationInfoNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	return 0
+end
+function PageValidation__m_toXmlNode_1__pO(this: int64, p_document: int64): int64
+	local l_document: int64 = p_document
+	local l_node: int64 = jm_createElement_1__hS(l_document, jgetf_NAME(PageData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendChild_1__hU(l_node, jm_toXmlNode_1__hO(PageValidation__uget_title(this), l_document))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_node
+end
+

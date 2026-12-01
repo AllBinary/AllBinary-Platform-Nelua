@@ -1,0 +1,85 @@
+-- jpackage org.allbinary.graphics.opengles.shader
+-- jclass NullShaderComposite extends ShaderComposite
+global NullShaderComposite__sinit: int64 = 0
+global NullShaderComposite__sv_instance: int64 = 0
+function NullShaderComposite__sget_instance(): int64
+	NullShaderComposite__clinit()
+	return NullShaderComposite__sv_instance
+end
+function NullShaderComposite__sset_instance(v: int64): int64
+	NullShaderComposite__clinit()
+	NullShaderComposite__sv_instance = v
+	return v
+end
+function NullShaderComposite__clinit(): int64
+	if (NullShaderComposite__sinit ~= 0) then
+		return 0
+	end
+	NullShaderComposite__sinit = 1
+	ShaderComposite__clinit()
+	NullShaderComposite__sv_instance = (do local jv_t3: int64 = jgetf_VERSION_2_0(OpenGLCapabilities__s_getInstance_0()) local jv_t4: int64 = (do local jv_t0: int64 = Shader__new_0() local jv_t1: int64 = Shader__new_0() local ja_t2: [2]int64 = {jv_t0, jv_t1} in jr_arrayOfN((@*[0]int64)(&ja_t2), 2) end) local jv_t5: int64 = CompositeShaderUpdater__s_getInstance_0() local jv_t6: int64 = ShaderInitializer__s_getInstance_0() local jv_t7: int64 = ModelViewProjection__s_getInstance_0() local jv_t8: int64 = NullOpenGLProcessorFactory__s_getInstance_0() local jv_t9: int64 = NullOpenGLProcessorFactory__s_getInstance_0() local jv_t10: int64 = NullOpenGLProcessorFactory__s_getInstance_0() in NullShaderComposite_1__new_9(0, jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end)
+	return 0
+end
+function NullShaderComposite__initFields(this: int64): int64
+	return 0
+end
+function NullShaderComposite__s_getInstance_0(): int64
+	NullShaderComposite__clinit()
+	return NullShaderComposite__sget_instance()
+end
+function NullShaderComposite__init_8(this: int64, p_requiresOpenGLVersion: int64, p_shaderArray: int64, p_compositeShaderUpdater: int64, p_shaderInitializer: int64, p_modelViewProjection: int64, p_colorOpenGLProcessor: int64, p_vertexOpenGLProcessor: int64, p_disableProgramShaderOpenGLProcessor: int64): int64
+	local l_requiresOpenGLVersion: int64 = p_requiresOpenGLVersion
+	local l_shaderArray: int64 = p_shaderArray
+	local l_compositeShaderUpdater: int64 = p_compositeShaderUpdater
+	local l_shaderInitializer: int64 = p_shaderInitializer
+	local l_modelViewProjection: int64 = p_modelViewProjection
+	local l_colorOpenGLProcessor: int64 = p_colorOpenGLProcessor
+	local l_vertexOpenGLProcessor: int64 = p_vertexOpenGLProcessor
+	local l_disableProgramShaderOpenGLProcessor: int64 = p_disableProgramShaderOpenGLProcessor
+	ShaderComposite__init_8(this, l_requiresOpenGLVersion, l_shaderArray, l_compositeShaderUpdater, l_shaderInitializer, l_modelViewProjection, l_colorOpenGLProcessor, l_vertexOpenGLProcessor, l_disableProgramShaderOpenGLProcessor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NullShaderComposite__initFields(this)
+	NullShaderComposite__uset_useProgramShaderOpenGLProcessor(this, NullOpenGLProcessorFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function NullShaderComposite__new_8(p_requiresOpenGLVersion: int64, p_shaderArray: int64, p_compositeShaderUpdater: int64, p_shaderInitializer: int64, p_modelViewProjection: int64, p_colorOpenGLProcessor: int64, p_vertexOpenGLProcessor: int64, p_disableProgramShaderOpenGLProcessor: int64): int64
+	NullShaderComposite__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullShaderComposite local jv_t1: int64 = jsize_NullShaderComposite in jnew(jv_t0, jv_t1) end)
+	NullShaderComposite__init_8(this, p_requiresOpenGLVersion, p_shaderArray, p_compositeShaderUpdater, p_shaderInitializer, p_modelViewProjection, p_colorOpenGLProcessor, p_vertexOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+-- jclass NullShaderComposite_1 extends NullShaderComposite
+-- jfield NullShaderComposite_1 jouter
+-- jouter NullShaderComposite_1 NullShaderComposite
+function NullShaderComposite_1__clinit(): int64
+	return 0
+end
+function NullShaderComposite_1__initFields(this: int64): int64
+	return 0
+end
+function NullShaderComposite_1__new_9(p_jouter: int64, a1: int64, a2: int64, a3: int64, a4: int64, a5: int64, a6: int64, a7: int64, a8: int64): int64
+	local this: int64 = (do local jv_t0: int64 = jcid_NullShaderComposite_1 local jv_t1: int64 = jsize_NullShaderComposite_1 in jnew(jv_t0, jv_t1) end)
+	NullShaderComposite_1__uset_jouter(this, p_jouter)
+	NullShaderComposite__init_8(this, a1, a2, a3, a4, a5, a6, a7, a8)
+	if (jexc ~= 0) then
+		return 0
+	end
+	NullShaderComposite_1__initFields(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullShaderComposite_1__m_init_1__pO(this: int64, p_gl: int64): int64
+	local l_gl: int64 = p_gl
+	return 0
+end
+

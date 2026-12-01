@@ -1,0 +1,83 @@
+-- jpackage org.allbinary.business.context.configuration
+-- jclass ContextConfiguration extends Object implements ContextConfigurationInterface
+-- jfield ContextConfiguration logUtil commonStrings emailServerConfigurationInterface
+global ContextConfiguration__sinit: int64 = 0
+function ContextConfiguration__clinit(): int64
+	if (ContextConfiguration__sinit ~= 0) then
+		return 0
+	end
+	ContextConfiguration__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ContextConfiguration__initFields(this: int64): int64
+	ContextConfiguration__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextConfiguration__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ContextConfiguration__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextConfiguration__initFields(this)
+	do local jv_t0: int64 = ContextConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_START(ContextConfiguration__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("ContextConfiguration") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEmailServerConfigurationInterface_1__hO(this, EmailServerConfiguration__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ContextConfiguration__new_0(): int64
+	ContextConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ContextConfiguration local jv_t1: int64 = jsize_ContextConfiguration in jnew(jv_t0, jv_t1) end)
+	ContextConfiguration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ContextConfiguration__init_1(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ContextConfiguration__initFields(this)
+	do local jv_t0: int64 = ContextConfiguration__uget_logUtil(this) local jv_t1: int64 = jgetf_START(ContextConfiguration__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("ContextConfiguration(HashMap)") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setEmailServerConfigurationInterface_1__hO(this, EmailServerConfiguration__new_1(l_hashMap))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ContextConfiguration__new_1(p_hashMap: int64): int64
+	ContextConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ContextConfiguration local jv_t1: int64 = jsize_ContextConfiguration in jnew(jv_t0, jv_t1) end)
+	ContextConfiguration__init_1(this, p_hashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ContextConfiguration__m_getEmailServerConfigurationInterface_0(this: int64): int64
+	return ContextConfiguration__uget_emailServerConfigurationInterface(this)
+end
+function ContextConfiguration__m_setEmailServerConfigurationInterface_1__pO(this: int64, p_emailServerConfigurationInterface: int64): int64
+	local l_emailServerConfigurationInterface: int64 = p_emailServerConfigurationInterface
+	ContextConfiguration__uset_emailServerConfigurationInterface(this, l_emailServerConfigurationInterface)
+	return 0
+end
+

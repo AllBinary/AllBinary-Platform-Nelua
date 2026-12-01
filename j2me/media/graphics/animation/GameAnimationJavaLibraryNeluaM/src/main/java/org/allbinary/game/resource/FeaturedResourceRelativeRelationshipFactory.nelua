@@ -1,0 +1,139 @@
+-- jpackage org.allbinary.game.resource
+-- jclass FeaturedResourceRelativeRelationshipFactory extends FeaturedResourceFactory
+-- jfield FeaturedResourceRelativeRelationshipFactory basicArrayListUtil
+global FeaturedResourceRelativeRelationshipFactory__sinit: int64 = 0
+global FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE: int64 = 0
+function FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE(): int64
+	FeaturedResourceRelativeRelationshipFactory__clinit()
+	return FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE
+end
+function FeaturedResourceRelativeRelationshipFactory__sset_INSTANCE(v: int64): int64
+	FeaturedResourceRelativeRelationshipFactory__clinit()
+	FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = v
+	return v
+end
+function FeaturedResourceRelativeRelationshipFactory__clinit(): int64
+	if (FeaturedResourceRelativeRelationshipFactory__sinit ~= 0) then
+		return 0
+	end
+	FeaturedResourceRelativeRelationshipFactory__sinit = 1
+	FeaturedResourceFactory__clinit()
+	FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE = FeaturedResourceRelativeRelationshipFactory__new_0()
+	return 0
+end
+function FeaturedResourceRelativeRelationshipFactory__initFields(this: int64): int64
+	FeaturedResourceRelativeRelationshipFactory__uset_basicArrayListUtil(this, BasicArrayListUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FeaturedResourceRelativeRelationshipFactory__init_0(this: int64): int64
+	FeaturedResourceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FeaturedResourceRelativeRelationshipFactory__initFields(this)
+	return 0
+end
+function FeaturedResourceRelativeRelationshipFactory__new_0(): int64
+	FeaturedResourceRelativeRelationshipFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FeaturedResourceRelativeRelationshipFactory local jv_t1: int64 = jsize_FeaturedResourceRelativeRelationshipFactory in jnew(jv_t0, jv_t1) end)
+	FeaturedResourceRelativeRelationshipFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FeaturedResourceRelativeRelationshipFactory__s_getInstance_0(): int64
+	FeaturedResourceRelativeRelationshipFactory__clinit()
+	return FeaturedResourceRelativeRelationshipFactory__sget_INSTANCE()
+end
+function FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO(this: int64, p_resource: int64, p_layer: int64): int64
+	local l_resource: int64 = p_resource
+	local l_layer: int64 = p_layer
+	local l_featureReleaseList: int64 = jm_getList_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(jm_getList_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69844: boolean = true
+		while true do
+			if (not jfirst_N69844) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69844 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_featureInterface: int64 = jr_aget(jgetf_objectArray(l_featureReleaseList), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jm_isFeature_0(l_featureInterface)) then
+				local l_list: int64 = jm_getResourceRelativeRelationshipList_1__hS(l_featureInterface, l_resource)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_list ~= jm_getImmutableInstance_0(FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil(this))) then
+					return jm_duplicate_2__hOO(this, l_list, l_layer)
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jthrow(Exception__new_1(jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Not available for current feature selection or Resource: ")), l_resource))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO(this: int64, p_list: int64, p_layer: int64): int64
+	local l_list: int64 = p_list
+	local l_layer: int64 = p_layer
+	local l_pointFactory: int64 = PointFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_newList: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N70436: boolean = true
+		while true do
+			if (not jfirst_N70436) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70436 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_relativeRelationship: int64 = jr_aget(jgetf_objectArray(l_list), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(l_newList, (do local jv_t3: int64 = l_layer local jv_t4: int64 = (do local jv_t0: int64 = l_pointFactory local jv_t1: int64 = jm_getX_0(l_relativeRelationship) local jv_t2: int64 = jm_getY_0(l_relativeRelationship) in jm_createXY_2__hII(jv_t0, jv_t1, jv_t2) end) local jv_t5: int64 = jm_getImmutableInstance_0(BasicArrayListUtil__s_getInstance_0()) in RelativeLayerRelationship__new_3(jv_t3, jv_t4, jv_t5) end))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_newList
+end
+

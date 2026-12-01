@@ -1,0 +1,125 @@
+-- jpackage org.allbinary.util
+-- jclass HashtableUtil extends Object
+-- jfield HashtableUtil enumerationUtil
+global HashtableUtil__sinit: int64 = 0
+global HashtableUtil__sv_instance: int64 = 0
+function HashtableUtil__sget_instance(): int64
+	HashtableUtil__clinit()
+	return HashtableUtil__sv_instance
+end
+function HashtableUtil__sset_instance(v: int64): int64
+	HashtableUtil__clinit()
+	HashtableUtil__sv_instance = v
+	return v
+end
+function HashtableUtil__clinit(): int64
+	if (HashtableUtil__sinit ~= 0) then
+		return 0
+	end
+	HashtableUtil__sinit = 1
+	Object__clinit()
+	HashtableUtil__sv_instance = HashtableUtil__new_0()
+	return 0
+end
+function HashtableUtil__initFields(this: int64): int64
+	HashtableUtil__uset_enumerationUtil(this, EnumerationUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HashtableUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return HashtableUtil__initFields(this)
+end
+function HashtableUtil__new_0(): int64
+	HashtableUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HashtableUtil local jv_t1: int64 = jsize_HashtableUtil in jnew(jv_t0, jv_t1) end)
+	HashtableUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HashtableUtil__s_getInstance_0(): int64
+	HashtableUtil__clinit()
+	return HashtableUtil__sget_instance()
+end
+function HashtableUtil__m_putAll_2__pOO(this: int64, p_fromHashtable: int64, p_hashtable: int64): int64
+	local l_fromHashtable: int64 = p_fromHashtable
+	local l_hashtable: int64 = p_hashtable
+	local l_enumeration: int64 = jm_keys_0(l_fromHashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keyCanBeNull: int64 = 0
+	local l_valueCanBeNull: int64 = 0
+	while jt(jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil(this), l_enumeration)) do
+		l_keyCanBeNull = jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil(this), l_enumeration)
+		if (jexc ~= 0) then
+			break
+		end
+		l_valueCanBeNull = jm_get_1__hO(l_hashtable, l_keyCanBeNull)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_valueCanBeNull == 0) then
+		else
+			jm_put_2__hOO(l_hashtable, l_keyCanBeNull, l_valueCanBeNull)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HashtableUtil__m_getKeysAsArray_1__pO(this: int64, p_hashtable: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_objectArray: int64 = jr_newArray(jm_size_0(l_hashtable))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	local l_enumeration: int64 = jm_keys_0(l_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while jt(jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil(this), l_enumeration)) do
+		do local jv_t0: int64 = l_objectArray local jv_t1: int64 = jr_postinc(&l_index) local jv_t2: int64 = jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil(this), l_enumeration) jr_aset(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_objectArray
+end
+function HashtableUtil__m_getKeysAsList_1__pO(this: int64, p_hashtable: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_list: int64 = BasicArrayListS__new_1(jm_size_0(l_hashtable))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_enumeration: int64 = jm_keys_0(l_hashtable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while jt(jm_hasMoreElements_1__hO(HashtableUtil__uget_enumerationUtil(this), l_enumeration)) do
+		jm_add_1__hU(l_list, jm_nextElement_1__hO(HashtableUtil__uget_enumerationUtil(this), l_enumeration))
+		if (jexc ~= 0) then
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_list
+end
+

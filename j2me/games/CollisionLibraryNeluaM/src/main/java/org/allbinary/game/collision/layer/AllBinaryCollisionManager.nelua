@@ -1,0 +1,107 @@
+-- jpackage org.allbinary.game.collision.layer
+-- jclass AllBinaryCollisionManager extends Object
+global AllBinaryCollisionManager__sinit: int64 = 0
+global AllBinaryCollisionManager__sv_allBinaryCollisionManager: int64 = 0
+function AllBinaryCollisionManager__sget_allBinaryCollisionManager(): int64
+	AllBinaryCollisionManager__clinit()
+	return AllBinaryCollisionManager__sv_allBinaryCollisionManager
+end
+function AllBinaryCollisionManager__sset_allBinaryCollisionManager(v: int64): int64
+	AllBinaryCollisionManager__clinit()
+	AllBinaryCollisionManager__sv_allBinaryCollisionManager = v
+	return v
+end
+function AllBinaryCollisionManager__clinit(): int64
+	if (AllBinaryCollisionManager__sinit ~= 0) then
+		return 0
+	end
+	AllBinaryCollisionManager__sinit = 1
+	Object__clinit()
+	AllBinaryCollisionManager__sv_allBinaryCollisionManager = AllBinaryCollisionManager__new_0()
+	return 0
+end
+function AllBinaryCollisionManager__initFields(this: int64): int64
+	return 0
+end
+function AllBinaryCollisionManager__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AllBinaryCollisionManager__initFields(this)
+	return 0
+end
+function AllBinaryCollisionManager__new_0(): int64
+	AllBinaryCollisionManager__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AllBinaryCollisionManager local jv_t1: int64 = jsize_AllBinaryCollisionManager in jnew(jv_t0, jv_t1) end)
+	AllBinaryCollisionManager__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AllBinaryCollisionManager__s_getInstance_0(): int64
+	AllBinaryCollisionManager__clinit()
+	return AllBinaryCollisionManager__sget_allBinaryCollisionManager()
+end
+function AllBinaryCollisionManager__m_process_3__pOOI(this: int64, p_layerManager: int64, p_collidableInterfaceCompositeInterface: int64, p_startIndex: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_startIndex: int64 = p_startIndex
+	local l_size: int64 = jm_getSize_0(l_layerManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_startIndex + 1))
+		local jfirst_N69963: boolean = true
+		while true do
+			if (not jfirst_N69963) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69963 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_collidableInterfaceCompositeInterface2: int64 = jm_getLayerAt_1__hI(l_layerManager, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_collide_3__hOOO(this, l_layerManager, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AllBinaryCollisionManager__m_collide_3__pOOO(this: int64, p_layerManager: int64, p_collidableInterfaceCompositeInterface: int64, p_collidableInterfaceCompositeInterface2: int64): int64
+	local l_layerManager: int64 = p_layerManager
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_collidableInterfaceCompositeInterface2: int64 = p_collidableInterfaceCompositeInterface2
+	local l_collidableBase2: int64 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface2)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_collidableBase: int64 = jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isCollidable_1__hO(l_collidableBase2, l_collidableInterfaceCompositeInterface)) then
+		if jt(jm_isCollisionInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)) then
+			jm_collideInterface_2__hOO(l_collidableBase, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)
+			if (jexc ~= 0) then
+				return 0
+			end
+			jm_collideInterface_2__hOO(l_collidableBase2, l_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	return 0
+end
+

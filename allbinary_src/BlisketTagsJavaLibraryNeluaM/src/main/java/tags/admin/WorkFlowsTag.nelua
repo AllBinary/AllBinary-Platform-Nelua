@@ -1,0 +1,137 @@
+-- jpackage tags.admin
+-- jclass WorkFlowsTag extends StoreValidationTransformTag
+global WorkFlowsTag__sinit: int64 = 0
+function WorkFlowsTag__clinit(): int64
+	if (WorkFlowsTag__sinit ~= 0) then
+		return 0
+	end
+	WorkFlowsTag__sinit = 1
+	StoreValidationTransformTag__clinit()
+	return 0
+end
+function WorkFlowsTag__initFields(this: int64): int64
+	return 0
+end
+function WorkFlowsTag__init_0(this: int64): int64
+	StoreValidationTransformTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	WorkFlowsTag__initFields(this)
+	return 0
+end
+function WorkFlowsTag__new_0(): int64
+	WorkFlowsTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_WorkFlowsTag local jv_t1: int64 = jsize_WorkFlowsTag in jnew(jv_t0, jv_t1) end)
+	WorkFlowsTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function WorkFlowsTag__m_doStartTag_0(this: int64): int64
+	while true do
+		if (jm_getCommand_0(this) ~= 0) then
+			if ((do local jv_t0: int64 = jm_getCommand_0(this) local jv_t1: int64 = GLOBALS2__sget_NEW() in jm_compareTo_1__hS(jv_t0, jv_t1) end) == 0) then
+				jm_setName_1__hS(this, jr_str("New WorkFlow View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.workflow.NewView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t2: int64 = jm_getCommand_0(this) local jv_t3: int64 = jgetf_INSERT(WorkFlowsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t2, jv_t3) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Add Validation WorkFlow View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.workflow.AddValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t4: int64 = jm_getCommand_0(this) local jv_t5: int64 = GLOBALS2__sget_VIEW() in jm_compareTo_1__hS(jv_t4, jv_t5) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Validation WorkFlow View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.workflow.WorkflowsValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t6: int64 = jm_getCommand_0(this) local jv_t7: int64 = GLOBALS2__sget_EDIT() in jm_compareTo_1__hS(jv_t6, jv_t7) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Validation WorkFlow View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.workflow.EditValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t8: int64 = jm_getCommand_0(this) local jv_t9: int64 = jgetf_UPDATE(WorkFlowsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t8, jv_t9) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Update Validation WorkFlow View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.workflow.UpdateValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t10: int64 = jm_getCommand_0(this) local jv_t11: int64 = jgetf_DELETE(WorkFlowsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t10, jv_t11) end) == 0) then
+				jm_setName_1__hS(this, jr_str("Delete Validation WorkFlow View"))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_setObjectFile_1__hS(this, jr_str("views.admin.workflow.DeleteValidationView"))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t12: int64 = jm_getCommand_0(this) local jv_t13: int64 = GLOBALS2__sget_BACKUP() in jm_compareTo_1__hS(jv_t12, jv_t13) end) == 0) then
+				jthrow(Exception__new_1(jr_str("View not implemented")))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t14: int64 = jm_getCommand_0(this) local jv_t15: int64 = GLOBALS2__sget_RESTORE() in jm_compareTo_1__hS(jv_t14, jv_t15) end) == 0) then
+				jthrow(Exception__new_1(jr_str("View not implemented")))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t16: int64 = jm_getCommand_0(this) local jv_t17: int64 = jgetf_DROP(WorkFlowsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t16, jv_t17) end) == 0) then
+				jthrow(Exception__new_1(jr_str("View not implemented")))
+				if (jexc ~= 0) then
+					break
+				end
+			elseif ((do local jv_t18: int64 = jm_getCommand_0(this) local jv_t19: int64 = jgetf_CREATE(WorkFlowsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t18, jv_t19) end) == 0) then
+				jthrow(Exception__new_1(jr_str("View not implemented")))
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				jthrow(Exception__new_1(jr_concat(jr_str("No Such View Command: "), jr_strOf(jm_getCommand_0(this)))))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			return StoreValidationTransformTag__m_doStartTag_0(this)
+		end
+		jthrow(Exception__new_1(jr_str("Command Null")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(WorkFlowsTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return WorkFlowsTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,51 @@
+-- jpackage org.allbinary.logic.communication.smtp.event.modules.log
+-- jclass LogUserEmailEventListenerModule extends Object implements UserEmailEventListenerInterface
+-- jfield LogUserEmailEventListenerModule logUtil
+global LogUserEmailEventListenerModule__sinit: int64 = 0
+function LogUserEmailEventListenerModule__clinit(): int64
+	if (LogUserEmailEventListenerModule__sinit ~= 0) then
+		return 0
+	end
+	LogUserEmailEventListenerModule__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LogUserEmailEventListenerModule__initFields(this: int64): int64
+	LogUserEmailEventListenerModule__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogUserEmailEventListenerModule__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogUserEmailEventListenerModule__initFields(this)
+	return 0
+end
+function LogUserEmailEventListenerModule__new_0(): int64
+	LogUserEmailEventListenerModule__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogUserEmailEventListenerModule local jv_t1: int64 = jsize_LogUserEmailEventListenerModule in jnew(jv_t0, jv_t1) end)
+	LogUserEmailEventListenerModule__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogUserEmailEventListenerModule__m_onEmailSendRequest_1__pO(this: int64, p_userEmailInfoEvent: int64): int64
+	local l_userEmailInfoEvent: int64 = p_userEmailInfoEvent
+	if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_EMAILLOGGING(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+		local l_message: int64 = jr_concat(jr_str("Logging EmailEvent - Temporary Listener for debugging.\x0a\x0a"), jm_toString_0(l_userEmailInfoEvent))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_putF_3__hSOS(LogUserEmailEventListenerModule__uget_logUtil(this), l_message, this, jr_str("onEmailSendRequest"))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

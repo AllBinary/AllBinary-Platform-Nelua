@@ -1,0 +1,74 @@
+-- jpackage org.allbinary.game.graphics.hud
+-- jclass HudGraphicsPosition extends Object
+-- jfield HudGraphicsPosition anchor point
+global HudGraphicsPosition__sinit: int64 = 0
+global HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION: int64 = 0
+function HudGraphicsPosition__sget_NULL_HUD_GRAPHICS_POSITION(): int64
+	HudGraphicsPosition__clinit()
+	return HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION
+end
+function HudGraphicsPosition__sset_NULL_HUD_GRAPHICS_POSITION(v: int64): int64
+	HudGraphicsPosition__clinit()
+	HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION = v
+	return v
+end
+function HudGraphicsPosition__clinit(): int64
+	if (HudGraphicsPosition__sinit ~= 0) then
+		return 0
+	end
+	HudGraphicsPosition__sinit = 1
+	Object__clinit()
+	HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION = HudGraphicsPosition__new_2(jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()), 9)
+	return 0
+end
+function HudGraphicsPosition__initFields(this: int64): int64
+	HudGraphicsPosition__uset_point(this, jgetf_ZERO_ZERO(PointFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HudGraphicsPosition__init_2(this: int64, p_point: int64, p_anchor: int64): int64
+	local l_point: int64 = p_point
+	local l_anchor: int64 = p_anchor
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	HudGraphicsPosition__initFields(this)
+	jm_setAnchor_1__hI(this, l_anchor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setPoint_1__hO(this, l_point)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function HudGraphicsPosition__new_2(p_point: int64, p_anchor: int64): int64
+	HudGraphicsPosition__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_HudGraphicsPosition local jv_t1: int64 = jsize_HudGraphicsPosition in jnew(jv_t0, jv_t1) end)
+	HudGraphicsPosition__init_2(this, p_point, p_anchor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function HudGraphicsPosition__m_getAnchor_0(this: int64): int64
+	return HudGraphicsPosition__uget_anchor(this)
+end
+function HudGraphicsPosition__m_setAnchor_1__pI(this: int64, p_anchor: int64): int64
+	local l_anchor: int64 = p_anchor
+	HudGraphicsPosition__uset_anchor(this, l_anchor)
+	return 0
+end
+function HudGraphicsPosition__m_getPoint_0(this: int64): int64
+	return HudGraphicsPosition__uget_point(this)
+end
+function HudGraphicsPosition__m_setPoint_1__pO(this: int64, p_point: int64): int64
+	local l_point: int64 = p_point
+	HudGraphicsPosition__uset_point(this, l_point)
+	return 0
+end
+

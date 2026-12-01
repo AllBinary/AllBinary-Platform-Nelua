@@ -1,0 +1,86 @@
+-- jpackage org.allbinary.game.layer.hud.event
+-- jclass GameNotificationEventHandler extends BasicEventHandler
+-- jfield GameNotificationEventHandler enabled
+global GameNotificationEventHandler__sinit: int64 = 0
+global GameNotificationEventHandler__sv_instance: int64 = 0
+function GameNotificationEventHandler__sget_instance(): int64
+	GameNotificationEventHandler__clinit()
+	return GameNotificationEventHandler__sv_instance
+end
+function GameNotificationEventHandler__sset_instance(v: int64): int64
+	GameNotificationEventHandler__clinit()
+	GameNotificationEventHandler__sv_instance = v
+	return v
+end
+function GameNotificationEventHandler__clinit(): int64
+	if (GameNotificationEventHandler__sinit ~= 0) then
+		return 0
+	end
+	GameNotificationEventHandler__sinit = 1
+	BasicEventHandler__clinit()
+	GameNotificationEventHandler__sv_instance = GameNotificationEventHandler__new_0()
+	return 0
+end
+function GameNotificationEventHandler__initFields(this: int64): int64
+	GameNotificationEventHandler__uset_enabled(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameNotificationEventHandler__init_0(this: int64): int64
+	BasicEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameNotificationEventHandler__initFields(this)
+	return 0
+end
+function GameNotificationEventHandler__new_0(): int64
+	GameNotificationEventHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameNotificationEventHandler local jv_t1: int64 = jsize_GameNotificationEventHandler in jnew(jv_t0, jv_t1) end)
+	GameNotificationEventHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameNotificationEventHandler__m_removeAllListeners_0(this: int64): int64
+	local l_eventListenerInterface: int64 = NullEventListener__sget_NULL_EVENT_LISTENER()
+	local l_list: int64 = GameNotificationEventHandler__uget_eventListenerInterfaceList(this)
+	if (jm_size_0(l_list) > 0) then
+		l_eventListenerInterface = jr_aget(jgetf_objectArray(l_list), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	BasicEventHandler__m_removeAllListeners_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_eventListenerInterface ~= NullEventListener__sget_NULL_EVENT_LISTENER()) then
+		jm_addListenerInterface_1__hO(this, l_eventListenerInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GameNotificationEventHandler__s_getInstance_0(): int64
+	GameNotificationEventHandler__clinit()
+	return GameNotificationEventHandler__sget_instance()
+end
+function GameNotificationEventHandler__m_process_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	local l_eventListenerInterface: int64 = p_eventListenerInterface
+	if jt(jnot(GameNotificationEventHandler__uget_enabled(this))) then
+		return 0
+	end
+	local l_gameNotificationListenerInterface: int64 = l_eventListenerInterface
+	jm_onGameNotificationEvent_1__hO(l_gameNotificationListenerInterface, l_eventObject)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

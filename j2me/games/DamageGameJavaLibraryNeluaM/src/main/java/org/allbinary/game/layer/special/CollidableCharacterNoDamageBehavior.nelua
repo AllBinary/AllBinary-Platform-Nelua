@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.game.layer.special
+-- jclass CollidableCharacterNoDamageBehavior extends CollidableDestroyableDamageableBehavior
+global CollidableCharacterNoDamageBehavior__sinit: int64 = 0
+function CollidableCharacterNoDamageBehavior__clinit(): int64
+	if (CollidableCharacterNoDamageBehavior__sinit ~= 0) then
+		return 0
+	end
+	CollidableCharacterNoDamageBehavior__sinit = 1
+	CollidableDestroyableDamageableBehavior__clinit()
+	return 0
+end
+function CollidableCharacterNoDamageBehavior__initFields(this: int64): int64
+	return 0
+end
+function CollidableCharacterNoDamageBehavior__init_1(this: int64, p_collidable: int64): int64
+	local l_collidable: int64 = p_collidable
+	CollidableDestroyableDamageableBehavior__init_1(this, l_collidable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CollidableCharacterNoDamageBehavior__initFields(this)
+	return 0
+end
+function CollidableCharacterNoDamageBehavior__new_1(p_collidable: int64): int64
+	CollidableCharacterNoDamageBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollidableCharacterNoDamageBehavior local jv_t1: int64 = jsize_CollidableCharacterNoDamageBehavior in jnew(jv_t0, jv_t1) end)
+	CollidableCharacterNoDamageBehavior__init_1(this, p_collidable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollidableCharacterNoDamageBehavior__m_collide_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	local l_collisionTypeFactory: int64 = CollisionTypeFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_collisionType: int64 = jm_getCollisionTypeWith_1__hO(jm_getCollidableInferface_0(l_collidableInterfaceCompositeInterface), l_ownerLayer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_collisionType == jgetf_PICKUP(l_collisionTypeFactory)) then
+		local l_collidableDestroyableDamageableLayer: int64 = l_ownerLayer
+		jm_doPickupLayer_1__hO(jm_getPickupBehavior_0(l_collidableDestroyableDamageableLayer), l_collidableInterfaceCompositeInterface)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+	end
+	return 0
+end
+function CollidableCharacterNoDamageBehavior__m_collideInterface_2__pOO(this: int64, p_ownerLayer: int64, p_collidableInterfaceCompositeInterface: int64): int64
+	local l_ownerLayer: int64 = p_ownerLayer
+	local l_collidableInterfaceCompositeInterface: int64 = p_collidableInterfaceCompositeInterface
+	ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CollidableCharacterNoDamageBehavior__uget_commonStrings(this)), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

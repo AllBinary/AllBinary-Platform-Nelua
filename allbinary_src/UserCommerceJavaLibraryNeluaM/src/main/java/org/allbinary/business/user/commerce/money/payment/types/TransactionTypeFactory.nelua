@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.business.user.commerce.money.payment.types
+-- jclass TransactionTypeFactory extends Object
+-- jfield TransactionTypeFactory SALE CREDIT AUTHORIZATION DELAYEDCAPTURE VOID INQUIRY
+global TransactionTypeFactory__sinit: int64 = 0
+global TransactionTypeFactory__sv_instance: int64 = 0
+function TransactionTypeFactory__sget_instance(): int64
+	TransactionTypeFactory__clinit()
+	return TransactionTypeFactory__sv_instance
+end
+function TransactionTypeFactory__sset_instance(v: int64): int64
+	TransactionTypeFactory__clinit()
+	TransactionTypeFactory__sv_instance = v
+	return v
+end
+function TransactionTypeFactory__clinit(): int64
+	if (TransactionTypeFactory__sinit ~= 0) then
+		return 0
+	end
+	TransactionTypeFactory__sinit = 1
+	Object__clinit()
+	TransactionTypeFactory__sv_instance = TransactionTypeFactory__new_0()
+	return 0
+end
+function TransactionTypeFactory__initFields(this: int64): int64
+	TransactionTypeFactory__uset_SALE(this, TransactionType__new_1(jr_str("Sale")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionTypeFactory__uset_CREDIT(this, TransactionType__new_1(jr_str("Credit")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionTypeFactory__uset_AUTHORIZATION(this, TransactionType__new_1(jr_str("Authorization")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionTypeFactory__uset_DELAYEDCAPTURE(this, TransactionType__new_1(jr_str("Delayed Capture")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionTypeFactory__uset_VOID(this, TransactionType__new_1(jr_str("Void")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TransactionTypeFactory__uset_INQUIRY(this, TransactionType__new_1(jr_str("Inquiry")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TransactionTypeFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TransactionTypeFactory__initFields(this)
+end
+function TransactionTypeFactory__new_0(): int64
+	TransactionTypeFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TransactionTypeFactory local jv_t1: int64 = jsize_TransactionTypeFactory in jnew(jv_t0, jv_t1) end)
+	TransactionTypeFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TransactionTypeFactory__s_getInstance_0(): int64
+	TransactionTypeFactory__clinit()
+	return TransactionTypeFactory__sget_instance()
+end
+

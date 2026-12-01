@@ -1,0 +1,92 @@
+-- jpackage org.allbinary.logic.io
+-- jclass InputOutputTypeData extends Object
+-- jfield InputOutputTypeData NAME FILE RESPONSE DB JSP JSP_FRAGMENT PHP ASP PL DEFAULT DEFAULT_FRAGMENT
+global InputOutputTypeData__sinit: int64 = 0
+global InputOutputTypeData__sv_instance: int64 = 0
+function InputOutputTypeData__sget_instance(): int64
+	InputOutputTypeData__clinit()
+	return InputOutputTypeData__sv_instance
+end
+function InputOutputTypeData__sset_instance(v: int64): int64
+	InputOutputTypeData__clinit()
+	InputOutputTypeData__sv_instance = v
+	return v
+end
+function InputOutputTypeData__clinit(): int64
+	if (InputOutputTypeData__sinit ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__sinit = 1
+	Object__clinit()
+	InputOutputTypeData__sv_instance = InputOutputTypeData__new_0()
+	return 0
+end
+function InputOutputTypeData__initFields(this: int64): int64
+	InputOutputTypeData__uset_NAME(this, jr_str("INPUT_OUTPUT_TYPE_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_FILE(this, jr_str("INPUT_OUTPUT_TYPE_FILE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_RESPONSE(this, jr_str("INPUT_OUTPUT_TYPE_RESPONSE"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_DB(this, jr_str("INPUT_OUTPUT_TYPE_DB"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_JSP(this, jr_str("jsp"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_JSP_FRAGMENT(this, jr_str("jspf"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_PHP(this, jr_str("php"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_ASP(this, jr_str("asp"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_PL(this, jr_str("pl"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_DEFAULT(this, InputOutputTypeData__uget_JSP(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__uset_DEFAULT_FRAGMENT(this, InputOutputTypeData__uget_JSP_FRAGMENT(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputOutputTypeData__s_getInstance_0(): int64
+	InputOutputTypeData__clinit()
+	return InputOutputTypeData__sget_instance()
+end
+function InputOutputTypeData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputOutputTypeData__initFields(this)
+	return 0
+end
+function InputOutputTypeData__new_0(): int64
+	InputOutputTypeData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputOutputTypeData local jv_t1: int64 = jsize_InputOutputTypeData in jnew(jv_t0, jv_t1) end)
+	InputOutputTypeData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,69 @@
+-- jpackage org.allbinary.logic.communication.log
+-- jclass LogFactory extends Object
+global LogFactory__sinit: int64 = 0
+function LogFactory__clinit(): int64
+	if (LogFactory__sinit ~= 0) then
+		return 0
+	end
+	LogFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LogFactory__initFields(this: int64): int64
+	return 0
+end
+function LogFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LogFactory__initFields(this)
+end
+function LogFactory__new_0(): int64
+	LogFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogFactory local jv_t1: int64 = jsize_LogFactory in jnew(jv_t0, jv_t1) end)
+	LogFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LogFactory__s_getInstanceD_0(): int64
+	LogFactory__clinit()
+	local l_stringUtil: int64 = StringUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nullUtil: int64 = NullUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return (do local jv_t0: int64 = jgetf_EMPTY_STRING(l_stringUtil) local jv_t1: int64 = jgetf_NULL_OBJECT(l_nullUtil) local jv_t2: int64 = jgetf_EMPTY_STRING(l_stringUtil) local jv_t3: int64 = jgetf_NULL_OBJECT(l_nullUtil) in Log__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end)
+end
+function LogFactory__s_getInstanceNoF_3__pSOO(p_specialMessage: int64, p_anyType: int64, p_exception: int64): int64
+	LogFactory__clinit()
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_exception: int64 = p_exception
+	return Log__new_4(l_specialMessage, l_anyType, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), l_exception)
+end
+function LogFactory__s_getInstance_4__pSOSO(p_specialMessage: int64, p_anyType: int64, p_functionName: int64, p_exception: int64): int64
+	LogFactory__clinit()
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_functionName: int64 = p_functionName
+	local l_exception: int64 = p_exception
+	return Log__new_4(l_specialMessage, l_anyType, l_functionName, l_exception)
+end
+function LogFactory__s_getInstanceF_3__pSOS(p_specialMessage: int64, p_anyType: int64, p_functionName: int64): int64
+	LogFactory__clinit()
+	local l_specialMessage: int64 = p_specialMessage
+	local l_anyType: int64 = p_anyType
+	local l_functionName: int64 = p_functionName
+	local l_nullUtil: int64 = NullUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	return Log__new_4(l_specialMessage, l_anyType, l_functionName, jgetf_NULL_OBJECT(l_nullUtil))
+end
+

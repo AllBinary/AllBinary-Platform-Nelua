@@ -1,0 +1,50 @@
+-- jpackage org.allbinary.game.paint
+-- jclass ColorFillPaintable extends ColorFillBasePaintable
+-- jfield ColorFillPaintable displayInfoSingleton
+global ColorFillPaintable__sinit: int64 = 0
+function ColorFillPaintable__clinit(): int64
+	if (ColorFillPaintable__sinit ~= 0) then
+		return 0
+	end
+	ColorFillPaintable__sinit = 1
+	ColorFillBasePaintable__clinit()
+	return 0
+end
+function ColorFillPaintable__initFields(this: int64): int64
+	ColorFillPaintable__uset_displayInfoSingleton(this, DisplayInfoSingleton__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ColorFillPaintable__init_1(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	ColorFillBasePaintable__init_1(this, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ColorFillPaintable__initFields(this)
+	return 0
+end
+function ColorFillPaintable__new_1(p_basicColor: int64): int64
+	ColorFillPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ColorFillPaintable local jv_t1: int64 = jsize_ColorFillPaintable in jnew(jv_t0, jv_t1) end)
+	ColorFillPaintable__init_1(this, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ColorFillPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_setColor_1__hU(l_graphics, ColorFillPaintable__uget_colorP(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = jm_getLastWidth_0(ColorFillPaintable__uget_displayInfoSingleton(this)) local jv_t2: int64 = jm_getLastHeight_0(ColorFillPaintable__uget_displayInfoSingleton(this)) jm_fillRect_4__hIIII(jv_t0, 0, 0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

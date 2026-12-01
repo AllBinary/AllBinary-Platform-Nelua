@@ -1,0 +1,325 @@
+-- jpackage org.allbinary.business.init
+-- jclass InitInfo extends Object
+-- jfield InitInfo TESTING MAINPATH TESTHTMLPATH testing mainPath testHtmlPath hasRead
+global InitInfo__sinit: int64 = 0
+global InitInfo__sv_instance: int64 = 0
+function InitInfo__sget_instance(): int64
+	InitInfo__clinit()
+	return InitInfo__sv_instance
+end
+function InitInfo__sset_instance(v: int64): int64
+	InitInfo__clinit()
+	InitInfo__sv_instance = v
+	return v
+end
+function InitInfo__clinit(): int64
+	if (InitInfo__sinit ~= 0) then
+		return 0
+	end
+	InitInfo__sinit = 1
+	Object__clinit()
+	InitInfo__sv_instance = InitInfo__new_0()
+	return 0
+end
+function InitInfo__initFields(this: int64): int64
+	InitInfo__uset_TESTING(this, jr_str("TESTING"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__uset_MAINPATH(this, jr_str("MAINPATH"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__uset_TESTHTMLPATH(this, jr_str("TESTHTMLPATH"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__uset_testing(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__uset_mainPath(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__uset_testHtmlPath(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__uset_hasRead(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo__s_getInstance_0(): int64
+	InitInfo__clinit()
+	return InitInfo__sget_instance()
+end
+function InitInfo__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InitInfo__initFields(this)
+	return 0
+end
+function InitInfo__new_0(): int64
+	InitInfo__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InitInfo local jv_t1: int64 = jsize_InitInfo in jnew(jv_t0, jv_t1) end)
+	InitInfo__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InitInfo__m_set_0(this: int64): int64
+	while true do
+		local l_initInfoEntity: int64 = InitInfoEntity__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			PreLogUtil__s_put_3__hSSS(jr_str("created entity"), jr_str("InitInfo"), jr_str("set()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jnot(jm_is_0(l_initInfoEntity))) then
+			if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+				PreLogUtil__s_put_3__hSSS(jr_str("adding"), jr_str("InitInfo"), jr_str("set()"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_add_0(l_initInfoEntity)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_PRELOADER(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+				PreLogUtil__s_put_3__hSSS(jr_str("update"), jr_str("InitInfo"), jr_str("set()"))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			jm_update_0(l_initInfoEntity)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		InitInfo__uset_hasRead(this, 0)
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t6: int64 = LogConfigTypes__sget_LOGGING() local jv_t7: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t6, jv_t7) end)) then
+			PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_set_1__pO(this: int64, p_hashMap: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	while true do
+		InitInfo__uset_testing(this, jm_get_1__hS(l_hashMap, InitInfo__uget_TESTING(this)))
+		if (jexc ~= 0) then
+			break
+		end
+		InitInfo__uset_mainPath(this, (do local jv_t0: int64 = jm_get_1__hS(l_hashMap, InitInfo__uget_MAINPATH(this)) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end))
+		if (jexc ~= 0) then
+			break
+		end
+		InitInfo__uset_testHtmlPath(this, (do local jv_t2: int64 = jm_get_1__hS(l_hashMap, InitInfo__uget_TESTHTMLPATH(this)) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_get_0(this: int64): int64
+	while true do
+		InitInfo__uset_testing(this, 0)
+		InitInfo__uset_mainPath(this, 0)
+		InitInfo__uset_testHtmlPath(this, 0)
+		local l_initInfoEntity: int64 = InitInfoEntity__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_get_0(l_initInfoEntity)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("set()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_setHasRead_1__pZ(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	InitInfo__uset_hasRead(this, l_value)
+	return 0
+end
+function InitInfo__m_updateIfNeeded_0(this: int64): int64
+	while true do
+		if jt(jnot(InitInfo__uget_hasRead(this))) then
+			InitInfo__uset_hasRead(this, 1)
+			jm_get_0(this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("updateIfNeeded()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_isTesting_0(this: int64): int64
+	while true do
+		jm_updateIfNeeded_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		return (do local jv_t0: int64 = BooleanUtil__s_getInstance_0() local jv_t1: int64 = InitInfo__uget_testing(this) in jm_getFromString_1__hS(jv_t0, jv_t1) end)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_PRELOADERERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			PreLogUtil__s_putOE_4__hSSSU(jr_str("error"), jr_str("InitInfo"), jr_str("updateIfNeeded()"), l_e)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_getTesting_0(this: int64): int64
+	jm_updateIfNeeded_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InitInfo__uget_testing(this)
+end
+function InitInfo__m_getTestHtmlPath_0(this: int64): int64
+	jm_updateIfNeeded_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (InitInfo__uget_testHtmlPath(this) ~= 0) then
+		return jm_toString_0(InitInfo__uget_testHtmlPath(this))
+	else
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_getMainPath_0(this: int64): int64
+	jm_updateIfNeeded_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (InitInfo__uget_mainPath(this) ~= 0) then
+		return jm_toString_0(InitInfo__uget_mainPath(this))
+	else
+		return 0
+	end
+	return 0
+end
+function InitInfo__m_setTesting_1__pS(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	InitInfo__uset_testing(this, l_value)
+	return 0
+end
+function InitInfo__m_setTestHtmlPath_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	InitInfo__uset_testHtmlPath(this, l_value)
+	return 0
+end
+function InitInfo__m_setMainPath_1__pO(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	InitInfo__uset_mainPath(this, l_value)
+	return 0
+end
+function InitInfo__m_isMainPathValid_1__pO(this: int64, p_abPath: int64): int64
+	local l_abPath: int64 = p_abPath
+	return 1
+end
+function InitInfo__m_isTestHtmlPathValid_1__pO(this: int64, p_abPath: int64): int64
+	local l_abPath: int64 = p_abPath
+	return 1
+end
+function InitInfo__m_isTestingValid_1__pS(this: int64, p_testing: int64): int64
+	local l_testing: int64 = p_testing
+	return jm_isStringBoolean_1__hS(BooleanUtil__s_getInstance_0(), l_testing)
+end
+function InitInfo__m_toHashMap_0(this: int64): int64
+	local l_hashMap: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_hashMap local jv_t1: int64 = InitInfo__uget_TESTING(this) local jv_t2: int64 = jm_getTesting_0(this) jm_put_2__hSO(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_hashMap local jv_t4: int64 = InitInfo__uget_MAINPATH(this) local jv_t5: int64 = jm_getMainPath_0(this) jm_put_2__hSO(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_hashMap local jv_t7: int64 = InitInfo__uget_TESTHTMLPATH(this) local jv_t8: int64 = jm_getTestHtmlPath_0(this) jm_put_2__hSO(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_hashMap
+end
+

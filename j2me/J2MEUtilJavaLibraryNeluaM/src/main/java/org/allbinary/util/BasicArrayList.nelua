@@ -1,0 +1,611 @@
+-- jpackage org.allbinary.util
+-- jclass BasicArrayList extends Object
+-- jfield BasicArrayList arrayUtil objectArray currentIndex
+global BasicArrayList__sinit: int64 = 0
+global BasicArrayList__sv_SIZE: int64 = 0
+function BasicArrayList__sget_SIZE(): int64
+	BasicArrayList__clinit()
+	return BasicArrayList__sv_SIZE
+end
+function BasicArrayList__sset_SIZE(v: int64): int64
+	BasicArrayList__clinit()
+	BasicArrayList__sv_SIZE = v
+	return v
+end
+function BasicArrayList__clinit(): int64
+	if (BasicArrayList__sinit ~= 0) then
+		return 0
+	end
+	BasicArrayList__sinit = 1
+	Object__clinit()
+	BasicArrayList__sv_SIZE = jr_str(", Size: ")
+	return 0
+end
+function BasicArrayList__initFields(this: int64): int64
+	BasicArrayList__uset_arrayUtil(this, ArrayUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayList__uset_currentIndex(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicArrayList__init_1(this: int64, p_objectArray: int64): int64
+	local l_objectArray: int64 = p_objectArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayList__initFields(this)
+	BasicArrayList__uset_objectArray(this, l_objectArray)
+	return 0
+end
+function BasicArrayList__new_1(p_objectArray: int64): int64
+	BasicArrayList__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicArrayList local jv_t1: int64 = jsize_BasicArrayList in jnew(jv_t0, jv_t1) end)
+	BasicArrayList__init_1(this, p_objectArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicArrayList__m_addAt_2__pIO(this: int64, p_index: int64, p_element: int64): int64
+	local l_index: int64 = p_index
+	local l_element: int64 = p_element
+	if ((l_index > BasicArrayList__uget_currentIndex(this)) or (l_index < 0)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	jm_ensureCapacity_1__hI(this, ji((BasicArrayList__uget_currentIndex(this) + 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BasicArrayList__uget_objectArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = BasicArrayList__uget_objectArray(this) local jv_t3: int64 = ji((l_index + 1)) local jv_t4: int64 = ji((BasicArrayList__uget_currentIndex(this) - l_index)) jr_arraycopy(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(BasicArrayList__uget_objectArray(this), l_index, l_element)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) + 1)))
+	return 0
+end
+function BasicArrayList__m_add_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	jm_ensureCapacity_1__hI(this, ji((BasicArrayList__uget_currentIndex(this) + 1)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BasicArrayList__uget_objectArray(this) local jv_t1: int64 = ji((BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) + 1))) - 1)) local jv_t2: int64 = l_anyType jr_aset(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function BasicArrayList__m_removeAt_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	if (l_index >= BasicArrayList__uget_currentIndex(this)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_oldValue: int64 = jr_aget(BasicArrayList__uget_objectArray(this), l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_numMoved: int64 = ji((ji((BasicArrayList__uget_currentIndex(this) - l_index)) - 1))
+	if (l_numMoved > 0) then
+		do local jv_t0: int64 = BasicArrayList__uget_objectArray(this) local jv_t1: int64 = ji((l_index + 1)) local jv_t2: int64 = BasicArrayList__uget_objectArray(this) local jv_t3: int64 = l_index local jv_t4: int64 = l_numMoved jr_arraycopy(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	do local jv_t5: int64 = BasicArrayList__uget_objectArray(this) local jv_t6: int64 = BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) - 1))) jr_aset(jv_t5, jv_t6, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_oldValue
+end
+function BasicArrayList__m_remove_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	if (l_anyType == 0) then
+		do
+			local l_index: int64 = 0
+			local jfirst_N69308: boolean = true
+			while true do
+				if (not jfirst_N69308) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N69308 = false
+				if (not (l_index < BasicArrayList__uget_currentIndex(this))) then
+					break
+				end
+				if (jr_aget(BasicArrayList__uget_objectArray(this), l_index) == 0) then
+					local l_numMoved: int64 = ji((ji((BasicArrayList__uget_currentIndex(this) - l_index)) - 1))
+					if (l_numMoved > 0) then
+						do local jv_t0: int64 = BasicArrayList__uget_objectArray(this) local jv_t1: int64 = ji((l_index + 1)) local jv_t2: int64 = BasicArrayList__uget_objectArray(this) local jv_t3: int64 = l_index local jv_t4: int64 = l_numMoved jr_arraycopy(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					do local jv_t5: int64 = BasicArrayList__uget_objectArray(this) local jv_t6: int64 = BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) - 1))) jr_aset(jv_t5, jv_t6, 0) end
+					if (jexc ~= 0) then
+						break
+					end
+					return 1
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do
+			local l_index_d1: int64 = 0
+			local jfirst_N68906: boolean = true
+			while true do
+				if (not jfirst_N68906) then
+					l_index_d1 = ji((l_index_d1 + 1))
+				end
+				jfirst_N68906 = false
+				if (not (l_index_d1 < BasicArrayList__uget_currentIndex(this))) then
+					break
+				end
+				if ((l_anyType == jr_aget(BasicArrayList__uget_objectArray(this), l_index_d1)) or jt(jm_equals_1__hO(l_anyType, jr_aget(BasicArrayList__uget_objectArray(this), l_index_d1)))) then
+					local l_numMoved_d1: int64 = ji((ji((BasicArrayList__uget_currentIndex(this) - l_index_d1)) - 1))
+					if (l_numMoved_d1 > 0) then
+						do local jv_t7: int64 = BasicArrayList__uget_objectArray(this) local jv_t8: int64 = ji((l_index_d1 + 1)) local jv_t9: int64 = BasicArrayList__uget_objectArray(this) local jv_t10: int64 = l_index_d1 local jv_t11: int64 = l_numMoved_d1 jr_arraycopy(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11) end
+						if (jexc ~= 0) then
+							break
+						end
+					end
+					do local jv_t12: int64 = BasicArrayList__uget_objectArray(this) local jv_t13: int64 = BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) - 1))) jr_aset(jv_t12, jv_t13, 0) end
+					if (jexc ~= 0) then
+						break
+					end
+					return 1
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BasicArrayList__m_removeAll2_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_result: int64 = 1
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69795: boolean = true
+		while true do
+			if (not jfirst_N69795) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69795 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			if jt(jm_remove_1__hO(this, jm_get_1__hI(l_list, l_index))) then
+			else
+				l_result = 0
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_result
+end
+function BasicArrayList__m_addAll2_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	jm_ensureCapacity_1__hU(this, ji((do local jl_t0: int64 = BasicArrayList__uget_currentIndex(this) in (jl_t0 + jgetf_currentIndex(l_list)) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_listSize: int64 = jgetf_currentIndex(l_list)
+	do
+		local l_index: int64 = 0
+		local jfirst_N70110: boolean = true
+		while true do
+			if (not jfirst_N70110) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70110 = false
+			if (not (l_index < l_listSize)) then
+				break
+			end
+			do local jv_t1: int64 = BasicArrayList__uget_objectArray(this) local jv_t2: int64 = ji((BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) + 1))) - 1)) local jv_t3: int64 = jr_aget(jgetf_objectArray(l_list), l_index) jr_aset(jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 1
+end
+function BasicArrayList__m_addAllList_1__pO(this: int64, p_list: int64): int64
+	local l_list: int64 = p_list
+	local l_newObjectArray: int64 = jm_toArray_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_addAll_1__hA(this, l_newObjectArray)
+end
+function BasicArrayList__m_addAll_1__pA(this: int64, p_newObjectArray: int64): int64
+	local l_newObjectArray: int64 = p_newObjectArray
+	local l_numSize: int64 = jr_alen(l_newObjectArray)
+	jm_ensureCapacity_1__hI(this, ji((BasicArrayList__uget_currentIndex(this) + l_numSize)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_newObjectArray local jv_t1: int64 = BasicArrayList__uget_objectArray(this) local jv_t2: int64 = BasicArrayList__uget_currentIndex(this) local jv_t3: int64 = l_numSize jr_arraycopy(jv_t0, 0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayList__uset_currentIndex(this, ji((BasicArrayList__uget_currentIndex(this) + l_numSize)))
+	return jb((l_numSize ~= 0))
+end
+function BasicArrayList__m_ensureCapacity_1__pI(this: int64, p_minSize: int64): int64
+	local l_minSize: int64 = p_minSize
+	local l_oldCapacity: int64 = jr_alen(BasicArrayList__uget_objectArray(this))
+	if (l_minSize > l_oldCapacity) then
+		local l_newCapacity: int64 = ji(((jishr((ji((l_oldCapacity * 3))), 1)) + 1))
+		if (l_newCapacity < l_minSize) then
+			l_newCapacity = l_minSize
+		end
+		BasicArrayList__uset_objectArray(this, (do local jv_t0: int64 = BasicArrayList__uget_arrayUtil(this) local jv_t1: int64 = BasicArrayList__uget_objectArray(this) local jv_t2: int64 = l_newCapacity in jm_copyOf_2__hAI(jv_t0, jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BasicArrayList__m_trimToSize_0(this: int64): int64
+	local l_oldCapacity: int64 = jr_alen(BasicArrayList__uget_objectArray(this))
+	if (BasicArrayList__uget_currentIndex(this) < l_oldCapacity) then
+		BasicArrayList__uset_objectArray(this, (do local jv_t0: int64 = BasicArrayList__uget_arrayUtil(this) local jv_t1: int64 = BasicArrayList__uget_objectArray(this) local jv_t2: int64 = BasicArrayList__uget_currentIndex(this) in jm_copyOf_2__hAI(jv_t0, jv_t1, jv_t2) end))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BasicArrayList__m_indexOf_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	if (l_anyType == 0) then
+		do
+			local l_i: int64 = 0
+			local jfirst_N71421: boolean = true
+			while true do
+				if (not jfirst_N71421) then
+					l_i = ji((l_i + 1))
+				end
+				jfirst_N71421 = false
+				if (not (l_i < BasicArrayList__uget_currentIndex(this))) then
+					break
+				end
+				if (jr_aget(BasicArrayList__uget_objectArray(this), l_i) == 0) then
+					return l_i
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do
+			local l_i_d1: int64 = 0
+			local jfirst_N71272: boolean = true
+			while true do
+				if (not jfirst_N71272) then
+					l_i_d1 = ji((l_i_d1 + 1))
+				end
+				jfirst_N71272 = false
+				if (not (l_i_d1 < BasicArrayList__uget_currentIndex(this))) then
+					break
+				end
+				if jt(jm_equals_1__hO(l_anyType, jr_aget(BasicArrayList__uget_objectArray(this), l_i_d1))) then
+					return l_i_d1
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return (-1)
+end
+function BasicArrayList__m_lastIndexOf_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	if (l_anyType == 0) then
+		do
+			local l_i: int64 = ji((BasicArrayList__uget_currentIndex(this) - 1))
+			local jfirst_N71814: boolean = true
+			while true do
+				if (not jfirst_N71814) then
+					l_i = ji((l_i - 1))
+				end
+				jfirst_N71814 = false
+				if (not (l_i >= 0)) then
+					break
+				end
+				if (jr_aget(BasicArrayList__uget_objectArray(this), l_i) == 0) then
+					return l_i
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do
+			local l_i_d1: int64 = ji((BasicArrayList__uget_currentIndex(this) - 1))
+			local jfirst_N71656: boolean = true
+			while true do
+				if (not jfirst_N71656) then
+					l_i_d1 = ji((l_i_d1 - 1))
+				end
+				jfirst_N71656 = false
+				if (not (l_i_d1 >= 0)) then
+					break
+				end
+				if jt(jm_equals_1__hO(l_anyType, jr_aget(BasicArrayList__uget_objectArray(this), l_i_d1))) then
+					return l_i_d1
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return (-1)
+end
+function BasicArrayList__m_get_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	if (l_index >= BasicArrayList__uget_currentIndex(this)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return jr_aget(BasicArrayList__uget_objectArray(this), l_index)
+end
+function BasicArrayList__m_set_2__pIO(this: int64, p_index: int64, p_element: int64): int64
+	local l_index: int64 = p_index
+	local l_element: int64 = p_element
+	if (l_index >= BasicArrayList__uget_currentIndex(this)) then
+		local l_stringBuffer: int64 = StringMaker__new_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, l_index)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_append_1__hS(l_stringBuffer, BasicArrayList__sget_SIZE())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_appendint_1__hI(l_stringBuffer, BasicArrayList__uget_currentIndex(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(IndexOutOfBoundsException__new_1(jm_toString_0(l_stringBuffer)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_oldValue: int64 = jr_aget(BasicArrayList__uget_objectArray(this), l_index)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(BasicArrayList__uget_objectArray(this), l_index, l_element)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_oldValue
+end
+function BasicArrayList__m_clear_0(this: int64): int64
+	do
+		local l_i: int64 = 0
+		local jfirst_N72856: boolean = true
+		while true do
+			if (not jfirst_N72856) then
+				l_i = ji((l_i + 1))
+			end
+			jfirst_N72856 = false
+			if (not (l_i < BasicArrayList__uget_currentIndex(this))) then
+				break
+			end
+			jr_aset(BasicArrayList__uget_objectArray(this), l_i, 0)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicArrayList__uset_currentIndex(this, 0)
+	return 0
+end
+function BasicArrayList__m_size_0(this: int64): int64
+	return BasicArrayList__uget_currentIndex(this)
+end
+function BasicArrayList__m_isEmpty_0(this: int64): int64
+	return jb((BasicArrayList__uget_currentIndex(this) == 0))
+end
+function BasicArrayList__m_contains_1__pO(this: int64, p_anyType: int64): int64
+	local l_anyType: int64 = p_anyType
+	return jb((jm_indexOf_1__hO(this, l_anyType) >= 0))
+end
+function BasicArrayList__m_toArray_0(this: int64): int64
+	return (do local jv_t0: int64 = BasicArrayList__uget_arrayUtil(this) local jv_t1: int64 = BasicArrayList__uget_objectArray(this) local jv_t2: int64 = BasicArrayList__uget_currentIndex(this) in jm_copyOf_2__hAI(jv_t0, jv_t1, jv_t2) end)
+end
+function BasicArrayList__m_toArrayType_1__pA(this: int64, p_objectArray: int64): int64
+	local l_objectArray: int64 = p_objectArray
+	if (do local jl_t0: int64 = jr_alen(l_objectArray) in (jl_t0 < BasicArrayList__uget_currentIndex(this)) end) then
+		return (do local jv_t1: int64 = BasicArrayList__uget_arrayUtil(this) local jv_t2: int64 = BasicArrayList__uget_objectArray(this) local jv_t3: int64 = BasicArrayList__uget_currentIndex(this) local jv_t4: int64 = jr_classNameOf(l_objectArray) in jm_copyOfType_3__hAIU(jv_t1, jv_t2, jv_t3, jv_t4) end)
+	end
+	do local jv_t5: int64 = BasicArrayList__uget_objectArray(this) local jv_t6: int64 = l_objectArray local jv_t7: int64 = BasicArrayList__uget_currentIndex(this) jr_arraycopy(jv_t5, 0, jv_t6, 0, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t8: int64 = jr_alen(l_objectArray) in (jl_t8 > BasicArrayList__uget_currentIndex(this)) end) then
+		jr_aset(l_objectArray, BasicArrayList__uget_currentIndex(this), 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return l_objectArray
+end
+function BasicArrayList__m_clone_0(this: int64): int64
+	local l_size: int64 = jm_size_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = BasicArrayListS__new_1(l_size)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_anyType: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N73795: boolean = true
+		while true do
+			if (not jfirst_N73795) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N73795 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_anyType = jr_aget(BasicArrayList__uget_objectArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_add_1__hO(l_list, l_anyType)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_list
+end
+function BasicArrayList__m_toString_0(this: int64): int64
+	local l_COMMA_SEP: int64 = jgetf_COMMA_SEP(CommonSeps__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N74097: boolean = true
+		while true do
+			if (not jfirst_N74097) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N74097 = false
+			if (not (l_index < BasicArrayList__uget_currentIndex(this))) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, jm_toString_0(jr_aget(BasicArrayList__uget_objectArray(this), l_index)))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_stringBuffer, l_COMMA_SEP)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

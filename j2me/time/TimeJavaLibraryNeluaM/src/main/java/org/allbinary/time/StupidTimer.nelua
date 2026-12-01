@@ -1,0 +1,114 @@
+-- jpackage org.allbinary.time
+-- jclass StupidTimer extends Object
+-- jfield StupidTimer logUtil commonStrings nullUtil threadObjectUtil
+global StupidTimer__sinit: int64 = 0
+function StupidTimer__clinit(): int64
+	if (StupidTimer__sinit ~= 0) then
+		return 0
+	end
+	StupidTimer__sinit = 1
+	Object__clinit()
+	return 0
+end
+function StupidTimer__initFields(this: int64): int64
+	StupidTimer__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StupidTimer__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StupidTimer__uset_nullUtil(this, NullUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	StupidTimer__uset_threadObjectUtil(this, ThreadObjectUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StupidTimer__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return StupidTimer__initFields(this)
+end
+function StupidTimer__new_0(): int64
+	StupidTimer__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StupidTimer local jv_t1: int64 = jsize_StupidTimer in jnew(jv_t0, jv_t1) end)
+	StupidTimer__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StupidTimer__m_visitBool_1__pO(this: int64, p_visitorInterface: int64): int64
+	local l_visitorInterface: int64 = p_visitorInterface
+	local l_result: int64 = jm_visit_1__hU(l_visitorInterface, jgetf_NULL_OBJECT(StupidTimer__uget_nullUtil(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_result2: int64 = jm_booleanValue_0(l_result)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_result2
+end
+function StupidTimer__m_visit_2__pOO(this: int64, p_visitorInterface: int64, p_timeDelayHelper: int64): int64
+	local l_visitorInterface: int64 = p_visitorInterface
+	local l_timeDelayHelper: int64 = p_timeDelayHelper
+	local l_tookTooLong: int64 = 0
+	local l_WAITING_FOR: int64 = jr_str("Waiting for: ")
+	do local jv_t2: int64 = jm_toString_0((do local jv_t0: int64 = jm_append_1__hS(StringMaker__new_0(), l_WAITING_FOR) local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_visitorInterface) in jm_append_1__hS(jv_t0, jv_t1) end)) local jv_t3: int64 = this local jv_t4: int64 = jgetf_VISIT(StupidTimer__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_index: int64 = 0
+	while jt(jm_visitBool_1__hO(this, l_visitorInterface)) do
+		if (jirem(l_index, 10) == 0) then
+			do local jv_t5: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), l_WAITING_FOR), l_index)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_VISIT(StupidTimer__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t5, jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		l_index = ji((l_index + 1))
+		do
+			jm_waitObjectFor_2__hOI(StupidTimer__uget_threadObjectUtil(this), this, 1800)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if jt(jm_isTimeTNT_0(l_timeDelayHelper)) then
+			l_tookTooLong = 1
+			break
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(l_tookTooLong) then
+		do local jv_t10: int64 = StupidTimer__uget_logUtil(this) local jv_t11: int64 = jgetf_EXCEPTION(StupidTimer__uget_commonStrings(this)) local jv_t12: int64 = this local jv_t13: int64 = jgetf_VISIT(StupidTimer__uget_commonStrings(this)) local jv_t14: int64 = Exception__new_1(jm_toString_0((do local jv_t8: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Took Too Long: ")) local jv_t9: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_visitorInterface) in jm_append_1__hS(jv_t8, jv_t9) end))) jm_put_4__hSOSO(jv_t10, jv_t11, jv_t12, jv_t13, jv_t14) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		do local jv_t15: int64 = jm_toString_0(l_timeDelayHelper) local jv_t16: int64 = this local jv_t17: int64 = jgetf_VISIT(StupidTimer__uget_commonStrings(this)) PreLogUtil__s_put_3__hSOS(jv_t15, jv_t16, jv_t17) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function StupidTimer__m_stopWaiting_0(this: int64): int64
+	do
+		jm_notifyObject_1__hO(StupidTimer__uget_threadObjectUtil(this), this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

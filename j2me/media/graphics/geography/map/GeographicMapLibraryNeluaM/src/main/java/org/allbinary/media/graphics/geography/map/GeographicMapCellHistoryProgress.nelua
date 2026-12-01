@@ -1,0 +1,92 @@
+-- jpackage org.allbinary.media.graphics.geography.map
+-- jclass GeographicMapCellHistoryProgress extends GeographicMapCellHistoryProgressBase
+-- jfield GeographicMapCellHistoryProgress totalVisitedArray geographicMapCellHistoryArray
+global GeographicMapCellHistoryProgress__sinit: int64 = 0
+function GeographicMapCellHistoryProgress__clinit(): int64
+	if (GeographicMapCellHistoryProgress__sinit ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistoryProgress__sinit = 1
+	GeographicMapCellHistoryProgressBase__clinit()
+	return 0
+end
+function GeographicMapCellHistoryProgress__initFields(this: int64): int64
+	GeographicMapCellHistoryProgress__uset_totalVisitedArray(this, jgetf_NULL_INT_ARRAY(NullUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this, GeographicMapCellHistory__sget_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistoryProgress__init_1(this: int64, p_geographicMapCellHistoryArray: int64): int64
+	local l_geographicMapCellHistoryArray: int64 = p_geographicMapCellHistoryArray
+	GeographicMapCellHistoryProgressBase__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeographicMapCellHistoryProgress__initFields(this)
+	GeographicMapCellHistoryProgress__uset_geographicMapCellHistoryArray(this, l_geographicMapCellHistoryArray)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistoryProgress__new_1(p_geographicMapCellHistoryArray: int64): int64
+	GeographicMapCellHistoryProgress__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeographicMapCellHistoryProgress local jv_t1: int64 = jsize_GeographicMapCellHistoryProgress in jnew(jv_t0, jv_t1) end)
+	GeographicMapCellHistoryProgress__init_1(this, p_geographicMapCellHistoryArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeographicMapCellHistoryProgress__m_init_0(this: int64): int64
+	GeographicMapCellHistoryProgress__uset_totalVisitedArray(this, jr_newArray(jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeographicMapCellHistoryProgress__m_isAnyProgress_0(this: int64): int64
+	local l_isProgressing: int64 = 0
+	local l_size: int64 = jr_alen(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this))
+	local l_currentTotalVisited: int64 = 0
+	local l_totalVisited: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N67496: boolean = true
+		while true do
+			if (not jfirst_N67496) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N67496 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_totalVisited = jm_getTotalVisited_0(jr_aget(GeographicMapCellHistoryProgress__uget_geographicMapCellHistoryArray(this), l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			l_currentTotalVisited = jr_aget(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_currentTotalVisited < l_totalVisited) then
+				l_isProgressing = 1
+				jr_aset(GeographicMapCellHistoryProgress__uget_totalVisitedArray(this), l_index, l_totalVisited)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_isProgressing
+end
+

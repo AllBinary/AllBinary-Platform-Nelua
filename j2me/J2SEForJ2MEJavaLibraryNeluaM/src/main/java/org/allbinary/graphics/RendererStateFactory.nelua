@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.graphics
+-- jclass RendererStateFactory extends Object
+-- jfield RendererStateFactory loaded surfaceChanged
+global RendererStateFactory__sinit: int64 = 0
+global RendererStateFactory__sv_instance: int64 = 0
+function RendererStateFactory__sget_instance(): int64
+	RendererStateFactory__clinit()
+	return RendererStateFactory__sv_instance
+end
+function RendererStateFactory__sset_instance(v: int64): int64
+	RendererStateFactory__clinit()
+	RendererStateFactory__sv_instance = v
+	return v
+end
+function RendererStateFactory__clinit(): int64
+	if (RendererStateFactory__sinit ~= 0) then
+		return 0
+	end
+	RendererStateFactory__sinit = 1
+	Object__clinit()
+	RendererStateFactory__sv_instance = RendererStateFactory__new_0()
+	return 0
+end
+function RendererStateFactory__initFields(this: int64): int64
+	RendererStateFactory__uset_loaded(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RendererStateFactory__uset_surfaceChanged(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RendererStateFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return RendererStateFactory__initFields(this)
+end
+function RendererStateFactory__new_0(): int64
+	RendererStateFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RendererStateFactory local jv_t1: int64 = jsize_RendererStateFactory in jnew(jv_t0, jv_t1) end)
+	RendererStateFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RendererStateFactory__s_getInstance_0(): int64
+	RendererStateFactory__clinit()
+	return RendererStateFactory__sget_instance()
+end
+function RendererStateFactory__m_setLoaded_1__pZ(this: int64, p_loaded: int64): int64
+	local l_loaded: int64 = p_loaded
+	RendererStateFactory__uset_loaded(this, l_loaded)
+	return 0
+end
+function RendererStateFactory__m_isLoaded_0(this: int64): int64
+	return RendererStateFactory__uget_loaded(this)
+end
+function RendererStateFactory__m_setSurfaceChanged_1__pZ(this: int64, p_initialized: int64): int64
+	local l_initialized: int64 = p_initialized
+	RendererStateFactory__uset_surfaceChanged(this, l_initialized)
+	return 0
+end
+function RendererStateFactory__m_isSurfaceChanged_0(this: int64): int64
+	return RendererStateFactory__uget_surfaceChanged(this)
+end
+

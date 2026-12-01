@@ -1,0 +1,113 @@
+-- jpackage org.allbinary.game.input
+-- jclass PlatformFormInputMappingFactory extends Object
+-- jfield PlatformFormInputMappingFactory logUtil inputToGameKeyMapping
+global PlatformFormInputMappingFactory__sinit: int64 = 0
+global PlatformFormInputMappingFactory__sv_instance: int64 = 0
+function PlatformFormInputMappingFactory__sget_instance(): int64
+	PlatformFormInputMappingFactory__clinit()
+	return PlatformFormInputMappingFactory__sv_instance
+end
+function PlatformFormInputMappingFactory__sset_instance(v: int64): int64
+	PlatformFormInputMappingFactory__clinit()
+	PlatformFormInputMappingFactory__sv_instance = v
+	return v
+end
+function PlatformFormInputMappingFactory__clinit(): int64
+	if (PlatformFormInputMappingFactory__sinit ~= 0) then
+		return 0
+	end
+	PlatformFormInputMappingFactory__sinit = 1
+	Object__clinit()
+	PlatformFormInputMappingFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function PlatformFormInputMappingFactory__initFields(this: int64): int64
+	PlatformFormInputMappingFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	PlatformFormInputMappingFactory__uset_inputToGameKeyMapping(this, InputToGameKeyMapping__s_getNullInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PlatformFormInputMappingFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlatformFormInputMappingFactory__initFields(this)
+end
+function PlatformFormInputMappingFactory__new_0(): int64
+	PlatformFormInputMappingFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PlatformFormInputMappingFactory local jv_t1: int64 = jsize_PlatformFormInputMappingFactory in jnew(jv_t0, jv_t1) end)
+	PlatformFormInputMappingFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PlatformFormInputMappingFactory__s_getInstance_0(): int64
+	PlatformFormInputMappingFactory__clinit()
+	if (do local jl_t0: int64 = PlatformFormInputMappingFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		PlatformFormInputMappingFactory__sset_instance(PlatformFormInputMappingFactory__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return PlatformFormInputMappingFactory__sget_instance()
+end
+function PlatformFormInputMappingFactory__m_getOrCreate_0(this: int64): int64
+	while true do
+		if (do local jl_t0: int64 = PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this) in (jl_t0 == InputToGameKeyMapping__s_getNullInstance_0()) end) then
+			local l_inputToGameKeyMapping: int64 = InputToGameKeyMapping__new_0()
+			if (jexc ~= 0) then
+				break
+			end
+			local l_gameKeyFactory: int64 = GameKeyFactory__s_getInstance_0()
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t1: int64 = l_inputToGameKeyMapping local jv_t2: int64 = jgetf_UP(l_gameKeyFactory) local jv_t3: int64 = jgetf_UP(l_gameKeyFactory) jm_add_2__hUU(jv_t1, jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t4: int64 = l_inputToGameKeyMapping local jv_t5: int64 = jgetf_DOWN(l_gameKeyFactory) local jv_t6: int64 = jgetf_DOWN(l_gameKeyFactory) jm_add_2__hUU(jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t7: int64 = l_inputToGameKeyMapping local jv_t8: int64 = jgetf_LEFT(l_gameKeyFactory) local jv_t9: int64 = jgetf_LEFT(l_gameKeyFactory) jm_add_2__hUU(jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t10: int64 = l_inputToGameKeyMapping local jv_t11: int64 = jgetf_RIGHT(l_gameKeyFactory) local jv_t12: int64 = jgetf_RIGHT(l_gameKeyFactory) jm_add_2__hUU(jv_t10, jv_t11, jv_t12) end
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t13: int64 = l_inputToGameKeyMapping local jv_t14: int64 = jgetf_KEY_NUM1(l_gameKeyFactory) local jv_t15: int64 = jgetf_GAME_A(l_gameKeyFactory) jm_add_2__hUU(jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				break
+			end
+			PlatformFormInputMappingFactory__uset_inputToGameKeyMapping(this, l_inputToGameKeyMapping)
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t16: int64 = PlatformFormInputMappingFactory__uget_logUtil(this) local jv_t17: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t18: int64 = this local jv_t19: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t20: int64 = l_e jm_put_4__hSOSU(jv_t16, jv_t17, jv_t18, jv_t19, jv_t20) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return PlatformFormInputMappingFactory__uget_inputToGameKeyMapping(this)
+end
+

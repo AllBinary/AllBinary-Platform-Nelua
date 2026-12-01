@@ -1,0 +1,341 @@
+-- jpackage org.allbinary.image.opengles
+-- jclass OpenGLESGL11VBOImage extends OpenGLESImage
+-- jfield OpenGLESGL11VBOImage glUtil textureVertexFloatBuffer regionRectangleFloatArray regionRectangleVertexFloatBuffer regionTextureRectangleFloatArray regionTextureVertexFloatBuffer
+global OpenGLESGL11VBOImage__sinit: int64 = 0
+function OpenGLESGL11VBOImage__clinit(): int64
+	if (OpenGLESGL11VBOImage__sinit ~= 0) then
+		return 0
+	end
+	OpenGLESGL11VBOImage__sinit = 1
+	OpenGLESImage__clinit()
+	return 0
+end
+function OpenGLESGL11VBOImage__initFields(this: int64): int64
+	OpenGLESGL11VBOImage__uset_glUtil(this, GLUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLESGL11VBOImage__uset_textureVertexFloatBuffer(this, jm_asFloatBuffer_0((do local jv_t0: int64 = ByteBuffer__s_allocateDirect_1__hI(ji((ji((4 * 4)) * 2))) local jv_t1: int64 = ByteOrder__s_nativeOrder_0() in jm_order_1__hU(jv_t0, jv_t1) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = this local jv_t4: int64 = (do local ja_t2: [12]int64 = {jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0), jd(0.0)} in jr_arrayOfN((@*[0]int64)(&ja_t2), 12) end) OpenGLESGL11VBOImage__uset_regionRectangleFloatArray(jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLESGL11VBOImage__uset_regionRectangleVertexFloatBuffer(this, jm_asFloatBuffer_0((do local jv_t5: int64 = ByteBuffer__s_allocateDirect_1__hI(ji((ji((4 * 4)) * 3))) local jv_t6: int64 = ByteOrder__s_nativeOrder_0() in jm_order_1__hU(jv_t5, jv_t6) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLESGL11VBOImage__uset_regionTextureRectangleFloatArray(this, jr_newArray(8))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLESGL11VBOImage__uset_regionTextureVertexFloatBuffer(this, jm_asFloatBuffer_0((do local jv_t7: int64 = ByteBuffer__s_allocateDirect_1__hI(ji((ji((4 * 4)) * 2))) local jv_t8: int64 = ByteOrder__s_nativeOrder_0() in jm_order_1__hU(jv_t7, jv_t8) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLESGL11VBOImage__init_3(this: int64, p_image: int64, p_bitmapFactory: int64, p_textureFactory: int64): int64
+	local l_image: int64 = p_image
+	local l_bitmapFactory: int64 = p_bitmapFactory
+	local l_textureFactory: int64 = p_textureFactory
+	OpenGLESImage__init_3(this, l_image, l_bitmapFactory, l_textureFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OpenGLESGL11VBOImage__initFields(this)
+	jm_initVertices_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = OpenGLESGL11VBOImage__uget_regionRectangleVertexFloatBuffer(this) local jv_t1: int64 = FloatBuffer__s_wrap_1__hA(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this)) jm_put_1__hU(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = OpenGLESGL11VBOImage__uget_regionTextureVertexFloatBuffer(this) local jv_t3: int64 = FloatBuffer__s_wrap_1__hA(OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this)) jm_put_1__hU(jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLESGL11VBOImage__new_3(p_image: int64, p_bitmapFactory: int64, p_textureFactory: int64): int64
+	OpenGLESGL11VBOImage__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OpenGLESGL11VBOImage local jv_t1: int64 = jsize_OpenGLESGL11VBOImage in jnew(jv_t0, jv_t1) end)
+	OpenGLESGL11VBOImage__init_3(this, p_image, p_bitmapFactory, p_textureFactory)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OpenGLESGL11VBOImage__m_initVertices_0(this: int64): int64
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(0.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(1.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(1.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(1.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(0.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(0.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(1.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_1__hD(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this), jd(0.0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_rewind_0(OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLESGL11VBOImage__m_set_1__pO(this: int64, p_gl: int64): int64
+	local l_gl: int64 = p_gl
+	local l_gl10: int64 = l_gl
+	if jt(OpenGLESImage__m_initTexture_1__hO(this, l_gl10)) then
+		do local jv_t0: int64 = OpenGLESGL11VBOImage__uget_textureFactory(this) local jv_t1: int64 = l_gl10 local jv_t2: int64 = GL10__sget_GL_TEXTURE_2D() local jv_t3: int64 = this jm_load_6__hOIIOIZ(jv_t0, jv_t1, jv_t2, 0, jv_t3, 0, 1) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_glDisable_1__hI(l_gl10, GL10__sget_GL_TEXTURE_2D())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_logError_2__hOO(OpenGLLogUtil__s_getInstance_0(), l_gl10, this)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function OpenGLESGL11VBOImage__m_drawRegion_9__pOIDDDDIII(this: int64, p_gl: int64, p_viewHeight: int64, p_x_src: int64, p_y_src: int64, p_width: int64, p_height: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_gl: int64 = p_gl
+	local l_viewHeight: int64 = p_viewHeight
+	local l_x_src: int64 = p_x_src
+	local l_y_src: int64 = p_y_src
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jr_aset(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 0, jd2f(jl2d(l_x)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 7, jd2f(jl2d(ji((l_viewHeight - l_y)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t1: int64 = jd2f(jd((jf(jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 7)) - jf(l_height)))) jr_aset(jv_t0, 1, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 3, jd2f(jd((jf(jd2f(jl2d(l_x))) + jf(l_width)))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t3: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 1) jr_aset(jv_t2, 4, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 6, jd2f(jl2d(l_x)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t5: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 3) jr_aset(jv_t4, 9, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t7: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 7) jr_aset(jv_t6, 10, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t9: int64 = jd2f(jd((jf(l_x_src) / jf(jd2f(jl2d(jm_getWidth_0(this))))))) jr_aset(jv_t8, 0, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t11: int64 = jd2f(jd((jf((jd2f(jd((jf(l_y_src) + jf(l_height)))))) / jf(jd2f(jl2d(jm_getHeight_0(this))))))) jr_aset(jv_t10, 1, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t13: int64 = jd2f(jd((jf((jd2f(jd((jf(l_x_src) + jf(l_width)))))) / jf(jd2f(jl2d(jm_getWidth_0(this))))))) jr_aset(jv_t12, 2, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t15: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this), 1) jr_aset(jv_t14, 3, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t16: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t17: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this), 0) jr_aset(jv_t16, 4, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t19: int64 = jd2f(jd((jf(l_y_src) / jf(jd2f(jl2d(jm_getHeight_0(this))))))) jr_aset(jv_t18, 5, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t20: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t21: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this), 2) jr_aset(jv_t20, 6, jv_t21) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t22: int64 = OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this) local jv_t23: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionTextureRectangleFloatArray(this), 5) jr_aset(jv_t22, 7, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = OpenGLESGL11VBOImage__uget_glUtil(this) local jv_t25: int64 = OpenGLESGL11VBOImage__uget_regionRectangleVertexFloatBuffer(this) jm_position_2__hOI(jv_t24, jv_t25, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = l_gl local jv_t27: int64 = GL10__sget_GL_FLOAT() local jv_t28: int64 = OpenGLESGL11VBOImage__uget_regionRectangleVertexFloatBuffer(this) jm_glVertexPointer_4__hIIIO(jv_t26, 3, jv_t27, 0, jv_t28) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glEnableClientState_1__hI(l_gl, GL10__sget_GL_VERTEX_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t29: int64 = l_gl local jv_t30: int64 = GL10__sget_GL_TEXTURE_2D() local jv_t31: int64 = jgetf_textureID(OpenGLESGL11VBOImage__uget_openGLESImageProperties(this)) jm_glBindTexture_2__hII(jv_t29, jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glEnableClientState_1__hI(l_gl, GL10__sget_GL_TEXTURE_COORD_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t32: int64 = OpenGLESGL11VBOImage__uget_glUtil(this) local jv_t33: int64 = OpenGLESGL11VBOImage__uget_regionTextureVertexFloatBuffer(this) jm_position_2__hOI(jv_t32, jv_t33, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t34: int64 = l_gl local jv_t35: int64 = GL10__sget_GL_FLOAT() local jv_t36: int64 = OpenGLESGL11VBOImage__uget_regionTextureVertexFloatBuffer(this) jm_glTexCoordPointer_4__hIIIO(jv_t34, 2, jv_t35, 0, jv_t36) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDrawArrays_3__hIII(l_gl, GL10__sget_GL_TRIANGLE_STRIP(), 0, 4)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDisableClientState_1__hI(l_gl, GL10__sget_GL_VERTEX_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDisableClientState_1__hI(l_gl, GL10__sget_GL_TEXTURE_COORD_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDisable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OpenGLESGL11VBOImage__m_draw_4__pOIII(this: int64, p_gl: int64, p_x: int64, p_y: int64, p_z: int64): int64
+	local l_gl: int64 = p_gl
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_z: int64 = p_z
+	jr_aset(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 0, jd2f(jl2d(l_x)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t1: int64 = jd2f(jl2d((ji((jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0()) - l_y))))) jr_aset(jv_t0, 7, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t4: int64 = jd2f(jd((do local jl_t2: float64 = jf(jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 7)) in (jl_t2 - jf(jd2f(jl2d(jm_getHeight_0(this))))) end))) jr_aset(jv_t3, 1, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t5: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t6: int64 = jd2f(jl2d((ji((l_x + jm_getWidth_0(this)))))) jr_aset(jv_t5, 3, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t8: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 1) jr_aset(jv_t7, 4, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jr_aset(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 6, jd2f(jl2d(l_x)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t10: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 3) jr_aset(jv_t9, 9, jv_t10) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t11: int64 = OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this) local jv_t12: int64 = jr_aget(OpenGLESGL11VBOImage__uget_regionRectangleFloatArray(this), 7) jr_aset(jv_t11, 10, jv_t12) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t13: int64 = OpenGLESGL11VBOImage__uget_glUtil(this) local jv_t14: int64 = OpenGLESGL11VBOImage__uget_regionRectangleVertexFloatBuffer(this) jm_position_2__hOI(jv_t13, jv_t14, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_gl local jv_t16: int64 = GL10__sget_GL_FLOAT() local jv_t17: int64 = OpenGLESGL11VBOImage__uget_regionRectangleVertexFloatBuffer(this) jm_glVertexPointer_4__hIIIO(jv_t15, 3, jv_t16, 0, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glEnableClientState_1__hI(l_gl, GL10__sget_GL_VERTEX_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_gl local jv_t19: int64 = GL10__sget_GL_TEXTURE_2D() local jv_t20: int64 = jgetf_textureID(OpenGLESGL11VBOImage__uget_openGLESImageProperties(this)) jm_glBindTexture_2__hII(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glEnableClientState_1__hI(l_gl, GL10__sget_GL_TEXTURE_COORD_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = OpenGLESGL11VBOImage__uget_glUtil(this) local jv_t22: int64 = OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this) jm_position_2__hOI(jv_t21, jv_t22, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t23: int64 = l_gl local jv_t24: int64 = GL10__sget_GL_FLOAT() local jv_t25: int64 = OpenGLESGL11VBOImage__uget_textureVertexFloatBuffer(this) jm_glTexCoordPointer_4__hIIIO(jv_t23, 2, jv_t24, 0, jv_t25) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDrawArrays_3__hIII(l_gl, GL10__sget_GL_TRIANGLE_STRIP(), 0, 4)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDisableClientState_1__hI(l_gl, GL10__sget_GL_VERTEX_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDisableClientState_1__hI(l_gl, GL10__sget_GL_TEXTURE_COORD_ARRAY())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_glDisable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

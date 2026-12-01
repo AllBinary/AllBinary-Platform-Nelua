@@ -1,0 +1,110 @@
+-- jpackage org.allbinary.graphics.color
+-- jclass SmallBasicColorCacheFactory extends Object
+-- jfield SmallBasicColorCacheFactory SIZE INDEX_TO_COLOR BASIC_COLOR_ARRAY colorIndex
+global SmallBasicColorCacheFactory__sinit: int64 = 0
+global SmallBasicColorCacheFactory__sv_instance: int64 = 0
+function SmallBasicColorCacheFactory__sget_instance(): int64
+	SmallBasicColorCacheFactory__clinit()
+	return SmallBasicColorCacheFactory__sv_instance
+end
+function SmallBasicColorCacheFactory__sset_instance(v: int64): int64
+	SmallBasicColorCacheFactory__clinit()
+	SmallBasicColorCacheFactory__sv_instance = v
+	return v
+end
+function SmallBasicColorCacheFactory__clinit(): int64
+	if (SmallBasicColorCacheFactory__sinit ~= 0) then
+		return 0
+	end
+	SmallBasicColorCacheFactory__sinit = 1
+	Object__clinit()
+	SmallBasicColorCacheFactory__sv_instance = SmallBasicColorCacheFactory__new_0()
+	return 0
+end
+function SmallBasicColorCacheFactory__initFields(this: int64): int64
+	SmallBasicColorCacheFactory__uset_SIZE(this, 255)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallBasicColorCacheFactory__uset_INDEX_TO_COLOR(this, jr_newArray(SmallBasicColorCacheFactory__uget_SIZE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallBasicColorCacheFactory__uset_BASIC_COLOR_ARRAY(this, jr_newArray(SmallBasicColorCacheFactory__uget_SIZE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallBasicColorCacheFactory__uset_colorIndex(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SmallBasicColorCacheFactory__s_getInstance_0(): int64
+	SmallBasicColorCacheFactory__clinit()
+	return SmallBasicColorCacheFactory__sget_instance()
+end
+function SmallBasicColorCacheFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallBasicColorCacheFactory__initFields(this)
+	return 0
+end
+function SmallBasicColorCacheFactory__new_0(): int64
+	SmallBasicColorCacheFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SmallBasicColorCacheFactory local jv_t1: int64 = jsize_SmallBasicColorCacheFactory in jnew(jv_t0, jv_t1) end)
+	SmallBasicColorCacheFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SmallBasicColorCacheFactory__m_add_1__pO(this: int64, p_basicDefaultColor: int64): int64
+	local l_basicDefaultColor: int64 = p_basicDefaultColor
+	do local jv_t0: int64 = SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this) local jv_t1: int64 = SmallBasicColorCacheFactory__uget_colorIndex(this) local jv_t2: int64 = l_basicDefaultColor jr_aset(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this) local jv_t4: int64 = SmallBasicColorCacheFactory__uget_colorIndex(this) local jv_t5: int64 = jm_intValue_0(l_basicDefaultColor) jr_aset(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	SmallBasicColorCacheFactory__uset_colorIndex(this, ji((SmallBasicColorCacheFactory__uget_colorIndex(this) + 1)))
+	return 0
+end
+function SmallBasicColorCacheFactory__m_getAndOrCreate_1__pI(this: int64, p_colorAsInt: int64): int64
+	local l_colorAsInt: int64 = p_colorAsInt
+	local l_basicColor: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N66862: boolean = true
+		while true do
+			if (not jfirst_N66862) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N66862 = false
+			if (not (l_index < SmallBasicColorCacheFactory__uget_SIZE(this))) then
+				break
+			end
+			if (jr_aget(SmallBasicColorCacheFactory__uget_INDEX_TO_COLOR(this), l_index) == l_colorAsInt) then
+				return jr_aget(SmallBasicColorCacheFactory__uget_BASIC_COLOR_ARRAY(this), l_index)
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_ALPHA_MASK: int64 = ji(4278190080)
+	l_basicColor = (do local jv_t0: int64 = BasicColorFactory__s_getInstance_0() local jv_t1: int64 = (l_colorAsInt & l_ALPHA_MASK) local jv_t2: int64 = (l_colorAsInt & 16777215) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_createInstanceAN_3__hIIS(jv_t0, jv_t1, jv_t2, jv_t3) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_add_1__hO(this, l_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_basicColor
+end
+

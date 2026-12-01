@@ -1,0 +1,77 @@
+-- jpackage org.allbinary.input.automation.module
+-- jclass AbstractInputAutomationFactory extends InputAutomationModuleFactoryInterface
+-- jfield AbstractInputAutomationFactory name jPanel helpSet
+global AbstractInputAutomationFactory__sinit: int64 = 0
+function AbstractInputAutomationFactory__clinit(): int64
+	if (AbstractInputAutomationFactory__sinit ~= 0) then
+		return 0
+	end
+	AbstractInputAutomationFactory__sinit = 1
+	InputAutomationModuleFactoryInterface__clinit()
+	return 0
+end
+function AbstractInputAutomationFactory__initFields(this: int64): int64
+	return 0
+end
+function AbstractInputAutomationFactory__init_3(this: int64, p_name: int64, p_jPanel: int64, p_helpSet: int64): int64
+	local l_name: int64 = p_name
+	local l_jPanel: int64 = p_jPanel
+	local l_helpSet: int64 = p_helpSet
+	InputAutomationModuleFactoryInterface__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbstractInputAutomationFactory__initFields(this)
+	AbstractInputAutomationFactory__uset_name(this, l_name)
+	AbstractInputAutomationFactory__uset_jPanel(this, l_jPanel)
+	AbstractInputAutomationFactory__uset_helpSet(this, l_helpSet)
+	return 0
+end
+function AbstractInputAutomationFactory__new_3(p_name: int64, p_jPanel: int64, p_helpSet: int64): int64
+	AbstractInputAutomationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbstractInputAutomationFactory local jv_t1: int64 = jsize_AbstractInputAutomationFactory in jnew(jv_t0, jv_t1) end)
+	AbstractInputAutomationFactory__init_3(this, p_name, p_jPanel, p_helpSet)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbstractInputAutomationFactory__init_2(this: int64, p_name: int64, p_jPanel: int64): int64
+	local l_name: int64 = p_name
+	local l_jPanel: int64 = p_jPanel
+	InputAutomationModuleFactoryInterface__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbstractInputAutomationFactory__initFields(this)
+	AbstractInputAutomationFactory__uset_name(this, l_name)
+	AbstractInputAutomationFactory__uset_jPanel(this, l_jPanel)
+	local l_url: int64 = jm_getResource_1__hS(jr_classNameOf(this), jr_str("/help/Help.hs"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AbstractInputAutomationFactory__uset_helpSet(this, jm_getHelpSet_1__hO(JavaHelpUtil__s_getInstance_0(), l_url))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AbstractInputAutomationFactory__new_2(p_name: int64, p_jPanel: int64): int64
+	AbstractInputAutomationFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AbstractInputAutomationFactory local jv_t1: int64 = jsize_AbstractInputAutomationFactory in jnew(jv_t0, jv_t1) end)
+	AbstractInputAutomationFactory__init_2(this, p_name, p_jPanel)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AbstractInputAutomationFactory__m_getName_0(this: int64): int64
+	return AbstractInputAutomationFactory__uget_name(this)
+end
+function AbstractInputAutomationFactory__m_getConfigurationJPanel_0(this: int64): int64
+	return AbstractInputAutomationFactory__uget_jPanel(this)
+end
+function AbstractInputAutomationFactory__m_getHelpSet_0(this: int64): int64
+	return AbstractInputAutomationFactory__uget_helpSet(this)
+end
+

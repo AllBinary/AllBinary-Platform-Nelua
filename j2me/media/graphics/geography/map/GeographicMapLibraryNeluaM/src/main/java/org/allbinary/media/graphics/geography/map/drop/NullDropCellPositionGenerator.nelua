@@ -1,0 +1,46 @@
+-- jpackage org.allbinary.media.graphics.geography.map.drop
+-- jclass NullDropCellPositionGenerator extends BaseDropCellPositionGenerator
+global NullDropCellPositionGenerator__sinit: int64 = 0
+global NullDropCellPositionGenerator__sv_instance: int64 = 0
+function NullDropCellPositionGenerator__sget_instance(): int64
+	NullDropCellPositionGenerator__clinit()
+	return NullDropCellPositionGenerator__sv_instance
+end
+function NullDropCellPositionGenerator__sset_instance(v: int64): int64
+	NullDropCellPositionGenerator__clinit()
+	NullDropCellPositionGenerator__sv_instance = v
+	return v
+end
+function NullDropCellPositionGenerator__clinit(): int64
+	if (NullDropCellPositionGenerator__sinit ~= 0) then
+		return 0
+	end
+	NullDropCellPositionGenerator__sinit = 1
+	BaseDropCellPositionGenerator__clinit()
+	NullDropCellPositionGenerator__sv_instance = NullDropCellPositionGenerator__new_0()
+	return 0
+end
+function NullDropCellPositionGenerator__initFields(this: int64): int64
+	return 0
+end
+function NullDropCellPositionGenerator__init_0(this: int64): int64
+	BaseDropCellPositionGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NullDropCellPositionGenerator__initFields(this)
+end
+function NullDropCellPositionGenerator__new_0(): int64
+	NullDropCellPositionGenerator__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NullDropCellPositionGenerator local jv_t1: int64 = jsize_NullDropCellPositionGenerator in jnew(jv_t0, jv_t1) end)
+	NullDropCellPositionGenerator__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function NullDropCellPositionGenerator__s_getInstance_0(): int64
+	NullDropCellPositionGenerator__clinit()
+	return NullDropCellPositionGenerator__sget_instance()
+end
+

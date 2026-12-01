@@ -1,0 +1,118 @@
+-- jpackage org.allbinary.android
+-- jclass AndroidServicesUtil extends Object
+-- jfield AndroidServicesUtil logUtil resourceUtil SERVICE_LIMIT_MAX IS_SERVICE_RUNNING SERVICE_NOT_FOUND_RUNNING
+global AndroidServicesUtil__sinit: int64 = 0
+global AndroidServicesUtil__sv_instance: int64 = 0
+function AndroidServicesUtil__sget_instance(): int64
+	AndroidServicesUtil__clinit()
+	return AndroidServicesUtil__sv_instance
+end
+function AndroidServicesUtil__sset_instance(v: int64): int64
+	AndroidServicesUtil__clinit()
+	AndroidServicesUtil__sv_instance = v
+	return v
+end
+function AndroidServicesUtil__clinit(): int64
+	if (AndroidServicesUtil__sinit ~= 0) then
+		return 0
+	end
+	AndroidServicesUtil__sinit = 1
+	Object__clinit()
+	AndroidServicesUtil__sv_instance = AndroidServicesUtil__new_0()
+	return 0
+end
+function AndroidServicesUtil__initFields(this: int64): int64
+	AndroidServicesUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidServicesUtil__uset_resourceUtil(this, ResourceUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidServicesUtil__uset_SERVICE_LIMIT_MAX(this, 1000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidServicesUtil__uset_IS_SERVICE_RUNNING(this, jr_str("isServiceRunning"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AndroidServicesUtil__uset_SERVICE_NOT_FOUND_RUNNING(this, jr_str("Service not found Running: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AndroidServicesUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return AndroidServicesUtil__initFields(this)
+end
+function AndroidServicesUtil__new_0(): int64
+	AndroidServicesUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AndroidServicesUtil local jv_t1: int64 = jsize_AndroidServicesUtil in jnew(jv_t0, jv_t1) end)
+	AndroidServicesUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function AndroidServicesUtil__s_getInstance_0(): int64
+	AndroidServicesUtil__clinit()
+	return AndroidServicesUtil__sget_instance()
+end
+function AndroidServicesUtil__m_isServiceRunning_1__pS(this: int64, p_name: int64): int64
+	local l_name: int64 = p_name
+	local l_activityManager: int64 = (do local jv_t0: int64 = jm_getContext_0(AndroidServicesUtil__uget_resourceUtil(this)) local jv_t1: int64 = Context__sget_ACTIVITY_SERVICE() in jm_getSystemService_1__hU(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_runningServicesList: int64 = jm_getRunningServices_1__hI(l_activityManager, AndroidServicesUtil__uget_SERVICE_LIMIT_MAX(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_runningServiceInfo: int64 = 0
+	local l_serviceComponent: int64 = 0
+	local l_serviceName: int64 = 0
+	local l_size: int64 = jm_size_0(l_runningServicesList)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N77343: boolean = true
+		while true do
+			if (not jfirst_N77343) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N77343 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_runningServiceInfo = jm_get_1__hI(l_runningServicesList, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			l_serviceComponent = jgetf_service(l_runningServiceInfo)
+			l_serviceName = jm_toString_0(l_serviceComponent)
+			if (jexc ~= 0) then
+				break
+			end
+			if (jm_indexOf_1__hS(l_serviceName, l_name) >= 0) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = AndroidServicesUtil__uget_logUtil(this) local jv_t3: int64 = jr_concat(AndroidServicesUtil__uget_SERVICE_NOT_FOUND_RUNNING(this), l_name) local jv_t4: int64 = this local jv_t5: int64 = AndroidServicesUtil__uget_IS_SERVICE_RUNNING(this) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

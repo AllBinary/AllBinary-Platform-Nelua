@@ -1,0 +1,41 @@
+-- jpackage org.allbinary.game.collision
+-- jclass CollisionThreedProcessor extends CollisionProcessor
+global CollisionThreedProcessor__sinit: int64 = 0
+function CollisionThreedProcessor__clinit(): int64
+	if (CollisionThreedProcessor__sinit ~= 0) then
+		return 0
+	end
+	CollisionThreedProcessor__sinit = 1
+	CollisionProcessor__clinit()
+	return 0
+end
+function CollisionThreedProcessor__initFields(this: int64): int64
+	return 0
+end
+function CollisionThreedProcessor__init_0(this: int64): int64
+	CollisionProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CollisionThreedProcessor__initFields(this)
+end
+function CollisionThreedProcessor__new_0(): int64
+	CollisionThreedProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CollisionThreedProcessor local jv_t1: int64 = jsize_CollisionThreedProcessor in jnew(jv_t0, jv_t1) end)
+	CollisionThreedProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CollisionThreedProcessor__m_isCollision_2__pOO(this: int64, p_myLayer: int64, p_myLayer2: int64): int64
+	local l_myLayer: int64 = p_myLayer
+	local l_myLayer2: int64 = p_myLayer2
+	if ((((((do local jl_t0: int64 = jm_getXP_0(l_myLayer2) in (jl_t0 >= jm_getX2_0(l_myLayer)) end) or (do local jl_t1: int64 = jm_getYP_0(l_myLayer2) in (jl_t1 >= jm_getY2_0(l_myLayer)) end)) or (do local jl_t2: int64 = jm_getX2_0(l_myLayer2) in (jl_t2 <= jm_getXP_0(l_myLayer)) end)) or (do local jl_t3: int64 = jm_getY2_0(l_myLayer2) in (jl_t3 <= jm_getYP_0(l_myLayer)) end)) or (do local jl_t4: int64 = jm_getZP_0(l_myLayer2) in (jl_t4 < jm_getZ2_0(l_myLayer)) end)) or (do local jl_t5: int64 = jm_getZ2_0(l_myLayer2) in (jl_t5 > jm_getZP_0(l_myLayer)) end)) then
+		return 0
+	else
+		return 1
+	end
+	return 0
+end
+

@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.bundle.logic.system.loader
+-- jclass CryptServiceFactory extends Object implements ServiceFactory
+-- jfield CryptServiceFactory logUtil commonStrings cryptService
+global CryptServiceFactory__sinit: int64 = 0
+function CryptServiceFactory__clinit(): int64
+	if (CryptServiceFactory__sinit ~= 0) then
+		return 0
+	end
+	CryptServiceFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function CryptServiceFactory__initFields(this: int64): int64
+	CryptServiceFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CryptServiceFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	CryptServiceFactory__uset_cryptService(this, CryptService__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CryptServiceFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CryptServiceFactory__initFields(this)
+	return 0
+end
+function CryptServiceFactory__new_0(): int64
+	CryptServiceFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CryptServiceFactory local jv_t1: int64 = jsize_CryptServiceFactory in jnew(jv_t0, jv_t1) end)
+	CryptServiceFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CryptServiceFactory__m_getService_2__pOO(this: int64, p_bundle: int64, p_registration: int64): int64
+	local l_bundle: int64 = p_bundle
+	local l_registration: int64 = p_registration
+	do local jv_t0: int64 = CryptServiceFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_START(CryptServiceFactory__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getService") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CryptServiceFactory__uget_cryptService(this)
+end
+function CryptServiceFactory__m_ungetService_3__pOOO(this: int64, p_bundle: int64, p_registration: int64, p_service: int64): int64
+	local l_bundle: int64 = p_bundle
+	local l_registration: int64 = p_registration
+	local l_service: int64 = p_service
+	return 0
+end
+

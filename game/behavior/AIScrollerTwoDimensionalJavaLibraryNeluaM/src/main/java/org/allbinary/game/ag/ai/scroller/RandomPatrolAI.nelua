@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.game.ag.ai.scroller
+-- jclass RandomPatrolAI extends BasePatrolAI
+-- jfield RandomPatrolAI changedDirection
+global RandomPatrolAI__sinit: int64 = 0
+function RandomPatrolAI__clinit(): int64
+	if (RandomPatrolAI__sinit ~= 0) then
+		return 0
+	end
+	RandomPatrolAI__sinit = 1
+	BasePatrolAI__clinit()
+	return 0
+end
+function RandomPatrolAI__initFields(this: int64): int64
+	RandomPatrolAI__uset_changedDirection(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RandomPatrolAI__init_3(this: int64, p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	BasePatrolAI__init_3(this, l_hashtable, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RandomPatrolAI__initFields(this)
+	jm_updateRandomDistance_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RandomPatrolAI__new_3(p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	RandomPatrolAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RandomPatrolAI local jv_t1: int64 = jsize_RandomPatrolAI in jnew(jv_t0, jv_t1) end)
+	RandomPatrolAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RandomPatrolAI__m_updateRandomDistance_0(this: int64): int64
+	RandomPatrolAI__uset_currentDistance(this, (do local jv_t0: int64 = MyRandomFactory__s_getInstance_0() local jv_t1: int64 = jm_intValue_0(RandomPatrolAI__uget_maxDistance(this)) in jm_getAbsoluteNextInt_1__hI(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RandomPatrolAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	BasePatrolAI__m_update_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasePatrolAI__m_processKeyAI_1__hU(this, RandomPatrolAI__uget_keyDirection(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(RandomPatrolAI__uget_changedDirection(this)) then
+		BasePatrolAI__m_processKeyAI_1__hI(this, Canvas__sget_KEY_NUM1())
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_updateRandomDistance_0(this)
+		if (jexc ~= 0) then
+			return 0
+		end
+		RandomPatrolAI__uset_changedDirection(this, 0)
+	end
+	return 0
+end
+function RandomPatrolAI__m_nextDirection_0(this: int64): int64
+	BasePatrolAI__m_nextDirection_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RandomPatrolAI__uset_changedDirection(this, 1)
+	return 0
+end
+

@@ -1,0 +1,144 @@
+-- jpackage org.allbinary.game.displayable.canvas
+-- jclass GameInputMappingInstructionsCanvas extends GameCommandCanvas
+-- jfield GameInputMappingInstructionsCanvas drawStringUtil TITLE instructions colorFillPaintable anchor
+global GameInputMappingInstructionsCanvas__sinit: int64 = 0
+global GameInputMappingInstructionsCanvas__sv_DISPLAY: int64 = 0
+function GameInputMappingInstructionsCanvas__sget_DISPLAY(): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	return GameInputMappingInstructionsCanvas__sv_DISPLAY
+end
+function GameInputMappingInstructionsCanvas__sset_DISPLAY(v: int64): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	GameInputMappingInstructionsCanvas__sv_DISPLAY = v
+	return v
+end
+global GameInputMappingInstructionsCanvas__sv_CLOSE: int64 = 0
+function GameInputMappingInstructionsCanvas__sget_CLOSE(): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	return GameInputMappingInstructionsCanvas__sv_CLOSE
+end
+function GameInputMappingInstructionsCanvas__sset_CLOSE(v: int64): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	GameInputMappingInstructionsCanvas__sv_CLOSE = v
+	return v
+end
+global GameInputMappingInstructionsCanvas__sv_NAME: int64 = 0
+function GameInputMappingInstructionsCanvas__sget_NAME(): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	return GameInputMappingInstructionsCanvas__sv_NAME
+end
+function GameInputMappingInstructionsCanvas__sset_NAME(v: int64): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	GameInputMappingInstructionsCanvas__sv_NAME = v
+	return v
+end
+function GameInputMappingInstructionsCanvas__clinit(): int64
+	if (GameInputMappingInstructionsCanvas__sinit ~= 0) then
+		return 0
+	end
+	GameInputMappingInstructionsCanvas__sinit = 1
+	GameCommandCanvas__clinit()
+	GameInputMappingInstructionsCanvas__sv_DISPLAY = (do local jv_t0: int64 = jr_str("Help") local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t2: int64 = Command__sget_SCREEN() in Command__new_4(jv_t0, jv_t1, jv_t2, 1) end)
+	GameInputMappingInstructionsCanvas__sv_CLOSE = (do local jv_t3: int64 = jr_str("Close") local jv_t4: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_t5: int64 = Command__sget_SCREEN() in Command__new_4(jv_t3, jv_t4, jv_t5, 1) end)
+	GameInputMappingInstructionsCanvas__sv_NAME = jr_str("GameInputMappingInstructionsCanvas")
+	return 0
+end
+function GameInputMappingInstructionsCanvas__initFields(this: int64): int64
+	GameInputMappingInstructionsCanvas__uset_drawStringUtil(this, DrawStringUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMappingInstructionsCanvas__uset_TITLE(this, jr_str("Input Instructions"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t1: int64 = this local jv_t2: int64 = (do local ja_t0: [15]int64 = {jr_str("Add Input Mapping:"), jr_str("1. Select the desired action by generating a currently defined input for a given action."), jr_str("(Example: Press the '1' key to select the Fire action)"), jr_str("2. Make the newly desired input for the selected action."), jr_str("(Example: Press 'f' to add it to the selected action)"), jr_str("Note: If the input is already mapped to another action then it will not be added. You"), jr_str("will need to deleted from the other action before adding it to another."), jr_str("Warning: Not all keys map for a given platform and show as Unknown."), jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()), jr_str("Remove Input Mapping:"), jr_str("1. Select the desired action by generating a currently defined input for a given action."), jr_str("(Example: Press the key '1' to select the Fire action)"), jr_str("2. Select a mapped input for the selected action."), jr_str("(Example: Press the key '1' to select the '1' key input for the selected Fire action)"), jr_str("3. Press the Delete Key.")} in jr_arrayOfN((@*[0]int64)(&ja_t0), 15) end) GameInputMappingInstructionsCanvas__uset_instructions(jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMappingInstructionsCanvas__uset_anchor(this, Anchor__sget_TOP_LEFT())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMappingInstructionsCanvas__init_2(this: int64, p_commandListener: int64, p_allBinaryGameLayerManager: int64): int64
+	local l_commandListener: int64 = p_commandListener
+	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+	do local jv_t0: int64 = this local jv_t1: int64 = l_commandListener local jv_t2: int64 = GameInputMappingInstructionsCanvas__sget_NAME() local jv_t3: int64 = jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager) local jv_t4: int64 = jm_getForegroundBasicColor_0(l_allBinaryGameLayerManager) GameCommandCanvas__init_4(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMappingInstructionsCanvas__initFields(this)
+	do local jv_t5: int64 = GameInputMappingInstructionsCanvas__uget_logUtil(this) local jv_t6: int64 = jgetf_START(GameInputMappingInstructionsCanvas__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_CONSTRUCTOR(GameInputMappingInstructionsCanvas__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t5, jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameInputMappingInstructionsCanvas__uset_colorFillPaintable(this, (do local jv_t9: int64 = ColorFillPaintableFactory__s_getInstance_0() local jv_t10: int64 = jm_getBackgroundBasicColor_0(l_allBinaryGameLayerManager) in jm_getInstance_2__hUZ(jv_t9, jv_t10, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMappingInstructionsCanvas__new_2(p_commandListener: int64, p_allBinaryGameLayerManager: int64): int64
+	GameInputMappingInstructionsCanvas__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameInputMappingInstructionsCanvas local jv_t1: int64 = jsize_GameInputMappingInstructionsCanvas in jnew(jv_t0, jv_t1) end)
+	GameInputMappingInstructionsCanvas__init_2(this, p_commandListener, p_allBinaryGameLayerManager)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameInputMappingInstructionsCanvas__m_initCommands_1__pO(this: int64, p_cmdListener: int64): int64
+	local l_cmdListener: int64 = p_cmdListener
+	jm_removeAllCommands_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_addCommand_1__hO(this, GameInputMappingInstructionsCanvas__sget_CLOSE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setCommandListener_1__hO(this, l_cmdListener)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameInputMappingInstructionsCanvas__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_process_1__hO(GameInputMappingInstructionsCanvas__uget_myFontProcessor(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_paint_1__hO(GameInputMappingInstructionsCanvas__uget_colorFillPaintable(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_halfWidth: int64 = jm_getLastHalfWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_beginWidth: int64 = (jishr((do local jv_t0: int64 = jm_getFont_0(l_graphics) local jv_t1: int64 = GameInputMappingInstructionsCanvas__uget_TITLE(this) in jm_stringWidth_1__hS(jv_t0, jv_t1) end), 1))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setColor_1__hU(l_graphics, GameInputMappingInstructionsCanvas__uget_foregroundColor(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t2: int64 = l_graphics local jv_t3: int64 = GameInputMappingInstructionsCanvas__uget_TITLE(this) local jv_t4: int64 = ji((l_halfWidth - l_beginWidth)) local jv_t5: int64 = GameInputMappingInstructionsCanvas__uget_fontHeight(this) local jv_t6: int64 = GameInputMappingInstructionsCanvas__uget_anchor(this) jm_drawString_4__hSIUI(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t7: int64 = GameInputMappingInstructionsCanvas__uget_drawStringUtil(this) local jv_t8: int64 = l_graphics local jv_t9: int64 = GameInputMappingInstructionsCanvas__uget_instructions(this) local jv_t10: int64 = jm_getLastWidth_0(GameInputMappingInstructionsCanvas__uget_displayInfo(this)) local jv_t11: int64 = GameInputMappingInstructionsCanvas__uget_fontHeight(this) local jv_t12: int64 = l_halfWidth local jv_t13: int64 = ji((3 * GameInputMappingInstructionsCanvas__uget_fontHeight(this))) jm_drawCenterStrings_6__hOAIUIU(jv_t7, jv_t8, jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameCommandCanvas__m_paint_1__hO(this, l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

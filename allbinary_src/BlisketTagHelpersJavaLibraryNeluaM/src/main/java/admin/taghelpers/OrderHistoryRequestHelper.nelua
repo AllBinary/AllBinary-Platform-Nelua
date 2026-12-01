@@ -1,0 +1,149 @@
+-- jpackage admin.taghelpers
+-- jclass OrderHistoryRequestHelper extends TagHelper
+-- jfield OrderHistoryRequestHelper logUtil abeClientInformation request id groupId status
+global OrderHistoryRequestHelper__sinit: int64 = 0
+function OrderHistoryRequestHelper__clinit(): int64
+	if (OrderHistoryRequestHelper__sinit ~= 0) then
+		return 0
+	end
+	OrderHistoryRequestHelper__sinit = 1
+	TagHelper__clinit()
+	return 0
+end
+function OrderHistoryRequestHelper__initFields(this: int64): int64
+	OrderHistoryRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryRequestHelper__uset_abeClientInformation(this, ServiceClientInformationInterfaceFactory__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryRequestHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	TagHelper__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryRequestHelper__initFields(this)
+	OrderHistoryRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryRequestHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	OrderHistoryRequestHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_OrderHistoryRequestHelper local jv_t1: int64 = jsize_OrderHistoryRequestHelper in jnew(jv_t0, jv_t1) end)
+	OrderHistoryRequestHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function OrderHistoryRequestHelper__m_getFormData_0(this: int64): int64
+	OrderHistoryRequestHelper__uset_id(this, (do local jv_t0: int64 = OrderHistoryRequestHelper__uget_request(this) local jv_t1: int64 = OrderData__sget_ID() in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryRequestHelper__uset_groupId(this, (do local jv_t2: int64 = OrderHistoryRequestHelper__uget_request(this) local jv_t3: int64 = ShippingMethodData__sget_GROUP() in jm_getParameter_1__hS(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	OrderHistoryRequestHelper__uset_status(this, (do local jv_t4: int64 = OrderHistoryRequestHelper__uget_request(this) local jv_t5: int64 = OrderHistoryData__sget_STATUS() in jm_getParameter_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryRequestHelper__m_setOrderStatus_0(this: int64): int64
+	while true do
+		if ((do local jv_t0: int64 = OrderHistoryRequestHelper__uget_groupId(this) local jv_t1: int64 = jgetf_ZERO(CommonPhoneStrings__s_getInstance_0()) in jm_compareTo_1__hS(jv_t0, jv_t1) end) ~= 0) then
+			if jt((do local jv_t2: int64 = OrderItemsEntityFactory__s_getInstance_0() local jv_t3: int64 = OrderHistoryRequestHelper__uget_id(this) in jm_isEverythingShipped_1__hS(jv_t2, jv_t3) end)) then
+				OrderHistoryRequestHelper__uset_status(this, OrderHistoryData__sget_SHIPPED())
+			else
+				OrderHistoryRequestHelper__uset_status(this, OrderHistoryData__sget_PARTIALLYSHIPPED())
+			end
+		end
+		local l_success: int64 = jr_concat(jr_str("Status successfully set to: "), OrderHistoryRequestHelper__uget_status(this))
+		do local jv_t4: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t5: int64 = OrderHistoryRequestHelper__uget_id(this) local jv_t6: int64 = OrderHistoryRequestHelper__uget_status(this) jm_setStatus_2__hSS(jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(this), jr_str("Success"), this, jr_str("setOrderStatus()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to set order status")
+		if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+			do local jv_t11: int64 = OrderHistoryRequestHelper__uget_logUtil(this) local jv_t12: int64 = jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(this)) local jv_t13: int64 = this local jv_t14: int64 = jr_str("setOrderStatus()") local jv_t15: int64 = l_e jm_put_4__hSOSU(jv_t11, jv_t12, jv_t13, jv_t14, jv_t15) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function OrderHistoryRequestHelper__m_setOrderStatus_1__pS(this: int64, p_newStatus: int64): int64
+	local l_newStatus: int64 = p_newStatus
+	while true do
+		if (l_newStatus == 0) then
+			l_newStatus = OrderHistoryRequestHelper__uget_status(this)
+		end
+		local l_success: int64 = jr_concat(jr_str("Status successfully set to: "), l_newStatus)
+		do local jv_t0: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t1: int64 = OrderHistoryRequestHelper__uget_id(this) local jv_t2: int64 = l_newStatus jm_setStatus_2__hSS(jv_t0, jv_t1, jv_t2) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_orderHistory: int64 = (do local jv_t3: int64 = OrderHistoryEntityFactory__s_getInstance_0() local jv_t4: int64 = OrderHistoryRequestHelper__uget_id(this) in jm_getOrder_1__hS(jv_t3, jv_t4) end)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_process_0(OrderStatusEmail__new_2(OrderHistoryRequestHelper__uget_abeClientInformation(this), l_orderHistory))
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t5: int64 = LogConfigTypes__sget_LOGGING() local jv_t6: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t5, jv_t6) end)) then
+			jm_putF_3__hSOS(OrderHistoryRequestHelper__uget_logUtil(this), jr_str("Success"), this, jr_str("setOrderStatus()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to view order table")
+		if jt((do local jv_t7: int64 = LogConfigTypes__sget_LOGGING() local jv_t8: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t7, jv_t8) end)) then
+			do local jv_t9: int64 = OrderHistoryRequestHelper__uget_logUtil(this) local jv_t10: int64 = jgetf_EXCEPTION(OrderHistoryRequestHelper__uget_commonStrings(this)) local jv_t11: int64 = this local jv_t12: int64 = jr_str("setOrderStatus(newStatus)") local jv_t13: int64 = l_e jm_put_4__hSOSU(jv_t9, jv_t10, jv_t11, jv_t12, jv_t13) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

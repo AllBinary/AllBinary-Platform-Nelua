@@ -1,0 +1,105 @@
+-- jpackage org.allbinary.game.layer
+-- jclass RTSLayerCompositePaintable extends Paintable
+-- jfield RTSLayerCompositePaintable upgradeCost downGradeCost UPGRADE DOWNGRADE upgradableRTSLayerHudPaintable
+global RTSLayerCompositePaintable__sinit: int64 = 0
+function RTSLayerCompositePaintable__clinit(): int64
+	if (RTSLayerCompositePaintable__sinit ~= 0) then
+		return 0
+	end
+	RTSLayerCompositePaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function RTSLayerCompositePaintable__initFields(this: int64): int64
+	RTSLayerCompositePaintable__uset_upgradeCost(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerCompositePaintable__uset_downGradeCost(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerCompositePaintable__uset_UPGRADE(this, jr_str("Up: $"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerCompositePaintable__uset_DOWNGRADE(this, jr_str("Down: $-"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerCompositePaintable__init_1(this: int64, p_upgradableRTSLayerHudPaintable: int64): int64
+	local l_upgradableRTSLayerHudPaintable: int64 = p_upgradableRTSLayerHudPaintable
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RTSLayerCompositePaintable__initFields(this)
+	RTSLayerCompositePaintable__uset_upgradableRTSLayerHudPaintable(this, l_upgradableRTSLayerHudPaintable)
+	return 0
+end
+function RTSLayerCompositePaintable__new_1(p_upgradableRTSLayerHudPaintable: int64): int64
+	RTSLayerCompositePaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RTSLayerCompositePaintable local jv_t1: int64 = jsize_RTSLayerCompositePaintable in jnew(jv_t0, jv_t1) end)
+	RTSLayerCompositePaintable__init_1(this, p_upgradableRTSLayerHudPaintable)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RTSLayerCompositePaintable__m_update_1__pO(this: int64, p_rtsLayer: int64): int64
+	local l_rtsLayer: int64 = p_rtsLayer
+	if jt(jm_isUpgradeable_0(l_rtsLayer)) then
+		jm_setUpgradeCost_1__hS(this, jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = RTSLayerCompositePaintable__uget_UPGRADE(this) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = ji(jm_getUpgradeCost_0(l_rtsLayer)) in jm_appendint_1__hU(jv_t2, jv_t3) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setUpgradeCost_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt(jm_isDowngradeable_0(l_rtsLayer)) then
+		jm_setDownGradeCost_1__hS(this, jm_toString_0((do local jv_t6: int64 = (do local jv_t4: int64 = StringMaker__new_0() local jv_t5: int64 = RTSLayerCompositePaintable__uget_DOWNGRADE(this) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jm_getDowngradeCost_0(l_rtsLayer) in jm_appendint_1__hI(jv_t6, jv_t7) end)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setDownGradeCost_1__hS(this, jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function RTSLayerCompositePaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = jm_getDownGradeCost_0(this) local jv_t2: int64 = jgetf_textX(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)) local jv_t3: int64 = jgetf_costY1(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)) jm_drawString_4__hOIII(jv_t0, jv_t1, jv_t2, jv_t3, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = l_graphics local jv_t5: int64 = jm_getUpgradeCost_0(this) local jv_t6: int64 = jgetf_textX(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)) local jv_t7: int64 = jgetf_costY(RTSLayerCompositePaintable__uget_upgradableRTSLayerHudPaintable(this)) jm_drawString_4__hOIII(jv_t4, jv_t5, jv_t6, jv_t7, 0) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RTSLayerCompositePaintable__m_setUpgradeCost_1__pS(this: int64, p_upgradeCost: int64): int64
+	local l_upgradeCost: int64 = p_upgradeCost
+	RTSLayerCompositePaintable__uset_upgradeCost(this, l_upgradeCost)
+	return 0
+end
+function RTSLayerCompositePaintable__m_getUpgradeCost_0(this: int64): int64
+	return RTSLayerCompositePaintable__uget_upgradeCost(this)
+end
+function RTSLayerCompositePaintable__m_setDownGradeCost_1__pS(this: int64, p_downGradeCost: int64): int64
+	local l_downGradeCost: int64 = p_downGradeCost
+	RTSLayerCompositePaintable__uset_downGradeCost(this, l_downGradeCost)
+	return 0
+end
+function RTSLayerCompositePaintable__m_getDownGradeCost_0(this: int64): int64
+	return RTSLayerCompositePaintable__uget_downGradeCost(this)
+end
+

@@ -1,0 +1,228 @@
+-- jpackage org.allbinary.logic.io.file
+-- jclass FileLockUtil extends Object
+-- jfield FileLockUtil logUtil
+global FileLockUtil__sinit: int64 = 0
+global FileLockUtil__sv_instance: int64 = 0
+function FileLockUtil__sget_instance(): int64
+	FileLockUtil__clinit()
+	return FileLockUtil__sv_instance
+end
+function FileLockUtil__sset_instance(v: int64): int64
+	FileLockUtil__clinit()
+	FileLockUtil__sv_instance = v
+	return v
+end
+function FileLockUtil__clinit(): int64
+	if (FileLockUtil__sinit ~= 0) then
+		return 0
+	end
+	FileLockUtil__sinit = 1
+	Object__clinit()
+	FileLockUtil__sv_instance = FileLockUtil__new_0()
+	return 0
+end
+function FileLockUtil__initFields(this: int64): int64
+	FileLockUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileLockUtil__s_getInstance_0(): int64
+	FileLockUtil__clinit()
+	return FileLockUtil__sget_instance()
+end
+function FileLockUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FileLockUtil__initFields(this)
+	return 0
+end
+function FileLockUtil__new_0(): int64
+	FileLockUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FileLockUtil local jv_t1: int64 = jsize_FileLockUtil in jnew(jv_t0, jv_t1) end)
+	FileLockUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FileLockUtil__m_getAll_2__pOZ(this: int64, p_vector: int64, p_isReturnOnFailure: int64): int64
+	local l_vector: int64 = p_vector
+	local l_isReturnOnFailure: int64 = p_isReturnOnFailure
+	local l_fileLockVector: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vector)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N69532: boolean = true
+		while true do
+			if (not jfirst_N69532) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N69532 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_file: int64 = jm_get_1__hI(l_vector, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_fileLock: int64 = jm_getLock_1__hO(this, l_file)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_fileLock ~= 0) then
+				do local jv_t0: int64 = FileLockUtil__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("File Lock Obtained: "), jm_getAbsolutePath_0(l_file)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getAll") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hO(l_fileLockVector, l_fileLock)
+				if (jexc ~= 0) then
+					break
+				end
+			elseif jt(l_isReturnOnFailure) then
+				do local jv_t4: int64 = FileLockUtil__uget_logUtil(this) local jv_t5: int64 = jr_concat(jr_str("Total Locks Obtained: "), jr_strOfLong(jm_size_0(l_fileLockVector))) local jv_t6: int64 = this local jv_t7: int64 = jr_str("getAll") jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+				if (jexc ~= 0) then
+					break
+				end
+				return l_fileLockVector
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = FileLockUtil__uget_logUtil(this) local jv_t9: int64 = jr_concat(jr_str("Total Locks Obtained: "), jr_strOfLong(jm_size_0(l_fileLockVector))) local jv_t10: int64 = this local jv_t11: int64 = jr_str("getAll") jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_fileLockVector
+end
+function FileLockUtil__m_getAllPossible_1__pO(this: int64, p_vector: int64): int64
+	local l_vector: int64 = p_vector
+	return jm_getAll_2__hOZ(this, l_vector, 0)
+end
+function FileLockUtil__m_getAllOrNone_1__pO(this: int64, p_vector: int64): int64
+	local l_vector: int64 = p_vector
+	local l_fileLockVector: int64 = jm_getAll_2__hOZ(this, l_vector, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_size_0(l_vector) in (jl_t0 ~= jm_size_0(l_fileLockVector)) end) then
+		return BasicArrayListD__new_0()
+	else
+		return l_fileLockVector
+	end
+	return 0
+end
+function FileLockUtil__m_getLock_1__pO(this: int64, p_file: int64): int64
+	local l_file: int64 = p_file
+	while true do
+		return jm_getLock_1__hU(this, AbFileOutputStream__s_createFromAbFileAppend_2__hOZ(l_file, 1))
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	do
+		local jsave_N70358: int64 = jexc
+		jexc = 0
+		if (jexc == 0) then
+			jexc = jsave_N70358
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileLockUtil__m_getLock_1__pO(this: int64, p_fileOutputStream: int64): int64
+	local l_fileOutputStream: int64 = p_fileOutputStream
+	while true do
+		local l_fileLock: int64 = jm_getLock_1__hU(this, jm_getChannel_0(l_fileOutputStream))
+		if (jexc ~= 0) then
+			break
+		end
+		return l_fileLock
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	do
+		local jsave_N70565: int64 = jexc
+		jexc = 0
+		jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileOutputStream"), this, jr_str("getLock"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_close_1__hO(StreamUtil__s_getInstance_0(), l_fileOutputStream)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N70565
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FileLockUtil__m_getLock_1__pO(this: int64, p_fileChannel: int64): int64
+	local l_fileChannel: int64 = p_fileChannel
+	while true do
+		local l_fileLock: int64 = jm_tryLock_0(l_fileChannel)
+		if (jexc ~= 0) then
+			break
+		end
+		return l_fileLock
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		jm_put_4__hSOSU(FileLockUtil__uget_logUtil(this), jr_str("Exception returns null"), this, jr_str("getLock"), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	do
+		local jsave_N70872: int64 = jexc
+		jexc = 0
+		jm_putF_3__hSOS(FileLockUtil__uget_logUtil(this), jr_str("Finally - Closing FileChannel"), this, jr_str("getLock"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_close_0(l_fileChannel)
+		if (jexc ~= 0) then
+			return 0
+		end
+		if (jexc == 0) then
+			jexc = jsave_N70872
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

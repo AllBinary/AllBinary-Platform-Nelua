@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.logic.java.exception
+-- jclass ExceptionUtil extends Object
+-- jfield ExceptionUtil PRETEND_EXCEPTION NONE
+global ExceptionUtil__sinit: int64 = 0
+global ExceptionUtil__sv_instance: int64 = 0
+function ExceptionUtil__sget_instance(): int64
+	ExceptionUtil__clinit()
+	return ExceptionUtil__sv_instance
+end
+function ExceptionUtil__sset_instance(v: int64): int64
+	ExceptionUtil__clinit()
+	ExceptionUtil__sv_instance = v
+	return v
+end
+function ExceptionUtil__clinit(): int64
+	if (ExceptionUtil__sinit ~= 0) then
+		return 0
+	end
+	ExceptionUtil__sinit = 1
+	Object__clinit()
+	ExceptionUtil__sv_instance = ExceptionUtil__new_0()
+	return 0
+end
+function ExceptionUtil__initFields(this: int64): int64
+	ExceptionUtil__uset_PRETEND_EXCEPTION(this, Exception__new_1(jr_str("Not Really An Exception")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	ExceptionUtil__uset_NONE(this, jr_str("No Stack Trace"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ExceptionUtil__s_getInstance_0(): int64
+	ExceptionUtil__clinit()
+	return ExceptionUtil__sget_instance()
+end
+function ExceptionUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ExceptionUtil__initFields(this)
+	return 0
+end
+function ExceptionUtil__new_0(): int64
+	ExceptionUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ExceptionUtil local jv_t1: int64 = jsize_ExceptionUtil in jnew(jv_t0, jv_t1) end)
+	ExceptionUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ExceptionUtil__m_getStackTrace_1__pO(this: int64, p_e: int64): int64
+	local l_e: int64 = p_e
+	local l_bs: int64 = ByteArrayOutputStream__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_printStackTrace_0(l_e)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_output: int64 = jm_toString_0(l_bs)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_output ~= 0) then
+		return jr_newString1(l_output)
+	end
+	return ExceptionUtil__uget_NONE(this)
+end
+

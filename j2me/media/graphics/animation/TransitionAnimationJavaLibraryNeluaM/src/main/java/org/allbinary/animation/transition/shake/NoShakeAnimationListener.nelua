@@ -1,0 +1,42 @@
+-- jpackage org.allbinary.animation.transition.shake
+-- jclass NoShakeAnimationListener extends ShakeAnimationListener
+global NoShakeAnimationListener__sinit: int64 = 0
+global NoShakeAnimationListener__sv_NO_SHAKE_ANIMATION_LISTENER: int64 = 0
+function NoShakeAnimationListener__sget_NO_SHAKE_ANIMATION_LISTENER(): int64
+	NoShakeAnimationListener__clinit()
+	return NoShakeAnimationListener__sv_NO_SHAKE_ANIMATION_LISTENER
+end
+function NoShakeAnimationListener__sset_NO_SHAKE_ANIMATION_LISTENER(v: int64): int64
+	NoShakeAnimationListener__clinit()
+	NoShakeAnimationListener__sv_NO_SHAKE_ANIMATION_LISTENER = v
+	return v
+end
+function NoShakeAnimationListener__clinit(): int64
+	if (NoShakeAnimationListener__sinit ~= 0) then
+		return 0
+	end
+	NoShakeAnimationListener__sinit = 1
+	ShakeAnimationListener__clinit()
+	NoShakeAnimationListener__sv_NO_SHAKE_ANIMATION_LISTENER = NoShakeAnimationListener__new_0()
+	return 0
+end
+function NoShakeAnimationListener__initFields(this: int64): int64
+	return 0
+end
+function NoShakeAnimationListener__init_0(this: int64): int64
+	ShakeAnimationListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return NoShakeAnimationListener__initFields(this)
+end
+function NoShakeAnimationListener__new_0(): int64
+	NoShakeAnimationListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_NoShakeAnimationListener local jv_t1: int64 = jsize_NoShakeAnimationListener in jnew(jv_t0, jv_t1) end)
+	NoShakeAnimationListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,43 @@
+-- jpackage org.allbinary.graphics.canvas.transition.progress
+-- jclass ProgressPaintable extends Paintable
+-- jfield ProgressPaintable progressCanvas
+global ProgressPaintable__sinit: int64 = 0
+function ProgressPaintable__clinit(): int64
+	if (ProgressPaintable__sinit ~= 0) then
+		return 0
+	end
+	ProgressPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function ProgressPaintable__initFields(this: int64): int64
+	return 0
+end
+function ProgressPaintable__init_1(this: int64, p_progressCanvas: int64): int64
+	local l_progressCanvas: int64 = p_progressCanvas
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ProgressPaintable__initFields(this)
+	ProgressPaintable__uset_progressCanvas(this, l_progressCanvas)
+	return 0
+end
+function ProgressPaintable__new_1(p_progressCanvas: int64): int64
+	ProgressPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ProgressPaintable local jv_t1: int64 = jsize_ProgressPaintable in jnew(jv_t0, jv_t1) end)
+	ProgressPaintable__init_1(this, p_progressCanvas)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ProgressPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	jm_paint2_1__hO(ProgressPaintable__uget_progressCanvas(this), l_graphics)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

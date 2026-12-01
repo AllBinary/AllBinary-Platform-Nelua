@@ -1,0 +1,418 @@
+-- jpackage org.allbinary.game.configuration
+-- jclass GameConfigurationCentral extends Object
+-- jfield GameConfigurationCentral logUtil SCALE ORIENTATION SENSOR_UPDATE_RATE VIBRATION CHALLENGE_LEVEL COLLIDE_DAMAGE DURABILITY_CHALLENGE_LEVEL SPEED_CHALLENGE_LEVEL ATTACK_CHALLENGE_LEVEL CONTROL_LEVEL PLAYER_INPUT_WAIT SPEED SOUND_VOLUME MAX_GAME_OBJECTS MAX_LAYERS gameControlFidelity
+global GameConfigurationCentral__sinit: int64 = 0
+global GameConfigurationCentral__sv_SINGLETON: int64 = 0
+function GameConfigurationCentral__sget_SINGLETON(): int64
+	GameConfigurationCentral__clinit()
+	return GameConfigurationCentral__sv_SINGLETON
+end
+function GameConfigurationCentral__sset_SINGLETON(v: int64): int64
+	GameConfigurationCentral__clinit()
+	GameConfigurationCentral__sv_SINGLETON = v
+	return v
+end
+function GameConfigurationCentral__clinit(): int64
+	if (GameConfigurationCentral__sinit ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__sinit = 1
+	Object__clinit()
+	GameConfigurationCentral__sv_SINGLETON = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+	return 0
+end
+function GameConfigurationCentral__initFields(this: int64): int64
+	GameConfigurationCentral__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_gameControlFidelity(this, 36)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationCentral__s_getInstance_0(): int64
+	GameConfigurationCentral__clinit()
+	if (do local jl_t0: int64 = GameConfigurationCentral__sget_SINGLETON() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+		GameConfigurationCentral__sset_SINGLETON(GameConfigurationCentral__new_0())
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return GameConfigurationCentral__sget_SINGLETON()
+end
+function GameConfigurationCentral__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__initFields(this)
+	local l_smallIntegerSingletonFactory: int64 = SmallIntegerSingletonFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_SCALE(this, (do local jv_t0: int64 = jr_str("Scale") local jv_t1: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 2) local jv_t2: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 2) local jv_t3: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) in GameConfiguration__new_4(jv_t0, jv_t1, jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_ORIENTATION(this, (do local jv_t4: int64 = jr_str("Orientation") local jv_t5: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t6: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t7: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 8) in GameConfiguration__new_4(jv_t4, jv_t5, jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_SENSOR_UPDATE_RATE(this, (do local jv_t8: int64 = jr_str("Sensor Update Rate") local jv_t9: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t10: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t11: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) in GameConfiguration__new_4(jv_t8, jv_t9, jv_t10, jv_t11) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_VIBRATION(this, (do local jv_t12: int64 = jr_str("Vibration") local jv_t13: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t14: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t15: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) in GameConfiguration__new_4(jv_t12, jv_t13, jv_t14, jv_t15) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_CHALLENGE_LEVEL(this, (do local jv_t16: int64 = jr_str("Global Challenge Level") local jv_t17: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) local jv_t18: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t19: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t16, jv_t17, jv_t18, jv_t19) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_COLLIDE_DAMAGE(this, (do local jv_t20: int64 = jr_str("Collide Damage Challenge Level") local jv_t21: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) local jv_t22: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t23: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t20, jv_t21, jv_t22, jv_t23) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_DURABILITY_CHALLENGE_LEVEL(this, (do local jv_t24: int64 = jr_str("Enemy Durability Challenge Level") local jv_t25: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) local jv_t26: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t27: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t24, jv_t25, jv_t26, jv_t27) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_SPEED_CHALLENGE_LEVEL(this, (do local jv_t28: int64 = jr_str("Enemy Speed Challenge Level") local jv_t29: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) local jv_t30: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t31: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t28, jv_t29, jv_t30, jv_t31) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_ATTACK_CHALLENGE_LEVEL(this, (do local jv_t32: int64 = jr_str("Enemy Attack Challenge Level") local jv_t33: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 3) local jv_t34: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t35: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t32, jv_t33, jv_t34, jv_t35) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_CONTROL_LEVEL(this, (do local jv_t36: int64 = jr_str("Control Fidelity") local jv_t37: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 5) local jv_t38: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t39: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t36, jv_t37, jv_t38, jv_t39) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_PLAYER_INPUT_WAIT(this, (do local jv_t40: int64 = jr_str("Input Wait") local jv_t41: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 5) local jv_t42: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t43: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t40, jv_t41, jv_t42, jv_t43) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_SPEED(this, (do local jv_t44: int64 = jr_str("Game Speed (Device Specific)") local jv_t45: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 5) local jv_t46: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t47: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t44, jv_t45, jv_t46, jv_t47) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_SOUND_VOLUME(this, (do local jv_t48: int64 = jr_str("Sound Volume") local jv_t49: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 6) local jv_t50: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 0) local jv_t51: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 10) in GameConfiguration__new_4(jv_t48, jv_t49, jv_t50, jv_t51) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_MAX_GAME_OBJECTS(this, (do local jv_t52: int64 = jr_str("Max Game Objects") local jv_t53: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 20) local jv_t54: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t55: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 50) in GameConfiguration__new_4(jv_t52, jv_t53, jv_t54, jv_t55) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	GameConfigurationCentral__uset_MAX_LAYERS(this, (do local jv_t56: int64 = jr_str("Max Layers") local jv_t57: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 20) local jv_t58: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 1) local jv_t59: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, 50) in GameConfiguration__new_4(jv_t56, jv_t57, jv_t58, jv_t59) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationCentral__new_0(): int64
+	GameConfigurationCentral__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GameConfigurationCentral local jv_t1: int64 = jsize_GameConfigurationCentral in jnew(jv_t0, jv_t1) end)
+	GameConfigurationCentral__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GameConfigurationCentral__m_load_1__pO(this: int64, p_abeClientInformation: int64): int64
+	local l_abeClientInformation: int64 = p_abeClientInformation
+	local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_smallIntegerSingletonFactory: int64 = SmallIntegerSingletonFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_keyValuePersistance: int64 = GameConfigurationPersistanceSingleton__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_clear_0(l_keyValuePersistance)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_loadAll_1__hO(l_keyValuePersistance, l_abeClientInformation)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_list: int64 = jm_getIds_0(l_keyValuePersistance)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jm_size_0(l_list) > 0) then
+			local l_hashtable: int64 = jm_get_1__hI(l_keyValuePersistance, 0)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_anyType: int64 = jm_getName_0(GameConfigurationCentral__uget_SCALE(this))
+			if (jexc ~= 0) then
+				break
+			end
+			local l_value: int64 = jm_get_1__hO(l_hashtable, l_anyType)
+			if (jexc ~= 0) then
+				break
+			end
+			do local jv_t0: int64 = GameConfigurationCentral__uget_SCALE(this) local jv_t1: int64 = jm_getAt_1__hI(l_smallIntegerSingletonFactory, jm_intValue_0(Integer__s_valueOfString_1(l_value))) jm_setValue_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			do local jv_t2: int64 = GameConfigurationCentral__uget_logUtil(this) local jv_t3: int64 = jr_str("No Game Configuration To Load") local jv_t4: int64 = this local jv_t5: int64 = jgetf_LOAD(l_commonStrings) jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = GameConfigurationCentral__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t8: int64 = this local jv_t9: int64 = jgetf_LOAD(l_commonStrings) local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GameConfigurationCentral__m_setGameControlFidelity_1__pI(this: int64, p_gameControlFidelity: int64): int64
+	local l_gameControlFidelity: int64 = p_gameControlFidelity
+	GameConfigurationCentral__uset_gameControlFidelity(this, l_gameControlFidelity)
+	return 0
+end
+function GameConfigurationCentral__m_getGameControlFidelity_0(this: int64): int64
+	return GameConfigurationCentral__uget_gameControlFidelity(this)
+end
+function GameConfigurationCentral__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonStrings: int64 = CommonSeps__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_SCALE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_SCALE(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_ORIENTATION(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_ORIENTATION(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_SENSOR_UPDATE_RATE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_SENSOR_UPDATE_RATE(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_VIBRATION(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_VIBRATION(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_CHALLENGE_LEVEL(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_CHALLENGE_LEVEL(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_COLLIDE_DAMAGE(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_COLLIDE_DAMAGE(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_DURABILITY_CHALLENGE_LEVEL(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_DURABILITY_CHALLENGE_LEVEL(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_SPEED_CHALLENGE_LEVEL(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_SPEED_CHALLENGE_LEVEL(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_ATTACK_CHALLENGE_LEVEL(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_ATTACK_CHALLENGE_LEVEL(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_CONTROL_LEVEL(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_CONTROL_LEVEL(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_SPEED(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_SPEED(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_MAX_GAME_OBJECTS(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_MAX_GAME_OBJECTS(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_COMMA_SEP(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(GameConfigurationCentral__uget_MAX_LAYERS(this)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_EQUALS(l_commonStrings))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(GameConfigurationCentral__uget_MAX_LAYERS(this))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

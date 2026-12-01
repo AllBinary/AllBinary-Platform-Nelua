@@ -1,0 +1,60 @@
+-- jpackage org.allbinary.content
+-- jclass CommandUriAction extends Object
+-- jfield CommandUriAction logUtil
+global CommandUriAction__sinit: int64 = 0
+global CommandUriAction__sv_instance: int64 = 0
+function CommandUriAction__sget_instance(): int64
+	CommandUriAction__clinit()
+	return CommandUriAction__sv_instance
+end
+function CommandUriAction__sset_instance(v: int64): int64
+	CommandUriAction__clinit()
+	CommandUriAction__sv_instance = v
+	return v
+end
+function CommandUriAction__clinit(): int64
+	if (CommandUriAction__sinit ~= 0) then
+		return 0
+	end
+	CommandUriAction__sinit = 1
+	Object__clinit()
+	CommandUriAction__sv_instance = CommandUriAction__new_0()
+	return 0
+end
+function CommandUriAction__initFields(this: int64): int64
+	CommandUriAction__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CommandUriAction__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return CommandUriAction__initFields(this)
+end
+function CommandUriAction__new_0(): int64
+	CommandUriAction__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CommandUriAction local jv_t1: int64 = jsize_CommandUriAction in jnew(jv_t0, jv_t1) end)
+	CommandUriAction__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function CommandUriAction__s_getInstance_0(): int64
+	CommandUriAction__clinit()
+	return CommandUriAction__sget_instance()
+end
+function CommandUriAction__m_add_2__pOS(this: int64, p_command: int64, p_url: int64): int64
+	local l_command: int64 = p_command
+	local l_url: int64 = p_url
+	return 0
+end
+function CommandUriAction__m_process_1__pO(this: int64, p_command: int64): int64
+	local l_command: int64 = p_command
+	return 0
+end
+

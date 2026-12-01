@@ -1,0 +1,202 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass BasePathFindingInfoFactory extends Object
+-- jfield BasePathFindingInfoFactory logUtil
+global BasePathFindingInfoFactory__sinit: int64 = 0
+function BasePathFindingInfoFactory__clinit(): int64
+	if (BasePathFindingInfoFactory__sinit ~= 0) then
+		return 0
+	end
+	BasePathFindingInfoFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BasePathFindingInfoFactory__initFields(this: int64): int64
+	BasePathFindingInfoFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasePathFindingInfoFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BasePathFindingInfoFactory__initFields(this)
+end
+function BasePathFindingInfoFactory__new_0(): int64
+	BasePathFindingInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasePathFindingInfoFactory local jv_t1: int64 = jsize_BasePathFindingInfoFactory in jnew(jv_t0, jv_t1) end)
+	BasePathFindingInfoFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasePathFindingInfoFactory__m_init_3__pOOA(this: int64, p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_mapArray: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_mapArray: int64 = p_mapArray
+	do local jv_t0: int64 = jm_getGeographicMapCellPositionFactory_0(l_geographicMapInterface) local jv_t1: int64 = RaceTrackGeographicMapCellPositionFactoryInitVisitor__new_4(this, l_geographicMapInterface, l_pathFindingInfo, l_mapArray) jm_visit_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasePathFindingInfoFactory__m_addStartPathFindingNode_2__pOO(this: int64, p_pathFindingInfo: int64, p_startGeographicMapCellPosition: int64): int64
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_startGeographicMapCellPosition: int64 = p_startGeographicMapCellPosition
+	jm_addStartPathFindingNode_1__hO(l_pathFindingInfo, PathFindingNode__new_2(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), l_startGeographicMapCellPosition))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasePathFindingInfoFactory__m_addEndPathFindingNode_2__pOO(this: int64, p_pathFindingInfo: int64, p_endGeographicMapCellPosition: int64): int64
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_endGeographicMapCellPosition: int64 = p_endGeographicMapCellPosition
+	jm_addEndPathFindingNode_1__hO(l_pathFindingInfo, PathFindingNode__new_2(jgetf_NULL_OBJECT(NullUtil__s_getInstance_0()), l_endGeographicMapCellPosition))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasePathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA(this: int64, p_geographicMapInterface: int64, p_graphArray: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_graphArray: int64 = p_graphArray
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+-- jclass RaceTrackGeographicMapCellPositionFactoryInitVisitor extends Object implements GeographicMapCellPositionFactoryInitVisitorInterface
+-- jfield RaceTrackGeographicMapCellPositionFactoryInitVisitor startLineId finishLineId pathFindingInfoFactory geographicMapInterface pathFindingInfo mapArray
+-- jouter RaceTrackGeographicMapCellPositionFactoryInitVisitor BasePathFindingInfoFactory
+global RaceTrackGeographicMapCellPositionFactoryInitVisitor__sinit: int64 = 0
+function RaceTrackGeographicMapCellPositionFactoryInitVisitor__clinit(): int64
+	if (RaceTrackGeographicMapCellPositionFactoryInitVisitor__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackGeographicMapCellPositionFactoryInitVisitor__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RaceTrackGeographicMapCellPositionFactoryInitVisitor__initFields(this: int64): int64
+	return 0
+end
+function BasePathFindingInfoFactory__init_4(this: int64, p_pathFindingInfoFactory: int64, p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_mapArray: int64): int64
+	local l_pathFindingInfoFactory: int64 = p_pathFindingInfoFactory
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_pathFindingInfo: int64 = p_pathFindingInfo
+	local l_mapArray: int64 = p_mapArray
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasePathFindingInfoFactory__initFields(this)
+	BasePathFindingInfoFactory__uset_pathFindingInfoFactory(this, l_pathFindingInfoFactory)
+	BasePathFindingInfoFactory__uset_geographicMapInterface(this, l_geographicMapInterface)
+	BasePathFindingInfoFactory__uset_pathFindingInfo(this, l_pathFindingInfo)
+	BasePathFindingInfoFactory__uset_mapArray(this, l_mapArray)
+	local l_raceTrackGeographicMapCellTypeFactory: int64 = jm_getGeographicMapCellTypeFactory_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasePathFindingInfoFactory__uset_startLineId(this, jm_getStartType_0(l_raceTrackGeographicMapCellTypeFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasePathFindingInfoFactory__uset_finishLineId(this, jm_getEndType_0(l_raceTrackGeographicMapCellTypeFactory))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasePathFindingInfoFactory__new_4(p_pathFindingInfoFactory: int64, p_geographicMapInterface: int64, p_pathFindingInfo: int64, p_mapArray: int64): int64
+	BasePathFindingInfoFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasePathFindingInfoFactory local jv_t1: int64 = jsize_BasePathFindingInfoFactory in jnew(jv_t0, jv_t1) end)
+	BasePathFindingInfoFactory__init_4(this, p_pathFindingInfoFactory, p_geographicMapInterface, p_pathFindingInfo, p_mapArray)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasePathFindingInfoFactory__m_visit_2__pOO(this: int64, p_tiledLayer: int64, p_cellPosition: int64): int64
+	local l_tiledLayer: int64 = p_tiledLayer
+	local l_cellPosition: int64 = p_cellPosition
+	local l_row: int64 = jm_getRow_0(l_cellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_column: int64 = jm_getColumn_0(l_cellPosition)
+	if (jexc ~= 0) then
+		return 0
+	end
+	while true do
+		local l_cellTypeId: int64 = jr_aget(jr_aget(BasePathFindingInfoFactory__uget_mapArray(this), l_row), l_column)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_geographicCellType: int64 = jm_getCellTypeFromMapCellTypeInt_1__hI(BasePathFindingInfoFactory__uget_geographicMapInterface(this), l_cellTypeId)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_geographicCellType == BasePathFindingInfoFactory__uget_startLineId(this)) then
+			do local jv_t0: int64 = BasePathFindingInfoFactory__uget_pathFindingInfoFactory(this) local jv_t1: int64 = BasePathFindingInfoFactory__uget_pathFindingInfo(this) local jv_t2: int64 = l_cellPosition jm_addStartPathFindingNode_2__hOO(jv_t0, jv_t1, jv_t2) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (l_geographicCellType == BasePathFindingInfoFactory__uget_finishLineId(this)) then
+			if (l_geographicCellType == BasePathFindingInfoFactory__uget_startLineId(this)) then
+				do local jv_t11: int64 = BasePathFindingInfoFactory__uget_pathFindingInfoFactory(this) local jv_t12: int64 = BasePathFindingInfoFactory__uget_pathFindingInfo(this) local jv_t13: int64 = (do local jv_t3: int64 = jm_getGeographicMapCellPositionFactoryInterface_0(BasePathFindingInfoFactory__uget_geographicMapInterface(this)) local jv_t4: int64 = BasePathFindingInfoFactory__uget_geographicMapInterface(this) local jv_t5: int64 = jm_getColumn_0(l_cellPosition) local jv_t6: int64 = jm_getRow_0(l_cellPosition) local jv_t7: int64 = jm_getColumns_0(l_tiledLayer) local jv_t8: int64 = jm_getRows_0(l_tiledLayer) local jv_t9: int64 = jm_getCellWidth_0(l_tiledLayer) local jv_t10: int64 = jm_getCellHeight_0(l_tiledLayer) in jm_getInstance_7__hOIIIIII(jv_t3, jv_t4, jv_t5, jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end) jm_addEndPathFindingNode_2__hOU(jv_t11, jv_t12, jv_t13) end
+				if (jexc ~= 0) then
+					break
+				end
+			else
+				do local jv_t14: int64 = BasePathFindingInfoFactory__uget_pathFindingInfoFactory(this) local jv_t15: int64 = BasePathFindingInfoFactory__uget_pathFindingInfo(this) local jv_t16: int64 = l_cellPosition jm_addEndPathFindingNode_2__hOO(jv_t14, jv_t15, jv_t16) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		local l_raceTrackGeographicMapCellTypeFactory: int64 = jm_getGeographicMapCellTypeFactory_0(BasePathFindingInfoFactory__uget_geographicMapInterface(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_geographicMapCellTypeFactory: int64 = GeographicMapCellTypeFactory__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		if jt(jm_isPath_1__hU(l_raceTrackGeographicMapCellTypeFactory, jm_get_1__hI(l_geographicMapCellTypeFactory, l_geographicCellType))) then
+			jm_track_1__hO(RaceTrackRoadsGeographicMapCellHistoryFactory__s_getInstance_0(), l_cellPosition)
+			if (jexc ~= 0) then
+				break
+			end
+		else
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonSeps: int64 = CommonSeps__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t33: int64 = jgetf_logUtil(BasePathFindingInfoFactory__uget_pathFindingInfoFactory(this)) local jv_t34: int64 = jm_toString_0((do local jv_t31: int64 = (do local jv_t29: int64 = (do local jv_t27: int64 = (do local jv_t25: int64 = (do local jv_t23: int64 = jm_append_1__hS(jm_appendint_1__hI((do local jv_t21: int64 = (do local jv_t19: int64 = jm_appendint_1__hI((do local jv_t17: int64 = StringMaker__new_0() local jv_t18: int64 = jgetf_BRACKET_OPEN(l_commonSeps) in jm_append_1__hS(jv_t17, jv_t18) end), l_row) local jv_t20: int64 = jgetf_BRACKET_CLOSE(l_commonSeps) in jm_append_1__hS(jv_t19, jv_t20) end) local jv_t22: int64 = jgetf_BRACKET_OPEN(l_commonSeps) in jm_append_1__hS(jv_t21, jv_t22) end), l_column), jr_str("] in [")) local jv_t24: int64 = jr_alen(BasePathFindingInfoFactory__uget_mapArray(this)) in jm_appendint_1__hI(jv_t23, jv_t24) end) local jv_t26: int64 = jgetf_BRACKET_CLOSE(l_commonSeps) in jm_append_1__hS(jv_t25, jv_t26) end) local jv_t28: int64 = jgetf_BRACKET_OPEN(l_commonSeps) in jm_append_1__hS(jv_t27, jv_t28) end) local jv_t30: int64 = jr_alen(jr_aget(BasePathFindingInfoFactory__uget_mapArray(this), 0)) in jm_appendint_1__hI(jv_t29, jv_t30) end) local jv_t32: int64 = jgetf_BRACKET_CLOSE(l_commonSeps) in jm_append_1__hS(jv_t31, jv_t32) end)) local jv_t35: int64 = this local jv_t36: int64 = jr_str("visit") local jv_t37: int64 = l_e jm_put_4__hSOSU(jv_t33, jv_t34, jv_t35, jv_t36, jv_t37) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,459 @@
+-- jpackage org.allbinary.logic.system.hardware.linux
+-- jclass LinuxHardware extends Object implements HardwareInterface
+-- jfield LinuxHardware logUtil commonStrings componentInterfaceVector videoInterfaceVector hardDriveControllerInterfaceVector cpuInterfaceVector usbInterfaceVector ethernetInterfaceVector multimediaInterfaceVector fireWireInterfaceVector bridgeInterfaceVector hardDriveInterfaceVector macInterfaceVector monitorInterfaceVector NAME MINHARDWARE
+global LinuxHardware__sinit: int64 = 0
+global LinuxHardware__sv_PCIFILE: int64 = 0
+function LinuxHardware__sget_PCIFILE(): int64
+	LinuxHardware__clinit()
+	return LinuxHardware__sv_PCIFILE
+end
+function LinuxHardware__sset_PCIFILE(v: int64): int64
+	LinuxHardware__clinit()
+	LinuxHardware__sv_PCIFILE = v
+	return v
+end
+function LinuxHardware__clinit(): int64
+	if (LinuxHardware__sinit ~= 0) then
+		return 0
+	end
+	LinuxHardware__sinit = 1
+	Object__clinit()
+	LinuxHardware__sv_PCIFILE = jr_str("/proc/pci")
+	return 0
+end
+function LinuxHardware__initFields(this: int64): int64
+	LinuxHardware__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxHardware__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxHardware__uset_NAME(this, jr_str("Linux Hardware Profile"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxHardware__uset_MINHARDWARE(this, 5)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LinuxHardware__init_1(this: int64, p_path: int64): int64
+	local l_path: int64 = p_path
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxHardware__initFields(this)
+	jm_init_1__hS(this, l_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LinuxHardware__new_1(p_path: int64): int64
+	LinuxHardware__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LinuxHardware local jv_t1: int64 = jsize_LinuxHardware in jnew(jv_t0, jv_t1) end)
+	LinuxHardware__init_1(this, p_path)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LinuxHardware__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LinuxHardware__initFields(this)
+	jm_init_1__hS(this, LinuxHardware__uget_PCIFILE(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t0: int64 = jm_size_0(LinuxHardware__uget_componentInterfaceVector(this)) in (jl_t0 < LinuxHardware__uget_MINHARDWARE(this)) end) then
+		jthrow(Exception__new_1(jr_str("Not Enough Data For A Valid License On Linux")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	local l_cpu: int64 = Cpu__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_cpu ~= 0) then
+		jm_add_1__hO(LinuxHardware__uget_cpuInterfaceVector(this), l_cpu)
+		if (jexc ~= 0) then
+			return 0
+		end
+		jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector(this), l_cpu)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if jt((do local jv_t1: int64 = LogConfigTypes__sget_LOGGING() local jv_t2: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t1, jv_t2) end)) then
+		do local jv_t3: int64 = LinuxHardware__uget_logUtil(this) local jv_t4: int64 = jr_concat(jr_str("Hardware Data: "), jm_toString_0(this)) local jv_t5: int64 = this local jv_t6: int64 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t3, jv_t4, jv_t5, jv_t6) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function LinuxHardware__new_0(): int64
+	LinuxHardware__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LinuxHardware local jv_t1: int64 = jsize_LinuxHardware in jnew(jv_t0, jv_t1) end)
+	LinuxHardware__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function LinuxHardware__m_init_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	local l_lineNumberReader: int64 = 0
+	while true do
+		jm_init_2__hOS(this, l_lineNumberReader, l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t2: int64 = LinuxHardware__uget_logUtil(this) local jv_t3: int64 = jr_concat(jr_str("Hardware Data: "), jm_toString_0(this)) local jv_t4: int64 = this local jv_t5: int64 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)) local jv_t6: int64 = l_e jm_put_4__hSOSU(jv_t2, jv_t3, jv_t4, jv_t5, jv_t6) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		jthrow(l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LinuxHardware__m_init_2__pOS(this: int64, p_lineNumberReader: int64, p_filePath: int64): int64
+	local l_lineNumberReader: int64 = p_lineNumberReader
+	local l_filePath: int64 = p_filePath
+	while true do
+		LinuxHardware__uset_componentInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_videoInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_hardDriveControllerInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_cpuInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_usbInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_ethernetInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_multimediaInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_fireWireInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_bridgeInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_hardDriveInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_macInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		LinuxHardware__uset_monitorInterfaceVector(this, BasicArrayListD__new_0())
+		if (jexc ~= 0) then
+			break
+		end
+		local l_pciFile: int64 = FileReader__new_1(l_filePath)
+		if (jexc ~= 0) then
+			break
+		end
+		l_lineNumberReader = LineNumberReader__new_1(l_pciFile)
+		if (jexc ~= 0) then
+			break
+		end
+		if (l_lineNumberReader == 0) then
+			local l_fileVector: int64 = (do local jv_t0: int64 = SubDirectory__s_getInstance_0() local jv_t1: int64 = l_filePath local jv_t2: int64 = AbFile__s_createAbFile_1__hS(jgetf_PATH_START(FilePathData__s_getInstance_0())) in jm_search_2__hSU(jv_t0, jv_t1, jv_t2) end)
+			if (jexc ~= 0) then
+				break
+			end
+			if jt(jnot(jm_isEmpty_0(l_fileVector))) then
+				local l_file: int64 = jm_get_1__hI(l_fileVector, 0)
+				if (jexc ~= 0) then
+					break
+				end
+				l_lineNumberReader = LineNumberReader__new_1(FileReader__new_1(jm_getPath_0(l_file)))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (l_lineNumberReader == 0) then
+				jthrow(Exception__new_1(jr_str("No Linux File Data")))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (l_lineNumberReader ~= 0) then
+			if jt((do local jv_t3: int64 = LogConfigTypes__sget_LOGGING() local jv_t4: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t3, jv_t4) end)) then
+				do local jv_t5: int64 = LinuxHardware__uget_logUtil(this) local jv_t6: int64 = jr_str("PCI File Found") local jv_t7: int64 = this local jv_t8: int64 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t5, jv_t6, jv_t7, jv_t8) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			local l_nextLine: int64 = jm_readLine_0(l_lineNumberReader)
+			if (jexc ~= 0) then
+				break
+			end
+			while (l_nextLine ~= 0) do
+				if jt(jm_isNextHardware_1__hS(this, l_nextLine)) then
+					break
+				end
+				l_nextLine = jm_readLine_0(l_lineNumberReader)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+			while jt(jm_isNextHardware_1__hS(this, l_nextLine)) do
+				local l_componentData: int64 = StringMaker__new_0()
+				if (jexc ~= 0) then
+					break
+				end
+				if jt((do local jv_t9: int64 = LogConfigTypes__sget_LOGGING() local jv_t10: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t9, jv_t10) end)) then
+					do local jv_t11: int64 = LinuxHardware__uget_logUtil(this) local jv_t12: int64 = jr_concat(jr_str("Found Hardware Device: "), jr_strOfLong(jm_size_0(LinuxHardware__uget_componentInterfaceVector(this)))) local jv_t13: int64 = this local jv_t14: int64 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t11, jv_t12, jv_t13, jv_t14) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				jm_append_1__hS(l_componentData, l_nextLine)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+				if (jexc ~= 0) then
+					break
+				end
+				l_nextLine = jm_readLine_0(l_lineNumberReader)
+				if (jexc ~= 0) then
+					break
+				end
+				local l_componentType: int64 = jm_getComponentType_1__hS(PCComponentFactory__s_getInstance_0(), l_nextLine)
+				if (jexc ~= 0) then
+					break
+				end
+				while jt(1) do
+					jm_append_1__hS(l_componentData, l_nextLine)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_append_1__hS(l_componentData, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+					if (jexc ~= 0) then
+						break
+					end
+					l_nextLine = jm_readLine_0(l_lineNumberReader)
+					if (jexc ~= 0) then
+						break
+					end
+					if ((l_nextLine == 0) or jt(jm_isNextHardware_1__hS(this, l_nextLine))) then
+						break
+					end
+				end
+				if (jexc ~= 0) then
+					break
+				end
+				local l_componentInterface: int64 = (do local jv_t15: int64 = PCComponentFactory__s_getInstance_0() local jv_t16: int64 = l_componentType local jv_t17: int64 = jm_toString_0(l_componentData) in jm_getInstance_2__hSS(jv_t15, jv_t16, jv_t17) end)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_componentInterface ~= 0) then
+					jm_add_1__hO(LinuxHardware__uget_componentInterfaceVector(this), l_componentInterface)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		else
+			if jt((do local jv_t18: int64 = LogConfigTypes__sget_LOGGING() local jv_t19: int64 = jgetf_OS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t18, jv_t19) end)) then
+				do local jv_t20: int64 = LinuxHardware__uget_logUtil(this) local jv_t21: int64 = jr_str("Could not load PCI File") local jv_t22: int64 = this local jv_t23: int64 = jgetf_CONSTRUCTOR(LinuxHardware__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t20, jv_t21, jv_t22, jv_t23) end
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		jm_close_0(l_lineNumberReader)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	do
+		local jsave_N91296: int64 = jexc
+		jexc = 0
+		if (l_lineNumberReader ~= 0) then
+			jm_close_0(l_lineNumberReader)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		if (jexc == 0) then
+			jexc = jsave_N91296
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LinuxHardware__m_getMultimedia_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_multimediaInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getBridge_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_bridgeInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getCpu_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_cpuInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getEthernet_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_ethernetInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getFireWire_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_fireWireInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getHardDriveController_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_hardDriveControllerInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getHardDrive_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_hardDriveInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getMachineAccessControlAddress_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_macInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getMonitor_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_monitorInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getUsb_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_usbInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getVideo_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_videoInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_getComponent_1__pI(this: int64, p_index: int64): int64
+	local l_index: int64 = p_index
+	return jm_get_1__hI(LinuxHardware__uget_componentInterfaceVector(this), l_index)
+end
+function LinuxHardware__m_toString_0(this: int64): int64
+	local l_hardwareBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(LinuxHardware__uget_componentInterfaceVector(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N94618: boolean = true
+		while true do
+			if (not jfirst_N94618) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N94618 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_componentInterface: int64 = jm_get_1__hI(LinuxHardware__uget_componentInterfaceVector(this), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_hardwareBuffer, jr_str("Component "))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_appendint_1__hI(l_hardwareBuffer, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_hardwareBuffer, jr_str(": \x0a"))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_hardwareBuffer, jm_toString_0(l_componentInterface))
+			if (jexc ~= 0) then
+				break
+			end
+			jm_append_1__hS(l_hardwareBuffer, jgetf_NEW_LINE(CommonSeps__s_getInstance_0()))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_hardwareBuffer)
+end
+function LinuxHardware__m_compareTo_1__pO(this: int64, p_hardwareInterface: int64): int64
+	local l_hardwareInterface: int64 = p_hardwareInterface
+	return 1
+end
+function LinuxHardware__m_difference_1__pO(this: int64, p_hardwareInterface: int64): int64
+	local l_hardwareInterface: int64 = p_hardwareInterface
+	return jgetf_NULL_TABLE(StdUtil__s_getInstance_0())
+end
+function LinuxHardware__m_isNextHardware_1__pS(this: int64, p_nextLine: int64): int64
+	local l_nextLine: int64 = p_nextLine
+	if (l_nextLine ~= 0) then
+		local l_index: int64 = jm_indexOf_1__hS(l_nextLine, jr_str("Bus"))
+		if (jexc ~= 0) then
+			return 0
+		end
+		if ((l_index >= 0) and (l_index < 4)) then
+			return 1
+		end
+	end
+	return 0
+end
+

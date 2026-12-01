@@ -1,0 +1,59 @@
+-- jpackage org.allbinary.graphics.j2me.workarea.canvas
+-- jclass IntegerDimension extends Object
+-- jfield IntegerDimension width height
+global IntegerDimension__sinit: int64 = 0
+function IntegerDimension__clinit(): int64
+	if (IntegerDimension__sinit ~= 0) then
+		return 0
+	end
+	IntegerDimension__sinit = 1
+	Object__clinit()
+	return 0
+end
+function IntegerDimension__initFields(this: int64): int64
+	return 0
+end
+function IntegerDimension__init_2(this: int64, p_width: int64, p_height: int64): int64
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	IntegerDimension__initFields(this)
+	jm_setWidth_1__hI(this, l_width)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setHeight_1__hI(this, l_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function IntegerDimension__new_2(p_width: int64, p_height: int64): int64
+	IntegerDimension__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_IntegerDimension local jv_t1: int64 = jsize_IntegerDimension in jnew(jv_t0, jv_t1) end)
+	IntegerDimension__init_2(this, p_width, p_height)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function IntegerDimension__m_getWidth_0(this: int64): int64
+	return IntegerDimension__uget_width(this)
+end
+function IntegerDimension__m_setWidth_1__pI(this: int64, p_width: int64): int64
+	local l_width: int64 = p_width
+	IntegerDimension__uset_width(this, l_width)
+	return 0
+end
+function IntegerDimension__m_getHeight_0(this: int64): int64
+	return IntegerDimension__uget_height(this)
+end
+function IntegerDimension__m_setHeight_1__pI(this: int64, p_height: int64): int64
+	local l_height: int64 = p_height
+	IntegerDimension__uset_height(this, l_height)
+	return 0
+end
+

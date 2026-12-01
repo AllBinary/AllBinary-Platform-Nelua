@@ -1,0 +1,107 @@
+-- jpackage views.generic.inventory
+-- jclass InventoryColumnUtil extends Object
+-- jfield InventoryColumnUtil logUtil basicItemData
+global InventoryColumnUtil__sinit: int64 = 0
+global InventoryColumnUtil__sv_instance: int64 = 0
+function InventoryColumnUtil__sget_instance(): int64
+	InventoryColumnUtil__clinit()
+	return InventoryColumnUtil__sv_instance
+end
+function InventoryColumnUtil__sset_instance(v: int64): int64
+	InventoryColumnUtil__clinit()
+	InventoryColumnUtil__sv_instance = v
+	return v
+end
+function InventoryColumnUtil__clinit(): int64
+	if (InventoryColumnUtil__sinit ~= 0) then
+		return 0
+	end
+	InventoryColumnUtil__sinit = 1
+	Object__clinit()
+	InventoryColumnUtil__sv_instance = InventoryColumnUtil__new_0()
+	return 0
+end
+function InventoryColumnUtil__initFields(this: int64): int64
+	InventoryColumnUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	InventoryColumnUtil__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InventoryColumnUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return InventoryColumnUtil__initFields(this)
+end
+function InventoryColumnUtil__new_0(): int64
+	InventoryColumnUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InventoryColumnUtil local jv_t1: int64 = jsize_InventoryColumnUtil in jnew(jv_t0, jv_t1) end)
+	InventoryColumnUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InventoryColumnUtil__s_getInstance_0(): int64
+	InventoryColumnUtil__clinit()
+	return InventoryColumnUtil__sget_instance()
+end
+function InventoryColumnUtil__m_getColumnWhereLike_3__pOSS(this: int64, p_inventoryEntity: int64, p_category: int64, p_column: int64): int64
+	local l_inventoryEntity: int64 = p_inventoryEntity
+	local l_category: int64 = p_category
+	local l_column: int64 = p_column
+	do local jv_t0: int64 = InventoryColumnUtil__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Start Category: "), l_category) local jv_t2: int64 = this local jv_t3: int64 = jr_str("getKeywords") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_keywords: int64 = BasicArrayListD__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_vectorOfHashMaps: int64 = jm_getAllRows_0(l_inventoryEntity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_vectorOfHashMaps)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = 0
+		local jfirst_N71716: boolean = true
+		while true do
+			if (not jfirst_N71716) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N71716 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			local l_hashMap: int64 = jm_get_1__hI(l_vectorOfHashMaps, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			local l_categoryName: int64 = jm_get_1__hS(l_hashMap, jgetf_CATEGORY(InventoryColumnUtil__uget_basicItemData(this)))
+			if (jexc ~= 0) then
+				break
+			end
+			if (jt(jnot(jm_isEmpty_1__hS(StringValidationUtil__s_getInstance_0(), l_categoryName))) and jt(jm_startsWith_1__hS(l_categoryName, l_category))) then
+				jm_add_1__hU(l_keywords, jm_get_1__hS(l_hashMap, l_column))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_keywords
+end
+

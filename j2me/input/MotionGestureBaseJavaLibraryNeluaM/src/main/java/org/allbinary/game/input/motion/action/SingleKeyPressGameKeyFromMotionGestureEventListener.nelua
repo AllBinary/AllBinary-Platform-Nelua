@@ -1,0 +1,75 @@
+-- jpackage org.allbinary.game.input.motion.action
+-- jclass SingleKeyPressGameKeyFromMotionGestureEventListener extends CompleteMotionGestureInputEventListener
+-- jfield SingleKeyPressGameKeyFromMotionGestureEventListener logUtil
+global SingleKeyPressGameKeyFromMotionGestureEventListener__sinit: int64 = 0
+function SingleKeyPressGameKeyFromMotionGestureEventListener__clinit(): int64
+	if (SingleKeyPressGameKeyFromMotionGestureEventListener__sinit ~= 0) then
+		return 0
+	end
+	SingleKeyPressGameKeyFromMotionGestureEventListener__sinit = 1
+	CompleteMotionGestureInputEventListener__clinit()
+	return 0
+end
+function SingleKeyPressGameKeyFromMotionGestureEventListener__initFields(this: int64): int64
+	SingleKeyPressGameKeyFromMotionGestureEventListener__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SingleKeyPressGameKeyFromMotionGestureEventListener__init_0(this: int64): int64
+	CompleteMotionGestureInputEventListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return SingleKeyPressGameKeyFromMotionGestureEventListener__initFields(this)
+end
+function SingleKeyPressGameKeyFromMotionGestureEventListener__new_0(): int64
+	SingleKeyPressGameKeyFromMotionGestureEventListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_SingleKeyPressGameKeyFromMotionGestureEventListener local jv_t1: int64 = jsize_SingleKeyPressGameKeyFromMotionGestureEventListener in jnew(jv_t0, jv_t1) end)
+	SingleKeyPressGameKeyFromMotionGestureEventListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function SingleKeyPressGameKeyFromMotionGestureEventListener__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_PERFORMANCE_MESSAGE(EventStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function SingleKeyPressGameKeyFromMotionGestureEventListener__m_onCompleteMotionGestureInputEvent_1__pO(this: int64, p_completeMotionGestureInputEvent: int64): int64
+	local l_completeMotionGestureInputEvent: int64 = p_completeMotionGestureInputEvent
+	while true do
+		local l_gameKeyCompleteMotionGestureInputEvent: int64 = l_completeMotionGestureInputEvent
+		local l_gameKeyEvent: int64 = jm_getGameKeyEvent_0(l_gameKeyCompleteMotionGestureInputEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_fireEvent_1__hO(PressGameKeyEventHandler__s_getInstance_0(), l_gameKeyEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = SingleKeyPressGameKeyFromMotionGestureEventListener__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jr_str("onCompleteMotionGestureInputEvent") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

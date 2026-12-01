@@ -1,0 +1,72 @@
+-- jpackage org.allbinary.audio
+-- jclass AudioContentTypeDataFactory extends Object
+-- jfield AudioContentTypeDataFactory MIME_AUDIO_TONE MIME_AUDIO_AMR MIME_AUDIO_AMR_WB MIME_AUDIO_WAV MIME_AUDIO_MIDI MIME_AUDIO_SP_MIDI
+global AudioContentTypeDataFactory__sinit: int64 = 0
+global AudioContentTypeDataFactory__sv_instance: int64 = 0
+function AudioContentTypeDataFactory__sget_instance(): int64
+	AudioContentTypeDataFactory__clinit()
+	return AudioContentTypeDataFactory__sv_instance
+end
+function AudioContentTypeDataFactory__sset_instance(v: int64): int64
+	AudioContentTypeDataFactory__clinit()
+	AudioContentTypeDataFactory__sv_instance = v
+	return v
+end
+function AudioContentTypeDataFactory__clinit(): int64
+	if (AudioContentTypeDataFactory__sinit ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__sinit = 1
+	Object__clinit()
+	AudioContentTypeDataFactory__sv_instance = AudioContentTypeDataFactory__new_0()
+	return 0
+end
+function AudioContentTypeDataFactory__initFields(this: int64): int64
+	AudioContentTypeDataFactory__uset_MIME_AUDIO_TONE(this, AudioContentTypeData__new_1(jr_str("audio/x-tone-seq")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__uset_MIME_AUDIO_AMR(this, AudioContentTypeData__new_1(jr_str("audio/amr")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__uset_MIME_AUDIO_AMR_WB(this, AudioContentTypeData__new_1(jr_str("audio/amr-wb")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__uset_MIME_AUDIO_WAV(this, AudioContentTypeData__new_1(jr_str("audio/x-wav")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__uset_MIME_AUDIO_MIDI(this, AudioContentTypeData__new_1(jr_str("audio/midi")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__uset_MIME_AUDIO_SP_MIDI(this, AudioContentTypeData__new_1(jr_str("audio/sp-midi")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function AudioContentTypeDataFactory__s_getInstance_0(): int64
+	AudioContentTypeDataFactory__clinit()
+	return AudioContentTypeDataFactory__sget_instance()
+end
+function AudioContentTypeDataFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	AudioContentTypeDataFactory__initFields(this)
+	return 0
+end
+function AudioContentTypeDataFactory__new_0(): int64
+	AudioContentTypeDataFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_AudioContentTypeDataFactory local jv_t1: int64 = jsize_AudioContentTypeDataFactory in jnew(jv_t0, jv_t1) end)
+	AudioContentTypeDataFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

@@ -1,0 +1,150 @@
+-- jpackage org.allbinary.game.ag.ai.scroller
+-- jclass FlockingAI extends BasicAI
+-- jfield FlockingAI allowedDistance
+global FlockingAI__sinit: int64 = 0
+function FlockingAI__clinit(): int64
+	if (FlockingAI__sinit ~= 0) then
+		return 0
+	end
+	FlockingAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function FlockingAI__initFields(this: int64): int64
+	return 0
+end
+function FlockingAI__init_3(this: int64, p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	local l_hashtable: int64 = p_hashtable
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	FlockingAI__initFields(this)
+	local l_allowedDistance: int64 = jm_get_1__hU(l_hashtable, BasePatrolAI__sget_MAX_DISTANCE())
+	if (jexc ~= 0) then
+		return 0
+	end
+	FlockingAI__uset_allowedDistance(this, jm_intValue_0(l_allowedDistance))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function FlockingAI__new_3(p_hashtable: int64, p_ownerLayerInterface: int64, p_gameInput: int64): int64
+	FlockingAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_FlockingAI local jv_t1: int64 = jsize_FlockingAI in jnew(jv_t0, jv_t1) end)
+	FlockingAI__init_3(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function FlockingAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	local l_maxDistance: int64 = 0
+	local l_farAllbinaryLayer: int64 = AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()
+	local l_groupLayerManagerListener: int64 = GroupLayerManagerListener__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_list: int64 = jm_getList_1__hU(l_groupLayerManagerListener, jgetf_ENEMY(BasicGroupFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_size: int64 = jm_size_0(l_list)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_allBinaryLayer: int64 = 0
+	local l_ownerLayerInterface: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N80771: boolean = true
+		while true do
+			if (not jfirst_N80771) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N80771 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_allBinaryLayer = jm_get_1__hI(l_list, l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (do local jl_t0: int64 = jm_getType_0(l_allBinaryLayer) in (jl_t0 ~= WeaponLayer__s_getStaticType_0()) end) then
+				local l_distance: int64 = jm_getXYDistance_1__hO(this, l_allBinaryLayer)
+				if (jexc ~= 0) then
+					break
+				end
+				if (l_distance > l_maxDistance) then
+					l_maxDistance = l_distance
+					l_farAllbinaryLayer = l_allBinaryLayer
+					if (l_distance > FlockingAI__uget_allowedDistance(this)) then
+						break
+					end
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (l_maxDistance > FlockingAI__uget_allowedDistance(this)) then
+		if (l_farAllbinaryLayer ~= AllBinaryLayer__sget_NULL_ALLBINARY_LAYER()) then
+			l_ownerLayerInterface = jm_getOwnerLayerInterface_0(this)
+			if (jexc ~= 0) then
+				return 0
+			end
+			if (do local jl_t1: int64 = jm_getXP_0(l_farAllbinaryLayer) in (jl_t1 < jm_getXP_0(l_ownerLayerInterface)) end) then
+				jm_processKeyAI_1__hU(this, Canvas__sget_LEFT())
+				if (jexc ~= 0) then
+					return 0
+				end
+			elseif (do local jl_t2: int64 = jm_getXP_0(l_farAllbinaryLayer) in (jl_t2 > jm_getXP_0(l_ownerLayerInterface)) end) then
+				jm_processKeyAI_1__hU(this, Canvas__sget_RIGHT())
+				if (jexc ~= 0) then
+					return 0
+				end
+			elseif (do local jl_t3: int64 = jm_getYP_0(l_farAllbinaryLayer) in (jl_t3 > jm_getYP_0(l_ownerLayerInterface)) end) then
+				jm_processKeyAI_1__hU(this, Canvas__sget_UP())
+				if (jexc ~= 0) then
+					return 0
+				end
+			elseif (do local jl_t4: int64 = jm_getYP_0(l_farAllbinaryLayer) in (jl_t4 < jm_getYP_0(l_ownerLayerInterface)) end) then
+				jm_processKeyAI_1__hU(this, Canvas__sget_DOWN())
+				if (jexc ~= 0) then
+					return 0
+				end
+			end
+		end
+	end
+	return 0
+end
+function FlockingAI__m_getXYDistance_1__pO(this: int64, p_allBinaryLayer: int64): int64
+	local l_allBinaryLayer: int64 = p_allBinaryLayer
+	local l_ownerLayerInterface: int64 = jm_getOwnerLayerInterface_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_xTotalDistance: int64 = ji((do local jl_t2: int64 = (ji((do local jl_t0: int64 = jm_getXP_0(l_allBinaryLayer) in (jl_t0 + jm_getHalfWidth_0(l_allBinaryLayer)) end))) in (jl_t2 - (ji((do local jl_t1: int64 = jm_getXP_0(l_ownerLayerInterface) in (jl_t1 + jm_getHalfWidth_0(l_ownerLayerInterface)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_yTotalDistance: int64 = ji((do local jl_t5: int64 = (ji((do local jl_t3: int64 = jm_getYP_0(l_allBinaryLayer) in (jl_t3 + jm_getHalfHeight_0(l_allBinaryLayer)) end))) in (jl_t5 - (ji((do local jl_t4: int64 = jm_getYP_0(l_ownerLayerInterface) in (jl_t4 + jm_getHalfHeight_0(l_ownerLayerInterface)) end)))) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_mathUtil: int64 = MathUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalDistance: int64 = ji((do local jl_t6: int64 = jm_abs_1__hI(l_mathUtil, l_xTotalDistance) in (jl_t6 + jm_abs_1__hI(l_mathUtil, l_yTotalDistance)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_totalDistance
+end
+

@@ -1,0 +1,85 @@
+-- jpackage org.allbinary.game.layer.geological.resources
+-- jclass GeologicalResource extends Object
+-- jfield GeologicalResource total initTotal
+global GeologicalResource__sinit: int64 = 0
+function GeologicalResource__clinit(): int64
+	if (GeologicalResource__sinit ~= 0) then
+		return 0
+	end
+	GeologicalResource__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GeologicalResource__initFields(this: int64): int64
+	return 0
+end
+function GeologicalResource__init_1(this: int64, p_initTotal: int64): int64
+	local l_initTotal: int64 = p_initTotal
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeologicalResource__initFields(this)
+	GeologicalResource__uset_initTotal(this, l_initTotal)
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeologicalResource__new_1(p_initTotal: int64): int64
+	GeologicalResource__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeologicalResource local jv_t1: int64 = jsize_GeologicalResource in jnew(jv_t0, jv_t1) end)
+	GeologicalResource__init_1(this, p_initTotal)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeologicalResource__m_init_0(this: int64): int64
+	jm_setTotal_1__hI(this, GeologicalResource__uget_initTotal(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GeologicalResource__m_add_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	local l_max: int64 = Integer__sget_MAX_VALUE()
+	if (ji((jm_getTotal_0(this) + l_value)) > l_max) then
+		jm_setTotal_1__hI(this, l_max)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setTotal_1__hI(this, ji((jm_getTotal_0(this) + l_value)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GeologicalResource__m_remove_1__pI(this: int64, p_value: int64): int64
+	local l_value: int64 = p_value
+	if (ji((jm_getTotal_0(this) - l_value)) < 0) then
+		jm_setTotal_1__hI(this, 0)
+		if (jexc ~= 0) then
+			return 0
+		end
+	else
+		jm_setTotal_1__hI(this, ji((jm_getTotal_0(this) - l_value)))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function GeologicalResource__m_getTotal_0(this: int64): int64
+	return GeologicalResource__uget_total(this)
+end
+function GeologicalResource__m_setTotal_1__pI(this: int64, p_total: int64): int64
+	local l_total: int64 = p_total
+	GeologicalResource__uset_total(this, l_total)
+	return 0
+end
+

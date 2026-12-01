@@ -1,0 +1,79 @@
+-- jpackage org.allbinary.android.input.api3
+-- jclass ShowVirtualKeyboardRunnable extends Object implements Runnable
+-- jfield ShowVirtualKeyboardRunnable logUtil activity
+global ShowVirtualKeyboardRunnable__sinit: int64 = 0
+function ShowVirtualKeyboardRunnable__clinit(): int64
+	if (ShowVirtualKeyboardRunnable__sinit ~= 0) then
+		return 0
+	end
+	ShowVirtualKeyboardRunnable__sinit = 1
+	Object__clinit()
+	return 0
+end
+function ShowVirtualKeyboardRunnable__initFields(this: int64): int64
+	ShowVirtualKeyboardRunnable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ShowVirtualKeyboardRunnable__init_1(this: int64, p_activity: int64): int64
+	local l_activity: int64 = p_activity
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ShowVirtualKeyboardRunnable__initFields(this)
+	ShowVirtualKeyboardRunnable__uset_activity(this, l_activity)
+	return 0
+end
+function ShowVirtualKeyboardRunnable__new_1(p_activity: int64): int64
+	ShowVirtualKeyboardRunnable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ShowVirtualKeyboardRunnable local jv_t1: int64 = jsize_ShowVirtualKeyboardRunnable in jnew(jv_t0, jv_t1) end)
+	ShowVirtualKeyboardRunnable__init_1(this, p_activity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ShowVirtualKeyboardRunnable__m_run_0(this: int64): int64
+	while true do
+		local l_inputMethodManager: int64 = (do local jv_t0: int64 = ShowVirtualKeyboardRunnable__uget_activity(this) local jv_t1: int64 = Context__sget_INPUT_METHOD_SERVICE() in jm_getSystemService_1__hU(jv_t0, jv_t1) end)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_viewCompositeInterface: int64 = ShowVirtualKeyboardRunnable__uget_activity(this)
+		if (l_viewCompositeInterface == 0) then
+			ForcedLogUtil__s_log_2__hSO(jr_str("Activity Null"), this)
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		local l_view: int64 = jm_getView_0(l_viewCompositeInterface)
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = l_inputMethodManager local jv_t3: int64 = jm_getWindowToken_0(l_view) local jv_t4: int64 = InputMethodManager__sget_SHOW_FORCED() jm_toggleSoftInputFromWindow_3__hUUI(jv_t2, jv_t3, jv_t4, 0) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t5: int64 = ShowVirtualKeyboardRunnable__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t7: int64 = this local jv_t8: int64 = jgetf_RUN(l_commonStrings) local jv_t9: int64 = l_e jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

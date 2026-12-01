@@ -1,0 +1,142 @@
+-- jpackage org.allbinary.game.configuration.event
+-- jclass BaseChangedGameFeatureListener extends Object implements GameFeatureListenerInterface
+-- jfield BaseChangedGameFeatureListener logUtil gameFeatureUtil list changed
+global BaseChangedGameFeatureListener__sinit: int64 = 0
+function BaseChangedGameFeatureListener__clinit(): int64
+	if (BaseChangedGameFeatureListener__sinit ~= 0) then
+		return 0
+	end
+	BaseChangedGameFeatureListener__sinit = 1
+	Object__clinit()
+	return 0
+end
+function BaseChangedGameFeatureListener__initFields(this: int64): int64
+	BaseChangedGameFeatureListener__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseChangedGameFeatureListener__uset_gameFeatureUtil(this, GameFeatureUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseChangedGameFeatureListener__uset_list(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BaseChangedGameFeatureListener__uset_changed(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseChangedGameFeatureListener__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return BaseChangedGameFeatureListener__initFields(this)
+end
+function BaseChangedGameFeatureListener__new_0(): int64
+	BaseChangedGameFeatureListener__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BaseChangedGameFeatureListener local jv_t1: int64 = jsize_BaseChangedGameFeatureListener in jnew(jv_t0, jv_t1) end)
+	BaseChangedGameFeatureListener__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BaseChangedGameFeatureListener__m_onEvent_1__pO(this: int64, p_eventObject: int64): int64
+	local l_eventObject: int64 = p_eventObject
+	ForcedLogUtil__s_log_2__hSO(jgetf_NOT_IMPLEMENTED(CommonStrings__s_getInstance_0()), this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseChangedGameFeatureListener__m_onGameFeatureChange_1__pO(this: int64, p_gameFeatureEvent: int64): int64
+	local l_gameFeatureEvent: int64 = p_gameFeatureEvent
+	do local jv_t4: int64 = BaseChangedGameFeatureListener__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_GAME_FEATURE_CHANGED(BaseChangedGameFeatureListener__uget_gameFeatureUtil(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getWhatChanged_0(l_gameFeatureEvent) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ON_GAME_FEATURE_CHANGE(BaseChangedGameFeatureListener__uget_gameFeatureUtil(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t8: int64 = BaseChangedGameFeatureListener__uget_list(this) local jv_t9: int64 = jm_getGameOption_0(l_gameFeatureEvent) jm_add_1__hU(jv_t8, jv_t9) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setChanged_1__hZ(this, 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseChangedGameFeatureListener__m_add_1__pO(this: int64, p_gameFeature: int64): int64
+	local l_gameFeature: int64 = p_gameFeature
+	jm_add_1__hO(BaseChangedGameFeatureListener__uget_list(this), l_gameFeature)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseChangedGameFeatureListener__m_remove_1__pO(this: int64, p_gameFeature: int64): int64
+	local l_gameFeature: int64 = p_gameFeature
+	jm_remove_1__hO(BaseChangedGameFeatureListener__uget_list(this), l_gameFeature)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BaseChangedGameFeatureListener__m_setChanged_1__pZ(this: int64, p_initialized: int64): int64
+	local l_initialized: int64 = p_initialized
+	BaseChangedGameFeatureListener__uset_changed(this, l_initialized)
+	if jt(jnot(jm_isChanged_0(this))) then
+		jm_clear_0(BaseChangedGameFeatureListener__uget_list(this))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+function BaseChangedGameFeatureListener__m_isChangedFeature_1__pO(this: int64, p_gameFeature: int64): int64
+	local l_gameFeature: int64 = p_gameFeature
+	local l_isChanged: int64 = jm_contains_1__hO(BaseChangedGameFeatureListener__uget_list(this), l_gameFeature)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("GameFeature: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_toString_1__hO(StringUtil__s_getInstance_0(), l_gameFeature))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" isFeature: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isFeature_1__hO(Features__s_getInstance_0(), l_gameFeature))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" isChanged: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, l_isChanged)
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = BaseChangedGameFeatureListener__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(l_stringBuffer) local jv_t2: int64 = this local jv_t3: int64 = jr_str("isChanged") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_isChanged
+end
+function BaseChangedGameFeatureListener__m_isChanged_0(this: int64): int64
+	return BaseChangedGameFeatureListener__uget_changed(this)
+end
+

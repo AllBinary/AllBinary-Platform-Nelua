@@ -1,0 +1,108 @@
+-- jpackage org.allbinary.android.input.motion
+-- jclass TrackballGameInputMotionEventProcessor extends MotionEventProcessor
+-- jfield TrackballGameInputMotionEventProcessor logUtil listener commonStrings
+global TrackballGameInputMotionEventProcessor__sinit: int64 = 0
+global TrackballGameInputMotionEventProcessor__sv_PROCESSOR: int64 = 0
+function TrackballGameInputMotionEventProcessor__sget_PROCESSOR(): int64
+	TrackballGameInputMotionEventProcessor__clinit()
+	return TrackballGameInputMotionEventProcessor__sv_PROCESSOR
+end
+function TrackballGameInputMotionEventProcessor__sset_PROCESSOR(v: int64): int64
+	TrackballGameInputMotionEventProcessor__clinit()
+	TrackballGameInputMotionEventProcessor__sv_PROCESSOR = v
+	return v
+end
+function TrackballGameInputMotionEventProcessor__clinit(): int64
+	if (TrackballGameInputMotionEventProcessor__sinit ~= 0) then
+		return 0
+	end
+	TrackballGameInputMotionEventProcessor__sinit = 1
+	MotionEventProcessor__clinit()
+	TrackballGameInputMotionEventProcessor__sv_PROCESSOR = TrackballGameInputMotionEventProcessor__new_0()
+	return 0
+end
+function TrackballGameInputMotionEventProcessor__initFields(this: int64): int64
+	TrackballGameInputMotionEventProcessor__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballGameInputMotionEventProcessor__uset_listener(this, SingleKeyPressGameKeyFromMotionGestureEventListener__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballGameInputMotionEventProcessor__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TrackballGameInputMotionEventProcessor__s_getInstance_0(): int64
+	TrackballGameInputMotionEventProcessor__clinit()
+	return TrackballGameInputMotionEventProcessor__sget_PROCESSOR()
+end
+function TrackballGameInputMotionEventProcessor__init_0(this: int64): int64
+	MotionEventProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TrackballGameInputMotionEventProcessor__initFields(this)
+	return 0
+end
+function TrackballGameInputMotionEventProcessor__new_0(): int64
+	TrackballGameInputMotionEventProcessor__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TrackballGameInputMotionEventProcessor local jv_t1: int64 = jsize_TrackballGameInputMotionEventProcessor in jnew(jv_t0, jv_t1) end)
+	TrackballGameInputMotionEventProcessor__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TrackballGameInputMotionEventProcessor__m_process_1__pO(this: int64, p_motionEvent: int64): int64
+	local l_motionEvent: int64 = p_motionEvent
+	while true do
+		local l_x: int64 = jm_getX_0(l_motionEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_y: int64 = jm_getY_0(l_motionEvent)
+		if (jexc ~= 0) then
+			break
+		end
+		if (jf(l_x) < jf(jd(0.0))) then
+			do local jv_t0: int64 = TrackballGameInputMotionEventProcessor__uget_listener(this) local jv_t1: int64 = LeftTrackballInputToGameKeyEventAction__s_getInstance_0() jm_onCompleteMotionGestureInputEvent_1__hU(jv_t0, jv_t1) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jf(l_x) > jf(jd(0.0))) then
+			do local jv_t2: int64 = TrackballGameInputMotionEventProcessor__uget_listener(this) local jv_t3: int64 = RightTrackballInputToGameKeyEventAction__s_getInstance_0() jm_onCompleteMotionGestureInputEvent_1__hU(jv_t2, jv_t3) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		if (jf(l_y) < jf(jd(0.0))) then
+			do local jv_t4: int64 = TrackballGameInputMotionEventProcessor__uget_listener(this) local jv_t5: int64 = UpTrackballInputToGameKeyEventAction__s_getInstance_0() jm_onCompleteMotionGestureInputEvent_1__hU(jv_t4, jv_t5) end
+			if (jexc ~= 0) then
+				break
+			end
+		elseif (jf(l_y) > jf(jd(0.0))) then
+			do local jv_t6: int64 = TrackballGameInputMotionEventProcessor__uget_listener(this) local jv_t7: int64 = DownTrackballInputToGameKeyEventAction__s_getInstance_0() jm_onCompleteMotionGestureInputEvent_1__hU(jv_t6, jv_t7) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t8: int64 = TrackballGameInputMotionEventProcessor__uget_logUtil(this) local jv_t9: int64 = jgetf_EXCEPTION(TrackballGameInputMotionEventProcessor__uget_commonStrings(this)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_PROCESS(TrackballGameInputMotionEventProcessor__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

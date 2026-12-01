@@ -1,0 +1,405 @@
+-- jpackage admin.taghelpers
+-- jclass BasicOptionItemsRequestHelper extends ModifyTable
+-- jfield BasicOptionItemsRequestHelper logUtil basicItemData request id optionOneTitle defaultOptionItem defaultOptionValue optionItem optionValue timeEntered lastModified
+global BasicOptionItemsRequestHelper__sinit: int64 = 0
+function BasicOptionItemsRequestHelper__clinit(): int64
+	if (BasicOptionItemsRequestHelper__sinit ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__sinit = 1
+	ModifyTable__clinit()
+	return 0
+end
+function BasicOptionItemsRequestHelper__initFields(this: int64): int64
+	BasicOptionItemsRequestHelper__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_basicItemData(this, BasicItemData__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicOptionItemsRequestHelper__init_2(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	ModifyTable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__initFields(this)
+	BasicOptionItemsRequestHelper__uset_request(this, jm_getRequest_0(l_pageContext))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_getFormData_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicOptionItemsRequestHelper__new_2(p_hashMap: int64, p_pageContext: int64): int64
+	BasicOptionItemsRequestHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BasicOptionItemsRequestHelper local jv_t1: int64 = jsize_BasicOptionItemsRequestHelper in jnew(jv_t0, jv_t1) end)
+	BasicOptionItemsRequestHelper__init_2(this, p_hashMap, p_pageContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BasicOptionItemsRequestHelper__m_getFormData_0(this: int64): int64
+	BasicOptionItemsRequestHelper__uset_optionItem(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_optionValue(this, BasicArrayListD__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_id(this, (do local jv_t0: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t1: int64 = jgetf_ID(BasicOptionItemsRequestHelper__uget_basicItemData(this)) in jm_getParameter_1__hS(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_optionOneTitle(this, (do local jv_t2: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t3: int64 = BasicOptionItemData__sget_OPTION_ONE_TITLE() in jm_getParameter_1__hS(jv_t2, jv_t3) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_defaultOptionItem(this, (do local jv_t4: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t5: int64 = BasicOptionItemData__sget_DEFAULT_OPTION_ITEM() in jm_getParameter_1__hS(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_defaultOptionValue(this, (do local jv_t6: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t7: int64 = BasicOptionItemData__sget_DEFAULT_OPTION_VALUE() in jm_getParameter_1__hS(jv_t6, jv_t7) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t10: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t11: int64 = (do local jv_t8: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t9: int64 = BasicOptionItemData__sget_OPTION_ONE_ONE_ITEM() in jm_getParameter_1__hS(jv_t8, jv_t9) end) jm_add_1__hU(jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t14: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t15: int64 = (do local jv_t12: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t13: int64 = BasicOptionItemData__sget_OPTION_ONE_ONE_VALUE() in jm_getParameter_1__hS(jv_t12, jv_t13) end) jm_add_1__hU(jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t19: int64 = (do local jv_t16: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t17: int64 = BasicOptionItemData__sget_OPTION_ONE_TWO_ITEM() in jm_getParameter_1__hS(jv_t16, jv_t17) end) jm_add_1__hU(jv_t18, jv_t19) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t22: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t23: int64 = (do local jv_t20: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t21: int64 = BasicOptionItemData__sget_OPTION_ONE_TWO_VALUE() in jm_getParameter_1__hS(jv_t20, jv_t21) end) jm_add_1__hU(jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t26: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t27: int64 = (do local jv_t24: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t25: int64 = BasicOptionItemData__sget_OPTION_ONE_THREE_ITEM() in jm_getParameter_1__hS(jv_t24, jv_t25) end) jm_add_1__hU(jv_t26, jv_t27) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t31: int64 = (do local jv_t28: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t29: int64 = BasicOptionItemData__sget_OPTION_ONE_THREE_VALUE() in jm_getParameter_1__hS(jv_t28, jv_t29) end) jm_add_1__hU(jv_t30, jv_t31) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t34: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t35: int64 = (do local jv_t32: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t33: int64 = BasicOptionItemData__sget_OPTION_ONE_FOUR_ITEM() in jm_getParameter_1__hS(jv_t32, jv_t33) end) jm_add_1__hU(jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t38: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t39: int64 = (do local jv_t36: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t37: int64 = BasicOptionItemData__sget_OPTION_ONE_FOUR_VALUE() in jm_getParameter_1__hS(jv_t36, jv_t37) end) jm_add_1__hU(jv_t38, jv_t39) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t42: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t43: int64 = (do local jv_t40: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t41: int64 = BasicOptionItemData__sget_OPTION_ONE_FIVE_ITEM() in jm_getParameter_1__hS(jv_t40, jv_t41) end) jm_add_1__hU(jv_t42, jv_t43) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t46: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t47: int64 = (do local jv_t44: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t45: int64 = BasicOptionItemData__sget_OPTION_ONE_FIVE_VALUE() in jm_getParameter_1__hS(jv_t44, jv_t45) end) jm_add_1__hU(jv_t46, jv_t47) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t50: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t51: int64 = (do local jv_t48: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t49: int64 = BasicOptionItemData__sget_OPTION_ONE_SIX_ITEM() in jm_getParameter_1__hS(jv_t48, jv_t49) end) jm_add_1__hU(jv_t50, jv_t51) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t54: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t55: int64 = (do local jv_t52: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t53: int64 = BasicOptionItemData__sget_OPTION_ONE_SIX_VALUE() in jm_getParameter_1__hS(jv_t52, jv_t53) end) jm_add_1__hU(jv_t54, jv_t55) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t58: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t59: int64 = (do local jv_t56: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t57: int64 = BasicOptionItemData__sget_OPTION_ONE_SEVEN_ITEM() in jm_getParameter_1__hS(jv_t56, jv_t57) end) jm_add_1__hU(jv_t58, jv_t59) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t62: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t63: int64 = (do local jv_t60: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t61: int64 = BasicOptionItemData__sget_OPTION_ONE_SEVEN_VALUE() in jm_getParameter_1__hS(jv_t60, jv_t61) end) jm_add_1__hU(jv_t62, jv_t63) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t66: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t67: int64 = (do local jv_t64: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t65: int64 = BasicOptionItemData__sget_OPTION_ONE_EIGHT_ITEM() in jm_getParameter_1__hS(jv_t64, jv_t65) end) jm_add_1__hU(jv_t66, jv_t67) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t70: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t71: int64 = (do local jv_t68: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t69: int64 = BasicOptionItemData__sget_OPTION_ONE_EIGHT_VALUE() in jm_getParameter_1__hS(jv_t68, jv_t69) end) jm_add_1__hU(jv_t70, jv_t71) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t74: int64 = BasicOptionItemsRequestHelper__uget_optionItem(this) local jv_t75: int64 = (do local jv_t72: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t73: int64 = BasicOptionItemData__sget_OPTION_ONE_NINE_ITEM() in jm_getParameter_1__hS(jv_t72, jv_t73) end) jm_add_1__hU(jv_t74, jv_t75) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t78: int64 = BasicOptionItemsRequestHelper__uget_optionValue(this) local jv_t79: int64 = (do local jv_t76: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t77: int64 = BasicOptionItemData__sget_OPTION_ONE_NINE_VALUE() in jm_getParameter_1__hS(jv_t76, jv_t77) end) jm_add_1__hU(jv_t78, jv_t79) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_timeEntered(this, (do local jv_t80: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t81: int64 = jgetf_TIMECREATED(EntryData__s_getInstance_0()) in jm_getParameter_1__hS(jv_t80, jv_t81) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	BasicOptionItemsRequestHelper__uset_lastModified(this, (do local jv_t82: int64 = BasicOptionItemsRequestHelper__uget_request(this) local jv_t83: int64 = jgetf_LASTMODIFIED(EntryData__s_getInstance_0()) in jm_getParameter_1__hS(jv_t82, jv_t83) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicOptionItemsRequestHelper__m_getHashMap_0(this: int64): int64
+	local l_values: int64 = jm_createHashMap_0(StdUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_values local jv_t1: int64 = jgetf_ID(BasicOptionItemsRequestHelper__uget_basicItemData(this)) local jv_t2: int64 = BasicOptionItemsRequestHelper__uget_id(this) jm_put_2__hSS(jv_t0, jv_t1, jv_t2) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t3: int64 = l_values local jv_t4: int64 = BasicOptionItemData__sget_OPTION_ONE_ONE_ITEM() local jv_t5: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 0) jm_put_2__hSU(jv_t3, jv_t4, jv_t5) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t6: int64 = l_values local jv_t7: int64 = BasicOptionItemData__sget_OPTION_ONE_ONE_VALUE() local jv_t8: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 0) jm_put_2__hSU(jv_t6, jv_t7, jv_t8) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t9: int64 = l_values local jv_t10: int64 = BasicOptionItemData__sget_OPTION_ONE_TWO_ITEM() local jv_t11: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 1) jm_put_2__hSU(jv_t9, jv_t10, jv_t11) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_values local jv_t13: int64 = BasicOptionItemData__sget_OPTION_ONE_TWO_VALUE() local jv_t14: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 1) jm_put_2__hSU(jv_t12, jv_t13, jv_t14) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t15: int64 = l_values local jv_t16: int64 = BasicOptionItemData__sget_OPTION_ONE_THREE_ITEM() local jv_t17: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 2) jm_put_2__hSU(jv_t15, jv_t16, jv_t17) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t18: int64 = l_values local jv_t19: int64 = BasicOptionItemData__sget_OPTION_ONE_THREE_VALUE() local jv_t20: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 2) jm_put_2__hSU(jv_t18, jv_t19, jv_t20) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t21: int64 = l_values local jv_t22: int64 = BasicOptionItemData__sget_OPTION_ONE_FOUR_ITEM() local jv_t23: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 3) jm_put_2__hSU(jv_t21, jv_t22, jv_t23) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t24: int64 = l_values local jv_t25: int64 = BasicOptionItemData__sget_OPTION_ONE_FOUR_VALUE() local jv_t26: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 3) jm_put_2__hSU(jv_t24, jv_t25, jv_t26) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t27: int64 = l_values local jv_t28: int64 = BasicOptionItemData__sget_OPTION_ONE_FIVE_ITEM() local jv_t29: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 4) jm_put_2__hSU(jv_t27, jv_t28, jv_t29) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t30: int64 = l_values local jv_t31: int64 = BasicOptionItemData__sget_OPTION_ONE_FIVE_VALUE() local jv_t32: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 4) jm_put_2__hSU(jv_t30, jv_t31, jv_t32) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t33: int64 = l_values local jv_t34: int64 = BasicOptionItemData__sget_OPTION_ONE_SIX_ITEM() local jv_t35: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 5) jm_put_2__hSU(jv_t33, jv_t34, jv_t35) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t36: int64 = l_values local jv_t37: int64 = BasicOptionItemData__sget_OPTION_ONE_SIX_VALUE() local jv_t38: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 5) jm_put_2__hSU(jv_t36, jv_t37, jv_t38) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t39: int64 = l_values local jv_t40: int64 = BasicOptionItemData__sget_OPTION_ONE_SEVEN_ITEM() local jv_t41: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 6) jm_put_2__hSU(jv_t39, jv_t40, jv_t41) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t42: int64 = l_values local jv_t43: int64 = BasicOptionItemData__sget_OPTION_ONE_SEVEN_VALUE() local jv_t44: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 6) jm_put_2__hSU(jv_t42, jv_t43, jv_t44) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t45: int64 = l_values local jv_t46: int64 = BasicOptionItemData__sget_OPTION_ONE_EIGHT_ITEM() local jv_t47: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 7) jm_put_2__hSU(jv_t45, jv_t46, jv_t47) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t48: int64 = l_values local jv_t49: int64 = BasicOptionItemData__sget_OPTION_ONE_EIGHT_VALUE() local jv_t50: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 7) jm_put_2__hSU(jv_t48, jv_t49, jv_t50) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t51: int64 = l_values local jv_t52: int64 = BasicOptionItemData__sget_OPTION_ONE_NINE_ITEM() local jv_t53: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), 8) jm_put_2__hSU(jv_t51, jv_t52, jv_t53) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t54: int64 = l_values local jv_t55: int64 = BasicOptionItemData__sget_OPTION_ONE_NINE_VALUE() local jv_t56: int64 = jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), 8) jm_put_2__hSU(jv_t54, jv_t55, jv_t56) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_calendar: int64 = Calendar__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_put_2__hSS(l_values, jgetf_LASTMODIFIED(EntryData__s_getInstance_0()), l_time)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_values
+end
+function BasicOptionItemsRequestHelper__m_insert_0(this: int64): int64
+	while true do
+		local l_calendar: int64 = Calendar__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		local l_time: int64 = jr_newString1(jm_toString_0(Long__new_1(jm_getTimeInMillis_0(l_calendar))))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_values: int64 = BasicArrayListD__new_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, BasicOptionItemsRequestHelper__uget_id(this))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_size: int64 = jm_size_0(BasicOptionItemsRequestHelper__uget_optionValue(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do
+			local l_index: int64 = 0
+			local jfirst_N75182: boolean = true
+			while true do
+				if (not jfirst_N75182) then
+					l_index = ji((l_index + 1))
+				end
+				jfirst_N75182 = false
+				if (not (l_index < l_size)) then
+					break
+				end
+				jm_add_1__hU(l_values, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionValue(this), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+				jm_add_1__hU(l_values, jm_get_1__hI(BasicOptionItemsRequestHelper__uget_optionItem(this), l_index))
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_time)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_add_1__hS(l_values, l_time)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_insert_1__hO(jm_getBasicOptionItemsEntityInstance_0(BasicOptionItemsEntityFactory__s_getInstance_0()), l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_concat(jr_concat(jr_str("Successfully inserted "), BasicOptionItemsRequestHelper__uget_id(this)), jr_str(" into items table"))
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			jm_putF_3__hSOS(BasicOptionItemsRequestHelper__uget_logUtil(this), l_success, this, jr_str("insert()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_concat(jr_concat(jr_str("Failed to insert "), BasicOptionItemsRequestHelper__uget_id(this)), jr_str(" into items table"))
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			do local jv_t4: int64 = BasicOptionItemsRequestHelper__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(BasicOptionItemsRequestHelper__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jr_str("inserts()") local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicOptionItemsRequestHelper__m_delete_0(this: int64): int64
+	while true do
+		do local jv_t0: int64 = jm_getBasicOptionItemsEntityInstance_0(BasicOptionItemsEntityFactory__s_getInstance_0()) local jv_t1: int64 = BasicOptionItemsRequestHelper__uget_id(this) jm_delete_1__hS(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		local l_success: int64 = jr_str("Successfully deleted")
+		if jt((do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t2, jv_t3) end)) then
+			jm_putF_3__hSOS(BasicOptionItemsRequestHelper__uget_logUtil(this), l_success, this, jr_str("delete()"))
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_str("Failed to delete")
+		if jt((do local jv_t4: int64 = LogConfigTypes__sget_LOGGING() local jv_t5: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t4, jv_t5) end)) then
+			do local jv_t6: int64 = BasicOptionItemsRequestHelper__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(BasicOptionItemsRequestHelper__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("delete()") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BasicOptionItemsRequestHelper__m_update_0(this: int64): int64
+	while true do
+		local l_success: int64 = jr_str("Update Pricing Successful")
+		local l_values: int64 = jm_getHashMap_0(this)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_update_1__hO(jm_getBasicOptionItemsEntityInstance_0(BasicOptionItemsEntityFactory__s_getInstance_0()), l_values)
+		if (jexc ~= 0) then
+			break
+		end
+		if jt((do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = jgetf_SQLTAGS(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t0, jv_t1) end)) then
+			do local jv_t6: int64 = BasicOptionItemsRequestHelper__uget_logUtil(this) local jv_t7: int64 = jm_toString_0(jm_append_1__hS((do local jv_t4: int64 = (do local jv_t2: int64 = StringMaker__new_0() local jv_t3: int64 = BasicOptionItemsRequestHelper__uget_id(this) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t4, jv_t5) end), l_success)) local jv_t8: int64 = this local jv_t9: int64 = jr_str("update()") jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+		return l_success
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_error: int64 = jr_concat(jr_str("Failed to update: "), BasicOptionItemsRequestHelper__uget_id(this))
+		if jt((do local jv_t10: int64 = LogConfigTypes__sget_LOGGING() local jv_t11: int64 = jgetf_SQLTAGSERROR(LogConfigTypeFactory__s_getInstance_0()) in jm_contains_1__hU(jv_t10, jv_t11) end)) then
+			do local jv_t12: int64 = BasicOptionItemsRequestHelper__uget_logUtil(this) local jv_t13: int64 = jgetf_EXCEPTION(BasicOptionItemsRequestHelper__uget_commonStrings(this)) local jv_t14: int64 = this local jv_t15: int64 = jr_str("update()") local jv_t16: int64 = l_e jm_put_4__hSOSU(jv_t12, jv_t13, jv_t14, jv_t15, jv_t16) end
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		return l_error
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

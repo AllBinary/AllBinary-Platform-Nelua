@@ -1,0 +1,186 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchButtonsMappingPaintable extends Paintable
+-- jfield TouchButtonsMappingPaintable logUtil foregroundColor paintableTable touchButtonLocationHelper
+global TouchButtonsMappingPaintable__sinit: int64 = 0
+function TouchButtonsMappingPaintable__clinit(): int64
+	if (TouchButtonsMappingPaintable__sinit ~= 0) then
+		return 0
+	end
+	TouchButtonsMappingPaintable__sinit = 1
+	Paintable__clinit()
+	return 0
+end
+function TouchButtonsMappingPaintable__initFields(this: int64): int64
+	TouchButtonsMappingPaintable__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonsMappingPaintable__uset_paintableTable(this, jr_newArray2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonsMappingPaintable__uset_touchButtonLocationHelper(this, TouchButtonLocationHelper__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsMappingPaintable__init_1(this: int64, p_basicColor: int64): int64
+	local l_basicColor: int64 = p_basicColor
+	Paintable__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchButtonsMappingPaintable__initFields(this)
+	TouchButtonsMappingPaintable__uset_foregroundColor(this, jm_intValue_0(l_basicColor))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsMappingPaintable__new_1(p_basicColor: int64): int64
+	TouchButtonsMappingPaintable__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchButtonsMappingPaintable local jv_t1: int64 = jsize_TouchButtonsMappingPaintable in jnew(jv_t0, jv_t1) end)
+	TouchButtonsMappingPaintable__init_1(this, p_basicColor)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchButtonsMappingPaintable__m_init_0(this: int64): int64
+	while true do
+		TouchButtonsMappingPaintable__uset_paintableTable(this, jm_createPaintableTable_0(this))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = TouchButtonsMappingPaintable__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = this local jv_t3: int64 = jr_str("updateRectangle") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchButtonsMappingPaintable__m_createPaintableTable_0(this: int64): int64
+	local l_totalColumns: int64 = jm_getTotalColumns_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalRows: int64 = jm_getTotalRows_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_paintableTable: int64 = jr_newArray2(l_totalColumns, l_totalRows)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_cellPositionFactory: int64 = CellPositionFactory__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_commonButtons: int64 = CommonButtons__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_totalColumns - 1))
+		local jfirst_N70377: boolean = true
+		while true do
+			if (not jfirst_N70377) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N70377 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			do
+				local l_rowIndex: int64 = ji((l_totalRows - 1))
+				local jfirst_N70385: boolean = true
+				while true do
+					if (not jfirst_N70385) then
+						l_rowIndex = ji((l_rowIndex - 1))
+					end
+					jfirst_N70385 = false
+					if (not (l_rowIndex >= 0)) then
+						break
+					end
+					do local jv_t6: int64 = jr_aget(TouchButtonsMappingPaintable__uget_paintableTable(this), l_index) local jv_t7: int64 = l_rowIndex local jv_t8: int64 = (do local jv_t0: int64 = jgetf_NONE(BasicTouchInputFactory__s_getInstance_0()) local jv_t1: int64 = TouchButtonBlankResource__s_getInstance_0() local jv_t2: int64 = jgetf_NORMAL_BUTTON(l_commonButtons) local jv_t3: int64 = jm_getInstanceColRow_2__hII(l_cellPositionFactory, l_index, l_rowIndex) local jv_t4: int64 = jm_getColumnsRemainderHalf_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper(this)) local jv_t5: int64 = jm_getRowsRemainderHalf_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper(this)) in TouchButton__s_createButton_6__hUUUUII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4, jv_t5) end) jr_aset(jv_t6, jv_t7, jv_t8) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return l_paintableTable
+end
+function TouchButtonsMappingPaintable__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_totalColumns: int64 = jm_getTotalColumns_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_totalRows: int64 = jm_getTotalRows_0(TouchButtonsMappingPaintable__uget_touchButtonLocationHelper(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do
+		local l_index: int64 = ji((l_totalColumns - 1))
+		local jfirst_N70882: boolean = true
+		while true do
+			if (not jfirst_N70882) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N70882 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			do
+				local l_rowIndex: int64 = ji((l_totalRows - 1))
+				local jfirst_N70890: boolean = true
+				while true do
+					if (not jfirst_N70890) then
+						l_rowIndex = ji((l_rowIndex - 1))
+					end
+					jfirst_N70890 = false
+					if (not (l_rowIndex >= 0)) then
+						break
+					end
+					jm_paint_1__hO(jr_aget(jr_aget(TouchButtonsMappingPaintable__uget_paintableTable(this), l_index), l_rowIndex), l_graphics)
+					if (jexc ~= 0) then
+						break
+					end
+				end
+			end
+			if (jexc ~= 0) then
+				break
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

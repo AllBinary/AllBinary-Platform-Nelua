@@ -1,0 +1,56 @@
+-- jpackage org.allbinary.logic.communication.log
+-- jclass LogData extends Object
+-- jfield LogData MAX extension backupFileExt ALLBINARY NAME DESCRIPTION
+global LogData__sinit: int64 = 0
+function LogData__clinit(): int64
+	if (LogData__sinit ~= 0) then
+		return 0
+	end
+	LogData__sinit = 1
+	Object__clinit()
+	return 0
+end
+function LogData__initFields(this: int64): int64
+	LogData__uset_MAX(this, 5000000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogData__uset_extension(this, jr_str("log"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogData__uset_backupFileExt(this, jr_concat((do local jv_t0: int64 = jr_concat(jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()), jr_str("bak")) local jv_t1: int64 = jgetf_EXTENSION_SEP(AbPathData__s_getInstance_0()) in jr_concat(jv_t0, jv_t1) end), jr_str("txt")))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogData__uset_ALLBINARY(this, jr_str("allbinary"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogData__uset_NAME(this, jr_str("LOG_NAME"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	LogData__uset_DESCRIPTION(this, jr_str("LOG_DESCRIPTION"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function LogData__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return LogData__initFields(this)
+end
+function LogData__new_0(): int64
+	LogData__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_LogData local jv_t1: int64 = jsize_LogData in jnew(jv_t0, jv_t1) end)
+	LogData__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

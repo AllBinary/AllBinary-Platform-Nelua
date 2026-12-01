@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.logic
+-- jclass StdUtil extends Object
+-- jfield StdUtil EMPTY_VECTOR NULL_TABLE NULL_MAP
+global StdUtil__sinit: int64 = 0
+global StdUtil__sv_instance: int64 = 0
+function StdUtil__sget_instance(): int64
+	StdUtil__clinit()
+	return StdUtil__sv_instance
+end
+function StdUtil__sset_instance(v: int64): int64
+	StdUtil__clinit()
+	StdUtil__sv_instance = v
+	return v
+end
+function StdUtil__clinit(): int64
+	if (StdUtil__sinit ~= 0) then
+		return 0
+	end
+	StdUtil__sinit = 1
+	Object__clinit()
+	StdUtil__sv_instance = StdUtil__new_0()
+	return 0
+end
+function StdUtil__initFields(this: int64): int64
+	StdUtil__uset_EMPTY_VECTOR(this, jm_createVector_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StdUtil__uset_NULL_TABLE(this, jm_createHashtable_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	StdUtil__uset_NULL_MAP(this, jm_createHashMap_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function StdUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return StdUtil__initFields(this)
+end
+function StdUtil__new_0(): int64
+	StdUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_StdUtil local jv_t1: int64 = jsize_StdUtil in jnew(jv_t0, jv_t1) end)
+	StdUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function StdUtil__s_getInstance_0(): int64
+	StdUtil__clinit()
+	return StdUtil__sget_instance()
+end
+function StdUtil__m_createStack_0(this: int64): int64
+	return ABStack__new_0()
+end
+function StdUtil__m_createVector_0(this: int64): int64
+	return ABVector__new_0()
+end
+function StdUtil__m_createHashtable_0(this: int64): int64
+	return ABHashtable__new_0()
+end
+function StdUtil__m_createHashMap_0(this: int64): int64
+	return ABHashMap__new_0()
+end
+

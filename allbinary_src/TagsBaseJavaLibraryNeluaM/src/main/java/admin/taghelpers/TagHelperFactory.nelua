@@ -1,0 +1,45 @@
+-- jpackage admin.taghelpers
+-- jclass TagHelperFactory extends Object implements TagHelperFactoryInterface
+-- jfield TagHelperFactory commonStrings
+global TagHelperFactory__sinit: int64 = 0
+function TagHelperFactory__clinit(): int64
+	if (TagHelperFactory__sinit ~= 0) then
+		return 0
+	end
+	TagHelperFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TagHelperFactory__initFields(this: int64): int64
+	TagHelperFactory__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TagHelperFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TagHelperFactory__initFields(this)
+end
+function TagHelperFactory__new_0(): int64
+	TagHelperFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TagHelperFactory local jv_t1: int64 = jsize_TagHelperFactory in jnew(jv_t0, jv_t1) end)
+	TagHelperFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TagHelperFactory__m_getInstance_2__pOO(this: int64, p_hashMap: int64, p_pageContext: int64): int64
+	local l_hashMap: int64 = p_hashMap
+	local l_pageContext: int64 = p_pageContext
+	jthrow(RuntimeException__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

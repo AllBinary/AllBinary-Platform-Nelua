@@ -1,0 +1,175 @@
+-- jpackage org.allbinary.logic.java.help
+-- jclass JavaHelpUtil extends Object
+-- jfield JavaHelpUtil logUtil point dimension contextSensitiveHelpActionEvent commonStrings
+global JavaHelpUtil__sinit: int64 = 0
+global JavaHelpUtil__sv_instance: int64 = 0
+function JavaHelpUtil__sget_instance(): int64
+	JavaHelpUtil__clinit()
+	return JavaHelpUtil__sv_instance
+end
+function JavaHelpUtil__sset_instance(v: int64): int64
+	JavaHelpUtil__clinit()
+	JavaHelpUtil__sv_instance = v
+	return v
+end
+function JavaHelpUtil__clinit(): int64
+	if (JavaHelpUtil__sinit ~= 0) then
+		return 0
+	end
+	JavaHelpUtil__sinit = 1
+	Object__clinit()
+	JavaHelpUtil__sv_instance = JavaHelpUtil__new_0()
+	return 0
+end
+function JavaHelpUtil__initFields(this: int64): int64
+	JavaHelpUtil__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	JavaHelpUtil__uset_point(this, Point__new_2(0, 0))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JavaHelpUtil__uset_dimension(this, Dimension__new_2(640, 480))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JavaHelpUtil__uset_contextSensitiveHelpActionEvent(this, (do local jv_t0: int64 = JLabel__new_0() local jv_t1: int64 = ActionEvent__sget_ACTION_FIRST() in ActionEvent__new_3(jv_t0, jv_t1, 0) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	JavaHelpUtil__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JavaHelpUtil__s_getInstance_0(): int64
+	JavaHelpUtil__clinit()
+	return JavaHelpUtil__sget_instance()
+end
+function JavaHelpUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	JavaHelpUtil__initFields(this)
+	return 0
+end
+function JavaHelpUtil__new_0(): int64
+	JavaHelpUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_JavaHelpUtil local jv_t1: int64 = jsize_JavaHelpUtil in jnew(jv_t0, jv_t1) end)
+	JavaHelpUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function JavaHelpUtil__m_getHelpSet_1__pS(this: int64, p_filePath: int64): int64
+	local l_filePath: int64 = p_filePath
+	while true do
+		local l_helpSetURI: int64 = jm_toURI_0(File__new_1(l_filePath))
+		if (jexc ~= 0) then
+			break
+		end
+		local l_helpSetURL: int64 = jm_toURL_0(l_helpSetURI)
+		if (jexc ~= 0) then
+			break
+		end
+		return jm_getHelpSet_1__hO(this, l_helpSetURL)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = JavaHelpUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)) local jv_t2: int64 = JavaHelpUtil__s_getInstance_0() local jv_t3: int64 = jr_str("set") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JavaHelpUtil__m_getHelpSet_1__pO(this: int64, p_url: int64): int64
+	local l_url: int64 = p_url
+	while true do
+		return HelpSet__new_2(0, l_url)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t0: int64 = JavaHelpUtil__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)) local jv_t2: int64 = JavaHelpUtil__s_getInstance_0() local jv_t3: int64 = jr_str("set") local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JavaHelpUtil__m_show_1__pO(this: int64, p_helpSet: int64): int64
+	local l_helpSet: int64 = p_helpSet
+	while true do
+		local l_helpBroker: int64 = jm_createHelpBroker_0(l_helpSet)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setLocation_1__hO(l_helpBroker, JavaHelpUtil__uget_point(this))
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setSize_1__hO(l_helpBroker, JavaHelpUtil__uget_dimension(this))
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t0: int64 = DisplayHelpFromSource__new_1(l_helpBroker) local jv_t1: int64 = JavaHelpUtil__uget_contextSensitiveHelpActionEvent(this) jm_actionPerformed_1__hO(jv_t0, jv_t1) end
+		if (jexc ~= 0) then
+			break
+		end
+		do local jv_t2: int64 = JavaHelpUtil__uget_logUtil(this) local jv_t3: int64 = jr_str("CSH Action") local jv_t4: int64 = JavaHelpUtil__s_getInstance_0() local jv_t5: int64 = jr_str("show") jm_putF_3__hSOS(jv_t2, jv_t3, jv_t4, jv_t5) end
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		do local jv_t6: int64 = JavaHelpUtil__uget_logUtil(this) local jv_t7: int64 = jgetf_EXCEPTION(JavaHelpUtil__uget_commonStrings(this)) local jv_t8: int64 = JavaHelpUtil__s_getInstance_0() local jv_t9: int64 = jr_str("show") local jv_t10: int64 = l_e jm_put_4__hSOSU(jv_t6, jv_t7, jv_t8, jv_t9, jv_t10) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function JavaHelpUtil__s_main_1__pA(p_args: int64): int64
+	JavaHelpUtil__clinit()
+	local l_args: int64 = p_args
+	while true do
+		local l_javaHelpUtil: int64 = JavaHelpUtil__s_getInstance_0()
+		if (jexc ~= 0) then
+			break
+		end
+		jm_show_1__hO(l_javaHelpUtil, jm_getHelpSet_1__hS(l_javaHelpUtil, jr_str("G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs")))
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

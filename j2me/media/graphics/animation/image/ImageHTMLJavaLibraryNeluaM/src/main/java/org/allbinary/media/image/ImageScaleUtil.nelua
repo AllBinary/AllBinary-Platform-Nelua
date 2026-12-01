@@ -1,0 +1,123 @@
+-- jpackage org.allbinary.media.image
+-- jclass ImageScaleUtil extends Object
+global ImageScaleUtil__sinit: int64 = 0
+global ImageScaleUtil__sv_instance: int64 = 0
+function ImageScaleUtil__sget_instance(): int64
+	ImageScaleUtil__clinit()
+	return ImageScaleUtil__sv_instance
+end
+function ImageScaleUtil__sset_instance(v: int64): int64
+	ImageScaleUtil__clinit()
+	ImageScaleUtil__sv_instance = v
+	return v
+end
+function ImageScaleUtil__clinit(): int64
+	if (ImageScaleUtil__sinit ~= 0) then
+		return 0
+	end
+	ImageScaleUtil__sinit = 1
+	Object__clinit()
+	ImageScaleUtil__sv_instance = ImageScaleUtil__new_0()
+	return 0
+end
+function ImageScaleUtil__initFields(this: int64): int64
+	return 0
+end
+function ImageScaleUtil__s_getInstance_0(): int64
+	ImageScaleUtil__clinit()
+	return ImageScaleUtil__sget_instance()
+end
+function ImageScaleUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	ImageScaleUtil__initFields(this)
+	return 0
+end
+function ImageScaleUtil__new_0(): int64
+	ImageScaleUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ImageScaleUtil local jv_t1: int64 = jsize_ImageScaleUtil in jnew(jv_t0, jv_t1) end)
+	ImageScaleUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ImageScaleUtil__m_createImage2_7__pOODDDDZ(this: int64, p_imageCache: int64, p_originalImage: int64, p_scaleNominatorX: int64, p_scaleDenominatorX: int64, p_scaleNominatorY: int64, p_scaleDenominatorY: int64, p_cached: int64): int64
+	local l_imageCache: int64 = p_imageCache
+	local l_originalImage: int64 = p_originalImage
+	local l_scaleNominatorX: int64 = p_scaleNominatorX
+	local l_scaleDenominatorX: int64 = p_scaleDenominatorX
+	local l_scaleNominatorY: int64 = p_scaleNominatorY
+	local l_scaleDenominatorY: int64 = p_scaleDenominatorY
+	local l_cached: int64 = p_cached
+	return jm_createImage3_8__hOODDDDZZ(this, l_imageCache, l_originalImage, l_scaleNominatorX, l_scaleDenominatorX, l_scaleNominatorY, l_scaleDenominatorY, l_cached, 1)
+end
+function ImageScaleUtil__m_createImage3_8__pOODDDDZZ(this: int64, p_imageCache: int64, p_originalImage: int64, p_scaleNominatorX: int64, p_scaleDenominatorX: int64, p_scaleNominatorY: int64, p_scaleDenominatorY: int64, p_cached: int64, p_mutable: int64): int64
+	local l_imageCache: int64 = p_imageCache
+	local l_originalImage: int64 = p_originalImage
+	local l_scaleNominatorX: int64 = p_scaleNominatorX
+	local l_scaleDenominatorX: int64 = p_scaleDenominatorX
+	local l_scaleNominatorY: int64 = p_scaleNominatorY
+	local l_scaleDenominatorY: int64 = p_scaleDenominatorY
+	local l_cached: int64 = p_cached
+	local l_mutable: int64 = p_mutable
+	local l_scaleX: int64 = jd2f(jd((jf(l_scaleNominatorX) / jf(l_scaleDenominatorX))))
+	local l_scaleY: int64 = jd2f(jd((jf(l_scaleNominatorY) / jf(l_scaleDenominatorY))))
+	return jm_createImage_5__hOODDZ(this, l_imageCache, l_originalImage, l_scaleX, l_scaleY, l_cached)
+end
+function ImageScaleUtil__m_createImage_5__pOODDZ(this: int64, p_imageCache: int64, p_originalImage: int64, p_scaleX: int64, p_scaleY: int64, p_cached: int64): int64
+	local l_imageCache: int64 = p_imageCache
+	local l_originalImage: int64 = p_originalImage
+	local l_scaleX: int64 = p_scaleX
+	local l_scaleY: int64 = p_scaleY
+	local l_cached: int64 = p_cached
+	return jm_createImageInternal_3__hODD(this, l_originalImage, l_scaleX, l_scaleY)
+end
+function ImageScaleUtil__m_createImageInternal_3__pODD(this: int64, p_originalImage: int64, p_scaleX: int64, p_scaleY: int64): int64
+	local l_originalImage: int64 = p_originalImage
+	local l_scaleX: int64 = p_scaleX
+	local l_scaleY: int64 = p_scaleY
+	local l_image: int64 = (do local jv_t0: int64 = ImageCreationUtil__s_getInstance_0() local jv_t1: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getWidth_0(l_originalImage)))) * jf(l_scaleX)))))) local jv_t2: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(jm_getHeight_0(l_originalImage)))) * jf(l_scaleY)))))) in jm_getInstance_2__hII(jv_t0, jv_t1, jv_t2) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	if jt(jm_isMutable_0(l_image)) then
+		local l_originalPlayNImage: int64 = 0
+		if jt(jm_isMutable_0(l_originalImage)) then
+			local l_originalHTMLImage: int64 = l_originalImage
+			l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage)
+			if (jexc ~= 0) then
+				return 0
+			end
+		else
+			local l_originalHTMLImage_d1: int64 = l_originalImage
+			l_originalPlayNImage = jm_getImage_0(l_originalHTMLImage_d1)
+			if (jexc ~= 0) then
+				return 0
+			end
+		end
+		local l_htmlImage: int64 = l_image
+		local l_canvasImage: int64 = jm_getImage_0(l_htmlImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		local l_canvasSurface: int64 = jm_getCanvasSurface_1__hO(l_htmlImage, l_canvasImage)
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t3: int64 = l_canvasSurface local jv_t4: int64 = l_originalPlayNImage local jv_t5: int64 = jm_getWidth_0(l_image) local jv_t6: int64 = jm_getHeight_0(l_image) local jv_t7: int64 = jm_width_0(l_originalPlayNImage) local jv_t8: int64 = jm_height_0(l_originalPlayNImage) jm_drawImage_9__hOIIIIIIUU(jv_t3, jv_t4, 0, 0, jv_t5, jv_t6, 0, 0, jv_t7, jv_t8) end
+		if (jexc ~= 0) then
+			return 0
+		end
+		return l_image
+	else
+		jthrow(Exception__new_1(jr_str("Not Mutable")))
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	return 0
+end
+

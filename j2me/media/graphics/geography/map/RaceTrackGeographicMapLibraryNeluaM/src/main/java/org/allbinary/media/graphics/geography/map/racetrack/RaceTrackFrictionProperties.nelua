@@ -1,0 +1,49 @@
+-- jpackage org.allbinary.media.graphics.geography.map.racetrack
+-- jclass RaceTrackFrictionProperties extends Object
+-- jfield RaceTrackFrictionProperties ROAD_FRICTION_NOMINATOR GROUND_FRICTION_NOMINATOR
+global RaceTrackFrictionProperties__sinit: int64 = 0
+function RaceTrackFrictionProperties__clinit(): int64
+	if (RaceTrackFrictionProperties__sinit ~= 0) then
+		return 0
+	end
+	RaceTrackFrictionProperties__sinit = 1
+	Object__clinit()
+	return 0
+end
+function RaceTrackFrictionProperties__initFields(this: int64): int64
+	return 0
+end
+function RaceTrackFrictionProperties__init_2(this: int64, p_roadFriction: int64, p_groundFriction: int64): int64
+	local l_roadFriction: int64 = p_roadFriction
+	local l_groundFriction: int64 = p_groundFriction
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackFrictionProperties__initFields(this)
+	RaceTrackFrictionProperties__uset_ROAD_FRICTION_NOMINATOR(this, ji((FrictionData__s_getFrictionDenominator_0() - l_roadFriction)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RaceTrackFrictionProperties__uset_GROUND_FRICTION_NOMINATOR(this, ji((FrictionData__s_getFrictionDenominator_0() - l_groundFriction)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function RaceTrackFrictionProperties__new_2(p_roadFriction: int64, p_groundFriction: int64): int64
+	RaceTrackFrictionProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RaceTrackFrictionProperties local jv_t1: int64 = jsize_RaceTrackFrictionProperties in jnew(jv_t0, jv_t1) end)
+	RaceTrackFrictionProperties__init_2(this, p_roadFriction, p_groundFriction)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RaceTrackFrictionProperties__m_getRoadFrictionNominator_0(this: int64): int64
+	return RaceTrackFrictionProperties__uget_ROAD_FRICTION_NOMINATOR(this)
+end
+function RaceTrackFrictionProperties__m_getGroundFrictionNominator_0(this: int64): int64
+	return RaceTrackFrictionProperties__uget_GROUND_FRICTION_NOMINATOR(this)
+end
+

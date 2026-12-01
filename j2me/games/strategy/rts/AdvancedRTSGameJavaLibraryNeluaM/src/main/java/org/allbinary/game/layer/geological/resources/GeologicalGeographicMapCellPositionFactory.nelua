@@ -1,0 +1,53 @@
+-- jpackage org.allbinary.game.layer.geological.resources
+-- jclass GeologicalGeographicMapCellPositionFactory extends Object implements GeographicMapCellPositionFactoryInterface
+-- jfield GeologicalGeographicMapCellPositionFactory resourcePerMapCellType
+global GeologicalGeographicMapCellPositionFactory__sinit: int64 = 0
+function GeologicalGeographicMapCellPositionFactory__clinit(): int64
+	if (GeologicalGeographicMapCellPositionFactory__sinit ~= 0) then
+		return 0
+	end
+	GeologicalGeographicMapCellPositionFactory__sinit = 1
+	Object__clinit()
+	return 0
+end
+function GeologicalGeographicMapCellPositionFactory__initFields(this: int64): int64
+	return 0
+end
+function GeologicalGeographicMapCellPositionFactory__init_1(this: int64, p_resourcePerMapCellType: int64): int64
+	local l_resourcePerMapCellType: int64 = p_resourcePerMapCellType
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GeologicalGeographicMapCellPositionFactory__initFields(this)
+	GeologicalGeographicMapCellPositionFactory__uset_resourcePerMapCellType(this, l_resourcePerMapCellType)
+	return 0
+end
+function GeologicalGeographicMapCellPositionFactory__new_1(p_resourcePerMapCellType: int64): int64
+	GeologicalGeographicMapCellPositionFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GeologicalGeographicMapCellPositionFactory local jv_t1: int64 = jsize_GeologicalGeographicMapCellPositionFactory in jnew(jv_t0, jv_t1) end)
+	GeologicalGeographicMapCellPositionFactory__init_1(this, p_resourcePerMapCellType)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GeologicalGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII(this: int64, p_geographicMapInterface: int64, p_i_column: int64, p_i_row: int64, p_columns: int64, p_rows: int64, p_width: int64, p_height: int64): int64
+	local l_geographicMapInterface: int64 = p_geographicMapInterface
+	local l_i_column: int64 = p_i_column
+	local l_i_row: int64 = p_i_row
+	local l_columns: int64 = p_columns
+	local l_rows: int64 = p_rows
+	local l_width: int64 = p_width
+	local l_height: int64 = p_height
+	local l_tiledLayer: int64 = jm_getAllBinaryTiledLayer_0(l_geographicMapInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_resources: int64 = ji((do local jl_t2: int64 = (do local jv_t0: int64 = GeologicalGeographicMapCellPositionFactory__uget_resourcePerMapCellType(this) local jv_t1: int64 = jm_getCell_2__hII(l_tiledLayer, l_i_column, l_i_row) in jr_aget(jv_t0, jv_t1) end) in (jl_t2 + jm_getAbsoluteNextInt_1__hI(MyRandomFactory__s_getInstance_0(), 1000)) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GeologicalGeographicMapCellPosition__new_7(l_i_column, l_i_row, l_columns, l_rows, l_width, l_height, GeologicalResource__new_1(l_resources))
+end
+

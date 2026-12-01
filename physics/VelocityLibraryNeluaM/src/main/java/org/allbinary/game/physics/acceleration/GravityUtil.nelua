@@ -1,0 +1,64 @@
+-- jpackage org.allbinary.game.physics.acceleration
+-- jclass GravityUtil extends Object
+-- jfield GravityUtil GAME_GRAVITY_VELOCITY MAX_GAME_VELOCITY
+global GravityUtil__sinit: int64 = 0
+global GravityUtil__sv_instance: int64 = 0
+function GravityUtil__sget_instance(): int64
+	GravityUtil__clinit()
+	return GravityUtil__sv_instance
+end
+function GravityUtil__sset_instance(v: int64): int64
+	GravityUtil__clinit()
+	GravityUtil__sv_instance = v
+	return v
+end
+function GravityUtil__clinit(): int64
+	if (GravityUtil__sinit ~= 0) then
+		return 0
+	end
+	GravityUtil__sinit = 1
+	Object__clinit()
+	GravityUtil__sv_instance = GravityUtil__new_0()
+	return 0
+end
+function GravityUtil__initFields(this: int64): int64
+	GravityUtil__uset_GAME_GRAVITY_VELOCITY(this, 1800)
+	if (jexc ~= 0) then
+		return 0
+	end
+	GravityUtil__uset_MAX_GAME_VELOCITY(this, 18000)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function GravityUtil__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return GravityUtil__initFields(this)
+end
+function GravityUtil__new_0(): int64
+	GravityUtil__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_GravityUtil local jv_t1: int64 = jsize_GravityUtil in jnew(jv_t0, jv_t1) end)
+	GravityUtil__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function GravityUtil__s_getInstance_0(): int64
+	GravityUtil__clinit()
+	return GravityUtil__sget_instance()
+end
+function GravityUtil__m_process_2__pOI(this: int64, p_velocityProperties: int64, p_customGravity: int64): int64
+	local l_velocityProperties: int64 = p_velocityProperties
+	local l_customGravity: int64 = p_customGravity
+	jm_addint_1__hI(jm_getVelocityYBasicDecimalP_0(l_velocityProperties), l_customGravity)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,71 @@
+-- jpackage org.allbinary.graphics
+-- jclass ScreenListenerHandler extends Object
+-- jfield ScreenListenerHandler screenListenerInterface
+global ScreenListenerHandler__sinit: int64 = 0
+global ScreenListenerHandler__sv_instance: int64 = 0
+function ScreenListenerHandler__sget_instance(): int64
+	ScreenListenerHandler__clinit()
+	return ScreenListenerHandler__sv_instance
+end
+function ScreenListenerHandler__sset_instance(v: int64): int64
+	ScreenListenerHandler__clinit()
+	ScreenListenerHandler__sv_instance = v
+	return v
+end
+function ScreenListenerHandler__clinit(): int64
+	if (ScreenListenerHandler__sinit ~= 0) then
+		return 0
+	end
+	ScreenListenerHandler__sinit = 1
+	Object__clinit()
+	ScreenListenerHandler__sv_instance = ScreenListenerHandler__new_0()
+	return 0
+end
+function ScreenListenerHandler__initFields(this: int64): int64
+	ScreenListenerHandler__uset_screenListenerInterface(this, ScreenEmptyListener__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScreenListenerHandler__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return ScreenListenerHandler__initFields(this)
+end
+function ScreenListenerHandler__new_0(): int64
+	ScreenListenerHandler__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_ScreenListenerHandler local jv_t1: int64 = jsize_ScreenListenerHandler in jnew(jv_t0, jv_t1) end)
+	ScreenListenerHandler__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function ScreenListenerHandler__s_getInstance_0(): int64
+	ScreenListenerHandler__clinit()
+	return ScreenListenerHandler__sget_instance()
+end
+function ScreenListenerHandler__m_setListener_1__pO(this: int64, p_screenListenerInterface: int64): int64
+	local l_screenListenerInterface: int64 = p_screenListenerInterface
+	ScreenListenerHandler__uset_screenListenerInterface(this, l_screenListenerInterface)
+	return 0
+end
+function ScreenListenerHandler__m_fireWithState_1__pZ(this: int64, p_isFullScreen: int64): int64
+	local l_isFullScreen: int64 = p_isFullScreen
+	jm_onFullScreen_1__hZ(ScreenListenerHandler__uget_screenListenerInterface(this), l_isFullScreen)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function ScreenListenerHandler__m_fire_0(this: int64): int64
+	jm_onFullScreenDisplay_0(ScreenListenerHandler__uget_screenListenerInterface(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

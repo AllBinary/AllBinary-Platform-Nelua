@@ -1,0 +1,63 @@
+-- jpackage org.allbinary.game.ag.ai
+-- jclass BoundBounceAI extends BasicAI
+-- jfield BoundBounceAI currentRelativeAngle layerBounds boundsVisitorInterface
+global BoundBounceAI__sinit: int64 = 0
+function BoundBounceAI__clinit(): int64
+	if (BoundBounceAI__sinit ~= 0) then
+		return 0
+	end
+	BoundBounceAI__sinit = 1
+	BasicAI__clinit()
+	return 0
+end
+function BoundBounceAI__initFields(this: int64): int64
+	BoundBounceAI__uset_currentRelativeAngle(this, 0)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BoundBounceAI__init_4(this: int64, p_ownerLayerInterface: int64, p_gameInput: int64, p_layerBounds: int64, p_boundsVisitorInterface: int64): int64
+	local l_ownerLayerInterface: int64 = p_ownerLayerInterface
+	local l_gameInput: int64 = p_gameInput
+	local l_layerBounds: int64 = p_layerBounds
+	local l_boundsVisitorInterface: int64 = p_boundsVisitorInterface
+	BasicAI__init_2(this, l_ownerLayerInterface, l_gameInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	BoundBounceAI__initFields(this)
+	BoundBounceAI__uset_layerBounds(this, l_layerBounds)
+	BoundBounceAI__uset_boundsVisitorInterface(this, l_boundsVisitorInterface)
+	return 0
+end
+function BoundBounceAI__new_4(p_ownerLayerInterface: int64, p_gameInput: int64, p_layerBounds: int64, p_boundsVisitorInterface: int64): int64
+	BoundBounceAI__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_BoundBounceAI local jv_t1: int64 = jsize_BoundBounceAI in jnew(jv_t0, jv_t1) end)
+	BoundBounceAI__init_4(this, p_ownerLayerInterface, p_gameInput, p_layerBounds, p_boundsVisitorInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function BoundBounceAI__m_paint_1__pO(this: int64, p_graphics: int64): int64
+	local l_graphics: int64 = p_graphics
+	local l_rectange: int64 = jm_getRectangleP_0(BoundBounceAI__uget_layerBounds(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t0: int64 = l_graphics local jv_t1: int64 = jm_getX_0(jm_getPoint_0(l_rectange)) local jv_t2: int64 = jm_getY_0(jm_getPoint_0(l_rectange)) local jv_t3: int64 = jm_getWidth_0(l_rectange) local jv_t4: int64 = jm_getHeight_0(l_rectange) jm_drawRect_4__hIIII(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function BoundBounceAI__m_processAI_1__pO(this: int64, p_allBinaryLayerManager: int64): int64
+	local l_allBinaryLayerManager: int64 = p_allBinaryLayerManager
+	do local jv_t0: int64 = BoundBounceAI__uget_layerBounds(this) local jv_t1: int64 = BoundBounceAI__uget_boundsVisitorInterface(this) jm_visit_1__hO(jv_t0, jv_t1) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

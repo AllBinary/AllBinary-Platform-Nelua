@@ -1,0 +1,153 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass TouchScreenFactory extends Object
+-- jfield TouchScreenFactory logUtil touch multiTouch multiTouchDistinct touchScreenType
+global TouchScreenFactory__sinit: int64 = 0
+global TouchScreenFactory__sv_SINGLETON: int64 = 0
+function TouchScreenFactory__sget_SINGLETON(): int64
+	TouchScreenFactory__clinit()
+	return TouchScreenFactory__sv_SINGLETON
+end
+function TouchScreenFactory__sset_SINGLETON(v: int64): int64
+	TouchScreenFactory__clinit()
+	TouchScreenFactory__sv_SINGLETON = v
+	return v
+end
+function TouchScreenFactory__clinit(): int64
+	if (TouchScreenFactory__sinit ~= 0) then
+		return 0
+	end
+	TouchScreenFactory__sinit = 1
+	Object__clinit()
+	TouchScreenFactory__sv_SINGLETON = TouchScreenFactory__new_0()
+	return 0
+end
+function TouchScreenFactory__initFields(this: int64): int64
+	TouchScreenFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchScreenFactory__uset_touchScreenType(this, jgetf_NOTOUCH(TouchScreenTypesFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchScreenFactory__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	TouchScreenFactory__initFields(this)
+	while true do
+		jm_setTouch_1__hZ(this, 1)
+		if (jexc ~= 0) then
+			break
+		end
+		jm_setMultiTouch_1__hZ(this, 0)
+		if (jexc ~= 0) then
+			break
+		end
+		break
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		local l_commonStrings: int64 = CommonStrings__s_getInstance_0()
+		if (jexc ~= 0) then
+			return 0
+		end
+		do local jv_t0: int64 = TouchScreenFactory__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_t2: int64 = TouchScreenFactory__sget_SINGLETON() local jv_t3: int64 = jgetf_GET_INSTANCE(l_commonStrings) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
+		if (jexc ~= 0) then
+			return 0
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function TouchScreenFactory__new_0(): int64
+	TouchScreenFactory__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TouchScreenFactory local jv_t1: int64 = jsize_TouchScreenFactory in jnew(jv_t0, jv_t1) end)
+	TouchScreenFactory__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TouchScreenFactory__s_getInstance_0(): int64
+	TouchScreenFactory__clinit()
+	return TouchScreenFactory__sget_SINGLETON()
+end
+function TouchScreenFactory__m_setMultiTouch_1__pZ(this: int64, p_multiTouch: int64): int64
+	local l_multiTouch: int64 = p_multiTouch
+	TouchScreenFactory__uset_multiTouch(this, l_multiTouch)
+	return 0
+end
+function TouchScreenFactory__m_isMultiTouch_0(this: int64): int64
+	return TouchScreenFactory__uget_multiTouch(this)
+end
+function TouchScreenFactory__m_setTouch_1__pZ(this: int64, p_touch: int64): int64
+	local l_touch: int64 = p_touch
+	TouchScreenFactory__uset_touch(this, l_touch)
+	return 0
+end
+function TouchScreenFactory__m_isTouch_0(this: int64): int64
+	return TouchScreenFactory__uget_touch(this)
+end
+function TouchScreenFactory__m_setMultiTouchDistinct_1__pZ(this: int64, p_multiTouchDistinct: int64): int64
+	local l_multiTouchDistinct: int64 = p_multiTouchDistinct
+	TouchScreenFactory__uset_multiTouchDistinct(this, l_multiTouchDistinct)
+	return 0
+end
+function TouchScreenFactory__m_isMultiTouchDistinct_0(this: int64): int64
+	return TouchScreenFactory__uget_multiTouchDistinct(this)
+end
+function TouchScreenFactory__m_setTouchScreenType_1__pO(this: int64, p_touchScreenType: int64): int64
+	local l_touchScreenType: int64 = p_touchScreenType
+	TouchScreenFactory__uset_touchScreenType(this, l_touchScreenType)
+	return 0
+end
+function TouchScreenFactory__m_getTouchScreenType_0(this: int64): int64
+	return TouchScreenFactory__uget_touchScreenType(this)
+end
+function TouchScreenFactory__m_toString_0(this: int64): int64
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str("TouchScreen: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isTouch_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" MultiTouch: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isMultiTouch_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" Distinct MultiTouch: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_appendboolean_1__hZ(l_stringBuffer, jm_isMultiTouchDistinct_0(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jr_str(" TouchScreenType: "))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, (do local jv_t0: int64 = StringUtil__s_getInstance_0() local jv_t1: int64 = jm_getTouchScreenType_0(this) in jm_toString_1__hO(jv_t0, jv_t1) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return jm_toString_0(l_stringBuffer)
+end
+

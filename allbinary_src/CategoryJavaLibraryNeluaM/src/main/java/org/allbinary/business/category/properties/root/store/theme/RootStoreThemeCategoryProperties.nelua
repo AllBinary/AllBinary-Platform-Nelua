@@ -1,0 +1,138 @@
+-- jpackage org.allbinary.business.category.properties.root.store.theme
+-- jclass RootStoreThemeCategoryProperties extends RootStoreCategoryProperties
+global RootStoreThemeCategoryProperties__sinit: int64 = 0
+function RootStoreThemeCategoryProperties__clinit(): int64
+	if (RootStoreThemeCategoryProperties__sinit ~= 0) then
+		return 0
+	end
+	RootStoreThemeCategoryProperties__sinit = 1
+	RootStoreCategoryProperties__clinit()
+	return 0
+end
+function RootStoreThemeCategoryProperties__initFields(this: int64): int64
+	return 0
+end
+function RootStoreThemeCategoryProperties__init_1(this: int64, p_transformInfoInterface: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	RootStoreCategoryProperties__init_1(this, l_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RootStoreThemeCategoryProperties__initFields(this)
+	return 0
+end
+function RootStoreThemeCategoryProperties__new_1(p_transformInfoInterface: int64): int64
+	RootStoreThemeCategoryProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RootStoreThemeCategoryProperties local jv_t1: int64 = jsize_RootStoreThemeCategoryProperties in jnew(jv_t0, jv_t1) end)
+	RootStoreThemeCategoryProperties__init_1(this, p_transformInfoInterface)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RootStoreThemeCategoryProperties__init_2(this: int64, p_transformInfoInterface: int64, p_abPath: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_abPath: int64 = p_abPath
+	RootStoreCategoryProperties__init_2(this, l_transformInfoInterface, l_abPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RootStoreThemeCategoryProperties__initFields(this)
+	return 0
+end
+function RootStoreThemeCategoryProperties__new_2(p_transformInfoInterface: int64, p_abPath: int64): int64
+	RootStoreThemeCategoryProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RootStoreThemeCategoryProperties local jv_t1: int64 = jsize_RootStoreThemeCategoryProperties in jnew(jv_t0, jv_t1) end)
+	RootStoreThemeCategoryProperties__init_2(this, p_transformInfoInterface, p_abPath)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RootStoreThemeCategoryProperties__init_b_2(this: int64, p_transformInfoInterface: int64, p_node: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_node: int64 = p_node
+	RootStoreCategoryProperties__init_2(this, l_transformInfoInterface, l_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RootStoreThemeCategoryProperties__initFields(this)
+	return 0
+end
+function RootStoreThemeCategoryProperties__new_b_2(p_transformInfoInterface: int64, p_node: int64): int64
+	RootStoreThemeCategoryProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RootStoreThemeCategoryProperties local jv_t1: int64 = jsize_RootStoreThemeCategoryProperties in jnew(jv_t0, jv_t1) end)
+	RootStoreThemeCategoryProperties__init_b_2(this, p_transformInfoInterface, p_node)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RootStoreThemeCategoryProperties__init_c_2(this: int64, p_transformInfoInterface: int64, p_categoryPropertiesHashMap: int64): int64
+	local l_transformInfoInterface: int64 = p_transformInfoInterface
+	local l_categoryPropertiesHashMap: int64 = p_categoryPropertiesHashMap
+	RootStoreCategoryProperties__init_2(this, l_transformInfoInterface, l_categoryPropertiesHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	RootStoreThemeCategoryProperties__initFields(this)
+	return 0
+end
+function RootStoreThemeCategoryProperties__new_c_2(p_transformInfoInterface: int64, p_categoryPropertiesHashMap: int64): int64
+	RootStoreThemeCategoryProperties__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_RootStoreThemeCategoryProperties local jv_t1: int64 = jsize_RootStoreThemeCategoryProperties in jnew(jv_t0, jv_t1) end)
+	RootStoreThemeCategoryProperties__init_c_2(this, p_transformInfoInterface, p_categoryPropertiesHashMap)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function RootStoreThemeCategoryProperties__m_initPath_0(this: int64): int64
+	local l_transformInfoHttpStoreInterface: int64 = RootStoreThemeCategoryProperties__uget_transformInfoInterface(this)
+	local l_storeFrontInterface: int64 = StoreFrontFactory__s_getInstance_1__hS(jm_getStoreName_0(l_transformInfoHttpStoreInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_stringBuffer: int64 = StringMaker__new_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_XSLPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jm_getName_0(l_storeFrontInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_SEPARATOR(AbPathData__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_append_1__hS(l_stringBuffer, jgetf_THEMEPATH(FREEBLISKET_PATH_GLOBALS__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_abPath: int64 = (do local jv_t0: int64 = jm_toString_0(l_stringBuffer) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_httpServletRequest: int64 = jm_getRequest_0(jm_getPageContext_0(l_transformInfoHttpStoreInterface))
+	if (jexc ~= 0) then
+		return 0
+	end
+	RootStoreThemeCategoryProperties__uset_webAppAbPath(this, (do local jv_t4: int64 = (do local jv_t2: int64 = jr_strOf(jm_getContextPath_0(l_httpServletRequest)) local jv_t3: int64 = jm_toString_0(l_abPath) in jr_concat(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t4, jv_t5) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setRootFilePath_1__hO(this, (do local jv_t8: int64 = (do local jv_t6: int64 = URLGLOBALS__s_getMainPath_0() local jv_t7: int64 = jm_toString_0(l_abPath) in jr_concat(jv_t6, jv_t7) end) local jv_t9: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t8, jv_t9) end))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

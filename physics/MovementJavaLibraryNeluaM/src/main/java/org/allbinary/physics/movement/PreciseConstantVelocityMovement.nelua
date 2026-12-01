@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.physics.movement
+-- jclass PreciseConstantVelocityMovement extends BasicConstantVelocityMovement
+-- jfield PreciseConstantVelocityMovement accumulatedX accumulatedY accumulatedZ factorValue
+global PreciseConstantVelocityMovement__sinit: int64 = 0
+function PreciseConstantVelocityMovement__clinit(): int64
+	if (PreciseConstantVelocityMovement__sinit ~= 0) then
+		return 0
+	end
+	PreciseConstantVelocityMovement__sinit = 1
+	BasicConstantVelocityMovement__clinit()
+	return 0
+end
+function PreciseConstantVelocityMovement__initFields(this: int64): int64
+	PreciseConstantVelocityMovement__uset_factorValue(this, jgetf_DEFAULT_SCALE_VALUE(ScaleFactorFactory__s_getInstance_0()))
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function PreciseConstantVelocityMovement__init_2(this: int64, p_basicDecimal: int64, p_velocityProperties: int64): int64
+	local l_basicDecimal: int64 = p_basicDecimal
+	local l_velocityProperties: int64 = p_velocityProperties
+	BasicConstantVelocityMovement__init_2(this, l_basicDecimal, l_velocityProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreciseConstantVelocityMovement__initFields(this)
+	return 0
+end
+function PreciseConstantVelocityMovement__new_2(p_basicDecimal: int64, p_velocityProperties: int64): int64
+	PreciseConstantVelocityMovement__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_PreciseConstantVelocityMovement local jv_t1: int64 = jsize_PreciseConstantVelocityMovement in jnew(jv_t0, jv_t1) end)
+	PreciseConstantVelocityMovement__init_2(this, p_basicDecimal, p_velocityProperties)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function PreciseConstantVelocityMovement__m_init_3__pOII(this: int64, p_speedBasicDecimal: int64, p_angle: int64, p_otherAngle: int64): int64
+	local l_speedBasicDecimal: int64 = p_speedBasicDecimal
+	local l_angle: int64 = p_angle
+	local l_otherAngle: int64 = p_otherAngle
+	return 0
+end
+function PreciseConstantVelocityMovement__m_process_1__pO(this: int64, p_layer: int64): int64
+	local l_layer: int64 = p_layer
+	local l_mathUtil: int64 = MathUtil__s_getInstance_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_velocityProperties: int64 = jm_getVelocityProperties_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreciseConstantVelocityMovement__uset_accumulatedX(this, ji((do local jv_t0: int64 = PreciseConstantVelocityMovement__uget_accumulatedX(this) local jv_t1: int64 = jm_getUnscaled_0(jm_getVelocityXBasicDecimalP_0(l_velocityProperties)) in jladd(jv_t0, jv_t1) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreciseConstantVelocityMovement__uset_accumulatedY(this, ji((do local jv_t2: int64 = PreciseConstantVelocityMovement__uget_accumulatedY(this) local jv_t3: int64 = jm_getUnscaled_0(jm_getVelocityYBasicDecimalP_0(l_velocityProperties)) in jladd(jv_t2, jv_t3) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	PreciseConstantVelocityMovement__uset_accumulatedZ(this, ji((do local jv_t4: int64 = PreciseConstantVelocityMovement__uget_accumulatedZ(this) local jv_t5: int64 = jm_getUnscaled_0(jm_getVelocityZBasicDecimalP_0(l_velocityProperties)) in jladd(jv_t4, jv_t5) end)))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t12: int64 = l_layer local jv_t13: int64 = (do local jv_t6: int64 = PreciseConstantVelocityMovement__uget_accumulatedX(this) local jv_t7: int64 = PreciseConstantVelocityMovement__uget_factorValue(this) in jidiv(jv_t6, jv_t7) end) local jv_t14: int64 = (do local jv_t8: int64 = PreciseConstantVelocityMovement__uget_accumulatedY(this) local jv_t9: int64 = PreciseConstantVelocityMovement__uget_factorValue(this) in jidiv(jv_t8, jv_t9) end) local jv_t15: int64 = (do local jv_t10: int64 = PreciseConstantVelocityMovement__uget_accumulatedZ(this) local jv_t11: int64 = PreciseConstantVelocityMovement__uget_factorValue(this) in jidiv(jv_t10, jv_t11) end) jm_moveDXYZ_3__hIII(jv_t12, jv_t13, jv_t14, jv_t15) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	if (do local jl_t16: int64 = jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedX(this)) in (jl_t16 > PreciseConstantVelocityMovement__uget_factorValue(this)) end) then
+		PreciseConstantVelocityMovement__uset_accumulatedX(this, 0)
+	end
+	if (do local jl_t17: int64 = jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedY(this)) in (jl_t17 > PreciseConstantVelocityMovement__uget_factorValue(this)) end) then
+		PreciseConstantVelocityMovement__uset_accumulatedY(this, 0)
+	end
+	if (do local jl_t18: int64 = jm_abs_1__hI(l_mathUtil, PreciseConstantVelocityMovement__uget_accumulatedZ(this)) in (jl_t18 > PreciseConstantVelocityMovement__uget_factorValue(this)) end) then
+		PreciseConstantVelocityMovement__uset_accumulatedZ(this, 0)
+	end
+	return 0
+end
+

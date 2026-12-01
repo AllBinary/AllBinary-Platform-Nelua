@@ -1,0 +1,77 @@
+-- jpackage org.allbinary.game.behavior.topview
+-- jclass TopViewCharacterBehavior extends Object
+global TopViewCharacterBehavior__sinit: int64 = 0
+function TopViewCharacterBehavior__clinit(): int64
+	if (TopViewCharacterBehavior__sinit ~= 0) then
+		return 0
+	end
+	TopViewCharacterBehavior__sinit = 1
+	Object__clinit()
+	return 0
+end
+function TopViewCharacterBehavior__initFields(this: int64): int64
+	return 0
+end
+function TopViewCharacterBehavior__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return TopViewCharacterBehavior__initFields(this)
+end
+function TopViewCharacterBehavior__new_0(): int64
+	TopViewCharacterBehavior__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_TopViewCharacterBehavior local jv_t1: int64 = jsize_TopViewCharacterBehavior in jnew(jv_t0, jv_t1) end)
+	TopViewCharacterBehavior__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function TopViewCharacterBehavior__m_terrainEvent_6__pOOIIAO(this: int64, p_layer: int64, p_direction: int64, p_x: int64, p_y: int64, p_geographicMapInterfaceArray: int64, p_geographicMapCellPosition: int64): int64
+	local l_layer: int64 = p_layer
+	local l_direction: int64 = p_direction
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	local l_geographicMapInterfaceArray: int64 = p_geographicMapInterfaceArray
+	local l_geographicMapCellPosition: int64 = p_geographicMapCellPosition
+	return 0
+end
+function TopViewCharacterBehavior__m_terrainMove_4__pOAII(this: int64, p_layer: int64, p_geographicMapInterfaceArray: int64, p_x: int64, p_y: int64): int64
+	local l_layer: int64 = p_layer
+	local l_geographicMapInterfaceArray: int64 = p_geographicMapInterfaceArray
+	local l_x: int64 = p_x
+	local l_y: int64 = p_y
+	return 0
+end
+function TopViewCharacterBehavior__m_hasSolidBlock_2__pAA(this: int64, p_geographicMapInterfaceArray: int64, p_geographicMapCellTypeArray: int64): int64
+	local l_geographicMapInterfaceArray: int64 = p_geographicMapInterfaceArray
+	local l_geographicMapCellTypeArray: int64 = p_geographicMapCellTypeArray
+	local l_size: int64 = jr_alen(l_geographicMapInterfaceArray)
+	local l_basicTopViewGeographicMapCellTypeFactory: int64 = 0
+	do
+		local l_index: int64 = 0
+		local jfirst_N70375: boolean = true
+		while true do
+			if (not jfirst_N70375) then
+				l_index = ji((l_index + 1))
+			end
+			jfirst_N70375 = false
+			if (not (l_index < l_size)) then
+				break
+			end
+			l_basicTopViewGeographicMapCellTypeFactory = jm_getGeographicMapCellTypeFactory_0(jr_aget(l_geographicMapInterfaceArray, l_index))
+			if (jexc ~= 0) then
+				break
+			end
+			if jt((do local jv_t0: int64 = jgetf_BLOCK_CELL_TYPE(l_basicTopViewGeographicMapCellTypeFactory) local jv_t1: int64 = jr_aget(l_geographicMapCellTypeArray, l_index) in jm_isType_1__hO(jv_t0, jv_t1) end)) then
+				return 1
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

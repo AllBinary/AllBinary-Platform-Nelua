@@ -1,0 +1,40 @@
+-- jpackage admin.tags
+-- jclass CustomItemsTag extends TableTag
+global CustomItemsTag__sinit: int64 = 0
+function CustomItemsTag__clinit(): int64
+	if (CustomItemsTag__sinit ~= 0) then
+		return 0
+	end
+	CustomItemsTag__sinit = 1
+	TableTag__clinit()
+	return 0
+end
+function CustomItemsTag__initFields(this: int64): int64
+	return 0
+end
+function CustomItemsTag__init_0(this: int64): int64
+	TableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	CustomItemsTag__initFields(this)
+	jm_setTagHelperFactory_1__hO(this, CustomItemsHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTagRequestHelperFactory_1__hO(this, CustomItemsRequestHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function CustomItemsTag__new_0(): int64
+	CustomItemsTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_CustomItemsTag local jv_t1: int64 = jsize_CustomItemsTag in jnew(jv_t0, jv_t1) end)
+	CustomItemsTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+

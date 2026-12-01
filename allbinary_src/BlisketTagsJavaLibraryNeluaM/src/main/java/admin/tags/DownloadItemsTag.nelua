@@ -1,0 +1,77 @@
+-- jpackage admin.tags
+-- jclass DownloadItemsTag extends TableTag
+global DownloadItemsTag__sinit: int64 = 0
+function DownloadItemsTag__clinit(): int64
+	if (DownloadItemsTag__sinit ~= 0) then
+		return 0
+	end
+	DownloadItemsTag__sinit = 1
+	TableTag__clinit()
+	return 0
+end
+function DownloadItemsTag__initFields(this: int64): int64
+	return 0
+end
+function DownloadItemsTag__init_0(this: int64): int64
+	TableTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DownloadItemsTag__initFields(this)
+	jm_setTagHelperFactory_1__hO(this, DownloadItemsHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setTagRequestHelperFactory_1__hO(this, DownloadItemsRequestHelperFactory__new_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function DownloadItemsTag__new_0(): int64
+	DownloadItemsTag__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_DownloadItemsTag local jv_t1: int64 = jsize_DownloadItemsTag in jnew(jv_t0, jv_t1) end)
+	DownloadItemsTag__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function DownloadItemsTag__m_doStartTag_0(this: int64): int64
+	while true do
+		if jt(jm_isEnabled_0(this)) then
+			if (jm_getCommand_0(this) ~= 0) then
+				if (((((do local jv_t0: int64 = jm_getCommand_0(this) local jv_t1: int64 = GLOBALS2__sget_BACKUP() in jm_compareTo_1__hS(jv_t0, jv_t1) end) ~= 0) and ((do local jv_t2: int64 = jm_getCommand_0(this) local jv_t3: int64 = GLOBALS2__sget_RESTORE() in jm_compareTo_1__hS(jv_t2, jv_t3) end) ~= 0)) and ((do local jv_t4: int64 = jm_getCommand_0(this) local jv_t5: int64 = jgetf_CREATE(DownloadItemsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t4, jv_t5) end) ~= 0)) and ((do local jv_t6: int64 = jm_getCommand_0(this) local jv_t7: int64 = jgetf_DROP(DownloadItemsTag__uget_commonStrings(this)) in jm_compareTo_1__hS(jv_t6, jv_t7) end) ~= 0)) then
+					local l_parentTag: int64 = jm_getParent_0(this)
+					if (jexc ~= 0) then
+						break
+					end
+					jm_isValid_2__hOO(ParentInventoryTagHelper__s_getInstance_0(), this, l_parentTag)
+					if (jexc ~= 0) then
+						break
+					end
+					do local jv_t8: int64 = jm_getPropertiesHashMap_0(this) local jv_t9: int64 = AbTagData__sget_PARENT() local jv_t10: int64 = l_parentTag jm_put_2__hSO(jv_t8, jv_t9, jv_t10) end
+					if (jexc ~= 0) then
+						break
+					end
+				end
+				return TableTag__m_doStartTag_0(this)
+			end
+		end
+		return DownloadItemsTag__uget_SKIP_BODY(this)
+	end
+	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+		local l_e: int64 = jexc
+		jexc = 0
+		AbResponseHandler__s_sendJspTagRedirect_2__hUU(DownloadItemsTag__uget_pageContext(this), l_e)
+		if (jexc ~= 0) then
+			return 0
+		end
+		return DownloadItemsTag__uget_SKIP_BODY(this)
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

@@ -1,0 +1,102 @@
+-- jpackage org.allbinary.input.automation.configuration
+-- jclass InputAutomationConfiguration extends Object
+-- jfield InputAutomationConfiguration logUtil installed inputAutomationModuleConfigurationList
+global InputAutomationConfiguration__sinit: int64 = 0
+global InputAutomationConfiguration__sv_FILENAME: int64 = 0
+function InputAutomationConfiguration__sget_FILENAME(): int64
+	InputAutomationConfiguration__clinit()
+	return InputAutomationConfiguration__sv_FILENAME
+end
+function InputAutomationConfiguration__sset_FILENAME(v: int64): int64
+	InputAutomationConfiguration__clinit()
+	InputAutomationConfiguration__sv_FILENAME = v
+	return v
+end
+function InputAutomationConfiguration__clinit(): int64
+	if (InputAutomationConfiguration__sinit ~= 0) then
+		return 0
+	end
+	InputAutomationConfiguration__sinit = 1
+	Object__clinit()
+	InputAutomationConfiguration__sv_FILENAME = jr_str("InputAutomationConfig.xml")
+	return 0
+end
+function InputAutomationConfiguration__initFields(this: int64): int64
+	InputAutomationConfiguration__uset_logUtil(this, LogUtil__s_getInstance_0())
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationConfiguration__init_0(this: int64): int64
+	Object__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	InputAutomationConfiguration__initFields(this)
+	return 0
+end
+function InputAutomationConfiguration__new_0(): int64
+	InputAutomationConfiguration__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_InputAutomationConfiguration local jv_t1: int64 = jsize_InputAutomationConfiguration in jnew(jv_t0, jv_t1) end)
+	InputAutomationConfiguration__init_0(this)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function InputAutomationConfiguration__s_getFile_0(): int64
+	InputAutomationConfiguration__clinit()
+	return File__new_1(InputAutomationConfiguration__uget_FILENAME(0))
+end
+function InputAutomationConfiguration__m_isInstalled_0(this: int64): int64
+	return InputAutomationConfiguration__uget_installed(this)
+end
+function InputAutomationConfiguration__m_setInstalled_1__pZ(this: int64, p_installed: int64): int64
+	local l_installed: int64 = p_installed
+	InputAutomationConfiguration__uset_installed(this, l_installed)
+	do local jv_t0: int64 = InputAutomationConfiguration__uget_logUtil(this) local jv_t1: int64 = jr_concat(jr_str("Installed: "), jr_strOfBool(l_installed)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setIntalled") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+function InputAutomationConfiguration__m_getInputAutomationModuleConfigurationList_0(this: int64): int64
+	return InputAutomationConfiguration__uget_inputAutomationModuleConfigurationList(this)
+end
+function InputAutomationConfiguration__m_save_0(this: int64): int64
+	local l_document: int64 = DomDocumentHelper__s_create_0()
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_file: int64 = File__new_1(InputAutomationConfiguration__uget_FILENAME(this))
+	if (jexc ~= 0) then
+		return 0
+	end
+	do local jv_t4: int64 = FileUtil__s_getInstance_0() local jv_t5: int64 = (do local jv_t0: int64 = jm_getAbsolutePath_0(l_file) local jv_t1: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t0, jv_t1) end) local jv_t6: int64 = (do local jv_t2: int64 = jr_concat(jm_getAbsolutePath_0(l_file), jr_str(".bak.xml")) local jv_t3: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in AbPath__new_2(jv_t2, jv_t3) end) jm_copy_2__hOO(jv_t4, jv_t5, jv_t6) end
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_jaxbContext: int64 = JAXBContext__s_newInstance_1__hU(jr_str("InputAutomationConfiguration"))
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_marshaller: int64 = jm_createMarshaller_0(l_jaxbContext)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_setProperty_2__hUZ(l_marshaller, Marshaller__sget_JAXB_FORMATTED_OUTPUT(), 1)
+	if (jexc ~= 0) then
+		return 0
+	end
+	jm_marshal_2__hOO(l_marshaller, this, l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	DomDocumentFileHelper__s_save_2__hUO(FileWrapperUtil__s_wrapFile_1__hO(l_file), l_document)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+

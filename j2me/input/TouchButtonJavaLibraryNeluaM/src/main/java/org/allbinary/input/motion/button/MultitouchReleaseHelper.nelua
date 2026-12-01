@@ -1,0 +1,82 @@
+-- jpackage org.allbinary.input.motion.button
+-- jclass MultitouchReleaseHelper extends ReleaseHelper
+global MultitouchReleaseHelper__sinit: int64 = 0
+function MultitouchReleaseHelper__clinit(): int64
+	if (MultitouchReleaseHelper__sinit ~= 0) then
+		return 0
+	end
+	MultitouchReleaseHelper__sinit = 1
+	ReleaseHelper__clinit()
+	return 0
+end
+function MultitouchReleaseHelper__initFields(this: int64): int64
+	return 0
+end
+function MultitouchReleaseHelper__init_1(this: int64, p_touchButtonRecognizer: int64): int64
+	local l_touchButtonRecognizer: int64 = p_touchButtonRecognizer
+	ReleaseHelper__init_1(this, l_touchButtonRecognizer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	MultitouchReleaseHelper__initFields(this)
+	return 0
+end
+function MultitouchReleaseHelper__new_1(p_touchButtonRecognizer: int64): int64
+	MultitouchReleaseHelper__clinit()
+	local this: int64 = (do local jv_t0: int64 = jcid_MultitouchReleaseHelper local jv_t1: int64 = jsize_MultitouchReleaseHelper in jnew(jv_t0, jv_t1) end)
+	MultitouchReleaseHelper__init_1(this, p_touchButtonRecognizer)
+	if (jexc ~= 0) then
+		return 0
+	end
+	return this
+end
+function MultitouchReleaseHelper__m_release_2__pOI(this: int64, p_touchButtonInput: int64, p_deviceId: int64): int64
+	local l_touchButtonInput: int64 = p_touchButtonInput
+	local l_deviceId: int64 = p_deviceId
+	local l_cancelTouchButtonInput: int64 = jm_getCancel_1__hO(CancelTouchButtonInputFactory__s_getInstance_0(), l_touchButtonInput)
+	if (jexc ~= 0) then
+		return 0
+	end
+	local l_nextTouchButtonInput: int64 = 0
+	local l_gameKeyEvent: int64 = 0
+	do
+		local l_index: int64 = ji((jm_size_0(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this))) - 1))
+		local jfirst_N67291: boolean = true
+		while true do
+			if (not jfirst_N67291) then
+				l_index = ji((l_index - 1))
+			end
+			jfirst_N67291 = false
+			if (not (l_index >= 0)) then
+				break
+			end
+			l_nextTouchButtonInput = jm_get_1__hI(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this)), l_index)
+			if (jexc ~= 0) then
+				break
+			end
+			if (l_cancelTouchButtonInput == l_nextTouchButtonInput) then
+				l_gameKeyEvent = jm_getGameKeyEvent_0(l_nextTouchButtonInput)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_fireEvent_1__hO(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer(this)), l_gameKeyEvent)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_fireEvent_1__hO(jm_getInstanceForDevice_1__hI(jgetf_upGameKeyEventHandler(MultitouchReleaseHelper__uget_touchButtonRecognizer(this)), l_deviceId), l_gameKeyEvent)
+				if (jexc ~= 0) then
+					break
+				end
+				jm_removeAt_1__hI(jgetf_currentlyPressedTouchButtonSingleton(MultitouchReleaseHelper__uget_touchButtonRecognizer(this)), l_index)
+				if (jexc ~= 0) then
+					break
+				end
+			end
+		end
+	end
+	if (jexc ~= 0) then
+		return 0
+	end
+	return 0
+end
+
