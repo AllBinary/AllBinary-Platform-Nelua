@@ -1,4 +1,4 @@
-                             AllBinary Platform Nelua
+                             AllBinary Platform Native Extensible Lua (Nelua)
 
 What is it?
 
