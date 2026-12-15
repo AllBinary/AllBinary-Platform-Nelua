@@ -1,258 +1,273 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.math
 -- jclass AngleFactory extends Object
 -- jfield AngleFactory logUtil TOTAL_ANGLE QUARTER_TOTAL_ANGLE angleArray NEGATIVE_ONE NOT_ANGLE DOWN UP LEFT RIGHT frameUtil
 global AngleFactory__sinit: int64 = 0
 global AngleFactory__sv_instance: int64 = 0
 function AngleFactory__sget_instance(): int64
-	AngleFactory__clinit()
-	return AngleFactory__sv_instance
+    AngleFactory__clinit()
+    return AngleFactory__sv_instance
 end
 function AngleFactory__sset_instance(v: int64): int64
-	AngleFactory__clinit()
-	AngleFactory__sv_instance = v
-	return v
+    AngleFactory__clinit()
+    AngleFactory__sv_instance = v
+    return v
 end
 function AngleFactory__clinit(): int64
-	if (AngleFactory__sinit ~= 0) then
-		return 0
-	end
-	AngleFactory__sinit = 1
-	Object__clinit()
-	AngleFactory__sv_instance = AngleFactory__new_0()
-	return 0
+    if (AngleFactory__sinit ~= 0) then
+        return 0
+    end
+    AngleFactory__sinit = 1
+    Object__clinit()
+    AngleFactory__sv_instance = AngleFactory__new_0()
+    return 0
 end
 function AngleFactory__initFields(this: int64): int64
-	AngleFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_TOTAL_ANGLE(this, 360)
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_QUARTER_TOTAL_ANGLE(this, 90)
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_angleArray(this, jr_newArray(AngleFactory__uget_TOTAL_ANGLE(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_NEGATIVE_ONE(this, jr_i16((-1)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_NOT_ANGLE(this, (do local jv_t0: int64 = AngleFactory__uget_NEGATIVE_ONE(this) local jv_t1: int64 = jgetf_EMPTY(CommonStrings__s_getInstance_0()) in NamedAngle__new_2(jv_t0, jv_t1) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_frameUtil(this, FrameUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    AngleFactory__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__uset_TOTAL_ANGLE(this, 360)
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__uset_QUARTER_TOTAL_ANGLE(this, 90)
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__uset_angleArray(this, jr_newArray(AngleFactory__uget_TOTAL_ANGLE(this)))
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__uset_NEGATIVE_ONE(this, jr_i16(((-1))))
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__uset_NOT_ANGLE(this, (do local jv_N68069: int64 = AngleFactory__uget_NEGATIVE_ONE(this) local jv_N68080: int64 = jgetf_EMPTY(CommonStrings__s_getInstance_0()) in NamedAngle__new_2(jv_N68069, jv_N68080) end))
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__uset_frameUtil(this, FrameUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function AngleFactory__s_getInstance_0(): int64
-	AngleFactory__clinit()
-	return AngleFactory__sget_instance()
+    AngleFactory__clinit()
+        return AngleFactory__sget_instance()
 end
 function AngleFactory__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__initFields(this)
-	local l_commonPhoneStrings: int64 = CommonPhoneStrings__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_total: int64 = jr_i16(jr_alen(AngleFactory__uget_angleArray(this)))
-	AngleFactory__uset_UP(this, NamedAngle__new_2(jr_i16(0), jgetf_UP(l_commonPhoneStrings)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t0: int64 = AngleFactory__uget_angleArray(this) local jv_t1: int64 = AngleFactory__uget_UP(this) jr_aset(jv_t0, 0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index: int64 = 1
-		local jfirst_N68529: boolean = true
-		while true do
-			if (not jfirst_N68529) then
-				l_index = ji((l_index + 1))
-			end
-			jfirst_N68529 = false
-			if (not (l_index < 90)) then
-				break
-			end
-			do local jv_t2: int64 = AngleFactory__uget_angleArray(this) local jv_t3: int64 = l_index local jv_t4: int64 = Angle__new_1(jr_i16(l_index)) jr_aset(jv_t2, jv_t3, jv_t4) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_RIGHT(this, NamedAngle__new_2(jr_i16(90), jgetf_RIGHT(l_commonPhoneStrings)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t5: int64 = AngleFactory__uget_angleArray(this) local jv_t6: int64 = AngleFactory__uget_RIGHT(this) jr_aset(jv_t5, 90, jv_t6) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index_d1: int64 = 91
-		local jfirst_N68764: boolean = true
-		while true do
-			if (not jfirst_N68764) then
-				l_index_d1 = ji((l_index_d1 + 1))
-			end
-			jfirst_N68764 = false
-			if (not (l_index_d1 < 180)) then
-				break
-			end
-			do local jv_t7: int64 = AngleFactory__uget_angleArray(this) local jv_t8: int64 = l_index_d1 local jv_t9: int64 = Angle__new_1(jr_i16(l_index_d1)) jr_aset(jv_t7, jv_t8, jv_t9) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_DOWN(this, NamedAngle__new_2(jr_i16(180), jgetf_DOWN(l_commonPhoneStrings)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t10: int64 = AngleFactory__uget_angleArray(this) local jv_t11: int64 = AngleFactory__uget_DOWN(this) jr_aset(jv_t10, 180, jv_t11) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index_d2: int64 = 181
-		local jfirst_N68999: boolean = true
-		while true do
-			if (not jfirst_N68999) then
-				l_index_d2 = ji((l_index_d2 + 1))
-			end
-			jfirst_N68999 = false
-			if (not (l_index_d2 < 270)) then
-				break
-			end
-			do local jv_t12: int64 = AngleFactory__uget_angleArray(this) local jv_t13: int64 = l_index_d2 local jv_t14: int64 = Angle__new_1(jr_i16(l_index_d2)) jr_aset(jv_t12, jv_t13, jv_t14) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	AngleFactory__uset_LEFT(this, NamedAngle__new_2(jr_i16(270), jgetf_LEFT(l_commonPhoneStrings)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t15: int64 = AngleFactory__uget_angleArray(this) local jv_t16: int64 = AngleFactory__uget_LEFT(this) jr_aset(jv_t15, 270, jv_t16) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index_d3: int64 = 271
-		local jfirst_N69234: boolean = true
-		while true do
-			if (not jfirst_N69234) then
-				l_index_d3 = ji((l_index_d3 + 1))
-			end
-			jfirst_N69234 = false
-			if (not (l_index_d3 < l_total)) then
-				break
-			end
-			do local jv_t17: int64 = AngleFactory__uget_angleArray(this) local jv_t18: int64 = l_index_d3 local jv_t19: int64 = Angle__new_1(jr_i16(l_index_d3)) jr_aset(jv_t17, jv_t18, jv_t19) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    AngleFactory__initFields(this)
+        local l_commonPhoneStrings: int64 = CommonPhoneStrings__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_total: int64 = jr_i16(jr_alen(AngleFactory__uget_angleArray(this)))
+        AngleFactory__uset_UP(this, NamedAngle__new_2(jr_i16(0), jgetf_UP(l_commonPhoneStrings)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N68504: int64 = AngleFactory__uget_angleArray(this) local jv_N68516: int64 = AngleFactory__uget_UP(this) in jr_aset(jv_N68504, 0, jv_N68516) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index: int64 = 1
+            local jfirst_N68529: boolean = true
+            while true do
+                if (not jfirst_N68529) then
+                    l_index = ji((l_index + 1))
+                end
+                jfirst_N68529 = false
+                if (not (l_index < 90)) then
+                    break
+                end
+            local _ = (do local jv_N68555: int64 = AngleFactory__uget_angleArray(this) local jv_N68547: int64 = l_index local jv_N68567: int64 = Angle__new_1(jr_i16(l_index)) in jr_aset(jv_N68555, jv_N68547, jv_N68567) end)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        AngleFactory__uset_RIGHT(this, NamedAngle__new_2(jr_i16(90), jgetf_RIGHT(l_commonPhoneStrings)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N68739: int64 = AngleFactory__uget_angleArray(this) local jv_N68751: int64 = AngleFactory__uget_RIGHT(this) in jr_aset(jv_N68739, 90, jv_N68751) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index_d1: int64 = 91
+            local jfirst_N68764: boolean = true
+            while true do
+                if (not jfirst_N68764) then
+                    l_index_d1 = ji((l_index_d1 + 1))
+                end
+                jfirst_N68764 = false
+                if (not (l_index_d1 < 180)) then
+                    break
+                end
+            local _ = (do local jv_N68790: int64 = AngleFactory__uget_angleArray(this) local jv_N68782: int64 = l_index_d1 local jv_N68802: int64 = Angle__new_1(jr_i16(l_index_d1)) in jr_aset(jv_N68790, jv_N68782, jv_N68802) end)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        AngleFactory__uset_DOWN(this, NamedAngle__new_2(jr_i16(180), jgetf_DOWN(l_commonPhoneStrings)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N68974: int64 = AngleFactory__uget_angleArray(this) local jv_N68986: int64 = AngleFactory__uget_DOWN(this) in jr_aset(jv_N68974, 180, jv_N68986) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index_d2: int64 = 181
+            local jfirst_N68999: boolean = true
+            while true do
+                if (not jfirst_N68999) then
+                    l_index_d2 = ji((l_index_d2 + 1))
+                end
+                jfirst_N68999 = false
+                if (not (l_index_d2 < 270)) then
+                    break
+                end
+            local _ = (do local jv_N69025: int64 = AngleFactory__uget_angleArray(this) local jv_N69017: int64 = l_index_d2 local jv_N69037: int64 = Angle__new_1(jr_i16(l_index_d2)) in jr_aset(jv_N69025, jv_N69017, jv_N69037) end)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        AngleFactory__uset_LEFT(this, NamedAngle__new_2(jr_i16(270), jgetf_LEFT(l_commonPhoneStrings)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N69209: int64 = AngleFactory__uget_angleArray(this) local jv_N69221: int64 = AngleFactory__uget_LEFT(this) in jr_aset(jv_N69209, 270, jv_N69221) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index_d3: int64 = 271
+            local jfirst_N69234: boolean = true
+            while true do
+                if (not jfirst_N69234) then
+                    l_index_d3 = ji((l_index_d3 + 1))
+                end
+                jfirst_N69234 = false
+                if (not (l_index_d3 < l_total)) then
+                    break
+                end
+            local _ = (do local jv_N69260: int64 = AngleFactory__uget_angleArray(this) local jv_N69252: int64 = l_index_d3 local jv_N69272: int64 = Angle__new_1(jr_i16(l_index_d3)) in jr_aset(jv_N69260, jv_N69252, jv_N69272) end)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function AngleFactory__new_0(): int64
-	AngleFactory__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_AngleFactory local jv_t1: int64 = jsize_AngleFactory in jnew(jv_t0, jv_t1) end)
-	AngleFactory__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    AngleFactory__clinit()
+    local this: int64 = jnew(jcid_AngleFactory, jsize_AngleFactory)
+    AngleFactory__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function AngleFactory__m_getAt_1__pI(this: int64, p_index: int64): int64
-	local l_index: int64 = p_index
-	local l_adjustedIndex: int64 = jm_adjustAngleToFrameAngle_1__hI(AngleFactory__uget_frameUtil(this), l_index)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return jr_aget(AngleFactory__uget_angleArray(this), l_adjustedIndex)
+    local l_index: int64 = p_index
+        local l_adjustedIndex: int64 = jm_adjustAngleToFrameAngle_1__hI(AngleFactory__uget_frameUtil(this), l_index)
+        if (jexc ~= 0) then
+            return 0
+        end
+        return jr_aget(AngleFactory__uget_angleArray(this), l_adjustedIndex)
 end
 function AngleFactory__m_getClosestDirection_1__pI(this: int64, p_angle: int64): int64
-	local l_angle: int64 = p_angle
-	if (((l_angle >= 315) and (l_angle < 360)) or ((l_angle >= 0) and (l_angle < 45))) then
-		return AngleFactory__uget_UP(this)
-	elseif ((l_angle >= 45) and (l_angle < 135)) then
-		return AngleFactory__uget_RIGHT(this)
-	elseif ((l_angle >= 135) and (l_angle < 225)) then
-		return AngleFactory__uget_DOWN(this)
-	elseif ((l_angle >= 225) and (l_angle < 315)) then
-		return AngleFactory__uget_LEFT(this)
-	end
-	jthrow(RuntimeException__new_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_angle: int64 = p_angle
+        if (((l_angle >= 315) and (l_angle < 360)) or ((l_angle >= 0) and (l_angle < 45))) then
+            return AngleFactory__uget_UP(this)
+        elseif ((l_angle >= 45) and (l_angle < 135)) then
+            return AngleFactory__uget_RIGHT(this)
+        elseif ((l_angle >= 135) and (l_angle < 225)) then
+            return AngleFactory__uget_DOWN(this)
+        elseif ((l_angle >= 225) and (l_angle < 315)) then
+            return AngleFactory__uget_LEFT(this)
+        end
+        jthrow(RuntimeException__new_0())
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function AngleFactory__m_getGeneralDirection_0(this: int64): int64
-	return AngleFactory__uget_NOT_ANGLE(this)
+        return AngleFactory__uget_NOT_ANGLE(this)
 end
 function AngleFactory__s_main_1__pA(p_args: int64): int64
-	AngleFactory__clinit()
-	local l_args: int64 = p_args
-	local l_stringMaker: int64 = StringMaker__new_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_angleFactory: int64 = AngleFactory__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index: int64 = 0
-		local jfirst_N70150: boolean = true
-		while true do
-			if (not jfirst_N70150) then
-				l_index = ji((l_index + 1))
-			end
-			jfirst_N70150 = false
-			if (not (l_index < 360)) then
-				break
-			end
-			do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = jm_appendint_1__hI(l_stringMaker, l_index) local jv_t1: int64 = jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_getValue_0(jm_getClosestDirection_1__hI(l_angleFactory, l_index)) in jm_appendshort_1__hI(jv_t2, jv_t3) end) local jv_t5: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) jm_append_1__hS(jv_t4, jv_t5) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t6: int64 = LogUtil__s_getInstance_0() local jv_t7: int64 = jm_toString_0(l_stringMaker) local jv_t8: int64 = jr_str("main") local jv_t9: int64 = jr_str("main") jm_putF_3__hSSS(jv_t6, jv_t7, jv_t8, jv_t9) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    AngleFactory__clinit()
+    local l_args: int64 = p_args
+        local l_stringMaker: int64 = StringMaker__new_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_angleFactory: int64 = AngleFactory__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index: int64 = 0
+            local jfirst_N70150: boolean = true
+            while true do
+                if (not jfirst_N70150) then
+                    l_index = ji((l_index + 1))
+                end
+                jfirst_N70150 = false
+                if (not (l_index < 360)) then
+                    break
+                end
+            local _ = (do local jv_N70168: int64 = (do local jv_N70175: int64 = (do local jv_N70182: int64 = jm_appendint_1__hI(l_stringMaker, l_index) local jv_N70211: int64 = jgetf_FORWARD_SLASH(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N70182, jv_N70211) end) local jv_N70239: int64 = jm_getValue_0(jm_getClosestDirection_1__hI(l_angleFactory, l_index)) in jm_appendshort_1__hI(jv_N70175, jv_N70239) end) local jv_N70278: int64 = jgetf_NEW_LINE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N70168, jv_N70278) end)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N70381: int64 = LogUtil__s_getInstance_0() local jv_N70399: int64 = jm_toString_0(l_stringMaker) local jv_N70415: int64 = jr_str("main") local jv_N70419: int64 = jr_str("main") in jm_putF_3__hSSS(jv_N70381, jv_N70399, jv_N70415, jv_N70419) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 

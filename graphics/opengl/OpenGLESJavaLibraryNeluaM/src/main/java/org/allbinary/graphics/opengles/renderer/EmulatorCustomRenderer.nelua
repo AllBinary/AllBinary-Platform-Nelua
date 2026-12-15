@@ -1,87 +1,102 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.graphics.opengles.renderer
 -- jclass EmulatorCustomRenderer extends Object
 -- jfield EmulatorCustomRenderer logUtil commonStrings renderStrings
 global EmulatorCustomRenderer__sinit: int64 = 0
 function EmulatorCustomRenderer__clinit(): int64
-	if (EmulatorCustomRenderer__sinit ~= 0) then
-		return 0
-	end
-	EmulatorCustomRenderer__sinit = 1
-	Object__clinit()
-	return 0
+    if (EmulatorCustomRenderer__sinit ~= 0) then
+        return 0
+    end
+    EmulatorCustomRenderer__sinit = 1
+    Object__clinit()
+    return 0
 end
 function EmulatorCustomRenderer__initFields(this: int64): int64
-	EmulatorCustomRenderer__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	EmulatorCustomRenderer__uset_commonStrings(this, CommonStrings__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	EmulatorCustomRenderer__uset_renderStrings(this, RendererStrings__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    EmulatorCustomRenderer__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    EmulatorCustomRenderer__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    EmulatorCustomRenderer__uset_renderStrings(this, RendererStrings__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function EmulatorCustomRenderer__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return EmulatorCustomRenderer__initFields(this)
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return EmulatorCustomRenderer__initFields(this)
 end
 function EmulatorCustomRenderer__new_0(): int64
-	EmulatorCustomRenderer__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_EmulatorCustomRenderer local jv_t1: int64 = jsize_EmulatorCustomRenderer in jnew(jv_t0, jv_t1) end)
-	EmulatorCustomRenderer__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    EmulatorCustomRenderer__clinit()
+    local this: int64 = jnew(jcid_EmulatorCustomRenderer, jsize_EmulatorCustomRenderer)
+    EmulatorCustomRenderer__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO(this: int64, p_gl: int64, p_eglConfig: int64): int64
-	local l_gl: int64 = p_gl
-	local l_eglConfig: int64 = p_eglConfig
-	do local jv_t0: int64 = EmulatorCustomRenderer__uget_logUtil(this) local jv_t1: int64 = jgetf_START(EmulatorCustomRenderer__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_initEmulatorFactory: int64 = InitEmulatorFactory__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	if jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) then
-		while true do
-			local l_WAIT_FOR_EMULATOR: int64 = jr_str("Waiting on Emulator Initialization")
-			while jt(jnot(jm_isInitEmulator_0(l_initEmulatorFactory))) do
-				PreLogUtil__s_put_3__hSOS(l_WAIT_FOR_EMULATOR, this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)))
-				if (jexc ~= 0) then
-					break
-				end
-				Thread__s_sleep_1__hI(180)
-				if (jexc ~= 0) then
-					break
-				end
-			end
-			if (jexc ~= 0) then
-				break
-			end
-			break
-		end
-		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-			local l_e: int64 = jexc
-			jexc = 0
-			do local jv_t4: int64 = EmulatorCustomRenderer__uget_logUtil(this) local jv_t5: int64 = jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings(this)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)) local jv_t8: int64 = l_e jm_put_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7, jv_t8) end
-			if (jexc ~= 0) then
-				return 0
-			end
-		end
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return 0
+function EmulatorCustomRenderer__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig(this: int64, p_gl: int64, p_eglConfig: int64): int64
+    local l_gl: int64 = p_gl
+    local l_eglConfig: int64 = p_eglConfig
+        local _ = (do local jv_N71182: int64 = EmulatorCustomRenderer__uget_logUtil(this) local jv_N71195: int64 = jgetf_START(EmulatorCustomRenderer__uget_commonStrings(this)) local jv_N71214: int64 = this local jv_N71217: int64 = jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)) in jm_putF_3__hSOS(jv_N71182, jv_N71195, jv_N71214, jv_N71217) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_initEmulatorFactory: int64 = InitEmulatorFactory__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (not (jm_isInitEmulator_0(l_initEmulatorFactory) ~= 0)) then
+            while true do
+                local l_WAIT_FOR_EMULATOR: int64 = jr_str("Waiting on Emulator Initialization")
+                while (not (jm_isInitEmulator_0(l_initEmulatorFactory) ~= 0)) do
+                    PreLogUtil__s_put_3__hSOS(l_WAIT_FOR_EMULATOR, this, jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)))
+                    if (jexc ~= 0) then
+                        break
+                    end
+                    Thread__s_sleep_1__hI(180)
+                    if (jexc ~= 0) then
+                        break
+                    end
+                end
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e: int64 = jexc
+                jexc = 0
+                local _ = (do local jv_N71502: int64 = EmulatorCustomRenderer__uget_logUtil(this) local jv_N71515: int64 = jgetf_EXCEPTION(EmulatorCustomRenderer__uget_commonStrings(this)) local jv_N71534: int64 = this local jv_N71537: int64 = jgetf_ON_SURFACE_CREATED(EmulatorCustomRenderer__uget_renderStrings(this)) local jv_N71556: int64 = l_e in jm_put_4__hSOSU(jv_N71502, jv_N71515, jv_N71534, jv_N71537, jv_N71556) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+            end
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+    return 0
 end
 

@@ -1,68 +1,83 @@
+--
+-- * 
+-- * AllBinary Open License Version 1 
+-- * Copyright (c) 2022 AllBinary 
+-- *  
+-- * By agreeing to this license you and any business entity you represent are 
+-- * legally bound to the AllBinary Open License Version 1 legal agreement. 
+-- *  
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+-- *  
+-- * Created By: Travis Berthelot 
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.logic.communication.log.config.type
 -- jclass LogConfigTypeFactory extends Object
 -- jfield LogConfigTypeFactory NO_DESCRIPTION OS FACTORYERROR
 global LogConfigTypeFactory__sinit: int64 = 0
 global LogConfigTypeFactory__sv_instance: int64 = 0
 function LogConfigTypeFactory__sget_instance(): int64
-	LogConfigTypeFactory__clinit()
-	return LogConfigTypeFactory__sv_instance
+    LogConfigTypeFactory__clinit()
+    return LogConfigTypeFactory__sv_instance
 end
 function LogConfigTypeFactory__sset_instance(v: int64): int64
-	LogConfigTypeFactory__clinit()
-	LogConfigTypeFactory__sv_instance = v
-	return v
+    LogConfigTypeFactory__clinit()
+    LogConfigTypeFactory__sv_instance = v
+    return v
 end
 function LogConfigTypeFactory__clinit(): int64
-	if (LogConfigTypeFactory__sinit ~= 0) then
-		return 0
-	end
-	LogConfigTypeFactory__sinit = 1
-	Object__clinit()
-	LogConfigTypeFactory__sv_instance = LogConfigTypeFactory__new_0()
-	return 0
+    if (LogConfigTypeFactory__sinit ~= 0) then
+        return 0
+    end
+    LogConfigTypeFactory__sinit = 1
+    Object__clinit()
+    LogConfigTypeFactory__sv_instance = LogConfigTypeFactory__new_0()
+    return 0
 end
 function LogConfigTypeFactory__initFields(this: int64): int64
-	LogConfigTypeFactory__uset_NO_DESCRIPTION(this, jr_str("No Description"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	LogConfigTypeFactory__uset_OS(this, LogConfigType__new_2(jr_str("Operating System"), LogConfigTypeFactory__uget_NO_DESCRIPTION(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	LogConfigTypeFactory__uset_FACTORYERROR(this, LogConfigType__new_2(jr_str("Factory Error"), LogConfigTypeFactory__uget_NO_DESCRIPTION(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    LogConfigTypeFactory__uset_NO_DESCRIPTION(this, jr_str("No Description"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    LogConfigTypeFactory__uset_OS(this, LogConfigType__new_2(jr_str("Operating System"), LogConfigTypeFactory__uget_NO_DESCRIPTION(this)))
+    if (jexc ~= 0) then
+        return 0
+    end
+    LogConfigTypeFactory__uset_FACTORYERROR(this, LogConfigType__new_2(jr_str("Factory Error"), LogConfigTypeFactory__uget_NO_DESCRIPTION(this)))
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function LogConfigTypeFactory__s_getInstance_0(): int64
-	LogConfigTypeFactory__clinit()
-	return LogConfigTypeFactory__sget_instance()
+    LogConfigTypeFactory__clinit()
+        return LogConfigTypeFactory__sget_instance()
 end
 function LogConfigTypeFactory__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	LogConfigTypeFactory__initFields(this)
-	do local jv_t0: int64 = LogConfigTypes__sget_LOGGING() local jv_t1: int64 = LogConfigTypeFactory__uget_OS(this) jm_add_1__hO(jv_t0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t2: int64 = LogConfigTypes__sget_LOGGING() local jv_t3: int64 = LogConfigTypeFactory__uget_FACTORYERROR(this) jm_add_1__hO(jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    LogConfigTypeFactory__initFields(this)
+        local _ = (do local jv_N85020: int64 = LogConfigTypes__sget_LOGGING() local jv_N85038: int64 = LogConfigTypeFactory__uget_OS(this) in jm_add_1__hO__xLogConfigType(jv_N85020, jv_N85038) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N85059: int64 = LogConfigTypes__sget_LOGGING() local jv_N85077: int64 = LogConfigTypeFactory__uget_FACTORYERROR(this) in jm_add_1__hO(jv_N85059, jv_N85077) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function LogConfigTypeFactory__new_0(): int64
-	LogConfigTypeFactory__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_LogConfigTypeFactory local jv_t1: int64 = jsize_LogConfigTypeFactory in jnew(jv_t0, jv_t1) end)
-	LogConfigTypeFactory__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    LogConfigTypeFactory__clinit()
+    local this: int64 = jnew(jcid_LogConfigTypeFactory, jsize_LogConfigTypeFactory)
+    LogConfigTypeFactory__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 

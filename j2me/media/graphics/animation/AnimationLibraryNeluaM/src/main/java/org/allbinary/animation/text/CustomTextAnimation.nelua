@@ -1,132 +1,147 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.animation.text
 -- jclass CustomTextAnimation extends TextAnimation implements TextInterface
 -- jfield CustomTextAnimation fontDebugFactory fontSize font lastText hasChanged textWidth
 global CustomTextAnimation__sinit: int64 = 0
 function CustomTextAnimation__clinit(): int64
-	if (CustomTextAnimation__sinit ~= 0) then
-		return 0
-	end
-	CustomTextAnimation__sinit = 1
-	TextAnimation__clinit()
-	return 0
+    if (CustomTextAnimation__sinit ~= 0) then
+        return 0
+    end
+    CustomTextAnimation__sinit = 1
+    TextAnimation__clinit()
+    return 0
 end
 function CustomTextAnimation__initFields(this: int64): int64
-	CustomTextAnimation__uset_fontDebugFactory(this, FontDebugFactory__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	CustomTextAnimation__uset_lastText(this, jgetf_INIT_STRING(StringUtil__s_getInstance_0()))
-	if (jexc ~= 0) then
-		return 0
-	end
-	CustomTextAnimation__uset_hasChanged(this, 1)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    CustomTextAnimation__uset_fontDebugFactory(this, FontDebugFactory__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    CustomTextAnimation__uset_lastText(this, jgetf_INIT_STRING(StringUtil__s_getInstance_0()))
+    if (jexc ~= 0) then
+        return 0
+    end
+    CustomTextAnimation__uset_hasChanged(this, 1)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function CustomTextAnimation__init_3(this: int64, p_text: int64, p_fontSize: int64, p_animationBehavior: int64): int64
-	local l_text: int64 = p_text
-	local l_fontSize: int64 = p_fontSize
-	local l_animationBehavior: int64 = p_animationBehavior
-	TextAnimation__init_2(this, l_text, l_animationBehavior)
-	if (jexc ~= 0) then
-		return 0
-	end
-	CustomTextAnimation__initFields(this)
-	CustomTextAnimation__uset_fontSize(this, l_fontSize)
-	CustomTextAnimation__uset_font(this, (do local jv_t0: int64 = Font__sget_FACE_SYSTEM() local jv_t1: int64 = Font__sget_STYLE_PLAIN() local jv_t2: int64 = l_fontSize in Font__s_getFont_3__hIII(jv_t0, jv_t1, jv_t2) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_text: int64 = p_text
+    local l_fontSize: int64 = p_fontSize
+    local l_animationBehavior: int64 = p_animationBehavior
+        TextAnimation__init_2(this, l_text, l_animationBehavior)
+        if (jexc ~= 0) then
+            return 0
+        end
+        CustomTextAnimation__initFields(this)
+        CustomTextAnimation__uset_fontSize(this, l_fontSize)
+        CustomTextAnimation__uset_font(this, (do local jv_N69554: int64 = Font__sget_FACE_SYSTEM() local jv_N69570: int64 = Font__sget_STYLE_PLAIN() local jv_N69586: int64 = l_fontSize in Font__s_getFont_3__hIII(jv_N69554, jv_N69570, jv_N69586) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function CustomTextAnimation__new_3(p_text: int64, p_fontSize: int64, p_animationBehavior: int64): int64
-	CustomTextAnimation__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_CustomTextAnimation local jv_t1: int64 = jsize_CustomTextAnimation in jnew(jv_t0, jv_t1) end)
-	CustomTextAnimation__init_3(this, p_text, p_fontSize, p_animationBehavior)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    CustomTextAnimation__clinit()
+    local this: int64 = jnew(jcid_CustomTextAnimation, jsize_CustomTextAnimation)
+    CustomTextAnimation__init_3(this, p_text, p_fontSize, p_animationBehavior)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function CustomTextAnimation__m_paintXY_3__pOII(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
-	local l_graphics: int64 = p_graphics
-	local l_x: int64 = p_x
-	local l_y: int64 = p_y
-	jm_process_1__hO(CustomTextAnimation__uget_myFontProcessor(this), l_graphics)
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_existingFont: int64 = jm_getFont_0(l_graphics)
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t0: int64 = CustomTextAnimation__uget_fontDebugFactory(this) local jv_t1: int64 = CustomTextAnimation__uget_font(this) local jv_t2: int64 = l_graphics jm_setFont_2__hOO(jv_t0, jv_t1, jv_t2) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	TextAnimation__m_paintXYNoUpdate_3__hOII(this, l_graphics, l_x, l_y)
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_setFont_2__hOO(CustomTextAnimation__uget_fontDebugFactory(this), l_existingFont, l_graphics)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function CustomTextAnimation__m_paintXY_3__pOII__xGraphics_int_int(this: int64, p_graphics: int64, p_x: int64, p_y: int64): int64
+    local l_graphics: int64 = p_graphics
+    local l_x: int64 = p_x
+    local l_y: int64 = p_y
+        jm_process_1__hO__xGraphics(CustomTextAnimation__uget_myFontProcessor(this), l_graphics)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_existingFont: int64 = jm_getFont_0(l_graphics)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N69785: int64 = CustomTextAnimation__uget_fontDebugFactory(this) local jv_N69798: int64 = CustomTextAnimation__uget_font(this) local jv_N69809: int64 = l_graphics in jm_setFont_2__hOO(jv_N69785, jv_N69798, jv_N69809) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        TextAnimation__m_paintXYNoUpdate_3__hOII__xGraphics_int_int(this, l_graphics, l_x, l_y)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_setFont_2__hOO__xFont_Graphics(CustomTextAnimation__uget_fontDebugFactory(this), l_existingFont, l_graphics)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function CustomTextAnimation__m_setScale_2__pDD(this: int64, p_scaleX: int64, p_scaleY: int64): int64
-	local l_scaleX: int64 = p_scaleX
-	local l_scaleY: int64 = p_scaleY
-	if (jf(l_scaleX) ~= jf(l_scaleY)) then
-		jthrow(RuntimeException__new_0())
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	CustomTextAnimation__uset_hasChanged(this, 1)
-	CustomTextAnimation__uset_font(this, (do local jv_t0: int64 = Font__sget_FACE_SYSTEM() local jv_t1: int64 = Font__sget_STYLE_PLAIN() local jv_t2: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(CustomTextAnimation__uget_fontSize(this)))) * jf(l_scaleX)))))) in Font__s_getFont_3__hIII(jv_t0, jv_t1, jv_t2) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_scaleX: int64 = p_scaleX
+    local l_scaleY: int64 = p_scaleY
+        if (jf(l_scaleX) ~= jf(l_scaleY)) then
+            jthrow(RuntimeException__new_0())
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+        CustomTextAnimation__uset_hasChanged(this, 1)
+        CustomTextAnimation__uset_font(this, (do local jv_N70126: int64 = Font__sget_FACE_SYSTEM() local jv_N70142: int64 = Font__sget_STYLE_PLAIN() local jv_N70158: int64 = jr_d2i((jd2f(jd((jf(jd2f(jl2d(CustomTextAnimation__uget_fontSize(this)))) * jf(l_scaleX)))))) in Font__s_getFont_3__hIII(jv_N70126, jv_N70142, jv_N70158) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function CustomTextAnimation__m_setTextWithOnMeasure_2__pSO(this: int64, p_text: int64, p_textChangeListener: int64): int64
-	local l_text: int64 = p_text
-	local l_textChangeListener: int64 = p_textChangeListener
-	TextAnimation__m_setTextWithOnMeasure_2__hSO(this, l_text, l_textChangeListener)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function CustomTextAnimation__m_setTextWithOnMeasure_2__pSO__xString_TextChangeListener(this: int64, p_text: int64, p_textChangeListener: int64): int64
+    local l_text: int64 = p_text
+    local l_textChangeListener: int64 = p_textChangeListener
+        TextAnimation__m_setTextWithOnMeasure_2__hSO__xString_TextChangeListener(this, l_text, l_textChangeListener)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function CustomTextAnimation__m_setText_1__pS(this: int64, p_text: int64): int64
-	local l_text: int64 = p_text
-	if (CustomTextAnimation__uget_lastText(this) ~= l_text) then
-		CustomTextAnimation__uset_hasChanged(this, 1)
-		CustomTextAnimation__uset_lastText(this, l_text)
-		TextAnimation__m_setText_1__hS(this, l_text)
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return 0
+    local l_text: int64 = p_text
+        if (CustomTextAnimation__uget_lastText(this) ~= l_text) then
+            CustomTextAnimation__uset_hasChanged(this, 1)
+            CustomTextAnimation__uset_lastText(this, l_text)
+            TextAnimation__m_setText_1__hS(this, l_text)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+    return 0
 end
 function CustomTextAnimation__m_getText_0(this: int64): int64
-	return CustomTextAnimation__uget_lastText(this)
+        return CustomTextAnimation__uget_lastText(this)
 end
 function CustomTextAnimation__m_getWidth_0(this: int64): int64
-	if jt(CustomTextAnimation__uget_hasChanged(this)) then
-		CustomTextAnimation__uset_textWidth(this, (do local jv_t0: int64 = CustomTextAnimation__uget_font(this) local jv_t1: int64 = jr_aget(CustomTextAnimation__uget_textArrayP(this), 0) in jm_stringWidth_1__hU(jv_t0, jv_t1) end))
-		if (jexc ~= 0) then
-			return 0
-		end
-		CustomTextAnimation__uset_hasChanged(this, 0)
-	end
-	return CustomTextAnimation__uget_textWidth(this)
+        if (CustomTextAnimation__uget_hasChanged(this) ~= 0) then
+            CustomTextAnimation__uset_textWidth(this, (do local jv_N70708: int64 = CustomTextAnimation__uget_font(this) local jv_N70721: int64 = jr_aget(CustomTextAnimation__uget_textArrayP(this), 0) in jm_stringWidth_1__hU(jv_N70708, jv_N70721) end))
+            if (jexc ~= 0) then
+                return 0
+            end
+            CustomTextAnimation__uset_hasChanged(this, 0)
+        end
+        return CustomTextAnimation__uget_textWidth(this)
 end
 function CustomTextAnimation__m_getFontHeight_0(this: int64): int64
-	return jm_getHeight_0(CustomTextAnimation__uget_font(this))
+        return jm_getHeight_0(CustomTextAnimation__uget_font(this))
 end
 

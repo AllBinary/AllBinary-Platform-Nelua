@@ -1,126 +1,141 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.game.midlet
 -- jclass DemoGameMidlet extends GameMidlet
 global DemoGameMidlet__sinit: int64 = 0
 function DemoGameMidlet__clinit(): int64
-	if (DemoGameMidlet__sinit ~= 0) then
-		return 0
-	end
-	DemoGameMidlet__sinit = 1
-	GameMidlet__clinit()
-	return 0
+    if (DemoGameMidlet__sinit ~= 0) then
+        return 0
+    end
+    DemoGameMidlet__sinit = 1
+    GameMidlet__clinit()
+    return 0
 end
 function DemoGameMidlet__initFields(this: int64): int64
-	return 0
+    return 0
 end
 function DemoGameMidlet__init_1(this: int64, p_clientInformationFactory: int64): int64
-	local l_clientInformationFactory: int64 = p_clientInformationFactory
-	GameMidlet__init_1(this, l_clientInformationFactory)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DemoGameMidlet__initFields(this)
-	return 0
+    local l_clientInformationFactory: int64 = p_clientInformationFactory
+        GameMidlet__init_1(this, l_clientInformationFactory)
+        if (jexc ~= 0) then
+            return 0
+        end
+        DemoGameMidlet__initFields(this)
+    return 0
 end
 function DemoGameMidlet__new_1(p_clientInformationFactory: int64): int64
-	DemoGameMidlet__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_DemoGameMidlet local jv_t1: int64 = jsize_DemoGameMidlet in jnew(jv_t0, jv_t1) end)
-	DemoGameMidlet__init_1(this, p_clientInformationFactory)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    DemoGameMidlet__clinit()
+    local this: int64 = jnew(jcid_DemoGameMidlet, jsize_DemoGameMidlet)
+    DemoGameMidlet__init_1(this, p_clientInformationFactory)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function DemoGameMidlet__m_isContinue_0(this: int64): int64
-	local l_hashtable: int64 = jm_getStartStateHashtable_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	if ((l_hashtable ~= 0) and (jm_size_0(l_hashtable) > 0)) then
-		return 1
-	else
-		return 0
-	end
-	return 0
+        local l_hashtable: int64 = jm_getStartStateHashtable_0(this)
+        if (jexc ~= 0) then
+            return 0
+        end
+        if ((l_hashtable ~= 0) and (jm_size_0(l_hashtable) > 0)) then
+            return 1
+        else
+            return 0
+        end
+    return 0
 end
 function DemoGameMidlet__m_getHighestLevel_0(this: int64): int64
-	return 1
+        return 1
 end
 function DemoGameMidlet__m_createDemoGameCanvasRunnableInterface_0(this: int64): int64
-	do local jv_t0: int64 = DemoGameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CREATE(DemoGameMidlet__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()
+        local _ = (do local jv_N84981: int64 = DemoGameMidlet__uget_logUtil(this) local jv_N84994: int64 = jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings(this)) local jv_N85013: int64 = this local jv_N85016: int64 = jgetf_CREATE(DemoGameMidlet__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N84981, jv_N84994, jv_N85013, jv_N85016) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        return NullGameCanvasRunnable__sget_NULL_GAME_CANVAS_RUNNABLE()
 end
-function DemoGameMidlet__m_createGameCanvasRunnable_1__pO(this: int64, p_allBinaryGameLayerManager: int64): int64
-	local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
-	jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings(this))))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DemoGameMidlet__m_createGameCanvasRunnable_1__pO__xAllBinaryGameLayerManager(this: int64, p_allBinaryGameLayerManager: int64): int64
+    local l_allBinaryGameLayerManager: int64 = p_allBinaryGameLayerManager
+        jthrow(Exception__new_1(jgetf_NOT_IMPLEMENTED(DemoGameMidlet__uget_commonStrings(this))))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DemoGameMidlet__m_createGameCanvasRunnableInterface_0(this: int64): int64
-	return jm_createGameCanvasRunnable_1__hU(this, jm_createGameLayerManager_0(this))
+        return jm_createGameCanvasRunnable_1__hU(this, jm_createGameLayerManager_0(this))
 end
 function DemoGameMidlet__m_demoSetup_0(this: int64): int64
-	return 0
+    return 0
 end
 function DemoGameMidlet__m_postDemoSetup_0(this: int64): int64
-	return 0
+    return 0
 end
 function DemoGameMidlet__m_setDemo_0(this: int64): int64
-	do local jv_t0: int64 = DemoGameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(DemoGameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jr_str("setDemo") jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_start_0(l_progressCanvas)
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t4: int64 = PrimaryThreadPool__s_getInstance_0() local jv_t5: int64 = DemoRunnable__new_1(this) jm_runTask_1__hO(jv_t4, jv_t5) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        local _ = (do local jv_N85324: int64 = DemoGameMidlet__uget_logUtil(this) local jv_N85337: int64 = jgetf_START(DemoGameMidlet__uget_commonStrings(this)) local jv_N85356: int64 = this local jv_N85359: int64 = jr_str("setDemo") in jm_putF_3__hSOS(jv_N85324, jv_N85337, jv_N85356, jv_N85359) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_start_0(l_progressCanvas)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N85450: int64 = PrimaryThreadPool__s_getInstance_0() local jv_N85468: int64 = DemoRunnable__new_1(this) in jm_runTask_1__hO__xDemoRunnable(jv_N85450, jv_N85468) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DemoGameMidlet__m_createGame_0(this: int64): int64
-	local l_CREATE_GAME: int64 = jr_str("createGame")
-	do local jv_t0: int64 = DemoGameMidlet__uget_logUtil(this) local jv_t1: int64 = jgetf_START(DemoGameMidlet__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = l_CREATE_GAME jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_start_0(l_progressCanvas)
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_hashtable: int64 = jm_getStartStateHashtable_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_setStartStateHashtable_1__hU(this, jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t4: int64 = PrimaryThreadPool__s_getInstance_0() local jv_t5: int64 = CreateGameRunnable__new_2(this, l_hashtable) jm_runTask_1__hO(jv_t4, jv_t5) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t6: int64 = DemoGameMidlet__uget_logUtil(this) local jv_t7: int64 = jgetf_END(DemoGameMidlet__uget_commonStrings(this)) local jv_t8: int64 = this local jv_t9: int64 = l_CREATE_GAME jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        local l_CREATE_GAME: int64 = jr_str("createGame")
+        local _ = (do local jv_N85588: int64 = DemoGameMidlet__uget_logUtil(this) local jv_N85601: int64 = jgetf_START(DemoGameMidlet__uget_commonStrings(this)) local jv_N85620: int64 = this local jv_N85623: int64 = l_CREATE_GAME in jm_putF_3__hSOS(jv_N85588, jv_N85601, jv_N85620, jv_N85623) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_progressCanvas: int64 = ProgressCanvasFactory__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_start_0(l_progressCanvas)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_hashtable: int64 = jm_getStartStateHashtable_0(this)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_setStartStateHashtable_1__hU(this, jgetf_NULL_TABLE(StdUtil__s_getInstance_0()))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N85817: int64 = PrimaryThreadPool__s_getInstance_0() local jv_N85835: int64 = CreateGameRunnable__new_2(this, l_hashtable) in jm_runTask_1__hO__xCreateGameRunnable(jv_N85817, jv_N85835) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N85874: int64 = DemoGameMidlet__uget_logUtil(this) local jv_N85887: int64 = jgetf_END(DemoGameMidlet__uget_commonStrings(this)) local jv_N85906: int64 = this local jv_N85909: int64 = l_CREATE_GAME in jm_putF_3__hSOS(jv_N85874, jv_N85887, jv_N85906, jv_N85909) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DemoGameMidlet__m_isReady_0(this: int64): int64
-	return 1
+        return 1
 end
 

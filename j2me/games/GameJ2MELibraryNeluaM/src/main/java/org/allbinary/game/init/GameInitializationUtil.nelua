@@ -1,131 +1,146 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.game.init
 -- jclass GameInitializationUtil extends Object
 -- jfield GameInitializationUtil EVENT
 global GameInitializationUtil__sinit: int64 = 0
 global GameInitializationUtil__sv_instance: int64 = 0
 function GameInitializationUtil__sget_instance(): int64
-	GameInitializationUtil__clinit()
-	return GameInitializationUtil__sv_instance
+    GameInitializationUtil__clinit()
+    return GameInitializationUtil__sv_instance
 end
 function GameInitializationUtil__sset_instance(v: int64): int64
-	GameInitializationUtil__clinit()
-	GameInitializationUtil__sv_instance = v
-	return v
+    GameInitializationUtil__clinit()
+    GameInitializationUtil__sv_instance = v
+    return v
 end
 function GameInitializationUtil__clinit(): int64
-	if (GameInitializationUtil__sinit ~= 0) then
-		return 0
-	end
-	GameInitializationUtil__sinit = 1
-	Object__clinit()
-	GameInitializationUtil__sv_instance = GameInitializationUtil__new_0()
-	return 0
+    if (GameInitializationUtil__sinit ~= 0) then
+        return 0
+    end
+    GameInitializationUtil__sinit = 1
+    Object__clinit()
+    GameInitializationUtil__sv_instance = GameInitializationUtil__new_0()
+    return 0
 end
 function GameInitializationUtil__initFields(this: int64): int64
-	GameInitializationUtil__uset_EVENT(this, GameInitializedEvent__new_1(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    GameInitializationUtil__uset_EVENT(this, GameInitializedEvent__new_1(this))
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function GameInitializationUtil__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return GameInitializationUtil__initFields(this)
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return GameInitializationUtil__initFields(this)
 end
 function GameInitializationUtil__new_0(): int64
-	GameInitializationUtil__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_GameInitializationUtil local jv_t1: int64 = jsize_GameInitializationUtil in jnew(jv_t0, jv_t1) end)
-	GameInitializationUtil__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    GameInitializationUtil__clinit()
+    local this: int64 = jnew(jcid_GameInitializationUtil, jsize_GameInitializationUtil)
+    GameInitializationUtil__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function GameInitializationUtil__m_initDemo_3__pOOO(this: int64, p_abeClientInformation: int64, p_canvas: int64, p_gameInitializationInterfaceFactoryInterface: int64): int64
-	local l_abeClientInformation: int64 = p_abeClientInformation
-	local l_canvas: int64 = p_canvas
-	local l_gameInitializationInterfaceFactoryInterface: int64 = p_gameInitializationInterfaceFactoryInterface
-	local l_mainFeatureFactory: int64 = MainFeatureFactory__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	if jt((do local jv_t0: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_t1: int64 = jgetf_STATIC(l_mainFeatureFactory) in jm_isChangedFeature_1__hU(jv_t0, jv_t1) end)) then
-		local l_gameInitializationInterface: int64 = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
-		if (jexc ~= 0) then
-			return 0
-		end
-		local l_features: int64 = Features__s_getInstance_0()
-		if (jexc ~= 0) then
-			return 0
-		end
-		if jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory))) then
-			jm_initGame_3__hOOO(this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
-			if (jexc ~= 0) then
-				return 0
-			end
-		elseif jt(jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory))) then
-			local l_resourceLoadingLevelFactory: int64 = ResourceLoadingLevelFactory__s_getInstance_0()
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t2: int64 = l_gameInitializationInterface local jv_t3: int64 = l_abeClientInformation local jv_t4: int64 = jm_getCustomCommandListener_0(l_canvas) local jv_t5: int64 = jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)) jm_init_3__hOUI(jv_t2, jv_t3, jv_t4, jv_t5) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t6: int64 = GameInitializationUtil__uget_EVENT(this) local jv_t7: int64 = jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory) jm_setResourceLoadingLevel_1__hU(jv_t6, jv_t7) end
-			if (jexc ~= 0) then
-				return 0
-			end
-		else
-			jthrow(Exception__new_1(jr_str("No Loading Feature Available")))
-			if (jexc ~= 0) then
-				return 0
-			end
-		end
-		do local jv_t8: int64 = GameInitializedEventHandler__s_getInstance_0() local jv_t9: int64 = GameInitializationUtil__uget_EVENT(this) jm_fireEvent_1__hO(jv_t8, jv_t9) end
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return 0
+function GameInitializationUtil__m_initDemo_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this: int64, p_abeClientInformation: int64, p_canvas: int64, p_gameInitializationInterfaceFactoryInterface: int64): int64
+    local l_abeClientInformation: int64 = p_abeClientInformation
+    local l_canvas: int64 = p_canvas
+    local l_gameInitializationInterfaceFactoryInterface: int64 = p_gameInitializationInterfaceFactoryInterface
+        local l_mainFeatureFactory: int64 = MainFeatureFactory__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        if ((do local jv_N75968: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_N75986: int64 = jgetf_STATIC(l_mainFeatureFactory) in jm_isChangedFeature_1__hU(jv_N75968, jv_N75986) end) ~= 0) then
+            local l_gameInitializationInterface: int64 = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
+            if (jexc ~= 0) then
+                return 0
+            end
+            local l_features: int64 = Features__s_getInstance_0()
+            if (jexc ~= 0) then
+                return 0
+            end
+            if (jm_isFeature_1__hU(l_features, jgetf_LOAD_ALL(l_mainFeatureFactory)) ~= 0) then
+                jm_initGame_3__hOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this, l_abeClientInformation, l_canvas, l_gameInitializationInterfaceFactoryInterface)
+                if (jexc ~= 0) then
+                    return 0
+                end
+            elseif (jm_isFeature_1__hU(l_features, jgetf_LOAD_ONDEMAND(l_mainFeatureFactory)) ~= 0) then
+                local l_resourceLoadingLevelFactory: int64 = ResourceLoadingLevelFactory__s_getInstance_0()
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N76259: int64 = l_gameInitializationInterface local jv_N76269: int64 = l_abeClientInformation local jv_N76277: int64 = jm_getCustomCommandListener_0(l_canvas) local jv_N76293: int64 = jm_getLevel_0(jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory)) in jm_init_3__hOUI__xAbeClientInformationInterface_CommandListener_int(jv_N76259, jv_N76269, jv_N76277, jv_N76293) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N76330: int64 = GameInitializationUtil__uget_EVENT(this) local jv_N76343: int64 = jgetf_LOAD_EARLY(l_resourceLoadingLevelFactory) in jm_setResourceLoadingLevel_1__hU(jv_N76330, jv_N76343) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+            else
+                jthrow(Exception__new_1(jr_str("No Loading Feature Available")))
+                if (jexc ~= 0) then
+                    return 0
+                end
+            end
+            local _ = (do local jv_N76429: int64 = GameInitializedEventHandler__s_getInstance_0() local jv_N76447: int64 = GameInitializationUtil__uget_EVENT(this) in jm_fireEvent_1__hO(jv_N76429, jv_N76447) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+    return 0
 end
-function GameInitializationUtil__m_initGame_3__pOOO(this: int64, p_abeClientInformation: int64, p_canvas: int64, p_gameInitializationInterfaceFactoryInterface: int64): int64
-	local l_abeClientInformation: int64 = p_abeClientInformation
-	local l_canvas: int64 = p_canvas
-	local l_gameInitializationInterfaceFactoryInterface: int64 = p_gameInitializationInterfaceFactoryInterface
-	if jt((do local jv_t0: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_t1: int64 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()) in jm_isChangedFeature_1__hU(jv_t0, jv_t1) end)) then
-		local l_gameInitializationInterface: int64 = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
-		if (jexc ~= 0) then
-			return 0
-		end
-		local l_resourceLoadingLevelFactory: int64 = ResourceLoadingLevelFactory__s_getInstance_0()
-		if (jexc ~= 0) then
-			return 0
-		end
-		do local jv_t2: int64 = l_gameInitializationInterface local jv_t3: int64 = l_abeClientInformation local jv_t4: int64 = jm_getCustomCommandListener_0(l_canvas) local jv_t5: int64 = jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)) jm_init_3__hOUI(jv_t2, jv_t3, jv_t4, jv_t5) end
-		if (jexc ~= 0) then
-			return 0
-		end
-		do local jv_t6: int64 = GameInitializationUtil__uget_EVENT(this) local jv_t7: int64 = jgetf_LOAD_ALL(l_resourceLoadingLevelFactory) jm_setResourceLoadingLevel_1__hU(jv_t6, jv_t7) end
-		if (jexc ~= 0) then
-			return 0
-		end
-		do local jv_t8: int64 = GameInitializedEventHandler__s_getInstance_0() local jv_t9: int64 = GameInitializationUtil__uget_EVENT(this) jm_fireEvent_1__hO(jv_t8, jv_t9) end
-		if (jexc ~= 0) then
-			return 0
-		end
-		do local jv_t10: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_t11: int64 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()) jm_remove_1__hU(jv_t10, jv_t11) end
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return 0
+function GameInitializationUtil__m_initGame_3__pOOO__xAbeClientInformationInterface_MyCanvas_BasicBuildGameInitializerFactory(this: int64, p_abeClientInformation: int64, p_canvas: int64, p_gameInitializationInterfaceFactoryInterface: int64): int64
+    local l_abeClientInformation: int64 = p_abeClientInformation
+    local l_canvas: int64 = p_canvas
+    local l_gameInitializationInterfaceFactoryInterface: int64 = p_gameInitializationInterfaceFactoryInterface
+        if ((do local jv_N76589: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_N76607: int64 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()) in jm_isChangedFeature_1__hU(jv_N76589, jv_N76607) end) ~= 0) then
+            local l_gameInitializationInterface: int64 = jm_getInstance_0(l_gameInitializationInterfaceFactoryInterface)
+            if (jexc ~= 0) then
+                return 0
+            end
+            local l_resourceLoadingLevelFactory: int64 = ResourceLoadingLevelFactory__s_getInstance_0()
+            if (jexc ~= 0) then
+                return 0
+            end
+            local _ = (do local jv_N76734: int64 = l_gameInitializationInterface local jv_N76744: int64 = l_abeClientInformation local jv_N76752: int64 = jm_getCustomCommandListener_0(l_canvas) local jv_N76768: int64 = jm_getLevel_0(jgetf_LOAD_ALL(l_resourceLoadingLevelFactory)) in jm_init_3__hOUI__xAbeClientInformationInterface_CommandListener_int(jv_N76734, jv_N76744, jv_N76752, jv_N76768) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+            local _ = (do local jv_N76805: int64 = GameInitializationUtil__uget_EVENT(this) local jv_N76818: int64 = jgetf_LOAD_ALL(l_resourceLoadingLevelFactory) in jm_setResourceLoadingLevel_1__hU(jv_N76805, jv_N76818) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+            local _ = (do local jv_N76847: int64 = GameInitializedEventHandler__s_getInstance_0() local jv_N76865: int64 = GameInitializationUtil__uget_EVENT(this) in jm_fireEvent_1__hO(jv_N76847, jv_N76865) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+            local _ = (do local jv_N76889: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_N76907: int64 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()) in jm_remove_1__hU(jv_N76889, jv_N76907) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+    return 0
 end
 function GameInitializationUtil__s_getInstance_0(): int64
-	GameInitializationUtil__clinit()
-	return GameInitializationUtil__sget_instance()
+    GameInitializationUtil__clinit()
+        return GameInitializationUtil__sget_instance()
 end
 

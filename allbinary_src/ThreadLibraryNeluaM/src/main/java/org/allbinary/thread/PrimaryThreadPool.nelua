@@ -1,78 +1,93 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.thread
 -- jclass PrimaryThreadPool extends ThreadPool
 global PrimaryThreadPool__sinit: int64 = 0
 global PrimaryThreadPool__sv_THREAD_POOL: int64 = 0
 function PrimaryThreadPool__sget_THREAD_POOL(): int64
-	PrimaryThreadPool__clinit()
-	return PrimaryThreadPool__sv_THREAD_POOL
+    PrimaryThreadPool__clinit()
+    return PrimaryThreadPool__sv_THREAD_POOL
 end
 function PrimaryThreadPool__sset_THREAD_POOL(v: int64): int64
-	PrimaryThreadPool__clinit()
-	PrimaryThreadPool__sv_THREAD_POOL = v
-	return v
+    PrimaryThreadPool__clinit()
+    PrimaryThreadPool__sv_THREAD_POOL = v
+    return v
 end
 function PrimaryThreadPool__clinit(): int64
-	if (PrimaryThreadPool__sinit ~= 0) then
-		return 0
-	end
-	PrimaryThreadPool__sinit = 1
-	ThreadPool__clinit()
-	PrimaryThreadPool__sv_THREAD_POOL = ThreadPool__new_3(jr_str("Primary"), 1, ThreadPool__sget_NORMAL_PRIORITY())
-	return 0
+    if (PrimaryThreadPool__sinit ~= 0) then
+        return 0
+    end
+    PrimaryThreadPool__sinit = 1
+    ThreadPool__clinit()
+    PrimaryThreadPool__sv_THREAD_POOL = ThreadPool__new_3(jr_str("Primary"), 1, ThreadPool__sget_NORMAL_PRIORITY())
+    return 0
 end
 function PrimaryThreadPool__initFields(this: int64): int64
-	return 0
+    return 0
 end
 function PrimaryThreadPool__s_getInstance_0(): int64
-	PrimaryThreadPool__clinit()
-	return PrimaryThreadPool__sget_THREAD_POOL()
+    PrimaryThreadPool__clinit()
+        return PrimaryThreadPool__sget_THREAD_POOL()
 end
 function PrimaryThreadPool__init_3(this: int64, p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
-	local l_poolName: int64 = p_poolName
-	local l_numThreads: int64 = p_numThreads
-	local l_priority: int64 = p_priority
-	ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
-	if (jexc ~= 0) then
-		return 0
-	end
-	PrimaryThreadPool__initFields(this)
-	return 0
+    local l_poolName: int64 = p_poolName
+    local l_numThreads: int64 = p_numThreads
+    local l_priority: int64 = p_priority
+        ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
+        if (jexc ~= 0) then
+            return 0
+        end
+        PrimaryThreadPool__initFields(this)
+    return 0
 end
 function PrimaryThreadPool__new_3(p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
-	PrimaryThreadPool__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_PrimaryThreadPool local jv_t1: int64 = jsize_PrimaryThreadPool in jnew(jv_t0, jv_t1) end)
-	PrimaryThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    PrimaryThreadPool__clinit()
+    local this: int64 = jnew(jcid_PrimaryThreadPool, jsize_PrimaryThreadPool)
+    PrimaryThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function PrimaryThreadPool__m_runTask_1__pO(this: int64, p_task: int64): int64
-	local l_task: int64 = p_task
-	do local jv_t4: int64 = PrimaryThreadPool__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ADD_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	ThreadPool__m_runTask_1__hO(this, l_task)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function PrimaryThreadPool__m_runTask_1__pO__xRunnable(this: int64, p_task: int64): int64
+    local l_task: int64 = p_task
+        local _ = (do local jv_N67640: int64 = PrimaryThreadPool__uget_logUtil(this) local jv_N67653: int64 = jm_toString_0((do local jv_N67667: int64 = (do local jv_N67674: int64 = StringMaker__new_0() local jv_N67688: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_N67674, jv_N67688) end) local jv_N67727: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_N67667, jv_N67727) end)) local jv_N67746: int64 = this local jv_N67749: int64 = jgetf_ADD_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)) in jm_putF_3__hSOS(jv_N67640, jv_N67653, jv_N67746, jv_N67749) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        ThreadPool__m_runTask_1__hO__xRunnable(this, l_task)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function PrimaryThreadPool__m_startTask_1__pO(this: int64, p_task: int64): int64
-	local l_task: int64 = p_task
-	do local jv_t4: int64 = PrimaryThreadPool__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function PrimaryThreadPool__m_startTask_1__pO__xRunnable(this: int64, p_task: int64): int64
+    local l_task: int64 = p_task
+        local _ = (do local jv_N67863: int64 = PrimaryThreadPool__uget_logUtil(this) local jv_N67876: int64 = jm_toString_0((do local jv_N67890: int64 = (do local jv_N67897: int64 = StringMaker__new_0() local jv_N67911: int64 = jgetf_START_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_N67897, jv_N67911) end) local jv_N67934: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_N67890, jv_N67934) end)) local jv_N67972: int64 = this local jv_N67975: int64 = jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N67863, jv_N67876, jv_N67972, jv_N67975) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function PrimaryThreadPool__m_completedTask_1__pO(this: int64, p_task: int64): int64
-	local l_task: int64 = p_task
-	do local jv_t4: int64 = PrimaryThreadPool__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_COMPLETE_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function PrimaryThreadPool__m_completedTask_1__pO__xRunnable(this: int64, p_task: int64): int64
+    local l_task: int64 = p_task
+        local _ = (do local jv_N68063: int64 = PrimaryThreadPool__uget_logUtil(this) local jv_N68076: int64 = jm_toString_0((do local jv_N68090: int64 = (do local jv_N68097: int64 = StringMaker__new_0() local jv_N68111: int64 = jgetf_COMPLETE_TASK(PrimaryThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_N68097, jv_N68111) end) local jv_N68134: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_N68090, jv_N68134) end)) local jv_N68172: int64 = this local jv_N68175: int64 = jgetf_RUN(PrimaryThreadPool__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N68063, jv_N68076, jv_N68172, jv_N68175) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 

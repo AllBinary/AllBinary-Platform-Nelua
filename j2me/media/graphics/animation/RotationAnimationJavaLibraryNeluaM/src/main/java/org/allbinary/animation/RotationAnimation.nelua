@@ -1,136 +1,151 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.animation
 -- jclass RotationAnimation extends IndexedAnimation implements RotationAnimationInterface
 -- jfield RotationAnimation frameUtil directionUtil angleInfo circularIndexUtil
 global RotationAnimation__sinit: int64 = 0
 function RotationAnimation__clinit(): int64
-	if (RotationAnimation__sinit ~= 0) then
-		return 0
-	end
-	RotationAnimation__sinit = 1
-	IndexedAnimation__clinit()
-	return 0
+    if (RotationAnimation__sinit ~= 0) then
+        return 0
+    end
+    RotationAnimation__sinit = 1
+    IndexedAnimation__clinit()
+    return 0
 end
 function RotationAnimation__initFields(this: int64): int64
-	RotationAnimation__uset_frameUtil(this, FrameUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	RotationAnimation__uset_directionUtil(this, DirectionUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    RotationAnimation__uset_frameUtil(this, FrameUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    RotationAnimation__uset_directionUtil(this, DirectionUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function RotationAnimation__init_3(this: int64, p_angleInfo: int64, p_circularIndexUtil: int64, p_animationBehavior: int64): int64
-	local l_angleInfo: int64 = p_angleInfo
-	local l_circularIndexUtil: int64 = p_circularIndexUtil
-	local l_animationBehavior: int64 = p_animationBehavior
-	IndexedAnimation__init_1(this, l_animationBehavior)
-	if (jexc ~= 0) then
-		return 0
-	end
-	RotationAnimation__initFields(this)
-	RotationAnimation__uset_angleInfo(this, l_angleInfo)
-	RotationAnimation__uset_circularIndexUtil(this, l_circularIndexUtil)
-	return 0
+    local l_angleInfo: int64 = p_angleInfo
+    local l_circularIndexUtil: int64 = p_circularIndexUtil
+    local l_animationBehavior: int64 = p_animationBehavior
+        IndexedAnimation__init_1(this, l_animationBehavior)
+        if (jexc ~= 0) then
+            return 0
+        end
+        RotationAnimation__initFields(this)
+        RotationAnimation__uset_angleInfo(this, l_angleInfo)
+        RotationAnimation__uset_circularIndexUtil(this, l_circularIndexUtil)
+    return 0
 end
 function RotationAnimation__new_3(p_angleInfo: int64, p_circularIndexUtil: int64, p_animationBehavior: int64): int64
-	RotationAnimation__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_RotationAnimation local jv_t1: int64 = jsize_RotationAnimation in jnew(jv_t0, jv_t1) end)
-	RotationAnimation__init_3(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    RotationAnimation__clinit()
+    local this: int64 = jnew(jcid_RotationAnimation, jsize_RotationAnimation)
+    RotationAnimation__init_3(this, p_angleInfo, p_circularIndexUtil, p_animationBehavior)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function RotationAnimation__m_nextRotationX_0(this: int64): int64
-	return 0
+    return 0
 end
 function RotationAnimation__m_previousRotationX_0(this: int64): int64
-	return 0
+    return 0
 end
 function RotationAnimation__m_nextRotation_0(this: int64): int64
-	do local jv_t0: int64 = RotationAnimation__uget_angleInfo(this) local jv_t1: int64 = jm_next_0(RotationAnimation__uget_circularIndexUtil(this)) jm_adjustAngle_1__hI(jv_t0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        local _ = (do local jv_N68240: int64 = RotationAnimation__uget_angleInfo(this) local jv_N68253: int64 = jm_next_0(RotationAnimation__uget_circularIndexUtil(this)) in jm_adjustAngle_1__hI(jv_N68240, jv_N68253) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function RotationAnimation__m_previousRotation_0(this: int64): int64
-	do local jv_t0: int64 = RotationAnimation__uget_angleInfo(this) local jv_t1: int64 = jm_previous_0(RotationAnimation__uget_circularIndexUtil(this)) jm_adjustAngle_1__hI(jv_t0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        local _ = (do local jv_N68325: int64 = RotationAnimation__uget_angleInfo(this) local jv_N68338: int64 = jm_previous_0(RotationAnimation__uget_circularIndexUtil(this)) in jm_adjustAngle_1__hI(jv_N68325, jv_N68338) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function RotationAnimation__m_nextRotationZ_0(this: int64): int64
-	return 0
+    return 0
 end
 function RotationAnimation__m_previousRotationZ_0(this: int64): int64
-	return 0
+    return 0
 end
 function RotationAnimation__m_setFrame_1__pI(this: int64, p_index: int64): int64
-	local l_index: int64 = p_index
-	jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil(this), l_index)
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_newFrame: int64 = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this), l_newFrame)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_index: int64 = p_index
+        jm_setIndex_1__hI(RotationAnimation__uget_circularIndexUtil(this), l_index)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_newFrame: int64 = jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_adjustAngle_1__hI(RotationAnimation__uget_angleInfo(this), l_newFrame)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function RotationAnimation__m_setFrameByDirection_1__pO(this: int64, p_direction: int64): int64
-	local l_direction: int64 = p_direction
-	local l_angle: int64 = jm_getFrameAngle_1__hO(RotationAnimation__uget_directionUtil(this), l_direction)
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_adjustFrameToAngle_1__hO(this, l_angle)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function RotationAnimation__m_setFrameByDirection_1__pO__xDirection(this: int64, p_direction: int64): int64
+    local l_direction: int64 = p_direction
+        local l_angle: int64 = jm_getFrameAngle_1__hO__xDirection(RotationAnimation__uget_directionUtil(this), l_direction)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_adjustFrameToAngle_1__hO__xAngle(this, l_angle)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function RotationAnimation__m_setFrameToAngle_1__pO(this: int64, p_angle: int64): int64
-	local l_angle: int64 = p_angle
-	jm_adjustFrameToAngle_1__hO(this, l_angle)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function RotationAnimation__m_setFrameToAngle_1__pO__xAngle(this: int64, p_angle: int64): int64
+    local l_angle: int64 = p_angle
+        jm_adjustFrameToAngle_1__hO__xAngle(this, l_angle)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function RotationAnimation__m_adjustFrameToAngle_1__pO(this: int64, p_angle: int64): int64
-	local l_angle: int64 = p_angle
-	jm_adjustFrame_1__hI(this, jm_getValue_0(l_angle))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function RotationAnimation__m_adjustFrameToAngle_1__pO__xAngle(this: int64, p_angle: int64): int64
+    local l_angle: int64 = p_angle
+        jm_adjustFrame_1__hI(this, jm_getValue_0(l_angle))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function RotationAnimation__m_adjustFrame_1__pI(this: int64, p_angle: int64): int64
-	local l_angle: int64 = p_angle
-	jm_setFrame_1__hI(this, (do local jv_t0: int64 = RotationAnimation__uget_frameUtil(this) local jv_t1: int64 = l_angle local jv_t2: int64 = jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo(this))) in jm_getFrameForAngle_2__hII(jv_t0, jv_t1, jv_t2) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_angle: int64 = p_angle
+        jm_setFrame_1__hI(this, (do local jv_N68991: int64 = RotationAnimation__uget_frameUtil(this) local jv_N69004: int64 = l_angle local jv_N69012: int64 = jm_getAngleIncrement_0(jm_getAngleIncrementInfo_0(RotationAnimation__uget_angleInfo(this))) in jm_getFrameForAngle_2__hII(jv_N68991, jv_N69004, jv_N69012) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function RotationAnimation__m_getFrame_0(this: int64): int64
-	return jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this))
+        return jm_getIndex_0(RotationAnimation__uget_circularIndexUtil(this))
 end
 function RotationAnimation__m_getSize_0(this: int64): int64
-	return jm_getSize_0(RotationAnimation__uget_circularIndexUtil(this))
+        return jm_getSize_0(RotationAnimation__uget_circularIndexUtil(this))
 end
 function RotationAnimation__m_getAngleInfoP_0(this: int64): int64
-	return RotationAnimation__uget_angleInfo(this)
+        return RotationAnimation__uget_angleInfo(this)
 end
 function RotationAnimation__m_toString_0(this: int64): int64
-	return jm_toString_0((do local jv_t4: int64 = jm_append_1__hS((do local jv_t2: int64 = jm_append_1__hS((do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = IndexedAnimation__m_toString_0(this) in jm_append_1__hS(jv_t0, jv_t1) end), jr_str("circularIndexUtil: ")) local jv_t3: int64 = jm_toString_0(RotationAnimation__uget_circularIndexUtil(this)) in jm_append_1__hS(jv_t2, jv_t3) end), jr_str("angleInfo: ")) local jv_t5: int64 = jm_toString_0(RotationAnimation__uget_angleInfo(this)) in jm_append_1__hS(jv_t4, jv_t5) end))
+        return jm_toString_0((do local jv_N69304: int64 = jm_append_1__hS((do local jv_N69318: int64 = jm_append_1__hS((do local jv_N69332: int64 = StringMaker__new_0() local jv_N69346: int64 = IndexedAnimation__m_toString_0(this) in jm_append_1__hS(jv_N69332, jv_N69346) end), jr_str("circularIndexUtil: ")) local jv_N69369: int64 = jm_toString_0(RotationAnimation__uget_circularIndexUtil(this)) in jm_append_1__hS(jv_N69318, jv_N69369) end), jr_str("angleInfo: ")) local jv_N69400: int64 = jm_toString_0(RotationAnimation__uget_angleInfo(this)) in jm_append_1__hS(jv_N69304, jv_N69400) end))
 end
 

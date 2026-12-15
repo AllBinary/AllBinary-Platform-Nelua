@@ -1,328 +1,343 @@
+--
+-- * 
+-- * AllBinary Open License Version 1 
+-- * Copyright (c) 2011 AllBinary 
+-- *  
+-- * By agreeing to this license you and any business entity you represent are 
+-- * legally bound to the AllBinary Open License Version 1 legal agreement. 
+-- *  
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+-- *  
+-- * Created By: Travis Berthelot 
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.game.input.event
 -- jclass DownKeyEventHandlerBase extends BasicEventHandler
 -- jfield DownKeyEventHandlerBase list
 global DownKeyEventHandlerBase__sinit: int64 = 0
 global DownKeyEventHandlerBase__sv_TOTAL_LISTENERS: int64 = 0
 function DownKeyEventHandlerBase__sget_TOTAL_LISTENERS(): int64
-	DownKeyEventHandlerBase__clinit()
-	return DownKeyEventHandlerBase__sv_TOTAL_LISTENERS
+    DownKeyEventHandlerBase__clinit()
+    return DownKeyEventHandlerBase__sv_TOTAL_LISTENERS
 end
 function DownKeyEventHandlerBase__sset_TOTAL_LISTENERS(v: int64): int64
-	DownKeyEventHandlerBase__clinit()
-	DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = v
-	return v
+    DownKeyEventHandlerBase__clinit()
+    DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = v
+    return v
 end
 global DownKeyEventHandlerBase__sv_LISTENER_LABEL: int64 = 0
 function DownKeyEventHandlerBase__sget_LISTENER_LABEL(): int64
-	DownKeyEventHandlerBase__clinit()
-	return DownKeyEventHandlerBase__sv_LISTENER_LABEL
+    DownKeyEventHandlerBase__clinit()
+    return DownKeyEventHandlerBase__sv_LISTENER_LABEL
 end
 function DownKeyEventHandlerBase__sset_LISTENER_LABEL(v: int64): int64
-	DownKeyEventHandlerBase__clinit()
-	DownKeyEventHandlerBase__sv_LISTENER_LABEL = v
-	return v
+    DownKeyEventHandlerBase__clinit()
+    DownKeyEventHandlerBase__sv_LISTENER_LABEL = v
+    return v
 end
 function DownKeyEventHandlerBase__clinit(): int64
-	if (DownKeyEventHandlerBase__sinit ~= 0) then
-		return 0
-	end
-	DownKeyEventHandlerBase__sinit = 1
-	BasicEventHandler__clinit()
-	DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_str(" Total PlayerGameInput Listeners: ")
-	DownKeyEventHandlerBase__sv_LISTENER_LABEL = jr_str(" PlayerGameInput Listener: ")
-	return 0
+    if (DownKeyEventHandlerBase__sinit ~= 0) then
+        return 0
+    end
+    DownKeyEventHandlerBase__sinit = 1
+    BasicEventHandler__clinit()
+    DownKeyEventHandlerBase__sv_TOTAL_LISTENERS = jr_str(" Total PlayerGameInput Listeners: ")
+    DownKeyEventHandlerBase__sv_LISTENER_LABEL = jr_str(" PlayerGameInput Listener: ")
+    return 0
 end
 function DownKeyEventHandlerBase__initFields(this: int64): int64
-	DownKeyEventHandlerBase__uset_list(this, BasicArrayListD__new_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    DownKeyEventHandlerBase__uset_list(this, BasicArrayListD__new_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function DownKeyEventHandlerBase__init_0(this: int64): int64
-	BasicEventHandler__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DownKeyEventHandlerBase__initFields(this)
-	return 0
+    BasicEventHandler__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    DownKeyEventHandlerBase__initFields(this)
+    return 0
 end
 function DownKeyEventHandlerBase__new_0(): int64
-	DownKeyEventHandlerBase__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_DownKeyEventHandlerBase local jv_t1: int64 = jsize_DownKeyEventHandlerBase in jnew(jv_t0, jv_t1) end)
-	DownKeyEventHandlerBase__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    DownKeyEventHandlerBase__clinit()
+    local this: int64 = jnew(jcid_DownKeyEventHandlerBase, jsize_DownKeyEventHandlerBase)
+    DownKeyEventHandlerBase__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function DownKeyEventHandlerBase__m_addListener_1__pO(this: int64, p_playerGameInput: int64): int64
-	local l_playerGameInput: int64 = p_playerGameInput
-	if jt(jnot(jm_contains_1__hO(DownKeyEventHandlerBase__uget_list(this), l_playerGameInput))) then
-		jm_add_1__hO(DownKeyEventHandlerBase__uget_list(this), l_playerGameInput)
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return 0
+function DownKeyEventHandlerBase__m_addListener_1__pO__xPlayerGameInput(this: int64, p_playerGameInput: int64): int64
+    local l_playerGameInput: int64 = p_playerGameInput
+        if (not (jm_contains_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list(this), l_playerGameInput) ~= 0)) then
+            jm_add_1__hO__xPlayerGameInput(DownKeyEventHandlerBase__uget_list(this), l_playerGameInput)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+    return 0
 end
 function DownKeyEventHandlerBase__m_removeAllListeners_0(this: int64): int64
-	jm_clear_0(DownKeyEventHandlerBase__uget_list(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	BasicEventHandler__m_removeAllListeners_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        jm_clear_0(DownKeyEventHandlerBase__uget_list(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        BasicEventHandler__m_removeAllListeners_0(this)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DownKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO(this: int64, p_eventListenerInterface: int64): int64
-	local l_eventListenerInterface: int64 = p_eventListenerInterface
-	jm_remove_1__hO(DownKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
-	if (jexc ~= 0) then
-		return 0
-	end
-	BasicEventHandler__m_removeListenerSingleThreaded_1__hO(this, l_eventListenerInterface)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DownKeyEventHandlerBase__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface(this: int64, p_eventListenerInterface: int64): int64
+    local l_eventListenerInterface: int64 = p_eventListenerInterface
+        jm_remove_1__hO__xEventListenerInterface(DownKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
+        if (jexc ~= 0) then
+            return 0
+        end
+        BasicEventHandler__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DownKeyEventHandlerBase__m_removeListener_1__pO(this: int64, p_eventListenerInterface: int64): int64
-	local l_eventListenerInterface: int64 = p_eventListenerInterface
-	jm_remove_1__hO(DownKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
-	if (jexc ~= 0) then
-		return 0
-	end
-	BasicEventHandler__m_removeListener_1__hO(this, l_eventListenerInterface)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DownKeyEventHandlerBase__m_removeListener_1__pO__xEventListenerInterface(this: int64, p_eventListenerInterface: int64): int64
+    local l_eventListenerInterface: int64 = p_eventListenerInterface
+        jm_remove_1__hO__xEventListenerInterface(DownKeyEventHandlerBase__uget_list(this), l_eventListenerInterface)
+        if (jexc ~= 0) then
+            return 0
+        end
+        BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface(this, l_eventListenerInterface)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DownKeyEventHandlerBase__m_fireEventI_1__pO(this: int64, p_eventObject: int64): int64
-	local l_eventObject: int64 = p_eventObject
-	do
-		local l_index: int64 = jm_size_0(DownKeyEventHandlerBase__uget_list(this))
-		local jfirst_N68394: boolean = true
-		while true do
-			jfirst_N68394 = false
-			if (not (jr_predec(&l_index) >= 0)) then
-				break
-			end
-			while true do
-				local l_playerGameInput: int64 = jr_aget(jgetf_objectArray(DownKeyEventHandlerBase__uget_list(this)), l_index)
-				if (jexc ~= 0) then
-					break
-				end
-				jm_onDownKey_1__hO(l_playerGameInput, l_eventObject)
-				if (jexc ~= 0) then
-					break
-				end
-				break
-			end
-			if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-				local l_e: int64 = jexc
-				jexc = 0
-				do local jv_t0: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
-				if (jexc ~= 0) then
-					break
-				end
-			end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_index_d1: int64 = 0
-	local l_eventListenerInterface: int64 = 0
-	while (l_index_d1 < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this))) do
-		while true do
-			l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this), l_index_d1)
-			if (jexc ~= 0) then
-				break
-			end
-			jm_processI_2__hOO(this, l_eventObject, l_eventListenerInterface)
-			if (jexc ~= 0) then
-				break
-			end
-			break
-		end
-		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-			local l_e_d1: int64 = jexc
-			jexc = 0
-			do local jv_t5: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_t9: int64 = l_e_d1 jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-		if (jexc ~= 0) then
-			break
-		end
-		l_index_d1 = ji((l_index_d1 + 1))
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DownKeyEventHandlerBase__m_fireEventI_1__pO__xInteger(this: int64, p_eventObject: int64): int64
+    local l_eventObject: int64 = p_eventObject
+        do
+            local l_index: int64 = jm_size_0(DownKeyEventHandlerBase__uget_list(this))
+            local jfirst_N68394: boolean = true
+            while true do
+                jfirst_N68394 = false
+                if (not (jr_predec(&l_index) >= 0)) then
+                    break
+                end
+            while true do
+                local l_playerGameInput: int64 = jr_aget(jgetf_objectArray(DownKeyEventHandlerBase__uget_list(this)), l_index)
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_onDownKey_1__hO__xInteger(l_playerGameInput, l_eventObject)
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e: int64 = jexc
+                jexc = 0
+                local _ = (do local jv_N68537: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_N68550: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_N68569: int64 = this local jv_N68572: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_N68596: int64 = l_e in jm_put_4__hSOSU(jv_N68537, jv_N68550, jv_N68569, jv_N68572, jv_N68596) end)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_index_d1: int64 = 0
+        local l_eventListenerInterface: int64 = 0
+        while (l_index_d1 < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this))) do
+            while true do
+                l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this), l_index_d1)
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_processI_2__hOO__xInteger_EventListenerInterface(this, l_eventObject, l_eventListenerInterface)
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e_d1: int64 = jexc
+                jexc = 0
+                local _ = (do local jv_N68884: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_N68897: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_N68916: int64 = this local jv_N68919: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_N68943: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N68884, jv_N68897, jv_N68916, jv_N68919, jv_N68943) end)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            if (jexc ~= 0) then
+                break
+            end
+            l_index_d1 = ji((l_index_d1 + 1))
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO(this: int64, p_eventObject: int64): int64
-	local l_eventObject: int64 = p_eventObject
-	local l_size: int64 = jm_size_0(DownKeyEventHandlerBase__uget_list(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index: int64 = l_size
-		local jfirst_N69144: boolean = true
-		while true do
-			jfirst_N69144 = false
-			if (not (jr_predec(&l_index) >= 0)) then
-				break
-			end
-			while true do
-				local l_playerGameInput: int64 = jr_aget(jgetf_objectArray(DownKeyEventHandlerBase__uget_list(this)), l_index)
-				if (jexc ~= 0) then
-					break
-				end
-				jm_onDownKeyEvent_1__hO(l_playerGameInput, l_eventObject)
-				if (jexc ~= 0) then
-					break
-				end
-				break
-			end
-			if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-				local l_e: int64 = jexc
-				jexc = 0
-				do local jv_t0: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
-				if (jexc ~= 0) then
-					break
-				end
-			end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_index_d1: int64 = 0
-	local l_eventListenerInterface: int64 = 0
-	while (l_index_d1 < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this))) do
-		while true do
-			l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this), l_index_d1)
-			if (jexc ~= 0) then
-				break
-			end
-			jm_processEvent_2__hOO(this, l_eventObject, l_eventListenerInterface)
-			if (jexc ~= 0) then
-				break
-			end
-			break
-		end
-		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-			local l_e_d1: int64 = jexc
-			jexc = 0
-			do local jv_t5: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_t6: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_t7: int64 = this local jv_t8: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_t9: int64 = l_e_d1 jm_put_4__hSOSU(jv_t5, jv_t6, jv_t7, jv_t8, jv_t9) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-		if (jexc ~= 0) then
-			break
-		end
-		l_index_d1 = ji((l_index_d1 + 1))
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DownKeyEventHandlerBase__m_fireEventForGameKeyEvent_1__pO__xGameKeyEvent(this: int64, p_eventObject: int64): int64
+    local l_eventObject: int64 = p_eventObject
+        local l_size: int64 = jm_size_0(DownKeyEventHandlerBase__uget_list(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index: int64 = l_size
+            local jfirst_N69144: boolean = true
+            while true do
+                jfirst_N69144 = false
+                if (not (jr_predec(&l_index) >= 0)) then
+                    break
+                end
+            while true do
+                local l_playerGameInput: int64 = jr_aget(jgetf_objectArray(DownKeyEventHandlerBase__uget_list(this)), l_index)
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_onDownKeyEvent_1__hO__xGameKeyEvent(l_playerGameInput, l_eventObject)
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e: int64 = jexc
+                jexc = 0
+                local _ = (do local jv_N69287: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_N69300: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_N69319: int64 = this local jv_N69322: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_N69346: int64 = l_e in jm_put_4__hSOSU(jv_N69287, jv_N69300, jv_N69319, jv_N69322, jv_N69346) end)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_index_d1: int64 = 0
+        local l_eventListenerInterface: int64 = 0
+        while (l_index_d1 < jm_size_0(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this))) do
+            while true do
+                l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_eventListenerInterfaceList(this), l_index_d1)
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_processEvent_2__hOO__xGameKeyEvent_EventListenerInterface(this, l_eventObject, l_eventListenerInterface)
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e_d1: int64 = jexc
+                jexc = 0
+                local _ = (do local jv_N69619: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_N69632: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_N69651: int64 = this local jv_N69654: int64 = jgetf_FIRE_EVENT(EventStrings__s_getInstance_0()) local jv_N69678: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N69619, jv_N69632, jv_N69651, jv_N69654, jv_N69678) end)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            if (jexc ~= 0) then
+                break
+            end
+            l_index_d1 = ji((l_index_d1 + 1))
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DownKeyEventHandlerBase__m_processI_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
-	local l_eventObject: int64 = p_eventObject
-	local l_eventListenerInterface: int64 = p_eventListenerInterface
-	local l_downKeyEventListenerInterface: int64 = l_eventListenerInterface
-	jm_onDownKey_1__hO(l_downKeyEventListenerInterface, l_eventObject)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DownKeyEventHandlerBase__m_processI_2__pOO__xInteger_EventListenerInterface(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+    local l_eventObject: int64 = p_eventObject
+    local l_eventListenerInterface: int64 = p_eventListenerInterface
+        local l_downKeyEventListenerInterface: int64 = l_eventListenerInterface
+        jm_onDownKey_1__hO__xInteger(l_downKeyEventListenerInterface, l_eventObject)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DownKeyEventHandlerBase__m_processEvent_2__pOO(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
-	local l_eventObject: int64 = p_eventObject
-	local l_eventListenerInterface: int64 = p_eventListenerInterface
-	local l_downKeyEventListenerInterface: int64 = l_eventListenerInterface
-	jm_onDownKeyEvent_1__hO(l_downKeyEventListenerInterface, l_eventObject)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function DownKeyEventHandlerBase__m_processEvent_2__pOO__xGameKeyEvent_EventListenerInterface(this: int64, p_eventObject: int64, p_eventListenerInterface: int64): int64
+    local l_eventObject: int64 = p_eventObject
+    local l_eventListenerInterface: int64 = p_eventListenerInterface
+        local l_downKeyEventListenerInterface: int64 = l_eventListenerInterface
+        jm_onDownKeyEvent_1__hO__xGameKeyEvent(l_downKeyEventListenerInterface, l_eventObject)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DownKeyEventHandlerBase__m_toString_0(this: int64): int64
-	local l_stringBuffer: int64 = StringMaker__new_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, BasicEventHandler__m_toString_0(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DownKeyEventHandlerBase__sget_TOTAL_LISTENERS())
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, jm_size_0(DownKeyEventHandlerBase__uget_list(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_eventListenerInterface: int64 = 0
-	do
-		local l_index: int64 = 0
-		local jfirst_N70442: boolean = true
-		while true do
-			if (not jfirst_N70442) then
-				l_index = ji((l_index + 1))
-			end
-			jfirst_N70442 = false
-			if (not (l_index < jm_size_0(DownKeyEventHandlerBase__uget_list(this)))) then
-				break
-			end
-			while true do
-				l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_list(this), l_index)
-				if (jexc ~= 0) then
-					break
-				end
-				jm_append_1__hS(l_stringBuffer, DownKeyEventHandlerBase__sget_LISTENER_LABEL())
-				if (jexc ~= 0) then
-					break
-				end
-				jm_append_1__hS(l_stringBuffer, jm_toString_0(l_eventListenerInterface))
-				if (jexc ~= 0) then
-					break
-				end
-				break
-			end
-			if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-				local l_e: int64 = jexc
-				jexc = 0
-				do local jv_t0: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_t1: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_TOSTRING(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_t4: int64 = l_e jm_put_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end
-				if (jexc ~= 0) then
-					break
-				end
-			end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return jm_toString_0(l_stringBuffer)
+        local l_stringBuffer: int64 = StringMaker__new_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, BasicEventHandler__m_toString_0(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DownKeyEventHandlerBase__sget_TOTAL_LISTENERS())
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, jm_size_0(DownKeyEventHandlerBase__uget_list(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_eventListenerInterface: int64 = 0
+        do
+            local l_index: int64 = 0
+            local jfirst_N70442: boolean = true
+            while true do
+                if (not jfirst_N70442) then
+                    l_index = ji((l_index + 1))
+                end
+                jfirst_N70442 = false
+                if (not (l_index < jm_size_0(DownKeyEventHandlerBase__uget_list(this)))) then
+                    break
+                end
+            while true do
+                l_eventListenerInterface = jm_get_1__hI(DownKeyEventHandlerBase__uget_list(this), l_index)
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_append_1__hS(l_stringBuffer, DownKeyEventHandlerBase__sget_LISTENER_LABEL())
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_append_1__hS(l_stringBuffer, jm_toString_0(l_eventListenerInterface))
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e: int64 = jexc
+                jexc = 0
+                local _ = (do local jv_N70621: int64 = DownKeyEventHandlerBase__uget_logUtil(this) local jv_N70634: int64 = jgetf_EXCEPTION(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_N70653: int64 = this local jv_N70656: int64 = jgetf_TOSTRING(DownKeyEventHandlerBase__uget_commonStrings(this)) local jv_N70675: int64 = l_e in jm_put_4__hSOSU(jv_N70621, jv_N70634, jv_N70653, jv_N70656, jv_N70675) end)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        return jm_toString_0(l_stringBuffer)
 end
 

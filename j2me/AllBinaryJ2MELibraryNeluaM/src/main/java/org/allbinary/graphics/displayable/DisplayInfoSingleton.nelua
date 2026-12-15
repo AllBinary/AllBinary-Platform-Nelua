@@ -1,833 +1,848 @@
+--
+-- * 
+-- * AllBinary Open License Version 1 
+-- * Copyright (c) 2011 AllBinary 
+-- *  
+-- * By agreeing to this license you and any business entity you represent are 
+-- * legally bound to the AllBinary Open License Version 1 legal agreement. 
+-- *  
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+-- *  
+-- * Created By: Travis Berthelot 
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.graphics.displayable
 -- jclass DisplayInfoSingleton extends Object
 -- jfield DisplayInfoSingleton logUtil commonLabels commonSeps commonStrings ORIENTATION ADJUSTING_FOR_SCALING_IN_PORTRAIT ADJUSTING_FOR_SCALING_IN_LANDSCAPE last lastHalf full top left xOffset yOffset scaleLargestTo WIDTH HEIGHT CUSTOM_WIDTH CUSTOM_HEIGHT scalableListener displayRatio ratio SET_LAST_SIZE_METHOD_NAME FULL_WIDTH FULL_HEIGHT LAST_WIDTH LAST_HEIGHT PORTRAIT LANDSCAPE displayChangeEvent FIRE_METHOD_NAME REASON UPDATE_FROM_ORIENTATION_CHANGE list DISPLAY_INFO FULL LAST LAST_HALF
 global DisplayInfoSingleton__sinit: int64 = 0
 global DisplayInfoSingleton__sv_SINGLETON: int64 = 0
 function DisplayInfoSingleton__sget_SINGLETON(): int64
-	DisplayInfoSingleton__clinit()
-	return DisplayInfoSingleton__sv_SINGLETON
+    DisplayInfoSingleton__clinit()
+    return DisplayInfoSingleton__sv_SINGLETON
 end
 function DisplayInfoSingleton__sset_SINGLETON(v: int64): int64
-	DisplayInfoSingleton__clinit()
-	DisplayInfoSingleton__sv_SINGLETON = v
-	return v
+    DisplayInfoSingleton__clinit()
+    DisplayInfoSingleton__sv_SINGLETON = v
+    return v
 end
 function DisplayInfoSingleton__clinit(): int64
-	if (DisplayInfoSingleton__sinit ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__sinit = 1
-	Object__clinit()
-	DisplayInfoSingleton__sv_SINGLETON = DisplayInfoSingleton__new_0()
-	return 0
+    if (DisplayInfoSingleton__sinit ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__sinit = 1
+    Object__clinit()
+    DisplayInfoSingleton__sv_SINGLETON = DisplayInfoSingleton__new_0()
+    return 0
 end
 function DisplayInfoSingleton__initFields(this: int64): int64
-	DisplayInfoSingleton__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_commonLabels(this, CommonLabels__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_commonSeps(this, CommonSeps__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_commonStrings(this, CommonStrings__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_ORIENTATION(this, jr_str("ORIENTATION"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_ADJUSTING_FOR_SCALING_IN_PORTRAIT(this, jr_str("Adjusting for Scaling in portrait display ratio: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(this, jr_str("Adjusting for Scaling in landscape display ratio: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_last(this, jr_newArray(4))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_lastHalf(this, jr_newArray(4))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_full(this, jr_newArray(4))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_WIDTH(this, 0)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_HEIGHT(this, 1)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_CUSTOM_WIDTH(this, 2)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_CUSTOM_HEIGHT(this, 3)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_scalableListener(this, BaseScalable__new_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_ratio(this, jd(1.0))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_SET_LAST_SIZE_METHOD_NAME(this, jr_str("setLastSize"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_FULL_WIDTH(this, jr_str(" FullWidth: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_FULL_HEIGHT(this, jr_str(" FullHeight: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_LAST_WIDTH(this, jr_str("LastWidth: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_LAST_HEIGHT(this, jr_str(" LastHeight: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_PORTRAIT(this, jr_str("Portrait"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_LANDSCAPE(this, jr_str("Landscape"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_displayChangeEvent(this, DisplayChangeEvent__new_1(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_FIRE_METHOD_NAME(this, jr_str("fire"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_REASON(this, jr_str("reason: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_UPDATE_FROM_ORIENTATION_CHANGE(this, jr_str("Updating from Orientation Change "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_list(this, BasicArrayListD__new_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_DISPLAY_INFO(this, jr_str("Display Info: "))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_FULL(this, jr_str("full"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_LAST(this, jr_str("last"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_LAST_HALF(this, jr_str("lastHalf"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    DisplayInfoSingleton__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_commonLabels(this, CommonLabels__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_commonSeps(this, CommonSeps__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_ORIENTATION(this, jr_str("ORIENTATION"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_ADJUSTING_FOR_SCALING_IN_PORTRAIT(this, jr_str("Adjusting for Scaling in portrait display ratio: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(this, jr_str("Adjusting for Scaling in landscape display ratio: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_last(this, jr_newArray(4))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_lastHalf(this, jr_newArray(4))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_full(this, jr_newArray(4))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_WIDTH(this, 0)
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_HEIGHT(this, 1)
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_CUSTOM_WIDTH(this, 2)
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_CUSTOM_HEIGHT(this, 3)
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_scalableListener(this, BaseScalable__new_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_ratio(this, jd(1.0))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_SET_LAST_SIZE_METHOD_NAME(this, jr_str("setLastSize"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_FULL_WIDTH(this, jr_str(" FullWidth: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_FULL_HEIGHT(this, jr_str(" FullHeight: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_LAST_WIDTH(this, jr_str("LastWidth: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_LAST_HEIGHT(this, jr_str(" LastHeight: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_PORTRAIT(this, jr_str("Portrait"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_LANDSCAPE(this, jr_str("Landscape"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_displayChangeEvent(this, DisplayChangeEvent__new_1(this))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_FIRE_METHOD_NAME(this, jr_str("fire"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_REASON(this, jr_str("reason: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_UPDATE_FROM_ORIENTATION_CHANGE(this, jr_str("Updating from Orientation Change "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_list(this, BasicArrayListD__new_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_DISPLAY_INFO(this, jr_str("Display Info: "))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_FULL(this, jr_str("full"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_LAST(this, jr_str("last"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__uset_LAST_HALF(this, jr_str("lastHalf"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function DisplayInfoSingleton__s_getInstance_0(): int64
-	DisplayInfoSingleton__clinit()
-	return DisplayInfoSingleton__sget_SINGLETON()
+    DisplayInfoSingleton__clinit()
+        return DisplayInfoSingleton__sget_SINGLETON()
 end
 function DisplayInfoSingleton__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__initFields(this)
-	local l_size: int64 = jr_alen(DisplayInfoSingleton__uget_last(this))
-	do
-		local l_index: int64 = 0
-		local jfirst_N78942: boolean = true
-		while true do
-			if (not jfirst_N78942) then
-				l_index = ji((l_index + 1))
-			end
-			jfirst_N78942 = false
-			if (not (l_index < l_size)) then
-				break
-			end
-			jr_aset(DisplayInfoSingleton__uget_last(this), l_index, 0)
-			if (jexc ~= 0) then
-				break
-			end
-			jr_aset(DisplayInfoSingleton__uget_lastHalf(this), l_index, 0)
-			if (jexc ~= 0) then
-				break
-			end
-			jr_aset(DisplayInfoSingleton__uget_full(this), l_index, 0)
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	if jt(AndroidUtil__s_isAndroid_0()) then
-		DisplayInfoSingleton__uset_scaleLargestTo(this, jd(640.0))
-	else
-		DisplayInfoSingleton__uset_scaleLargestTo(this, jd(1080.0))
-	end
-	return 0
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    DisplayInfoSingleton__initFields(this)
+        local l_size: int64 = jr_alen(DisplayInfoSingleton__uget_last(this))
+        do
+            local l_index: int64 = 0
+            local jfirst_N78942: boolean = true
+            while true do
+                if (not jfirst_N78942) then
+                    l_index = ji((l_index + 1))
+                end
+                jfirst_N78942 = false
+                if (not (l_index < l_size)) then
+                    break
+                end
+            jr_aset(DisplayInfoSingleton__uget_last(this), l_index, 0)
+            if (jexc ~= 0) then
+                break
+            end
+            jr_aset(DisplayInfoSingleton__uget_lastHalf(this), l_index, 0)
+            if (jexc ~= 0) then
+                break
+            end
+            jr_aset(DisplayInfoSingleton__uget_full(this), l_index, 0)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (AndroidUtil__s_isAndroid_0() ~= 0) then
+            DisplayInfoSingleton__uset_scaleLargestTo(this, jd(640.0))
+        else
+            DisplayInfoSingleton__uset_scaleLargestTo(this, jd(1080.0))
+        end
+    return 0
 end
 function DisplayInfoSingleton__new_0(): int64
-	DisplayInfoSingleton__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_DisplayInfoSingleton local jv_t1: int64 = jsize_DisplayInfoSingleton in jnew(jv_t0, jv_t1) end)
-	DisplayInfoSingleton__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    DisplayInfoSingleton__clinit()
+    local this: int64 = jnew(jcid_DisplayInfoSingleton, jsize_DisplayInfoSingleton)
+    DisplayInfoSingleton__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function DisplayInfoSingleton__m_getLastHalf_0(this: int64): int64
-	return DisplayInfoSingleton__uget_lastHalf(this)
+        return DisplayInfoSingleton__uget_lastHalf(this)
 end
 function DisplayInfoSingleton__m_getLast_0(this: int64): int64
-	return DisplayInfoSingleton__uget_last(this)
+        return DisplayInfoSingleton__uget_last(this)
 end
 function DisplayInfoSingleton__m_getFull_0(this: int64): int64
-	return DisplayInfoSingleton__uget_full(this)
+        return DisplayInfoSingleton__uget_full(this)
 end
 function DisplayInfoSingleton__m_getScaleLargestTo_0(this: int64): int64
-	return DisplayInfoSingleton__uget_scaleLargestTo(this)
+        return DisplayInfoSingleton__uget_scaleLargestTo(this)
 end
 function DisplayInfoSingleton__m_setScaleLargestTo_1__pI(this: int64, p_scaleLargestTo: int64): int64
-	local l_scaleLargestTo: int64 = p_scaleLargestTo
-	DisplayInfoSingleton__uset_scaleLargestTo(this, jd2f(jl2d(l_scaleLargestTo)))
-	return 0
+    local l_scaleLargestTo: int64 = p_scaleLargestTo
+        DisplayInfoSingleton__uset_scaleLargestTo(this, jd2f(jl2d(l_scaleLargestTo)))
+    return 0
 end
 function DisplayInfoSingleton__m_setLastSize_3__pIIS(this: int64, p_aLastWidth: int64, p_aLastHeight: int64, p_reason: int64): int64
-	local l_aLastWidth: int64 = p_aLastWidth
-	local l_aLastHeight: int64 = p_aLastHeight
-	local l_reason: int64 = p_reason
-	if (((do local jv_t0: int64 = DisplayInfoSingleton__uget_full(this) local jv_t1: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t0, jv_t1) end) ~= l_aLastWidth) or ((do local jv_t2: int64 = DisplayInfoSingleton__uget_full(this) local jv_t3: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t2, jv_t3) end) ~= l_aLastHeight)) then
-		jm_setLastSizeForce_3__hIIS(this, l_aLastWidth, l_aLastHeight, l_reason)
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return 0
+    local l_aLastWidth: int64 = p_aLastWidth
+    local l_aLastHeight: int64 = p_aLastHeight
+    local l_reason: int64 = p_reason
+        if (((do local jv_N79810: int64 = DisplayInfoSingleton__uget_full(this) local jv_N79799: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N79810, jv_N79799) end) ~= l_aLastWidth) or ((do local jv_N79849: int64 = DisplayInfoSingleton__uget_full(this) local jv_N79838: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N79849, jv_N79838) end) ~= l_aLastHeight)) then
+            jm_setLastSizeForce_3__hIIS(this, l_aLastWidth, l_aLastHeight, l_reason)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+    return 0
 end
 function DisplayInfoSingleton__m_setLastSizeForce_3__pIIS(this: int64, p_aLastWidth: int64, p_aLastHeight: int64, p_reason: int64): int64
-	local l_aLastWidth: int64 = p_aLastWidth
-	local l_aLastHeight: int64 = p_aLastHeight
-	local l_reason: int64 = p_reason
-	local l_stringMaker: int64 = StringMaker__new_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t0: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), l_reason)) local jv_t2: int64 = this local jv_t3: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_aFullWidth: int64 = l_aLastWidth
-	local l_aFullHeight: int64 = l_aLastHeight
-	jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t8: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t9: int64 = jm_toString_0((do local jv_t6: int64 = jm_appendint_1__hI((do local jv_t4: int64 = jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_FULL_WIDTH(this)), l_aFullWidth) local jv_t5: int64 = DisplayInfoSingleton__uget_FULL_HEIGHT(this) in jm_append_1__hS(jv_t4, jv_t5) end), l_aFullHeight) local jv_t7: int64 = jm_toString_0(this) in jm_append_1__hS(jv_t6, jv_t7) end)) local jv_t10: int64 = this local jv_t11: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	if jt(jm_isOverScan_0(l_operatingSystemInterface)) then
-		l_aLastWidth = jidiv(ji((l_aLastWidth * jm_getOverScanXPercent_0(l_operatingSystemInterface))), 100)
-		if (jexc ~= 0) then
-			return 0
-		end
-		l_aLastHeight = jidiv(ji((l_aLastHeight * jm_getOverScanYPercent_0(l_operatingSystemInterface))), 100)
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	if jt(jm_isScalable_0(l_operatingSystemInterface)) then
-		if jt(jm_isPortraitWH_2__hII(this, l_aLastWidth, l_aLastHeight)) then
-			if (jf(jd2f(jl2d(l_aLastHeight))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
-				DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastHeight)))))))
-				DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
-				jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-				if (jexc ~= 0) then
-					return 0
-				end
-				do local jv_t14: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t15: int64 = jm_toString_0((do local jv_t12: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT(this)) local jv_t13: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_t12, jv_t13) end)) local jv_t16: int64 = this local jv_t17: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) jm_putF_3__hSOS(jv_t14, jv_t15, jv_t16, jv_t17) end
-				if (jexc ~= 0) then
-					return 0
-				end
-				l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-				l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-				do local jv_t18: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t19: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t18, jv_t19) end
-				if (jexc ~= 0) then
-					return 0
-				end
-			else
-				DisplayInfoSingleton__uset_ratio(this, jd(1.0))
-				do local jv_t20: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t21: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t20, jv_t21) end
-				if (jexc ~= 0) then
-					return 0
-				end
-			end
-		else
-			if (jf(jd2f(jl2d(l_aLastWidth))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
-				DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastWidth)))))))
-				DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
-				jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-				if (jexc ~= 0) then
-					return 0
-				end
-				do local jv_t24: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t25: int64 = jm_toString_0((do local jv_t22: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(this)) local jv_t23: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_t22, jv_t23) end)) local jv_t26: int64 = this local jv_t27: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) jm_putF_3__hSOS(jv_t24, jv_t25, jv_t26, jv_t27) end
-				if (jexc ~= 0) then
-					return 0
-				end
-				l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-				l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-				do local jv_t28: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t29: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t28, jv_t29) end
-				if (jexc ~= 0) then
-					return 0
-				end
-			else
-				DisplayInfoSingleton__uset_ratio(this, jd(1.0))
-				do local jv_t30: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t31: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t30, jv_t31) end
-				if (jexc ~= 0) then
-					return 0
-				end
-			end
-		end
-	end
-	jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t34: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t35: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t32: int64 = jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_LAST_WIDTH(this)), l_aLastWidth) local jv_t33: int64 = DisplayInfoSingleton__uget_LAST_HEIGHT(this) in jm_append_1__hS(jv_t32, jv_t33) end), l_aLastHeight)) local jv_t36: int64 = this local jv_t37: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) jm_putF_3__hSOS(jv_t34, jv_t35, jv_t36, jv_t37) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_xOffset(this, ji((l_aFullWidth - l_aLastWidth)))
-	DisplayInfoSingleton__uset_yOffset(this, ji((l_aFullHeight - l_aLastHeight)))
-	DisplayInfoSingleton__uset_left(this, (do local jv_t38: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t39: int64 = DisplayInfoSingleton__uget_xOffset(this) in jm_getLeft_1__hI(jv_t38, jv_t39) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	DisplayInfoSingleton__uset_top(this, (do local jv_t40: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t41: int64 = DisplayInfoSingleton__uget_yOffset(this) in jm_getTop_1__hI(jv_t40, jv_t41) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t42: int64 = DisplayInfoSingleton__uget_full(this) local jv_t43: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_t44: int64 = l_aFullWidth jr_aset(jv_t42, jv_t43, jv_t44) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t45: int64 = DisplayInfoSingleton__uget_full(this) local jv_t46: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_t47: int64 = l_aFullHeight jr_aset(jv_t45, jv_t46, jv_t47) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t48: int64 = DisplayInfoSingleton__uget_last(this) local jv_t49: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_t50: int64 = l_aLastWidth jr_aset(jv_t48, jv_t49, jv_t50) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t53: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t54: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_t55: int64 = (jishr((do local jv_t51: int64 = DisplayInfoSingleton__uget_last(this) local jv_t52: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t51, jv_t52) end), 1)) jr_aset(jv_t53, jv_t54, jv_t55) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t56: int64 = DisplayInfoSingleton__uget_last(this) local jv_t57: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_t58: int64 = l_aLastHeight jr_aset(jv_t56, jv_t57, jv_t58) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t61: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t62: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_t63: int64 = (jishr((do local jv_t59: int64 = DisplayInfoSingleton__uget_last(this) local jv_t60: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t59, jv_t60) end), 1)) jr_aset(jv_t61, jv_t62, jv_t63) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t64: int64 = SWTJOGLProcessor__s_getInstance_0() local jv_t65: int64 = l_aLastWidth local jv_t66: int64 = l_aLastHeight local jv_t67: int64 = DisplayInfoSingleton__uget_ratio(this) jm_setCustom_3__hIID(jv_t64, jv_t65, jv_t66, jv_t67) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_add_1__hS(this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_aLastWidth: int64 = p_aLastWidth
+    local l_aLastHeight: int64 = p_aLastHeight
+    local l_reason: int64 = p_reason
+        local l_stringMaker: int64 = StringMaker__new_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N80069: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N80082: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), l_reason)) local jv_N80152: int64 = this local jv_N80155: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N80069, jv_N80082, jv_N80152, jv_N80155) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_aFullWidth: int64 = l_aLastWidth
+        local l_aFullHeight: int64 = l_aLastHeight
+        jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N80298: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N80311: int64 = jm_toString_0((do local jv_N80325: int64 = jm_appendint_1__hI((do local jv_N80339: int64 = jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_FULL_WIDTH(this)), l_aFullWidth) local jv_N80390: int64 = DisplayInfoSingleton__uget_FULL_HEIGHT(this) in jm_append_1__hS(jv_N80339, jv_N80390) end), l_aFullHeight) local jv_N80417: int64 = jm_toString_0(this) in jm_append_1__hS(jv_N80325, jv_N80417) end)) local jv_N80431: int64 = this local jv_N80434: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N80298, jv_N80311, jv_N80431, jv_N80434) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (jm_isOverScan_0(l_operatingSystemInterface) ~= 0) then
+            l_aLastWidth = jidiv(ji((l_aLastWidth * jm_getOverScanXPercent_0(l_operatingSystemInterface))), 100)
+            if (jexc ~= 0) then
+                return 0
+            end
+            l_aLastHeight = jidiv(ji((l_aLastHeight * jm_getOverScanYPercent_0(l_operatingSystemInterface))), 100)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+        if (jm_isScalable_0(l_operatingSystemInterface) ~= 0) then
+            if (jm_isPortraitWH_2__hII(this, l_aLastWidth, l_aLastHeight) ~= 0) then
+                if (jf(jd2f(jl2d(l_aLastHeight))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
+                    DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastHeight)))))))
+                    DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
+                    jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                    local _ = (do local jv_N81466: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N81479: int64 = jm_toString_0((do local jv_N81493: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT(this)) local jv_N81525: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_N81493, jv_N81525) end)) local jv_N81539: int64 = this local jv_N81542: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N81466, jv_N81479, jv_N81539, jv_N81542) end)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                    l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                    l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                    local _ = (do local jv_N81672: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N81685: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N81672, jv_N81685) end)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                else
+                    DisplayInfoSingleton__uset_ratio(this, jd(1.0))
+                    local _ = (do local jv_N81283: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N81296: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N81283, jv_N81296) end)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                end
+            else
+                if (jf(jd2f(jl2d(l_aLastWidth))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
+                    DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastWidth)))))))
+                    DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
+                    jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                    local _ = (do local jv_N80962: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N80975: int64 = jm_toString_0((do local jv_N80989: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(this)) local jv_N81021: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_N80989, jv_N81021) end)) local jv_N81035: int64 = this local jv_N81038: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N80962, jv_N80975, jv_N81035, jv_N81038) end)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                    l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                    l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                    local _ = (do local jv_N81168: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N81181: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N81168, jv_N81181) end)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                else
+                    DisplayInfoSingleton__uset_ratio(this, jd(1.0))
+                    local _ = (do local jv_N80779: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N80792: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N80779, jv_N80792) end)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                end
+            end
+        end
+        jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N81769: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N81782: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_N81803: int64 = jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_LAST_WIDTH(this)), l_aLastWidth) local jv_N81854: int64 = DisplayInfoSingleton__uget_LAST_HEIGHT(this) in jm_append_1__hS(jv_N81803, jv_N81854) end), l_aLastHeight)) local jv_N81880: int64 = this local jv_N81883: int64 = DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N81769, jv_N81782, jv_N81880, jv_N81883) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        DisplayInfoSingleton__uset_xOffset(this, ji((l_aFullWidth - l_aLastWidth)))
+        DisplayInfoSingleton__uset_yOffset(this, ji((l_aFullHeight - l_aLastHeight)))
+        DisplayInfoSingleton__uset_left(this, (do local jv_N82004: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N82017: int64 = DisplayInfoSingleton__uget_xOffset(this) in jm_getLeft_1__hI(jv_N82004, jv_N82017) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        DisplayInfoSingleton__uset_top(this, (do local jv_N82061: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N82074: int64 = DisplayInfoSingleton__uget_yOffset(this) in jm_getTop_1__hI(jv_N82061, jv_N82074) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82110: int64 = DisplayInfoSingleton__uget_full(this) local jv_N82099: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_N82122: int64 = l_aFullWidth in jr_aset(jv_N82110, jv_N82099, jv_N82122) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82157: int64 = DisplayInfoSingleton__uget_full(this) local jv_N82146: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_N82169: int64 = l_aFullHeight in jr_aset(jv_N82157, jv_N82146, jv_N82169) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82200: int64 = DisplayInfoSingleton__uget_last(this) local jv_N82189: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_N82212: int64 = l_aLastWidth in jr_aset(jv_N82200, jv_N82189, jv_N82212) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82243: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N82232: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_N82255: int64 = (jishr((do local jv_N82276: int64 = DisplayInfoSingleton__uget_last(this) local jv_N82265: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N82276, jv_N82265) end), 1)) in jr_aset(jv_N82243, jv_N82232, jv_N82255) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82317: int64 = DisplayInfoSingleton__uget_last(this) local jv_N82306: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_N82329: int64 = l_aLastHeight in jr_aset(jv_N82317, jv_N82306, jv_N82329) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82360: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N82349: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_N82372: int64 = (jishr((do local jv_N82393: int64 = DisplayInfoSingleton__uget_last(this) local jv_N82382: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N82393, jv_N82382) end), 1)) in jr_aset(jv_N82360, jv_N82349, jv_N82372) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N82423: int64 = SWTJOGLProcessor__s_getInstance_0() local jv_N82441: int64 = l_aLastWidth local jv_N82449: int64 = l_aLastHeight local jv_N82457: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_setCustom_3__hIID(jv_N82423, jv_N82441, jv_N82449, jv_N82457) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_add_1__hS(this, DisplayInfoSingleton__uget_SET_LAST_SIZE_METHOD_NAME(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DisplayInfoSingleton__m_isPortraitWH_2__pII(this: int64, p_lastWidth: int64, p_lastHeight: int64): int64
-	local l_lastWidth: int64 = p_lastWidth
-	local l_lastHeight: int64 = p_lastHeight
-	if (l_lastHeight > l_lastWidth) then
-		return 1
-	else
-		return 0
-	end
-	return 0
+    local l_lastWidth: int64 = p_lastWidth
+    local l_lastHeight: int64 = p_lastHeight
+        if (l_lastHeight > l_lastWidth) then
+            return 1
+        else
+            return 0
+        end
+    return 0
 end
 function DisplayInfoSingleton__m_isPortrait_0(this: int64): int64
-	return (do local jv_t4: int64 = this local jv_t5: int64 = (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t0, jv_t1) end) local jv_t6: int64 = (do local jv_t2: int64 = DisplayInfoSingleton__uget_last(this) local jv_t3: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t2, jv_t3) end) in jm_isPortraitWH_2__hII(jv_t4, jv_t5, jv_t6) end)
+        return (do local jv_N82712: int64 = this local jv_N82717: int64 = (do local jv_N82731: int64 = DisplayInfoSingleton__uget_last(this) local jv_N82720: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N82731, jv_N82720) end) local jv_N82743: int64 = (do local jv_N82757: int64 = DisplayInfoSingleton__uget_last(this) local jv_N82746: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N82757, jv_N82746) end) in jm_isPortraitWH_2__hII(jv_N82712, jv_N82717, jv_N82743) end)
 end
 function DisplayInfoSingleton__m_add_1__pS(this: int64, p_reason: int64): int64
-	local l_reason: int64 = p_reason
-	local l_stringMaker: int64 = StringMaker__new_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t0: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t1: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_REASON(this)), l_reason)) local jv_t2: int64 = this local jv_t3: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t4: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t5: int64 = jm_toStringAppend_1__hO(this, l_stringMaker) local jv_t6: int64 = this local jv_t7: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) jm_putF_3__hOOS(jv_t4, jv_t5, jv_t6, jv_t7) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_add_1__hS(DisplayInfoSingleton__uget_list(this), l_reason)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_reason: int64 = p_reason
+        local l_stringMaker: int64 = StringMaker__new_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N83070: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N83083: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_REASON(this)), l_reason)) local jv_N83140: int64 = this local jv_N83143: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N83070, jv_N83083, jv_N83140, jv_N83143) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N83210: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N83223: int64 = jm_toStringAppend_1__hO__xStringMaker(this, l_stringMaker) local jv_N83245: int64 = this local jv_N83248: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) in jm_putF_3__hSOS(jv_N83210, jv_N83223, jv_N83245, jv_N83248) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_add_1__hS(DisplayInfoSingleton__uget_list(this), l_reason)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DisplayInfoSingleton__m_process_0(this: int64): int64
-	while true do
-		if (jm_size_0(DisplayInfoSingleton__uget_list(this)) > 0) then
-			jm_processForced_0(this)
-			if (jexc ~= 0) then
-				break
-			end
-		end
-		jm_clear_0(DisplayInfoSingleton__uget_list(this))
-		if (jexc ~= 0) then
-			break
-		end
-		break
-	end
-	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-		local l_e: int64 = jexc
-		jexc = 0
-		do local jv_t0: int64 = jgetf_EXCEPTION(DisplayInfoSingleton__uget_commonStrings(this)) local jv_t1: int64 = this local jv_t2: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) local jv_t3: int64 = l_e PreLogUtil__s_putOE_4__hSOSU(jv_t0, jv_t1, jv_t2, jv_t3) end
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        while true do
+            if (jm_size_0(DisplayInfoSingleton__uget_list(this)) > 0) then
+                jm_processForced_0(this)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            jm_clear_0(DisplayInfoSingleton__uget_list(this))
+            if (jexc ~= 0) then
+                break
+            end
+            break
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            local _ = (do local jv_N83465: int64 = jgetf_EXCEPTION(DisplayInfoSingleton__uget_commonStrings(this)) local jv_N83484: int64 = this local jv_N83487: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) local jv_N83498: int64 = l_e in PreLogUtil__s_putOE_4__hSOSU(jv_N83465, jv_N83484, jv_N83487, jv_N83498) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function DisplayInfoSingleton__m_processForced_0(this: int64): int64
-	while true do
-		local l_swtJOGLProcessor: int64 = SWTJOGLProcessor__s_getInstance_0()
-		if (jexc ~= 0) then
-			break
-		end
-		jm_clear_0(l_swtJOGLProcessor)
-		if (jexc ~= 0) then
-			break
-		end
-		do local jv_t0: int64 = DisplayChangeEventHandler__s_getInstance_0() local jv_t1: int64 = DisplayInfoSingleton__uget_displayChangeEvent(this) jm_fireEvent_1__hO(jv_t0, jv_t1) end
-		if (jexc ~= 0) then
-			break
-		end
-		do local jv_t2: int64 = LastDisplayChangeEventHandler__s_getInstance_0() local jv_t3: int64 = DisplayInfoSingleton__uget_displayChangeEvent(this) jm_fireEvent_1__hO(jv_t2, jv_t3) end
-		if (jexc ~= 0) then
-			break
-		end
-		jm_onSurfaceChanged_0(l_swtJOGLProcessor)
-		if (jexc ~= 0) then
-			break
-		end
-		break
-	end
-	if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-		local l_e: int64 = jexc
-		jexc = 0
-		do local jv_t4: int64 = jgetf_EXCEPTION(DisplayInfoSingleton__uget_commonStrings(this)) local jv_t5: int64 = this local jv_t6: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) local jv_t7: int64 = l_e PreLogUtil__s_putOE_4__hSOSU(jv_t4, jv_t5, jv_t6, jv_t7) end
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        while true do
+            local l_swtJOGLProcessor: int64 = SWTJOGLProcessor__s_getInstance_0()
+            if (jexc ~= 0) then
+                break
+            end
+            jm_clear_0(l_swtJOGLProcessor)
+            if (jexc ~= 0) then
+                break
+            end
+            local _ = (do local jv_N83644: int64 = DisplayChangeEventHandler__s_getInstance_0() local jv_N83662: int64 = DisplayInfoSingleton__uget_displayChangeEvent(this) in jm_fireEvent_1__hO(jv_N83644, jv_N83662) end)
+            if (jexc ~= 0) then
+                break
+            end
+            local _ = (do local jv_N83686: int64 = LastDisplayChangeEventHandler__s_getInstance_0() local jv_N83704: int64 = DisplayInfoSingleton__uget_displayChangeEvent(this) in jm_fireEvent_1__hO(jv_N83686, jv_N83704) end)
+            if (jexc ~= 0) then
+                break
+            end
+            jm_onSurfaceChanged_0(l_swtJOGLProcessor)
+            if (jexc ~= 0) then
+                break
+            end
+            break
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            local _ = (do local jv_N83770: int64 = jgetf_EXCEPTION(DisplayInfoSingleton__uget_commonStrings(this)) local jv_N83789: int64 = this local jv_N83792: int64 = DisplayInfoSingleton__uget_FIRE_METHOD_NAME(this) local jv_N83803: int64 = l_e in PreLogUtil__s_putOE_4__hSOSU(jv_N83770, jv_N83789, jv_N83792, jv_N83803) end)
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DisplayInfoSingleton__m_update_2__pOS(this: int64, p_displayable: int64, p_reason: int64): int64
-	local l_displayable: int64 = p_displayable
-	local l_reason: int64 = p_reason
-	local l_aLastWidth: int64 = jm_getWidth_0(l_displayable)
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_aLastHeight: int64 = jm_getHeight_0(l_displayable)
-	if (jexc ~= 0) then
-		return 0
-	end
-	local l_aFullWidth: int64 = l_aLastWidth
-	local l_aFullHeight: int64 = l_aLastHeight
-	local l_stringMaker: int64 = StringMaker__new_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t8: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t9: int64 = jm_toString_0((do local jv_t6: int64 = (do local jv_t4: int64 = jm_appendint_1__hI((do local jv_t2: int64 = jm_appendint_1__hI((do local jv_t0: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), l_reason) local jv_t1: int64 = DisplayInfoSingleton__uget_LAST_WIDTH(this) in jm_append_1__hS(jv_t0, jv_t1) end), l_aLastWidth) local jv_t3: int64 = DisplayInfoSingleton__uget_LAST_HEIGHT(this) in jm_append_1__hS(jv_t2, jv_t3) end), l_aLastHeight) local jv_t5: int64 = jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jm_toString_0(this) in jm_append_1__hS(jv_t6, jv_t7) end)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t8, jv_t9, jv_t10, jv_t11) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	if ((l_aLastWidth > 0) and (l_aLastHeight > 0)) then
-		local l_features: int64 = Features__s_getInstance_0()
-		if (jexc ~= 0) then
-			return 0
-		end
-		local l_openGLFeatureFactory: int64 = OpenGLFeatureFactory__s_getInstance_0()
-		if (jexc ~= 0) then
-			return 0
-		end
-		if ((jt(jnot(jm_isDefault_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)))) or ((do local jv_t12: int64 = DisplayInfoSingleton__uget_last(this) local jv_t13: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t12, jv_t13) end) ~= l_aLastWidth)) or ((do local jv_t14: int64 = DisplayInfoSingleton__uget_last(this) local jv_t15: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t14, jv_t15) end) ~= l_aLastHeight)) then
-			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t16: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t17: int64 = jm_toString_0(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE(this))) local jv_t18: int64 = this local jv_t19: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t16, jv_t17, jv_t18, jv_t19) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
-			if (jexc ~= 0) then
-				return 0
-			end
-			if jt(jm_isOverScan_0(l_operatingSystemInterface)) then
-				l_aLastWidth = jidiv(ji((l_aLastWidth * jm_getOverScanXPercent_0(l_operatingSystemInterface))), 100)
-				if (jexc ~= 0) then
-					return 0
-				end
-				l_aLastHeight = jidiv(ji((l_aLastHeight * jm_getOverScanYPercent_0(l_operatingSystemInterface))), 100)
-				if (jexc ~= 0) then
-					return 0
-				end
-			end
-			if jt(jm_isScalable_0(l_operatingSystemInterface)) then
-				if jt(jm_isPortraitWH_2__hII(this, l_aLastWidth, l_aLastHeight)) then
-					if (jf(jd2f(jl2d(l_aLastHeight))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
-						DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastHeight)))))))
-						DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
-						jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-						if (jexc ~= 0) then
-							return 0
-						end
-						do local jv_t22: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t23: int64 = jm_toString_0((do local jv_t20: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT(this)) local jv_t21: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_t20, jv_t21) end)) local jv_t24: int64 = this local jv_t25: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t22, jv_t23, jv_t24, jv_t25) end
-						if (jexc ~= 0) then
-							return 0
-						end
-						l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-						l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-						do local jv_t26: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t27: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t26, jv_t27) end
-						if (jexc ~= 0) then
-							return 0
-						end
-					else
-						DisplayInfoSingleton__uset_ratio(this, jd(1.0))
-						do local jv_t28: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t29: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t28, jv_t29) end
-						if (jexc ~= 0) then
-							return 0
-						end
-					end
-				else
-					if (jf(jd2f(jl2d(l_aLastWidth))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
-						DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastWidth)))))))
-						DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
-						jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-						if (jexc ~= 0) then
-							return 0
-						end
-						do local jv_t32: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t33: int64 = jm_toString_0((do local jv_t30: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(this)) local jv_t31: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_t30, jv_t31) end)) local jv_t34: int64 = this local jv_t35: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t32, jv_t33, jv_t34, jv_t35) end
-						if (jexc ~= 0) then
-							return 0
-						end
-						l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-						l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
-						do local jv_t36: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t37: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t36, jv_t37) end
-						if (jexc ~= 0) then
-							return 0
-						end
-					else
-						DisplayInfoSingleton__uset_ratio(this, jd(1.0))
-						do local jv_t38: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t39: int64 = DisplayInfoSingleton__uget_ratio(this) jm_scale_1__hD(jv_t38, jv_t39) end
-						if (jexc ~= 0) then
-							return 0
-						end
-					end
-				end
-			end
-			jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t44: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_t45: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_t42: int64 = jm_appendint_1__hI((do local jv_t40: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE(this)) local jv_t41: int64 = DisplayInfoSingleton__uget_LAST_WIDTH(this) in jm_append_1__hS(jv_t40, jv_t41) end), l_aLastWidth) local jv_t43: int64 = DisplayInfoSingleton__uget_LAST_HEIGHT(this) in jm_append_1__hS(jv_t42, jv_t43) end), l_aLastHeight)) local jv_t46: int64 = this local jv_t47: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t44, jv_t45, jv_t46, jv_t47) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			DisplayInfoSingleton__uset_xOffset(this, ji((l_aFullWidth - l_aLastWidth)))
-			DisplayInfoSingleton__uset_yOffset(this, ji((l_aFullHeight - l_aLastHeight)))
-			DisplayInfoSingleton__uset_left(this, (do local jv_t48: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t49: int64 = DisplayInfoSingleton__uget_xOffset(this) in jm_getLeft_1__hI(jv_t48, jv_t49) end))
-			if (jexc ~= 0) then
-				return 0
-			end
-			DisplayInfoSingleton__uset_top(this, (do local jv_t50: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_t51: int64 = DisplayInfoSingleton__uget_yOffset(this) in jm_getTop_1__hI(jv_t50, jv_t51) end))
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t52: int64 = DisplayInfoSingleton__uget_full(this) local jv_t53: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_t54: int64 = l_aFullWidth jr_aset(jv_t52, jv_t53, jv_t54) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t55: int64 = DisplayInfoSingleton__uget_full(this) local jv_t56: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_t57: int64 = l_aFullHeight jr_aset(jv_t55, jv_t56, jv_t57) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t58: int64 = DisplayInfoSingleton__uget_last(this) local jv_t59: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_t60: int64 = l_aLastWidth jr_aset(jv_t58, jv_t59, jv_t60) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t63: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t64: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_t65: int64 = (jishr((do local jv_t61: int64 = DisplayInfoSingleton__uget_last(this) local jv_t62: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t61, jv_t62) end), 1)) jr_aset(jv_t63, jv_t64, jv_t65) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t66: int64 = DisplayInfoSingleton__uget_last(this) local jv_t67: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_t68: int64 = l_aLastHeight jr_aset(jv_t66, jv_t67, jv_t68) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t71: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t72: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_t73: int64 = (jishr((do local jv_t69: int64 = DisplayInfoSingleton__uget_last(this) local jv_t70: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t69, jv_t70) end), 1)) jr_aset(jv_t71, jv_t72, jv_t73) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			do local jv_t74: int64 = SWTJOGLProcessor__s_getInstance_0() local jv_t75: int64 = l_aLastWidth local jv_t76: int64 = l_aLastHeight local jv_t77: int64 = DisplayInfoSingleton__uget_ratio(this) jm_setCustom_3__hIID(jv_t74, jv_t75, jv_t76, jv_t77) end
-			if (jexc ~= 0) then
-				return 0
-			end
-			jm_add_1__hS(this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)))
-			if (jexc ~= 0) then
-				return 0
-			end
-		end
-	end
-	return 0
+function DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String(this: int64, p_displayable: int64, p_reason: int64): int64
+    local l_displayable: int64 = p_displayable
+    local l_reason: int64 = p_reason
+        local l_aLastWidth: int64 = jm_getWidth_0(l_displayable)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_aLastHeight: int64 = jm_getHeight_0(l_displayable)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_aFullWidth: int64 = l_aLastWidth
+        local l_aFullHeight: int64 = l_aLastHeight
+        local l_stringMaker: int64 = StringMaker__new_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N84071: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N84084: int64 = jm_toString_0((do local jv_N84098: int64 = (do local jv_N84105: int64 = jm_appendint_1__hI((do local jv_N84119: int64 = jm_appendint_1__hI((do local jv_N84133: int64 = jm_append_1__hS(jm_append_1__hS(l_stringMaker, jgetf_START_LABEL(CommonLabels__s_getInstance_0())), l_reason) local jv_N84197: int64 = DisplayInfoSingleton__uget_LAST_WIDTH(this) in jm_append_1__hS(jv_N84133, jv_N84197) end), l_aLastWidth) local jv_N84224: int64 = DisplayInfoSingleton__uget_LAST_HEIGHT(this) in jm_append_1__hS(jv_N84119, jv_N84224) end), l_aLastHeight) local jv_N84251: int64 = jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)) in jm_append_1__hS(jv_N84105, jv_N84251) end) local jv_N84274: int64 = jm_toString_0(this) in jm_append_1__hS(jv_N84098, jv_N84274) end)) local jv_N84288: int64 = this local jv_N84291: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N84071, jv_N84084, jv_N84288, jv_N84291) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        if ((l_aLastWidth > 0) and (l_aLastHeight > 0)) then
+            local l_features: int64 = Features__s_getInstance_0()
+            if (jexc ~= 0) then
+                return 0
+            end
+            local l_openGLFeatureFactory: int64 = OpenGLFeatureFactory__s_getInstance_0()
+            if (jexc ~= 0) then
+                return 0
+            end
+            if (((not (jm_isDefault_1__hU(l_features, jgetf_OPENGL(l_openGLFeatureFactory)) ~= 0)) or ((do local jv_N84529: int64 = DisplayInfoSingleton__uget_last(this) local jv_N84518: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N84529, jv_N84518) end) ~= l_aLastWidth)) or ((do local jv_N84569: int64 = DisplayInfoSingleton__uget_last(this) local jv_N84558: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N84569, jv_N84558) end) ~= l_aLastHeight)) then
+                jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N84649: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N84662: int64 = jm_toString_0(jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE(this))) local jv_N84700: int64 = this local jv_N84703: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N84649, jv_N84662, jv_N84700, jv_N84703) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local l_operatingSystemInterface: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+                if (jexc ~= 0) then
+                    return 0
+                end
+                if (jm_isOverScan_0(l_operatingSystemInterface) ~= 0) then
+                    l_aLastWidth = jidiv(ji((l_aLastWidth * jm_getOverScanXPercent_0(l_operatingSystemInterface))), 100)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                    l_aLastHeight = jidiv(ji((l_aLastHeight * jm_getOverScanYPercent_0(l_operatingSystemInterface))), 100)
+                    if (jexc ~= 0) then
+                        return 0
+                    end
+                end
+                if (jm_isScalable_0(l_operatingSystemInterface) ~= 0) then
+                    if (jm_isPortraitWH_2__hII(this, l_aLastWidth, l_aLastHeight) ~= 0) then
+                        if (jf(jd2f(jl2d(l_aLastHeight))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
+                            DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastHeight)))))))
+                            DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
+                            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                            local _ = (do local jv_N85751: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N85764: int64 = jm_toString_0((do local jv_N85778: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_PORTRAIT(this)) local jv_N85810: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_N85778, jv_N85810) end)) local jv_N85824: int64 = this local jv_N85827: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N85751, jv_N85764, jv_N85824, jv_N85827) end)
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                            l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                            l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                            local _ = (do local jv_N85965: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N85978: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N85965, jv_N85978) end)
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                        else
+                            DisplayInfoSingleton__uset_ratio(this, jd(1.0))
+                            local _ = (do local jv_N85568: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N85581: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N85568, jv_N85581) end)
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                        end
+                    else
+                        if (jf(jd2f(jl2d(l_aLastWidth))) > jf(DisplayInfoSingleton__uget_scaleLargestTo(this))) then
+                            DisplayInfoSingleton__uset_displayRatio(this, jd2f(jd((jf(DisplayInfoSingleton__uget_scaleLargestTo(this)) / jf(jd2f(jl2d(l_aLastWidth)))))))
+                            DisplayInfoSingleton__uset_ratio(this, jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) / jf(DisplayInfoSingleton__uget_scaleLargestTo(this))))))
+                            jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                            local _ = (do local jv_N85235: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N85248: int64 = jm_toString_0((do local jv_N85262: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_ADJUSTING_FOR_SCALING_IN_LANDSCAPE(this)) local jv_N85294: int64 = DisplayInfoSingleton__uget_displayRatio(this) in jm_appendfloat_1__hD(jv_N85262, jv_N85294) end)) local jv_N85308: int64 = this local jv_N85311: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N85235, jv_N85248, jv_N85308, jv_N85311) end)
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                            l_aLastWidth = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastWidth))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                            l_aLastHeight = jr_d2i((jd2f(jd((jf(jd2f(jl2d(l_aLastHeight))) * jf(DisplayInfoSingleton__uget_displayRatio(this)))))))
+                            local _ = (do local jv_N85449: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N85462: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N85449, jv_N85462) end)
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                        else
+                            DisplayInfoSingleton__uset_ratio(this, jd(1.0))
+                            local _ = (do local jv_N85052: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N85065: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_scale_1__hD(jv_N85052, jv_N85065) end)
+                            if (jexc ~= 0) then
+                                return 0
+                            end
+                        end
+                    end
+                end
+                jm_delete_2__hII(l_stringMaker, 0, jm_length_0(l_stringMaker))
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86070: int64 = DisplayInfoSingleton__uget_logUtil(this) local jv_N86083: int64 = jm_toString_0(jm_appendint_1__hI((do local jv_N86104: int64 = jm_appendint_1__hI((do local jv_N86118: int64 = jm_append_1__hS(l_stringMaker, DisplayInfoSingleton__uget_UPDATE_FROM_ORIENTATION_CHANGE(this)) local jv_N86150: int64 = DisplayInfoSingleton__uget_LAST_WIDTH(this) in jm_append_1__hS(jv_N86118, jv_N86150) end), l_aLastWidth) local jv_N86177: int64 = DisplayInfoSingleton__uget_LAST_HEIGHT(this) in jm_append_1__hS(jv_N86104, jv_N86177) end), l_aLastHeight)) local jv_N86203: int64 = this local jv_N86206: int64 = jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N86070, jv_N86083, jv_N86203, jv_N86206) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                DisplayInfoSingleton__uset_xOffset(this, ji((l_aFullWidth - l_aLastWidth)))
+                DisplayInfoSingleton__uset_yOffset(this, ji((l_aFullHeight - l_aLastHeight)))
+                DisplayInfoSingleton__uset_left(this, (do local jv_N86335: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N86348: int64 = DisplayInfoSingleton__uget_xOffset(this) in jm_getLeft_1__hI(jv_N86335, jv_N86348) end))
+                if (jexc ~= 0) then
+                    return 0
+                end
+                DisplayInfoSingleton__uset_top(this, (do local jv_N86392: int64 = DisplayInfoSingleton__uget_scalableListener(this) local jv_N86405: int64 = DisplayInfoSingleton__uget_yOffset(this) in jm_getTop_1__hI(jv_N86392, jv_N86405) end))
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86441: int64 = DisplayInfoSingleton__uget_full(this) local jv_N86430: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_N86453: int64 = l_aFullWidth in jr_aset(jv_N86441, jv_N86430, jv_N86453) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86488: int64 = DisplayInfoSingleton__uget_full(this) local jv_N86477: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_N86500: int64 = l_aFullHeight in jr_aset(jv_N86488, jv_N86477, jv_N86500) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86531: int64 = DisplayInfoSingleton__uget_last(this) local jv_N86520: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_N86543: int64 = l_aLastWidth in jr_aset(jv_N86531, jv_N86520, jv_N86543) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86574: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N86563: int64 = DisplayInfoSingleton__uget_WIDTH(this) local jv_N86586: int64 = (jishr((do local jv_N86607: int64 = DisplayInfoSingleton__uget_last(this) local jv_N86596: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N86607, jv_N86596) end), 1)) in jr_aset(jv_N86574, jv_N86563, jv_N86586) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86648: int64 = DisplayInfoSingleton__uget_last(this) local jv_N86637: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_N86660: int64 = l_aLastHeight in jr_aset(jv_N86648, jv_N86637, jv_N86660) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86691: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N86680: int64 = DisplayInfoSingleton__uget_HEIGHT(this) local jv_N86703: int64 = (jishr((do local jv_N86724: int64 = DisplayInfoSingleton__uget_last(this) local jv_N86713: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N86724, jv_N86713) end), 1)) in jr_aset(jv_N86691, jv_N86680, jv_N86703) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                local _ = (do local jv_N86754: int64 = SWTJOGLProcessor__s_getInstance_0() local jv_N86772: int64 = l_aLastWidth local jv_N86780: int64 = l_aLastHeight local jv_N86788: int64 = DisplayInfoSingleton__uget_ratio(this) in jm_setCustom_3__hIID(jv_N86754, jv_N86772, jv_N86780, jv_N86788) end)
+                if (jexc ~= 0) then
+                    return 0
+                end
+                jm_add_1__hS(this, jgetf_UPDATE(DisplayInfoSingleton__uget_commonStrings(this)))
+                if (jexc ~= 0) then
+                    return 0
+                end
+            end
+        end
+    return 0
 end
 function DisplayInfoSingleton__m_toString_0(this: int64): int64
-	local l_stringBuffer: int64 = StringMaker__new_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	return jm_toStringAppend_1__hO(this, l_stringBuffer)
+        local l_stringBuffer: int64 = StringMaker__new_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        return jm_toStringAppend_1__hO__xStringMaker(this, l_stringBuffer)
 end
-function DisplayInfoSingleton__m_toStringAppend_1__pO(this: int64, p_stringBuffer: int64): int64
-	local l_stringBuffer: int64 = p_stringBuffer
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_DISPLAY_INFO(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_FULL(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, (do local jv_t0: int64 = DisplayInfoSingleton__uget_full(this) local jv_t1: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t0, jv_t1) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_FULL(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, (do local jv_t2: int64 = DisplayInfoSingleton__uget_full(this) local jv_t3: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t2, jv_t3) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, (do local jv_t4: int64 = DisplayInfoSingleton__uget_last(this) local jv_t5: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t4, jv_t5) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, (do local jv_t6: int64 = DisplayInfoSingleton__uget_last(this) local jv_t7: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t6, jv_t7) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST_HALF(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, (do local jv_t8: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t9: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t8, jv_t9) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST_HALF(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_appendint_1__hI(l_stringBuffer, (do local jv_t10: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t11: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t10, jv_t11) end))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_append_1(l_stringBuffer, jr_strOf((do if jt(jm_isPortrait_0(this)) then in DisplayInfoSingleton__uget_PORTRAIT(this) else in DisplayInfoSingleton__uget_LANDSCAPE(this) end end)))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return jm_toString_0(l_stringBuffer)
+function DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker(this: int64, p_stringBuffer: int64): int64
+    local l_stringBuffer: int64 = p_stringBuffer
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_DISPLAY_INFO(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_FULL(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, (do local jv_N87323: int64 = DisplayInfoSingleton__uget_full(this) local jv_N87312: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N87323, jv_N87312) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_FULL(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, (do local jv_N87490: int64 = DisplayInfoSingleton__uget_full(this) local jv_N87479: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N87490, jv_N87479) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, (do local jv_N87657: int64 = DisplayInfoSingleton__uget_last(this) local jv_N87646: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N87657, jv_N87646) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, (do local jv_N87824: int64 = DisplayInfoSingleton__uget_last(this) local jv_N87813: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N87824, jv_N87813) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST_HALF(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_WIDTH_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, (do local jv_N87991: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N87980: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N87991, jv_N87980) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, DisplayInfoSingleton__uget_LAST_HALF(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_HEIGHT_LABEL(DisplayInfoSingleton__uget_commonLabels(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_appendint_1__hI(l_stringBuffer, (do local jv_N88158: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N88147: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N88158, jv_N88147) end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hS(l_stringBuffer, jgetf_SPACE(DisplayInfoSingleton__uget_commonSeps(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_append_1__hO(l_stringBuffer, (do if (jm_isPortrait_0(this) ~= 0) then in DisplayInfoSingleton__uget_PORTRAIT(this) else in DisplayInfoSingleton__uget_LANDSCAPE(this) end end))
+        if (jexc ~= 0) then
+            return 0
+        end
+        return jm_toString_0(l_stringBuffer)
 end
 function DisplayInfoSingleton__m_getTop_0(this: int64): int64
-	return DisplayInfoSingleton__uget_top(this)
+        return DisplayInfoSingleton__uget_top(this)
 end
 function DisplayInfoSingleton__m_getLeft_0(this: int64): int64
-	return DisplayInfoSingleton__uget_left(this)
+        return DisplayInfoSingleton__uget_left(this)
 end
 function DisplayInfoSingleton__m_getLastWidth_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88459: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88448: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N88459, jv_N88448) end)
 end
 function DisplayInfoSingleton__m_getLastHeight_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88515: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88504: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N88515, jv_N88504) end)
 end
 function DisplayInfoSingleton__m_getLastHalfWidth_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t1: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88571: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N88560: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N88571, jv_N88560) end)
 end
 function DisplayInfoSingleton__m_getLastHalfHeight_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t1: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88627: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N88616: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N88627, jv_N88616) end)
 end
 function DisplayInfoSingleton__m_getCustomLastWidth_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88683: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88672: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) in jr_aget(jv_N88683, jv_N88672) end)
 end
 function DisplayInfoSingleton__m_getCustomLastHeight_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88739: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88728: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) in jr_aget(jv_N88739, jv_N88728) end)
 end
 function DisplayInfoSingleton__m_getRawLastWidth_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88795: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88784: int64 = DisplayInfoSingleton__uget_WIDTH(this) in jr_aget(jv_N88795, jv_N88784) end)
 end
 function DisplayInfoSingleton__m_getRawLastHeight_0(this: int64): int64
-	return (do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_t0, jv_t1) end)
+        return (do local jv_N88851: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88840: int64 = DisplayInfoSingleton__uget_HEIGHT(this) in jr_aget(jv_N88851, jv_N88840) end)
 end
 function DisplayInfoSingleton__m_setCustom_2__pII(this: int64, p_width: int64, p_height: int64): int64
-	local l_width: int64 = p_width
-	local l_height: int64 = p_height
-	do local jv_t0: int64 = DisplayInfoSingleton__uget_last(this) local jv_t1: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) local jv_t2: int64 = l_width jr_aset(jv_t0, jv_t1, jv_t2) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t5: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t6: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) local jv_t7: int64 = (jishr((do local jv_t3: int64 = DisplayInfoSingleton__uget_last(this) local jv_t4: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) in jr_aget(jv_t3, jv_t4) end), 1)) jr_aset(jv_t5, jv_t6, jv_t7) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t8: int64 = DisplayInfoSingleton__uget_last(this) local jv_t9: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) local jv_t10: int64 = l_height jr_aset(jv_t8, jv_t9, jv_t10) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t13: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_t14: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) local jv_t15: int64 = (jishr((do local jv_t11: int64 = DisplayInfoSingleton__uget_last(this) local jv_t12: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) in jr_aget(jv_t11, jv_t12) end), 1)) jr_aset(jv_t13, jv_t14, jv_t15) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_width: int64 = p_width
+    local l_height: int64 = p_height
+        local _ = (do local jv_N88911: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88900: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) local jv_N88923: int64 = l_width in jr_aset(jv_N88911, jv_N88900, jv_N88923) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N88958: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N88947: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) local jv_N88970: int64 = (jishr((do local jv_N88991: int64 = DisplayInfoSingleton__uget_last(this) local jv_N88980: int64 = DisplayInfoSingleton__uget_CUSTOM_WIDTH(this) in jr_aget(jv_N88991, jv_N88980) end), 1)) in jr_aset(jv_N88958, jv_N88947, jv_N88970) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N89032: int64 = DisplayInfoSingleton__uget_last(this) local jv_N89021: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) local jv_N89044: int64 = l_height in jr_aset(jv_N89032, jv_N89021, jv_N89044) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N89075: int64 = DisplayInfoSingleton__uget_lastHalf(this) local jv_N89064: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) local jv_N89087: int64 = (jishr((do local jv_N89108: int64 = DisplayInfoSingleton__uget_last(this) local jv_N89097: int64 = DisplayInfoSingleton__uget_CUSTOM_HEIGHT(this) in jr_aget(jv_N89108, jv_N89097) end), 1)) in jr_aset(jv_N89075, jv_N89064, jv_N89087) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function DisplayInfoSingleton__m_setScalableListener_1__pO(this: int64, p_scalableListener: int64): int64
-	local l_scalableListener: int64 = p_scalableListener
-	DisplayInfoSingleton__uset_scalableListener(this, l_scalableListener)
-	return 0
+function DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable(this: int64, p_scalableListener: int64): int64
+    local l_scalableListener: int64 = p_scalableListener
+        DisplayInfoSingleton__uset_scalableListener(this, l_scalableListener)
+    return 0
 end
 function DisplayInfoSingleton__m_getScalableListener_0(this: int64): int64
-	return DisplayInfoSingleton__uget_scalableListener(this)
+        return DisplayInfoSingleton__uget_scalableListener(this)
 end
 function DisplayInfoSingleton__m_getRatio_0(this: int64): int64
-	return DisplayInfoSingleton__uget_ratio(this)
+        return DisplayInfoSingleton__uget_ratio(this)
 end
 function DisplayInfoSingleton__m_getDisplayRatio_0(this: int64): int64
-	return DisplayInfoSingleton__uget_displayRatio(this)
+        return DisplayInfoSingleton__uget_displayRatio(this)
 end
 function DisplayInfoSingleton__m_setOffset_2__pII(this: int64, p_left: int64, p_top: int64): int64
-	local l_left: int64 = p_left
-	local l_top: int64 = p_top
-	DisplayInfoSingleton__uset_left(this, l_left)
-	return 0
+    local l_left: int64 = p_left
+    local l_top: int64 = p_top
+        DisplayInfoSingleton__uset_left(this, l_left)
+    return 0
 end
 function DisplayInfoSingleton__m_getxOffset_0(this: int64): int64
-	return DisplayInfoSingleton__uget_xOffset(this)
+        return DisplayInfoSingleton__uget_xOffset(this)
 end
 function DisplayInfoSingleton__m_getyOffset_0(this: int64): int64
-	return DisplayInfoSingleton__uget_yOffset(this)
+        return DisplayInfoSingleton__uget_yOffset(this)
 end
 

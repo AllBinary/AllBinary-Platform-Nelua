@@ -1,78 +1,93 @@
+--
+-- * 
+-- * AllBinary Open License Version 1 
+-- * Copyright (c) 2022 AllBinary 
+-- *  
+-- * By agreeing to this license you and any business entity you represent are 
+-- * legally bound to the AllBinary Open License Version 1 legal agreement. 
+-- *  
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+-- *  
+-- * Created By: Travis Berthelot 
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.thread
 -- jclass MusicThreadPool extends ThreadPool
 global MusicThreadPool__sinit: int64 = 0
 global MusicThreadPool__sv_THREAD_POOL: int64 = 0
 function MusicThreadPool__sget_THREAD_POOL(): int64
-	MusicThreadPool__clinit()
-	return MusicThreadPool__sv_THREAD_POOL
+    MusicThreadPool__clinit()
+    return MusicThreadPool__sv_THREAD_POOL
 end
 function MusicThreadPool__sset_THREAD_POOL(v: int64): int64
-	MusicThreadPool__clinit()
-	MusicThreadPool__sv_THREAD_POOL = v
-	return v
+    MusicThreadPool__clinit()
+    MusicThreadPool__sv_THREAD_POOL = v
+    return v
 end
 function MusicThreadPool__clinit(): int64
-	if (MusicThreadPool__sinit ~= 0) then
-		return 0
-	end
-	MusicThreadPool__sinit = 1
-	ThreadPool__clinit()
-	MusicThreadPool__sv_THREAD_POOL = ThreadPool__new_3(jr_str("Music"), 2, ThreadPool__sget_NORMAL_PRIORITY())
-	return 0
+    if (MusicThreadPool__sinit ~= 0) then
+        return 0
+    end
+    MusicThreadPool__sinit = 1
+    ThreadPool__clinit()
+    MusicThreadPool__sv_THREAD_POOL = ThreadPool__new_3(jr_str("Music"), 2, ThreadPool__sget_NORMAL_PRIORITY())
+    return 0
 end
 function MusicThreadPool__initFields(this: int64): int64
-	return 0
+    return 0
 end
 function MusicThreadPool__s_getInstance_0(): int64
-	MusicThreadPool__clinit()
-	return MusicThreadPool__sget_THREAD_POOL()
+    MusicThreadPool__clinit()
+        return MusicThreadPool__sget_THREAD_POOL()
 end
 function MusicThreadPool__init_3(this: int64, p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
-	local l_poolName: int64 = p_poolName
-	local l_numThreads: int64 = p_numThreads
-	local l_priority: int64 = p_priority
-	ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
-	if (jexc ~= 0) then
-		return 0
-	end
-	MusicThreadPool__initFields(this)
-	return 0
+    local l_poolName: int64 = p_poolName
+    local l_numThreads: int64 = p_numThreads
+    local l_priority: int64 = p_priority
+        ThreadPool__init_3(this, l_poolName, l_numThreads, l_priority)
+        if (jexc ~= 0) then
+            return 0
+        end
+        MusicThreadPool__initFields(this)
+    return 0
 end
 function MusicThreadPool__new_3(p_poolName: int64, p_numThreads: int64, p_priority: int64): int64
-	MusicThreadPool__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_MusicThreadPool local jv_t1: int64 = jsize_MusicThreadPool in jnew(jv_t0, jv_t1) end)
-	MusicThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    MusicThreadPool__clinit()
+    local this: int64 = jnew(jcid_MusicThreadPool, jsize_MusicThreadPool)
+    MusicThreadPool__init_3(this, p_poolName, p_numThreads, p_priority)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function MusicThreadPool__m_runTask_1__pO(this: int64, p_task: int64): int64
-	local l_task: int64 = p_task
-	do local jv_t4: int64 = MusicThreadPool__uget_logUtil(this) local jv_t5: int64 = jm_toString_0((do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t2, jv_t3) end)) local jv_t6: int64 = this local jv_t7: int64 = jgetf_ADD_TASK(MusicThreadPool__uget_threadPoolStrings(this)) jm_putF_3__hSOS(jv_t4, jv_t5, jv_t6, jv_t7) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	ThreadPool__m_runTask_1__hO(this, l_task)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function MusicThreadPool__m_runTask_1__pO__xRunnable(this: int64, p_task: int64): int64
+    local l_task: int64 = p_task
+        local _ = (do local jv_N68403: int64 = MusicThreadPool__uget_logUtil(this) local jv_N68416: int64 = jm_toString_0((do local jv_N68430: int64 = (do local jv_N68437: int64 = StringMaker__new_0() local jv_N68451: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_N68437, jv_N68451) end) local jv_N68490: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_N68430, jv_N68490) end)) local jv_N68509: int64 = this local jv_N68512: int64 = jgetf_ADD_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_putF_3__hSOS(jv_N68403, jv_N68416, jv_N68509, jv_N68512) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        ThreadPool__m_runTask_1__hO__xRunnable(this, l_task)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function MusicThreadPool__m_startTask_1__pO(this: int64, p_task: int64): int64
-	local l_task: int64 = p_task
-	do local jv_t6: int64 = MusicThreadPool__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_START_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function MusicThreadPool__m_startTask_1__pO__xRunnable(this: int64, p_task: int64): int64
+    local l_task: int64 = p_task
+        local _ = (do local jv_N68626: int64 = MusicThreadPool__uget_logUtil(this) local jv_N68639: int64 = jm_toString_0((do local jv_N68653: int64 = (do local jv_N68660: int64 = (do local jv_N68667: int64 = StringMaker__new_0() local jv_N68681: int64 = jgetf_START_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_N68667, jv_N68681) end) local jv_N68704: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_N68660, jv_N68704) end) local jv_N68743: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_N68653, jv_N68743) end)) local jv_N68762: int64 = this local jv_N68765: int64 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N68626, jv_N68639, jv_N68762, jv_N68765) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
-function MusicThreadPool__m_completedTask_1__pO(this: int64, p_task: int64): int64
-	local l_task: int64 = p_task
-	do local jv_t6: int64 = MusicThreadPool__uget_logUtil(this) local jv_t7: int64 = jm_toString_0((do local jv_t4: int64 = (do local jv_t2: int64 = (do local jv_t0: int64 = StringMaker__new_0() local jv_t1: int64 = jgetf_COMPLETE_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_t0, jv_t1) end) local jv_t3: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_t2, jv_t3) end) local jv_t5: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_t4, jv_t5) end)) local jv_t8: int64 = this local jv_t9: int64 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t6, jv_t7, jv_t8, jv_t9) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+function MusicThreadPool__m_completedTask_1__pO__xRunnable(this: int64, p_task: int64): int64
+    local l_task: int64 = p_task
+        local _ = (do local jv_N68853: int64 = MusicThreadPool__uget_logUtil(this) local jv_N68866: int64 = jm_toString_0((do local jv_N68880: int64 = (do local jv_N68887: int64 = (do local jv_N68894: int64 = StringMaker__new_0() local jv_N68908: int64 = jgetf_COMPLETE_TASK(MusicThreadPool__uget_threadPoolStrings(this)) in jm_append_1__hS(jv_N68894, jv_N68908) end) local jv_N68931: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task) in jm_append_1__hS(jv_N68887, jv_N68931) end) local jv_N68970: int64 = System__s_currentTimeMillis_0() in jm_appendlong_1__hL(jv_N68880, jv_N68970) end)) local jv_N68989: int64 = this local jv_N68992: int64 = jgetf_RUN(MusicThreadPool__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N68853, jv_N68866, jv_N68989, jv_N68992) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 

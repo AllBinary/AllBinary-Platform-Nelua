@@ -1,107 +1,122 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.game.input
 -- jclass TextNotificationUtil extends Object
 -- jfield TextNotificationUtil TWO FALSE gameNotificationEventHandler
 global TextNotificationUtil__sinit: int64 = 0
 global TextNotificationUtil__sv_instance: int64 = 0
 function TextNotificationUtil__sget_instance(): int64
-	TextNotificationUtil__clinit()
-	return TextNotificationUtil__sv_instance
+    TextNotificationUtil__clinit()
+    return TextNotificationUtil__sv_instance
 end
 function TextNotificationUtil__sset_instance(v: int64): int64
-	TextNotificationUtil__clinit()
-	TextNotificationUtil__sv_instance = v
-	return v
+    TextNotificationUtil__clinit()
+    TextNotificationUtil__sv_instance = v
+    return v
 end
 function TextNotificationUtil__clinit(): int64
-	if (TextNotificationUtil__sinit ~= 0) then
-		return 0
-	end
-	TextNotificationUtil__sinit = 1
-	Object__clinit()
-	TextNotificationUtil__sv_instance = TextNotificationUtil__new_0()
-	return 0
+    if (TextNotificationUtil__sinit ~= 0) then
+        return 0
+    end
+    TextNotificationUtil__sinit = 1
+    Object__clinit()
+    TextNotificationUtil__sv_instance = TextNotificationUtil__new_0()
+    return 0
 end
 function TextNotificationUtil__initFields(this: int64): int64
-	TextNotificationUtil__uset_TWO(this, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2))
-	if (jexc ~= 0) then
-		return 0
-	end
-	TextNotificationUtil__uset_FALSE(this, jgetf_FALSE(BooleanFactory__s_getInstance_0()))
-	if (jexc ~= 0) then
-		return 0
-	end
-	TextNotificationUtil__uset_gameNotificationEventHandler(this, GameNotificationEventHandler__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    TextNotificationUtil__uset_TWO(this, jm_getAt_1__hI(SmallIntegerSingletonFactory__s_getInstance_0(), 2))
+    if (jexc ~= 0) then
+        return 0
+    end
+    TextNotificationUtil__uset_FALSE(this, jgetf_FALSE(BooleanFactory__s_getInstance_0()))
+    if (jexc ~= 0) then
+        return 0
+    end
+    TextNotificationUtil__uset_gameNotificationEventHandler(this, GameNotificationEventHandler__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function TextNotificationUtil__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return TextNotificationUtil__initFields(this)
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return TextNotificationUtil__initFields(this)
 end
 function TextNotificationUtil__new_0(): int64
-	TextNotificationUtil__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_TextNotificationUtil local jv_t1: int64 = jsize_TextNotificationUtil in jnew(jv_t0, jv_t1) end)
-	TextNotificationUtil__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    TextNotificationUtil__clinit()
+    local this: int64 = jnew(jcid_TextNotificationUtil, jsize_TextNotificationUtil)
+    TextNotificationUtil__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function TextNotificationUtil__s_getInstance_0(): int64
-	TextNotificationUtil__clinit()
-	return TextNotificationUtil__sget_instance()
+    TextNotificationUtil__clinit()
+        return TextNotificationUtil__sget_instance()
 end
 function TextNotificationUtil__m_fireError_1__pS(this: int64, p_message: int64): int64
-	local l_message: int64 = p_message
-	do local jv_t0: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = ErrorSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_fire_1__hS(this, l_message)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_message: int64 = p_message
+        local _ = (do local jv_N68475: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N68493: int64 = ErrorSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N68475, jv_N68493) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_fire_1__hS(this, l_message)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function TextNotificationUtil__m_fireNew_1__pS(this: int64, p_message: int64): int64
-	local l_message: int64 = p_message
-	do local jv_t0: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_fire_1__hS(this, l_message)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_message: int64 = p_message
+        local _ = (do local jv_N68604: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N68622: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N68604, jv_N68622) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_fire_1__hS(this, l_message)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function TextNotificationUtil__m_fireSuccess_1__pS(this: int64, p_message: int64): int64
-	local l_message: int64 = p_message
-	do local jv_t0: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_t1: int64 = SelectSound__s_getInstance_0() jm_add_1__hU(jv_t0, jv_t1) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_fire_1__hS(this, l_message)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_message: int64 = p_message
+        local _ = (do local jv_N68733: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N68751: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N68733, jv_N68751) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_fire_1__hS(this, l_message)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function TextNotificationUtil__m_fire_1__pS(this: int64, p_message: int64): int64
-	local l_message: int64 = p_message
-	local l_gameNotificationEvent: int64 = (do local jv_t0: int64 = this local jv_t1: int64 = l_message local jv_t2: int64 = TextNotificationUtil__uget_TWO(this) local jv_t3: int64 = jgetf_RED(BasicColorFactory__s_getInstance_0()) local jv_t4: int64 = TextNotificationUtil__uget_FALSE(this) in GameNotificationEvent__new_5(jv_t0, jv_t1, jv_t2, jv_t3, jv_t4) end)
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_fireEvent_1__hO(TextNotificationUtil__uget_gameNotificationEventHandler(this), l_gameNotificationEvent)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    local l_message: int64 = p_message
+        local l_gameNotificationEvent: int64 = (do local jv_N69049: int64 = this local jv_N69052: int64 = l_message local jv_N69060: int64 = TextNotificationUtil__uget_TWO(this) local jv_N69071: int64 = jgetf_RED(BasicColorFactory__s_getInstance_0()) local jv_N69095: int64 = TextNotificationUtil__uget_FALSE(this) in GameNotificationEvent__new_5(jv_N69049, jv_N69052, jv_N69060, jv_N69071, jv_N69095) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_fireEvent_1__hO__xGameNotificationEvent(TextNotificationUtil__uget_gameNotificationEventHandler(this), l_gameNotificationEvent)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 

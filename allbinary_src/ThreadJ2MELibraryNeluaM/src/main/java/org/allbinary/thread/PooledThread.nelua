@@ -1,130 +1,145 @@
+--
+-- * 
+-- * AllBinary Open License Version 1 
+-- * Copyright (c) 2025 AllBinary 
+-- *  
+-- * By agreeing to this license you and any business entity you represent are 
+-- * legally bound to the AllBinary Open License Version 1 legal agreement. 
+-- *  
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from 
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+-- *  
+-- * Created By: Travis Berthelot 
+-- *   
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.thread
 -- jclass PooledThread extends Thread
 -- jfield PooledThread logUtil commonStrings threadObjectUtil threadPool INTERRUPT_EXCEPTION
 global PooledThread__sinit: int64 = 0
 function PooledThread__clinit(): int64
-	if (PooledThread__sinit ~= 0) then
-		return 0
-	end
-	PooledThread__sinit = 1
-	Thread__clinit()
-	return 0
+    if (PooledThread__sinit ~= 0) then
+        return 0
+    end
+    PooledThread__sinit = 1
+    Thread__clinit()
+    return 0
 end
 function PooledThread__initFields(this: int64): int64
-	PooledThread__uset_logUtil(this, LogUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	PooledThread__uset_commonStrings(this, CommonStrings__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	PooledThread__uset_threadObjectUtil(this, ThreadObjectUtil__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	PooledThread__uset_INTERRUPT_EXCEPTION(this, jr_str("Exit InterruptedException"))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    PooledThread__uset_logUtil(this, LogUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    PooledThread__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    PooledThread__uset_threadObjectUtil(this, ThreadObjectUtil__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    PooledThread__uset_INTERRUPT_EXCEPTION(this, jr_str("Exit InterruptedException"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function PooledThread__init_1(this: int64, p_threadPool: int64): int64
-	local l_threadPool: int64 = p_threadPool
-	Thread__init_1(this, jm_createName_0(l_threadPool))
-	if (jexc ~= 0) then
-		return 0
-	end
-	PooledThread__initFields(this)
-	do local jv_t0: int64 = PooledThread__uget_logUtil(this) local jv_t1: int64 = jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)) local jv_t2: int64 = this local jv_t3: int64 = jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	PooledThread__uset_threadPool(this, l_threadPool)
-	return 0
+    local l_threadPool: int64 = p_threadPool
+        Thread__init_1(this, jm_createName_0(l_threadPool))
+        if (jexc ~= 0) then
+            return 0
+        end
+        PooledThread__initFields(this)
+        local _ = (do local jv_N69765: int64 = PooledThread__uget_logUtil(this) local jv_N69778: int64 = jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)) local jv_N69797: int64 = this local jv_N69800: int64 = jgetf_CONSTRUCTOR(PooledThread__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N69765, jv_N69778, jv_N69797, jv_N69800) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        PooledThread__uset_threadPool(this, l_threadPool)
+    return 0
 end
 function PooledThread__new_1(p_threadPool: int64): int64
-	PooledThread__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_PooledThread local jv_t1: int64 = jsize_PooledThread in jnew(jv_t0, jv_t1) end)
-	PooledThread__init_1(this, p_threadPool)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    PooledThread__clinit()
+    local this: int64 = jnew(jcid_PooledThread, jsize_PooledThread)
+    PooledThread__init_1(this, p_threadPool)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function PooledThread__m_run_0(this: int64): int64
-	jm_threadStarted_0(PooledThread__uget_threadPool(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	while jt(1) do
-		local l_task2: int64 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this))
-		while true do
-			l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this))
-			if (jexc ~= 0) then
-				break
-			end
-			jsetf_runningTask(PooledThread__uget_threadPool(this), 1)
-			jm_startTask_1__hO(PooledThread__uget_threadPool(this), l_task2)
-			if (jexc ~= 0) then
-				break
-			end
-			break
-		end
-		if ((jexc ~= 0) and (jr_catch(jcid_InterruptedException))) then
-			local l_ex: int64 = jexc
-			jexc = 0
-			local l_logUtil: int64 = LogUtil__s_getInstance_0()
-			if (jexc ~= 0) then
-				break
-			end
-			do local jv_t0: int64 = l_logUtil local jv_t1: int64 = PooledThread__uget_INTERRUPT_EXCEPTION(this) local jv_t2: int64 = this local jv_t3: int64 = jgetf_RUN(PooledThread__uget_commonStrings(this)) jm_putF_3__hSOS(jv_t0, jv_t1, jv_t2, jv_t3) end
-			if (jexc ~= 0) then
-				break
-			end
-			break
-		end
-		if (jexc ~= 0) then
-			break
-		end
-		if (l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this))) then
-			break
-		end
-		while true do
-			jm_run_0(l_task2)
-			if (jexc ~= 0) then
-				break
-			end
-			jm_completedTask_1__hO(PooledThread__uget_threadPool(this), l_task2)
-			if (jexc ~= 0) then
-				break
-			end
-			jsetf_runningTask(PooledThread__uget_threadPool(this), 0)
-			break
-		end
-		if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
-			local l_e: int64 = jexc
-			jexc = 0
-			local l_logUtil_d1: int64 = LogUtil__s_getInstance_0()
-			if (jexc ~= 0) then
-				break
-			end
-			do local jv_t8: int64 = l_logUtil_d1 local jv_t9: int64 = jm_toString_0((do local jv_t6: int64 = (do local jv_t4: int64 = StringMaker__new_0() local jv_t5: int64 = jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings(this)) in jm_append_1__hS(jv_t4, jv_t5) end) local jv_t7: int64 = jm_toString_1__hO(StringUtil__s_getInstance_0(), l_task2) in jm_append_1__hS(jv_t6, jv_t7) end)) local jv_t10: int64 = this local jv_t11: int64 = jgetf_RUN(PooledThread__uget_commonStrings(this)) local jv_t12: int64 = l_e jm_put_4__hSOSU(jv_t8, jv_t9, jv_t10, jv_t11, jv_t12) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-		if (jexc ~= 0) then
-			break
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	jm_threadStopped_0(PooledThread__uget_threadPool(this))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+        jm_threadStarted_0(PooledThread__uget_threadPool(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        while true do
+            local l_task2: int64 = jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this))
+            while true do
+                l_task2 = jm_getTask_0(PooledThread__uget_threadPool(this))
+                if (jexc ~= 0) then
+                    break
+                end
+                jsetf_runningTask(PooledThread__uget_threadPool(this), 1)
+                jm_startTask_1__hO__xRunnable(PooledThread__uget_threadPool(this), l_task2)
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_InterruptedException))) then
+                local l_ex: int64 = jexc
+                jexc = 0
+                local l_logUtil: int64 = LogUtil__s_getInstance_0()
+                if (jexc ~= 0) then
+                    break
+                end
+                local _ = (do local jv_N70200: int64 = l_logUtil local jv_N70210: int64 = PooledThread__uget_INTERRUPT_EXCEPTION(this) local jv_N70221: int64 = this local jv_N70224: int64 = jgetf_RUN(PooledThread__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N70200, jv_N70210, jv_N70221, jv_N70224) end)
+                if (jexc ~= 0) then
+                    break
+                end
+                break
+            end
+            if (jexc ~= 0) then
+                break
+            end
+            if (l_task2 == jgetf_NULL_PRIORITY_RUNNABLE(PooledThread__uget_threadObjectUtil(this))) then
+                break
+            end
+            while true do
+                jm_run_0(l_task2)
+                if (jexc ~= 0) then
+                    break
+                end
+                jm_completedTask_1__hO__xRunnable(PooledThread__uget_threadPool(this), l_task2)
+                if (jexc ~= 0) then
+                    break
+                end
+                jsetf_runningTask(PooledThread__uget_threadPool(this), 0)
+                break
+            end
+            if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+                local l_e: int64 = jexc
+                jexc = 0
+                local l_logUtil_d1: int64 = LogUtil__s_getInstance_0()
+                if (jexc ~= 0) then
+                    break
+                end
+                local _ = (do local jv_N70487: int64 = l_logUtil_d1 local jv_N70497: int64 = jm_toString_0((do local jv_N70511: int64 = (do local jv_N70518: int64 = StringMaker__new_0() local jv_N70532: int64 = jgetf_EXCEPTION_LABEL(PooledThread__uget_commonStrings(this)) in jm_append_1__hS(jv_N70518, jv_N70532) end) local jv_N70555: int64 = jm_toString_1__hO__xRunnable(StringUtil__s_getInstance_0(), l_task2) in jm_append_1__hS(jv_N70511, jv_N70555) end)) local jv_N70593: int64 = this local jv_N70596: int64 = jgetf_RUN(PooledThread__uget_commonStrings(this)) local jv_N70615: int64 = l_e in jm_put_4__hSOSU(jv_N70487, jv_N70497, jv_N70593, jv_N70596, jv_N70615) end)
+                if (jexc ~= 0) then
+                    break
+                end
+            end
+            if (jexc ~= 0) then
+                break
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_threadStopped_0(PooledThread__uget_threadPool(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 

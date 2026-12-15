@@ -1,102 +1,117 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.input.motion.button
 -- jclass CancelTouchButtonInputFactory extends Object
 -- jfield CancelTouchButtonInputFactory cancelInputArray
 global CancelTouchButtonInputFactory__sinit: int64 = 0
 global CancelTouchButtonInputFactory__sv_instance: int64 = 0
 function CancelTouchButtonInputFactory__sget_instance(): int64
-	CancelTouchButtonInputFactory__clinit()
-	return CancelTouchButtonInputFactory__sv_instance
+    CancelTouchButtonInputFactory__clinit()
+    return CancelTouchButtonInputFactory__sv_instance
 end
 function CancelTouchButtonInputFactory__sset_instance(v: int64): int64
-	CancelTouchButtonInputFactory__clinit()
-	CancelTouchButtonInputFactory__sv_instance = v
-	return v
+    CancelTouchButtonInputFactory__clinit()
+    CancelTouchButtonInputFactory__sv_instance = v
+    return v
 end
 function CancelTouchButtonInputFactory__clinit(): int64
-	if (CancelTouchButtonInputFactory__sinit ~= 0) then
-		return 0
-	end
-	CancelTouchButtonInputFactory__sinit = 1
-	Object__clinit()
-	CancelTouchButtonInputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
-	return 0
+    if (CancelTouchButtonInputFactory__sinit ~= 0) then
+        return 0
+    end
+    CancelTouchButtonInputFactory__sinit = 1
+    Object__clinit()
+    CancelTouchButtonInputFactory__sv_instance = jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())
+    return 0
 end
 function CancelTouchButtonInputFactory__initFields(this: int64): int64
-	CancelTouchButtonInputFactory__uset_cancelInputArray(this, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    CancelTouchButtonInputFactory__uset_cancelInputArray(this, jr_newArray(jgetf_MAX(InputFactory__s_getInstance_0())))
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
 end
 function CancelTouchButtonInputFactory__s_getInstance_0(): int64
-	CancelTouchButtonInputFactory__clinit()
-	if (do local jl_t0: int64 = CancelTouchButtonInputFactory__sget_instance() in (jl_t0 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
-		CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0())
-		if (jexc ~= 0) then
-			return 0
-		end
-	end
-	return CancelTouchButtonInputFactory__sget_instance()
+    CancelTouchButtonInputFactory__clinit()
+        if (do local jl_N67292: int64 = CancelTouchButtonInputFactory__sget_instance() in (jl_N67292 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+            CancelTouchButtonInputFactory__sset_instance(CancelTouchButtonInputFactory__new_0())
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+        return CancelTouchButtonInputFactory__sget_instance()
 end
 function CancelTouchButtonInputFactory__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	CancelTouchButtonInputFactory__initFields(this)
-	local l_basicTouchInputFactory: int64 = BasicTouchInputFactory__s_getInstance_0()
-	if (jexc ~= 0) then
-		return 0
-	end
-	do
-		local l_index: int64 = ji((jr_alen(CancelTouchButtonInputFactory__uget_cancelInputArray(this)) - 1))
-		local jfirst_N67580: boolean = true
-		while true do
-			if (not jfirst_N67580) then
-				l_index = ji((l_index - 1))
-			end
-			jfirst_N67580 = false
-			if (not (l_index >= 0)) then
-				break
-			end
-			do local jv_t0: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_t1: int64 = l_index local jv_t2: int64 = jgetf_NONE(l_basicTouchInputFactory) jr_aset(jv_t0, jv_t1, jv_t2) end
-			if (jexc ~= 0) then
-				break
-			end
-		end
-	end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t3: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_t4: int64 = jm_getId_0(jgetf_UP(l_basicTouchInputFactory)) local jv_t5: int64 = jgetf_DOWN(l_basicTouchInputFactory) jr_aset(jv_t3, jv_t4, jv_t5) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t6: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_t7: int64 = jm_getId_0(jgetf_DOWN(l_basicTouchInputFactory)) local jv_t8: int64 = jgetf_UP(l_basicTouchInputFactory) jr_aset(jv_t6, jv_t7, jv_t8) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t9: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_t10: int64 = jm_getId_0(jgetf_LEFT(l_basicTouchInputFactory)) local jv_t11: int64 = jgetf_RIGHT(l_basicTouchInputFactory) jr_aset(jv_t9, jv_t10, jv_t11) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	do local jv_t12: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_t13: int64 = jm_getId_0(jgetf_RIGHT(l_basicTouchInputFactory)) local jv_t14: int64 = jgetf_LEFT(l_basicTouchInputFactory) jr_aset(jv_t12, jv_t13, jv_t14) end
-	if (jexc ~= 0) then
-		return 0
-	end
-	return 0
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    CancelTouchButtonInputFactory__initFields(this)
+        local l_basicTouchInputFactory: int64 = BasicTouchInputFactory__s_getInstance_0()
+        if (jexc ~= 0) then
+            return 0
+        end
+        do
+            local l_index: int64 = ji((jr_alen(CancelTouchButtonInputFactory__uget_cancelInputArray(this)) - 1))
+            local jfirst_N67580: boolean = true
+            while true do
+                if (not jfirst_N67580) then
+                    l_index = ji((l_index - 1))
+                end
+                jfirst_N67580 = false
+                if (not (l_index >= 0)) then
+                    break
+                end
+            local _ = (do local jv_N67606: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_N67598: int64 = l_index local jv_N67618: int64 = jgetf_NONE(l_basicTouchInputFactory) in jr_aset(jv_N67606, jv_N67598, jv_N67618) end)
+            if (jexc ~= 0) then
+                break
+            end
+            end
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N67756: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_N67732: int64 = jm_getId_0(jgetf_UP(l_basicTouchInputFactory)) local jv_N67768: int64 = jgetf_DOWN(l_basicTouchInputFactory) in jr_aset(jv_N67756, jv_N67732, jv_N67768) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N67820: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_N67796: int64 = jm_getId_0(jgetf_DOWN(l_basicTouchInputFactory)) local jv_N67832: int64 = jgetf_UP(l_basicTouchInputFactory) in jr_aset(jv_N67820, jv_N67796, jv_N67832) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N67884: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_N67860: int64 = jm_getId_0(jgetf_LEFT(l_basicTouchInputFactory)) local jv_N67896: int64 = jgetf_RIGHT(l_basicTouchInputFactory) in jr_aset(jv_N67884, jv_N67860, jv_N67896) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        local _ = (do local jv_N67948: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_N67924: int64 = jm_getId_0(jgetf_RIGHT(l_basicTouchInputFactory)) local jv_N67960: int64 = jgetf_LEFT(l_basicTouchInputFactory) in jr_aset(jv_N67948, jv_N67924, jv_N67960) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 function CancelTouchButtonInputFactory__new_0(): int64
-	CancelTouchButtonInputFactory__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_CancelTouchButtonInputFactory local jv_t1: int64 = jsize_CancelTouchButtonInputFactory in jnew(jv_t0, jv_t1) end)
-	CancelTouchButtonInputFactory__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    CancelTouchButtonInputFactory__clinit()
+    local this: int64 = jnew(jcid_CancelTouchButtonInputFactory, jsize_CancelTouchButtonInputFactory)
+    CancelTouchButtonInputFactory__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
-function CancelTouchButtonInputFactory__m_getCancel_1__pO(this: int64, p_touchButtonInput: int64): int64
-	local l_touchButtonInput: int64 = p_touchButtonInput
-	return (do local jv_t0: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_t1: int64 = jm_getId_0(l_touchButtonInput) in jr_aget(jv_t0, jv_t1) end)
+function CancelTouchButtonInputFactory__m_getCancel_1__pO__xTouchButtonInput(this: int64, p_touchButtonInput: int64): int64
+    local l_touchButtonInput: int64 = p_touchButtonInput
+        return (do local jv_N68022: int64 = CancelTouchButtonInputFactory__uget_cancelInputArray(this) local jv_N68006: int64 = jm_getId_0(l_touchButtonInput) in jr_aget(jv_N68022, jv_N68006) end)
 end
 

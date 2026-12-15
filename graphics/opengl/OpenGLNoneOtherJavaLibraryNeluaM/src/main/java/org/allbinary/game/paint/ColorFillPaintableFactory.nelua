@@ -1,60 +1,75 @@
+--
+-- *
+-- * AllBinary Open License Version 1
+-- * Copyright (c) 2011 AllBinary
+-- * 
+-- * By agreeing to this license you and any business entity you represent are
+-- * legally bound to the AllBinary Open License Version 1 legal agreement.
+-- * 
+-- * You may obtain the AllBinary Open License Version 1 legal agreement from
+-- * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+-- * 
+-- * Created By: Travis Berthelot
+-- *  
+-- 
+-- Generated Code Do Not Modify
 -- jpackage org.allbinary.game.paint
 -- jclass ColorFillPaintableFactory extends Object
 global ColorFillPaintableFactory__sinit: int64 = 0
 global ColorFillPaintableFactory__sv_instance: int64 = 0
 function ColorFillPaintableFactory__sget_instance(): int64
-	ColorFillPaintableFactory__clinit()
-	return ColorFillPaintableFactory__sv_instance
+    ColorFillPaintableFactory__clinit()
+    return ColorFillPaintableFactory__sv_instance
 end
 function ColorFillPaintableFactory__sset_instance(v: int64): int64
-	ColorFillPaintableFactory__clinit()
-	ColorFillPaintableFactory__sv_instance = v
-	return v
+    ColorFillPaintableFactory__clinit()
+    ColorFillPaintableFactory__sv_instance = v
+    return v
 end
 function ColorFillPaintableFactory__clinit(): int64
-	if (ColorFillPaintableFactory__sinit ~= 0) then
-		return 0
-	end
-	ColorFillPaintableFactory__sinit = 1
-	Object__clinit()
-	ColorFillPaintableFactory__sv_instance = ColorFillPaintableFactory__new_0()
-	return 0
+    if (ColorFillPaintableFactory__sinit ~= 0) then
+        return 0
+    end
+    ColorFillPaintableFactory__sinit = 1
+    Object__clinit()
+    ColorFillPaintableFactory__sv_instance = ColorFillPaintableFactory__new_0()
+    return 0
 end
 function ColorFillPaintableFactory__initFields(this: int64): int64
-	return 0
+    return 0
 end
 function ColorFillPaintableFactory__init_0(this: int64): int64
-	Object__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return ColorFillPaintableFactory__initFields(this)
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return ColorFillPaintableFactory__initFields(this)
 end
 function ColorFillPaintableFactory__new_0(): int64
-	ColorFillPaintableFactory__clinit()
-	local this: int64 = (do local jv_t0: int64 = jcid_ColorFillPaintableFactory local jv_t1: int64 = jsize_ColorFillPaintableFactory in jnew(jv_t0, jv_t1) end)
-	ColorFillPaintableFactory__init_0(this)
-	if (jexc ~= 0) then
-		return 0
-	end
-	return this
+    ColorFillPaintableFactory__clinit()
+    local this: int64 = jnew(jcid_ColorFillPaintableFactory, jsize_ColorFillPaintableFactory)
+    ColorFillPaintableFactory__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
 end
 function ColorFillPaintableFactory__s_getInstance_0(): int64
-	ColorFillPaintableFactory__clinit()
-	return ColorFillPaintableFactory__sget_instance()
+    ColorFillPaintableFactory__clinit()
+        return ColorFillPaintableFactory__sget_instance()
 end
-function ColorFillPaintableFactory__m_getInstance_2__pOZ(this: int64, p_basicColor: int64, p_forThreedCanvas: int64): int64
-	local l_basicColor: int64 = p_basicColor
-	local l_forThreedCanvas: int64 = p_forThreedCanvas
-	local l_operatingSystem: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
-	if (jexc ~= 0) then
-		return 0
-	end
-	if jt(jm_isOverScan_0(l_operatingSystem)) then
-		return OverScanColorFillPaintable__new_1(l_basicColor)
-	else
-		return ColorFillPaintable__new_1(l_basicColor)
-	end
-	return 0
+function ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean(this: int64, p_basicColor: int64, p_forThreedCanvas: int64): int64
+    local l_basicColor: int64 = p_basicColor
+    local l_forThreedCanvas: int64 = p_forThreedCanvas
+        local l_operatingSystem: int64 = jm_getOperatingSystemInstance_0(OperatingSystemFactory__s_getInstance_0())
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (jm_isOverScan_0(l_operatingSystem) ~= 0) then
+            return OverScanColorFillPaintable__new_1(l_basicColor)
+        else
+            return ColorFillPaintable__new_1(l_basicColor)
+        end
+    return 0
 end
 

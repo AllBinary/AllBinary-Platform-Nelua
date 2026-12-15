@@ -117,7 +117,10 @@ cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
 # Nelua integration s1 (12-15): the generator's exit status is checked (a failed or missing program fails the module), and
 # it prints "Nelua static initializers to run: N" and a random per-generation key line, which the run must end with
-generated="$(java -Xmx2g "$generator" . jprogram.nelua -clinits 2>&1)"
+# Nelua integration s1 (newt2, Wave s1 precedent): -own names the module's own sources, so a program of more than 15000
+# functions is pruned (own functions, main and what they reach) and, above 15000 kept functions, split into the run program
+# and check parts (NeluaProgramGenerator PRUNE_ABOVE / SPLIT_ABOVE: nelua needs about 80 KB a function)
+generated="$(java -Xmx2g "$generator" . jprogram.nelua -clinits "-own=$(cygpath -m "$source_dir")" 2>&1)"
 generator_status=$?
 generated="$(echo "$generated" | tr -d '\r')"
 if [ "$generator_status" != "0" ] || [ ! -f jprogram.nelua ]; then
@@ -151,6 +154,30 @@ fi
 # dependency is added or the converter is fixed
 stubbed="$(echo "$generated" | grep -c -E '^Nelua (missing class|unresolved|duplicate function|arity):')"
 errors=$((errors + stubbed))
+# Nelua integration s1 (newt2): a split program's check parts (jpart_1..P.nelua: every own and generated function, the other
+# functions they call declared <cimport, nodecl>) each pass nelua -c -P warnnarrow, or the project fails
+parts="$(echo "$generated" | grep -o -E '^Nelua check parts: [0-9]+' | grep -o -E '[0-9]+$')"
+if [ -n "$parts" ]; then
+    found="$(ls jpart_*.nelua 2>/dev/null | grep -c -E '^jpart_[0-9]+\.nelua$')"
+    if [ "$found" != "$parts" ]; then
+        echo "Nelua the generator announced $parts check parts but wrote $found"
+        errors=$((errors + 1))
+    fi
+    part=1
+    while [ "$part" -le "$parts" ]; do
+        part_output="$(timeout 3600 "$compiler" -lnelua nelua.lua "${compiler_flags[@]}" -P warnnarrow -c -o "jpart_$part.c" "jpart_$part.nelua" < /dev/null 2>&1)"
+        part_status=$?
+        part_errors="$(echo "$part_output" | grep -c -E ': (error|syntax error):|implicit narrow casting')"
+        echo "Nelua check part $part/$parts: exit $part_status, $part_errors errors (nelua -c)"
+        if [ "$part_status" != "0" ] || [ "$part_errors" != "0" ]; then
+            echo "$part_output" | grep -A4 -E ': (error|syntax error):|implicit narrow casting' | head -60
+            [ "$part_errors" = "0" ] && echo "$part_output" | tail -20
+            echo "Nelua build failed: check part $part exit $part_status"
+            errors=$((errors + 1))
+        fi
+        part=$((part + 1))
+    done
+fi
 run_status=0
 if [ "$status" = "0" ] && [ "$errors" = "0" ]; then
     # The program built with nelua -b (the C code compiled by gcc, a distinctive executable name in the temporary tree)
