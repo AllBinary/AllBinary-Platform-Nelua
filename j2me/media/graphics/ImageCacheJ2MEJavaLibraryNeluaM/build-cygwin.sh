@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 
-# Checks, builds and runs the Nelua files the Nelua converter generated. The Nelua files are the Goose converter's output
+# Own converter and runtime (2026-12): the Nelua files now come from the Nelua converter's own XSL (converter/nelua),
+# not from the Goose output translated as said below, and the runtime class files in worknelua J2SEForNeluaLibraryNeluaM are
+# Nelua source (the Goose route that first made them is retired: planned_language_build/nelua/retired_goose_route).
+# Checks, builds and runs the Nelua files the Nelua converter generated. The Nelua files were once the Goose converter's output
 # translated to Nelua, so a project is one program like Goose: the hand written runtime, the Nelua sources of the
 # dependencies (META-INF/nelua/src of their jars) and this project are copied to one tree and NeluaProgramGenerator writes
 # jprogram.nelua (class ids, hoisted globals, a forward declaration of every function, the runtime, every file, method
@@ -8,7 +11,9 @@
 # does not add are reported). nelua -c -P warnnarrow type checks it and writes the C code (an undeclared symbol, a type
 # error, too many arguments or an implicit narrowing fails the project; every function is checked, also the ones nothing
 # calls; too few arguments are reported by the generator), then nelua -b builds it with the MinGW gcc and the
-# program runs (an uncaught exception in a static initializer fails the project).
+# program runs every static initializer (Nelua integration s1 12-15: a Java throwable an initializer leaves is reported and
+# counted and the run goes on; a nelua/gcc error, a crash, a nonzero exit, an exit inside an initializer or a timeout fails
+# the project: the run must end with this build's key line and "Nelua static initializers run: N (K left an exception)").
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
 # The compiler is nelua-lua.exe (run as nelua-lua.exe -lnelua nelua.lua); NELUA_EXE in the environment overrides it and
@@ -110,17 +115,29 @@ short_tree="$(mktemp -d /tmp/neluaXXXXXX)"
 trap 'rm -rf "$short_tree"' EXIT
 cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
-generated="$(java "$generator" . jprogram.nelua -clinits)" || { echo "$generated"; exit 1; }
-echo "$generated" | grep -v 'same name interface'
+# Nelua integration s1 (12-15): the generator's exit status is checked (a failed or missing program fails the module), and
+# it prints "Nelua static initializers to run: N" and a random per-generation key line, which the run must end with
+generated="$(java -Xmx2g "$generator" . jprogram.nelua -clinits 2>&1)"
+generator_status=$?
+generated="$(echo "$generated" | tr -d '\r')"
+if [ "$generator_status" != "0" ] || [ ! -f jprogram.nelua ]; then
+    echo "$generated" | tail -60
+    echo "Nelua generator failed: exit $generator_status"
+    echo "Nelua build failed: $artifact" >&2
+    exit 1
+fi
+echo "$generated" | grep -v -E 'same name interface|^Nelua static initializers key: '
+to_run="$(echo "$generated" | grep -E '^Nelua static initializers to run: [0-9]+$' | grep -o -E '[0-9]+$')"
+key_line="$(echo "$generated" | grep -E '^Nelua static initializers key: [0-9a-f]+$')"
 # The classes the program has, so an optional dependency adder adds only classes no file defines
-grep -h -o -E "^-- j(class|interface) [A-Za-z0-9_]+" -r --include='*.nelua' . | sed 's/^.* //' | sort -u > "$object_dir/defined.txt"
+grep -h -o -E "^-- j(class|interface) [A-Za-z0-9_]+" -r --include='*.nelua' . | grep -o -E '[A-Za-z0-9_]+$' | sort -u > "$object_dir/defined.txt"
 cp jprogram.nelua "$object_dir/"
 cache_dir="$(cygpath -w "$short_tree/cache")"
 
 # nelua -c -P warnnarrow: parse and type check of the whole program (every function, also the ones nothing calls) and
 # the C code, no C compiler. Any error fails the project, and so does an implicit narrowing (a float64 assigned to an
 # int64: Nelua converts it with a run time check, so the pragma warnnarrow reports it).
-output="$("$compiler" -lnelua nelua.lua "${compiler_flags[@]}" -P warnnarrow -c -o jprogram.c jprogram.nelua 2>&1)"
+output="$(timeout 3600 "$compiler" -lnelua nelua.lua "${compiler_flags[@]}" -P warnnarrow -c -o jprogram.c jprogram.nelua < /dev/null 2>&1)"
 status=$?
 problems="$(echo "$output" | grep -E ': (error|syntax error):|implicit narrow casting')"
 echo "$output" | grep -A4 -E ': (error|syntax error):|implicit narrow casting' | head -200
@@ -139,13 +156,40 @@ if [ "$status" = "0" ] && [ "$errors" = "0" ]; then
     # The program built with nelua -b (the C code compiled by gcc, a distinctive executable name in the temporary tree)
     # and run: it sets up the runtime and runs the static initializer of every class
     exe="allbinary_nelua_${artifact}_clinits"
-    build="$("$compiler" -lnelua nelua.lua "${compiler_flags[@]}" --cache-dir "$cache_dir" -b -o "$exe.exe" jprogram.nelua 2>&1)"
+    build="$(timeout 3600 "$compiler" -lnelua nelua.lua "${compiler_flags[@]}" --cache-dir "$cache_dir" -b -o "$exe.exe" jprogram.nelua < /dev/null 2>&1)"
     run_status=$?
     if [ "$run_status" = "0" ] && [ -f "$exe.exe" ]; then
-        run="$(timeout 120 "./$exe.exe" 2>&1)"
+        # Nelua integration s1: only a Java throwable an initializer leaves is reported ("Nelua static initializer X left
+        # exception E") and counted, and the run goes on; a crash, an abort, System.exit (jr_exit is the C exit) or a
+        # timeout ends the program before its last two lines, so the module fails. The last two non-empty lines must be
+        # exactly this build's key line and "Nelua static initializers run: N (K left an exception)" with the N the
+        # generator printed and K the number of reports.
+        run_timeout="${NELUA_RUN_TIMEOUT:-120}"
+        run_output="$(timeout "$run_timeout" "./$exe.exe" < /dev/null 2>&1)"
         run_status=$?
-        echo "$run" | tail -5
-        [ "$run_status" != "0" ] && echo "Nelua run failed: exit $run_status"
+        run_output="$(echo "$run_output" | tr -d '\r')"
+        reports="$(echo "$run_output" | grep -E '^Nelua static initializer [A-Za-z0-9_]+ left exception ')"
+        echo "$reports" | grep -v '^$'
+        report_count="$(echo "$reports" | grep -c -v '^$')"
+        last_line="$(echo "$run_output" | grep -v -E '^[[:space:]]*$' | tail -1)"
+        before_last="$(echo "$run_output" | grep -v -E '^[[:space:]]*$' | tail -2 | head -1)"
+        run_problem=""
+        if [ "$run_status" != "0" ]; then
+            run_problem="Nelua run failed: exit $run_status$([ "$run_status" = "124" ] && echo " (timeout $run_timeout s)")"
+        elif [ -z "$to_run" ] || [ -z "$key_line" ]; then
+            run_problem="Nelua generator printed no 'Nelua static initializers to run: N' or key line"
+        elif [ "$last_line" != "Nelua static initializers run: $to_run ($report_count left an exception)" ]; then
+            run_problem="Nelua the last run line is not 'Nelua static initializers run: $to_run ($report_count left an exception)'"
+        elif [ "$before_last" != "$key_line" ]; then
+            run_problem="Nelua the line before the count line is not this build's key line"
+        fi
+        if [ -n "$run_problem" ]; then
+            echo "$run_output" | grep -v -E '^Nelua static initializer [A-Za-z0-9_]+ left exception |^Nelua static initializers key: ' | tail -20
+            echo "$run_problem"
+            run_status=1
+        else
+            echo "$last_line"
+        fi
     else
         echo "$build" | grep -E -i 'error' | tail -20
         echo "Nelua build failed: exit $run_status"
