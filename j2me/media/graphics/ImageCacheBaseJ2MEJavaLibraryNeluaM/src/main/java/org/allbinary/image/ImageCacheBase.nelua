@@ -76,16 +76,16 @@ function ImageCacheBase__init_0(this: int64): int64
     ImageCacheBase__initFields(this)
         do
             local l_index: int64 = ji((jr_alen(ImageCacheBase__uget_listOfList(this)) - 1))
-            local jfirst_N74894: boolean = true
+            local jfirst_N71434: boolean = true
             while true do
-                if (not jfirst_N74894) then
+                if (not jfirst_N71434) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N74894 = false
+                jfirst_N71434 = false
                 if (not (l_index >= 0)) then
                     break
                 end
-            local _ = (do local jv_N74920: int64 = ImageCacheBase__uget_listOfList(this) local jv_N74912: int64 = l_index local jv_N74932: int64 = BasicArrayListD__new_0() in jr_aset(jv_N74920, jv_N74912, jv_N74932) end)
+            local _ = (do local jv_N71460: int64 = ImageCacheBase__uget_listOfList(this) local jv_N71452: int64 = l_index local jv_N71472: int64 = BasicArrayListD__new_0() in jr_aset(jv_N71460, jv_N71452, jv_N71472) end)
             if (jexc ~= 0) then
                 break
             end
@@ -96,16 +96,16 @@ function ImageCacheBase__init_0(this: int64): int64
         end
         do
             local l_index_d1: int64 = ji((jr_alen(ImageCacheBase__uget_availableListOfList(this)) - 1))
-            local jfirst_N75036: boolean = true
+            local jfirst_N71576: boolean = true
             while true do
-                if (not jfirst_N75036) then
+                if (not jfirst_N71576) then
                     l_index_d1 = ji((l_index_d1 - 1))
                 end
-                jfirst_N75036 = false
+                jfirst_N71576 = false
                 if (not (l_index_d1 >= 0)) then
                     break
                 end
-            local _ = (do local jv_N75062: int64 = ImageCacheBase__uget_availableListOfList(this) local jv_N75054: int64 = l_index_d1 local jv_N75074: int64 = BasicArrayListD__new_0() in jr_aset(jv_N75062, jv_N75054, jv_N75074) end)
+            local _ = (do local jv_N71602: int64 = ImageCacheBase__uget_availableListOfList(this) local jv_N71594: int64 = l_index_d1 local jv_N71614: int64 = BasicArrayListD__new_0() in jr_aset(jv_N71602, jv_N71594, jv_N71614) end)
             if (jexc ~= 0) then
                 break
             end
@@ -139,12 +139,12 @@ end
 function ImageCacheBase__m_releaseAll_0(this: int64): int64
         do
             local l_index: int64 = ji((jr_alen(ImageCacheBase__uget_listOfList(this)) - 1))
-            local jfirst_N75392: boolean = true
+            local jfirst_N71932: boolean = true
             while true do
-                if (not jfirst_N75392) then
+                if (not jfirst_N71932) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N75392 = false
+                jfirst_N71932 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -152,7 +152,7 @@ function ImageCacheBase__m_releaseAll_0(this: int64): int64
             if (jexc ~= 0) then
                 break
             end
-            local _ = (do local jv_N75445: int64 = jr_aget(ImageCacheBase__uget_availableListOfList(this), l_index) local jv_N75470: int64 = jr_aget(ImageCacheBase__uget_listOfList(this), l_index) in jm_addAllList_1__hO(jv_N75445, jv_N75470) end)
+            local _ = (do local jv_N71985: int64 = jr_aget(ImageCacheBase__uget_availableListOfList(this), l_index) local jv_N72010: int64 = jr_aget(ImageCacheBase__uget_listOfList(this), l_index) in jm_addAllList_1__hO(jv_N71985, jv_N72010) end)
             if (jexc ~= 0) then
                 break
             end
@@ -161,7 +161,7 @@ function ImageCacheBase__m_releaseAll_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N75592: int64 = ImageCacheBase__uget_logUtil(this) local jv_N75605: int64 = jm_toString_0((do local jv_N75619: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("ImageCache: ")) local jv_N75648: int64 = jm_toString_0(this) in jm_append_1__hS(jv_N75619, jv_N75648) end)) local jv_N75662: int64 = this local jv_N75665: int64 = jr_str("releaseAll") in jm_putF_3__hSOS(jv_N75592, jv_N75605, jv_N75662, jv_N75665) end)
+        local _ = (do local jv_N72132: int64 = ImageCacheBase__uget_logUtil(this) local jv_N72145: int64 = jm_toString_0((do local jv_N72159: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("ImageCache: ")) local jv_N72188: int64 = jm_toString_0(this) in jm_append_1__hS(jv_N72159, jv_N72188) end)) local jv_N72202: int64 = this local jv_N72205: int64 = jr_str("releaseAll") in jm_putF_3__hSOS(jv_N72132, jv_N72145, jv_N72202, jv_N72205) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -174,12 +174,12 @@ function ImageCacheBase__m_getIndexWH_2__pII(this: int64, p_width: int64, p_heig
         local l_size: int64 = jr_alen(ImageCacheBase__uget_widths(this))
         do
             local l_index: int64 = 0
-            local jfirst_N75771: boolean = true
+            local jfirst_N72311: boolean = true
             while true do
-                if (not jfirst_N75771) then
+                if (not jfirst_N72311) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N75771 = false
+                jfirst_N72311 = false
                 if (not (l_index < l_size)) then
                     break
                 end
@@ -245,12 +245,12 @@ function ImageCacheBase__m_toString_0(this: int64): int64
         end
         do
             local l_index: int64 = ji((ImageCacheBase__uget_nextIndex(this) - 1))
-            local jfirst_N76912: boolean = true
+            local jfirst_N73452: boolean = true
             while true do
-                if (not jfirst_N76912) then
+                if (not jfirst_N73452) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N76912 = false
+                jfirst_N73452 = false
                 if (not (l_index >= 0)) then
                     break
                 end

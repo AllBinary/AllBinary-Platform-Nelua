@@ -75,12 +75,12 @@ function LocalPlayerInputIdFactory__init_0(this: int64): int64
     LocalPlayerInputIdFactory__initFields(this)
         do
             local l_index: int64 = ji((jr_alen(LocalPlayerInputIdFactory__uget_deviceIdToplayerId(this)) - 1))
-            local jfirst_N67697: boolean = true
+            local jfirst_N66741: boolean = true
             while true do
-                if (not jfirst_N67697) then
+                if (not jfirst_N66741) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N67697 = false
+                jfirst_N66741 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -126,12 +126,12 @@ function LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: int64, p_de
         else
             do
                 l_index = ji((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1))
-                local jfirst_N68032: boolean = true
+                local jfirst_N67076: boolean = true
                 while true do
-                    if (not jfirst_N68032) then
+                    if (not jfirst_N67076) then
                         l_index = ji((l_index - 1))
                     end
-                    jfirst_N68032 = false
+                    jfirst_N67076 = false
                     if (not (l_index >= 0)) then
                         break
                     end
@@ -151,7 +151,7 @@ function LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: int64, p_de
                 return 0
             end
         else
-            local _ = (do local jv_N68350: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N68363: int64 = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" beyond fast Id list"))) local jv_N68432: int64 = this local jv_N68435: int64 = jr_str("getPlayerForDevice") in jm_putF_3__hSOS(jv_N68350, jv_N68363, jv_N68432, jv_N68435) end)
+            local _ = (do local jv_N67394: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N67407: int64 = jm_toString_0(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" beyond fast Id list"))) local jv_N67476: int64 = this local jv_N67479: int64 = jr_str("getPlayerForDevice") in jm_putF_3__hSOS(jv_N67394, jv_N67407, jv_N67476, jv_N67479) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -160,12 +160,12 @@ function LocalPlayerInputIdFactory__m_getPlayerForDevice_1__pI(this: int64, p_de
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N68546: int64 = AnalogLocationInputFactory__s_getInstance_0() local jv_N68564: int64 = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) in jm_addPlayer_1__hI(jv_N68546, jv_N68564) end)
+        local _ = (do local jv_N67590: int64 = AnalogLocationInputFactory__s_getInstance_0() local jv_N67608: int64 = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) in jm_addPlayer_1__hI(jv_N67590, jv_N67608) end)
         if (jexc ~= 0) then
             return 0
         end
         LocalPlayerInputIdFactory__uset_totalDevicesMapped(this, ji((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) + 1)))
-        local _ = (do local jv_N68608: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N68621: int64 = jm_toString_0((do local jv_N68635: int64 = jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" at: ")), l_index), jr_str(" Total: ")) local jv_N68732: int64 = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) in jm_appendint_1__hI(jv_N68635, jv_N68732) end)) local jv_N68746: int64 = this local jv_N68749: int64 = jr_str("getPlayerForDevice") in jm_putF_3__hSOS(jv_N68608, jv_N68621, jv_N68746, jv_N68749) end)
+        local _ = (do local jv_N67652: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N67665: int64 = jm_toString_0((do local jv_N67679: int64 = jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Added DeviceId: ")), l_deviceId), jr_str(" at: ")), l_index), jr_str(" Total: ")) local jv_N67776: int64 = LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) in jm_appendint_1__hI(jv_N67679, jv_N67776) end)) local jv_N67790: int64 = this local jv_N67793: int64 = jr_str("getPlayerForDevice") in jm_putF_3__hSOS(jv_N67652, jv_N67665, jv_N67790, jv_N67793) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -175,12 +175,12 @@ function LocalPlayerInputIdFactory__m_getTotalDevicesInPlay_0(this: int64): int6
         local l_total: int64 = 0
         do
             local l_index: int64 = ji((LocalPlayerInputIdFactory__uget_totalDevicesMapped(this) - 1))
-            local jfirst_N68841: boolean = true
+            local jfirst_N67885: boolean = true
             while true do
-                if (not jfirst_N68841) then
+                if (not jfirst_N67885) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N68841 = false
+                jfirst_N67885 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -200,7 +200,7 @@ function LocalPlayerInputIdFactory__m_isPlayerInPlay_1__pI(this: int64, p_player
 end
 function LocalPlayerInputIdFactory__m_setPlayerInPlay_1__pI(this: int64, p_playerInputId: int64): int64
     local l_playerInputId: int64 = p_playerInputId
-        local _ = (do local jv_N69112: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N69125: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Setting PlayerInPlay with playerInputId: ")), l_playerInputId)) local jv_N69179: int64 = this local jv_N69182: int64 = jr_str("setPlayerInPlay") in jm_putF_3__hSOS(jv_N69112, jv_N69125, jv_N69179, jv_N69182) end)
+        local _ = (do local jv_N68156: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N68169: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Setting PlayerInPlay with playerInputId: ")), l_playerInputId)) local jv_N68223: int64 = this local jv_N68226: int64 = jr_str("setPlayerInPlay") in jm_putF_3__hSOS(jv_N68156, jv_N68169, jv_N68223, jv_N68226) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -212,7 +212,7 @@ function LocalPlayerInputIdFactory__m_setPlayerInPlay_1__pI(this: int64, p_playe
 end
 function LocalPlayerInputIdFactory__m_setPlayerOutOfPlay_1__pI(this: int64, p_playerInputId: int64): int64
     local l_playerInputId: int64 = p_playerInputId
-        local _ = (do local jv_N69276: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N69289: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Setting PlayerOutOfPlay with playerInputId: ")), l_playerInputId)) local jv_N69343: int64 = this local jv_N69346: int64 = jr_str("setPlayerOutOfPlay") in jm_putF_3__hSOS(jv_N69276, jv_N69289, jv_N69343, jv_N69346) end)
+        local _ = (do local jv_N68320: int64 = LocalPlayerInputIdFactory__uget_logUtil(this) local jv_N68333: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Setting PlayerOutOfPlay with playerInputId: ")), l_playerInputId)) local jv_N68387: int64 = this local jv_N68390: int64 = jr_str("setPlayerOutOfPlay") in jm_putF_3__hSOS(jv_N68320, jv_N68333, jv_N68387, jv_N68390) end)
         if (jexc ~= 0) then
             return 0
         end

@@ -33,7 +33,7 @@ function HighScoreUtil__clinit(): int64
     end
     HighScoreUtil__sinit = 1
     Object__clinit()
-    HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = (do local jv_N78835: int64 = jr_str("Submit") local jv_N78839: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_N78863: int64 = Command__sget_SCREEN() in Command__new_4(jv_N78835, jv_N78839, jv_N78863, 1) end)
+    HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND = (do local jv_N83045: int64 = jr_str("Submit") local jv_N83049: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_N83073: int64 = Command__sget_SCREEN() in Command__new_4(jv_N83045, jv_N83049, jv_N83073, 1) end)
     return 0
 end
 function HighScoreUtil__initFields(this: int64): int64
@@ -96,7 +96,7 @@ function HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA(this: int64, p_
 end
 function HighScoreUtil__m_update_1__pS(this: int64, p_name: int64): int64
     local l_name: int64 = p_name
-        local _ = (do local jv_N79671: int64 = HighScoreNamePersistanceSingleton__s_getInstance_0() local jv_N79689: int64 = HighScoreUtil__uget_abeClientInformation(this) local jv_N79700: int64 = HighScoreUtil__uget_gameInfo(this) local jv_N79711: int64 = l_name in jm_save_3__hOOS(jv_N79671, jv_N79689, jv_N79700, jv_N79711) end)
+        local _ = (do local jv_N83881: int64 = HighScoreNamePersistanceSingleton__s_getInstance_0() local jv_N83899: int64 = HighScoreUtil__uget_abeClientInformation(this) local jv_N83910: int64 = HighScoreUtil__uget_gameInfo(this) local jv_N83921: int64 = l_name in jm_save_3__hOOS(jv_N83881, jv_N83899, jv_N83910, jv_N83921) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -107,7 +107,7 @@ function HighScoreUtil__m_update_1__pS(this: int64, p_name: int64): int64
     return 0
 end
 function HighScoreUtil__m_saveHighScore_0(this: int64): int64
-        local _ = (do local jv_N79818: int64 = HighScoreUtil__uget_logUtil(this) local jv_N79831: int64 = jm_toString_0((do local jv_N79845: int64 = (do local jv_N79852: int64 = StringMaker__new_0() local jv_N79866: int64 = jgetf_START(HighScoreUtil__uget_commonStrings(this)) in jm_append_1__hS(jv_N79852, jv_N79866) end) local jv_N79889: int64 = (do local jv_N79896: int64 = StringUtil__s_getInstance_0() local jv_N79914: int64 = HighScoreUtil__uget_highScore(this) in jm_toString_1__hO(jv_N79896, jv_N79914) end) in jm_append_1__hS(jv_N79845, jv_N79889) end)) local jv_N79930: int64 = this local jv_N79933: int64 = jr_str("saveHighScore") in jm_putF_3__hSOS(jv_N79818, jv_N79831, jv_N79930, jv_N79933) end)
+        local _ = (do local jv_N84028: int64 = HighScoreUtil__uget_logUtil(this) local jv_N84041: int64 = jm_toString_0((do local jv_N84055: int64 = (do local jv_N84062: int64 = StringMaker__new_0() local jv_N84076: int64 = jgetf_START(HighScoreUtil__uget_commonStrings(this)) in jm_append_1__hS(jv_N84062, jv_N84076) end) local jv_N84099: int64 = (do local jv_N84106: int64 = StringUtil__s_getInstance_0() local jv_N84124: int64 = HighScoreUtil__uget_highScore(this) in jm_toString_1__hO(jv_N84106, jv_N84124) end) in jm_append_1__hS(jv_N84055, jv_N84099) end)) local jv_N84140: int64 = this local jv_N84143: int64 = jr_str("saveHighScore") in jm_putF_3__hSOS(jv_N84028, jv_N84041, jv_N84140, jv_N84143) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -117,7 +117,7 @@ function HighScoreUtil__m_saveHighScore_0(this: int64): int64
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N80077: int64 = HighScoreUtil__uget_highScoresFactoryInterface(this) local jv_N80090: int64 = HighScoreUtil__uget_gameInfo(this) local jv_N80101: int64 = this in jm_fetchHighScores_2__hOO(jv_N80077, jv_N80090, jv_N80101) end)
+            local _ = (do local jv_N84287: int64 = HighScoreUtil__uget_highScoresFactoryInterface(this) local jv_N84300: int64 = HighScoreUtil__uget_gameInfo(this) local jv_N84311: int64 = this in jm_fetchHighScores_2__hOO(jv_N84287, jv_N84300, jv_N84311) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -127,12 +127,12 @@ function HighScoreUtil__m_saveHighScore_0(this: int64): int64
         local l_highScoresAsString: int64 = 0
         do
             local l_index: int64 = 0
-            local jfirst_N80167: boolean = true
+            local jfirst_N84377: boolean = true
             while true do
-                if (not jfirst_N80167) then
+                if (not jfirst_N84377) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N80167 = false
+                jfirst_N84377 = false
                 if (not (l_index < l_size)) then
                     break
                 end
@@ -148,7 +148,7 @@ function HighScoreUtil__m_saveHighScore_0(this: int64): int64
             if (jexc ~= 0) then
                 break
             end
-            local _ = (do local jv_N80292: int64 = HighScoreUtil__uget_logUtil(this) local jv_N80305: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Added/Adding Score: ")), l_highScoresAsString)) local jv_N80359: int64 = this local jv_N80362: int64 = jr_str("saveHighScore") in jm_putF_3__hSOS(jv_N80292, jv_N80305, jv_N80359, jv_N80362) end)
+            local _ = (do local jv_N84502: int64 = HighScoreUtil__uget_logUtil(this) local jv_N84515: int64 = jm_toString_0(jm_append_1__hS(jm_append_1__hS(StringMaker__new_0(), jr_str("Added/Adding Score: ")), l_highScoresAsString)) local jv_N84569: int64 = this local jv_N84572: int64 = jr_str("saveHighScore") in jm_putF_3__hSOS(jv_N84502, jv_N84515, jv_N84569, jv_N84572) end)
             if (jexc ~= 0) then
                 break
             end
@@ -157,7 +157,7 @@ function HighScoreUtil__m_saveHighScore_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N80445: int64 = HighScoreUtil__uget_highScoresHelper(this) local jv_N80458: int64 = HighScoreUtil__uget_highScoresArray(this) in jm_setHighScoresArray_1__hA(jv_N80445, jv_N80458) end)
+        local _ = (do local jv_N84655: int64 = HighScoreUtil__uget_highScoresHelper(this) local jv_N84668: int64 = HighScoreUtil__uget_highScoresArray(this) in jm_setHighScoresArray_1__hA(jv_N84655, jv_N84668) end)
         if (jexc ~= 0) then
             return 0
         end

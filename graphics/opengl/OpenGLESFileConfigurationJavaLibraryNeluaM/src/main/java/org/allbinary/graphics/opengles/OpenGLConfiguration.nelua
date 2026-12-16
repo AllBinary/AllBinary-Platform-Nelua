@@ -77,7 +77,7 @@ function OpenGLConfiguration__initFields(this: int64): int64
 end
 function OpenGLConfiguration__s_getInstance_0(): int64
     OpenGLConfiguration__clinit()
-        if (do local jl_N72435: int64 = OpenGLConfiguration__sget_instance() in (jl_N72435 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+        if (do local jl_N69270: int64 = OpenGLConfiguration__sget_instance() in (jl_N69270 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
             OpenGLConfiguration__sset_instance(OpenGLConfiguration__new_0())
             if (jexc ~= 0) then
                 return 0
@@ -92,7 +92,7 @@ function OpenGLConfiguration__init_0(this: int64): int64
     end
     OpenGLConfiguration__initFields(this)
         while true do
-            if ((do local jv_N72997: int64 = FileFactory__s_getInstance_0() local jv_N73015: int64 = OpenGLConfiguration__uget_FILE(this) in jm_isFile_1__hS(jv_N72997, jv_N73015) end) ~= 0) then
+            if ((do local jv_N69832: int64 = FileFactory__s_getInstance_0() local jv_N69850: int64 = OpenGLConfiguration__uget_FILE(this) in jm_isFile_1__hS(jv_N69832, jv_N69850) end) ~= 0) then
                 jm_read_0(this)
                 if (jexc ~= 0) then
                     break
@@ -108,7 +108,7 @@ function OpenGLConfiguration__init_0(this: int64): int64
         if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N73099: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73112: int64 = jgetf_EXCEPTION(OpenGLConfiguration__uget_commonStrings(this)) local jv_N73131: int64 = this local jv_N73134: int64 = jgetf_CONSTRUCTOR(OpenGLConfiguration__uget_commonStrings(this)) local jv_N73153: int64 = l_e in jm_put_4__hSOSU(jv_N73099, jv_N73112, jv_N73131, jv_N73134, jv_N73153) end)
+            local _ = (do local jv_N69934: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N69947: int64 = jgetf_EXCEPTION(OpenGLConfiguration__uget_commonStrings(this)) local jv_N69966: int64 = this local jv_N69969: int64 = jgetf_CONSTRUCTOR(OpenGLConfiguration__uget_commonStrings(this)) local jv_N69988: int64 = l_e in jm_put_4__hSOSU(jv_N69934, jv_N69947, jv_N69966, jv_N69969, jv_N69988) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -136,7 +136,7 @@ function OpenGLConfiguration__m_read_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        local l_fileInputStream: int64 = (do local jv_N73333: int64 = l_fileInputStreamFactory local jv_N73343: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_N73367: int64 = OpenGLConfiguration__uget_FILE(this) in jm_getFileInputStreamInstance_2__hSS(jv_N73333, jv_N73343, jv_N73367) end)
+        local l_fileInputStream: int64 = (do local jv_N70168: int64 = l_fileInputStreamFactory local jv_N70178: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_N70202: int64 = OpenGLConfiguration__uget_FILE(this) in jm_getFileInputStreamInstance_2__hSS(jv_N70168, jv_N70178, jv_N70202) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -168,12 +168,12 @@ function OpenGLConfiguration__m_read_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        if ((do local jv_N73693: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N73706: int64 = l_version local jv_N73714: int64 = jm_getName_0(jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N73693, jv_N73706, jv_N73714) end) == 0) then
+        if ((do local jv_N70528: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N70541: int64 = l_version local jv_N70549: int64 = jm_getName_0(jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N70528, jv_N70541, jv_N70549) end) == 0) then
             jm_setVersionSelector_1__hU(this, jgetf_OPENGL_AUTO_SELECT(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
             end
-        elseif ((do local jv_N73759: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N73772: int64 = l_version local jv_N73780: int64 = jm_getName_0(jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N73759, jv_N73772, jv_N73780) end) == 0) then
+        elseif ((do local jv_N70594: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N70607: int64 = l_version local jv_N70615: int64 = jm_getName_0(jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N70594, jv_N70607, jv_N70615) end) == 0) then
             jm_setVersionSelector_1__hU(this, jgetf_OPENGL_MINIMUM(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
@@ -188,12 +188,12 @@ function OpenGLConfiguration__m_read_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        if ((do local jv_N74002: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74015: int64 = l_type local jv_N74023: int64 = jm_getName_0(jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74002, jv_N74015, jv_N74023) end) == 0) then
+        if ((do local jv_N70837: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N70850: int64 = l_type local jv_N70858: int64 = jm_getName_0(jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N70837, jv_N70850, jv_N70858) end) == 0) then
             jm_setType_1__hU(this, jgetf_OPENGL_AS_GAME_THREAD(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
             end
-        elseif ((do local jv_N74068: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74081: int64 = l_type local jv_N74089: int64 = jm_getName_0(jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74068, jv_N74081, jv_N74089) end) == 0) then
+        elseif ((do local jv_N70903: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N70916: int64 = l_type local jv_N70924: int64 = jm_getName_0(jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N70903, jv_N70916, jv_N70924) end) == 0) then
             jm_setType_1__hU(this, jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
@@ -208,17 +208,17 @@ function OpenGLConfiguration__m_read_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        if ((do local jv_N74298: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74311: int64 = l_imageColor local jv_N74319: int64 = jm_getName_0(jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74298, jv_N74311, jv_N74319) end) == 0) then
+        if ((do local jv_N71133: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N71146: int64 = l_imageColor local jv_N71154: int64 = jm_getName_0(jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N71133, jv_N71146, jv_N71154) end) == 0) then
             jm_setImageColor_1__hU(this, jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
             end
-        elseif ((do local jv_N74364: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74377: int64 = l_imageColor local jv_N74385: int64 = jm_getName_0(jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74364, jv_N74377, jv_N74385) end) == 0) then
+        elseif ((do local jv_N71199: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N71212: int64 = l_imageColor local jv_N71220: int64 = jm_getName_0(jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N71199, jv_N71212, jv_N71220) end) == 0) then
             jm_setImageColor_1__hU(this, jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
             end
-        elseif ((do local jv_N74430: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74443: int64 = l_imageColor local jv_N74451: int64 = jm_getName_0(jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74430, jv_N74443, jv_N74451) end) == 0) then
+        elseif ((do local jv_N71265: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N71278: int64 = l_imageColor local jv_N71286: int64 = jm_getName_0(jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N71265, jv_N71278, jv_N71286) end) == 0) then
             jm_setImageColor_1__hU(this, jgetf_IMAGE_COLOR_DEPTH_4444(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
@@ -233,17 +233,17 @@ function OpenGLConfiguration__m_read_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        if ((do local jv_N74715: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74728: int64 = l_color local jv_N74736: int64 = jm_getName_0(jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74715, jv_N74728, jv_N74736) end) == 0) then
+        if ((do local jv_N71550: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N71563: int64 = l_color local jv_N71571: int64 = jm_getName_0(jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N71550, jv_N71563, jv_N71571) end) == 0) then
             jm_setColor_1__hU(this, jgetf_OPENGL_COLOR_DEPTH_4444(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
             end
-        elseif ((do local jv_N74781: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74794: int64 = l_color local jv_N74802: int64 = jm_getName_0(jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74781, jv_N74794, jv_N74802) end) == 0) then
+        elseif ((do local jv_N71616: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N71629: int64 = l_color local jv_N71637: int64 = jm_getName_0(jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N71616, jv_N71629, jv_N71637) end) == 0) then
             jm_setColor_1__hU(this, jgetf_OPENGL_COLOR_DEPTH_565(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
             end
-        elseif ((do local jv_N74847: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N74860: int64 = l_color local jv_N74868: int64 = jm_getName_0(jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N74847, jv_N74860, jv_N74868) end) == 0) then
+        elseif ((do local jv_N71682: int64 = OpenGLConfiguration__uget_tsUtil(this) local jv_N71695: int64 = l_color local jv_N71703: int64 = jm_getName_0(jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory)) in jm_compareTo_2__hSS(jv_N71682, jv_N71695, jv_N71703) end) == 0) then
             jm_setColor_1__hU(this, jgetf_OPENGL_COLOR_DEPTH_8888(l_openGLFeatureFactory))
             if (jexc ~= 0) then
                 return 0
@@ -271,7 +271,7 @@ function OpenGLConfiguration__m_write_0(this: int64): int64
             if (jexc ~= 0) then
                 break
             end
-            local l_fileOutputStream: int64 = (do local jv_N75380: int64 = l_fileInputStreamFactory local jv_N75390: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_N75414: int64 = OpenGLConfiguration__uget_FILE(this) in jm_getFileOutputStreamInstance_2__hSS(jv_N75380, jv_N75390, jv_N75414) end)
+            local l_fileOutputStream: int64 = (do local jv_N72215: int64 = l_fileInputStreamFactory local jv_N72225: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) local jv_N72249: int64 = OpenGLConfiguration__uget_FILE(this) in jm_getFileOutputStreamInstance_2__hSS(jv_N72215, jv_N72225, jv_N72249) end)
             if (jexc ~= 0) then
                 break
             end
@@ -322,14 +322,14 @@ function OpenGLConfiguration__m_write_0(this: int64): int64
             end
         end
         do
-            local jsave_N75197: int64 = jexc
+            local jsave_N72032: int64 = jexc
             jexc = 0
             jm_close_1__hO__xCloseable(StreamUtil__s_getInstance_0(), l_closeable)
             if (jexc ~= 0) then
                 return 0
             end
             if (jexc == 0) then
-                jexc = jsave_N75197
+                jexc = jsave_N72032
             end
         end
         if (jexc ~= 0) then
@@ -342,7 +342,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        if ((do local jv_N75938: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_N75956: int64 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()) in jm_isChangedFeature_1__hU(jv_N75938, jv_N75956) end) ~= 0) then
+        if ((do local jv_N72773: int64 = ChangedGameFeatureListener__s_getInstance_0() local jv_N72791: int64 = jgetf_STATIC(MainFeatureFactory__s_getInstance_0()) in jm_isChangedFeature_1__hU(jv_N72773, jv_N72791) end) ~= 0) then
             local l_openGLFeatureFactory: int64 = OpenGLFeatureFactory__s_getInstance_0()
             if (jexc ~= 0) then
                 return 0
@@ -350,7 +350,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
             if (jm_isOpenGL_0(this) ~= 0) then
                 if (((jm_isFeature_1__hU(l_features, jgetf_OPENGL_2D(l_openGLFeatureFactory)) ~= 0) or (jm_isFeature_1__hU(l_features, jgetf_OPENGL_3D(l_openGLFeatureFactory)) ~= 0)) or (jm_isFeature_1__hU(l_features, jgetf_OPENGL_2D_AND_3D(l_openGLFeatureFactory)) ~= 0)) then
                     if (not (jm_isDefault_1__hU(l_features, jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0())) ~= 0)) then
-                        local _ = (do local jv_N76494: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76507: int64 = jr_str("Turning on OpenGL as Default") local jv_N76511: int64 = this local jv_N76514: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76494, jv_N76507, jv_N76511, jv_N76514) end)
+                        local _ = (do local jv_N73329: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73342: int64 = jr_str("Turning on OpenGL as Default") local jv_N73346: int64 = this local jv_N73349: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73329, jv_N73342, jv_N73346, jv_N73349) end)
                         if (jexc ~= 0) then
                             return 0
                         end
@@ -358,7 +358,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
                         if (jexc ~= 0) then
                             return 0
                         end
-                        local _ = (do local jv_N76593: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76606: int64 = jr_concat(jr_str("Using OpenGL Type Feature: "), jr_strOf(jm_getType_0(this))) local jv_N76626: int64 = this local jv_N76629: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76593, jv_N76606, jv_N76626, jv_N76629) end)
+                        local _ = (do local jv_N73428: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73441: int64 = jr_concat(jr_str("Using OpenGL Type Feature: "), jr_strOf(jm_getType_0(this))) local jv_N73461: int64 = this local jv_N73464: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73428, jv_N73441, jv_N73461, jv_N73464) end)
                         if (jexc ~= 0) then
                             return 0
                         end
@@ -366,7 +366,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
                         if (jexc ~= 0) then
                             return 0
                         end
-                        local _ = (do local jv_N76695: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76708: int64 = jr_concat(jr_str("Using OpenGL ImageColor Feature: "), jr_strOf(jm_getImageColor_0(this))) local jv_N76728: int64 = this local jv_N76731: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76695, jv_N76708, jv_N76728, jv_N76731) end)
+                        local _ = (do local jv_N73530: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73543: int64 = jr_concat(jr_str("Using OpenGL ImageColor Feature: "), jr_strOf(jm_getImageColor_0(this))) local jv_N73563: int64 = this local jv_N73566: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73530, jv_N73543, jv_N73563, jv_N73566) end)
                         if (jexc ~= 0) then
                             return 0
                         end
@@ -374,7 +374,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
                         if (jexc ~= 0) then
                             return 0
                         end
-                        local _ = (do local jv_N76797: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76810: int64 = jr_concat(jr_str("Using OpenGL Color Feature: "), jr_strOf(jm_getColor_0(this))) local jv_N76830: int64 = this local jv_N76833: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76797, jv_N76810, jv_N76830, jv_N76833) end)
+                        local _ = (do local jv_N73632: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73645: int64 = jr_concat(jr_str("Using OpenGL Color Feature: "), jr_strOf(jm_getColor_0(this))) local jv_N73665: int64 = this local jv_N73668: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73632, jv_N73645, jv_N73665, jv_N73668) end)
                         if (jexc ~= 0) then
                             return 0
                         end
@@ -382,7 +382,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
                         if (jexc ~= 0) then
                             return 0
                         end
-                        local _ = (do local jv_N76899: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76912: int64 = jr_concat(jr_str("Using OpenGL Version Selector Feature: "), jr_strOf(jm_getVersionSelector_0(this))) local jv_N76932: int64 = this local jv_N76935: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76899, jv_N76912, jv_N76932, jv_N76935) end)
+                        local _ = (do local jv_N73734: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73747: int64 = jr_concat(jr_str("Using OpenGL Version Selector Feature: "), jr_strOf(jm_getVersionSelector_0(this))) local jv_N73767: int64 = this local jv_N73770: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73734, jv_N73747, jv_N73767, jv_N73770) end)
                         if (jexc ~= 0) then
                             return 0
                         end
@@ -392,13 +392,13 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
                         end
                     end
                 else
-                    local _ = (do local jv_N76379: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76392: int64 = jr_str("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)") local jv_N76396: int64 = this local jv_N76399: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76379, jv_N76392, jv_N76396, jv_N76399) end)
+                    local _ = (do local jv_N73214: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73227: int64 = jr_str("OpenGL is enabled, but this game does not support OpenGL (Probably from installing with the same package name from a game that had OpenGL available)") local jv_N73231: int64 = this local jv_N73234: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73214, jv_N73227, jv_N73231, jv_N73234) end)
                     if (jexc ~= 0) then
                         return 0
                     end
                 end
             else
-                local _ = (do local jv_N76197: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N76210: int64 = jr_str("OpenGL is Off") local jv_N76214: int64 = this local jv_N76217: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76197, jv_N76210, jv_N76214, jv_N76217) end)
+                local _ = (do local jv_N73032: int64 = OpenGLConfiguration__uget_logUtil(this) local jv_N73045: int64 = jr_str("OpenGL is Off") local jv_N73049: int64 = this local jv_N73052: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N73032, jv_N73045, jv_N73049, jv_N73052) end)
                 if (jexc ~= 0) then
                     return 0
                 end
@@ -411,7 +411,7 @@ function OpenGLConfiguration__m_init_0(this: int64): int64
                 end
             end
         end
-        local _ = (do local jv_N77027: int64 = jm_toString_0(this) local jv_N77038: int64 = this local jv_N77041: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in PreLogUtil__s_put_3__hSOS(jv_N77027, jv_N77038, jv_N77041) end)
+        local _ = (do local jv_N73862: int64 = jm_toString_0(this) local jv_N73873: int64 = this local jv_N73876: int64 = jgetf_INIT(OpenGLConfiguration__uget_commonStrings(this)) in PreLogUtil__s_put_3__hSOS(jv_N73862, jv_N73873, jv_N73876) end)
         if (jexc ~= 0) then
             return 0
         end

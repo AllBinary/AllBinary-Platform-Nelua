@@ -89,7 +89,7 @@ end
 function CommandFormInputProcessor__m_processInput_1__pI(this: int64, p_key: int64): int64
     local l_key: int64 = p_key
         if ((((l_key == Canvas__sget_LEFT()) or (l_key == Canvas__sget_RIGHT())) or (l_key == Canvas__sget_UP())) or (l_key == Canvas__sget_DOWN())) then
-            local _ = (do local jv_N82661: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N82679: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N82661, jv_N82679) end)
+            local _ = (do local jv_N87253: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N87271: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N87253, jv_N87271) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -99,7 +99,7 @@ function CommandFormInputProcessor__m_processInput_1__pI(this: int64, p_key: int
             end
             return 1
         elseif (l_key == Canvas__sget_FIRE()) then
-            local _ = (do local jv_N82579: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N82597: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N82579, jv_N82597) end)
+            local _ = (do local jv_N87171: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N87189: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N87171, jv_N87189) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -113,7 +113,7 @@ function CommandFormInputProcessor__m_processCommand_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N82974: int64 = CommandFormInputProcessor__uget_logUtil(this) local jv_N82987: int64 = jm_toString_0(l_command) local jv_N83003: int64 = this local jv_N83006: int64 = CommandFormInputProcessor__uget_PROCESS_COMMAND(this) in jm_putF_3__hSOS(jv_N82974, jv_N82987, jv_N83003, jv_N83006) end)
+        local _ = (do local jv_N87566: int64 = CommandFormInputProcessor__uget_logUtil(this) local jv_N87579: int64 = jm_toString_0(l_command) local jv_N87595: int64 = this local jv_N87598: int64 = CommandFormInputProcessor__uget_PROCESS_COMMAND(this) in jm_putF_3__hSOS(jv_N87566, jv_N87579, jv_N87595, jv_N87598) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -131,7 +131,7 @@ function CommandFormInputProcessor__m_processCommand_0(this: int64): int64
                 return 0
             end
         else
-            local _ = (do local jv_N83240: int64 = PrimaryThreadPool__s_getInstance_0() local jv_N83258: int64 = CommandRunnable__new_2(this, l_command) in jm_runTask_1__hO__xCommandRunnable(jv_N83240, jv_N83258) end)
+            local _ = (do local jv_N87832: int64 = PrimaryThreadPool__s_getInstance_0() local jv_N87850: int64 = CommandRunnable__new_2(this, l_command) in jm_runTask_1__hO__xCommandRunnable(jv_N87832, jv_N87850) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -161,12 +161,12 @@ function CommandFormInputProcessor__m_processInputList_0(this: int64): int64
             local l_gameKeyEvent: int64 = 0
             do
                 local l_index: int64 = 0
-                local jfirst_N83635: boolean = true
+                local jfirst_N88227: boolean = true
                 while true do
-                    if (not jfirst_N83635) then
+                    if (not jfirst_N88227) then
                         l_index = ji((l_index + 1))
                     end
-                    jfirst_N83635 = false
+                    jfirst_N88227 = false
                     if (not (l_index < l_size)) then
                         break
                     end
@@ -178,7 +178,7 @@ function CommandFormInputProcessor__m_processInputList_0(this: int64): int64
                 if (jexc ~= 0) then
                     break
                 end
-                if (do local jl_N83736: int64 = jm_getSourceId_0(l_gameKeyEvent) in (jl_N83736 ~= CommandFormInputProcessor__uget_MOTION_GESTURE_SOURCE_ID(this)) end) then
+                if (do local jl_N88328: int64 = jm_getSourceId_0(l_gameKeyEvent) in (jl_N88328 ~= CommandFormInputProcessor__uget_MOTION_GESTURE_SOURCE_ID(this)) end) then
                     if (jm_processInput_1__hI(this, l_key) == 1) then
                         break
                     end
@@ -193,20 +193,20 @@ function CommandFormInputProcessor__m_processInputList_0(this: int64): int64
                 break
             end
             if ((l_size > 0) or (l_motionInputsIndex >= 0)) then
-                local jreturn_N83973: int64 = 1
+                local jreturn_N88565: int64 = 1
                 if jexc ~= 0 then break end
-                return jreturn_N83973
+                return jreturn_N88565
             else
-                local jreturn_N83953: int64 = ((-1))
+                local jreturn_N88545: int64 = ((-1))
                 if jexc ~= 0 then break end
-                return jreturn_N83953
+                return jreturn_N88545
             end
             break
         end
         if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N84010: int64 = CommandFormInputProcessor__uget_logUtil(this) local jv_N84023: int64 = jgetf_EXCEPTION(CommandFormInputProcessor__uget_commonStrings(this)) local jv_N84042: int64 = this local jv_N84045: int64 = jgetf_PROCESS_INPUT(CommandFormInputProcessor__uget_gameInputStrings(this)) local jv_N84064: int64 = l_e in jm_put_4__hSOSU(jv_N84010, jv_N84023, jv_N84042, jv_N84045, jv_N84064) end)
+            local _ = (do local jv_N88602: int64 = CommandFormInputProcessor__uget_logUtil(this) local jv_N88615: int64 = jgetf_EXCEPTION(CommandFormInputProcessor__uget_commonStrings(this)) local jv_N88634: int64 = this local jv_N88637: int64 = jgetf_PROCESS_INPUT(CommandFormInputProcessor__uget_gameInputStrings(this)) local jv_N88656: int64 = l_e in jm_put_4__hSOSU(jv_N88602, jv_N88615, jv_N88634, jv_N88637, jv_N88656) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -259,7 +259,7 @@ function CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEv
                     return 0
                 end
                 if (l_index ~= ((-1))) then
-                    local _ = (do local jv_N84859: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N84877: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N84859, jv_N84877) end)
+                    local _ = (do local jv_N89451: int64 = PrimaryPlayerQueueFactory__s_getInstance_0() local jv_N89469: int64 = SelectSound__s_getInstance_0() in jm_add_1__hU__xSound(jv_N89451, jv_N89469) end)
                     if (jexc ~= 0) then
                         return 0
                     end
@@ -281,7 +281,7 @@ function CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEv
             end
             if (CommandFormInputProcessor__uget_hasPressed(this) ~= 0) then
                 if (not (jm_isTimeTNT_0(CommandFormInputProcessor__uget_doubleClickTimeHelper(this)) ~= 0)) then
-                    local _ = (do local jv_N85096: int64 = CommandFormInputProcessor__uget_logUtil(this) local jv_N85109: int64 = jr_str("Double Press") local jv_N85113: int64 = this local jv_N85116: int64 = jgetf_PROCESS_MOTION_INPUT(CommandFormInputProcessor__uget_gameInputStrings(this)) in jm_putF_3__hSOS(jv_N85096, jv_N85109, jv_N85113, jv_N85116) end)
+                    local _ = (do local jv_N89688: int64 = CommandFormInputProcessor__uget_logUtil(this) local jv_N89701: int64 = jr_str("Double Press") local jv_N89705: int64 = this local jv_N89708: int64 = jgetf_PROCESS_MOTION_INPUT(CommandFormInputProcessor__uget_gameInputStrings(this)) in jm_putF_3__hSOS(jv_N89688, jv_N89701, jv_N89705, jv_N89708) end)
                     if (jexc ~= 0) then
                         return 0
                     end
@@ -304,6 +304,6 @@ function CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEv
     return 0
 end
 function CommandFormInputProcessor__m_toString_0(this: int64): int64
-        return jm_toString_0((do local jv_N85370: int64 = (do local jv_N85377: int64 = (do local jv_N85384: int64 = StringMaker__new_0() local jv_N85398: int64 = BasicMenuInputProcessor__m_toString_0(this) in jm_append_1__hS(jv_N85384, jv_N85398) end) local jv_N85413: int64 = CommandFormInputProcessor__uget_NAME_LABEL(this) in jm_append_1__hS(jv_N85377, jv_N85413) end) local jv_N85428: int64 = jm_toString_0(CommandFormInputProcessor__uget_form(this)) in jm_append_1__hS(jv_N85370, jv_N85428) end))
+        return jm_toString_0((do local jv_N89962: int64 = (do local jv_N89969: int64 = (do local jv_N89976: int64 = StringMaker__new_0() local jv_N89990: int64 = BasicMenuInputProcessor__m_toString_0(this) in jm_append_1__hS(jv_N89976, jv_N89990) end) local jv_N90005: int64 = CommandFormInputProcessor__uget_NAME_LABEL(this) in jm_append_1__hS(jv_N89969, jv_N90005) end) local jv_N90020: int64 = jm_toString_0(CommandFormInputProcessor__uget_form(this)) in jm_append_1__hS(jv_N89962, jv_N90020) end))
 end
 

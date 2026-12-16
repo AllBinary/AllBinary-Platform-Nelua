@@ -45,7 +45,7 @@ function PickupBehavior__initFields(this: int64): int64
 end
 function PickupBehavior__s_getNullInstance_0(): int64
     PickupBehavior__clinit()
-        if (do local jl_N72489: int64 = PickupBehavior__sget_NULL_PICKUP_BEHAVIOR() in (jl_N72489 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
+        if (do local jl_N73392: int64 = PickupBehavior__sget_NULL_PICKUP_BEHAVIOR() in (jl_N73392 == jgetf_NULL_OBJECT(NullUtil__s_getInstance_0())) end) then
             PickupBehavior__sset_NULL_PICKUP_BEHAVIOR(PickupBehavior__new_2(CollidableCompositeLayer__s_getNullInstance_0(), 0))
             if (jexc ~= 0) then
                 return 0
@@ -93,7 +93,7 @@ function PickupBehavior__m_doPickup_1__pO__xPickupProcessorInterface(this: int64
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N73125: int64 = PickupBehavior__uget_logUtil(this) local jv_N73138: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_N73154: int64 = this local jv_N73157: int64 = jr_str("doPickup") local jv_N73161: int64 = l_e in jm_put_4__hSOSU(jv_N73125, jv_N73138, jv_N73154, jv_N73157, jv_N73161) end)
+            local _ = (do local jv_N74028: int64 = PickupBehavior__uget_logUtil(this) local jv_N74041: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_N74057: int64 = this local jv_N74060: int64 = jr_str("doPickup") local jv_N74064: int64 = l_e in jm_put_4__hSOSU(jv_N74028, jv_N74041, jv_N74057, jv_N74060, jv_N74064) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -123,7 +123,7 @@ function PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface(this: in
                 if (jexc ~= 0) then
                     break
                 end
-            elseif (do local jl_N73552: int64 = jm_getPickedUpLayerType_0(l_pickedUpLayerInterfaceFactoryInterface) in (jl_N73552 == jgetf_PART(l_pickedUpLayerTypeFactory)) end) then
+            elseif (do local jl_N74455: int64 = jm_getPickedUpLayerType_0(l_pickedUpLayerInterfaceFactoryInterface) in (jl_N74455 == jgetf_PART(l_pickedUpLayerTypeFactory)) end) then
                 local l_collidableDestroyableDamageableLayer: int64 = PickupBehavior__uget_ownerLayerInterface(this)
                 jm_addPart_1__hO__xPickedUpLayerInterfaceFactoryInterface(l_collidableDestroyableDamageableLayer, l_pickedUpLayerInterfaceFactoryInterface)
                 if (jexc ~= 0) then
@@ -162,7 +162,7 @@ function PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface(this: in
 end
 function PickupBehavior__m_add_1__pO__xCountedPickedUpLayerInterfaceFactoryInterface(this: int64, p_countedPickedUpLayerInterfaceFactoryInterface: int64): int64
     local l_countedPickedUpLayerInterfaceFactoryInterface: int64 = p_countedPickedUpLayerInterfaceFactoryInterface
-        local l_partIndex: int64 = (do local jl_N74094: int64 = jm_getId_0(l_countedPickedUpLayerInterfaceFactoryInterface) in ji((jl_N74094 + PickupBehavior__uget_countedIndex(this))) end)
+        local l_partIndex: int64 = (do local jl_N74997: int64 = jm_getId_0(l_countedPickedUpLayerInterfaceFactoryInterface) in ji((jl_N74997 + PickupBehavior__uget_countedIndex(this))) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -180,7 +180,7 @@ function PickupBehavior__m_addAt_2__pOI__xCountedPickedUpLayerInterfaceFactoryIn
         if (jexc ~= 0) then
             return 0
         end
-        jm_setTotal_1__hI(l_countedLayerInterfaceFactory, (do local jl_N74368: int64 = jm_getTotal_0(l_countedLayerInterfaceFactory) in ji((jl_N74368 + jm_getTotal_0(l_countedPickedUpLayerInterfaceFactoryInterface))) end))
+        jm_setTotal_1__hI(l_countedLayerInterfaceFactory, (do local jl_N75271: int64 = jm_getTotal_0(l_countedLayerInterfaceFactory) in ji((jl_N75271 + jm_getTotal_0(l_countedPickedUpLayerInterfaceFactoryInterface))) end))
         if (jexc ~= 0) then
             return 0
         end
@@ -198,12 +198,12 @@ function PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__
         local l_countedPickedUpLayerInterfaceFactory: int64 = 0
         do
             local l_index: int64 = PickupBehavior__uget_countedIndex(this)
-            local jfirst_N74692: boolean = true
+            local jfirst_N75595: boolean = true
             while true do
-                if (not jfirst_N74692) then
+                if (not jfirst_N75595) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N74692 = false
+                jfirst_N75595 = false
                 if (not (l_index < l_size)) then
                     break
                 end
@@ -217,13 +217,13 @@ function PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__
             end
             do
                 local l_index2: int64 = jr_alen(l_pickedUpLayerTypeArray)
-                local jfirst_N74790: boolean = true
+                local jfirst_N75693: boolean = true
                 while true do
-                    jfirst_N74790 = false
+                    jfirst_N75693 = false
                     if (not (jr_predec(&l_index2) >= 0)) then
                         break
                     end
-                if (do local jl_N74801: int64 = jm_getPickedUpLayerType_0(l_countedPickedUpLayerInterfaceFactory) in (jl_N74801 == jr_aget(l_pickedUpLayerTypeArray, l_index2)) end) then
+                if (do local jl_N75704: int64 = jm_getPickedUpLayerType_0(l_countedPickedUpLayerInterfaceFactory) in (jl_N75704 == jr_aget(l_pickedUpLayerTypeArray, l_index2)) end) then
                     if (jm_getTotal_0(l_nextCountedLayerInterfaceFactory) > 0) then
                         return l_nextCountedLayerInterfaceFactory
                     end
@@ -252,12 +252,12 @@ function PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI(this: in
         local l_nextCountedLayerInterfaceFactory: int64 = 0
         do
             local l_index: int64 = PickupBehavior__uget_countedIndex(this)
-            local jfirst_N75325: boolean = true
+            local jfirst_N76228: boolean = true
             while true do
-                if (not jfirst_N75325) then
+                if (not jfirst_N76228) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N75325 = false
+                jfirst_N76228 = false
                 if (not (l_index < l_size)) then
                     break
                 end

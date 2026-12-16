@@ -118,7 +118,7 @@ function GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge(this: in
         if (jexc ~= 0) then
             return 0
         end
-        local l_value: int64 = jm_getAt_1__hU(l_smallIntegerSingletonFactory, (do local jl_N79635: int64 = jm_getValue_0(l_gauge) in ji((jl_N79635 + jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))) end))
+        local l_value: int64 = jm_getAt_1__hU(l_smallIntegerSingletonFactory, (do local jl_N75916: int64 = jm_getValue_0(l_gauge) in jladd(jl_N75916, jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end))
         if (jexc ~= 0) then
             return 0
         end
@@ -138,7 +138,7 @@ function GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge(this: in
         if (jexc ~= 0) then
             return 0
         end
-        jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getValue_0(l_gameConfiguration)))
+        jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(jm_getValue_0(l_gameConfiguration))))
         if (jexc ~= 0) then
             return 0
         end
@@ -146,11 +146,11 @@ function GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge(this: in
         if (jexc ~= 0) then
             return 0
         end
-        jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(l_value))
+        jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(l_value)))
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N79974: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N79987: int64 = jm_toString_0(l_stringBuffer) local jv_N80003: int64 = this local jv_N80006: int64 = jgetf_UPDATE(GameConfigurationUtil__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N79974, jv_N79987, jv_N80003, jv_N80006) end)
+        local _ = (do local jv_N76255: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N76268: int64 = jm_toString_0(l_stringBuffer) local jv_N76284: int64 = this local jv_N76287: int64 = jgetf_UPDATE(GameConfigurationUtil__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76255, jv_N76268, jv_N76284, jv_N76287) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -186,15 +186,15 @@ function GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge(this
         if (jexc ~= 0) then
             return 0
         end
-        jm_appendint_1__hI(l_stringBuffer, jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)))
+        jm_appendint_1__hU(l_stringBuffer, ji(jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration))))
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N80416: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N80429: int64 = jm_toString_0(l_stringBuffer) local jv_N80445: int64 = this local jv_N80448: int64 = jr_str("setDefault") in jm_putF_3__hSOS(jv_N80416, jv_N80429, jv_N80445, jv_N80448) end)
+        local _ = (do local jv_N76697: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N76710: int64 = jm_toString_0(l_stringBuffer) local jv_N76726: int64 = this local jv_N76729: int64 = jr_str("setDefault") in jm_putF_3__hSOS(jv_N76697, jv_N76710, jv_N76726, jv_N76729) end)
         if (jexc ~= 0) then
             return 0
         end
-        jm_setValue_1__hI(l_gauge, (do local jl_N80475: int64 = jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)) in ji((jl_N80475 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))) end))
+        jm_setValue_1__hU(l_gauge, (do local jl_N76756: int64 = jm_intValue_0(jm_getDefaultValue_0(l_gameConfiguration)) in jlsub(jl_N76756, jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end))
         if (jexc ~= 0) then
             return 0
         end
@@ -216,23 +216,23 @@ function GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
             return 0
         end
         if (l_gameConfiguration == jgetf_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
-            local _ = (do local jv_N80759: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N80772: int64 = jgetf_START(GameConfigurationUtil__uget_commonStrings(this)) local jv_N80791: int64 = this local jv_N80794: int64 = jr_str("updateChallange") in jm_putF_3__hSOS(jv_N80759, jv_N80772, jv_N80791, jv_N80794) end)
+            local _ = (do local jv_N77040: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N77053: int64 = jgetf_START(GameConfigurationUtil__uget_commonStrings(this)) local jv_N77072: int64 = this local jv_N77075: int64 = jr_str("updateChallange") in jm_putF_3__hSOS(jv_N77040, jv_N77053, jv_N77072, jv_N77075) end)
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N80811: int64 = jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral) local jv_N80829: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N80811, jv_N80829) end)
+            local _ = (do local jv_N77092: int64 = jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral) local jv_N77110: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N77092, jv_N77110) end)
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N80858: int64 = jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_N80876: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N80858, jv_N80876) end)
+            local _ = (do local jv_N77139: int64 = jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_N77157: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N77139, jv_N77157) end)
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N80905: int64 = jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_N80923: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N80905, jv_N80923) end)
+            local _ = (do local jv_N77186: int64 = jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_N77204: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N77186, jv_N77204) end)
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N80952: int64 = jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_N80970: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N80952, jv_N80970) end)
+            local _ = (do local jv_N77233: int64 = jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral) local jv_N77251: int64 = jm_getValue_0(l_gameConfiguration) in jm_setValue_1__hU__xInteger(jv_N77233, jv_N77251) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -242,12 +242,12 @@ function GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
             end
             do
                 local l_index: int64 = 0
-                local jfirst_N81035: boolean = true
+                local jfirst_N77316: boolean = true
                 while true do
-                    if (not jfirst_N81035) then
+                    if (not jfirst_N77316) then
                         l_index = ji((l_index + 1))
                     end
-                    jfirst_N81035 = false
+                    jfirst_N77316 = false
                     if (not (l_index < l_size)) then
                         break
                     end
@@ -266,22 +266,22 @@ function GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
                         break
                     end
                     if (l_nextGameConfiguration == jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral)) then
-                        jm_setValue_1__hI(l_gauge, (do local jl_N81698: int64 = jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) in ji((jl_N81698 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))) end))
+                        jm_setValue_1__hU(l_gauge, (do local jl_N77979: int64 = jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) in jlsub(jl_N77979, jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end))
                         if (jexc ~= 0) then
                             break
                         end
                     elseif (l_nextGameConfiguration == jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
-                        jm_setValue_1__hI(l_gauge, (do local jl_N81606: int64 = jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in ji((jl_N81606 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))) end))
+                        jm_setValue_1__hU(l_gauge, (do local jl_N77887: int64 = jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in jlsub(jl_N77887, jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end))
                         if (jexc ~= 0) then
                             break
                         end
                     elseif (l_nextGameConfiguration == jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
-                        jm_setValue_1__hI(l_gauge, (do local jl_N81514: int64 = jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in ji((jl_N81514 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))) end))
+                        jm_setValue_1__hU(l_gauge, (do local jl_N77795: int64 = jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in jlsub(jl_N77795, jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end))
                         if (jexc ~= 0) then
                             break
                         end
                     elseif (l_nextGameConfiguration == jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)) then
-                        jm_setValue_1__hI(l_gauge, (do local jl_N81422: int64 = jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in ji((jl_N81422 - jm_intValue_0(jm_getMinValue_0(l_gameConfiguration)))) end))
+                        jm_setValue_1__hU(l_gauge, (do local jl_N77703: int64 = jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))) in jlsub(jl_N77703, jm_intValue_0(jm_getMinValue_0(l_gameConfiguration))) end))
                         if (jexc ~= 0) then
                             break
                         end
@@ -296,7 +296,7 @@ function GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameC
     return 0
 end
 function GameConfigurationUtil__m_updateCompetitionValue_0(this: int64): int64
-        local _ = (do local jv_N81950: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N81963: int64 = jgetf_START(GameConfigurationUtil__uget_commonStrings(this)) local jv_N81982: int64 = this local jv_N81985: int64 = jr_str("updateCompetitionValue") in jm_putF_3__hSOS(jv_N81950, jv_N81963, jv_N81982, jv_N81985) end)
+        local _ = (do local jv_N78231: int64 = GameConfigurationUtil__uget_logUtil(this) local jv_N78244: int64 = jgetf_START(GameConfigurationUtil__uget_commonStrings(this)) local jv_N78263: int64 = this local jv_N78266: int64 = jr_str("updateCompetitionValue") in jm_putF_3__hSOS(jv_N78231, jv_N78244, jv_N78263, jv_N78266) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -304,7 +304,7 @@ function GameConfigurationUtil__m_updateCompetitionValue_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        GameConfigurationUtil__uset_COMPETITION_VALUE(this, (do local jl_N82053: int64 = (do local jl_N82057: int64 = (do local jl_N82061: int64 = jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) in ji((jl_N82061 + jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral))))) end) in ji((jl_N82057 + jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral))))) end) in ji((jl_N82053 + jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral))))) end))
+        GameConfigurationUtil__uset_COMPETITION_VALUE(this, (do local jl_N78334: int64 = (do local jl_N78338: int64 = (do local jl_N78342: int64 = jm_intValue_0(jm_getValue_0(jgetf_COLLIDE_DAMAGE(l_gameConfigurationCentral))) in jladd(jl_N78342, jm_intValue_0(jm_getValue_0(jgetf_ATTACK_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) end) in jladd(jl_N78338, jm_intValue_0(jm_getValue_0(jgetf_DURABILITY_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) end) in jladd(jl_N78334, jm_intValue_0(jm_getValue_0(jgetf_SPEED_CHALLENGE_LEVEL(l_gameConfigurationCentral)))) end))
         if (jexc ~= 0) then
             return 0
         end

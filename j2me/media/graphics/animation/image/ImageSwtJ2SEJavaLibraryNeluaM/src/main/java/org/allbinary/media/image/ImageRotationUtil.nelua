@@ -73,8 +73,8 @@ function ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: int64,
     local l_image: int64 = p_image
     local l_totalAngle: int64 = p_totalAngle
         local l_originalImage2: int64 = l_originalImage
-        if ((do local jv_N73712: int64 = ImageRotationUtil__uget_features(this) local jv_N73725: int64 = jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_N73712, jv_N73725) end) ~= 0) then
-            if (do local jl_N73759: int64 = jm_getType_0(l_image) in (jl_N73759 >= OpenGLESImage__sget_TYPE()) end) then
+        if ((do local jv_N71247: int64 = ImageRotationUtil__uget_features(this) local jv_N71260: int64 = jgetf_OPENGL(OpenGLFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_N71247, jv_N71260) end) ~= 0) then
+            if (do local jl_N71294: int64 = jm_getType_0(l_image) in (jl_N71294 >= OpenGLESImage__sget_TYPE()) end) then
                 local l_openGLESImage: int64 = SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage(l_image)
                 if (jexc ~= 0) then
                     return 0
@@ -82,7 +82,7 @@ function ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int(this: int64,
                 jsetf_angle(jgetf_openGLESImageProperties(l_openGLESImage), l_totalAngle)
                 return 0
             else
-                PreLogUtil__s_put_3__hSOS((do local jl_N73821: int64 = jr_concat(jr_concat(jr_str("OpenGL but image is: "), jr_strOf(l_image)), jr_str(" type: ")) in jr_concat(jl_N73821, jr_strOfLong(jm_getType_0(l_image))) end), this, jr_str("rotateImage"))
+                PreLogUtil__s_put_3__hSOS((do local jl_N71356: int64 = jr_concat(jr_concat(jr_str("OpenGL but image is: "), jr_strOf(l_image)), jr_str(" type: ")) in jr_concat(jl_N71356, jr_strOfLong(jm_getType_0(l_image))) end), this, jr_str("rotateImage"))
                 if (jexc ~= 0) then
                     return 0
                 end

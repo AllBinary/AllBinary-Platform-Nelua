@@ -45,7 +45,7 @@ function OpenGLESGL11ExtImage__init_3(this: int64, p_image: int64, p_bitmapFacto
         if (jexc ~= 0) then
             return 0
         end
-        OpenGLESGL11ExtImage__uset_rectangle(this, (do local jv_N75909: int64 = jm_getHeight_0(this) local jv_N75920: int64 = jm_getWidth_0(this) local jv_N75931: int64 = ji((0 - jm_getHeight_0(this))) local ja_N75900: [4]int64 = {0, jv_N75909, jv_N75920, jv_N75931} in jr_arrayOfN((@*[0]int64)(&ja_N75900), 4) end))
+        OpenGLESGL11ExtImage__uset_rectangle(this, (do local jv_N70488: int64 = jm_getHeight_0(this) local jv_N70499: int64 = jm_getWidth_0(this) local jv_N70510: int64 = ji((0 - jm_getHeight_0(this))) local ja_N70479: [4]int64 = {0, jv_N70488, jv_N70499, jv_N70510} in jr_arrayOfN((@*[0]int64)(&ja_N70479), 4) end))
         if (jexc ~= 0) then
             return 0
         end
@@ -63,11 +63,11 @@ end
 function OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent(this: int64, p_displayChangeEvent: int64): int64
     local l_displayChangeEvent: int64 = p_displayChangeEvent
         while true do
-            local _ = (do local jv_N76073: int64 = OpenGLESGL11ExtImage__uget_logUtil(this) local jv_N76086: int64 = jgetf_START(OpenGLESGL11ExtImage__uget_commonStrings(this)) local jv_N76105: int64 = this local jv_N76108: int64 = jr_str("onResize") in jm_putF_3__hSOS(jv_N76073, jv_N76086, jv_N76105, jv_N76108) end)
+            local _ = (do local jv_N70652: int64 = OpenGLESGL11ExtImage__uget_logUtil(this) local jv_N70665: int64 = jgetf_START(OpenGLESGL11ExtImage__uget_commonStrings(this)) local jv_N70684: int64 = this local jv_N70687: int64 = jr_str("onResize") in jm_putF_3__hSOS(jv_N70652, jv_N70665, jv_N70684, jv_N70687) end)
             if (jexc ~= 0) then
                 break
             end
-            OpenGLESGL11ExtImage__uset_a(this, (do local jl_N76133: int64 = jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0()) in ji((jl_N76133 - jm_getHeight_0(this))) end))
+            OpenGLESGL11ExtImage__uset_a(this, (do local jl_N70712: int64 = jm_getLastHeight_0(DisplayInfoSingleton__s_getInstance_0()) in ji((jl_N70712 - jm_getHeight_0(this))) end))
             if (jexc ~= 0) then
                 break
             end
@@ -76,7 +76,7 @@ function OpenGLESGL11ExtImage__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent
         if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N76197: int64 = OpenGLESGL11ExtImage__uget_logUtil(this) local jv_N76210: int64 = jgetf_EXCEPTION(OpenGLESGL11ExtImage__uget_commonStrings(this)) local jv_N76229: int64 = this local jv_N76232: int64 = jr_str("onResize") local jv_N76236: int64 = l_e in jm_put_4__hSOSU(jv_N76197, jv_N76210, jv_N76229, jv_N76232, jv_N76236) end)
+            local _ = (do local jv_N70776: int64 = OpenGLESGL11ExtImage__uget_logUtil(this) local jv_N70789: int64 = jgetf_EXCEPTION(OpenGLESGL11ExtImage__uget_commonStrings(this)) local jv_N70808: int64 = this local jv_N70811: int64 = jr_str("onResize") local jv_N70815: int64 = l_e in jm_put_4__hSOSU(jv_N70776, jv_N70789, jv_N70808, jv_N70811, jv_N70815) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -94,15 +94,15 @@ function OpenGLESGL11ExtImage__m_set_1__pO__xGL(this: int64, p_gl: int64): int64
         end
         local l_gl11: int64 = l_gl
         if (OpenGLESImage__m_initTexture_1__hO__xGL11(this, l_gl11) ~= 0) then
-            local _ = (do local jv_N76461: int64 = OpenGLESGL11ExtImage__uget_textureFactory(this) local jv_N76474: int64 = l_gl11 local jv_N76482: int64 = GL10__sget_GL_TEXTURE_2D() local jv_N76502: int64 = this in jm_load_6__hOIIOIZ(jv_N76461, jv_N76474, jv_N76482, 0, jv_N76502, 0, 1) end)
+            local _ = (do local jv_N71040: int64 = OpenGLESGL11ExtImage__uget_textureFactory(this) local jv_N71053: int64 = l_gl11 local jv_N71061: int64 = GL10__sget_GL_TEXTURE_2D() local jv_N71081: int64 = this in jm_load_6__hOUIOIZ(jv_N71040, jv_N71053, jv_N71061, 0, jv_N71081, 0, 1) end)
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N76530: int64 = l_gl11 local jv_N76540: int64 = GL10__sget_GL_TEXTURE_2D() local jv_N76556: int64 = GL11Ext__sget_GL_TEXTURE_CROP_RECT_OES() local jv_N76572: int64 = OpenGLESGL11ExtImage__uget_rectangle(this) in jm_glTexParameteriv_4__hIIAI(jv_N76530, jv_N76540, jv_N76556, jv_N76572, 0) end)
+            local _ = (do local jv_N71109: int64 = l_gl11 local jv_N71119: int64 = GL10__sget_GL_TEXTURE_2D() local jv_N71135: int64 = GL11Ext__sget_GL_TEXTURE_CROP_RECT_OES() local jv_N71151: int64 = OpenGLESGL11ExtImage__uget_rectangle(this) in jm_glTexParameteriv_4__hUUAI(jv_N71109, jv_N71119, jv_N71135, jv_N71151, 0) end)
             if (jexc ~= 0) then
                 return 0
             end
-            jm_glDisable_1__hI(l_gl11, GL10__sget_GL_TEXTURE_2D())
+            jm_glDisable_1__hU(l_gl11, GL10__sget_GL_TEXTURE_2D())
             if (jexc ~= 0) then
                 return 0
             end
@@ -118,20 +118,20 @@ function OpenGLESGL11ExtImage__m_draw_4__pOIII__xGL10_int_int_int(this: int64, p
     local l_x: int64 = p_x
     local l_y: int64 = p_y
     local l_z: int64 = p_z
-        jm_glEnable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
+        jm_glEnable_1__hU(l_gl, GL10__sget_GL_TEXTURE_2D())
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N76786: int64 = l_gl local jv_N76796: int64 = GL10__sget_GL_TEXTURE_2D() local jv_N76812: int64 = jgetf_textureID(OpenGLESGL11ExtImage__uget_openGLESImageProperties(this)) in jm_glBindTexture_2__hII(jv_N76786, jv_N76796, jv_N76812) end)
+        local _ = (do local jv_N71365: int64 = l_gl local jv_N71375: int64 = GL10__sget_GL_TEXTURE_2D() local jv_N71391: int64 = jgetf_textureID(OpenGLESGL11ExtImage__uget_openGLESImageProperties(this)) in jm_glBindTexture_2__hUU(jv_N71365, jv_N71375, jv_N71391) end)
         if (jexc ~= 0) then
             return 0
         end
         local l_gl11Ext: int64 = l_gl
-        local _ = (do local jv_N76902: int64 = l_gl11Ext local jv_N76912: int64 = jd2f(jl2d(l_x)) local jv_N76928: int64 = jd2f(jl2d((ji((OpenGLESGL11ExtImage__uget_a(this) - l_y))))) local jv_N76964: int64 = jd2f(jl2d(l_z)) local jv_N76980: int64 = jd2f(jl2d(jm_getWidth_0(this))) local jv_N76999: int64 = jd2f(jl2d(jm_getHeight_0(this))) in jm_glDrawTexfOES_5__hDDDDD(jv_N76902, jv_N76912, jv_N76928, jv_N76964, jv_N76980, jv_N76999) end)
+        local _ = (do local jv_N71481: int64 = l_gl11Ext local jv_N71491: int64 = jd2f(jl2d(l_x)) local jv_N71507: int64 = jd2f(jl2d((ji((OpenGLESGL11ExtImage__uget_a(this) - l_y))))) local jv_N71543: int64 = jd2f(jl2d(l_z)) local jv_N71559: int64 = jd2f(jl2d(jm_getWidth_0(this))) local jv_N71578: int64 = jd2f(jl2d(jm_getHeight_0(this))) in jm_glDrawTexfOES_5__hDDDDD(jv_N71481, jv_N71491, jv_N71507, jv_N71543, jv_N71559, jv_N71578) end)
         if (jexc ~= 0) then
             return 0
         end
-        jm_glDisable_1__hI(l_gl, GL10__sget_GL_TEXTURE_2D())
+        jm_glDisable_1__hU(l_gl, GL10__sget_GL_TEXTURE_2D())
         if (jexc ~= 0) then
             return 0
         end

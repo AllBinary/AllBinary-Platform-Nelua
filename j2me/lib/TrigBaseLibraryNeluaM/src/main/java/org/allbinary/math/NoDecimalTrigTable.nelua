@@ -4440,12 +4440,12 @@ function NoDecimalTrigTable__m_antiTan_2__pII(this: int64, p_dx: int64, p_dy: in
         if ((l_dx >= 0) and (l_dy < 0)) then
             do
                 local l_index: int64 = 180
-                local jfirst_N106635: boolean = true
+                local jfirst_N106038: boolean = true
                 while true do
-                    if (not jfirst_N106635) then
+                    if (not jfirst_N106038) then
                         l_index = ji((l_index - 1))
                     end
-                    jfirst_N106635 = false
+                    jfirst_N106038 = false
                     if (not (l_index > 90)) then
                         break
                     end
@@ -4464,12 +4464,12 @@ function NoDecimalTrigTable__m_antiTan_2__pII(this: int64, p_dx: int64, p_dy: in
         elseif ((l_dx < 0) and (l_dy <= 0)) then
             do
                 local l_index_d1: int64 = 270
-                local jfirst_N106432: boolean = true
+                local jfirst_N105835: boolean = true
                 while true do
-                    if (not jfirst_N106432) then
+                    if (not jfirst_N105835) then
                         l_index_d1 = ji((l_index_d1 - 1))
                     end
-                    jfirst_N106432 = false
+                    jfirst_N105835 = false
                     if (not (l_index_d1 > 180)) then
                         break
                     end
@@ -4484,12 +4484,12 @@ function NoDecimalTrigTable__m_antiTan_2__pII(this: int64, p_dx: int64, p_dy: in
         elseif ((l_dx < 0) and (l_dy > 0)) then
             do
                 local l_index_d2: int64 = (ji((jr_alen(NoDecimalTrigTable__uget_noDecimalTan(this)) - 1)))
-                local jfirst_N106089: boolean = true
+                local jfirst_N105492: boolean = true
                 while true do
-                    if (not jfirst_N106089) then
+                    if (not jfirst_N105492) then
                         l_index_d2 = ji((l_index_d2 - 1))
                     end
-                    jfirst_N106089 = false
+                    jfirst_N105492 = false
                     if (not (l_index_d2 > 270)) then
                         break
                     end
@@ -4508,12 +4508,12 @@ function NoDecimalTrigTable__m_antiTan_2__pII(this: int64, p_dx: int64, p_dy: in
         elseif ((l_dx >= 0) and (l_dy >= 0)) then
             do
                 local l_index_d3: int64 = 90
-                local jfirst_N105886: boolean = true
+                local jfirst_N105289: boolean = true
                 while true do
-                    if (not jfirst_N105886) then
+                    if (not jfirst_N105289) then
                         l_index_d3 = ji((l_index_d3 - 1))
                     end
-                    jfirst_N105886 = false
+                    jfirst_N105289 = false
                     if (not (l_index_d3 > 0)) then
                         break
                     end
@@ -4635,27 +4635,27 @@ function NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this: int64, p_screenX: int
         local l_angle: int64 = 0
         do
             local l_index: int64 = 0
-            local jfirst_N108493: boolean = true
+            local jfirst_N107896: boolean = true
             while true do
-                if (not jfirst_N108493) then
+                if (not jfirst_N107896) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N108493 = false
+                jfirst_N107896 = false
                 if (not (l_index < jr_alen(l_dx))) then
                     break
                 end
             do
                 local l_index2: int64 = 0
-                local jfirst_N108501: boolean = true
+                local jfirst_N107904: boolean = true
                 while true do
-                    if (not jfirst_N108501) then
+                    if (not jfirst_N107904) then
                         l_index2 = ji((l_index2 + 1))
                     end
-                    jfirst_N108501 = false
+                    jfirst_N107904 = false
                     if (not (l_index2 < jr_alen(l_dy))) then
                         break
                     end
-                l_angleOfTarget = (do local jv_N108531: int64 = this local jv_N108536: int64 = jr_aget(l_dx, l_index) local jv_N108556: int64 = jr_aget(l_dy, l_index2) in jm_antiTan_2__hII(jv_N108531, jv_N108536, jv_N108556) end)
+                l_angleOfTarget = (do local jv_N107934: int64 = this local jv_N107939: int64 = jr_aget(l_dx, l_index) local jv_N107959: int64 = jr_aget(l_dy, l_index2) in jm_antiTan_2__hII(jv_N107934, jv_N107939, jv_N107959) end)
                 if (jexc ~= 0) then
                     break
                 end
@@ -4667,7 +4667,7 @@ function NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this: int64, p_screenX: int
                 if (jexc ~= 0) then
                     break
                 end
-                PreLogUtil__s_put_3__hSOS(jm_toString_0((do local jv_N108709: int64 = (do local jv_N108716: int64 = jm_appendshort_1__hI(jm_append_1__hS((do local jv_N108737: int64 = (do local jv_N108744: int64 = (do local jv_N108751: int64 = (do local jv_N108758: int64 = jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0())), l_index), jr_str(" index2: ")), l_index2) local jv_N108856: int64 = jgetf_DX_LABEL(PositionStrings__s_getInstance_0()) in jm_append_1__hS(jv_N108758, jv_N108856) end) local jv_N108884: int64 = jr_aget(l_dx, l_index) in jm_appendint_1__hI(jv_N108751, jv_N108884) end) local jv_N108908: int64 = jgetf_DY_LABEL(PositionStrings__s_getInstance_0()) in jm_append_1__hS(jv_N108744, jv_N108908) end) local jv_N108936: int64 = jr_aget(l_dy, l_index2) in jm_appendint_1__hI(jv_N108737, jv_N108936) end), l_TARGET_ANGLE), l_angleOfTarget) local jv_N108984: int64 = jgetf_EQUALS(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N108716, jv_N108984) end) local jv_N109012: int64 = jm_getValue_0(l_angle) in jm_appendshort_1__hI(jv_N108709, jv_N109012) end)), this, l_METHOD_NAME)
+                PreLogUtil__s_put_3__hSOS(jm_toString_0((do local jv_N108112: int64 = (do local jv_N108119: int64 = jm_appendshort_1__hI(jm_append_1__hS((do local jv_N108140: int64 = (do local jv_N108147: int64 = (do local jv_N108154: int64 = (do local jv_N108161: int64 = jm_appendint_1__hI(jm_append_1__hS(jm_appendint_1__hI(jm_append_1__hS(l_stringMaker, jgetf_INDEX_LABEL(CommonLabels__s_getInstance_0())), l_index), jr_str(" index2: ")), l_index2) local jv_N108259: int64 = jgetf_DX_LABEL(PositionStrings__s_getInstance_0()) in jm_append_1__hS(jv_N108161, jv_N108259) end) local jv_N108287: int64 = jr_aget(l_dx, l_index) in jm_appendint_1__hI(jv_N108154, jv_N108287) end) local jv_N108311: int64 = jgetf_DY_LABEL(PositionStrings__s_getInstance_0()) in jm_append_1__hS(jv_N108147, jv_N108311) end) local jv_N108339: int64 = jr_aget(l_dy, l_index2) in jm_appendint_1__hI(jv_N108140, jv_N108339) end), l_TARGET_ANGLE), l_angleOfTarget) local jv_N108387: int64 = jgetf_EQUALS(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N108119, jv_N108387) end) local jv_N108415: int64 = jm_getValue_0(l_angle) in jm_appendshort_1__hI(jv_N108112, jv_N108415) end)), this, l_METHOD_NAME)
                 if (jexc ~= 0) then
                     break
                 end
@@ -4681,7 +4681,7 @@ function NoDecimalTrigTable__m_antiTanDebug_4__pIIII(this: int64, p_screenX: int
         if (jexc ~= 0) then
             return 0
         end
-        l_angleOfTarget = (do local jv_N109215: int64 = this local jv_N109220: int64 = jr_aget(l_dx, 0) local jv_N109236: int64 = jr_aget(l_dy, 0) in jm_antiTan_2__hII(jv_N109215, jv_N109220, jv_N109236) end)
+        l_angleOfTarget = (do local jv_N108618: int64 = this local jv_N108623: int64 = jr_aget(l_dx, 0) local jv_N108639: int64 = jr_aget(l_dy, 0) in jm_antiTan_2__hII(jv_N108618, jv_N108623, jv_N108639) end)
         if (jexc ~= 0) then
             return 0
         end

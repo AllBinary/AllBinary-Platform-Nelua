@@ -110,7 +110,7 @@ function RecordStoreHighScores__s_getInstance_6__pOOSSSO(p_abeClientInformation:
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N73747: int64 = RecordStoreHighScores__sget_hashTable() local jv_N73765: int64 = jm_getName_0(l_highScores) local jv_N73781: int64 = l_highScores in jm_put_2__hSO__xString_HighScores(jv_N73747, jv_N73765, jv_N73781) end)
+            local _ = (do local jv_N69847: int64 = RecordStoreHighScores__sget_hashTable() local jv_N69865: int64 = jm_getName_0(l_highScores) local jv_N69881: int64 = l_highScores in jm_put_2__hSO__xString_HighScores(jv_N69847, jv_N69865, jv_N69881) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -120,18 +120,18 @@ function RecordStoreHighScores__s_getInstance_6__pOOSSSO(p_abeClientInformation:
 end
 function RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface(this: int64, p_abeClientInformation: int64): int64
     local l_abeClientInformation: int64 = p_abeClientInformation
-        return (do local jv_N74026: int64 = RecordStoreHighScores__uget_platformRecordIdUtil(this) local jv_N74039: int64 = l_abeClientInformation local jv_N74047: int64 = jm_toString_0((do local jv_N74061: int64 = (do local jv_N74068: int64 = (do local jv_N74075: int64 = StringMaker__new_0() local jv_N74089: int64 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N74075, jv_N74089) end) local jv_N74117: int64 = jm_getName_0(this) in jm_append_1__hS(jv_N74068, jv_N74117) end) local jv_N74132: int64 = RecordStoreHighScores__uget_RECORD_ID(this) in jm_append_1__hS(jv_N74061, jv_N74132) end)) in jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(jv_N74026, jv_N74039, jv_N74047) end)
+        return (do local jv_N70126: int64 = RecordStoreHighScores__uget_platformRecordIdUtil(this) local jv_N70139: int64 = l_abeClientInformation local jv_N70147: int64 = jm_toString_0((do local jv_N70161: int64 = (do local jv_N70168: int64 = (do local jv_N70175: int64 = StringMaker__new_0() local jv_N70189: int64 = jgetf_UNDERSCORE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N70175, jv_N70189) end) local jv_N70217: int64 = jm_getName_0(this) in jm_append_1__hS(jv_N70168, jv_N70217) end) local jv_N70232: int64 = RecordStoreHighScores__uget_RECORD_ID(this) in jm_append_1__hS(jv_N70161, jv_N70232) end)) in jm_getRecordId_2__hOS__xAbeClientInformationInterface_String(jv_N70126, jv_N70139, jv_N70147) end)
 end
 function RecordStoreHighScores__m_addHighScore_1__pO__xHighScore(this: int64, p_newHighScore: int64): int64
     local l_newHighScore: int64 = p_newHighScore
         local l_recordStore: int64 = NullRecordStore__sget_NULL_RECORD_STORE()
         while true do
-            local _ = (do local jv_N74487: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74500: int64 = jm_toString_0((do local jv_N74514: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Adding HighScore: ")) local jv_N74543: int64 = jm_getScore_0(l_newHighScore) in jm_appendlong_1__hL(jv_N74514, jv_N74543) end)) local jv_N74562: int64 = this local jv_N74565: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N74487, jv_N74500, jv_N74562, jv_N74565) end)
+            local _ = (do local jv_N70587: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N70600: int64 = jm_toString_0((do local jv_N70614: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Adding HighScore: ")) local jv_N70643: int64 = jm_getScore_0(l_newHighScore) in jm_appendlong_1__hL(jv_N70614, jv_N70643) end)) local jv_N70662: int64 = this local jv_N70665: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N70587, jv_N70600, jv_N70662, jv_N70665) end)
             if (jexc ~= 0) then
                 break
             end
             if (jm_isTooManyHighScores_0(this) ~= 0) then
-                local _ = (do local jv_N74616: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74629: int64 = jr_str("Removing Lowest Score") local jv_N74633: int64 = this local jv_N74636: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N74616, jv_N74629, jv_N74633, jv_N74636) end)
+                local _ = (do local jv_N70716: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N70729: int64 = jr_str("Removing Lowest Score") local jv_N70733: int64 = this local jv_N70736: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N70716, jv_N70729, jv_N70733, jv_N70736) end)
                 if (jexc ~= 0) then
                     break
                 end
@@ -161,27 +161,27 @@ function RecordStoreHighScores__m_addHighScore_1__pO__xHighScore(this: int64, p_
         if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
             local l_e: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N74914: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74927: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74946: int64 = this local jv_N74949: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74968: int64 = l_e in jm_put_4__hSOSU(jv_N74914, jv_N74927, jv_N74946, jv_N74949, jv_N74968) end)
+            local _ = (do local jv_N71014: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N71027: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71046: int64 = this local jv_N71049: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71068: int64 = l_e in jm_put_4__hSOSU(jv_N71014, jv_N71027, jv_N71046, jv_N71049, jv_N71068) end)
             if (jexc ~= 0) then
                 return 0
             end
         elseif ((jexc ~= 0) and (jr_catch(jcid_IOException))) then
             local l_e_d1: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N75017: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N75030: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75049: int64 = this local jv_N75052: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75071: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N75017, jv_N75030, jv_N75049, jv_N75052, jv_N75071) end)
+            local _ = (do local jv_N71117: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N71130: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71149: int64 = this local jv_N71152: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71171: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N71117, jv_N71130, jv_N71149, jv_N71152, jv_N71171) end)
             if (jexc ~= 0) then
                 return 0
             end
         elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e_d2: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N75120: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N75133: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75152: int64 = this local jv_N75155: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75174: int64 = l_e_d2 in jm_put_4__hSOSU(jv_N75120, jv_N75133, jv_N75152, jv_N75155, jv_N75174) end)
+            local _ = (do local jv_N71220: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N71233: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71252: int64 = this local jv_N71255: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71274: int64 = l_e_d2 in jm_put_4__hSOSU(jv_N71220, jv_N71233, jv_N71252, jv_N71255, jv_N71274) end)
             if (jexc ~= 0) then
                 return 0
             end
         end
         do
-            local jsave_N74249: int64 = jexc
+            local jsave_N70349: int64 = jexc
             jexc = 0
             while true do
                 if (l_recordStore ~= 0) then
@@ -199,7 +199,7 @@ function RecordStoreHighScores__m_addHighScore_1__pO__xHighScore(this: int64, p_
             if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
                 local l_e_d3: int64 = jexc
                 jexc = 0
-                local _ = (do local jv_N74383: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74396: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74415: int64 = this local jv_N74418: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74437: int64 = l_e_d3 in jm_put_4__hSOSU(jv_N74383, jv_N74396, jv_N74415, jv_N74418, jv_N74437) end)
+                local _ = (do local jv_N70483: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N70496: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N70515: int64 = this local jv_N70518: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N70537: int64 = l_e_d3 in jm_put_4__hSOSU(jv_N70483, jv_N70496, jv_N70515, jv_N70518, jv_N70537) end)
                 if (jexc ~= 0) then
                     return 0
                 end
@@ -208,7 +208,7 @@ function RecordStoreHighScores__m_addHighScore_1__pO__xHighScore(this: int64, p_
                 return 0
             end
             if (jexc == 0) then
-                jexc = jsave_N74249
+                jexc = jsave_N70349
             end
         end
         if (jexc ~= 0) then
@@ -223,12 +223,12 @@ function RecordStoreHighScores__m_removeLowestHighScore_0(this: int64): int64
             if (jexc ~= 0) then
                 break
             end
-            local l_recordEnum: int64 = (do local jv_N75619: int64 = l_recordStore local jv_N75629: int64 = NullRecordFilter__sget_NULL_RECORD_FILTER() local jv_N75645: int64 = NullRecordComparator__sget_NULL_RECORD_COMPARATOR() in jm_enumerateRecords_3__hUUZ(jv_N75619, jv_N75629, jv_N75645, 1) end)
+            local l_recordEnum: int64 = (do local jv_N71719: int64 = l_recordStore local jv_N71729: int64 = NullRecordFilter__sget_NULL_RECORD_FILTER() local jv_N71745: int64 = NullRecordComparator__sget_NULL_RECORD_COMPARATOR() in jm_enumerateRecords_3__hUUZ(jv_N71719, jv_N71729, jv_N71745, 1) end)
             if (jexc ~= 0) then
                 break
             end
             local l_scoreComparator: int64 = (RecordStoreHighScores__uget_recordComparatorInterface(this))
-            local l_bestHighScore: int64 = (do local jv_N75777: int64 = jr_str("none") local jv_N75781: int64 = GameInfo__sget_NONE() local jv_N75797: int64 = jm_getBestScore_0(l_scoreComparator) in HighScore__new_4(((-1)), jv_N75777, jv_N75781, jv_N75797) end)
+            local l_bestHighScore: int64 = (do local jv_N71877: int64 = jr_str("none") local jv_N71881: int64 = GameInfo__sget_NONE() local jv_N71897: int64 = jm_getBestScore_0(l_scoreComparator) in HighScore__new_4(((-1)), jv_N71877, jv_N71881, jv_N71897) end)
             if (jexc ~= 0) then
                 break
             end
@@ -265,7 +265,7 @@ function RecordStoreHighScores__m_removeLowestHighScore_0(this: int64): int64
                     if (jexc ~= 0) then
                         break
                     end
-                    if (do local jl_N76314: int64 = (do local jv_N76325: int64 = RecordStoreHighScores__uget_recordComparatorInterface(this) local jv_N76338: int64 = jm_getAsBytes_0(l_nextCurrentHighScore) local jv_N76354: int64 = jm_getAsBytes_0(l_bestHighScore) in jm_compare_2__hUU__xbyteA_byteA(jv_N76325, jv_N76338, jv_N76354) end) in (jl_N76314 == RecordComparator__sget_FOLLOWS()) end) then
+                    if (do local jl_N72414: int64 = (do local jv_N72425: int64 = RecordStoreHighScores__uget_recordComparatorInterface(this) local jv_N72438: int64 = jm_getAsBytes_0(l_nextCurrentHighScore) local jv_N72454: int64 = jm_getAsBytes_0(l_bestHighScore) in jm_compare_2__hUU__xbyteA_byteA(jv_N72425, jv_N72438, jv_N72454) end) in (jl_N72414 == RecordComparator__sget_FOLLOWS()) end) then
                         l_bestHighScore = l_nextCurrentHighScore
                     end
                 end
@@ -274,7 +274,7 @@ function RecordStoreHighScores__m_removeLowestHighScore_0(this: int64): int64
                 break
             end
             if (jm_getId_0(l_bestHighScore) ~= ((-1))) then
-                local _ = (do local jv_N76492: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N76505: int64 = jm_toString_0((do local jv_N76519: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Removing Lowest HighScore: ")) local jv_N76548: int64 = jm_getScore_0(l_bestHighScore) in jm_appendlong_1__hL(jv_N76519, jv_N76548) end)) local jv_N76567: int64 = this local jv_N76570: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N76492, jv_N76505, jv_N76567, jv_N76570) end)
+                local _ = (do local jv_N72592: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N72605: int64 = jm_toString_0((do local jv_N72619: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Removing Lowest HighScore: ")) local jv_N72648: int64 = jm_getScore_0(l_bestHighScore) in jm_appendlong_1__hL(jv_N72619, jv_N72648) end)) local jv_N72667: int64 = this local jv_N72670: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) in jm_putF_3__hSOS(jv_N72592, jv_N72605, jv_N72667, jv_N72670) end)
                 if (jexc ~= 0) then
                     break
                 end
@@ -288,20 +288,20 @@ function RecordStoreHighScores__m_removeLowestHighScore_0(this: int64): int64
         if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
             local l_e: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N76656: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N76669: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N76688: int64 = this local jv_N76691: int64 = jr_str("removeLowestHighScore") local jv_N76695: int64 = l_e in jm_put_4__hSOSU(jv_N76656, jv_N76669, jv_N76688, jv_N76691, jv_N76695) end)
+            local _ = (do local jv_N72756: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N72769: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N72788: int64 = this local jv_N72791: int64 = jr_str("removeLowestHighScore") local jv_N72795: int64 = l_e in jm_put_4__hSOSU(jv_N72756, jv_N72769, jv_N72788, jv_N72791, jv_N72795) end)
             if (jexc ~= 0) then
                 return 0
             end
         elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e_d1: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N76744: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N76757: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N76776: int64 = this local jv_N76779: int64 = jr_str("removeLowestHighScore") local jv_N76783: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N76744, jv_N76757, jv_N76776, jv_N76779, jv_N76783) end)
+            local _ = (do local jv_N72844: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N72857: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N72876: int64 = this local jv_N72879: int64 = jr_str("removeLowestHighScore") local jv_N72883: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N72844, jv_N72857, jv_N72876, jv_N72879, jv_N72883) end)
             if (jexc ~= 0) then
                 return 0
             end
         end
         do
-            local jsave_N75331: int64 = jexc
+            local jsave_N71431: int64 = jexc
             jexc = 0
             while true do
                 if (l_recordStore ~= 0) then
@@ -319,7 +319,7 @@ function RecordStoreHighScores__m_removeLowestHighScore_0(this: int64): int64
             if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
                 local l_e_d2: int64 = jexc
                 jexc = 0
-                local _ = (do local jv_N75450: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N75463: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75482: int64 = this local jv_N75485: int64 = jr_str("removeLowestHighScore") local jv_N75489: int64 = l_e_d2 in jm_put_4__hSOSU(jv_N75450, jv_N75463, jv_N75482, jv_N75485, jv_N75489) end)
+                local _ = (do local jv_N71550: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N71563: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N71582: int64 = this local jv_N71585: int64 = jr_str("removeLowestHighScore") local jv_N71589: int64 = l_e_d2 in jm_put_4__hSOSU(jv_N71550, jv_N71563, jv_N71582, jv_N71585, jv_N71589) end)
                 if (jexc ~= 0) then
                     return 0
                 end
@@ -328,7 +328,7 @@ function RecordStoreHighScores__m_removeLowestHighScore_0(this: int64): int64
                 return 0
             end
             if (jexc == 0) then
-                jexc = jsave_N75331
+                jexc = jsave_N71431
             end
         end
         if (jexc ~= 0) then
@@ -347,7 +347,7 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
             if (jexc ~= 0) then
                 break
             end
-            local l_recordEnum: int64 = (do local jv_N77246: int64 = l_recordStore local jv_N77256: int64 = NullRecordFilter__sget_NULL_RECORD_FILTER() local jv_N77272: int64 = NullRecordComparator__sget_NULL_RECORD_COMPARATOR() in jm_enumerateRecords_3__hUUZ(jv_N77246, jv_N77256, jv_N77272, 1) end)
+            local l_recordEnum: int64 = (do local jv_N73346: int64 = l_recordStore local jv_N73356: int64 = NullRecordFilter__sget_NULL_RECORD_FILTER() local jv_N73372: int64 = NullRecordComparator__sget_NULL_RECORD_COMPARATOR() in jm_enumerateRecords_3__hUUZ(jv_N73346, jv_N73356, jv_N73372, 1) end)
             if (jexc ~= 0) then
                 break
             end
@@ -396,12 +396,12 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
                         local l_lastIndex: int64 = l_size
                         do
                             local l_index: int64 = 0
-                            local jfirst_N77925: boolean = true
+                            local jfirst_N74025: boolean = true
                             while true do
-                                if (not jfirst_N77925) then
+                                if (not jfirst_N74025) then
                                     l_index = ji((l_index + 1))
                                 end
-                                jfirst_N77925 = false
+                                jfirst_N74025 = false
                                 if (not (l_index < l_size)) then
                                     break
                                 end
@@ -409,7 +409,7 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
                             if (jexc ~= 0) then
                                 break
                             end
-                            if (do local jl_N78010: int64 = (do local jv_N78021: int64 = RecordStoreHighScores__uget_recordComparatorInterface(this) local jv_N78034: int64 = jm_getAsBytes_0(l_newHighScore) local jv_N78050: int64 = jm_getAsBytes_0(l_highScore) in jm_compare_2__hUU__xbyteA_byteA(jv_N78021, jv_N78034, jv_N78050) end) in (jl_N78010 == RecordComparator__sget_PRECEDES()) end) then
+                            if (do local jl_N74110: int64 = (do local jv_N74121: int64 = RecordStoreHighScores__uget_recordComparatorInterface(this) local jv_N74134: int64 = jm_getAsBytes_0(l_newHighScore) local jv_N74150: int64 = jm_getAsBytes_0(l_highScore) in jm_compare_2__hUU__xbyteA_byteA(jv_N74121, jv_N74134, jv_N74150) end) in (jl_N74110 == RecordComparator__sget_PRECEDES()) end) then
                                 l_lastIndex = l_index
                                 break
                             end
@@ -427,7 +427,7 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
                     if ((jexc ~= 0) and (jr_catch(jcid_EOFException))) then
                         local l_e: int64 = jexc
                         jexc = 0
-                        local _ = (do local jv_N78256: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N78269: int64 = jr_str("EOF") local jv_N78273: int64 = this local jv_N78276: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78295: int64 = l_e in jm_put_4__hSOSU(jv_N78256, jv_N78269, jv_N78273, jv_N78276, jv_N78295) end)
+                        local _ = (do local jv_N74356: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74369: int64 = jr_str("EOF") local jv_N74373: int64 = this local jv_N74376: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74395: int64 = l_e in jm_put_4__hSOSU(jv_N74356, jv_N74369, jv_N74373, jv_N74376, jv_N74395) end)
                         if (jexc ~= 0) then
                             break
                         end
@@ -449,34 +449,34 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
         if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreNotFoundException))) then
             local l_e_d1: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N78388: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N78401: int64 = jr_str("No High Scores") local jv_N78405: int64 = this local jv_N78408: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78427: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N78388, jv_N78401, jv_N78405, jv_N78408, jv_N78427) end)
+            local _ = (do local jv_N74488: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74501: int64 = jr_str("No High Scores") local jv_N74505: int64 = this local jv_N74508: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74527: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N74488, jv_N74501, jv_N74505, jv_N74508, jv_N74527) end)
             if (jexc ~= 0) then
                 return 0
             end
         elseif ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
             local l_e_d2: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N78476: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N78489: int64 = jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78508: int64 = this local jv_N78511: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78530: int64 = l_e_d2 in jm_put_4__hSOSU(jv_N78476, jv_N78489, jv_N78508, jv_N78511, jv_N78530) end)
+            local _ = (do local jv_N74576: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74589: int64 = jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74608: int64 = this local jv_N74611: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74630: int64 = l_e_d2 in jm_put_4__hSOSU(jv_N74576, jv_N74589, jv_N74608, jv_N74611, jv_N74630) end)
             if (jexc ~= 0) then
                 return 0
             end
         elseif ((jexc ~= 0) and (jr_catch(jcid_IOException))) then
             local l_e_d3: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N78579: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N78592: int64 = jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78611: int64 = this local jv_N78614: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78633: int64 = l_e_d3 in jm_put_4__hSOSU(jv_N78579, jv_N78592, jv_N78611, jv_N78614, jv_N78633) end)
+            local _ = (do local jv_N74679: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74692: int64 = jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74711: int64 = this local jv_N74714: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74733: int64 = l_e_d3 in jm_put_4__hSOSU(jv_N74679, jv_N74692, jv_N74711, jv_N74714, jv_N74733) end)
             if (jexc ~= 0) then
                 return 0
             end
         elseif ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e_d4: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N78682: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N78695: int64 = jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78714: int64 = this local jv_N78717: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N78736: int64 = l_e_d4 in jm_put_4__hSOSU(jv_N78682, jv_N78695, jv_N78714, jv_N78717, jv_N78736) end)
+            local _ = (do local jv_N74782: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74795: int64 = jgetf_UNKNOWN(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74814: int64 = this local jv_N74817: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N74836: int64 = l_e_d4 in jm_put_4__hSOSU(jv_N74782, jv_N74795, jv_N74814, jv_N74817, jv_N74836) end)
             if (jexc ~= 0) then
                 return 0
             end
         end
         do
-            local jsave_N76894: int64 = jexc
+            local jsave_N72994: int64 = jexc
             jexc = 0
             while true do
                 if (l_recordStore ~= 0) then
@@ -494,7 +494,7 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
             if ((jexc ~= 0) and (jr_catch(jcid_RecordStoreException))) then
                 local l_e_d5: int64 = jexc
                 jexc = 0
-                local _ = (do local jv_N77028: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N77041: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N77060: int64 = this local jv_N77063: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N77082: int64 = l_e_d5 in jm_put_4__hSOSU(jv_N77028, jv_N77041, jv_N77060, jv_N77063, jv_N77082) end)
+                local _ = (do local jv_N73128: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N73141: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N73160: int64 = this local jv_N73163: int64 = jgetf_LOAD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N73182: int64 = l_e_d5 in jm_put_4__hSOSU(jv_N73128, jv_N73141, jv_N73160, jv_N73163, jv_N73182) end)
                 if (jexc ~= 0) then
                     return 0
                 end
@@ -503,7 +503,7 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
                 return 0
             end
             if (jexc == 0) then
-                jexc = jsave_N76894
+                jexc = jsave_N72994
             end
         end
         if (jexc ~= 0) then
@@ -512,10 +512,10 @@ function RecordStoreHighScores__m_load_0(this: int64): int64
     return 0
 end
 function RecordStoreHighScores__m_isTooManyHighScores_0(this: int64): int64
-        if ((jm_getList_0(this) ~= 0) and (do local jl_N78834: int64 = jm_size_0(jm_getList_0(this)) in (jl_N78834 < RecordStoreHighScores__uget_MAXHIGHSCORES(this)) end)) then
+        if ((jm_getList_0(this) ~= 0) and (do local jl_N74934: int64 = jm_size_0(jm_getList_0(this)) in (jl_N74934 < RecordStoreHighScores__uget_MAXHIGHSCORES(this)) end)) then
             return 0
         else
-            local _ = (do local jv_N78885: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N78898: int64 = jm_toString_0((do local jv_N78912: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("HighScores RecordStore Max Reached: ")) local jv_N78941: int64 = RecordStoreHighScores__uget_MAXHIGHSCORES(this) in jm_appendint_1__hI(jv_N78912, jv_N78941) end)) local jv_N78955: int64 = this local jv_N78958: int64 = jr_str("isTooManyHighScores") in jm_putF_3__hSOS(jv_N78885, jv_N78898, jv_N78955, jv_N78958) end)
+            local _ = (do local jv_N74985: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N74998: int64 = jm_toString_0((do local jv_N75012: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("HighScores RecordStore Max Reached: ")) local jv_N75041: int64 = RecordStoreHighScores__uget_MAXHIGHSCORES(this) in jm_appendint_1__hI(jv_N75012, jv_N75041) end)) local jv_N75055: int64 = this local jv_N75058: int64 = jr_str("isTooManyHighScores") in jm_putF_3__hSOS(jv_N74985, jv_N74998, jv_N75055, jv_N75058) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -531,9 +531,9 @@ function RecordStoreHighScores__m_isBestScore_1__pO__xHighScore(this: int64, p_n
                 if (jexc ~= 0) then
                     break
                 end
-                local jreturn_N79475: int64 = 1
+                local jreturn_N75575: int64 = 1
                 if jexc ~= 0 then break end
-                return jreturn_N79475
+                return jreturn_N75575
             else
                 local l_list: int64 = jm_getList_0(this)
                 if (jexc ~= 0) then
@@ -545,12 +545,12 @@ function RecordStoreHighScores__m_isBestScore_1__pO__xHighScore(this: int64, p_n
                 end
                 do
                     local l_index: int64 = 0
-                    local jfirst_N79148: boolean = true
+                    local jfirst_N75248: boolean = true
                     while true do
-                        if (not jfirst_N79148) then
+                        if (not jfirst_N75248) then
                             l_index = ji((l_index + 1))
                         end
-                        jfirst_N79148 = false
+                        jfirst_N75248 = false
                         if (not (l_index < l_size)) then
                             break
                         end
@@ -558,14 +558,14 @@ function RecordStoreHighScores__m_isBestScore_1__pO__xHighScore(this: int64, p_n
                     if (jexc ~= 0) then
                         break
                     end
-                    if (do local jl_N79233: int64 = (do local jv_N79244: int64 = RecordStoreHighScores__uget_recordComparatorInterface(this) local jv_N79257: int64 = jm_getAsBytes_0(l_newHighScore) local jv_N79273: int64 = jm_getAsBytes_0(l_highScore) in jm_compare_2__hUU__xbyteA_byteA(jv_N79244, jv_N79257, jv_N79273) end) in (jl_N79233 == RecordComparator__sget_FOLLOWS()) end) then
+                    if (do local jl_N75333: int64 = (do local jv_N75344: int64 = RecordStoreHighScores__uget_recordComparatorInterface(this) local jv_N75357: int64 = jm_getAsBytes_0(l_newHighScore) local jv_N75373: int64 = jm_getAsBytes_0(l_highScore) in jm_compare_2__hUU__xbyteA_byteA(jv_N75344, jv_N75357, jv_N75373) end) in (jl_N75333 == RecordComparator__sget_FOLLOWS()) end) then
                         jm_putF_3__hSOS(RecordStoreHighScores__uget_logUtil(this), jr_str("Obtained a High Score"), this, jr_str("isBestScore"))
                         if (jexc ~= 0) then
                             break
                         end
-                        local jreturn_N79354: int64 = 1
+                        local jreturn_N75454: int64 = 1
                         if jexc ~= 0 then break end
-                        return jreturn_N79354
+                        return jreturn_N75454
                     end
                     end
                 end
@@ -577,14 +577,14 @@ function RecordStoreHighScores__m_isBestScore_1__pO__xHighScore(this: int64, p_n
             if (jexc ~= 0) then
                 break
             end
-            local jreturn_N79527: int64 = 0
+            local jreturn_N75627: int64 = 0
             if jexc ~= 0 then break end
-            return jreturn_N79527
+            return jreturn_N75627
         end
         if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
             local l_e: int64 = jexc
             jexc = 0
-            local _ = (do local jv_N79557: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N79570: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N79589: int64 = this local jv_N79592: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N79611: int64 = l_e in jm_put_4__hSOSU(jv_N79557, jv_N79570, jv_N79589, jv_N79592, jv_N79611) end)
+            local _ = (do local jv_N75657: int64 = RecordStoreHighScores__uget_logUtil(this) local jv_N75670: int64 = jgetf_EXCEPTION(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75689: int64 = this local jv_N75692: int64 = jgetf_ADD(RecordStoreHighScores__uget_commonStrings(this)) local jv_N75711: int64 = l_e in jm_put_4__hSOSU(jv_N75657, jv_N75670, jv_N75689, jv_N75692, jv_N75711) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -617,12 +617,12 @@ function RecordStoreHighScores__m_toString_0(this: int64): int64
         end
         do
             local l_index: int64 = 0
-            local jfirst_N79899: boolean = true
+            local jfirst_N75999: boolean = true
             while true do
-                if (not jfirst_N79899) then
+                if (not jfirst_N75999) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N79899 = false
+                jfirst_N75999 = false
                 if (not (l_index < l_size)) then
                     break
                 end

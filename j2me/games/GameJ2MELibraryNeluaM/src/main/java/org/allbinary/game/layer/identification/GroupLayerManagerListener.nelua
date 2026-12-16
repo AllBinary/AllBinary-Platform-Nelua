@@ -80,12 +80,12 @@ function GroupLayerManagerListener__m_clear_0(this: int64): int64
         end
         do
             local l_index: int64 = ji((l_size - 1))
-            local jfirst_N72567: boolean = true
+            local jfirst_N81902: boolean = true
             while true do
-                if (not jfirst_N72567) then
+                if (not jfirst_N81902) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N72567 = false
+                jfirst_N81902 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -114,7 +114,7 @@ function GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInt
 end
 function GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup(this: int64, p_groupInterface: int64): int64
     local l_groupInterface: int64 = p_groupInterface
-        local l_id: int64 = jm_getGroupId_0(l_groupInterface)
+        local l_id: int64 = ji(jm_getGroupId_0(l_groupInterface))
         if (jexc ~= 0) then
             return 0
         end
@@ -122,7 +122,7 @@ function GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup(this: int64, p_
 end
 function GroupLayerManagerListener__m_getList_1__pO__xGroup(this: int64, p_groupInterface: int64): int64
     local l_groupInterface: int64 = p_groupInterface
-        local l_id: int64 = jm_getGroupId_0(l_groupInterface)
+        local l_id: int64 = ji(jm_getGroupId_0(l_groupInterface))
         if (jexc ~= 0) then
             return 0
         end
@@ -150,7 +150,7 @@ function GroupLayerManagerListener__m_getGroupSizeById_1__pI(this: int64, p_grou
 end
 function GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup(this: int64, p_groupInterface: int64): int64
     local l_groupInterface: int64 = p_groupInterface
-        local l_id: int64 = jm_getGroupId_0(l_groupInterface)
+        local l_id: int64 = ji(jm_getGroupId_0(l_groupInterface))
         if (jexc ~= 0) then
             return 0
         end
@@ -160,12 +160,12 @@ function GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup(this:
         end
         do
             local l_index: int64 = ji((l_size - 1))
-            local jfirst_N73600: boolean = true
+            local jfirst_N82935: boolean = true
             while true do
-                if (not jfirst_N73600) then
+                if (not jfirst_N82935) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N73600 = false
+                jfirst_N82935 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -175,7 +175,7 @@ function GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup(this:
                     break
                 end
                 if (l_groupSize ~= 0) then
-                    local _ = (do local jv_N73717: int64 = GroupLayerManagerListener__uget_logUtil(this) local jv_N73730: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Group Size: ")), l_groupSize)) local jv_N73784: int64 = this local jv_N73787: int64 = jr_str("areAllOtherGroupsEmpty") in jm_putF_3__hSOS(jv_N73717, jv_N73730, jv_N73784, jv_N73787) end)
+                    local _ = (do local jv_N83052: int64 = GroupLayerManagerListener__uget_logUtil(this) local jv_N83065: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("Group Size: ")), l_groupSize)) local jv_N83119: int64 = this local jv_N83122: int64 = jr_str("areAllOtherGroupsEmpty") in jm_putF_3__hSOS(jv_N83052, jv_N83065, jv_N83119, jv_N83122) end)
                     if (jexc ~= 0) then
                         break
                     end
@@ -201,12 +201,12 @@ function GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList(thi
         local l_groupId: int64 = 0
         do
             local l_index: int64 = ji((l_size - 1))
-            local jfirst_N74072: boolean = true
+            local jfirst_N83407: boolean = true
             while true do
-                if (not jfirst_N74072) then
+                if (not jfirst_N83407) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N74072 = false
+                jfirst_N83407 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -217,12 +217,12 @@ function GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList(thi
             local l_size2: int64 = jr_alen(l_groupInterfaceArray)
             do
                 local l_index2: int64 = 0
-                local jfirst_N74188: boolean = true
+                local jfirst_N83523: boolean = true
                 while true do
-                    if (not jfirst_N74188) then
+                    if (not jfirst_N83523) then
                         l_index2 = ji((l_index2 + 1))
                     end
-                    jfirst_N74188 = false
+                    jfirst_N83523 = false
                     if (not (l_index2 < l_size2)) then
                         break
                     end
@@ -230,7 +230,7 @@ function GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList(thi
                 if (jexc ~= 0) then
                     break
                 end
-                l_groupId = jm_getGroupId_0(l_groupInterface)
+                l_groupId = ji(jm_getGroupId_0(l_groupInterface))
                 if (jexc ~= 0) then
                     break
                 end
@@ -258,12 +258,12 @@ function GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicAr
         end
         do
             local l_index: int64 = ji((l_size - 1))
-            local jfirst_N74589: boolean = true
+            local jfirst_N83924: boolean = true
             while true do
-                if (not jfirst_N74589) then
+                if (not jfirst_N83924) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N74589 = false
+                jfirst_N83924 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -286,7 +286,7 @@ end
 function GroupLayerManagerListener__m_init_1__pI(this: int64, p_total: int64): int64
     local l_total: int64 = p_total
         while (jm_size_0(GroupLayerManagerListener__uget_list(this)) <= ji((l_total + 1))) do
-            local _ = (do local jv_N74910: int64 = GroupLayerManagerListener__uget_list(this) local jv_N74923: int64 = BasicArrayListD__new_0() in jm_add_1__hO__xBasicArrayListD(jv_N74910, jv_N74923) end)
+            local _ = (do local jv_N84245: int64 = GroupLayerManagerListener__uget_list(this) local jv_N84258: int64 = BasicArrayListD__new_0() in jm_add_1__hO__xBasicArrayListD(jv_N84245, jv_N84258) end)
             if (jexc ~= 0) then
                 break
             end
@@ -319,16 +319,16 @@ function GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerMan
         local l_groupList: int64 = 0
         do
             local l_index: int64 = 0
-            local jfirst_N75341: boolean = true
+            local jfirst_N84676: boolean = true
             while true do
-                if (not jfirst_N75341) then
+                if (not jfirst_N84676) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N75341 = false
+                jfirst_N84676 = false
                 if (not (l_index < l_size)) then
                     break
                 end
-            l_id = jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index))
+            l_id = ji(jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index)))
             if (jexc ~= 0) then
                 break
             end
@@ -337,7 +337,7 @@ function GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerMan
                 break
             end
             if (l_groupList == 0) then
-                local _ = (do local jv_N75496: int64 = GroupLayerManagerListener__uget_logUtil(this) local jv_N75509: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("id: ")), l_id)) local jv_N75563: int64 = this local jv_N75566: int64 = jr_str("onCreateLayerManagerEvent") in jm_putF_3__hSOS(jv_N75496, jv_N75509, jv_N75563, jv_N75566) end)
+                local _ = (do local jv_N84831: int64 = GroupLayerManagerListener__uget_logUtil(this) local jv_N84844: int64 = jm_toString_0(jm_appendint_1__hI(jm_append_1__hS(StringMaker__new_0(), jr_str("id: ")), l_id)) local jv_N84898: int64 = this local jv_N84901: int64 = jr_str("onCreateLayerManagerEvent") in jm_putF_3__hSOS(jv_N84831, jv_N84844, jv_N84898, jv_N84901) end)
                 if (jexc ~= 0) then
                     break
                 end
@@ -371,16 +371,16 @@ function GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerMan
         local l_groupList: int64 = 0
         do
             local l_index: int64 = 0
-            local jfirst_N76006: boolean = true
+            local jfirst_N85341: boolean = true
             while true do
-                if (not jfirst_N76006) then
+                if (not jfirst_N85341) then
                     l_index = ji((l_index + 1))
                 end
-                jfirst_N76006 = false
+                jfirst_N85341 = false
                 if (not (l_index < l_size)) then
                     break
                 end
-            l_id = jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index))
+            l_id = ji(jm_getGroupId_0(jr_aget(l_groupInterfaceArray, l_index)))
             if (jexc ~= 0) then
                 break
             end
@@ -419,12 +419,12 @@ function GroupLayerManagerListener__m_log_0(this: int64): int64
         end
         do
             local l_index: int64 = ji((l_size - 1))
-            local jfirst_N76544: boolean = true
+            local jfirst_N85879: boolean = true
             while true do
-                if (not jfirst_N76544) then
+                if (not jfirst_N85879) then
                     l_index = ji((l_index - 1))
                 end
-                jfirst_N76544 = false
+                jfirst_N85879 = false
                 if (not (l_index >= 0)) then
                     break
                 end
@@ -461,7 +461,7 @@ function GroupLayerManagerListener__m_log_0(this: int64): int64
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N76912: int64 = GroupLayerManagerListener__uget_logUtil(this) local jv_N76925: int64 = jm_toString_0(l_stringBuffer) local jv_N76941: int64 = this local jv_N76944: int64 = jr_str("log") in jm_putF_3__hSOS(jv_N76912, jv_N76925, jv_N76941, jv_N76944) end)
+        local _ = (do local jv_N86247: int64 = GroupLayerManagerListener__uget_logUtil(this) local jv_N86260: int64 = jm_toString_0(l_stringBuffer) local jv_N86276: int64 = this local jv_N86279: int64 = jr_str("log") in jm_putF_3__hSOS(jv_N86247, jv_N86260, jv_N86276, jv_N86279) end)
         if (jexc ~= 0) then
             return 0
         end

@@ -90,7 +90,7 @@ function AllBinaryMediaManager__s_init_1__pO(p_soundsFactoryInterface: int64): i
         if (jexc ~= 0) then
             return 0
         end
-        local _ = (do local jv_N76479: int64 = l_logUtil local jv_N76489: int64 = jgetf_START(l_commonString) local jv_N76505: int64 = AllBinaryMediaManager__sget_THIS() local jv_N76521: int64 = jgetf_INIT(l_commonString) in jm_putF_3__hSSS(jv_N76479, jv_N76489, jv_N76505, jv_N76521) end)
+        local _ = (do local jv_N74189: int64 = l_logUtil local jv_N74199: int64 = jgetf_START(l_commonString) local jv_N74215: int64 = AllBinaryMediaManager__sget_THIS() local jv_N74231: int64 = jgetf_INIT(l_commonString) in jm_putF_3__hSSS(jv_N74189, jv_N74199, jv_N74215, jv_N74231) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -125,8 +125,8 @@ function AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: int64): int64
     AllBinaryMediaManager__clinit()
     local l_resource: int64 = p_resource
         if (((l_resource ~= 0) and (Manager__sget_TONE_DEVICE_LOCATOR() ~= 0)) and (jm_startsWith_1__hS(l_resource, Manager__sget_TONE_DEVICE_LOCATOR()) ~= 0)) then
-            return (do local jv_N77480: int64 = ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())) local jv_N77519: int64 = jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())) in AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String(jv_N77480, jv_N77519) end)
-        elseif ((do local jv_N76986: int64 = Features__s_getInstance_0() local jv_N77004: int64 = jgetf_SOUND(GameFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_N76986, jv_N77004) end) ~= 0) then
+            return (do local jv_N75190: int64 = ByteArrayInputStream__new_1(jgetf_NULL_BYTE_ARRAY(NullUtil__s_getInstance_0())) local jv_N75229: int64 = jm_getName_0(jgetf_MIME_AUDIO_TONE(AudioContentTypeDataFactory__s_getInstance_0())) in AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String(jv_N75190, jv_N75229) end)
+        elseif ((do local jv_N74696: int64 = Features__s_getInstance_0() local jv_N74714: int64 = jgetf_SOUND(GameFeatureFactory__s_getInstance_0()) in jm_isFeature_1__hU(jv_N74696, jv_N74714) end) ~= 0) then
             while true do
                 local l_inputStream: int64 = jm_getResourceAsStream_1__hS(ResourceUtil__s_getInstance_0(), l_resource)
                 if (jexc ~= 0) then
@@ -136,9 +136,9 @@ function AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: int64): int64
                 if (jexc ~= 0) then
                     break
                 end
-                local jreturn_N77200: int64 = PCClipWavPlayer__new_1(l_bufferedInputStream)
+                local jreturn_N74910: int64 = PCClipWavPlayer__new_1(l_bufferedInputStream)
                 if jexc ~= 0 then break end
-                return jreturn_N77200
+                return jreturn_N74910
             end
             if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
                 local l_e: int64 = jexc
@@ -151,7 +151,7 @@ function AllBinaryMediaManager__s_createPlayer_1__pS(p_resource: int64): int64
                 if (jexc ~= 0) then
                     return 0
                 end
-                local _ = (do local jv_N77349: int64 = l_logUtil local jv_N77359: int64 = jgetf_EXCEPTION(l_commonString) local jv_N77375: int64 = AllBinaryMediaManager__sget_THIS() local jv_N77391: int64 = AllBinaryMediaManager__uget_CREATE_PLAYER(0) local jv_N77399: int64 = l_e in jm_put_4__hSSSU(jv_N77349, jv_N77359, jv_N77375, jv_N77391, jv_N77399) end)
+                local _ = (do local jv_N75059: int64 = l_logUtil local jv_N75069: int64 = jgetf_EXCEPTION(l_commonString) local jv_N75085: int64 = AllBinaryMediaManager__sget_THIS() local jv_N75101: int64 = AllBinaryMediaManager__uget_CREATE_PLAYER(0) local jv_N75109: int64 = l_e in jm_put_4__hSSSU(jv_N75059, jv_N75069, jv_N75085, jv_N75101, jv_N75109) end)
                 if (jexc ~= 0) then
                     return 0
                 end
