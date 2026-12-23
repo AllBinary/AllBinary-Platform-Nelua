@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/EduardoBart_Nelua.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/EduardoBart_Nelua.png" width="400" alt="Eduardo Bart — Nelua"></a>
+<!-- /polyglot-cards -->
