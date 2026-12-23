@@ -17,12 +17,23 @@
 -- jclass CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface
 -- jfield CommandCurrentSelectionForm selectedAnimationArray unSelectedAnimationArray
 global CommandCurrentSelectionForm__sinit: int64 = 0
+global CommandCurrentSelectionForm__sv_BUTTON_GAP: int64 = 0
+function CommandCurrentSelectionForm__sget_BUTTON_GAP(): int64
+    CommandCurrentSelectionForm__clinit()
+    return CommandCurrentSelectionForm__sv_BUTTON_GAP
+end
+function CommandCurrentSelectionForm__sset_BUTTON_GAP(v: int64): int64
+    CommandCurrentSelectionForm__clinit()
+    CommandCurrentSelectionForm__sv_BUTTON_GAP = v
+    return v
+end
 function CommandCurrentSelectionForm__clinit(): int64
     if (CommandCurrentSelectionForm__sinit ~= 0) then
         return 0
     end
     CommandCurrentSelectionForm__sinit = 1
     ScrollCurrentSelectionForm__clinit()
+    CommandCurrentSelectionForm__sv_BUTTON_GAP = 3
     return 0
 end
 function CommandCurrentSelectionForm__initFields(this: int64): int64
@@ -35,6 +46,28 @@ function CommandCurrentSelectionForm__initFields(this: int64): int64
         return 0
     end
     return 0
+end
+function CommandCurrentSelectionForm__m_centeredLeft_1__pI(this: int64, p_width: int64): int64
+    local l_width: int64 = p_width
+        return jidiv((ji((jm_getMaxX_0(CommandCurrentSelectionForm__uget_rectangle(this)) - l_width))), 2)
+end
+function CommandCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int(this: int64, p_index: int64, p_item: int64, p_dx: int64, p_dy: int64): int64
+    local l_index: int64 = p_index
+    local l_item: int64 = p_item
+    local l_dx: int64 = p_dx
+    local l_dy: int64 = p_dy
+        local l_buttonWidth: int64 = (do local jl_N77762: int64 = (do local jl_N77766: int64 = jm_getMinimumWidth_0(l_item) in ji((jl_N77766 + CommandCurrentSelectionForm__uget_border(this))) end) in ji((jl_N77762 - CommandCurrentSelectionForm__sget_BUTTON_GAP())) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        return (do local jl_N77830: int64 = (do local jl_N77834: int64 = ji((jm_centeredLeft_1__hI(this, l_buttonWidth) - l_dx)) in ji((jl_N77834 + CommandCurrentSelectionForm__uget_halfBorder(this))) end) in ji((jl_N77830 + CommandCurrentSelectionForm__sget_BUTTON_GAP())) end)
+end
+function CommandCurrentSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int(this: int64, p_index: int64, p_item: int64, p_dx: int64, p_dy: int64): int64
+    local l_index: int64 = p_index
+    local l_item: int64 = p_item
+    local l_dx: int64 = p_dx
+    local l_dy: int64 = p_dy
+        return jm_centeredLeft_1__hU(this, (do local jl_N78039: int64 = jm_getMinimumWidth_0(l_item) in ji((jl_N78039 + CommandCurrentSelectionForm__uget_border(this))) end))
 end
 function CommandCurrentSelectionForm__init_6(this: int64, p_title: int64, p_items: int64, p_border: int64, p_moveForSmallScreen: int64, p_backgroundBasicColor: int64, p_foregroundBasicColor: int64): int64
     local l_title: int64 = p_title
@@ -86,9 +119,9 @@ function CommandCurrentSelectionForm__m_initAnimations_0(this: int64): int64
         end
         do
             local l_index: int64 = jr_alen(CommandCurrentSelectionForm__uget_selectedAnimationArray(this))
-            local jfirst_N75437: boolean = true
+            local jfirst_N78812: boolean = true
             while true do
-                jfirst_N75437 = false
+                jfirst_N78812 = false
                 if (not (jr_predec(&l_index) >= 0)) then
                     break
                 end
@@ -103,9 +136,9 @@ function CommandCurrentSelectionForm__m_initAnimations_0(this: int64): int64
         end
         do
             local l_index_d1: int64 = jr_alen(CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this))
-            local jfirst_N75551: boolean = true
+            local jfirst_N78926: boolean = true
             while true do
-                jfirst_N75551 = false
+                jfirst_N78926 = false
                 if (not (jr_predec(&l_index_d1) >= 0)) then
                     break
                 end
@@ -124,9 +157,9 @@ function CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA(this: int64
     local l_items: int64 = p_items
         do
             local l_index: int64 = jr_alen(l_items)
-            local jfirst_N75690: boolean = true
+            local jfirst_N79065: boolean = true
             while true do
-                jfirst_N75690 = false
+                jfirst_N79065 = false
                 if (not (jr_predec(&l_index) >= 0)) then
                     break
                 end
@@ -158,29 +191,29 @@ function CommandCurrentSelectionForm__m_addAt_2__pIO__xint_ABCustomItem(this: in
         if (jexc ~= 0) then
             return 0
         end
-        local l_adjustedBorder: int64 = 3
+        local l_adjustedBorder: int64 = CommandCurrentSelectionForm__sget_BUTTON_GAP()
         local l_offset: int64 = ji((0 - (ji((CommandCurrentSelectionForm__uget_halfBorder(this) + l_adjustedBorder)))))
         local l_rectWidth: int64 = ji((ji((l_width + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
         local l_rectHeight: int64 = ji((ji((l_height + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
         if ((J2MEUtil__s_isJ2ME_0() ~= 0) or (J2MEUtil__s_isHTML_0() ~= 0)) then
-            local _ = (do local jv_N76477: int64 = CommandCurrentSelectionForm__uget_selectedAnimationArray(this) local jv_N76469: int64 = l_index local jv_N76489: int64 = RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor) in jr_aset(jv_N76477, jv_N76469, jv_N76489) end)
+            local _ = (do local jv_N79864: int64 = CommandCurrentSelectionForm__uget_selectedAnimationArray(this) local jv_N79856: int64 = l_index local jv_N79876: int64 = RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor) in jr_aset(jv_N79864, jv_N79856, jv_N79876) end)
             if (jexc ~= 0) then
                 return 0
             end
         else
-            local _ = (do local jv_N76383: int64 = CommandCurrentSelectionForm__uget_selectedAnimationArray(this) local jv_N76375: int64 = l_index local jv_N76395: int64 = RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor) in jr_aset(jv_N76383, jv_N76375, jv_N76395) end)
+            local _ = (do local jv_N79770: int64 = CommandCurrentSelectionForm__uget_selectedAnimationArray(this) local jv_N79762: int64 = l_index local jv_N79782: int64 = RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_selectedButtonColor) in jr_aset(jv_N79770, jv_N79762, jv_N79782) end)
             if (jexc ~= 0) then
                 return 0
             end
         end
         l_adjustedBorder = 4
         if ((J2MEUtil__s_isJ2ME_0() ~= 0) or (J2MEUtil__s_isHTML_0() ~= 0)) then
-            local _ = (do local jv_N76731: int64 = CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this) local jv_N76723: int64 = l_index local jv_N76743: int64 = RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor) in jr_aset(jv_N76731, jv_N76723, jv_N76743) end)
+            local _ = (do local jv_N80118: int64 = CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this) local jv_N80110: int64 = l_index local jv_N80130: int64 = RectangleAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor) in jr_aset(jv_N80118, jv_N80110, jv_N80130) end)
             if (jexc ~= 0) then
                 return 0
             end
         else
-            local _ = (do local jv_N76637: int64 = CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this) local jv_N76629: int64 = l_index local jv_N76649: int64 = RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor) in jr_aset(jv_N76637, jv_N76629, jv_N76649) end)
+            local _ = (do local jv_N80024: int64 = CommandCurrentSelectionForm__uget_unSelectedAnimationArray(this) local jv_N80016: int64 = l_index local jv_N80036: int64 = RectangleFilledAdjustedAnimation__new_5(l_rectWidth, l_rectHeight, l_offset, l_offset, l_buttonColor) in jr_aset(jv_N80024, jv_N80016, jv_N80036) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -192,9 +225,9 @@ function CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItem
     local l_items: int64 = p_items
         do
             local l_index: int64 = jr_alen(l_items)
-            local jfirst_N76875: boolean = true
+            local jfirst_N80262: boolean = true
             while true do
-                jfirst_N76875 = false
+                jfirst_N80262 = false
                 if (not (jr_predec(&l_index) >= 0)) then
                     break
                 end
@@ -230,7 +263,7 @@ function CommandCurrentSelectionForm__m_updateAt_2__pIO__xint_ABCustomItem(this:
         if (jexc ~= 0) then
             return 0
         end
-        local l_adjustedBorder: int64 = 3
+        local l_adjustedBorder: int64 = CommandCurrentSelectionForm__sget_BUTTON_GAP()
         local l_offset: int64 = ji((0 - (ji((CommandCurrentSelectionForm__uget_halfBorder(this) + l_adjustedBorder)))))
         local l_rectWidth: int64 = ji((ji((l_width + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))
         local l_rectHeight: int64 = ji((ji((l_height + CommandCurrentSelectionForm__uget_border(this))) - l_adjustedBorder))

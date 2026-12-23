@@ -15,7 +15,7 @@
 -- Generated Code Do Not Modify
 -- jpackage org.allbinary.logic.system.os
 -- jclass SystemProperties extends Object
--- jfield SystemProperties OS_NAME OS_ARCH OS_VERSION USER_HOME
+-- jfield SystemProperties commonStrings OS_NAME OS_ARCH OS_VERSION USER_HOME
 global SystemProperties__sinit: int64 = 0
 global SystemProperties__sv_instance: int64 = 0
 function SystemProperties__sget_instance(): int64
@@ -37,6 +37,10 @@ function SystemProperties__clinit(): int64
     return 0
 end
 function SystemProperties__initFields(this: int64): int64
+    SystemProperties__uset_commonStrings(this, CommonStrings__s_getInstance_0())
+    if (jexc ~= 0) then
+        return 0
+    end
     SystemProperties__uset_OS_NAME(this, jr_str("os.name"))
     if (jexc ~= 0) then
         return 0
@@ -87,5 +91,133 @@ function SystemProperties__m_getVersion_0(this: int64): int64
 end
 function SystemProperties__m_getUserHomePath_0(this: int64): int64
         return System__s_getProperty_1__hS(SystemProperties__uget_USER_HOME(this))
+end
+function SystemProperties__m_getJavaHome_0(this: int64): int64
+        while true do
+            local jreturn_N67156: int64 = System__s_getProperty_1__hS(jr_str("java.java.home"))
+            if jexc ~= 0 then break end
+            return jreturn_N67156
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getJavaHome()"), l_e)
+            if (jexc ~= 0) then
+                return 0
+            end
+            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function SystemProperties__m_getTempDir_0(this: int64): int64
+        while true do
+            local jreturn_N67357: int64 = System__s_getProperty_1__hS(jr_str("java.io.tmpdir"))
+            if jexc ~= 0 then break end
+            return jreturn_N67357
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getTempDir()"), l_e)
+            if (jexc ~= 0) then
+                return 0
+            end
+            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function SystemProperties__m_getLibraryPath_0(this: int64): int64
+        while true do
+            local jreturn_N67545: int64 = System__s_getProperty_1__hS(jr_str("java.library.path"))
+            if jexc ~= 0 then break end
+            return jreturn_N67545
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getLibraryPath()"), l_e)
+            if (jexc ~= 0) then
+                return 0
+            end
+            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function SystemProperties__m_getClassPath_0(this: int64): int64
+        while true do
+            local jreturn_N67742: int64 = System__s_getProperty_1__hS(jr_str("java.class.path"))
+            if jexc ~= 0 then break end
+            return jreturn_N67742
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getClassPath()"), l_e)
+            if (jexc ~= 0) then
+                return 0
+            end
+            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function SystemProperties__m_getUserHome_0(this: int64): int64
+        while true do
+            local jreturn_N67935: int64 = System__s_getProperty_1__hS(jr_str("user.home"))
+            if jexc ~= 0 then break end
+            return jreturn_N67935
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getUserHome()"), l_e)
+            if (jexc ~= 0) then
+                return 0
+            end
+            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function SystemProperties__m_getUserDir_0(this: int64): int64
+        while true do
+            local jreturn_N68132: int64 = System__s_getProperty_1__hS(jr_str("user.dir"))
+            if jexc ~= 0 then break end
+            return jreturn_N68132
+        end
+        if ((jexc ~= 0) and (jr_catch(jcid_Exception))) then
+            local l_e: int64 = jexc
+            jexc = 0
+            PreLogUtil__s_putOE_4__hSOSU(jgetf_EXCEPTION(SystemProperties__uget_commonStrings(this)), this, jr_str("getUserDir()"), l_e)
+            if (jexc ~= 0) then
+                return 0
+            end
+            return jgetf_NULL_STRING(StringUtil__s_getInstance_0())
+        end
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function SystemProperties__m_printUsage_1__pO__xAny(this: int64, p_anyType: int64): int64
+    local l_anyType: int64 = p_anyType
+        jr_println(jm_toString_0((do local jv_N68363: int64 = (do local jv_N68370: int64 = (do local jv_N68377: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("Usage: java -cp ")) local jv_N68406: int64 = jm_getClassPath_0(this) in jm_append_1__hS(jv_N68377, jv_N68406) end) local jv_N68421: int64 = jgetf_SPACE(CommonSeps__s_getInstance_0()) in jm_append_1__hS(jv_N68370, jv_N68421) end) local jv_N68449: int64 = jm_getName_0(jr_classOfObject(l_anyType)) in jm_append_1__hS(jv_N68363, jv_N68449) end)))
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
 end
 

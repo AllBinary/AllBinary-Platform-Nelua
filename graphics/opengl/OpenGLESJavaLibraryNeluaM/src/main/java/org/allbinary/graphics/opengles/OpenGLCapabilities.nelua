@@ -187,7 +187,11 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
                 break
             end
             local l_GL_SHADING_LANGUAGE_VERSION: int64 = 35724
-            OpenGLCapabilities__uset_glShaderVersionString(this, jm_glGetString_1__hI(l_gl, l_GL_SHADING_LANGUAGE_VERSION))
+            local l_fixedES: int64 = jb(((OpenGLCapabilities__uget_glVersionString(this) ~= 0) and (((jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES-CM 1.")) ~= 0) or (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES-CL 1.")) ~= 0)) or (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 1.")) ~= 0))))
+            if (jexc ~= 0) then
+                break
+            end
+            OpenGLCapabilities__uset_glShaderVersionString(this, (do if (l_fixedES ~= 0) then in 0 else in jm_glGetString_1__hI(l_gl, l_GL_SHADING_LANGUAGE_VERSION) end end))
             if (jexc ~= 0) then
                 break
             end
@@ -206,7 +210,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
                             break
                         end
                     end
-                    OpenGLCapabilities__uset_shaderVersion(this, Integer__s_parseInt_1__hS((do local jv_N75942: int64 = OpenGLCapabilities__uget_glShaderVersionString(this) local jv_N75955: int64 = jgetf_PERIOD(CommonSeps__s_getInstance_0()) local jv_N75979: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_replace_2__hSS(jv_N75942, jv_N75955, jv_N75979) end)))
+                    OpenGLCapabilities__uset_shaderVersion(this, Integer__s_parseInt_1__hS((do local jv_N73309: int64 = OpenGLCapabilities__uget_glShaderVersionString(this) local jv_N73322: int64 = jgetf_PERIOD(CommonSeps__s_getInstance_0()) local jv_N73346: int64 = jgetf_EMPTY_STRING(StringUtil__s_getInstance_0()) in jm_replace_2__hSS(jv_N73309, jv_N73322, jv_N73346) end)))
                     if (jexc ~= 0) then
                         break
                     end
@@ -220,7 +224,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
                 if (jexc ~= 0) then
                     break
                 end
-                local _ = (do local jv_N76084: int64 = OpenGLCapabilities__uget_logUtil(this) local jv_N76097: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_N76113: int64 = this local jv_N76116: int64 = l_METHOD_NAME local jv_N76124: int64 = l_e in jm_put_4__hSOSU(jv_N76084, jv_N76097, jv_N76113, jv_N76116, jv_N76124) end)
+                local _ = (do local jv_N73451: int64 = OpenGLCapabilities__uget_logUtil(this) local jv_N73464: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_N73480: int64 = this local jv_N73483: int64 = l_METHOD_NAME local jv_N73491: int64 = l_e in jm_put_4__hSOSU(jv_N73451, jv_N73464, jv_N73480, jv_N73483, jv_N73491) end)
                 if (jexc ~= 0) then
                     break
                 end
@@ -240,12 +244,12 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
             if (jexc ~= 0) then
                 break
             end
-            if ((do local jv_N76336: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N76349: int64 = OpenGLCapabilities__uget_GL_EXT_GPU_SHADER_100(this) in jm_indexOf_1__hS(jv_N76336, jv_N76349) end) >= 0) then
+            if ((do local jv_N73703: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N73716: int64 = OpenGLCapabilities__uget_GL_EXT_GPU_SHADER_100(this) in jm_indexOf_1__hS(jv_N73703, jv_N73716) end) >= 0) then
                 OpenGLCapabilities__uset_glExtensionGPUShader100(this, 1)
             else
                 OpenGLCapabilities__uset_glExtensionGPUShader100(this, 0)
             end
-            if ((do local jv_N76444: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N76457: int64 = OpenGLCapabilities__uget_GL_EXT_GPU_SHADER4(this) in jm_indexOf_1__hS(jv_N76444, jv_N76457) end) >= 0) then
+            if ((do local jv_N73811: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N73824: int64 = OpenGLCapabilities__uget_GL_EXT_GPU_SHADER4(this) in jm_indexOf_1__hS(jv_N73811, jv_N73824) end) >= 0) then
                 OpenGLCapabilities__uset_glExtensionGPUShader4(this, 1)
             else
                 OpenGLCapabilities__uset_glExtensionGPUShader4(this, 0)
@@ -268,6 +272,14 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
                 OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_1_0(this))
             elseif (jm_indexOf_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str(" 1.1")) >= 0) then
                 OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_1_1(this))
+            elseif (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 2.0")) ~= 0) then
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_2_0(this))
+            elseif (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 3.0")) ~= 0) then
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_3_0(this))
+            elseif (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 3.1")) ~= 0) then
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_3_1(this))
+            elseif (jm_startsWith_1__hS(OpenGLCapabilities__uget_glVersionString(this), jr_str("OpenGL ES 3.2")) ~= 0) then
+                OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_3_2(this))
             else
                 OpenGLCapabilities__uset_glVersion(this, OpenGLCapabilities__uget_VERSION_UNK(this))
             end
@@ -283,11 +295,11 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
                 OpenGLCapabilities__uset_glExtensions(this, jgetf_EMPTY_STRING(OpenGLCapabilities__uget_stringUtil(this)))
             end
             if (OpenGLCapabilities__uget_possiblyAccelerated(this) ~= 0) then
-                PreLogUtil__s_put_3__hSOS(jm_toString_0((do local jv_N77434: int64 = jm_append_1__hS((do local jv_N77448: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("VBO:?")) local jv_N77477: int64 = (jb((do local jl_N77480: int64 = OpenGLCapabilities__uget_glInstanceVersion(this) in (jl_N77480 == OpenGLCapabilities__uget_VERSION_1_1(this)) end))) in jm_appendboolean_1__hZ(jv_N77448, jv_N77477) end), jr_str("||")) local jv_N77520: int64 = jm_isExtension_1__hU(this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)) in jm_appendboolean_1__hZ(jv_N77434, jv_N77520) end)), this, l_METHOD_NAME)
+                PreLogUtil__s_put_3__hSOS(jm_toString_0((do local jv_N75073: int64 = jm_append_1__hS((do local jv_N75087: int64 = jm_append_1__hS(StringMaker__new_0(), jr_str("VBO:?")) local jv_N75116: int64 = (jb((do local jl_N75119: int64 = OpenGLCapabilities__uget_glInstanceVersion(this) in (jl_N75119 == OpenGLCapabilities__uget_VERSION_1_1(this)) end))) in jm_appendboolean_1__hZ(jv_N75087, jv_N75116) end), jr_str("||")) local jv_N75159: int64 = jm_isExtension_1__hU(this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)) in jm_appendboolean_1__hZ(jv_N75073, jv_N75159) end)), this, l_METHOD_NAME)
                 if (jexc ~= 0) then
                     break
                 end
-                if ((do local jl_N77577: int64 = OpenGLCapabilities__uget_glInstanceVersion(this) in (jl_N77577 == OpenGLCapabilities__uget_VERSION_1_1(this)) end) or (jm_isExtension_1__hU(this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)) ~= 0)) then
+                if ((do local jl_N75216: int64 = OpenGLCapabilities__uget_glInstanceVersion(this) in (jl_N75216 == OpenGLCapabilities__uget_VERSION_1_1(this)) end) or (jm_isExtension_1__hU(this, jgetf_OPENGL_VERTEX_BUFFER_OBJECT(l_openGLFeatureFactory)) ~= 0)) then
                     if (AndroidUtil__s_isAndroid_0() ~= 0) then
                         PreLogUtil__s_put_3__hSOS(jr_str("VBO implementation was detected, but disabled by default for Android"), this, l_METHOD_NAME)
                         if (jexc ~= 0) then
@@ -373,7 +385,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N78544: int64 = OpenGLCapabilities__uget_logUtil(this) local jv_N78557: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_N78573: int64 = this local jv_N78576: int64 = l_METHOD_NAME local jv_N78584: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N78544, jv_N78557, jv_N78573, jv_N78576, jv_N78584) end)
+            local _ = (do local jv_N76183: int64 = OpenGLCapabilities__uget_logUtil(this) local jv_N76196: int64 = jgetf_EXCEPTION(l_commonStrings_d1) local jv_N76212: int64 = this local jv_N76215: int64 = l_METHOD_NAME local jv_N76223: int64 = l_e_d1 in jm_put_4__hSOSU(jv_N76183, jv_N76196, jv_N76212, jv_N76215, jv_N76223) end)
             if (jexc ~= 0) then
                 return 0
             end
@@ -385,7 +397,7 @@ function OpenGLCapabilities__m_initCapabilities_1__pO__xGL10(this: int64, p_gl: 
 end
 function OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature(this: int64, p_gameFeature: int64): int64
     local l_gameFeature: int64 = p_gameFeature
-        local l_index: int64 = (do local jv_N78680: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N78693: int64 = jm_getName_0(l_gameFeature) in jm_indexOf_1__hS(jv_N78680, jv_N78693) end)
+        local l_index: int64 = (do local jv_N76319: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N76332: int64 = jm_getName_0(l_gameFeature) in jm_indexOf_1__hS(jv_N76319, jv_N76332) end)
         if (jexc ~= 0) then
             return 0
         end
@@ -556,7 +568,7 @@ function OpenGLCapabilities__m_toString_0(this: int64): int64
             if (jexc ~= 0) then
                 break
             end
-            local l_list: int64 = (do local jv_N80230: int64 = l_tokenizer local jv_N80240: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N80251: int64 = BasicArrayListD__new_0() in jm_getTokensFromString_2__hSO__xString_BasicArrayListD(jv_N80230, jv_N80240, jv_N80251) end)
+            local l_list: int64 = (do local jv_N77869: int64 = l_tokenizer local jv_N77879: int64 = OpenGLCapabilities__uget_glExtensions(this) local jv_N77890: int64 = BasicArrayListD__new_0() in jm_getTokensFromString_2__hSO__xString_BasicArrayListD(jv_N77869, jv_N77879, jv_N77890) end)
             if (jexc ~= 0) then
                 break
             end
@@ -566,12 +578,12 @@ function OpenGLCapabilities__m_toString_0(this: int64): int64
             end
             do
                 local l_index: int64 = 0
-                local jfirst_N80327: boolean = true
+                local jfirst_N77966: boolean = true
                 while true do
-                    if (not jfirst_N80327) then
+                    if (not jfirst_N77966) then
                         l_index = ji((l_index + 1))
                     end
-                    jfirst_N80327 = false
+                    jfirst_N77966 = false
                     if (not (l_index < l_size)) then
                         break
                     end
@@ -579,7 +591,7 @@ function OpenGLCapabilities__m_toString_0(this: int64): int64
                 if (jexc ~= 0) then
                     break
                 end
-                jm_append_1__hS(l_stringBuffer, (do local jv_N80401: int64 = OpenGLCapabilities__uget_stringUtil(this) local jv_N80414: int64 = jr_aget(jgetf_objectArray(l_list), l_index) in jm_toString_1__hU(jv_N80401, jv_N80414) end))
+                jm_append_1__hS(l_stringBuffer, (do local jv_N78040: int64 = OpenGLCapabilities__uget_stringUtil(this) local jv_N78053: int64 = jr_aget(jgetf_objectArray(l_list), l_index) in jm_toString_1__hU(jv_N78040, jv_N78053) end))
                 if (jexc ~= 0) then
                     break
                 end
@@ -597,7 +609,7 @@ function OpenGLCapabilities__m_toString_0(this: int64): int64
             if (jexc ~= 0) then
                 return 0
             end
-            local _ = (do local jv_N80595: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_N80611: int64 = this local jv_N80614: int64 = jgetf_TOSTRING(l_commonStrings) local jv_N80630: int64 = l_e in PreLogUtil__s_putOE_4__hSOSU(jv_N80595, jv_N80611, jv_N80614, jv_N80630) end)
+            local _ = (do local jv_N78234: int64 = jgetf_EXCEPTION(l_commonStrings) local jv_N78250: int64 = this local jv_N78253: int64 = jgetf_TOSTRING(l_commonStrings) local jv_N78269: int64 = l_e in PreLogUtil__s_putOE_4__hSOSU(jv_N78234, jv_N78250, jv_N78253, jv_N78269) end)
             if (jexc ~= 0) then
                 return 0
             end

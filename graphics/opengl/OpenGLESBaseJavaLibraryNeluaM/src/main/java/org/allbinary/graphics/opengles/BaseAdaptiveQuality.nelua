@@ -1,0 +1,203 @@
+-- Generated Code Do Not Modify
+-- jpackage org.allbinary.graphics.opengles
+-- jclass BaseAdaptiveQuality extends Object
+-- jfield BaseAdaptiveQuality QUALITY CACHED START_METHOD MEASURED SCENE DEMO AVERAGE_MS TARGET_MS LATE_PERCENT STABLE NEXT_LAUNCH MEASURE_METHOD sampler source tag saved qualityLevel reportedStable lastScene pendingLegacy
+global BaseAdaptiveQuality__sinit: int64 = 0
+function BaseAdaptiveQuality__clinit(): int64
+    if (BaseAdaptiveQuality__sinit ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__sinit = 1
+    Object__clinit()
+    return 0
+end
+function BaseAdaptiveQuality__initFields(this: int64): int64
+    BaseAdaptiveQuality__uset_QUALITY(this, jr_str(" quality="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_CACHED(this, jr_str(" cached="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_START_METHOD(this, jr_str("start"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_MEASURED(this, jr_str(" measured="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_SCENE(this, jr_str(" scene="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_DEMO(this, jr_str("demo"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_AVERAGE_MS(this, jr_str(" averageMs="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_TARGET_MS(this, jr_str(" targetMs="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_LATE_PERCENT(this, jr_str(" latePercent="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_STABLE(this, jr_str(" stable="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_NEXT_LAUNCH(this, jr_str(" nextLaunch="))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_MEASURE_METHOD(this, jr_str("measure"))
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__uset_sampler(this, FrameQuality__new_0())
+    if (jexc ~= 0) then
+        return 0
+    end
+    return 0
+end
+function BaseAdaptiveQuality__init_2(this: int64, p_source: int64, p_tag: int64): int64
+    local l_source: int64 = p_source
+    local l_tag: int64 = p_tag
+    Object__init_0(this)
+    if (jexc ~= 0) then
+        return 0
+    end
+    BaseAdaptiveQuality__initFields(this)
+        BaseAdaptiveQuality__uset_source(this, l_source)
+        BaseAdaptiveQuality__uset_tag(this, l_tag)
+    return 0
+end
+function BaseAdaptiveQuality__new_2(p_source: int64, p_tag: int64): int64
+    BaseAdaptiveQuality__clinit()
+    local this: int64 = jnew(jcid_BaseAdaptiveQuality, jsize_BaseAdaptiveQuality)
+    BaseAdaptiveQuality__init_2(this, p_source, p_tag)
+    if (jexc ~= 0) then
+        return 0
+    end
+    return this
+end
+function BaseAdaptiveQuality__m_restore_1__pI(this: int64, p_saved: int64): int64
+    local l_saved: int64 = p_saved
+        BaseAdaptiveQuality__uset_saved(this, l_saved)
+        BaseAdaptiveQuality__uset_qualityLevel(this, (do if ((l_saved >= FrameQuality__sget_LEGACY()) and (l_saved <= FrameQuality__sget_ULTRA())) then in l_saved else in FrameQuality__sget_ULTRA() end end))
+    return 0
+end
+function BaseAdaptiveQuality__m_save_1__pI(this: int64, p_level: int64): int64
+    local l_level: int64 = p_level
+    return 0
+end
+function BaseAdaptiveQuality__m_qualityLevel_0(this: int64): int64
+        return BaseAdaptiveQuality__uget_qualityLevel(this)
+end
+function BaseAdaptiveQuality__m_legacy_0(this: int64): int64
+        return jb((do local jl_N67379: int64 = BaseAdaptiveQuality__uget_qualityLevel(this) in (jl_N67379 == FrameQuality__sget_LEGACY()) end))
+end
+function BaseAdaptiveQuality__m_start_1__pI(this: int64, p_maximum: int64): int64
+    local l_maximum: int64 = p_maximum
+        BaseAdaptiveQuality__uset_qualityLevel(this, jr_lmin(l_maximum, BaseAdaptiveQuality__uget_qualityLevel(this)))
+        if (jexc ~= 0) then
+            return 0
+        end
+        jm_reset_0(BaseAdaptiveQuality__uget_sampler(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        BaseAdaptiveQuality__uset_lastScene(this, FrameQuality__sget_NONE())
+        BaseAdaptiveQuality__uset_reportedStable(this, 0)
+        local _ = (do local jv_N67593: int64 = LogUtil__s_getInstance_0() local jv_N67611: int64 = jm_toString_0((do local jv_N67625: int64 = (do local jv_N67632: int64 = (do local jv_N67639: int64 = (do local jv_N67646: int64 = (do local jv_N67653: int64 = StringMaker__new_0() local jv_N67667: int64 = BaseAdaptiveQuality__uget_tag(this) in jm_append_1__hS(jv_N67653, jv_N67667) end) local jv_N67682: int64 = BaseAdaptiveQuality__uget_QUALITY(this) in jm_append_1__hS(jv_N67646, jv_N67682) end) local jv_N67697: int64 = FrameQuality__s_name_1__hI(BaseAdaptiveQuality__uget_qualityLevel(this)) in jm_append_1__hS(jv_N67639, jv_N67697) end) local jv_N67731: int64 = BaseAdaptiveQuality__uget_CACHED(this) in jm_append_1__hS(jv_N67632, jv_N67731) end) local jv_N67746: int64 = jb((do local jl_N67746: int64 = BaseAdaptiveQuality__uget_saved(this) in (jl_N67746 == BaseAdaptiveQuality__uget_qualityLevel(this)) end)) in jm_appendboolean_1__hZ(jv_N67625, jv_N67746) end)) local jv_N67776: int64 = this local jv_N67779: int64 = BaseAdaptiveQuality__uget_START_METHOD(this) in jm_putF_3__hSOS(jv_N67593, jv_N67611, jv_N67776, jv_N67779) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+    return 0
+end
+function BaseAdaptiveQuality__m_samplingDemo_0(this: int64): int64
+        if (do local jl_N67848: int64 = jm_scene_0(BaseAdaptiveQuality__uget_source(this)) in (jl_N67848 == FrameQuality__sget_DEMO()) end) then
+            return 1
+        end
+        if (do local jl_N67907: int64 = BaseAdaptiveQuality__uget_lastScene(this) in (jl_N67907 ~= FrameQuality__sget_NONE()) end) then
+            BaseAdaptiveQuality__uset_lastScene(this, FrameQuality__sget_NONE())
+            jm_reset_0(BaseAdaptiveQuality__uget_sampler(this))
+            if (jexc ~= 0) then
+                return 0
+            end
+            BaseAdaptiveQuality__uset_reportedStable(this, 0)
+        end
+        return 0
+end
+function BaseAdaptiveQuality__m_measure_3__pLZZ(this: int64, p_now: int64, p_drewScene: int64, p_canRestartDemo: int64): int64
+    local l_now: int64 = p_now
+    local l_drewScene: int64 = p_drewScene
+    local l_canRestartDemo: int64 = p_canRestartDemo
+        if ((jm_legacy_0(this) ~= 0) or (BaseAdaptiveQuality__uget_pendingLegacy(this) ~= 0)) then
+            return 0
+        end
+        local l_scene: int64 = (do if (l_drewScene ~= 0) then in jm_scene_0(BaseAdaptiveQuality__uget_source(this)) else in FrameQuality__sget_NONE() end end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (l_scene ~= BaseAdaptiveQuality__uget_lastScene(this)) then
+            BaseAdaptiveQuality__uset_lastScene(this, l_scene)
+            BaseAdaptiveQuality__uset_reportedStable(this, 0)
+            jm_reset_0(BaseAdaptiveQuality__uget_sampler(this))
+            if (jexc ~= 0) then
+                return 0
+            end
+        end
+        if (l_scene ~= FrameQuality__sget_DEMO()) then
+            return 0
+        end
+        local l_target: int64 = jm_targetMs_0(BaseAdaptiveQuality__uget_source(this))
+        if (jexc ~= 0) then
+            return 0
+        end
+        local l_result: int64 = (do local jv_N68427: int64 = BaseAdaptiveQuality__uget_sampler(this) local jv_N68440: int64 = l_now local jv_N68448: int64 = l_scene local jv_N68456: int64 = l_target local jv_N68464: int64 = BaseAdaptiveQuality__uget_qualityLevel(this) in jm_sample_4__hLIII(jv_N68427, jv_N68440, jv_N68448, jv_N68456, jv_N68464) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (l_result < 0) then
+            return 0
+        end
+        local l_stable: int64 = jb((l_result == BaseAdaptiveQuality__uget_qualityLevel(this)))
+        if ((l_stable ~= 0) and (BaseAdaptiveQuality__uget_reportedStable(this) ~= 0)) then
+            return 0
+        end
+        BaseAdaptiveQuality__uset_reportedStable(this, l_stable)
+        BaseAdaptiveQuality__uset_pendingLegacy(this, jb(((l_result == FrameQuality__sget_LEGACY()) and (not (l_canRestartDemo ~= 0)))))
+        local _ = (do local jv_N68731: int64 = LogUtil__s_getInstance_0() local jv_N68749: int64 = jm_toString_0((do local jv_N68763: int64 = (do local jv_N68770: int64 = jm_appendboolean_1__hZ((do local jv_N68784: int64 = (do local jv_N68791: int64 = (do local jv_N68798: int64 = (do local jv_N68805: int64 = (do local jv_N68812: int64 = jm_appendint_1__hI((do local jv_N68826: int64 = (do local jv_N68833: int64 = (do local jv_N68840: int64 = (do local jv_N68847: int64 = (do local jv_N68854: int64 = (do local jv_N68861: int64 = (do local jv_N68868: int64 = (do local jv_N68875: int64 = StringMaker__new_0() local jv_N68889: int64 = BaseAdaptiveQuality__uget_tag(this) in jm_append_1__hS(jv_N68875, jv_N68889) end) local jv_N68904: int64 = BaseAdaptiveQuality__uget_MEASURED(this) in jm_append_1__hS(jv_N68868, jv_N68904) end) local jv_N68919: int64 = FrameQuality__s_name_1__hI(BaseAdaptiveQuality__uget_qualityLevel(this)) in jm_append_1__hS(jv_N68861, jv_N68919) end) local jv_N68953: int64 = BaseAdaptiveQuality__uget_SCENE(this) in jm_append_1__hS(jv_N68854, jv_N68953) end) local jv_N68968: int64 = BaseAdaptiveQuality__uget_DEMO(this) in jm_append_1__hS(jv_N68847, jv_N68968) end) local jv_N68983: int64 = BaseAdaptiveQuality__uget_AVERAGE_MS(this) in jm_append_1__hS(jv_N68840, jv_N68983) end) local jv_N68998: int64 = jm_averageMs_0(BaseAdaptiveQuality__uget_sampler(this)) in jm_appendint_1__hI(jv_N68833, jv_N68998) end) local jv_N69021: int64 = BaseAdaptiveQuality__uget_TARGET_MS(this) in jm_append_1__hS(jv_N68826, jv_N69021) end), l_target) local jv_N69048: int64 = BaseAdaptiveQuality__uget_LATE_PERCENT(this) in jm_append_1__hS(jv_N68812, jv_N69048) end) local jv_N69063: int64 = jm_latePercent_0(BaseAdaptiveQuality__uget_sampler(this)) in jm_appendint_1__hI(jv_N68805, jv_N69063) end) local jv_N69086: int64 = BaseAdaptiveQuality__uget_QUALITY(this) in jm_append_1__hS(jv_N68798, jv_N69086) end) local jv_N69101: int64 = FrameQuality__s_name_1__hI(l_result) in jm_append_1__hS(jv_N68791, jv_N69101) end) local jv_N69132: int64 = BaseAdaptiveQuality__uget_STABLE(this) in jm_append_1__hS(jv_N68784, jv_N69132) end), l_stable) local jv_N69159: int64 = BaseAdaptiveQuality__uget_NEXT_LAUNCH(this) in jm_append_1__hS(jv_N68770, jv_N69159) end) local jv_N69174: int64 = BaseAdaptiveQuality__uget_pendingLegacy(this) in jm_appendboolean_1__hZ(jv_N68763, jv_N69174) end)) local jv_N69188: int64 = this local jv_N69191: int64 = BaseAdaptiveQuality__uget_MEASURE_METHOD(this) in jm_putF_3__hSOS(jv_N68731, jv_N68749, jv_N69188, jv_N69191) end)
+        if (jexc ~= 0) then
+            return 0
+        end
+        if (l_result ~= BaseAdaptiveQuality__uget_saved(this)) then
+            jm_save_1__hI(this, l_result)
+            if (jexc ~= 0) then
+                return 0
+            end
+            BaseAdaptiveQuality__uset_saved(this, l_result)
+        end
+        if ((l_stable ~= 0) or (BaseAdaptiveQuality__uget_pendingLegacy(this) ~= 0)) then
+            return 0
+        end
+        BaseAdaptiveQuality__uset_qualityLevel(this, l_result)
+        return 1
+end
+function BaseAdaptiveQuality__s_scaledSize_2__pII(p_size: int64, p_level: int64): int64
+    BaseAdaptiveQuality__clinit()
+    local l_size: int64 = p_size
+    local l_level: int64 = p_level
+        if ((l_level == FrameQuality__sget_LOW()) or (l_level == FrameQuality__sget_MEDIUM())) then
+            return jr_lmax(1, jidiv(ji((l_size * (do if (l_level == FrameQuality__sget_MEDIUM()) then in 3 else in 2 end end))), 4))
+        end
+        return l_size
+end
+
